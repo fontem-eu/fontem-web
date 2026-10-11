@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Άγνωστος τύπος widget:"
   },
+  "wikidata": {
+    "more": "και {n} ακόμη",
+    "note": "Από τα Wikidata, την ελεύθερη βάση γνώσεων. Δεν έχει ελεγχθεί με τις πηγές του Dargle.",
+    "title": "Από τα Wikidata",
+    "view": "Προβολή στα Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Ανακαλύψτε. Επιχειρηματολογήστε. Μάθετε. Απολαύστε."

@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Tipo di widget sconosciuto:"
   },
+  "wikidata": {
+    "more": "e altri {n}",
+    "note": "Da Wikidata, la base di conoscenza libera. Non verificato con le fonti di Dargle.",
+    "title": "Da Wikidata",
+    "view": "Vedi su Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Scopri. Argomenta. Impara. Divertiti."

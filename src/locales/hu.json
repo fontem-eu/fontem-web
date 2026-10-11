@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Ismeretlen widget-típus:"
   },
+  "wikidata": {
+    "more": "és még {n}",
+    "note": "A Wikidatából, a szabad tudásbázisból. Nincs összevetve a Dargle forrásaival.",
+    "title": "A Wikidatából",
+    "view": "Megtekintés a Wikidatán"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Fedezd fel. Érvelj. Tanulj. Élvezd."

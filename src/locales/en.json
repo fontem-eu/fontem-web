@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Unknown widget type:"
   },
+  "wikidata": {
+    "more": "and {n} more",
+    "note": "From Wikidata, the open knowledge base. Not checked against Dargle's sources.",
+    "title": "From Wikidata",
+    "view": "View on Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Discover. Argue. Learn. Enjoy."

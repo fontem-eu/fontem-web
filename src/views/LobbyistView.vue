@@ -3,6 +3,7 @@ import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getLobbyist } from '../api/lobbyists.js'
+import WikidataPanel from '../components/WikidataPanel.vue'
 import { useLang } from '../composables/useLang.js'
 import { fmtMoney } from '../utils/format.js'
 
@@ -146,6 +147,8 @@ const facts = computed(() => {
         </ul>
         <p v-else class="lb-empty">{{ $t('lobbyist.no_filers') }}</p>
       </section>
+
+      <WikidataPanel v-if="lobbyist.wikidata_qid" :qid="lobbyist.wikidata_qid" />
 
       <section v-if="lobbyist.goals_summary" class="lb-section" data-testid="lobbyist-summary">
         <h2>{{ $t('lobbyist.summary') }}</h2>

@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Nežinomas valdiklio tipas:"
   },
+  "wikidata": {
+    "more": "ir dar {n}",
+    "note": "Iš Vikiduomenų, atvirosios žinių bazės. Nepatikrinta pagal Dargle šaltinius.",
+    "title": "Iš Vikiduomenų",
+    "view": "Žiūrėti Vikiduomenyse"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Atrask. Diskutuok. Mokykis. Mėgaukis."

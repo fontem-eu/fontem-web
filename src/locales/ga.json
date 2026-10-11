@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Cineál giuirléide anaithnid:"
   },
+  "wikidata": {
+    "more": "agus {n} eile",
+    "note": "Ó Wikidata, an bunachar eolais oscailte. Níor seiceáladh é in aghaidh fhoinsí Dargle.",
+    "title": "Ó Wikidata",
+    "view": "Féach ar Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Faigh amach. Pléigh. Foghlaim. Bain sult as."

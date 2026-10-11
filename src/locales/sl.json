@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Neznana vrsta pripomočka:"
   },
+  "wikidata": {
+    "more": "in še {n}",
+    "note": "Iz Wikipodatkov, proste zbirke znanja. Ni preverjeno z viri Dargle.",
+    "title": "Iz Wikipodatkov",
+    "view": "Ogled v Wikipodatkih"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Odkrivaj. Razpravljaj. Uči se. Uživaj."

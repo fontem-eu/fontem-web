@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Tundmatu vidina tüüp:"
   },
+  "wikidata": {
+    "more": "ja veel {n}",
+    "note": "Vikiandmetest, vabast teadmusbaasist. Pole Dargle'i allikatega kontrollitud.",
+    "title": "Vikiandmetest",
+    "view": "Vaata Vikiandmetes"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Avasta. Vaidle. Õpi. Naudi."

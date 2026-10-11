@@ -97,7 +97,10 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
     : await _tryFetchJson(withLang(`/api/companies/${encodeURIComponent(sym)}`))
   if (companyInfo?.company_name) {
     return profile
-      ? { gmr_id: sym, company_name: companyInfo.company_name, ticker: sym, _entityType: 'company' }
+      ? {
+          gmr_id: sym, company_name: companyInfo.company_name, ticker: sym,
+          wikidata_qid: companyInfo.wikidata_qid || null, _entityType: 'company',
+        }
       : { ...companyInfo, _entityType: 'company' }
   }
   // In the reader's language: the API answers with the authority's
@@ -108,6 +111,7 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
     gmr_id: sym,
     company_name: authorityInfo.authority_name,
     company_name_original: authorityInfo.authority_name_original || null,
+    wikidata_qid: authorityInfo.wikidata_qid || null,
     _entityType: 'authority',
   }
   if (!profile) return base

@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Neznámý typ widgetu:"
   },
+  "wikidata": {
+    "more": "a dalších {n}",
+    "note": "Z Wikidat, otevřené znalostní báze. Neověřeno se zdroji Dargle.",
+    "title": "Z Wikidat",
+    "view": "Zobrazit na Wikidatech"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Objevujte. Argumentujte. Učte se. Užívejte si."

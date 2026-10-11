@@ -3,6 +3,7 @@ import { ref, watch, computed } from 'vue'
 import ContractsPanel from './ContractsPanel.vue'
 import CohesionGrantsPanel from './CohesionGrantsPanel.vue'
 import PocketButton from './PocketButton.vue'
+import WikidataPanel from './WikidataPanel.vue'
 import { fmtMoney } from '../utils/format.js'
 import { withLang } from '../api/_lang.js'
 
@@ -33,6 +34,11 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // the two. Same test TickerFinancials uses to route UUIDs. Cohesion
 // grants are keyed on a company gmr_id, so they only render here.
 const isCompany = computed(() => Boolean(profile.value?.company_name))
+
+// The Wikidata item the consolidator linked this entity to. A company's
+// comes with its own profile; an authority's rides in on `data`, from the
+// one /authorities/<id> request the page already makes.
+const wikidataQid = computed(() => profile.value?.wikidata_qid || props.data?.wikidata_qid || null)
 
 async function loadProfile(id) {
   if (!id || props.entityKind === 'authority') {
@@ -102,6 +108,8 @@ watch(() => props.symbol, (sym) => {
         </div>
       </div>
     </div>
+
+    <WikidataPanel v-if="wikidataQid" :qid="wikidataQid" />
 
     <!-- Corporate Group -->
     <div v-if="profile?.group" class="pp-section">

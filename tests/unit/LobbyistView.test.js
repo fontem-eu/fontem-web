@@ -230,3 +230,13 @@ describe('LobbyistView', () => {
     expect(inFrench.find('[data-testid="lobbyist-summary-lang"]').exists()).toBe(false)
   })
 })
+
+describe('LobbyistView — Wikidata', () => {
+  it('shows the Wikidata panel only for a linked registrant', async () => {
+    const plain = await mountView()
+    expect(plain.findComponent({ name: 'WikidataPanel' }).exists()).toBe(false)
+    api.getLobbyist.mockResolvedValue({ ...JANE, wikidata_qid: 'Q6155386' })
+    const linked = await mountView()
+    expect(linked.findComponent({ name: 'WikidataPanel' }).props('qid')).toBe('Q6155386')
+  })
+})
