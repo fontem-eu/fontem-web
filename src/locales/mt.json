@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Tip ta' widget mhux magħruf:"
   },
+  "wikidata": {
+    "more": "u {n} oħra",
+    "note": "Minn Wikidata, il-bażi tal-għarfien ħielsa. Mhux ivverifikat mas-sorsi ta' Dargle.",
+    "title": "Minn Wikidata",
+    "view": "Ara fuq Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Skopri. Argumenta. Itgħallem. Gawdi."

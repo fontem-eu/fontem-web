@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Okänd widgettyp:"
   },
+  "wikidata": {
+    "more": "och {n} till",
+    "note": "Från Wikidata, den fria kunskapsbasen. Inte kontrollerat mot Dargles källor.",
+    "title": "Från Wikidata",
+    "view": "Visa på Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Upptäck. Argumentera. Lär dig. Njut."

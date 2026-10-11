@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Nezināms logrīka tips:"
   },
+  "wikidata": {
+    "more": "un vēl {n}",
+    "note": "No Vikidatiem, brīvās zināšanu bāzes. Nav pārbaudīts pret Dargle avotiem.",
+    "title": "No Vikidatiem",
+    "view": "Skatīt Vikidatos"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Atklāj. Diskutē. Mācies. Baudi."

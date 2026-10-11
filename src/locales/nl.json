@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Onbekend widget-type:"
   },
+  "wikidata": {
+    "more": "en nog {n}",
+    "note": "Uit Wikidata, de vrije kennisbank. Niet gecontroleerd aan de bronnen van Dargle.",
+    "title": "Uit Wikidata",
+    "view": "Bekijk op Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Ontdek. Argumenteer. Leer. Geniet."

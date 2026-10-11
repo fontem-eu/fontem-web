@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Neznámy typ widgetu:"
   },
+  "wikidata": {
+    "more": "a ďalších {n}",
+    "note": "Z Wikidát, otvorenej znalostnej databázy. Neoverené so zdrojmi Dargle.",
+    "title": "Z Wikidát",
+    "view": "Zobraziť na Wikidátach"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Objavuj. Argumentuj. Uč sa. Užívaj si."

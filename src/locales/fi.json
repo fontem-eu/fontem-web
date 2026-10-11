@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Tuntematon vimpaintyyppi:"
   },
+  "wikidata": {
+    "more": "ja {n} muuta",
+    "note": "Wikidatasta, avoimesta tietokannasta. Ei tarkistettu Darglen lähteistä.",
+    "title": "Wikidatasta",
+    "view": "Näytä Wikidatassa"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Löydä. Väittele. Opi. Nauti."

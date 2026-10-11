@@ -2184,6 +2184,12 @@
   "widget_renderer": {
     "unknown_widget_type": "Tip de widget necunoscut:"
   },
+  "wikidata": {
+    "more": "și încă {n}",
+    "note": "Din Wikidata, baza de cunoștințe liberă. Neverificat cu sursele Dargle.",
+    "title": "Din Wikidata",
+    "view": "Vezi pe Wikidata"
+  },
   "wordmark": {
     "name": "Dargle",
     "tagline": "Descoperă. Argumentează. Învață. Bucură-te."
