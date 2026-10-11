@@ -100,6 +100,9 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
       ? {
           gmr_id: sym, company_name: companyInfo.company_name, ticker: sym,
           wikidata_qid: companyInfo.wikidata_qid || null, _entityType: 'company',
+          // The whole /api/companies/<id> answer, so the profile panel
+          // shows it rather than asking the same URL a second time.
+          profile: companyInfo,
         }
       : { ...companyInfo, _entityType: 'company' }
   }

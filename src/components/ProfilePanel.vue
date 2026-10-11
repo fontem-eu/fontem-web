@@ -45,6 +45,14 @@ async function loadProfile(id) {
     profileState.value = 'none'
     return
   }
+  // Already fetched by the page to resolve the entity (TickerFinancials):
+  // the same /api/companies/<id> answer, so it is used, not asked again.
+  const given = props.data?.profile
+  if (given?.company_name && given.gmr_id === id) {
+    profile.value = given
+    profileState.value = 'done'
+    return
+  }
   profileState.value = 'loading'
   try {
     const res = await fetch(withLang(`/api/companies/${encodeURIComponent(id)}`))
