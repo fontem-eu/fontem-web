@@ -49,3 +49,22 @@ describe('ProfilePanel — Wikidata', () => {
     expect(w.findComponent({ name: 'WikidataPanel' }).exists()).toBe(false)
   })
 })
+
+describe('ProfilePanel — the profile it was handed', () => {
+  it('uses the company profile the page already fetched, asking nothing', async () => {
+    const given = { gmr_id: GMR, company_name: 'sanofi-aventis, s.r.o.', country: 'CZE', wikidata_qid: 'Q30269317' }
+    const { w, fetchMock } = await mountPanel({ gmrId: GMR, entityKind: 'company', data: { profile: given } })
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(w.text()).toContain('CZE')
+    expect(w.findComponent({ name: 'WikidataPanel' }).props('qid')).toBe('Q30269317')
+  })
+
+  it("fetches when what it was handed is some other entity's", async () => {
+    const other = { gmr_id: 'another-id', company_name: 'Someone Else', country: 'DEU' }
+    const { fetchMock } = await mountPanel(
+      { gmrId: GMR, entityKind: 'company', data: { profile: other } },
+      { company_name: 'Siemens AG' },
+    )
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+})

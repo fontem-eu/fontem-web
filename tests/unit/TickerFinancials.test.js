@@ -942,6 +942,23 @@ describe('TickerFinancials — authority UUID resolves via the authority endpoin
     expect(wrapper.find('[data-testid="financials-title"]').text()).toBe('Ministry of Foreign Affairs')
   })
 
+  it("passes the authority's Wikidata item down to the profile, from the one request", async () => {
+    installAuthorityFetch()
+    const answered = globalThis.fetch.getMockImplementation()
+    globalThis.fetch.mockImplementation(async (url) => {
+      const res = await answered(url)
+      if (!String(url).includes('/api/authorities/') || String(url).includes('/contracts')) return res
+      const body = await res.json()
+      return { ok: true, json: async () => ({ ...body, wikidata_qid: 'Q499359' }) }
+    })
+    const wrapper = mount(TickerFinancials, {
+      props: { symbol: AUTHORITY_UUID, view: 'profile', kind: 'authority' },
+      global: { stubs: { ProfilePanel: true } },
+    })
+    await flushPromises()
+    expect(wrapper.findComponent({ name: 'ProfilePanel' }).props('data').wikidata_qid).toBe('Q499359')
+  })
+
   it('without a kind, still finds an authority by probing (ticker URLs)', async () => {
     installAuthorityFetch()
     const wrapper = mount(TickerFinancials, {
@@ -1013,5 +1030,61 @@ describe('TickerFinancials — authority UUID resolves via the authority endpoin
     const last = events[events.length - 1][0]
     expect(last.kind).toBe('company')
     expect(last.name).toBe('Siemens Energy AG')
+  })
+})
+
+// ── The company page asks for the company once ──────────────────────
+describe('TickerFinancials — company profile requests', () => {
+  const COMPANY_UUID = 'c18b9045-8d0b-5f43-9fc4-3dcea71fb4d7'
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  // /company/<id>/profile for a company with no listing: the fundamentals
+  // probe fails, the company is resolved from /api/companies/<id>, and the
+  // profile panel used to ask the same URL again for the same answer.
+  it('an unlisted company is asked for once, and the profile shows it', async () => {
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockRejectedValue(new Error('HTTP 404'))
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      if (String(url).includes(`/api/companies/${COMPANY_UUID}`)) {
+        return {
+          ok: true,
+          json: async () => ({
+            gmr_id: COMPANY_UUID, company_name: 'sanofi-aventis, s.r.o.', country: 'CZE',
+            contract_count: 2, wikidata_qid: 'Q30269317', directors: [], group: null,
+          }),
+        }
+      }
+      return { ok: false, status: 404, text: async () => 'not found', json: async () => ({}) }
+    }))
+    const wrapper = mount(TickerFinancials, {
+      props: { symbol: COMPANY_UUID, view: 'profile', kind: 'company' },
+      global: { stubs: { ContractsPanel: true, CohesionGrantsPanel: true, PocketButton: true, WikidataPanel: true } },
+    })
+    await flushPromises()
+    const urls = globalThis.fetch.mock.calls.map(([u]) => String(u))
+    expect(urls.filter((u) => u.includes(`/api/companies/${COMPANY_UUID}`) && !u.includes('/contracts'))).toHaveLength(1)
+    const panel = wrapper.findComponent({ name: 'ProfilePanel' })
+    expect(panel.text()).toContain('CZE')
+    expect(panel.findComponent({ name: 'WikidataPanel' }).props('qid')).toBe('Q30269317')
+  })
+
+  it('a listed company still gets its company profile, once', async () => {
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      if (String(url).includes(`/api/companies/${COMPANY_UUID}`)) {
+        return { ok: true, json: async () => ({ gmr_id: COMPANY_UUID, company_name: 'Listed Co', country: 'DEU' }) }
+      }
+      return { ok: false, status: 404, text: async () => 'not found', json: async () => ({}) }
+    }))
+    mount(TickerFinancials, {
+      props: { symbol: COMPANY_UUID, view: 'profile', kind: 'company' },
+      global: { stubs: { ContractsPanel: true, CohesionGrantsPanel: true, PocketButton: true, WikidataPanel: true } },
+    })
+    await flushPromises()
+    const urls = globalThis.fetch.mock.calls.map(([u]) => String(u))
+    expect(urls.filter((u) => u.includes(`/api/companies/${COMPANY_UUID}`) && !u.includes('/contracts'))).toHaveLength(1)
   })
 })
