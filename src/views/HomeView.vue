@@ -12,6 +12,7 @@ import { useRouter, useRoute } from 'vue-router'
 import TickerFinancials from '../components/TickerFinancials.vue'
 import DataViewSelector from '../components/DataViewSelector.vue'
 import { fetchFundamentals } from '../api/gmr.js'
+import { discussionCounts } from '../api/discussions.js'
 import { useAnalytics } from '../composables/useAnalytics.js'
 
 const route = useRoute()
@@ -153,7 +154,29 @@ watch(entityKind, (kind) => {
 //   2. For companies whose probe returned no data, keep the group
 //      visible but grey it out with a tooltip — different signal
 //      ("nothing yet" vs "doesn't apply").
-const computedViewGroups = computed(() => VIEW_GROUPS.flatMap((g) => {
+// How many discussions the entity has, shown on its Discussions tab. Only
+// on the semantic URLs, whose id is the one discussions are keyed by; the
+// ticker route's id is a ticker.
+const discussionCount = ref(0)
+let _countId = 0
+watch([() => route.params.gmr_id || route.params.authority_id, kindFromRoute], async ([id, kind]) => {
+  const ask = ++_countId
+  discussionCount.value = 0
+  if (!id || !kind) return
+  try {
+    const r = await discussionCounts(kind, [id])
+    if (ask === _countId) discussionCount.value = r?.counts?.[id] || 0
+  } catch {
+    // A count is a nicety; the tab works without it.
+  }
+}, { immediate: true })
+
+const withCounts = (g) => (g.key !== 'overview' ? g : {
+  ...g,
+  views: g.views.map((v) => (v.key === 'discussions' ? { ...v, count: discussionCount.value } : v)),
+})
+
+const computedViewGroups = computed(() => VIEW_GROUPS.map(withCounts).flatMap((g) => {
   if (g.key === 'financials' && entityKind.value === 'authority') {
     return []
   }

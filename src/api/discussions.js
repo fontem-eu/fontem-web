@@ -79,6 +79,35 @@ export function decidePost(postId, decision, reason = '') {
   return request('POST', `/discussions/moderation/posts/${encodeURIComponent(postId)}`, { decision, reason })
 }
 
+export function toggleFollow(discussionId) {
+  return request('POST', `/discussions/${encodeURIComponent(discussionId)}/follow`)
+}
+
+export function followingDiscussions({ limit = 20, offset = 0 } = {}) {
+  return request('GET', `/discussions/following?${qs({ limit, offset })}`)
+}
+
+/** Add a photo to one of your posts. It waits for a moderator. */
+export function uploadPhoto(postId, file, caption = '') {
+  const form = new FormData()
+  form.append('file', file)
+  if (caption) form.append('caption', caption)
+  return request('POST', `/discussions/posts/${encodeURIComponent(postId)}/photos`, form)
+}
+
+export function removePhoto(photoId) {
+  return request('DELETE', `/discussions/photos/${encodeURIComponent(photoId)}`)
+}
+
+export function decidePhoto(photoId, decision, reason = '') {
+  return request('POST', `/discussions/moderation/photos/${encodeURIComponent(photoId)}`, { decision, reason })
+}
+
+/** What a post may carry (server MAX_PHOTOS_PER_POST, MAX_RASTER_BYTES). */
+export const MAX_PHOTOS = 5
+export const MAX_PHOTO_BYTES = 20 * 1024 * 1024
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
 /** Reasons a reader can give when reporting a post (server REPORT_REASONS). */
 export const REPORT_REASONS = [
   'insult', 'harassment', 'hate', 'spam', 'personal_data', 'misinformation', 'off_topic', 'other',

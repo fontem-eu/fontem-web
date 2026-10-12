@@ -6,11 +6,12 @@
  */
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { decidePost, entityPath, moderationQueue } from '../../api/discussions.js'
+import { decidePhoto, decidePost, entityPath, moderationQueue } from '../../api/discussions.js'
 
 const { t, locale } = useI18n()
 const items = ref([])
 const repeat = ref([])
+const photos = ref([])
 const state = ref('loading') // loading | done | denied | error
 const reasons = ref({})
 
@@ -19,10 +20,19 @@ async function load() {
     const r = await moderationQueue()
     items.value = r.items
     repeat.value = r.repeat_blockers
+    photos.value = r.photos || []
     state.value = 'done'
   } catch (err) {
     state.value = err?.status === 403 ? 'denied' : 'error'
   }
+}
+
+/** What a screen reader says for a waiting upload: its caption, if any. */
+const altText = (item) => item.photo.caption || t('discussions.upload_alt')
+
+async function decideOnPhoto(item, decision) {
+  await decidePhoto(item.photo.id, decision, reasons.value[item.photo.id] || '').catch(() => {})
+  await load()
 }
 
 async function decide(item, decision) {
@@ -60,6 +70,30 @@ onMounted(load)
         </ul>
       </section>
 
+      <section v-if="photos.length" class="dq-photos" data-testid="discussion-queue-photos">
+        <h3>{{ $t('discussions.queue_photos') }}</h3>
+        <article v-for="item in photos" :key="item.photo.id" class="dq-photo" data-testid="discussion-queue-photo">
+          <a :href="item.photo.url" target="_blank" rel="noopener noreferrer">
+            <img :src="item.photo.url" :alt="altText(item)" loading="lazy">
+          </a>
+          <div class="dq-photo__about">
+            <p class="dq-where">
+              <router-link :to="`/discussions/${item.discussion.id}`">{{ item.discussion.title }}</router-link>
+              · {{ item.post.author.name }}
+            </p>
+            <p v-if="item.photo.caption" class="dq-body">{{ item.photo.caption }}</p>
+            <div class="dq-actions">
+              <input
+                v-model="reasons[item.photo.id]" type="text" maxlength="500"
+                :placeholder="$t('discussions.decision_reason')" :aria-label="$t('discussions.decision_reason')"
+              >
+              <button type="button" data-testid="queue-photo-approve" @click="decideOnPhoto(item, 'approve')">{{ $t('discussions.photo_approve') }}</button>
+              <button type="button" data-testid="queue-photo-reject" @click="decideOnPhoto(item, 'reject')">{{ $t('discussions.photo_reject') }}</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <p v-if="!items.length" class="dq-note" data-testid="discussion-queue-empty">{{ $t('discussions.queue_empty') }}</p>
       <article v-for="item in items" :key="item.post.id" class="dq-item" data-testid="discussion-queue-item">
         <p class="dq-why">{{ why(item.post) }}</p>
@@ -93,6 +127,11 @@ v-model="reasons[item.post.id]" type="text" maxlength="500"
 
 <style scoped>
 .dq-note { color: var(--muted); }
+.dq-photos { margin-bottom: 1rem; }
+.dq-photos h3 { font-size: 0.85rem; margin: 0 0 0.4rem; }
+.dq-photo { display: flex; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.dq-photo img { width: 160px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+.dq-photo__about { flex: 1; min-width: 0; }
 .dq-repeat { margin-bottom: 1rem; padding: 0.6rem 0.8rem; border: 1px solid var(--negative); border-radius: 8px; }
 .dq-repeat h3 { font-size: 0.85rem; margin: 0 0 0.3rem; }
 .dq-repeat ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
