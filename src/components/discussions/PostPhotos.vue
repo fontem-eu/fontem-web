@@ -14,7 +14,7 @@ const emit = defineEmits(['changed'])
 const { t } = useI18n()
 
 async function remove(photo) {
-  if (typeof window !== 'undefined' && !window.confirm(t('discussions.photo_remove_confirm'))) return
+  if (typeof globalThis.confirm === 'function' && !globalThis.confirm(t('discussions.photo_remove_confirm'))) return
   await removePhoto(photo.id).catch(() => {})
   emit('changed')
 }
@@ -26,7 +26,7 @@ const statusLabel = (p) => (p.status === 'approved' ? '' : t(`discussions.photo_
   <ul v-if="props.photos.length" class="photos" data-testid="post-photos">
     <li v-for="p in props.photos" :key="p.id" class="photo" :class="`is-${p.status}`" :data-testid="`photo-${p.id}`">
       <a :href="p.url" target="_blank" rel="noopener noreferrer">
-        <img :src="p.url" :alt="p.caption || $t('discussions.photo_alt')" loading="lazy">
+        <img :src="p.url" :alt="p.caption || $t('discussions.upload_alt')" loading="lazy">
       </a>
       <span v-if="statusLabel(p)" class="photo__status" :data-testid="`photo-status-${p.id}`">{{ statusLabel(p) }}</span>
       <span v-if="p.caption" class="photo__caption">{{ p.caption }}</span>

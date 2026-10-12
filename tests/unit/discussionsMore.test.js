@@ -81,13 +81,27 @@ describe('postSegments', () => {
     expect(s).toEqual([
       { text: 'See ' },
       { href: '/contract/013031-2020', internal: true, label: '/contract/013031-2020' },
-      { text: ',' },
-      { text: ' and ' },
+      { text: ', and ' },
       { href: '/grant/Q7?x=1', internal: true, label: 'https://fontem.eu/grant/Q7?x=1' },
       { text: ' or ' },
       { href: 'https://example.org/a', internal: false, label: 'https://example.org/a' },
       { text: '.' },
     ])
+  })
+
+  it('takes brackets and quotes around a link as text', () => {
+    expect(postSegments('(see /grant/Q7)', hosts)).toEqual([
+      { text: '(see ' },
+      { href: '/grant/Q7', internal: true, label: '/grant/Q7' },
+      { text: ')' },
+    ])
+  })
+
+  it('stays linear on long input with no spaces', () => {
+    const long = `https://${'a'.repeat(50_000)}`
+    const started = Date.now()
+    postSegments(`${long}!`, hosts)
+    expect(Date.now() - started).toBeLessThan(500)
   })
 
   it('never makes a link of a path that is not one of ours, or of markup', () => {

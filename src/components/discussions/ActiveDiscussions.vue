@@ -30,7 +30,9 @@ onMounted(async () => {
       </router-link>
     </header>
     <ul class="active-disc__list">
-      <DiscussionItem v-for="d in items" :key="d.id" :discussion="d" show-entity />
+      <li v-for="d in items" :key="d.id">
+        <DiscussionItem :discussion="d" show-entity />
+      </li>
     </ul>
   </section>
 </template>
@@ -41,5 +43,5 @@ onMounted(async () => {
 .active-disc__head h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0; }
 .active-disc__all { font-size: 0.8rem; color: var(--accent); text-decoration: none; }
 .active-disc__list { list-style: none; margin: 0; padding: 0; }
-.active-disc__list :deep(.disc-item:last-child) { border-bottom: none; }
+.active-disc__list li:last-child :deep(.disc-item) { border-bottom: none; }
 </style>

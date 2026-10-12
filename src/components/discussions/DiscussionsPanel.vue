@@ -84,7 +84,9 @@ mode="start" :entity-type="entityType" :entity-id="entityId" autofocus
     <p v-else-if="empty" class="disc-panel__note" data-testid="discussions-empty">{{ $t('discussions.empty') }}</p>
 
     <ul v-if="items.length" class="disc-list">
-      <DiscussionItem v-for="d in items" :key="d.id" :discussion="d" />
+      <li v-for="d in items" :key="d.id">
+        <DiscussionItem :discussion="d" />
+      </li>
     </ul>
     <button v-if="hasMore" type="button" class="disc-panel__more" @click="load({ append: true })">
       {{ $t('discussions.show_more') }}

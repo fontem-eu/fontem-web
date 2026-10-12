@@ -31,7 +31,7 @@ const statusLabel = (s) => (s === 'published' ? '' : t(`discussions.status.${s}`
 </script>
 
 <template>
-  <li class="disc-item" :data-testid="`discussion-${props.discussion.id}`">
+  <div class="disc-item" :data-testid="`discussion-${props.discussion.id}`">
     <VoiceButton
       :discussion-id="props.discussion.id"
       :voices="props.discussion.voices"
@@ -63,13 +63,13 @@ const statusLabel = (s) => (s === 'published' ? '' : t(`discussions.status.${s}`
         {{ since(props.discussion.last_activity_at) }}
       </p>
     </div>
-  </li>
+  </div>
 </template>
 
 <style scoped>
 .disc-item {
   display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border); list-style: none;
+  border-bottom: 1px solid var(--border);
 }
 .disc-item__main { min-width: 0; flex: 1; }
 .disc-item__entity { display: block; font-size: 0.72rem; color: var(--muted); text-decoration: none; margin-bottom: 0.1rem; }

@@ -9,12 +9,18 @@
  * A link to this site (an absolute URL on one of our hosts, or a path such
  * as /contract/013031-2020) opens inside the app. Anything else opens in a
  * new tab, marked as user content and not endorsed (rel="ugc nofollow").
+ *
+ * Words are scanned one at a time rather than matched with one big pattern:
+ * a pattern able to find links in free text backtracks badly on long input,
+ * and anyone can post long input.
  */
 
-// http(s) URLs, and site paths that start a word: /contract/…, /grant/…
-const LINK = /(https?:\/\/[^\s<>"')\]]+)|(?<![\w/])(\/(?:contract|grant|company|authority|lobbyist|stories|discussions|viz|studio|search)\/[^\s<>"')\]]+)/g
-// Punctuation that ends a sentence rather than the link.
-const TRAILING = /[.,;:!?]+$/
+/** Site paths a post may cite. A path must start a word to count. */
+const SITE_PATHS = ['/contract/', '/grant/', '/company/', '/authority/', '/lobbyist/',
+  '/stories/', '/discussions/', '/viz/', '/studio/', '/search']
+const LEADING = '([{"\'«“'
+const TRAILING = '.,;:!?)]}"\'»”'
+const WEB = /^https?:\/\//i
 
 function siteHosts() {
   try {
@@ -24,6 +30,33 @@ function siteHosts() {
   }
 }
 
+/** A word split into leading punctuation, the core, trailing punctuation. */
+function trimPunctuation(word) {
+  let start = 0
+  let end = word.length
+  while (start < end && LEADING.includes(word[start])) start += 1
+  while (end > start && TRAILING.includes(word[end - 1])) end -= 1
+  return [word.slice(0, start), word.slice(start, end), word.slice(end)]
+}
+
+/** The link a word is, or null. */
+function linkOf(core, hosts) {
+  if (SITE_PATHS.some((p) => core.startsWith(p) && core.length > p.length)) {
+    return { href: core, internal: true, label: core }
+  }
+  if (!WEB.test(core)) return null
+  let url
+  try {
+    url = new URL(core)
+  } catch {
+    return null
+  }
+  if (hosts.has(url.host)) {
+    return { href: `${url.pathname}${url.search}${url.hash}`, internal: true, label: core }
+  }
+  return { href: core, internal: false, label: core }
+}
+
 /**
  * @param {string} text
  * @param {Set<string>} [hosts] hosts that count as this site
@@ -31,27 +64,22 @@ function siteHosts() {
  */
 export function postSegments(text, hosts = siteHosts()) {
   const out = []
-  let last = 0
-  for (const m of String(text || '').matchAll(LINK)) {
-    let raw = m[0]
-    const trail = raw.match(TRAILING)?.[0] || ''
-    if (trail) raw = raw.slice(0, -trail.length)
-    if (m.index > last) out.push({ text: text.slice(last, m.index) })
-    if (m[2]) {
-      out.push({ href: raw, internal: true, label: raw })
-    } else {
-      let url
-      try { url = new URL(raw) } catch { url = null }
-      if (url && hosts.has(url.host)) {
-        const path = `${url.pathname}${url.search}${url.hash}`
-        out.push({ href: path, internal: true, label: raw })
-      } else {
-        out.push({ href: raw, internal: false, label: raw })
-      }
-    }
-    if (trail) out.push({ text: trail })
-    last = m.index + m[0].length
+  const addText = (piece) => {
+    if (!piece) return
+    const last = out.at(-1)
+    if (last && 'text' in last) last.text += piece
+    else out.push({ text: piece })
   }
-  if (last < String(text || '').length) out.push({ text: text.slice(last) })
+  for (const word of String(text || '').split(/(\s+)/)) {
+    const [lead, core, trail] = trimPunctuation(word)
+    const link = core ? linkOf(core, hosts) : null
+    if (link) {
+      addText(lead)
+      out.push(link)
+      addText(trail)
+    } else {
+      addText(word)
+    }
+  }
   return out
 }

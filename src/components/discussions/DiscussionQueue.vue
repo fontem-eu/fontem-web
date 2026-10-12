@@ -71,7 +71,7 @@ onMounted(load)
         <h3>{{ $t('discussions.queue_photos') }}</h3>
         <article v-for="item in photos" :key="item.photo.id" class="dq-photo" data-testid="discussion-queue-photo">
           <a :href="item.photo.url" target="_blank" rel="noopener noreferrer">
-            <img :src="item.photo.url" :alt="item.photo.caption || $t('discussions.photo_alt')" loading="lazy">
+            <img :src="item.photo.url" :alt="item.photo.caption || $t('discussions.upload_alt')" loading="lazy">
           </a>
           <div class="dq-photo__about">
             <p class="dq-where">
