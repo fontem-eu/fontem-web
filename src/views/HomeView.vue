@@ -54,6 +54,7 @@ const VIEW_GROUPS = [
     views: [
       { key: 'profile', label: 'home.profile' },
       { key: 'graph', label: 'home.graph_explorer' },
+      { key: 'discussions', label: 'home.discussions' },
     ],
   },
   {

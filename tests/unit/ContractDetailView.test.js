@@ -347,7 +347,9 @@ describe('ContractDetailView — moving from one contract to another', () => {
     await router.push('/contract/n-2')
     await flushPromises()
 
-    expect(mockFetch).toHaveBeenLastCalledWith('/api/contracts/n-2')
+    // Not necessarily the last request: the page's discussions are asked
+    // for after the contract they belong to.
+    expect(mockFetch).toHaveBeenCalledWith('/api/contracts/n-2')
     expect(wrapper.text()).toContain('Second contract')
     expect(wrapper.text()).not.toContain('First contract')
   })

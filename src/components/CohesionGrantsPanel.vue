@@ -66,13 +66,21 @@ const hasGrants = computed(() => (data.value?.grant_count || 0) > 0)
         <tbody>
           <tr
             v-for="(g, i) in grants"
-            :key="i"
+            :key="g.disclosure_id || i"
             :data-testid="`cohesion-grant-${i}`"
           >
             <td
               class="cg-title"
               :title="g.title_original ? $t('title_translation.hint', { original: g.title_original }) : undefined"
-            >{{ g.title || '—' }}</td>
+            >
+              <router-link
+                v-if="g.disclosure_id"
+                :to="`/grant/${encodeURIComponent(g.disclosure_id)}`"
+                class="cg-link"
+                :data-testid="`cohesion-grant-link-${i}`"
+              >{{ g.title || '—' }}</router-link>
+              <template v-else>{{ g.title || '—' }}</template>
+            </td>
             <td><span class="cg-fund">{{ g.fund || '—' }}</span></td>
             <td>{{ g.programme || '—' }}</td>
             <td class="num">{{ g.eu_contribution ? fmtEur(g.eu_contribution) : '—' }}</td>
@@ -105,4 +113,6 @@ const hasGrants = computed(() => (data.value?.grant_count || 0) > 0)
   background: var(--chip-bg, #eef2ff); color: var(--chip-fg, #3730a3);
   font-size: .78rem; white-space: nowrap;
 }
+.cg-link { color: var(--accent); text-decoration: none; }
+.cg-link:hover { text-decoration: underline; }
 </style>

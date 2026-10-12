@@ -1,0 +1,116 @@
+/**
+ * Discussions — threads people start on a story, company, authority,
+ * lobbyist, contract or grant, and the posts inside them.
+ *
+ * Every new post comes back `pending`: the platform's own model reads it
+ * before anyone else can, usually within seconds. `waitForCheck` polls the
+ * post until that check has answered.
+ */
+import { request } from './community.js'
+
+/** The entity kinds a discussion can be about. */
+export const ENTITY_TYPES = ['story', 'company', 'authority', 'lobbyist', 'contract', 'grant']
+
+function qs(params) {
+  const p = new URLSearchParams()
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && v !== '') p.set(k, v)
+  }
+  return p.toString()
+}
+
+export function listDiscussions(entityType, entityId, { sort = 'voices', limit = 20, offset = 0 } = {}) {
+  return request('GET', `/discussions?${qs({ entity_type: entityType, entity_id: entityId, sort, limit, offset })}`)
+}
+
+export function recentDiscussions({ limit = 10, offset = 0 } = {}) {
+  return request('GET', `/discussions/recent?${qs({ limit, offset })}`)
+}
+
+export function discussionCounts(entityType, ids) {
+  return request('GET', `/discussions/counts?${qs({ entity_type: entityType, ids: ids.join(',') })}`)
+}
+
+export function getDiscussion(id) {
+  return request('GET', `/discussions/${encodeURIComponent(id)}`)
+}
+
+export function getPost(id) {
+  return request('GET', `/discussions/posts/${encodeURIComponent(id)}`)
+}
+
+export function postingStatus() {
+  return request('GET', '/discussions/posting-status')
+}
+
+export function startDiscussion({ entityType, entityId, title, body }) {
+  return request('POST', '/discussions', {
+    entity_type: entityType, entity_id: entityId, title, body,
+  })
+}
+
+export function addPost(discussionId, body, replyTo = null) {
+  const payload = { body }
+  if (replyTo) payload.reply_to = replyTo
+  return request('POST', `/discussions/${encodeURIComponent(discussionId)}/posts`, payload)
+}
+
+export function toggleVoice(discussionId) {
+  return request('POST', `/discussions/${encodeURIComponent(discussionId)}/voice`)
+}
+
+export function removePost(postId) {
+  return request('DELETE', `/discussions/posts/${encodeURIComponent(postId)}`)
+}
+
+export function reportPost(postId, reason, details = '') {
+  return request('POST', `/discussions/posts/${encodeURIComponent(postId)}/report`, { reason, details })
+}
+
+export function appealPost(postId, note) {
+  return request('POST', `/discussions/posts/${encodeURIComponent(postId)}/appeal`, { note })
+}
+
+export function moderationQueue(limit = 50) {
+  return request('GET', `/discussions/moderation/queue?${qs({ limit })}`)
+}
+
+export function decidePost(postId, decision, reason = '') {
+  return request('POST', `/discussions/moderation/posts/${encodeURIComponent(postId)}`, { decision, reason })
+}
+
+/** Reasons a reader can give when reporting a post (server REPORT_REASONS). */
+export const REPORT_REASONS = [
+  'insult', 'harassment', 'hate', 'spam', 'personal_data', 'misinformation', 'off_topic', 'other',
+]
+
+/**
+ * Poll a pending post until its check has answered. Resolves with the post
+ * as it now stands — published, held, blocked — or, if the check is still
+ * running after `timeoutMs`, with the post still pending: the caller says
+ * "it will appear once checked" rather than waiting forever.
+ */
+export async function waitForCheck(postId, { intervalMs = 1500, timeoutMs = 45000, sleep } = {}) {
+  const pause = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)))
+  const deadline = Date.now() + timeoutMs
+  let post = await getPost(postId)
+  while (post?.status === 'pending' && Date.now() < deadline) {
+    await pause(intervalMs)
+    post = await getPost(postId)
+  }
+  return post
+}
+
+/** Where a discussion's subject lives in the app. */
+export function entityPath(entityType, entityId) {
+  const id = encodeURIComponent(entityId)
+  switch (entityType) {
+    case 'story': return `/stories/${id}`
+    case 'company': return `/company/${id}/discussions`
+    case 'authority': return `/authority/${id}/discussions`
+    case 'lobbyist': return `/lobbyist/${id}`
+    case 'contract': return `/contract/${id}`
+    case 'grant': return `/grant/${id}`
+    default: return '/'
+  }
+}

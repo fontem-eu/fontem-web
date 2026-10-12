@@ -99,10 +99,10 @@ function cardLink(r) {
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
   if (r.type === 'contract') return { to: `/contract/${encodeURIComponent(r.id)}` }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
-  // a cohesion project links to the company that received the money
-  if (r.type === 'cohesion' && r.meta?.company_gmr_id) {
-    return { to: `/company/${encodeURIComponent(r.meta.company_gmr_id)}` }
-  }
+  // A cohesion project opens on its own grant page, which names who received
+  // the money. It used to link to that company, so a grant whose
+  // beneficiary was unnamed (a fifth of them) had nowhere to go at all.
+  if (r.type === 'cohesion') return { to: `/grant/${encodeURIComponent(r.id)}` }
   // legislation → the act's authentic text on EUR-Lex (mirror provenance)
   if (r.type === 'legislation' && r.meta?.eurlex_url) {
     return { href: r.meta.eurlex_url, external: true }

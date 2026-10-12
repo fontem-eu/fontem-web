@@ -210,6 +210,13 @@
       "description": "Dargle is open source: the GitHub organisation and a walkthrough video of how the platform is built."
     },
     {
+      "path": "/discussions/:id",
+      "params": [
+        "id"
+      ],
+      "description": "One discussion people started on a story, company, authority, lobbyist, contract or grant, with its comments and voices."
+    },
+    {
       "path": "/dossiers/:id",
       "params": [
         "id"
@@ -230,6 +237,13 @@
     {
       "path": "/geo",
       "redirects_to": "/studio"
+    },
+    {
+      "path": "/grant/:id",
+      "params": [
+        "id"
+      ],
+      "description": "One EU cohesion grant: what it funds, the EU contribution and total budget, the fund and programme, who received it, and its discussions."
     },
     {
       "path": "/help",

@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getLobbyist } from '../api/lobbyists.js'
 import WikidataPanel from '../components/WikidataPanel.vue'
+import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 import { useLang } from '../composables/useLang.js'
 import { fmtMoney } from '../utils/format.js'
 
@@ -202,6 +203,8 @@ const facts = computed(() => {
           data-testid="lobbyist-register"
         >{{ $t('lobbyist.register_entry') }}</a>
       </p>
+
+      <DiscussionsPanel entity-type="lobbyist" :entity-id="lobbyist.disclosure_id" />
     </template>
   </main>
 </template>
