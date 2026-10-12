@@ -195,13 +195,13 @@ onMounted(loadStatus)
       </div>
     </template>
 
-    <p v-else-if="phase === 'checking'" class="composer__checking" role="status" data-testid="composer-checking">
+    <output v-else-if="phase === 'checking'" class="composer__checking" data-testid="composer-checking">
       <span class="composer__spinner" aria-hidden="true" />
       {{ $t('discussions.checking') }}
-    </p>
+    </output>
 
     <div
-v-else class="composer__outcome" :class="`composer__outcome--${phase}`" role="status"
+v-else class="composer__outcome" :class="`composer__outcome--${phase}`" aria-live="polite"
       :data-testid="`composer-${phase}`">
       <p v-if="phase === 'published'">{{ $t('discussions.outcome_published') }}</p>
       <p v-else-if="phase === 'held'">{{ $t('discussions.outcome_held') }}</p>
