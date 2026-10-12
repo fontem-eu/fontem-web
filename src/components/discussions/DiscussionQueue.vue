@@ -27,6 +27,9 @@ async function load() {
   }
 }
 
+/** What a screen reader says for a waiting upload: its caption, if any. */
+const altText = (item) => item.photo.caption || t('discussions.upload_alt')
+
 async function decideOnPhoto(item, decision) {
   await decidePhoto(item.photo.id, decision, reasons.value[item.photo.id] || '').catch(() => {})
   await load()
@@ -71,7 +74,7 @@ onMounted(load)
         <h3>{{ $t('discussions.queue_photos') }}</h3>
         <article v-for="item in photos" :key="item.photo.id" class="dq-photo" data-testid="discussion-queue-photo">
           <a :href="item.photo.url" target="_blank" rel="noopener noreferrer">
-            <img :src="item.photo.url" :alt="item.photo.caption || $t('discussions.upload_alt')" loading="lazy">
+            <img :src="item.photo.url" :alt="altText(item)" loading="lazy">
           </a>
           <div class="dq-photo__about">
             <p class="dq-where">
