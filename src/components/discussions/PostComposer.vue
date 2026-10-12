@@ -13,7 +13,8 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { isAuthed } from '../../api/session.js'
 import {
-  addPost, appealPost, postingStatus, startDiscussion, waitForCheck,
+  MAX_PHOTOS, MAX_PHOTO_BYTES, PHOTO_TYPES,
+  addPost, appealPost, postingStatus, startDiscussion, uploadPhoto, waitForCheck,
 } from '../../api/discussions.js'
 
 const props = defineProps({
@@ -27,6 +28,8 @@ const props = defineProps({
   // Polling knobs, for tests.
   pollMs: { type: Number, default: 1500 },
   pollTimeoutMs: { type: Number, default: 45000 },
+  // Photos go on posts that show works, sites, documents; off for replies.
+  photosAllowed: { type: Boolean, default: true },
 })
 const emit = defineEmits(['posted', 'cancel'])
 const { t, locale } = useI18n()
@@ -43,6 +46,54 @@ const outcome = ref(null)
 const error = ref('')
 const status = ref(null)
 const appeal = ref({ open: false, note: '', sent: false, error: '' })
+// Chosen photos: { file, url } with a local preview URL. Uploaded once the
+// post exists; each then waits for a moderator.
+const photos = ref([])
+const photoError = ref('')
+const photosSent = ref({ sent: 0, failed: 0 })
+
+function pickPhotos(event) {
+  photoError.value = ''
+  for (const file of Array.from(event.target.files || [])) {
+    if (photos.value.length >= MAX_PHOTOS) {
+      photoError.value = t('discussions.photos_too_many', { n: MAX_PHOTOS })
+      break
+    }
+    if (!PHOTO_TYPES.includes(file.type)) {
+      photoError.value = t('discussions.photos_wrong_type')
+      continue
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      photoError.value = t('discussions.photos_too_big')
+      continue
+    }
+    photos.value.push({ file, url: URL.createObjectURL(file) })
+  }
+  event.target.value = ''
+}
+
+function dropPhoto(i) {
+  URL.revokeObjectURL(photos.value[i].url)
+  photos.value.splice(i, 1)
+}
+
+function clearPhotos() {
+  for (const p of photos.value) URL.revokeObjectURL(p.url)
+  photos.value = []
+}
+
+async function sendPhotos(postId) {
+  const tally = { sent: 0, failed: 0 }
+  for (const p of photos.value) {
+    try {
+      await uploadPhoto(postId, p.file)
+      tally.sent += 1
+    } catch {
+      tally.failed += 1
+    }
+  }
+  photosSent.value = tally
+}
 
 const signedIn = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)
 const loginHref = computed(() => `/login?next=${encodeURIComponent(route?.fullPath || '/')}`)
@@ -117,6 +168,7 @@ async function send() {
     return
   }
   phase.value = 'checking'
+  if (photos.value.length) await sendPhotos(post.id)
   let checked = post
   try {
     checked = await waitForCheck(post.id, { intervalMs: props.pollMs, timeoutMs: props.pollTimeoutMs })
@@ -129,6 +181,7 @@ async function send() {
   if (phase.value !== 'blocked') {
     title.value = ''
     body.value = ''
+    clearPhotos()
   }
   if (phase.value === 'blocked') loadStatus()
   emit('posted', outcome.value)
@@ -148,6 +201,7 @@ async function sendAppeal() {
 function again() {
   phase.value = 'idle'
   outcome.value = null
+  photosSent.value = { sent: 0, failed: 0 }
   appeal.value = { open: false, note: '', sent: false, error: '' }
 }
 
@@ -182,6 +236,20 @@ onMounted(loadStatus)
         :autofocus="autofocus"
         data-testid="composer-body"
       />
+      <div v-if="photosAllowed" class="composer__photos">
+        <ul v-if="photos.length" class="composer__thumbs" data-testid="composer-thumbs">
+          <li v-for="(p, i) in photos" :key="p.url">
+            <img :src="p.url" alt="">
+            <button type="button" :aria-label="$t('discussions.remove')" @click="dropPhoto(i)">×</button>
+          </li>
+        </ul>
+        <label v-if="photos.length < MAX_PHOTOS" class="composer__add-photo">
+          <input type="file" :accept="PHOTO_TYPES.join(',')" multiple data-testid="composer-photos" @change="pickPhotos">
+          {{ $t('discussions.photos_add') }}
+        </label>
+        <p v-if="photoError" class="composer__error" data-testid="composer-photo-error">{{ photoError }}</p>
+        <p v-if="photos.length" class="composer__rules">{{ $t('discussions.photo_rules') }}</p>
+      </div>
       <p class="composer__rules">{{ $t('discussions.rules') }}</p>
       <p v-if="error" class="composer__error" role="alert" data-testid="composer-error">{{ error }}</p>
       <div class="composer__actions">
@@ -206,6 +274,12 @@ v-else class="composer__outcome" :class="`composer__outcome--${phase}`" aria-liv
       <p v-if="phase === 'published'">{{ $t('discussions.outcome_published') }}</p>
       <p v-else-if="phase === 'held'">{{ $t('discussions.outcome_held') }}</p>
       <p v-else-if="phase === 'slow'">{{ $t('discussions.outcome_slow') }}</p>
+      <p v-if="photosSent.sent" data-testid="composer-photos-waiting">
+        {{ $t('discussions.photos_waiting', { n: photosSent.sent }, photosSent.sent) }}
+      </p>
+      <p v-if="photosSent.failed" class="composer__error">
+        {{ $t('discussions.photos_failed', { n: photosSent.failed }, photosSent.failed) }}
+      </p>
       <template v-else-if="phase === 'blocked'">
         <p>{{ $t('discussions.outcome_blocked') }}</p>
         <p v-if="outcome?.moderation?.reason" class="composer__reason" data-testid="composer-reason">
@@ -253,6 +327,17 @@ type="button" class="composer__send" :disabled="!appeal.note.trim()"
 .composer__title { font-weight: 600; }
 .composer__body { resize: vertical; min-height: 4rem; }
 .composer__rules { font-size: 0.75rem; color: var(--muted); margin: 0; }
+.composer__photos { display: flex; flex-direction: column; gap: 0.35rem; }
+.composer__thumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.composer__thumbs li { position: relative; }
+.composer__thumbs img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); display: block; }
+.composer__thumbs button {
+  position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  font-size: 0.7rem; line-height: 1; padding: 0;
+}
+.composer__add-photo { font-size: 0.8rem; color: var(--accent); cursor: pointer; align-self: flex-start; }
+.composer__add-photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .composer__actions { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-end; }
 .composer__count { font-size: 0.7rem; color: var(--muted); margin-right: auto; }
 .composer__send {

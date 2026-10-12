@@ -8,10 +8,9 @@
  * signed-in reader start one.
  */
 import { computed, onMounted, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { listDiscussions } from '../../api/discussions.js'
 import PostComposer from './PostComposer.vue'
-import VoiceButton from './VoiceButton.vue'
+import DiscussionItem from './DiscussionItem.vue'
 
 const props = defineProps({
   entityType: { type: String, required: true },
@@ -19,7 +18,6 @@ const props = defineProps({
   // Story pages show a shorter list under the article.
   pageSize: { type: Number, default: 20 },
 })
-const { t, locale } = useI18n()
 
 const items = ref([])
 const hasMore = ref(false)
@@ -47,19 +45,6 @@ function onPosted() {
   load()
 }
 
-function since(iso) {
-  if (!iso) return ''
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
-  const rtf = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' })
-  if (Math.abs(minutes) < 60) return rtf.format(-minutes, 'minute')
-  const hours = Math.round(minutes / 60)
-  if (hours < 24) return rtf.format(-hours, 'hour')
-  const days = Math.round(hours / 24)
-  if (days < 30) return rtf.format(-days, 'day')
-  return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(iso))
-}
-
-const statusLabel = (s) => (s === 'published' ? '' : t(`discussions.status.${s}`))
 const empty = computed(() => state.value === 'done' && items.value.length === 0)
 
 watch(() => [props.entityType, props.entityId], () => load())
@@ -99,24 +84,7 @@ mode="start" :entity-type="entityType" :entity-id="entityId" autofocus
     <p v-else-if="empty" class="disc-panel__note" data-testid="discussions-empty">{{ $t('discussions.empty') }}</p>
 
     <ul v-if="items.length" class="disc-list">
-      <li v-for="d in items" :key="d.id" class="disc-item" :data-testid="`discussion-${d.id}`">
-        <VoiceButton
-:discussion-id="d.id" :voices="d.voices" :voiced="d.voiced"
-          :can-voice="!d.mine && d.status === 'published'" compact />
-        <div class="disc-item__main">
-          <router-link :to="`/discussions/${d.id}`" class="disc-item__title" data-testid="discussion-link">
-            {{ d.title }}
-          </router-link>
-          <span v-if="statusLabel(d.status)" class="disc-item__status" :class="`is-${d.status}`">
-            {{ statusLabel(d.status) }}
-          </span>
-          <p class="disc-item__excerpt">{{ d.excerpt }}</p>
-          <p class="disc-item__meta">
-            {{ d.author.name }} · {{ $t('discussions.comments', { n: d.comments }, d.comments) }} ·
-            {{ since(d.last_activity_at) }}
-          </p>
-        </div>
-      </li>
+      <DiscussionItem v-for="d in items" :key="d.id" :discussion="d" />
     </ul>
     <button v-if="hasMore" type="button" class="disc-panel__more" @click="load({ append: true })">
       {{ $t('discussions.show_more') }}
@@ -155,21 +123,4 @@ mode="start" :entity-type="entityType" :entity-id="entityId" autofocus
 }
 .disc-panel__note { font-size: 0.85rem; color: var(--muted); }
 .disc-list { list-style: none; margin: 0; padding: 0; }
-.disc-item {
-  display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.disc-item__main { min-width: 0; flex: 1; }
-.disc-item__title { font-weight: 600; color: var(--text); text-decoration: none; }
-.disc-item__title:hover { color: var(--accent); }
-.disc-item__status {
-  margin-left: 0.4rem; font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: 999px;
-  border: 1px solid var(--border); color: var(--muted);
-}
-.disc-item__status.is-blocked { border-color: var(--negative); color: var(--negative); }
-.disc-item__excerpt {
-  margin: 0.2rem 0; font-size: 0.85rem; color: var(--text); overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.disc-item__meta { margin: 0; font-size: 0.75rem; color: var(--muted); }
 </style>

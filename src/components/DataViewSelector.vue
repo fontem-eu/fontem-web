@@ -80,7 +80,7 @@ const currentLabel = computed(() => {
           :aria-current="modelValue === v.key ? 'page' : undefined"
           @click="$emit('update:modelValue', v.key)"
         >
-          {{ $t(v.label) }}
+          {{ $t(v.label) }}<span v-if="v.count" class="dvs-count" :data-testid="`dvs-count-${v.key}`">{{ v.count }}</span>
           <span
             v-if="v.key === 'gmr-long'"
             class="dvs-info"
@@ -123,7 +123,7 @@ const currentLabel = computed(() => {
             :aria-disabled="g.disabled || undefined"
             @click="g.disabled ? null : ($emit('update:modelValue', v.key), mobileOpen = false)"
           >
-            {{ $t(v.label) }}
+            {{ $t(v.label) }}<span v-if="v.count" class="dvs-count">{{ v.count }}</span>
           </button>
         </template>
       </div>
@@ -197,4 +197,8 @@ const currentLabel = computed(() => {
 }
 .dvs-dropdown-item--disabled:hover { background: none; }
 .dvs-dropdown-group--disabled { opacity: 0.55; }
+.dvs-count {
+  margin-left: 0.35rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.7em;
+  border: 1px solid var(--border); color: var(--muted);
+}
 </style>

@@ -28,6 +28,7 @@ import UserProfileView from './views/UserProfileView.vue'
 import ContractDetailView from './views/ContractDetailView.vue'
 import LobbyistView from './views/LobbyistView.vue'
 import DiscussionView from './views/DiscussionView.vue'
+import DiscussionsIndexView from './views/DiscussionsIndexView.vue'
 import GrantView from './views/GrantView.vue'
 import EntityResolutionView from './views/EntityResolutionView.vue'
 import ValueReviewView from './views/ValueReviewView.vue'
@@ -253,6 +254,8 @@ const ROUTES = [
   // discussions needed somewhere to live.
   { path: '/grant/:id', component: GrantView },
 
+  // Discussions anywhere on the site, and the ones a reader follows.
+  { path: '/discussions', component: DiscussionsIndexView },
   // One discussion, on whichever entity it was started.
   { path: '/discussions/:id', component: DiscussionView },
   { path: '/c/:ticker', redirect: (to) => `/c/${to.params.ticker}/profile` },

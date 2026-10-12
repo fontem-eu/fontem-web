@@ -210,6 +210,10 @@
       "description": "Dargle is open source: the GitHub organisation and a walkthrough video of how the platform is built."
     },
     {
+      "path": "/discussions",
+      "description": "Discussions people started across the site, most recently active first; signed-in readers also see the ones they follow and what is new in them."
+    },
+    {
       "path": "/discussions/:id",
       "params": [
         "id"

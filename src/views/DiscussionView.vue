@@ -9,8 +9,11 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import {
   REPORT_REASONS, appealPost, decidePost, entityPath, getDiscussion, removePost, reportPost,
+  toggleFollow,
 } from '../api/discussions.js'
+import PostBody from '../components/discussions/PostBody.vue'
 import PostComposer from '../components/discussions/PostComposer.vue'
+import PostPhotos from '../components/discussions/PostPhotos.vue'
 import VoiceButton from '../components/discussions/VoiceButton.vue'
 
 const route = useRoute()
@@ -42,6 +45,16 @@ const topLevel = computed(() => (thread.value?.posts || []).filter(
   (p) => !p.is_opening && (!p.reply_to || !shownIds.value.has(p.reply_to))))
 const repliesTo = (id) => (thread.value?.posts || []).filter((p) => p.reply_to === id)
 const can = computed(() => thread.value?.can || {})
+const following = ref(false)
+watch(thread, (next) => { following.value = Boolean(next?.following) })
+
+async function follow() {
+  try {
+    following.value = (await toggleFollow(thread.value.id)).following
+  } catch {
+    // Leave the button as it was; the next load shows the truth.
+  }
+}
 const open = computed(() => thread.value?.status === 'published')
 const backTo = computed(() => thread.value && entityPath(thread.value.entity_type, thread.value.entity_id))
 
@@ -109,6 +122,16 @@ onMounted(load)
 :discussion-id="thread.id" :voices="thread.voices" :voiced="thread.voiced"
           :can-voice="can.voice && open" />
         <h1 data-testid="discussion-title">{{ thread.title }}</h1>
+        <button
+          v-if="can.post && open"
+          type="button"
+          class="disc-view__follow"
+          :aria-pressed="following"
+          data-testid="discussion-follow"
+          @click="follow"
+        >
+          {{ following ? $t('discussions.following') : $t('discussions.follow') }}
+        </button>
       </header>
 
       <template v-for="post in [opening, ...topLevel].filter(Boolean)" :key="post.id">
@@ -121,7 +144,8 @@ class="post" :class="{ 'post--opening': post.is_opening, [`is-${post.status}`]: 
               {{ $t(`discussions.status.${post.status}`) }}
             </span>
           </p>
-          <p class="post__body">{{ post.body }}</p>
+          <PostBody :text="post.body" />
+          <PostPhotos :photos="post.photos || []" :can-remove="post.mine || can.moderate" @changed="load" />
 
           <div v-if="post.moderation" class="post__moderation" data-testid="post-moderation">
             <p>
@@ -198,7 +222,7 @@ v-model="reporting.details" type="text" maxlength="1000"
 
           <div v-if="replying === post.id" class="post__reply">
             <PostComposer
-:discussion-id="thread.id" :reply-to="post.id" autofocus
+:discussion-id="thread.id" :reply-to="post.id" autofocus :photos-allowed="false"
               @posted="onPosted" @cancel="replying = null" />
           </div>
 
@@ -212,7 +236,8 @@ v-for="reply in repliesTo(post.id)" :key="reply.id" class="post post--reply"
                   {{ $t(`discussions.status.${reply.status}`) }}
                 </span>
               </p>
-              <p class="post__body">{{ reply.body }}</p>
+              <PostBody :text="reply.body" />
+              <PostPhotos :photos="reply.photos || []" :can-remove="reply.mine || can.moderate" @changed="load" />
               <p v-if="reply.moderation?.reason" class="post__moderation"><em>“{{ reply.moderation.reason }}”</em></p>
               <div class="post__actions">
                 <button v-if="reply.mine || can.moderate" type="button" class="post__action" @click="remove(reply)">
@@ -257,7 +282,11 @@ v-if="can.moderate && reply.status !== 'published'" type="button" class="post__a
   margin-left: 0.4rem; padding: 0.05rem 0.4rem; border: 1px solid var(--border); border-radius: 999px;
 }
 .is-blocked > .post__meta .post__status { border-color: var(--negative); color: var(--negative); }
-.post__body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.92rem; }
+.disc-view__follow {
+  margin-left: auto; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
+  background: none; color: var(--muted); font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+}
+.disc-view__follow[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .post__moderation { font-size: 0.8rem; margin: 0.4rem 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--negative); }
 .post__moderation p { margin: 0 0 0.25rem; }
 .post__review { font-size: 0.75rem; color: var(--muted); margin: 0.3rem 0; }

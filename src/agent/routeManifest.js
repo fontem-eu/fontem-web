@@ -42,6 +42,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/': 'The feed: published data stories and briefing findings, interleaved. Add ?show=stories or ?show=briefings for one kind, or ?briefing=<slug> for a single briefing.',
   '/lobbyist/:disclosureId': 'One EU Transparency Register entry: who they are, what they declare spending on lobbying, and which organisation filed it.',
   '/grant/:id': 'One EU cohesion grant: what it funds, the EU contribution and total budget, the fund and programme, who received it, and its discussions.',
+  '/discussions': 'Discussions people started across the site, most recently active first; signed-in readers also see the ones they follow and what is new in them.',
   '/discussions/:id': 'One discussion people started on a story, company, authority, lobbyist, contract or grant, with its comments and voices.',
   '/about': 'What Dargle is, how it works, and how to get started.',
   '/help': 'Help and FAQ, including how to connect your own AI assistant to Dargle.',
