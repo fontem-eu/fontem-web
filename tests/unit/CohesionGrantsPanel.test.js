@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { makeTestI18n } from './helpers/i18n.js'
+import { createRouter, createMemoryHistory } from 'vue-router'
 import CohesionGrantsPanel from '../../src/components/CohesionGrantsPanel.vue'
 
 const mockFetch = vi.fn()
@@ -46,5 +47,22 @@ describe('CohesionGrantsPanel', () => {
     const wrapper = mountPanel()
     await flushPromises()
     expect(wrapper.find('[data-testid="cohesion-grants-panel"]').exists()).toBe(false)
+  })
+
+  it("links each grant to its own page", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        gmr_id: 'g1', grant_count: 1, total_eu_contribution: 1,
+        grants: [{ disclosure_id: 'Q7447902', title: 'Air quality', eu_contribution: 1 }],
+      }),
+    })
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { template: '<div/>' } }] })
+    const wrapper = mount(CohesionGrantsPanel, {
+      props: { gmrId: 'g1' },
+      global: { plugins: [makeTestI18n(), router] },
+    })
+    await flushPromises()
+    expect(wrapper.find('[data-testid="cohesion-grant-link-0"]').attributes('href')).toBe('/grant/Q7447902')
   })
 })

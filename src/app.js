@@ -27,6 +27,8 @@ import PetitionDetailView from './views/PetitionDetailView.vue'
 import UserProfileView from './views/UserProfileView.vue'
 import ContractDetailView from './views/ContractDetailView.vue'
 import LobbyistView from './views/LobbyistView.vue'
+import DiscussionView from './views/DiscussionView.vue'
+import GrantView from './views/GrantView.vue'
 import EntityResolutionView from './views/EntityResolutionView.vue'
 import ValueReviewView from './views/ValueReviewView.vue'
 import AdminView from './views/AdminView.vue'
@@ -245,6 +247,14 @@ const ROUTES = [
   // carry (they have no gmr_id). Only ~1 in 5 registrants resolves to
   // a company, so this is the destination for the other four.
   { path: '/lobbyist/:disclosureId', component: LobbyistView },
+
+  // An EU cohesion grant (a Kohesio project), keyed on its disclosure_id —
+  // the project's Kohesio id. Grants had no page of their own before
+  // discussions needed somewhere to live.
+  { path: '/grant/:id', component: GrantView },
+
+  // One discussion, on whichever entity it was started.
+  { path: '/discussions/:id', component: DiscussionView },
   { path: '/c/:ticker', redirect: (to) => `/c/${to.params.ticker}/profile` },
   { path: '/c/:ticker/:view', component: HomeView },
 

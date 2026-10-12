@@ -102,7 +102,7 @@ describe('SearchView', () => {
     expect(w.findAll('.result-card--link').length).toBeGreaterThanOrEqual(3)
   })
 
-  it('links authorities to their entity page and cohesion to the beneficiary company', async () => {
+  it('links authorities to their entity page and cohesion to the grant page', async () => {
     searchGraph.mockResolvedValue({
       results: [
         { type: 'authority', id: 'auth-9', title: 'Ministério das Finanças', subtitle: '', context: '', country: 'PRT', date: null, score: 0, meta: {} },
@@ -118,7 +118,9 @@ describe('SearchView', () => {
     // does — profile, procurement, graph. It used to be the ticker-shaped
     // URL; both work, this one is the canonical one the sitemap uses.
     expect(links.some((h) => h.includes('/authority/auth-9'))).toBe(true)
-    expect(links.some((h) => h.includes('/company/gmr-benef-1'))).toBe(true)
+    // A grant opens on its own page, which names the beneficiary — also for
+    // the fifth of grants whose beneficiary is unnamed and has no company.
+    expect(links.some((h) => h.includes('/grant/proj-1'))).toBe(true)
   })
 
   it('opens a lobbyist card on the lobbyist\'s page, where its goals are in the reader\'s language', async () => {

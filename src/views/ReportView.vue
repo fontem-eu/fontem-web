@@ -17,6 +17,7 @@ import { EntityMention } from '../extensions/EntityMention.js'
 import WidgetRenderer from '../widgets/WidgetRenderer.vue'
 import ChapterRail from '../components/ChapterRail.vue'
 import FlowerButton from '../components/FlowerButton.vue'
+import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 import TranslationBar from '../components/TranslationBar.vue'
 import EntitySidePanel from '../components/EntitySidePanel.vue'
 import AuthorCard from '../components/AuthorCard.vue'
@@ -419,6 +420,13 @@ function parseSectionContent(content) {
           >
             <FlowerButton :report-id="reportId" />
           </div>
+
+          <DiscussionsPanel
+            v-if="reportId && (report.visibility === 'public_open' || report.visibility === 'public_auth')"
+            entity-type="story"
+            :entity-id="reportId"
+            :page-size="10"
+          />
 
           <AuthorCard
             v-if="author && author.name && report.created_by"

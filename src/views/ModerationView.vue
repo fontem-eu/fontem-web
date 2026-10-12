@@ -2,8 +2,9 @@
 import { getAccessToken } from '../api/session.js'
 import { ref, onMounted } from 'vue'
 import { getModerationLog } from '../api/community.js'
+import DiscussionQueue from '../components/discussions/DiscussionQueue.vue'
 
-const activeTab = ref('flagged')
+const activeTab = ref('discussions')
 const flaggedItems = ref([])
 const moderationLog = ref([])
 const loading = ref(true)
@@ -79,6 +80,12 @@ function formatDate(dateStr) {
     <nav class="mod-tabs" data-testid="moderation-tabs">
       <button
         class="mod-tab"
+        :class="{ active: activeTab === 'discussions' }"
+        data-testid="moderation-tab-discussions"
+        @click="activeTab = 'discussions'"
+      >{{ $t('discussions.queue_tab') }}</button>
+      <button
+        class="mod-tab"
         :class="{ active: activeTab === 'flagged' }"
         data-testid="moderation-tab-flagged"
         @click="activeTab = 'flagged'"
@@ -93,6 +100,8 @@ function formatDate(dateStr) {
 
     <p v-if="error" class="mod-error" data-testid="moderation-error">{{ error }}</p>
     <p v-if="loading" class="mod-loading">{{ $t('app.loading_2') }}</p>
+
+    <DiscussionQueue v-if="activeTab === 'discussions'" />
 
     <!-- Flagged Content -->
     <div v-if="activeTab === 'flagged' && !loading" data-testid="moderation-flagged">

@@ -8,6 +8,7 @@ import { fmtEur, fmtMoney } from '../utils/format.js'
 import { tedNoticeUrl } from '../utils/tedUrl.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
+import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 
 const route = useRoute()
 const { t, te } = useI18n()
@@ -340,6 +341,10 @@ v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
         {{ $t('contract_detail.view_original_notice_on_ted') }} &nearr;
       </a>
     </article>
+
+    <!-- Keyed by the contract's current notice, so every older notice of
+         the same contract opens the same discussions. -->
+    <DiscussionsPanel v-if="state === 'ready' && contract" entity-type="contract" :entity-id="contract.ted_notice_id || noticeId" />
   </main>
 </template>
 

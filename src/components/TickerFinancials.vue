@@ -13,6 +13,7 @@ import ContractsPanel from './ContractsPanel.vue'
 import ProfilePanel from './ProfilePanel.vue'
 import GraphExplorer from './GraphExplorer.vue'
 import EntityNutsMap from './EntityNutsMap.vue'
+import DiscussionsPanel from './discussions/DiscussionsPanel.vue'
 
 const props = defineProps({
   symbol: { type: String, required: true },
@@ -669,6 +670,18 @@ function isFundNegative(year, key) {
     <template v-else-if="state === 'done' && view === 'graph'">
       <div data-testid="graph-panel-wrap">
         <GraphExplorer :entity-id="companyGmrId || symbol" />
+      </div>
+    </template>
+
+    <!-- ── Discussions ─────────────────────────────────────── -->
+    <!-- Keyed by the entity's own id: a company's gmr_id, an authority's
+         authority_id — the id its page URL carries. -->
+    <template v-else-if="state === 'done' && view === 'discussions'">
+      <div data-testid="discussions-panel-wrap">
+        <DiscussionsPanel
+          :entity-type="(entityKind || kind) === 'authority' ? 'authority' : 'company'"
+          :entity-id="companyGmrId || symbol"
+        />
       </div>
     </template>
 
