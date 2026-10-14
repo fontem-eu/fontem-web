@@ -205,11 +205,17 @@ async function loadAll() {
     // Slice stats are pulled per-dataset (lazy) because the catalog
     // would otherwise carry tens of thousands of slice rows for
     // migration cubes — see /atlas/datasets/{code}/slice-stats.
+    //
+    // The embed draws one year of one slice, so it asks for exactly that:
+    // the whole dataset is tens of thousands of rows for a map of a few
+    // dozen regions.
     const [cat, resp, slices] = await Promise.all([
       fetchDatasets(),
       fetchSeries({
         dataset: dataset.value,
         nutsLevel: nutsLevel.value,
+        ...(dimFilter.value ? { dimensions: dimFilter.value } : {}),
+        ...(year.value != null ? { start: year.value, end: year.value } : {}),
       }),
       fetchSliceStats(dataset.value).catch(() => []),
     ])
