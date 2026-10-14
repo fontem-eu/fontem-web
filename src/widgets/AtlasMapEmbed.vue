@@ -217,7 +217,11 @@ async function loadAll() {
         ...(dimFilter.value ? { dimensions: dimFilter.value } : {}),
         ...(year.value != null ? { start: year.value, end: year.value } : {}),
       }),
-      fetchSliceStats(dataset.value).catch(() => []),
+      // Its own slice's stats only (or the richest at its level): a
+      // migration cube has tens of thousands.
+      fetchSliceStats(dataset.value, dimFilter.value
+        ? { dimensions: dimFilter.value }
+        : { nutsLevel: nutsLevel.value, limit: 500 }).catch(() => []),
     ])
     meta.value = cat.find((d) => d.code === dataset.value) || null
     observations.value = resp.data || []

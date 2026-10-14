@@ -306,6 +306,25 @@ describe('AtlasView — one slice at a time', () => {
     w.unmount()
   })
 
+  it('asks the sidecars for one level and one slice, never the whole cube', async () => {
+    // A migration cube is 46k slices and over a million availability rows.
+    globalThis.fetch = makeFetch({ datasets: [CRIME], series: ROBBERY, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('crim_off_cat')
+    await flushPromises()
+    const urls = globalThis.fetch.mock.calls.map(([u]) => new URL(String(u), 'http://x'))
+    const stats = urls.filter((u) => u.pathname.endsWith('/slice-stats'))
+    expect(stats).toHaveLength(1)
+    expect(stats[0].searchParams.get('nuts_level')).toBe('0')
+    expect(stats[0].searchParams.get('limit')).toBe('500')
+    const cover = urls.filter((u) => u.pathname.endsWith('/availability'))
+    expect(cover).toHaveLength(1)
+    expect(cover[0].searchParams.get('nuts_level')).toBe('0')
+    expect(JSON.parse(cover[0].searchParams.get('dimensions'))).toEqual({ iccs: 'ICCS0401', unit: 'NR' })
+    w.unmount()
+  })
+
   it('fetches the rows of another slice when it is picked', async () => {
     globalThis.fetch = makeFetch({ datasets: [CRIME], series: ROBBERY, sliceStats: SLICES })
     const w = await mountAtlas()

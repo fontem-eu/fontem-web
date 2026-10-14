@@ -54,13 +54,16 @@ const observations = ref([])          // raw rows from /stats/series
 const seriesLoading = ref(false)
 const seriesError = ref(null)
 
-// Slice-stats cache per dataset code. Fetched lazily on dataset
-// selection — see _refreshSliceStats. Map<code, SliceStats[]>.
+// Slice-stats cache per (dataset, level): the richest SLICE_LIMIT slices
+// the dataset has at that level. Fetched lazily — see _refreshSliceStats.
+// Map<"code|level", SliceStats[]>.
 const sliceStatsByDataset = ref(new Map())
+const SLICE_LIMIT = 500
 
-// Year-availability cache per dataset code. Fetched lazily on
-// dataset selection — see _refreshAvailability. Map<code,
-// YearAvailability[]>.
+// Year-availability cache per (dataset, level, slice): only the drawn
+// slice's coverage is fetched — a migration cube's full list is over a
+// million rows. Map<"code|level|slice", YearAvailability[]>; slice '*'
+// when there is no sidecar to pick a slice from.
 const availabilityByDataset = ref(new Map())
 
 // Hide-low-coverage toggles. Default ON — opt-out as requested.
@@ -219,13 +222,10 @@ const allowedLevels = computed(() => {
 // sidecars fall back to counting the rows of a full series, as before.
 const sliceOptions = computed(() => {
   const labels = selectedDataset.value?.dim_labels || {}
-  const stats = sliceStatsByDataset.value.get(selected.value) || []
+  const stats = sliceStatsByDataset.value.get(`${selected.value}|${level.value}`) || []
   let counted
   if (stats.length > 0) {
-    const atLevel = _slicesAtLevel(selected.value, level.value)
-    counted = stats
-      .map((st) => [JSON.stringify(st.dimensions || {}), st.observation_count || 0])
-      .filter(([key]) => !atLevel || atLevel.has(key))
+    counted = stats.map((st) => [JSON.stringify(st.dimensions || {}), st.observation_count || 0])
   } else {
     const counts = new Map()
     for (const o of observations.value) {
@@ -241,16 +241,6 @@ const sliceOptions = computed(() => {
   }))
 })
 
-// Slices the availability sidecar lists at one level, or null when it
-// lists none (missing sidecar: offer everything).
-function _slicesAtLevel(code, lvl) {
-  const rows = availabilityByDataset.value.get(code) || []
-  const keys = new Set()
-  for (const r of rows) {
-    if (r.nuts_level === lvl) keys.add(JSON.stringify(r.dimensions || {}))
-  }
-  return keys.size > 0 ? keys : null
-}
 
 // Years whose (level, slice) coverage is below the threshold —
 // derived from the availability sidecar for the active dataset
@@ -258,7 +248,9 @@ function _slicesAtLevel(code, lvl) {
 // or the toggle is off.
 const lowCoverageYears = computed(() => {
   if (!hideLowCoverageYears.value || !selected.value) return new Set()
-  const rows = availabilityByDataset.value.get(selected.value)
+  const base = `${selected.value}|${level.value}`
+  const rows = availabilityByDataset.value.get(`${base}|${sliceKey.value}`)
+    || availabilityByDataset.value.get(`${base}|*`)
   if (!rows || rows.length === 0) return new Set()
   const lvl = level.value
   const slice = sliceKey.value
@@ -295,7 +287,7 @@ const hiddenLowCoverageYearCount = computed(() => lowCoverageYears.value.size)
 // migration cubes can run to ~45k entries; we fetch one dataset
 // at a time on demand).
 const activeSliceStats = computed(() => findSliceStats(
-  sliceStatsByDataset.value.get(selected.value) || [],
+  sliceStatsByDataset.value.get(`${selected.value}|${level.value}`) || [],
   sliceKey.value,
 ))
 
@@ -498,17 +490,18 @@ async function _renderChoropleth() {
 }
 
 // ── Data fetching ────────────────────────────────────────────────────
-async function _refreshSliceStats(code) {
+async function _refreshSliceStats(code, lvl) {
   if (!code) return
+  const key = `${code}|${lvl}`
   // Cache hit — slice stats are immutable per (sync, dataset),
   // refetching wastes a round-trip and the legend would flicker.
-  if (sliceStatsByDataset.value.has(code)) return
+  if (sliceStatsByDataset.value.has(key)) return
   try {
-    const slices = await fetchSliceStats(code)
+    const slices = await fetchSliceStats(code, { nutsLevel: lvl, limit: SLICE_LIMIT })
     // Mutate via a fresh Map ref so Vue reactivity picks it up;
     // direct .set() on a non-shallow ref is ignored.
     const next = new Map(sliceStatsByDataset.value)
-    next.set(code, Array.isArray(slices) ? slices : [])
+    next.set(key, Array.isArray(slices) ? slices : [])
     sliceStatsByDataset.value = next
   } catch {
     // Don't fail the whole view — colorScale falls back to per-data
@@ -517,17 +510,20 @@ async function _refreshSliceStats(code) {
   }
 }
 
-async function _refreshAvailability(code) {
+async function _refreshAvailability(code, lvl, slice) {
   if (!code) return
-  // Same caching pattern as slice stats — availability is
-  // recomputed only at sync time so within a session the result
-  // is stable. Re-fetching would cause the year-filter set to
+  // One slice at one level ('*': every slice at the level, for clusters
+  // without slice stats). Same caching pattern as slice stats —
+  // availability is recomputed only at sync time so within a session the
+  // result is stable. Re-fetching would cause the year-filter set to
   // briefly flip empty and the slider to jump.
-  if (availabilityByDataset.value.has(code)) return
+  const key = `${code}|${lvl}|${slice}`
+  if (availabilityByDataset.value.has(key)) return
   try {
-    const rows = await fetchAvailability(code)
+    const dims = slice === '*' ? null : _sliceDims(slice)
+    const rows = await fetchAvailability(code, { nutsLevel: lvl, ...(dims ? { dimensions: dims } : {}) })
     const next = new Map(availabilityByDataset.value)
-    next.set(code, Array.isArray(rows) ? rows : [])
+    next.set(key, Array.isArray(rows) ? rows : [])
     availabilityByDataset.value = next
   } catch {
     // Sidecar may be missing on a pre-backfill cluster — toggles
@@ -562,23 +558,28 @@ async function _refreshSeries() {
   seriesLoading.value = true
   seriesError.value = null
   try {
-    // Slice stats feed the slice picker and the locked colour scale,
-    // availability the low-coverage filter. Both come first now: they
-    // say which slice to draw, and the map asks for that slice only.
-    await Promise.all([_refreshSliceStats(code), _refreshAvailability(code)])
+    // Slice stats feed the slice picker and the locked colour scale; they
+    // come first now, because they say which slice to draw and the map
+    // asks for that slice only. Its coverage (the low-coverage filter)
+    // comes beside its series.
+    const lvl = level.value
+    await _refreshSliceStats(code, lvl)
     if (token !== _seriesToken) return
     const keys = sliceOptions.value.map((o) => o.key)
-    const perSlice = (sliceStatsByDataset.value.get(code) || []).length > 0
+    const perSlice = (sliceStatsByDataset.value.get(`${code}|${lvl}`) || []).length > 0
     if (perSlice && (!sliceKey.value || !keys.includes(sliceKey.value)) && keys.length > 0) {
       sliceKey.value = keys[0]
     }
     const dims = perSlice ? _sliceDims(sliceKey.value) : null
     _inflightSlice = dims ? sliceKey.value : '*'
-    const resp = await fetchSeries({
-      dataset: code,
-      nutsLevel: level.value,
-      ...(dims ? { dimensions: dims } : {}),
-    })
+    const [resp] = await Promise.all([
+      fetchSeries({
+        dataset: code,
+        nutsLevel: lvl,
+        ...(dims ? { dimensions: dims } : {}),
+      }),
+      _refreshAvailability(code, lvl, dims ? sliceKey.value : '*'),
+    ])
     if (token !== _seriesToken) return
     observations.value = resp.data || []
     _loadedSlice = _inflightSlice

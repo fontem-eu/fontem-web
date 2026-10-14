@@ -76,9 +76,23 @@ export async function fetchDatasetDetail(code) {
  * (pre-backfill cluster or read-only role); callers should fall
  * back to per-data bounds.
  */
-export async function fetchSliceStats(code) {
+export async function fetchSliceStats(code, narrow) {
   if (!code) throw new Error('fetchSliceStats: code is required')
-  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/slice-stats`)
+  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/slice-stats${_narrow(narrow)}`)
+}
+
+/**
+ * Optional narrowing for the per-dataset sidecars: `nutsLevel`, one slice
+ * (`dimensions`) and, for slice stats, `limit`. Unnarrowed, a migration cube
+ * is 46k slices and over a million availability rows.
+ */
+function _narrow({ nutsLevel, dimensions, limit } = {}) {
+  const q = new URLSearchParams()
+  if (nutsLevel != null) q.set('nuts_level', String(nutsLevel))
+  if (dimensions) q.set('dimensions', JSON.stringify(dimensions))
+  if (limit != null) q.set('limit', String(limit))
+  const qs = q.toString()
+  return qs ? `?${qs}` : ''
 }
 
 /**
@@ -90,9 +104,9 @@ export async function fetchSliceStats(code) {
  *
  * Returns [] on pre-backfill clusters — toggles silently no-op.
  */
-export async function fetchAvailability(code) {
+export async function fetchAvailability(code, narrow) {
   if (!code) throw new Error('fetchAvailability: code is required')
-  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/availability`)
+  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/availability${_narrow(narrow)}`)
 }
 
 /**
