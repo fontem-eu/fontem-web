@@ -5,6 +5,7 @@
  */
 
 import { withLang } from './_lang.js'
+import { memoized } from './_memo.js'
 import { fetchRetrying } from './_retry.js'
 
 async function _json(url) {
@@ -16,12 +17,22 @@ async function _json(url) {
   return res.json()
 }
 
+// Boundaries are bundled files: they change only with a deploy. One fetch
+// per (level, language) per page load, however many maps and watchers ask.
+const _boundaries = memoized(_json, { ttlMs: 60 * 60 * 1000, max: 8 })
+
 /**
  * Fetch NUTS boundary GeoJSON for a level.
+ *
+ * Each caller gets its own copy: the maps write per-feature values into
+ * `properties` before painting, and two maps sharing one object would paint
+ * each other's numbers.
  */
 export async function fetchBoundaries(level = 0) {
-  return _json(`/api/geo/nuts-boundaries?level=${level}`)
+  return structuredClone(await _boundaries(withLang(`/api/geo/nuts-boundaries?level=${level}`)))
 }
+/** Forget the remembered boundaries (tests). */
+export const clearBoundariesCache = () => _boundaries.clear()
 
 /*
  * The NUTS region list and the name search live in `./nuts.js` now — they

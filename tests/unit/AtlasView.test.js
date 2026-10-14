@@ -101,8 +101,17 @@ const BOUNDARIES_L2 = {
 
 const originalFetch = globalThis.fetch
 
-function makeFetch({ datasets = DATASETS, series = SERIES_GDP } = {}) {
+function makeFetch({
+  datasets = DATASETS, series = SERIES_GDP, sliceStats = [], availability = [],
+} = {}) {
   return vi.fn().mockImplementation((url) => {
+    // The per-dataset sidecars live under /atlas/datasets too: match them first.
+    if (url.includes('/slice-stats')) {
+      return Promise.resolve({ ok: true, json: async () => sliceStats })
+    }
+    if (url.includes('/availability')) {
+      return Promise.resolve({ ok: true, json: async () => availability })
+    }
     if (url.includes('/atlas/datasets')) {
       return Promise.resolve({ ok: true, json: async () => datasets })
     }
@@ -255,6 +264,73 @@ describe('AtlasView — slice picker', () => {
     expect(slicePicker.exists()).toBe(true)
     const opts = slicePicker.findAll('option')
     expect(opts.length).toBe(3) // sex=T, sex=M, sex=F
+    w.unmount()
+  })
+})
+
+describe('AtlasView — one slice at a time', () => {
+  // Crime-like: country level only, three slices.
+  const CRIME = {
+    code: 'crim_off_cat', label: 'Recorded offences', theme: 'crime',
+    nuts_levels: [0], time_unit: 'year', enabled: true,
+    dim_labels: { iccs: { ICCS0101: 'Homicide', ICCS0401: 'Robbery', ICCS0501: 'Burglary' } },
+  }
+  const SLICES = [
+    { dimensions: { iccs: 'ICCS0401', unit: 'NR' }, observation_count: 900 },
+    { dimensions: { iccs: 'ICCS0101', unit: 'NR' }, observation_count: 800 },
+    { dimensions: { iccs: 'ICCS0501', unit: 'NR' }, observation_count: 700 },
+  ]
+  const ROBBERY = {
+    data: [
+      { geo_code: 'DE', year: 2021, value: 40, dimensions: { iccs: 'ICCS0401', unit: 'NR' } },
+      { geo_code: 'FR', year: 2021, value: 60, dimensions: { iccs: 'ICCS0401', unit: 'NR' } },
+    ],
+  }
+  const seriesCalls = () => globalThis.fetch.mock.calls
+    .map(([u]) => String(u)).filter((u) => u.includes('/atlas/series'))
+
+  it('asks for the first slice of the allowed level, once', async () => {
+    globalThis.fetch = makeFetch({ datasets: [CRIME], series: ROBBERY, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('crim_off_cat')
+    await flushPromises()
+    const calls = seriesCalls()
+    // No wasted request at the default level 2, and no duplicates.
+    expect(calls).toHaveLength(1)
+    const url = new URL(calls[0], 'http://x')
+    expect(url.searchParams.get('nuts_level')).toBe('0')
+    expect(JSON.parse(url.searchParams.get('dimensions'))).toEqual({ iccs: 'ICCS0401', unit: 'NR' })
+    // The picker lists every slice from the sidecar, not only the loaded one.
+    expect(w.find('[data-testid="atlas-slice"]').findAll('option')).toHaveLength(3)
+    w.unmount()
+  })
+
+  it('fetches the rows of another slice when it is picked', async () => {
+    globalThis.fetch = makeFetch({ datasets: [CRIME], series: ROBBERY, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('crim_off_cat')
+    await flushPromises()
+    const homicide = JSON.stringify({ iccs: 'ICCS0101', unit: 'NR' })
+    await w.find('[data-testid="atlas-slice"]').setValue(homicide)
+    await flushPromises()
+    const calls = seriesCalls()
+    expect(calls).toHaveLength(2)
+    const url = new URL(calls[1], 'http://x')
+    expect(JSON.parse(url.searchParams.get('dimensions'))).toEqual({ iccs: 'ICCS0101', unit: 'NR' })
+    w.unmount()
+  })
+
+  it('fetches boundaries once however often the map repaints', async () => {
+    globalThis.fetch = makeFetch({ datasets: [CRIME], series: ROBBERY, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('crim_off_cat')
+    await flushPromises()
+    const boundaryCalls = globalThis.fetch.mock.calls
+      .map(([u]) => String(u)).filter((u) => u.includes('/nuts-boundaries'))
+    expect(boundaryCalls).toHaveLength(1)
     w.unmount()
   })
 })
