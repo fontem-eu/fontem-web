@@ -1,6 +1,12 @@
 /**
  * Vitest setup — mock browser APIs not available in jsdom.
  */
+import { beforeEach } from 'vitest'
+import { clearAllMemos } from '../src/api/_memo.js'
+
+// The API layer remembers some answers (src/api/_memo.js); one test's stubbed
+// response must not answer the next test's request.
+beforeEach(() => clearAllMemos())
 
 // jsdom does not ship a `fetch`. Composables like useQuerySchema fire off a
 // request during component mount and chain `.then(...)` on the return value,

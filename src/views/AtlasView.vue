@@ -208,25 +208,49 @@ const allowedLevels = computed(() => {
   return [...d.nuts_levels].sort()
 })
 
-// All dim combos seen in the data, ranked by row count. Each option's
+// Every slice (dim combo) on offer, ranked by row count. Each option's
 // label resolves codes against the dataset's `dim_labels` so the picker
 // shows "Intentional homicide × Number" instead of "iccs=ICCS0101,
 // unit=NR".
+//
+// Read from the slice-stats sidecar, narrowed to the slices the
+// availability sidecar has at this level, so the map can ask for one
+// slice's rows instead of the whole dataset. Clusters without the
+// sidecars fall back to counting the rows of a full series, as before.
 const sliceOptions = computed(() => {
-  const counts = new Map()
-  for (const o of observations.value) {
-    const k = JSON.stringify(o.dimensions || {})
-    counts.set(k, (counts.get(k) || 0) + 1)
-  }
   const labels = selectedDataset.value?.dim_labels || {}
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([key, count]) => ({
-      key,
-      label: _formatSlice(key, labels),
-      count,
-    }))
+  const stats = sliceStatsByDataset.value.get(selected.value) || []
+  let counted
+  if (stats.length > 0) {
+    const atLevel = _slicesAtLevel(selected.value, level.value)
+    counted = stats
+      .map((st) => [JSON.stringify(st.dimensions || {}), st.observation_count || 0])
+      .filter(([key]) => !atLevel || atLevel.has(key))
+  } else {
+    const counts = new Map()
+    for (const o of observations.value) {
+      const k = JSON.stringify(o.dimensions || {})
+      counts.set(k, (counts.get(k) || 0) + 1)
+    }
+    counted = [...counts.entries()].sort((a, b) => b[1] - a[1])
+  }
+  return counted.map(([key, count]) => ({
+    key,
+    label: _formatSlice(key, labels),
+    count,
+  }))
 })
+
+// Slices the availability sidecar lists at one level, or null when it
+// lists none (missing sidecar: offer everything).
+function _slicesAtLevel(code, lvl) {
+  const rows = availabilityByDataset.value.get(code) || []
+  const keys = new Set()
+  for (const r of rows) {
+    if (r.nuts_level === lvl) keys.add(JSON.stringify(r.dimensions || {}))
+  }
+  return keys.size > 0 ? keys : null
+}
 
 // Years whose (level, slice) coverage is below the threshold —
 // derived from the availability sidecar for the active dataset
@@ -512,49 +536,105 @@ async function _refreshAvailability(code) {
   }
 }
 
+// Which slice the loaded observations hold: a slice key, '*' for a
+// whole-dataset series (no sidecar to choose from), null for none yet.
+let _loadedSlice = null
+// The slice a request is on its way for, so the slice watcher does not
+// ask for it a second time.
+let _inflightSlice = null
+// Bumped by every refresh; an answer that comes back after a newer
+// request started is dropped instead of painting the wrong data.
+let _seriesToken = 0
+
+function _sliceDims(key) {
+  try {
+    const dims = JSON.parse(key)
+    return dims && typeof dims === 'object' ? dims : null
+  } catch {
+    return null
+  }
+}
+
 async function _refreshSeries() {
-  if (!selected.value || level.value == null) return
+  if (!selected.value || level.value == null || datasetsLoading.value) return
+  const token = ++_seriesToken
+  const code = selected.value
   seriesLoading.value = true
   seriesError.value = null
   try {
-    // Series + slice stats + availability fetched in parallel.
-    // Series feeds observations, slice stats feeds the locked
-    // colour scale, availability feeds the low-coverage filter.
-    const [resp] = await Promise.all([
-      fetchSeries({
-        dataset: selected.value,
-        nutsLevel: level.value,
-      }),
-      _refreshSliceStats(selected.value),
-      _refreshAvailability(selected.value),
-    ])
+    // Slice stats feed the slice picker and the locked colour scale,
+    // availability the low-coverage filter. Both come first now: they
+    // say which slice to draw, and the map asks for that slice only.
+    await Promise.all([_refreshSliceStats(code), _refreshAvailability(code)])
+    if (token !== _seriesToken) return
+    const keys = sliceOptions.value.map((o) => o.key)
+    const perSlice = (sliceStatsByDataset.value.get(code) || []).length > 0
+    if (perSlice && (!sliceKey.value || !keys.includes(sliceKey.value)) && keys.length > 0) {
+      sliceKey.value = keys[0]
+    }
+    const dims = perSlice ? _sliceDims(sliceKey.value) : null
+    _inflightSlice = dims ? sliceKey.value : '*'
+    const resp = await fetchSeries({
+      dataset: code,
+      nutsLevel: level.value,
+      ...(dims ? { dimensions: dims } : {}),
+    })
+    if (token !== _seriesToken) return
     observations.value = resp.data || []
+    _loadedSlice = _inflightSlice
     if (!sliceKey.value && sliceOptions.value.length > 0) {
       sliceKey.value = sliceOptions.value[0].key
     }
-    if (year.value == null && availableYears.value.length > 0) {
+    if ((year.value == null || !availableYears.value.includes(year.value))
+        && availableYears.value.length > 0) {
       year.value = availableYears.value[availableYears.value.length - 1]
     }
     _renderChoropleth()
   } catch (err) {
+    if (token !== _seriesToken) return
     seriesError.value = err.message
     observations.value = []
+    _loadedSlice = null
   } finally {
-    seriesLoading.value = false
+    if (token === _seriesToken) {
+      seriesLoading.value = false
+      _inflightSlice = null
+    }
   }
+}
+
+// Whether the loaded observations can draw the current slice.
+function _seriesHoldsSlice() {
+  return _loadedSlice === '*' || _loadedSlice === sliceKey.value
 }
 
 // ── Watchers ─────────────────────────────────────────────────────────
 watch([selected, level], () => {
+  // Until the catalogue is in, the level cannot be checked and a deep
+  // link's year and slice must survive: onMounted makes the first fetch.
+  if (datasetsLoading.value) return
+  // A dataset published at fewer levels (crime: countries only) moves the
+  // level first; that change brings us back here for the one fetch.
+  if (selectedDataset.value && !allowedLevels.value.includes(level.value)) {
+    level.value = allowedLevels.value[0] ?? 2
+    return
+  }
   // Reset slice + year so they're re-derived from the new dataset's data.
   sliceKey.value = ''
   year.value = null
+  _loadedSlice = null
   _refreshSeries()
   _writeUrl()
 })
 
+// Another slice picked: its rows are fetched (a series holds one slice).
+watch(sliceKey, (key) => {
+  if (!key || datasetsLoading.value || _seriesHoldsSlice() || key === _inflightSlice) return
+  _refreshSeries()
+})
+
 watch([year, sliceKey], () => {
-  _renderChoropleth()
+  if (_seriesHoldsSlice()) _renderChoropleth()
   _writeUrl()
 })
 
@@ -590,13 +670,8 @@ watch(
   },
 )
 
-// Keep level inside the dataset's allowed set when the dataset changes.
-watch(selectedDataset, (d) => {
-  if (!d) return
-  if (!allowedLevels.value.includes(level.value)) {
-    level.value = allowedLevels.value[0] ?? 2
-  }
-})
+// The level is kept inside the dataset's allowed set by the
+// [selected, level] watcher and onMounted, before anything is fetched.
 
 // ── Lifecycle ────────────────────────────────────────────────────────
 //
@@ -653,7 +728,11 @@ onMounted(async () => {
   _createMap()
 
   if (selected.value) {
-    _refreshSeries()
+    if (selectedDataset.value && !allowedLevels.value.includes(level.value)) {
+      level.value = allowedLevels.value[0] ?? 2   // the level watcher fetches
+    } else {
+      _refreshSeries()
+    }
   }
 })
 
@@ -665,7 +744,7 @@ watch(datasets, async (next) => {
   if (next.length > 0 && !map) {
     await nextTick()
     _createMap()
-    if (selected.value) _refreshSeries()
+    if (selected.value && !seriesLoading.value && _loadedSlice == null) _refreshSeries()
   }
 })
 

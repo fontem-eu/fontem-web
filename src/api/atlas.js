@@ -8,6 +8,7 @@
  */
 
 import { withLang } from './_lang.js'
+import { memoized } from './_memo.js'
 import { fetchRetrying } from './_retry.js'
 
 // One place to change if Atlas moves to its own host. Today the API
@@ -16,14 +17,28 @@ import { fetchRetrying } from './_retry.js'
 // will route around it cleanly.
 const BASE = '/api/atlas'
 
-async function _json(url) {
-  const res = await fetchRetrying(withLang(url))
+async function _load(url) {
+  const res = await fetchRetrying(url)
   if (!res.ok) {
     const text = await res.text().catch(() => '')
     throw new Error(`HTTP ${res.status}: ${text}`)
   }
   return res.json()
 }
+
+async function _json(url) {
+  return _load(withLang(url))
+}
+
+// The catalogue, a dataset's slices and coverage, and a series only change
+// when the daily sync lands. Callers must treat these answers as read-only:
+// the same object goes to every component that asks.
+const _cachedLoad = memoized(_load)
+function _cachedJson(url) {
+  return _cachedLoad(withLang(url))
+}
+/** Forget every remembered Atlas answer (tests; a manual refresh). */
+export const clearAtlasCache = () => _cachedLoad.clear()
 
 /**
  * Atlas API + downstream-source health. Returns 200 always; body
@@ -38,7 +53,7 @@ export async function fetchHealth() {
  * Atlas dataset picker.
  */
 export async function fetchDatasets() {
-  return _json(`${BASE}/datasets`)
+  return _cachedJson(`${BASE}/datasets`)
 }
 
 /**
@@ -63,7 +78,7 @@ export async function fetchDatasetDetail(code) {
  */
 export async function fetchSliceStats(code) {
   if (!code) throw new Error('fetchSliceStats: code is required')
-  return _json(`${BASE}/datasets/${encodeURIComponent(code)}/slice-stats`)
+  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/slice-stats`)
 }
 
 /**
@@ -77,14 +92,16 @@ export async function fetchSliceStats(code) {
  */
 export async function fetchAvailability(code) {
   if (!code) throw new Error('fetchAvailability: code is required')
-  return _json(`${BASE}/datasets/${encodeURIComponent(code)}/availability`)
+  return _cachedJson(`${BASE}/datasets/${encodeURIComponent(code)}/availability`)
 }
 
 /**
  * Time-series rows for one dataset.
  *
  * Supply either `geo` (one or more NUTS codes) or `nutsLevel` (0..3
- * to pull every region at that level).
+ * to pull every region at that level). Pass `dimensions` whenever the
+ * caller shows one slice: without it the whole dataset comes back (21k
+ * rows, 2.7 MB, for a crime table drawn as one number per country).
  */
 export async function fetchSeries({
   dataset, geo, nutsLevel, start, end, dimensions,
@@ -104,7 +121,7 @@ export async function fetchSeries({
   if (dimensions && Object.keys(dimensions).length > 0) {
     params.set('dimensions', JSON.stringify(dimensions))
   }
-  return _json(`${BASE}/series?${params.toString()}`)
+  return _cachedJson(`${BASE}/series?${params.toString()}`)
 }
 
 /**
