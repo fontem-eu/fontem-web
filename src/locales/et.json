@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Lähtestage oma parool",
     "enter_your_email_send_link": "Sisestage oma e-posti aadress ja saadame teile lingi uue parooli määramiseks.",
-    "you_example_com": "teie@näide.ee",
+    "you_example_com": "teie{'@'}näide.ee",
     "sending": "Saatmine…",
     "send_reset_link": "Saada lähtestamislink",
     "check_your_email": "Kontrollige oma e-posti",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-post",
     "display_email": "Näita e-posti",
     "use_different_email": "Kasuta teist e-posti",
-    "email_address": "teie@näide.ee",
+    "email_address": "teie{'@'}näide.ee",
     "home_region_heading": "Kust te pärit olete",
     "home_region_hint": "Jätke tühjaks, et kasutada tuvastatud asukohta:",
     "home_detected": "(tuvastatud teie asukoha järgi)"

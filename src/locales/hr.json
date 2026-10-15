@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Ponovno postavite lozinku",
     "enter_your_email_send_link": "Unesite svoju e-poštu i poslat ćemo vam poveznicu za postavljanje nove lozinke.",
-    "you_example_com": "vi@primjer.com",
+    "you_example_com": "vi{'@'}primjer.com",
     "sending": "Slanje…",
     "send_reset_link": "Pošalji poveznicu za ponovno postavljanje",
     "check_your_email": "Provjerite svoju e-poštu",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-pošta",
     "display_email": "Prikaži e-poštu",
     "use_different_email": "Koristi drugu e-poštu",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Odakle ste",
     "home_region_hint": "Ostavite prazno da bi se koristila vaša otkrivena lokacija:",
     "home_detected": "(otkriveno iz vaše lokacije)"

@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Resetați-vă parola",
     "enter_your_email_send_link": "Introduceți adresa de e-mail și vă vom trimite un link pentru a seta o parolă nouă.",
-    "you_example_com": "dumneavoastra@exemplu.com",
+    "you_example_com": "dumneavoastra{'@'}exemplu.com",
     "sending": "Se trimite…",
     "send_reset_link": "Trimite linkul de resetare",
     "check_your_email": "Verificați-vă e-mailul",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-mail",
     "display_email": "Afișează e-mailul",
     "use_different_email": "Folosește alt e-mail",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "De unde sunteți",
     "home_region_hint": "Lăsați necompletat pentru a folosi locația detectată:",
     "home_detected": "(detectată din locația dumneavoastră)"

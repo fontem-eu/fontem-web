@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Нулиране на паролата Ви",
     "enter_your_email_send_link": "Въведете имейла си и ще Ви изпратим връзка за задаване на нова парола.",
-    "you_example_com": "you@example.com",
+    "you_example_com": "you{'@'}example.com",
     "sending": "Изпращане…",
     "send_reset_link": "Изпращане на връзка за нулиране",
     "check_your_email": "Проверете имейла си",
@@ -2282,7 +2282,7 @@
     "email_heading": "Имейл",
     "display_email": "Показване на имейл",
     "use_different_email": "Използване на друг имейл",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Откъде сте",
     "home_region_hint": "Оставете празно, за да се използва установеното ви местоположение:",
     "home_detected": "(установено от местоположението ви)"

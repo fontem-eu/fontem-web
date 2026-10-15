@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Athshocraigh do phasfhocal",
     "enter_your_email_send_link": "Cuir isteach do ríomhphost agus seolfaimid nasc chugat chun pasfhocal nua a shocrú.",
-    "you_example_com": "tusa@sampla.com",
+    "you_example_com": "tusa{'@'}sampla.com",
     "sending": "Ag seoladh…",
     "send_reset_link": "Seol nasc athshocraithe",
     "check_your_email": "Seiceáil do ríomhphost",
@@ -2282,7 +2282,7 @@
     "email_heading": "Ríomhphost",
     "display_email": "Taispeáin ríomhphost",
     "use_different_email": "Úsáid ríomhphost eile",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Cé as duit",
     "home_region_hint": "Fág folamh chun an suíomh a braitheadh a úsáid:",
     "home_detected": "(braite ó do shuíomh)"

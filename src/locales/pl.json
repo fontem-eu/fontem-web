@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Zresetuj swoje hasło",
     "enter_your_email_send_link": "Wprowadź swój adres e-mail, a wyślemy Ci link do ustawienia nowego hasła.",
-    "you_example_com": "ty@przyklad.pl",
+    "you_example_com": "ty{'@'}przyklad.pl",
     "sending": "Wysyłanie…",
     "send_reset_link": "Wyślij link resetujący",
     "check_your_email": "Sprawdź swoją skrzynkę e-mail",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-mail",
     "display_email": "Pokaż e-mail",
     "use_different_email": "Użyj innego e-maila",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Skąd pochodzisz",
     "home_region_hint": "Pozostaw puste, aby użyć wykrytej lokalizacji:",
     "home_detected": "(wykryto na podstawie Twojej lokalizacji)"

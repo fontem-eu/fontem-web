@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Obnovte svoje heslo",
     "enter_your_email_send_link": "Zadajte svoj e-mail a pošleme vám odkaz na nastavenie nového hesla.",
-    "you_example_com": "vy@example.com",
+    "you_example_com": "vy{'@'}example.com",
     "sending": "Odosiela sa…",
     "send_reset_link": "Odoslať odkaz na obnovenie",
     "check_your_email": "Skontrolujte svoj e-mail",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-mail",
     "display_email": "Zobraziť e-mail",
     "use_different_email": "Použiť iný e-mail",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Odkiaľ pochádzate",
     "home_region_hint": "Nechajte prázdne, ak chcete použiť zistenú polohu:",
     "home_detected": "(zistené z vašej polohy)"
