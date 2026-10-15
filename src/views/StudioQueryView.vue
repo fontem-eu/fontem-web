@@ -84,9 +84,9 @@ onBeforeUnmount(() => { if (disposeContext) disposeContext() })
 
 let saveTimer = null
 function persist() {
-  if (!canEdit.value) return
-  studio.updateQuery(route.params.projectId, route.params.queryId,
-    { name: draft.name.trim() || 'Untitled', lang: draft.lang, query: draft.query })
+  if (!canEdit.value) return Promise.resolve()
+  return Promise.resolve(studio.updateQuery(route.params.projectId, route.params.queryId,
+    { name: draft.name.trim() || 'Untitled', lang: draft.lang, query: draft.query }))
 }
 watch(draft, () => {
   if (!ready.value) return
@@ -147,9 +147,17 @@ async function execute() {
   // button does not cover: nothing runs (or autosaves) while a proposal waits.
   if (!draft.query.trim() || run.loading || proposalFor.value) return
   run.loading = true; run.error = null; run.result = null
-  clearTimeout(saveTimer); persist()
+  // Running saves what is run. The save and the run go out together, and
+  // the result is shown once the save has landed: a reader who reloads
+  // (or shares the link) as soon as the table appears must find the query
+  // they just ran. Showing the result first let a fast run beat its own
+  // save — a reload then opened the previous text (the STUDIO e2e flake).
+  clearTimeout(saveTimer)
+  const saving = persist().catch(() => {})
   try {
-    run.result = await runSource(draft.lang, draft.query)
+    const result = await runSource(draft.lang, draft.query)
+    await saving
+    run.result = result
   } catch (e) { run.error = e.message } finally { run.loading = false }
 }
 
