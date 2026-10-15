@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Jelszó visszaállítása",
     "enter_your_email_send_link": "Adja meg e-mail-címét, és küldünk egy hivatkozást új jelszó beállításához.",
-    "you_example_com": "on@pelda.hu",
+    "you_example_com": "on{'@'}pelda.hu",
     "sending": "Küldés…",
     "send_reset_link": "Visszaállító hivatkozás küldése",
     "check_your_email": "Ellenőrizze az e-mailjeit",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-mail",
     "display_email": "E-mail megjelenítése",
     "use_different_email": "Másik e-mail használata",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Honnan származik",
     "home_region_hint": "Hagyja üresen az észlelt helyének használatához:",
     "home_detected": "(az Ön helye alapján észlelve)"

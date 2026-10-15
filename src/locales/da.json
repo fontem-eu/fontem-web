@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Nulstil din adgangskode",
     "enter_your_email_send_link": "Indtast din e-mail, så sender vi dig et link til at oprette en ny adgangskode.",
-    "you_example_com": "dig@eksempel.com",
+    "you_example_com": "dig{'@'}eksempel.com",
     "sending": "Sender…",
     "send_reset_link": "Send nulstillingslink",
     "check_your_email": "Tjek din e-mail",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-mail",
     "display_email": "Vis e-mail",
     "use_different_email": "Brug en anden e-mail",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Hvor du er fra",
     "home_region_hint": "Lad stå tomt for at bruge din registrerede placering:",
     "home_detected": "(registreret ud fra din placering)"

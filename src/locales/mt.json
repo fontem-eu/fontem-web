@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Irrisettja l-password tiegħek",
     "enter_your_email_send_link": "Daħħal l-email tiegħek u nibagħtulek link biex tissettja password ġdida.",
-    "you_example_com": "int@eżempju.com",
+    "you_example_com": "int{'@'}eżempju.com",
     "sending": "Qed jintbagħat…",
     "send_reset_link": "Ibgħat il-link tar-reset",
     "check_your_email": "Iċċekkja l-email tiegħek",
@@ -2282,7 +2282,7 @@
     "email_heading": "Email",
     "display_email": "Uri l-email",
     "use_different_email": "Uża email ieħor",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Minn fejn int",
     "home_region_hint": "Ħalli vojt biex tuża l-post misjub tiegħek:",
     "home_detected": "(misjub mill-post tiegħek)"

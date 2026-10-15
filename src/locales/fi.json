@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Nollaa salasanasi",
     "enter_your_email_send_link": "Anna sähköpostiosoitteesi, niin lähetämme sinulle linkin uuden salasanan asettamiseksi.",
-    "you_example_com": "sinä@esimerkki.com",
+    "you_example_com": "sinä{'@'}esimerkki.com",
     "sending": "Lähetetään…",
     "send_reset_link": "Lähetä nollauslinkki",
     "check_your_email": "Tarkista sähköpostisi",
@@ -2282,7 +2282,7 @@
     "email_heading": "Sähköposti",
     "display_email": "Näytä sähköposti",
     "use_different_email": "Käytä eri sähköpostia",
-    "email_address": "sinä@esimerkki.com",
+    "email_address": "sinä{'@'}esimerkki.com",
     "home_region_heading": "Mistä olet kotoisin",
     "home_region_hint": "Jätä tyhjäksi käyttääksesi tunnistettua sijaintiasi:",
     "home_detected": "(tunnistettu sijaintisi perusteella)"

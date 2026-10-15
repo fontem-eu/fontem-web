@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Atkurkite savo slaptažodį",
     "enter_your_email_send_link": "Įveskite savo el. paštą ir mes atsiųsime nuorodą naujam slaptažodžiui nustatyti.",
-    "you_example_com": "jus@pavyzdys.lt",
+    "you_example_com": "jus{'@'}pavyzdys.lt",
     "sending": "Siunčiama…",
     "send_reset_link": "Siųsti atkūrimo nuorodą",
     "check_your_email": "Patikrinkite savo el. paštą",
@@ -2282,7 +2282,7 @@
     "email_heading": "El. paštas",
     "display_email": "Rodyti el. paštą",
     "use_different_email": "Naudoti kitą el. paštą",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Iš kur esate",
     "home_region_hint": "Palikite tuščią, kad būtų naudojama aptikta vieta:",
     "home_detected": "(aptikta pagal jūsų vietą)"

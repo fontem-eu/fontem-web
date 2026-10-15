@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Återställ ditt lösenord",
     "enter_your_email_send_link": "Ange din e-postadress så skickar vi en länk för att ange ett nytt lösenord.",
-    "you_example_com": "du@exempel.com",
+    "you_example_com": "du{'@'}exempel.com",
     "sending": "Skickar…",
     "send_reset_link": "Skicka återställningslänk",
     "check_your_email": "Kontrollera din e-post",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-post",
     "display_email": "Visa e-post",
     "use_different_email": "Använd en annan e-post",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "Var du kommer ifrån",
     "home_region_hint": "Lämna tomt för att använda din upptäckta plats:",
     "home_detected": "(upptäckt från din plats)"

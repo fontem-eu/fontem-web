@@ -1011,7 +1011,7 @@
   "forgot_password": {
     "reset_your_password": "Atiestatīt paroli",
     "enter_your_email_send_link": "Ievadiet savu e-pastu, un mēs nosūtīsim jums saiti jaunas paroles iestatīšanai.",
-    "you_example_com": "jus@piemers.lv",
+    "you_example_com": "jus{'@'}piemers.lv",
     "sending": "Sūta…",
     "send_reset_link": "Nosūtīt atiestatīšanas saiti",
     "check_your_email": "Pārbaudiet savu e-pastu",
@@ -2282,7 +2282,7 @@
     "email_heading": "E-pasts",
     "display_email": "Rādīt e-pastu",
     "use_different_email": "Izmantot citu e-pastu",
-    "email_address": "you@example.com",
+    "email_address": "you{'@'}example.com",
     "home_region_heading": "No kurienes esat",
     "home_region_hint": "Atstājiet tukšu, lai izmantotu noteikto atrašanās vietu:",
     "home_detected": "(noteikts pēc jūsu atrašanās vietas)"
