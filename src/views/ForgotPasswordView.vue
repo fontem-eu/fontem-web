@@ -40,7 +40,7 @@ async function onSubmit() {
           {{ $t('forgot_password.enter_your_email_send_link') }}
         </p>
         <div v-if="error" class="login-error">{{ error }}</div>
-        <form @submit.prevent="onSubmit">
+        <form class="login-form" @submit.prevent="onSubmit">
           <input
             v-model="email"
             type="email"
@@ -87,10 +87,12 @@ async function onSubmit() {
   font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.5;
-  margin: 0;
+  margin: -0.9rem 0 0;
 }
 .forgot-hint a {
   color: inherit;
   text-decoration: underline;
 }
 </style>
+
+<style scoped src="../assets/auth-card.css"></style>

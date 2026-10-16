@@ -232,22 +232,9 @@ async function handleSignOut() {
   </div>
 </template>
 
+<style scoped src="../assets/auth-card.css"></style>
+
 <style scoped>
-.login-page {
-  display: flex;
-  justify-content: center;
-  padding: 4rem 1rem;
-}
-
-.login-card {
-  width: 100%;
-  max-width: 400px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 2rem;
-  background: var(--surface);
-}
-
 .auth-tabs {
   display: flex;
   gap: 0;
@@ -278,29 +265,6 @@ async function handleSignOut() {
   flex-direction: column;
   gap: 0.6rem;
   margin-bottom: 0.5rem;
-}
-
-.login-title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 0.5rem;
-}
-
-.login-desc {
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 0 0 1.5rem;
-}
-
-.login-error {
-  padding: 0.5rem 0.75rem;
-  margin-bottom: 1rem;
-  background: #fee2e2;
-  color: #991b1b;
-  border-radius: 4px;
-  font-size: 0.8rem;
 }
 
 .login-loading {
@@ -348,32 +312,6 @@ async function handleSignOut() {
   margin-top: 0.75rem;
 }
 
-.login-input {
-  flex: 1;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.8rem;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-}
-
-.login-input:focus { border-color: var(--accent); }
-
-.btn-primary {
-  padding: 0.6rem 1.2rem;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-primary:hover { opacity: 0.9; }
-
 .btn-secondary {
   padding: 0.6rem 1.2rem;
   background: none;
@@ -394,11 +332,4 @@ async function handleSignOut() {
   padding: 0.4rem 0.85rem;
   font-size: 0.8rem;
 }
-
-.login-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
 </style>
