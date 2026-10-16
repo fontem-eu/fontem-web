@@ -398,7 +398,7 @@
     {
       "path": "/studio",
       "requires_auth": true,
-      "description": "Studio: build queries and plots for a data story."
+      "description": "Data Studio: build queries and plots for a data story."
     },
     {
       "path": "/studio/p/:projectId",
