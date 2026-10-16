@@ -372,24 +372,31 @@ onMounted(() => {
   background: var(--accent); color: #fff; font-weight: 600;
 }
 .search-summary { color: var(--text); font-size: 0.95rem; margin: 0 0 1rem; }
-.search-body { display: flex; gap: 1.5rem; align-items: flex-start; }
-.search-facets { flex: 0 0 240px; }
+/* Filters sit above the results, not beside them. As a 240px side column
+   they held the results off to the right on every search — even closed,
+   when the column carried nothing but its toggle. Open, they lay out
+   across the page; on a phone they stack. */
+.search-body { display: flex; flex-direction: column; gap: 1rem; }
+.search-facets { width: 100%; }
 .advanced-toggle, .clear-filters, .load-more {
   background: none; border: 1px solid var(--border); border-radius: 8px;
   padding: 0.5rem 0.75rem; cursor: pointer; color: var(--text); font-size: 0.88rem;
 }
-.advanced-toggle { width: 100%; text-align: left; font-weight: 600; }
-.advanced-drawer { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1rem; border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; }
+.advanced-toggle { text-align: left; font-weight: 600; }
+.advanced-drawer {
+  margin-top: 0.5rem; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 1.5rem; align-items: start; border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem;
+}
 .adv-group { display: flex; flex-direction: column; gap: 0.4rem; }
 .adv-group-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.65; }
-.facet-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.facet-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 1.25rem; }
 .facet-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer; }
 .facet-name { flex: 1; }
 .facet-count { opacity: 0.6; font-variant-numeric: tabular-nums; font-size: 0.82rem; }
 .adv-field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
 .adv-input { padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface, transparent); color: var(--text); width: 100%; }
 .adv-input:disabled { opacity: 0.45; cursor: not-allowed; }
-.clear-filters { align-self: flex-start; }
+.clear-filters { grid-column: 1 / -1; justify-self: start; }
 .search-results { flex: 1; min-width: 0; }
 .search-status, .search-error { color: var(--text); opacity: 0.8; }
 .search-error { color: #c0392b; opacity: 1; }
@@ -408,5 +415,5 @@ onMounted(() => {
 .result-context { margin: 0.25rem 0 0; font-size: 0.85rem; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .result-meta { margin: 0.3rem 0 0; font-size: 0.8rem; opacity: 0.6; display: flex; gap: 0.75rem; }
 .load-more { margin-top: 1rem; width: 100%; }
-@media (max-width: 700px) { .search-body { flex-direction: column; } .search-facets { flex-basis: auto; width: 100%; } }
+@media (max-width: 700px) { .advanced-drawer { grid-template-columns: minmax(0, 1fr); } }
 </style>
