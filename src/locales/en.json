@@ -1015,7 +1015,8 @@
     "sending": "Sending…",
     "send_reset_link": "Send reset link",
     "check_your_email": "Check your email",
-    "if_account_exists_sent_link": "If an account exists for that address, we've sent a link to reset your password. It expires in one hour."
+    "if_account_exists_sent_link": "If an account exists for that address, we've sent a link to reset your password. It expires in one hour.",
+    "nothing_arrived_hint": "Nothing arrived? Check your spam folder. For security, each account gets only a few reset links a day — if you've already asked several times, wait 24 hours or write to {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Companies by Country (Top 30)",

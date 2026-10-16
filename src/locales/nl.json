@@ -1015,7 +1015,8 @@
     "sending": "Versturen…",
     "send_reset_link": "Herstellink versturen",
     "check_your_email": "Controleer uw e-mail",
-    "if_account_exists_sent_link": "Als er een account voor dat adres bestaat, hebben wij een link gestuurd om uw wachtwoord opnieuw in te stellen. Deze verloopt over één uur."
+    "if_account_exists_sent_link": "Als er een account voor dat adres bestaat, hebben wij een link gestuurd om uw wachtwoord opnieuw in te stellen. Deze verloopt over één uur.",
+    "nothing_arrived_hint": "Niets ontvangen? Kijk in uw spammap. Uit veiligheidsoverwegingen sturen wij per account maar een paar resetlinks per dag — heeft u er al meerdere keren om gevraagd, wacht dan 24 uur of mail ons via {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Bedrijven per land (Top 30)",

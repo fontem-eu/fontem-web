@@ -1015,7 +1015,8 @@
     "sending": "Envoi…",
     "send_reset_link": "Envoyer le lien de réinitialisation",
     "check_your_email": "Consultez votre boîte e-mail",
-    "if_account_exists_sent_link": "Si un compte existe pour cette adresse, nous avons envoyé un lien pour réinitialiser votre mot de passe. Il expire dans une heure."
+    "if_account_exists_sent_link": "Si un compte existe pour cette adresse, nous avons envoyé un lien pour réinitialiser votre mot de passe. Il expire dans une heure.",
+    "nothing_arrived_hint": "Rien reçu ? Vérifiez votre dossier de courrier indésirable. Par sécurité, chaque compte ne reçoit que quelques liens de réinitialisation par jour : si vous en avez déjà demandé plusieurs, patientez 24 heures ou écrivez-nous à {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Entreprises par pays (Top 30)",

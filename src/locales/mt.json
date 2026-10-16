@@ -1015,7 +1015,8 @@
     "sending": "Qed jintbagħat…",
     "send_reset_link": "Ibgħat il-link tar-reset",
     "check_your_email": "Iċċekkja l-email tiegħek",
-    "if_account_exists_sent_link": "Jekk jeżisti kont għal dak l-indirizz, bgħatna link biex tirrisettja l-password tiegħek. Jiskadi f'siegħa."
+    "if_account_exists_sent_link": "Jekk jeżisti kont għal dak l-indirizz, bgħatna link biex tirrisettja l-password tiegħek. Jiskadi f'siegħa.",
+    "nothing_arrived_hint": "Ma wasal xejn? Iċċekkja l-folder tal-ispam. Għal raġunijiet ta' sigurtà, kull kont jirċievi biss ftit links ta' reset kuljum — jekk diġà tlabt diversi drabi, stenna 24 siegħa jew ikteb lil {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Kumpaniji skont il-pajjiż (Top 30)",
