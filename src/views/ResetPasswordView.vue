@@ -58,7 +58,7 @@ async function onSubmit() {
       <template v-if="!done">
         <h1 class="login-title">{{ $t('reset_password.set_a_new_password') }}</h1>
         <div v-if="error" class="login-error" data-testid="reset-error">{{ error }}</div>
-        <form @submit.prevent="onSubmit">
+        <form class="login-form" @submit.prevent="onSubmit">
           <input
             v-model="password"
             type="password"
@@ -95,3 +95,5 @@ async function onSubmit() {
     </div>
   </div>
 </template>
+
+<style scoped src="../assets/auth-card.css"></style>

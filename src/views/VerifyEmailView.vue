@@ -58,3 +58,5 @@ function goHome() { router.push('/') }
     </div>
   </div>
 </template>
+
+<style scoped src="../assets/auth-card.css"></style>
