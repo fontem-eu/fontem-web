@@ -42,7 +42,7 @@ const user = computed(() => currentUser.value)
 // "My briefings" (/briefings) is the SUBSCRIPTION editor — your watches
 // and what else there is to subscribe to — so it stays with the other
 // things you configure about your own account.
-// The rail draws the Studio tree on every page, expanded, so it shows the
+// The rail draws the Data Studio tree on every page, so it shows the
 // most recently updated projects rather than all of them (see StudioNav).
 const STUDIO_RAIL_LIMIT = 8
 

@@ -268,7 +268,7 @@
     "proposal_checking": "Provjera upita…",
     "proposal_superseded": "Zamijenjeno novijim prijedlogom.",
     "proposal_unconfirmed": "Poslužitelj nije potvrdio prijedlog.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Podatkovni studio · {name}"
   },
   "assist_panel": {
     "no_response": "Nije zaprimljen odgovor od asistenta."
@@ -1481,7 +1481,7 @@
     "petitions": "Peticije",
     "spending": "Potrošnja",
     "stories": "Priče",
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Svi projekti ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "plot_name": "Naziv grafikona",
     "saved": "Spremljeno ✓",
     "save_plot": "Spremi grafikon",
@@ -2047,7 +2047,7 @@
     "map": "Karta"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "project_name": "Naziv projekta",
     "share": "Podijeli",
     "view_only_access": "Imate pristup samo za pregled ovog dijeljenog projekta.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Još nema grafikona. Kombinirajte svoje upite i prikažite rezultat grafikonom."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "query_name": "Naziv upita",
     "duplicate": "Dupliciraj",
     "confirm_delete": "Potvrdi brisanje",

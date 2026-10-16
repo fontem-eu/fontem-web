@@ -268,7 +268,7 @@
     "proposal_checking": "Kontrollerer forespørgslen…",
     "proposal_superseded": "Erstattet af et nyere forslag.",
     "proposal_unconfirmed": "Forslaget blev ikke bekræftet af serveren.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Datastudie · {name}"
   },
   "assist_panel": {
     "no_response": "Intet svar modtaget fra assistenten."
@@ -1481,7 +1481,7 @@
     "petitions": "Underskriftindsamlinger",
     "spending": "Udgifter",
     "stories": "Historier",
-    "studio": "Studie",
+    "studio": "Datastudie",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Alle projekter ({n})"
   },
   "studio_plot": {
-    "studio": "Studie",
+    "studio": "Datastudie",
     "plot_name": "Plotnavn",
     "saved": "Gemt ✓",
     "save_plot": "Gem plot",
@@ -2047,7 +2047,7 @@
     "map": "Kort"
   },
   "studio_project": {
-    "studio": "Studie",
+    "studio": "Datastudie",
     "project_name": "Projektnavn",
     "share": "Del",
     "view_only_access": "Du har skrivebeskyttet adgang til dette delte projekt.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Ingen plot endnu. Kombiner dine forespørgsler, og lav et diagram af resultatet."
   },
   "studio_query": {
-    "studio": "Studie",
+    "studio": "Datastudie",
     "query_name": "Forespørgselsnavn",
     "duplicate": "Dubler",
     "confirm_delete": "Bekræft sletning",

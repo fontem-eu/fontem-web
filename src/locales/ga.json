@@ -268,7 +268,7 @@
     "proposal_checking": "Ag seiceáil an iarratais…",
     "proposal_superseded": "Curtha in ionad ag moladh níos nuaí.",
     "proposal_unconfirmed": "Níor dheimhnigh an freastalaí an moladh.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Stiúideo Sonraí · {name}"
   },
   "assist_panel": {
     "no_response": "Ní bhfuarthas freagra ar bith ón gcúntóir."
@@ -1481,7 +1481,7 @@
     "petitions": "Achainíocha",
     "spending": "Caiteachas",
     "stories": "Scéalta",
-    "studio": "Stiúideo",
+    "studio": "Stiúideo Sonraí",
     "back_feed": "← Fotha"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Gach tionscadal ({n})"
   },
   "studio_plot": {
-    "studio": "Stiúideo",
+    "studio": "Stiúideo Sonraí",
     "plot_name": "Ainm an bhreactha",
     "saved": "Sábháilte ✓",
     "save_plot": "Sábháil an breacadh",
@@ -2047,7 +2047,7 @@
     "map": "Léarscáil"
   },
   "studio_project": {
-    "studio": "Stiúideo",
+    "studio": "Stiúideo Sonraí",
     "project_name": "Ainm an tionscadail",
     "share": "Comhroinn",
     "view_only_access": "Tá rochtain amhairc amháin agat ar an tionscadal comhroinnte seo.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Níl aon bhreacadh ann fós. Comhcheangail d'iarratais agus cairtigh an toradh."
   },
   "studio_query": {
-    "studio": "Stiúideo",
+    "studio": "Stiúideo Sonraí",
     "query_name": "Ainm an iarratais",
     "duplicate": "Dúblaigh",
     "confirm_delete": "Deimhnigh scriosadh",

@@ -268,7 +268,7 @@
     "proposal_checking": "Checking the query…",
     "proposal_superseded": "Replaced by a newer proposal.",
     "proposal_unconfirmed": "The proposal was not confirmed by the server.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "No response received from assistant."
@@ -1481,7 +1481,7 @@
     "petitions": "Petitions",
     "spending": "Spending",
     "stories": "Stories",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "All projects ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Plot name",
     "saved": "Saved ✓",
     "save_plot": "Save plot",
@@ -2047,7 +2047,7 @@
     "map": "Map"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Project name",
     "share": "Share",
     "view_only_access": "You have view-only access to this shared project.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "No plots yet. Combine your queries and chart the result."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Query name",
     "duplicate": "Duplicate",
     "confirm_delete": "Confirm delete",

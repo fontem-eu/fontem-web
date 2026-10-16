@@ -268,7 +268,7 @@
     "proposal_checking": "Qed tiġi ċċekkjata l-mistoqsija…",
     "proposal_superseded": "Sostitwita bi proposta aktar reċenti.",
     "proposal_unconfirmed": "Il-proposta ma ġietx ikkonfermata mis-server.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Ma waslet l-ebda tweġiba mill-assistent."
@@ -1481,7 +1481,7 @@
     "petitions": "Petizzjonijiet",
     "spending": "Nefqa",
     "stories": "Stejjer",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Il-proġetti kollha ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Isem il-plott",
     "saved": "Salvat ✓",
     "save_plot": "Salva l-plott",
@@ -2047,7 +2047,7 @@
     "map": "Mappa"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Isem il-proġett",
     "share": "Ixxerja",
     "view_only_access": "Għandek aċċess ta' viżjoni biss għal dan il-proġett maqsum.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "L-ebda plott s'issa. Ikkombina l-queries tiegħek u agħmel ċart bir-riżultat."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Isem il-query",
     "duplicate": "Idduplika",
     "confirm_delete": "Ikkonferma t-tħassir",

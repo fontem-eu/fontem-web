@@ -268,7 +268,7 @@
     "proposal_checking": "Preverjanje poizvedbe…",
     "proposal_superseded": "Nadomeščeno z novejšim predlogom.",
     "proposal_unconfirmed": "Strežnik predloga ni potrdil.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Podatkovni studio · {name}"
   },
   "assist_panel": {
     "no_response": "Od pomočnika ni bilo prejetega odgovora."
@@ -1481,7 +1481,7 @@
     "petitions": "Peticije",
     "spending": "Poraba",
     "stories": "Zgodbe",
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "back_feed": "← Vir"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Vsi projekti ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "plot_name": "Ime grafa",
     "saved": "Shranjeno ✓",
     "save_plot": "Shrani graf",
@@ -2047,7 +2047,7 @@
     "map": "Zemljevid"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "project_name": "Ime projekta",
     "share": "Deli",
     "view_only_access": "Do tega deljenega projekta imate dostop samo za ogled.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Še ni grafov. Združite poizvedbe in prikažite rezultat z grafom."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Podatkovni studio",
     "query_name": "Ime poizvedbe",
     "duplicate": "Podvoji",
     "confirm_delete": "Potrdi brisanje",

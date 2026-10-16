@@ -315,7 +315,7 @@ describe('AssistPanel in the Data Studio', () => {
       stubFetch(() => streamOf([sse('done', {})]))
       const w = mountPanel()
       await openPanel(w)
-      expect(w.find('[data-testid="assist-conversation-switcher"]').text()).toContain('Studio · Lobby map')
+      expect(w.find('[data-testid="assist-conversation-switcher"]').text()).toContain('Data Studio · Lobby map')
     })
 
     it('sends the open query exactly as the view reports it', async () => {

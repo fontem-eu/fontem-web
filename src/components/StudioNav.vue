@@ -15,7 +15,7 @@ const props = defineProps({
    * Show at most this many projects (the API lists the most recently
    * updated first), plus the one the route is in, then a link to the
    * full list on /studio. The rail passes a limit because it draws this
-   * tree on every page, expanded: an account with thousands of projects
+   * tree on every page: an account with thousands of projects
    * (the e2e account on testing had 5,226) put 73k nodes in the DOM and
    * took 6–8 s to render every page. Null shows everything.
    */
@@ -26,10 +26,9 @@ const route = useRoute()
 const router = useRouter()
 const studio = useStudio()
 
-// A project is open unless you closed it. The tree sits in the rail on
-// every page now, and a list of collapsed names makes you click before
-// you can see a single query — so everything starts expanded, and only
-// an explicit collapse is remembered (false), for this session.
+// Projects start closed: the rail lists them by name, and you open the one
+// you want. The project you are in opens by itself, as does one you have
+// just made or added to; an open project stays open, for this session.
 const expanded = reactive({})
 const menu = reactive({ kind: null, pid: null, id: null })
 const editing = reactive({ kind: null, pid: null, id: null, buffer: '' })
@@ -37,7 +36,7 @@ const confirmId = ref(null)
 
 onMounted(() => studio.ensureLoaded())
 
-const isExpanded = (pid) => expanded[pid] !== false
+const isExpanded = (pid) => expanded[pid] === true
 const toggleExpand = (pid) => { expanded[pid] = !isExpanded(pid) }
 function openMenu(kind, pid, id = null) {
   confirmId.value = null
