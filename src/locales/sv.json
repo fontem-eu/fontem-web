@@ -268,7 +268,7 @@
     "proposal_checking": "Kontrollerar frågan…",
     "proposal_superseded": "Ersatt av ett nyare förslag.",
     "proposal_unconfirmed": "Förslaget bekräftades inte av servern.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Inget svar mottogs från assistenten."
@@ -1481,7 +1481,7 @@
     "petitions": "Petitioner",
     "spending": "Utgifter",
     "stories": "Berättelser",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Flöde"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Alla projekt ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Diagramnamn",
     "saved": "Sparad ✓",
     "save_plot": "Spara diagram",
@@ -2047,7 +2047,7 @@
     "map": "Karta"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Projektnamn",
     "share": "Dela",
     "view_only_access": "Du har endast visningsåtkomst till detta delade projekt.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Inga diagram ännu. Kombinera dina frågor och rita resultatet."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Frågenamn",
     "duplicate": "Duplicera",
     "confirm_delete": "Bekräfta radering",

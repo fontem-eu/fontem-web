@@ -268,7 +268,7 @@
     "proposal_checking": "Έλεγχος ερωτήματος…",
     "proposal_superseded": "Αντικαταστάθηκε από νεότερη πρόταση.",
     "proposal_unconfirmed": "Η πρόταση δεν επιβεβαιώθηκε από τον διακομιστή.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Δεν ελήφθη απάντηση από τον βοηθό."
@@ -1481,7 +1481,7 @@
     "petitions": "Αναφορές",
     "spending": "Δαπάνες",
     "stories": "Ιστορίες",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Ροή"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Όλα τα έργα ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Όνομα γραφήματος",
     "saved": "Αποθηκεύτηκε ✓",
     "save_plot": "Αποθήκευση γραφήματος",
@@ -2047,7 +2047,7 @@
     "map": "Χάρτης"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Όνομα έργου",
     "share": "Κοινοποίηση",
     "view_only_access": "Έχετε πρόσβαση μόνο για προβολή σε αυτό το κοινοποιημένο έργο.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Δεν υπάρχουν ακόμη γραφήματα. Συνδυάστε τα ερωτήματά σας και σχεδιάστε το αποτέλεσμα."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Όνομα ερωτήματος",
     "duplicate": "Αντιγραφή",
     "confirm_delete": "Επιβεβαίωση διαγραφής",

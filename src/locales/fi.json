@@ -268,7 +268,7 @@
     "proposal_checking": "Tarkistetaan kyselyä…",
     "proposal_superseded": "Korvattu uudemmalla ehdotuksella.",
     "proposal_unconfirmed": "Palvelin ei vahvistanut ehdotusta.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Datastudio · {name}"
   },
   "assist_panel": {
     "no_response": "Avustajalta ei saatu vastausta."
@@ -1481,7 +1481,7 @@
     "petitions": "Vetoomukset",
     "spending": "Menot",
     "stories": "Tarinat",
-    "studio": "Studio",
+    "studio": "Datastudio",
     "back_feed": "← Syöte"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Kaikki projektit ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Datastudio",
     "plot_name": "Kaavion nimi",
     "saved": "Tallennettu ✓",
     "save_plot": "Tallenna kaavio",
@@ -2047,7 +2047,7 @@
     "map": "Kartta"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Datastudio",
     "project_name": "Projektin nimi",
     "share": "Jaa",
     "view_only_access": "Sinulla on vain luku -oikeus tähän jaettuun projektiin.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Ei kaavioita vielä. Yhdistä kyselysi ja piirrä tulos kaaviona."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Datastudio",
     "query_name": "Kyselyn nimi",
     "duplicate": "Monista",
     "confirm_delete": "Vahvista poisto",

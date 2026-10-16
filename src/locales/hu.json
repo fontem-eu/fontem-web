@@ -268,7 +268,7 @@
     "proposal_checking": "A lekérdezés ellenőrzése…",
     "proposal_superseded": "Újabb javaslat váltotta fel.",
     "proposal_unconfirmed": "A szerver nem erősítette meg a javaslatot.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Adatstúdió · {name}"
   },
   "assist_panel": {
     "no_response": "Nem érkezett válasz az asszisztenstől."
@@ -1481,7 +1481,7 @@
     "petitions": "Petíciók",
     "spending": "Kiadások",
     "stories": "Történetek",
-    "studio": "Stúdió",
+    "studio": "Adatstúdió",
     "back_feed": "← Hírfolyam"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Minden projekt ({n})"
   },
   "studio_plot": {
-    "studio": "Stúdió",
+    "studio": "Adatstúdió",
     "plot_name": "Ábra neve",
     "saved": "Mentve ✓",
     "save_plot": "Ábra mentése",
@@ -2047,7 +2047,7 @@
     "map": "Térkép"
   },
   "studio_project": {
-    "studio": "Stúdió",
+    "studio": "Adatstúdió",
     "project_name": "Projekt neve",
     "share": "Megosztás",
     "view_only_access": "Csak megtekintési hozzáférése van ehhez a megosztott projekthez.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Még nincs ábra. Kombinálja a lekérdezéseit, és ábrázolja az eredményt."
   },
   "studio_query": {
-    "studio": "Stúdió",
+    "studio": "Adatstúdió",
     "query_name": "Lekérdezés neve",
     "duplicate": "Másolat",
     "confirm_delete": "Törlés megerősítése",

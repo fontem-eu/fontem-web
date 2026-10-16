@@ -268,7 +268,7 @@
     "proposal_checking": "Se verifică interogarea…",
     "proposal_superseded": "Înlocuită de o propunere mai recentă.",
     "proposal_unconfirmed": "Propunerea nu a fost confirmată de server.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Niciun răspuns primit de la asistent."
@@ -1481,7 +1481,7 @@
     "petitions": "Petiții",
     "spending": "Cheltuieli",
     "stories": "Povești",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Flux"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Toate proiectele ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Numele graficului",
     "saved": "Salvat ✓",
     "save_plot": "Salvează graficul",
@@ -2047,7 +2047,7 @@
     "map": "Hartă"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Numele proiectului",
     "share": "Distribuie",
     "view_only_access": "Aveți acces doar în citire la acest proiect distribuit.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Încă niciun grafic. Combinați interogările și reprezentați grafic rezultatul."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Numele interogării",
     "duplicate": "Duplică",
     "confirm_delete": "Confirmă ștergerea",

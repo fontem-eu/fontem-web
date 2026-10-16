@@ -74,7 +74,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/reports/:id': 'Read a data story (legacy path).',
   '/reports/:id/edit': 'Edit a data story (legacy path).',
 
-  '/studio': 'Studio: build queries and plots for a data story.',
+  '/studio': 'Data Studio: build queries and plots for a data story.',
   '/studio/p/:projectId': 'A studio project.',
   '/studio/p/:projectId/plot': 'Plots in a studio project.',
   '/studio/p/:projectId/plot/:plotId': 'A single plot in a studio project.',

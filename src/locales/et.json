@@ -268,7 +268,7 @@
     "proposal_checking": "Päringu kontrollimine…",
     "proposal_superseded": "Asendatud uuema ettepanekuga.",
     "proposal_unconfirmed": "Server ei kinnitanud ettepanekut.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Andmestuudio · {name}"
   },
   "assist_panel": {
     "no_response": "Assistendilt ei saadud vastust."
@@ -1481,7 +1481,7 @@
     "petitions": "Petitsioonid",
     "spending": "Kulutused",
     "stories": "Lood",
-    "studio": "Stuudio",
+    "studio": "Andmestuudio",
     "back_feed": "← Voog"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Kõik projektid ({n})"
   },
   "studio_plot": {
-    "studio": "Stuudio",
+    "studio": "Andmestuudio",
     "plot_name": "Graafiku nimi",
     "saved": "Salvestatud ✓",
     "save_plot": "Salvesta graafik",
@@ -2047,7 +2047,7 @@
     "map": "Kaart"
   },
   "studio_project": {
-    "studio": "Stuudio",
+    "studio": "Andmestuudio",
     "project_name": "Projekti nimi",
     "share": "Jaga",
     "view_only_access": "Teil on sellele jagatud projektile üksnes vaatamisõigus.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Graafikuid pole veel. Ühendage oma päringud ja koostage tulemusest graafik."
   },
   "studio_query": {
-    "studio": "Stuudio",
+    "studio": "Andmestuudio",
     "query_name": "Päringu nimi",
     "duplicate": "Dubleeri",
     "confirm_delete": "Kinnita kustutamine",

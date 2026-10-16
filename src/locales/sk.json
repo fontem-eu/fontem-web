@@ -268,7 +268,7 @@
     "proposal_checking": "Kontrola dopytu…",
     "proposal_superseded": "Nahradené novším návrhom.",
     "proposal_unconfirmed": "Server návrh nepotvrdil.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Dátové štúdio · {name}"
   },
   "assist_panel": {
     "no_response": "Od asistenta neprišla žiadna odpoveď."
@@ -1481,7 +1481,7 @@
     "petitions": "Petície",
     "spending": "Výdavky",
     "stories": "Príbehy",
-    "studio": "Štúdio",
+    "studio": "Dátové štúdio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Všetky projekty ({n})"
   },
   "studio_plot": {
-    "studio": "Štúdio",
+    "studio": "Dátové štúdio",
     "plot_name": "Názov grafu",
     "saved": "Uložené ✓",
     "save_plot": "Uložiť graf",
@@ -2047,7 +2047,7 @@
     "map": "Mapa"
   },
   "studio_project": {
-    "studio": "Štúdio",
+    "studio": "Dátové štúdio",
     "project_name": "Názov projektu",
     "share": "Zdieľať",
     "view_only_access": "K tomuto zdieľanému projektu máte prístup iba na zobrazenie.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Zatiaľ žiadne grafy. Skombinujte svoje dopyty a vytvorte graf z výsledku."
   },
   "studio_query": {
-    "studio": "Štúdio",
+    "studio": "Dátové štúdio",
     "query_name": "Názov dopytu",
     "duplicate": "Duplikovať",
     "confirm_delete": "Potvrdiť odstránenie",

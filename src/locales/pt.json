@@ -268,7 +268,7 @@
     "proposal_checking": "A verificar a consulta…",
     "proposal_superseded": "Substituída por uma proposta mais recente.",
     "proposal_unconfirmed": "A proposta não foi confirmada pelo servidor.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Não foi recebida qualquer resposta do assistente."
@@ -1481,7 +1481,7 @@
     "petitions": "Petições",
     "spending": "Despesas",
     "stories": "Histórias",
-    "studio": "Estúdio",
+    "studio": "Data Studio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Todos os projetos ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Nome do gráfico",
     "saved": "Guardado ✓",
     "save_plot": "Guardar gráfico",
@@ -2047,7 +2047,7 @@
     "map": "Mapa"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Nome do projeto",
     "share": "Partilhar",
     "view_only_access": "Tem acesso apenas de leitura a este projeto partilhado.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Ainda não há gráficos. Combine as suas consultas e represente o resultado."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Nome da consulta",
     "duplicate": "Duplicar",
     "confirm_delete": "Confirmar eliminação",

@@ -268,7 +268,7 @@
     "proposal_checking": "Pārbauda vaicājumu…",
     "proposal_superseded": "Aizstāts ar jaunāku priekšlikumu.",
     "proposal_unconfirmed": "Serveris neapstiprināja priekšlikumu.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Datu studija · {name}"
   },
   "assist_panel": {
     "no_response": "No asistenta netika saņemta atbilde."
@@ -1481,7 +1481,7 @@
     "petitions": "Petīcijas",
     "spending": "Tēriņi",
     "stories": "Stāsti",
-    "studio": "Studija",
+    "studio": "Datu studija",
     "back_feed": "← Plūsma"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Visi projekti ({n})"
   },
   "studio_plot": {
-    "studio": "Studija",
+    "studio": "Datu studija",
     "plot_name": "Diagrammas nosaukums",
     "saved": "Saglabāts ✓",
     "save_plot": "Saglabāt diagrammu",
@@ -2047,7 +2047,7 @@
     "map": "Karte"
   },
   "studio_project": {
-    "studio": "Studija",
+    "studio": "Datu studija",
     "project_name": "Projekta nosaukums",
     "share": "Kopīgot",
     "view_only_access": "Jums ir tikai skatīšanās piekļuve šim kopīgotajam projektam.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Vēl nav diagrammu. Apvienojiet vaicājumus un attēlojiet rezultātu diagrammā."
   },
   "studio_query": {
-    "studio": "Studija",
+    "studio": "Datu studija",
     "query_name": "Vaicājuma nosaukums",
     "duplicate": "Dublēt",
     "confirm_delete": "Apstiprināt dzēšanu",

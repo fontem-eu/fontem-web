@@ -268,7 +268,7 @@
     "proposal_checking": "Tikrinama užklausa…",
     "proposal_superseded": "Pakeista naujesniu pasiūlymu.",
     "proposal_unconfirmed": "Serveris nepatvirtino pasiūlymo.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Duomenų studija · {name}"
   },
   "assist_panel": {
     "no_response": "Iš asistento negautas joks atsakymas."
@@ -1481,7 +1481,7 @@
     "petitions": "Peticijos",
     "spending": "Išlaidos",
     "stories": "Istorijos",
-    "studio": "Studija",
+    "studio": "Duomenų studija",
     "back_feed": "← Srautas"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Visi projektai ({n})"
   },
   "studio_plot": {
-    "studio": "Studija",
+    "studio": "Duomenų studija",
     "plot_name": "Diagramos pavadinimas",
     "saved": "Išsaugota ✓",
     "save_plot": "Išsaugoti diagramą",
@@ -2047,7 +2047,7 @@
     "map": "Žemėlapis"
   },
   "studio_project": {
-    "studio": "Studija",
+    "studio": "Duomenų studija",
     "project_name": "Projekto pavadinimas",
     "share": "Dalytis",
     "view_only_access": "Turite tik peržiūros prieigą prie šio bendrinamo projekto.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Dar nėra diagramų. Sujunkite užklausas ir pavaizduokite rezultatą."
   },
   "studio_query": {
-    "studio": "Studija",
+    "studio": "Duomenų studija",
     "query_name": "Užklausos pavadinimas",
     "duplicate": "Dubliuoti",
     "confirm_delete": "Patvirtinti trynimą",

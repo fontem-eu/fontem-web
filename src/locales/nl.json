@@ -268,7 +268,7 @@
     "proposal_checking": "Query wordt gecontroleerd…",
     "proposal_superseded": "Vervangen door een nieuwer voorstel.",
     "proposal_unconfirmed": "Het voorstel is niet bevestigd door de server.",
-    "studio_chat": "Studio · {name}"
+    "studio_chat": "Data Studio · {name}"
   },
   "assist_panel": {
     "no_response": "Geen reactie ontvangen van de assistent."
@@ -1481,7 +1481,7 @@
     "petitions": "Petities",
     "spending": "Uitgaven",
     "stories": "Verhalen",
-    "studio": "Studio",
+    "studio": "Data Studio",
     "back_feed": "← Feed"
   },
   "not_found": {
@@ -2006,7 +2006,7 @@
     "all_projects": "Alle projecten ({n})"
   },
   "studio_plot": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "plot_name": "Naam van grafiek",
     "saved": "Opgeslagen ✓",
     "save_plot": "Grafiek opslaan",
@@ -2047,7 +2047,7 @@
     "map": "Kaart"
   },
   "studio_project": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "project_name": "Projectnaam",
     "share": "Delen",
     "view_only_access": "U hebt alleen-lezentoegang tot dit gedeelde project.",
@@ -2059,7 +2059,7 @@
     "no_plots_yet": "Nog geen grafieken. Combineer uw query's en zet het resultaat in een grafiek."
   },
   "studio_query": {
-    "studio": "Studio",
+    "studio": "Data Studio",
     "query_name": "Querynaam",
     "duplicate": "Dupliceren",
     "confirm_delete": "Verwijderen bevestigen",
