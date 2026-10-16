@@ -1015,7 +1015,8 @@
     "sending": "Wird gesendet…",
     "send_reset_link": "Link zum Zurücksetzen senden",
     "check_your_email": "Prüfen Sie Ihre E-Mails",
-    "if_account_exists_sent_link": "Falls ein Konto für diese Adresse existiert, haben wir einen Link zum Zurücksetzen Ihres Passworts gesendet. Er läuft in einer Stunde ab."
+    "if_account_exists_sent_link": "Falls ein Konto für diese Adresse existiert, haben wir einen Link zum Zurücksetzen Ihres Passworts gesendet. Er läuft in einer Stunde ab.",
+    "nothing_arrived_hint": "Nichts angekommen? Sehen Sie in Ihrem Spam-Ordner nach. Aus Sicherheitsgründen senden wir pro Konto nur wenige Links zum Zurücksetzen am Tag – wenn Sie bereits mehrmals einen angefordert haben, warten Sie 24 Stunden oder schreiben Sie an {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Unternehmen nach Land (Top 30)",

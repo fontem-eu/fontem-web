@@ -7,6 +7,10 @@
 import { ref } from 'vue'
 import { forgotPassword } from '../api/session.js'
 
+// Where a reader goes when no link comes. Kept out of the translations: an
+// "@" inside a vue-i18n message is link syntax, and one broke this page.
+const SUPPORT_EMAIL = 'team@dargle.eu'
+
 const email = ref('')
 const submitted = ref(false)
 const loading = ref(false)
@@ -60,7 +64,33 @@ async function onSubmit() {
         <p class="login-desc" data-testid="forgot-confirmation">
           {{ $t('forgot_password.if_account_exists_sent_link') }}
         </p>
+        <!-- The server sends an account only a few links a day and answers
+             the same either way, so this page cannot tell a reader they hit
+             the limit. It says so quietly, for whoever is still waiting. -->
+        <i18n-t
+          keypath="forgot_password.nothing_arrived_hint"
+          tag="p"
+          class="forgot-hint"
+          data-testid="forgot-limit-hint"
+        >
+          <template #email>
+            <a :href="`mailto:${SUPPORT_EMAIL}`">{{ SUPPORT_EMAIL }}</a>
+          </template>
+        </i18n-t>
       </template>
     </div>
   </div>
 </template>
+
+<style scoped>
+.forgot-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.forgot-hint a {
+  color: inherit;
+  text-decoration: underline;
+}
+</style>

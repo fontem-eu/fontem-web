@@ -1015,7 +1015,8 @@
     "sending": "Lähetetään…",
     "send_reset_link": "Lähetä nollauslinkki",
     "check_your_email": "Tarkista sähköpostisi",
-    "if_account_exists_sent_link": "Jos tälle osoitteelle on tili, olemme lähettäneet linkin salasanasi nollaamiseksi. Se vanhenee tunnin kuluttua."
+    "if_account_exists_sent_link": "Jos tälle osoitteelle on tili, olemme lähettäneet linkin salasanasi nollaamiseksi. Se vanhenee tunnin kuluttua.",
+    "nothing_arrived_hint": "Eikö mitään tullut? Tarkista roskapostikansio. Turvallisuussyistä lähetämme kullekin tilille vain muutaman nollauslinkin päivässä — jos olet jo pyytänyt linkkiä useasti, odota 24 tuntia tai kirjoita osoitteeseen {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Yritykset maittain (Top 30)",

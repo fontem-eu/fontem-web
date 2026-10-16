@@ -1015,7 +1015,8 @@
     "sending": "Invio in corso…",
     "send_reset_link": "Invia link di reimpostazione",
     "check_your_email": "Controlli la Sua email",
-    "if_account_exists_sent_link": "Se esiste un account per quell'indirizzo, abbiamo inviato un link per reimpostare la password. Scade entro un'ora."
+    "if_account_exists_sent_link": "Se esiste un account per quell'indirizzo, abbiamo inviato un link per reimpostare la password. Scade entro un'ora.",
+    "nothing_arrived_hint": "Non è arrivato nulla? Controlli la cartella dello spam. Per sicurezza, ogni account riceve solo pochi link di reimpostazione al giorno: se ne ha già richiesti diversi, attenda 24 ore o ci scriva a {email}."
   },
   "gleif_d_q": {
     "companies_by_country_top_30": "Aziende per paese (Top 30)",
