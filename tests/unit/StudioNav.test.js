@@ -17,26 +17,28 @@ function seed() {
 describe('StudioNav (server-backed drawer tree)', () => {
   beforeEach(() => { api.__reset(); useStudio().reset(); push.mockReset(); routeParams = {} })
 
-  it('renders projects already expanded: queries, plots and add actions without a click', async () => {
+  it('lists projects collapsed: names only, their queries and plots one click away', async () => {
     seed()
     const w = mount(StudioNav); await flushPromises()
     expect(w.find('[data-testid="studio-nav-project"]').text()).toContain('Corruption')
-    expect(w.find('[data-testid="nav-project-toggle-p1"]').attributes('aria-expanded')).toBe('true')
-    expect(w.find('[data-testid="studio-nav-query"]').text()).toContain('contracts')
-    expect(w.find('[data-testid="studio-nav-plot"]').text()).toContain('Overview')
-    expect(w.find('[data-testid="nav-new-query"]').exists()).toBe(true)
-    expect(w.find('[data-testid="nav-new-plot"]').exists()).toBe(true)
+    expect(w.find('[data-testid="nav-project-toggle-p1"]').attributes('aria-expanded')).toBe('false')
+    expect(w.find('[data-testid="studio-nav-query"]').exists()).toBe(false)
+    expect(w.find('[data-testid="studio-nav-plot"]').exists()).toBe(false)
   })
 
-  it('collapses a project on request, and opens it again', async () => {
+  it('opens a project on request — queries, plots and add actions — and closes it again', async () => {
     seed()
     const w = mount(StudioNav); await flushPromises()
     const toggle = () => w.find('[data-testid="nav-project-toggle-p1"]')
     await toggle().trigger('click')
+    expect(toggle().attributes('aria-expanded')).toBe('true')
+    expect(w.find('[data-testid="studio-nav-query"]').text()).toContain('contracts')
+    expect(w.find('[data-testid="studio-nav-plot"]').text()).toContain('Overview')
+    expect(w.find('[data-testid="nav-new-query"]').exists()).toBe(true)
+    expect(w.find('[data-testid="nav-new-plot"]').exists()).toBe(true)
+    await toggle().trigger('click')
     expect(toggle().attributes('aria-expanded')).toBe('false')
     expect(w.find('[data-testid="studio-nav-query"]').exists()).toBe(false)
-    await toggle().trigger('click')
-    expect(w.find('[data-testid="studio-nav-query"]').exists()).toBe(true)
   })
 
   describe('with a limit (the rail)', () => {
