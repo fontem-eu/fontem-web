@@ -1277,6 +1277,26 @@
     "pipeline_never": "Dnevna sinkronizacija zrcala nikada nije pokrenuta u ovom okruženju.",
     "pipeline_bad": "Problem s dnevnom sinkronizacijom zrcala"
   },
+  "live": {
+    "unseen_by_assistant": "Promijenio asistent od vašeg zadnjeg posjeta",
+    "unseen_by_someone": "Promijenio netko drugi od vašeg zadnjeg posjeta",
+    "updated_by_assistant": "Upravo ažurirao asistent.",
+    "updated_by_someone": "Upravo ažurirao netko drugi.",
+    "query_changed_by_assistant": "Asistent je promijenio ovaj upit dok ste ga uređivali.",
+    "query_changed_by_someone": "Netko drugi je promijenio ovaj upit dok ste ga uređivali.",
+    "plot_changed_by_assistant": "Asistent je promijenio ovaj grafikon dok ste ga uređivali.",
+    "plot_changed_by_someone": "Netko drugi je promijenio ovaj grafikon dok ste ga uređivali.",
+    "query_deleted": "Ovaj je upit izbrisan negdje drugdje. Ovdje se više ništa neće spremiti.",
+    "plot_deleted": "Ovaj je grafikon izbrisan negdje drugdje.",
+    "story_deleted": "Ova je priča izbrisana.",
+    "story_published_meanwhile": "Dok ste uređivali, objavljena je novija verzija ove priče. Vaš nacrt je nepromijenjen.",
+    "story_meta_changed_by_assistant": "Asistent je promijenio naslov ili sažetak ove priče.",
+    "story_meta_changed_by_someone": "Netko drugi je promijenio naslov ili sažetak ove priče.",
+    "load_latest": "Učitaj najnoviju",
+    "keep_mine": "Zadrži moju",
+    "use_theirs": "Koristi njihovu",
+    "dismiss": "Zatvori"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Registar lobiranja EU",
     "lobbying_cost_distribution": "Raspodjela troškova lobiranja",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Natrag na početnu",
     "page_not_found": "Stranica nije pronađena",
     "the_page_youre_looking_for_doesnt_exist_": "Stranica koju tražiš ne postoji ili je premještena."
+  },
+  "notifications": {
+    "title": "Obavijesti",
+    "open": "Obavijesti",
+    "open_unread": "Obavijesti (nepročitano: {n})",
+    "empty": "Još ništa. Ovdje će se pojaviti odgovori u raspravama u kojima sudjelujete.",
+    "loading": "Učitavanje…",
+    "failed": "Obavijesti se nisu mogle učitati.",
+    "mark_all": "Označi sve kao pročitano",
+    "more": "Prikaži više",
+    "someone": "Netko",
+    "reason": {
+      "reply_to_you": "{name} je odgovorio/la na vaš komentar u „{title}”",
+      "your_discussion": "{name} je komentirao/la vašu raspravu „{title}”",
+      "joined_discussion": "{name} je komentirao/la „{title}”, gdje ste sudjelovali",
+      "following": "{name} je komentirao/la „{title}”, koju pratite",
+      "story_discussion": "{name} je pokrenuo/la raspravu o vašoj priči „{story}”: „{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostatova NUTS klasifikacija — geografska pokrivenost tvrtki i ustanova",

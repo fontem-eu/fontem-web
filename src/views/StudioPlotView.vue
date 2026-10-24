@@ -19,7 +19,10 @@ import { useDuckDB } from '../composables/useDuckDB.js'
 import { buildChartProps, specToPipelineConfig } from '../composables/studioPlot.js'
 import { detectNuts } from '../composables/nutsDetect.js'
 import QueryEditor from '../components/QueryEditor.vue'
+import LiveChangeBar from '../components/LiveChangeBar.vue'
 import { usePocket } from '../composables/usePocket.js'
+import { markEntitySeen } from '../composables/useUnseen.js'
+import { useI18n } from 'vue-i18n'
 
 const CHARTS = [{ key: 'bar_h', label: 'studio_plot.bar' }, { key: 'line', label: 'studio_plot.line' }, { key: 'corr_matrix', label: 'studio_plot.correlation' }, { key: 'stat', label: 'studio_plot.stat' }, { key: 'atlas_map', label: 'studio_plot.map' }]
 const route = useRoute()
@@ -49,6 +52,17 @@ const pocketed = ref(false)
 const qCols = reactive({})       // new mode: query id -> columns
 const editCols = reactive({})    // edit mode: source name -> columns
 const autoFilled = ref('')       // last auto-generated transform (detects user edits)
+const { t } = useI18n()
+// The stored version this builder was loaded from; a save says so, and one
+// over a newer version is refused (409) rather than replacing it.
+const base = ref(null)
+// What the builder held when it was loaded: changed since, it has edits.
+let loadedAs = ''
+// The plot changed elsewhere while it has edits here: 'agent' | 'someone'.
+const conflictBy = ref(null)
+const updatedBy = ref(null)
+const removed = ref(false)
+let updatedTimer = null
 
 // Cache the last combine result in the browser so a saved plot renders on open
 // without re-clicking; the combine only re-runs live when the user asks.
@@ -102,7 +116,12 @@ async function hydrate() {
   }
   combine.result = null; combine.error = null
   if (editMode.value) loadCachedRun()  // render the saved plot immediately
+  base.value = editMode.value ? (studio.getPlot(pid, route.params.plotId)?.updated_at ?? null) : null
+  conflictBy.value = null
+  removed.value = false
+  loadedAs = snapshot()
   ready.value = true
+  if (editMode.value) markEntitySeen('data_plot', route.params.plotId)
 }
 onMounted(hydrate)
 watch(() => route.params.plotId, hydrate)
@@ -234,12 +253,26 @@ const currentSpec = () => ({
   ...(eventSpec() ? { events: eventSpec() } : {}),
 })
 
-async function savePlot() {
-  if (!canEdit.value) return
+function snapshot() {
+  try { return JSON.stringify({ name: plotName.value, spec: currentSpec() }) } catch { return '' }
+}
+
+async function savePlot({ force = false } = {}) {
+  if (!canEdit.value || removed.value) return
   const pid = route.params.projectId
   const name = plotName.value.trim() || 'Untitled plot'
   if (editMode.value) {
-    await studio.updatePlot(pid, route.params.plotId, { name, spec: currentSpec() })
+    const body = { name, spec: currentSpec() }
+    if (!force && base.value) body.base_updated_at = base.value
+    try {
+      const pl = await studio.updatePlot(pid, route.params.plotId, body)
+      base.value = pl.updated_at ?? base.value
+      conflictBy.value = null
+      loadedAs = snapshot()
+    } catch (e) {
+      if (e?.status === 409) { conflictBy.value = conflictBy.value || 'someone'; return }
+      throw e
+    }
     saveRun(route.params.plotId)
   } else {
     const pl = await studio.createPlot(pid, { name, spec: currentSpec() })
@@ -249,6 +282,33 @@ async function savePlot() {
   saved.value = true
   setTimeout(() => { saved.value = false }, 2000)
 }
+
+// Changed elsewhere (the assistant, a co-editor, another tab of this user).
+// A builder nobody has touched since it loaded simply reloads; one with
+// edits asks first.
+const disposeRemote = studio.onRemoteChange(async (event, fresh) => {
+  if (event.entity_type !== 'data_plot' || event.entity_id !== route.params.plotId) return
+  if (!fresh) { removed.value = true; return }
+  if (fresh.updated_at && fresh.updated_at === base.value) return
+  const by = event.actor_kind === 'agent' ? 'agent' : 'someone'
+  if (snapshot() !== loadedAs) { conflictBy.value = by; return }
+  await hydrate()
+  updatedBy.value = by
+  clearTimeout(updatedTimer)
+  updatedTimer = setTimeout(() => { updatedBy.value = null }, 6000)
+})
+onBeforeUnmount(() => { disposeRemote(); clearTimeout(updatedTimer) })
+
+async function takeTheirs() {
+  conflictBy.value = null
+  await hydrate()
+}
+function keepMine() {
+  conflictBy.value = null
+  return savePlot({ force: true })
+}
+const conflictMessage = computed(() => (conflictBy.value === 'agent'
+  ? t('live.plot_changed_by_assistant') : t('live.plot_changed_by_someone')))
 
 function pocket() {
   // Through the shared converter: the assistant's insert_studio_plot
@@ -269,10 +329,27 @@ function pocket() {
       <router-link :to="`/studio/p/${project.id}`">{{ project.name }}</router-link>
     </nav>
 
+    <LiveChangeBar v-if="removed" :message="t('live.plot_deleted')" test-id="plot-removed" />
+    <LiveChangeBar
+      v-else-if="conflictBy"
+      :message="conflictMessage"
+      :primary-label="t('live.load_latest')"
+      :secondary-label="t('live.keep_mine')"
+      test-id="plot-conflict"
+      @primary="takeTheirs"
+      @secondary="keepMine"
+    />
+    <LiveChangeBar
+      v-else-if="updatedBy"
+      tone="info"
+      :message="updatedBy === 'agent' ? t('live.updated_by_assistant') : t('live.updated_by_someone')"
+      test-id="plot-updated"
+    />
+
     <div class="phead">
       <input v-model="plotName" class="pname" data-testid="plot-name" spellcheck="false" :aria-label="$t('studio_plot.plot_name')" :readonly="!canEdit" />
       <div class="pactions">
-        <button v-if="canEdit" type="button" class="sbtn sbtn--primary" data-testid="plot-save" :disabled="!activeSources.length" @click="savePlot">{{ saved ? $t('studio_plot.saved') : $t('studio_plot.save_plot') }}</button>
+        <button v-if="canEdit" type="button" class="sbtn sbtn--primary" data-testid="plot-save" :disabled="!activeSources.length" @click="savePlot()">{{ saved ? $t('studio_plot.saved') : $t('studio_plot.save_plot') }}</button>
         <button type="button" class="sbtn" data-testid="plot-pocket" :disabled="!combine.result" @click="pocket">{{ pocketed ? $t('studio_plot.pocketed') : $t('studio_plot.pocket') }}</button>
       </div>
     </div>

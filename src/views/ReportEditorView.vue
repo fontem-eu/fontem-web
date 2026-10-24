@@ -56,6 +56,9 @@ import RevisionHistory from '../components/RevisionHistory.vue'
 import { openReview } from '../api/community.js'
 import { fetchNutsRegions } from '../api/nuts.js'
 import TranslationControls from '../components/TranslationControls.vue'
+import LiveChangeBar from '../components/LiveChangeBar.vue'
+import { onLiveChange } from '../composables/useLive.js'
+import { markEntitySeen } from '../composables/useUnseen.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -391,6 +394,44 @@ async function reloadCurrentDocument() {
   await loadReport()
 }
 
+// Changes a co-author (or this user, in another tab) made while this editor
+// is open. Each author writes to a draft of their own, so a publish does
+// not touch this buffer — it is only news. A new title or summary would be
+// overwritten by the next save (they carry no version), so that one asks.
+const liveChange = ref(null)   // { kind: 'published' | 'meta' | 'deleted', by, title, abstract }
+async function onStoryChanged(event) {
+  const by = event.actor_kind === 'agent' ? 'agent' : 'someone'
+  if (event.action === 'deleted') { liveChange.value = { kind: 'deleted', by }; return }
+  if (event.part === 'content') { liveChange.value = { kind: 'published', by }; return }
+  if (event.part !== 'meta') return
+  const fresh = await getReport(reportId)
+  if ((fresh.title || '') === title.value && (fresh.abstract || '') === abstract.value) return
+  liveChange.value = { kind: 'meta', by, title: fresh.title || '', abstract: fresh.abstract || '' }
+}
+const disposeLive = onLiveChange((event) => {
+  if (event.entity_type !== 'story' || event.entity_id !== reportId) return
+  onStoryChanged(event).catch(() => { /* a reload will show it */ })
+})
+onBeforeUnmount(disposeLive)
+function useTheirMeta() {
+  if (liveChange.value?.kind !== 'meta') return
+  title.value = liveChange.value.title
+  abstract.value = liveChange.value.abstract
+  liveChange.value = null
+  markEntitySeen('story', reportId)
+}
+function dismissLiveChange() {
+  liveChange.value = null
+  markEntitySeen('story', reportId)
+}
+const liveChangeMessage = computed(() => {
+  const c = liveChange.value
+  if (!c) return ''
+  if (c.kind === 'deleted') return t('live.story_deleted')
+  if (c.kind === 'published') return t('live.story_published_meanwhile')
+  return c.by === 'agent' ? t('live.story_meta_changed_by_assistant') : t('live.story_meta_changed_by_someone')
+})
+
 async function onProposalApplied({ action, category, params }) {
   if (category === 'metadata') {
     if (action === 'update_title' && params?.title !== undefined) {
@@ -435,6 +476,7 @@ const reportContext = computed(() => {
 async function loadReport() {
   try {
     const report = await getReport(reportId)
+    markEntitySeen('story', reportId)
     title.value = report.title || ''
     abstract.value = report.abstract || ''
     visibility.value = report.visibility || 'private'
@@ -713,6 +755,16 @@ async function save() {
         @click="reloadCurrentDocument"
       >{{ $t('report_editor.load_current_version') }}</button>
     </div>
+    <LiveChangeBar
+      v-if="liveChange"
+      :tone="liveChange.kind === 'published' ? 'info' : 'warn'"
+      :message="liveChangeMessage"
+      :primary-label="liveChange.kind === 'meta' ? $t('live.use_theirs') : ''"
+      :secondary-label="liveChange.kind === 'meta' ? $t('live.keep_mine') : $t('live.dismiss')"
+      test-id="editor-live-change"
+      @primary="useTheirMeta"
+      @secondary="dismissLiveChange"
+    />
     <div v-if="loading" class="loading-msg">{{ $t('app.loading_story') }}</div>
 
     <template v-else>

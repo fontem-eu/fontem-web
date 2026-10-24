@@ -1277,6 +1277,26 @@
     "pipeline_never": "Den dagliga spegelsynkroniseringen har aldrig körts i den här miljön.",
     "pipeline_bad": "Problem med den dagliga spegelsynkroniseringen"
   },
+  "live": {
+    "unseen_by_assistant": "Ändrad av assistenten sedan du senast tittade",
+    "unseen_by_someone": "Ändrad av någon annan sedan du senast tittade",
+    "updated_by_assistant": "Uppdaterad av assistenten alldeles nyss.",
+    "updated_by_someone": "Uppdaterad av någon annan alldeles nyss.",
+    "query_changed_by_assistant": "Assistenten ändrade den här frågan medan du redigerade den.",
+    "query_changed_by_someone": "Någon annan ändrade den här frågan medan du redigerade den.",
+    "plot_changed_by_assistant": "Assistenten ändrade det här diagrammet medan du redigerade det.",
+    "plot_changed_by_someone": "Någon annan ändrade det här diagrammet medan du redigerade det.",
+    "query_deleted": "Den här frågan raderades någon annanstans. Inget mer sparas här.",
+    "plot_deleted": "Det här diagrammet raderades någon annanstans.",
+    "story_deleted": "Den här berättelsen har raderats.",
+    "story_published_meanwhile": "Medan du redigerade publicerades en nyare version av den här berättelsen. Ditt utkast är oförändrat.",
+    "story_meta_changed_by_assistant": "Assistenten ändrade titeln eller sammanfattningen för den här berättelsen.",
+    "story_meta_changed_by_someone": "Någon annan ändrade titeln eller sammanfattningen för den här berättelsen.",
+    "load_latest": "Ladda den senaste",
+    "keep_mine": "Behåll min",
+    "use_theirs": "Använd deras",
+    "dismiss": "Stäng"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU-lobbyregister",
     "lobbying_cost_distribution": "Fördelning av lobbingkostnader",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Tillbaka till start",
     "page_not_found": "Sidan hittades inte",
     "the_page_youre_looking_for_doesnt_exist_": "Sidan du söker finns inte eller har flyttats."
+  },
+  "notifications": {
+    "title": "Aviseringar",
+    "open": "Aviseringar",
+    "open_unread": "Aviseringar ({n} olästa)",
+    "empty": "Inget än. Svar i diskussioner du deltar i visas här.",
+    "loading": "Laddar…",
+    "failed": "Aviseringarna kunde inte laddas.",
+    "mark_all": "Markera alla som lästa",
+    "more": "Visa fler",
+    "someone": "Någon",
+    "reason": {
+      "reply_to_you": "{name} svarade på din kommentar i ”{title}”",
+      "your_discussion": "{name} kommenterade din diskussion ”{title}”",
+      "joined_discussion": "{name} kommenterade i ”{title}”, där du deltog",
+      "following": "{name} kommenterade i ”{title}”, som du följer",
+      "story_discussion": "{name} startade en diskussion om din berättelse ”{story}”: ”{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-klassificering — geografisk täckning av företag och myndigheter",

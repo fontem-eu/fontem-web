@@ -1277,6 +1277,26 @@
     "pipeline_never": "Ikdienas spoguļa sinhronizācija šajā vidē nekad nav izpildīta.",
     "pipeline_bad": "Ikdienas spoguļa sinhronizācijas problēma"
   },
+  "live": {
+    "unseen_by_assistant": "Asistents mainīja kopš jūsu pēdējā apmeklējuma",
+    "unseen_by_someone": "Kāds cits mainīja kopš jūsu pēdējā apmeklējuma",
+    "updated_by_assistant": "Asistents tikko atjaunināja.",
+    "updated_by_someone": "Kāds cits tikko atjaunināja.",
+    "query_changed_by_assistant": "Asistents mainīja šo vaicājumu, kamēr jūs to rediģējāt.",
+    "query_changed_by_someone": "Kāds cits mainīja šo vaicājumu, kamēr jūs to rediģējāt.",
+    "plot_changed_by_assistant": "Asistents mainīja šo diagrammu, kamēr jūs to rediģējāt.",
+    "plot_changed_by_someone": "Kāds cits mainīja šo diagrammu, kamēr jūs to rediģējāt.",
+    "query_deleted": "Šis vaicājums tika dzēsts citur. Šeit vairs nekas netiks saglabāts.",
+    "plot_deleted": "Šī diagramma tika dzēsta citur.",
+    "story_deleted": "Šis stāsts ir dzēsts.",
+    "story_published_meanwhile": "Kamēr jūs rediģējāt, tika publicēta jaunāka šī stāsta versija. Jūsu melnraksts nav mainīts.",
+    "story_meta_changed_by_assistant": "Asistents mainīja šī stāsta nosaukumu vai kopsavilkumu.",
+    "story_meta_changed_by_someone": "Kāds cits mainīja šī stāsta nosaukumu vai kopsavilkumu.",
+    "load_latest": "Ielādēt jaunāko",
+    "keep_mine": "Paturēt manu",
+    "use_theirs": "Izmantot viņu",
+    "dismiss": "Aizvērt"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "ES lobēšanas reģistrs",
     "lobbying_cost_distribution": "Lobēšanas izmaksu sadalījums",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Atpakaļ uz sākumu",
     "page_not_found": "Lapa nav atrasta",
     "the_page_youre_looking_for_doesnt_exist_": "Meklētā lapa neeksistē vai ir pārvietota."
+  },
+  "notifications": {
+    "title": "Paziņojumi",
+    "open": "Paziņojumi",
+    "open_unread": "Paziņojumi ({n} nelasīti)",
+    "empty": "Pagaidām nekā. Šeit parādīsies atbildes diskusijās, kurās piedalāties.",
+    "loading": "Ielādē…",
+    "failed": "Paziņojumus neizdevās ielādēt.",
+    "mark_all": "Atzīmēt visus kā lasītus",
+    "more": "Rādīt vairāk",
+    "someone": "Kāds",
+    "reason": {
+      "reply_to_you": "{name} atbildēja uz jūsu komentāru diskusijā „{title}”",
+      "your_discussion": "{name} komentēja jūsu diskusiju „{title}”",
+      "joined_discussion": "{name} komentēja diskusijā „{title}”, kurā piedalījāties",
+      "following": "{name} komentēja diskusijā „{title}”, kurai sekojat",
+      "story_discussion": "{name} sāka diskusiju par jūsu stāstu „{story}”: „{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS klasifikācija — uzņēmumu un iestāžu ģeogrāfiskais pārklājums",

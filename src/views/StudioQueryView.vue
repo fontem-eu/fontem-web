@@ -19,6 +19,8 @@ import { useStudioProposal } from '../composables/useStudioProposal.js'
 import { ENGINES, engine, runSource } from '../composables/studioEngines.js'
 import QueryEditor from '../components/QueryEditor.vue'
 import SchemaPanel from '../components/SchemaPanel.vue'
+import LiveChangeBar from '../components/LiveChangeBar.vue'
+import { markEntitySeen } from '../composables/useUnseen.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -33,6 +35,17 @@ const query = ref(null)
 const ready = ref(false)
 const confirmDelete = ref(false)
 const showSchema = ref(true)
+// The version this editor's text is based on. Every save says so, and a
+// save over a newer one — the assistant's, a co-editor's — is refused
+// (409) instead of silently replacing it.
+const base = ref(null)
+// The query changed under unsaved edits: { current, by }. The bar decides.
+const conflict = ref(null)
+// It changed with nothing unsaved here, and was simply updated: who did it,
+// shown for a moment. 'agent' | 'someone' | null.
+const updatedBy = ref(null)
+const removed = ref(false)
+let updatedTimer = null
 const canEdit = computed(() => project.value?.my_access?.can_edit !== false)
 
 // The proposal that concerns THIS query. The pending one is a singleton and
@@ -73,27 +86,99 @@ async function hydrate() {
   draft.name = query.value.name
   draft.lang = query.value.lang
   draft.query = query.value.query
+  base.value = query.value.updated_at ?? null
+  conflict.value = null
+  updatedBy.value = null
+  removed.value = false
   run.result = null; run.error = null; run.loading = false
   registerContext()
   await nextTick() // let the hydrate-driven draft watch flush before enabling autosave
   ready.value = true
+  markEntitySeen('data_query', queryId)
 }
 onMounted(hydrate)
 watch(() => route.params.queryId, hydrate)
 onBeforeUnmount(() => { if (disposeContext) disposeContext() })
 
 let saveTimer = null
-function persist() {
-  if (!canEdit.value) return Promise.resolve()
-  return Promise.resolve(studio.updateQuery(route.params.projectId, route.params.queryId,
-    { name: draft.name.trim() || 'Untitled', lang: draft.lang, query: draft.query }))
+let saving = false
+// Edits not yet stored: the debounce is running or a save is in flight.
+const unsaved = () => saveTimer !== null || saving
+
+async function save(body, { force = false } = {}) {
+  const { projectId, queryId } = route.params
+  saving = true
+  try {
+    const q = await studio.updateQuery(projectId, queryId,
+      force ? body : { ...body, base_updated_at: base.value })
+    base.value = q.updated_at ?? base.value
+    conflict.value = null
+    return q
+  } catch (e) {
+    if (e?.status === 409 && e.body?.current) {
+      conflict.value = { current: e.body.current, by: conflict.value?.by || 'someone' }
+      return null
+    }
+    throw e
+  } finally {
+    saving = false
+  }
+}
+
+function persist({ force = false } = {}) {
+  if (!canEdit.value || removed.value) return Promise.resolve()
+  return save({ name: draft.name.trim() || 'Untitled', lang: draft.lang, query: draft.query }, { force })
 }
 watch(draft, () => {
   if (!ready.value) return
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(persist, 500)
+  saveTimer = setTimeout(() => {
+    saveTimer = null
+    persist().catch(() => {})
+  }, 500)
 })
-onBeforeUnmount(() => clearTimeout(saveTimer))
+onBeforeUnmount(() => { clearTimeout(saveTimer); clearTimeout(updatedTimer) })
+
+// Somebody else changed this query (the assistant, a co-editor, this user
+// in another tab). With nothing unsaved here the editor just takes it; with
+// edits in progress it asks, rather than either side losing work.
+async function adopt(fresh) {
+  ready.value = false
+  draft.name = fresh.name
+  draft.lang = fresh.lang
+  draft.query = fresh.query
+  base.value = fresh.updated_at ?? base.value
+  conflict.value = null
+  await nextTick()
+  ready.value = true
+}
+const disposeRemote = studio.onRemoteChange(async (event, fresh) => {
+  if (event.entity_type !== 'data_query' || event.entity_id !== route.params.queryId) return
+  if (!fresh) { removed.value = true; clearTimeout(saveTimer); saveTimer = null; return }
+  if (fresh.updated_at && fresh.updated_at === base.value) return
+  const by = event.actor_kind === 'agent' ? 'agent' : 'someone'
+  if (unsaved()) { conflict.value = { current: { ...fresh }, by }; return }
+  await adopt(fresh)
+  updatedBy.value = by
+  clearTimeout(updatedTimer)
+  updatedTimer = setTimeout(() => { updatedBy.value = null }, 6000)
+  markEntitySeen('data_query', event.entity_id)
+})
+onBeforeUnmount(disposeRemote)
+
+async function takeTheirs() {
+  if (!conflict.value) return
+  clearTimeout(saveTimer); saveTimer = null
+  await adopt(conflict.value.current)
+  markEntitySeen('data_query', route.params.queryId)
+}
+async function keepMine() {
+  clearTimeout(saveTimer); saveTimer = null
+  conflict.value = null
+  await persist({ force: true })
+}
+const conflictMessage = computed(() => (conflict.value?.by === 'agent'
+  ? t('live.query_changed_by_assistant') : t('live.query_changed_by_someone')))
 
 // Accepting a proposal, here, where the query is open: the editor text, the
 // autosave and the server move together. Setting the draft schedules the
@@ -107,9 +192,8 @@ const disposeApplier = proposals.registerApplier(async (p) => {
   if (p.lang) draft.lang = p.lang
   draft.query = p.query
   await nextTick()
-  clearTimeout(saveTimer)
-  await studio.updateQuery(projectId, queryId,
-    { name: draft.name.trim() || 'Untitled', lang: draft.lang, query: p.query })
+  clearTimeout(saveTimer); saveTimer = null
+  await save({ name: draft.name.trim() || 'Untitled', lang: draft.lang, query: p.query })
   return true
 })
 onBeforeUnmount(disposeApplier)
@@ -153,10 +237,10 @@ async function execute() {
   // they just ran. Showing the result first let a fast run beat its own
   // save — a reload then opened the previous text (the STUDIO e2e flake).
   clearTimeout(saveTimer)
-  const saving = persist().catch(() => {})
+  const stored = persist().catch(() => {})
   try {
     const result = await runSource(draft.lang, draft.query)
-    await saving
+    await stored
     run.result = result
   } catch (e) { run.error = e.message } finally { run.loading = false }
 }
@@ -201,6 +285,26 @@ async function remove() {
 
     <div class="qbody">
       <div class="qedit">
+        <LiveChangeBar
+          v-if="removed"
+          :message="$t('live.query_deleted')"
+          test-id="query-removed"
+        />
+        <LiveChangeBar
+          v-else-if="conflict"
+          :message="conflictMessage"
+          :primary-label="$t('live.load_latest')"
+          :secondary-label="$t('live.keep_mine')"
+          test-id="query-conflict"
+          @primary="takeTheirs"
+          @secondary="keepMine"
+        />
+        <LiveChangeBar
+          v-else-if="updatedBy"
+          tone="info"
+          :message="updatedBy === 'agent' ? $t('live.updated_by_assistant') : $t('live.updated_by_someone')"
+          test-id="query-updated"
+        />
         <div v-if="proposalFor" class="qproposal" data-testid="query-proposal">
           <strong>{{ $t('studio_query.proposal_title') }}</strong>
           <p class="qproposal-why" data-testid="query-proposal-explanation">{{ proposalFor.explanation }}</p>

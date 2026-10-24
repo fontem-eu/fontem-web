@@ -23,6 +23,8 @@ vi.mock('../../src/api/community.js', () => ({
   getReport: (...a) => getReport(...a),
   getTranslation: vi.fn(),
   getUserProfile: vi.fn().mockResolvedValue(null),
+  // The live stream and unseen marks (api/live.js) go through request().
+  request: vi.fn().mockResolvedValue(null),
 }))
 vi.mock('../../src/api/nuts.js', () => ({ fetchNutsRegions: vi.fn().mockResolvedValue([]) }))
 vi.mock('vue-router', () => ({ useRoute: () => ({ params: { id: 'r1' } }) }))

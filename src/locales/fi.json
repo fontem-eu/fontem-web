@@ -1277,6 +1277,26 @@
     "pipeline_never": "Päivittäistä peilisynkronointia ei ole koskaan ajettu tässä ympäristössä.",
     "pipeline_bad": "Ongelma päivittäisessä peilisynkronoinnissa"
   },
+  "live": {
+    "unseen_by_assistant": "Avustaja muutti tätä viime käyntisi jälkeen",
+    "unseen_by_someone": "Joku muu muutti tätä viime käyntisi jälkeen",
+    "updated_by_assistant": "Avustaja päivitti tämän juuri.",
+    "updated_by_someone": "Joku muu päivitti tämän juuri.",
+    "query_changed_by_assistant": "Avustaja muutti tätä kyselyä, kun muokkasit sitä.",
+    "query_changed_by_someone": "Joku muu muutti tätä kyselyä, kun muokkasit sitä.",
+    "plot_changed_by_assistant": "Avustaja muutti tätä kaaviota, kun muokkasit sitä.",
+    "plot_changed_by_someone": "Joku muu muutti tätä kaaviota, kun muokkasit sitä.",
+    "query_deleted": "Tämä kysely poistettiin muualla. Tänne ei tallenneta enää mitään.",
+    "plot_deleted": "Tämä kaavio poistettiin muualla.",
+    "story_deleted": "Tämä tarina poistettiin.",
+    "story_published_meanwhile": "Muokatessasi tarinasta julkaistiin uudempi versio. Luonnoksesi on ennallaan.",
+    "story_meta_changed_by_assistant": "Avustaja muutti tämän tarinan otsikkoa tai tiivistelmää.",
+    "story_meta_changed_by_someone": "Joku muu muutti tämän tarinan otsikkoa tai tiivistelmää.",
+    "load_latest": "Lataa uusin",
+    "keep_mine": "Pidä omani",
+    "use_theirs": "Käytä heidän versiotaan",
+    "dismiss": "Sulje"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU:n lobbausrekisteri",
     "lobbying_cost_distribution": "Lobbauskustannusten jakauma",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Takaisin etusivulle",
     "page_not_found": "Sivua ei löytynyt",
     "the_page_youre_looking_for_doesnt_exist_": "Etsimääsi sivua ei ole olemassa tai se on siirretty."
+  },
+  "notifications": {
+    "title": "Ilmoitukset",
+    "open": "Ilmoitukset",
+    "open_unread": "Ilmoitukset ({n} lukematta)",
+    "empty": "Ei vielä mitään. Vastaukset keskusteluissa, joihin osallistut, näkyvät tässä.",
+    "loading": "Ladataan…",
+    "failed": "Ilmoituksia ei voitu ladata.",
+    "mark_all": "Merkitse kaikki luetuiksi",
+    "more": "Näytä lisää",
+    "someone": "Joku",
+    "reason": {
+      "reply_to_you": "{name} vastasi kommenttiisi keskustelussa ”{title}”",
+      "your_discussion": "{name} kommentoi keskusteluasi ”{title}”",
+      "joined_discussion": "{name} kommentoi keskustelussa ”{title}”, johon osallistuit",
+      "following": "{name} kommentoi keskustelussa ”{title}”, jota seuraat",
+      "story_discussion": "{name} aloitti keskustelun tarinastasi ”{story}”: ”{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostatin NUTS-luokitus — yritysten ja viranomaisten maantieteellinen kattavuus",

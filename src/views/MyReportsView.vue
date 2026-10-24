@@ -3,6 +3,7 @@ import { ref, onMounted, watch } from 'vue'
 import { useLang } from '../composables/useLang.js'
 import { useRouter } from 'vue-router'
 import { listReports, createReport, listDossiers, createDossier, openReview } from '../api/community.js'
+import UnseenDot from '../components/UnseenDot.vue'
 
 const router = useRouter()
 
@@ -165,7 +166,7 @@ function truncate(text, maxLen = 140) {
         @click="router.push(`/stories/${s.id}`)"
       >
         <div class="card-top">
-          <h2 class="card-title">{{ s.title }}</h2>
+          <h2 class="card-title">{{ s.title }}<UnseenDot entity-type="story" :entity-id="s.id" /></h2>
           <span
             class="visibility-badge"
             :class="`badge-${s.visibility || 'private'}`"

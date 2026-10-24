@@ -15,12 +15,16 @@ import AssistPanel from './components/AssistPanel.vue'
 import ToastStack from './components/ToastStack.vue'
 import { rateLimited } from './api/_retry.js'
 import I18nPluralProbe from './components/I18nPluralProbe.vue'
+import { startLive } from './composables/useLive.js'
 const { init: initTheme } = useTheme()
 // The UI language is settled in main.js, before the app mounts — not
 // here: a parent's onMounted runs after its children's, so every page
 // had already sent its first requests without a language.
 onMounted(() => {
   initTheme()
+  // One live stream per tab, while signed in: Data Studio, stories and the
+  // bell hear of changes without a reload. See composables/useLive.js.
+  startLive()
 })
 
 // Per-route document.title + meta description, reactive to locale switch.

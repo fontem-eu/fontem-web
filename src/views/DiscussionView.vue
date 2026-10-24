@@ -4,7 +4,7 @@
  * voices, and — for the reader's own posts — where each stands in its
  * check. Moderators see every post and can decide on it here too.
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import {
@@ -15,6 +15,8 @@ import PostBody from '../components/discussions/PostBody.vue'
 import PostComposer from '../components/discussions/PostComposer.vue'
 import PostPhotos from '../components/discussions/PostPhotos.vue'
 import VoiceButton from '../components/discussions/VoiceButton.vue'
+import { useNotifications } from '../composables/useNotifications.js'
+import { onLiveChange } from '../composables/useLive.js'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -25,6 +27,16 @@ const replying = ref(null)
 const reporting = ref({ id: null, reason: 'insult', details: '', sent: new Set() })
 const appealing = ref({ id: null, note: '', error: '' })
 
+const notifications = useNotifications()
+
+// A link from the bell names a post (#post-<id>). The router scrolls before
+// the thread is here, so this does it once the post exists.
+async function scrollToPost() {
+  if (typeof document === 'undefined' || !route.hash?.startsWith('#post-')) return
+  await nextTick()
+  document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'center' })
+}
+
 async function load() {
   try {
     thread.value = await getDiscussion(route.params.id)
@@ -32,10 +44,21 @@ async function load() {
     if (typeof document !== 'undefined' && thread.value?.title) {
       document.title = `${thread.value.title} | Dargle`
     }
+    // Opening the discussion reads everything the bell had about it.
+    notifications.readDiscussion(thread.value?.id)
+    scrollToPost()
   } catch (err) {
     state.value = err?.status === 404 ? 'missing' : 'error'
   }
 }
+
+// Someone posted while this is open, and this reader follows it: the bell
+// was told, and so is the page.
+const disposeLive = onLiveChange((event) => {
+  if (event.entity_type === 'notification' && event.topic_type === 'discussion'
+      && event.topic_id === route.params.id) load()
+})
+onBeforeUnmount(disposeLive)
 
 const opening = computed(() => thread.value?.posts?.find((p) => p.is_opening) || null)
 const shownIds = computed(() => new Set((thread.value?.posts || []).map((p) => p.id)))
@@ -136,7 +159,7 @@ onMounted(load)
 
       <template v-for="post in [opening, ...topLevel].filter(Boolean)" :key="post.id">
         <article
-class="post" :class="{ 'post--opening': post.is_opening, [`is-${post.status}`]: true }"
+:id="`post-${post.id}`" class="post" :class="{ 'post--opening': post.is_opening, [`is-${post.status}`]: true }"
           :data-testid="`post-${post.id}`">
           <p class="post__meta">
             <strong>{{ post.author.name }}</strong> · {{ when(post.created_at) }}
@@ -228,7 +251,7 @@ v-model="reporting.details" type="text" maxlength="1000"
 
           <div v-if="!post.is_opening" class="post__replies">
             <article
-v-for="reply in repliesTo(post.id)" :key="reply.id" class="post post--reply"
+v-for="reply in repliesTo(post.id)" :id="`post-${reply.id}`" :key="reply.id" class="post post--reply"
               :class="`is-${reply.status}`" :data-testid="`post-${reply.id}`">
               <p class="post__meta">
                 <strong>{{ reply.author.name }}</strong> · {{ when(reply.created_at) }}

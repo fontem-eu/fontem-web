@@ -10,6 +10,8 @@ import { useStudio } from '../composables/useStudio.js'
 import { registerStudioContext } from '../composables/useAssistantContext.js'
 import { engine } from '../composables/studioEngines.js'
 import StudioShareModal from '../components/StudioShareModal.vue'
+import UnseenDot from '../components/UnseenDot.vue'
+import { markEntitySeen } from '../composables/useUnseen.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -34,6 +36,9 @@ async function hydrate() {
     projectId: route.params.projectId, projectName: project.value.name, getQuery: () => null,
   })
   if (route.query.new) nextTick(() => { nameEl.value?.focus(); nameEl.value?.select() })
+  // The project itself (its name, where it is filed) is seen; each query
+  // and plot keeps its own mark until it is opened.
+  markEntitySeen('data_project', route.params.projectId)
 }
 onMounted(hydrate)
 watch(() => route.params.projectId, hydrate)
@@ -79,7 +84,7 @@ function firstLine(text) { return (text || '').split('\n')[0].slice(0, 80) || '(
         <li v-for="q in queries" :key="q.id">
           <router-link :to="`/studio/p/${project.id}/q/${q.id}`" class="qrow" data-testid="project-query">
             <span class="qbadge">{{ engine(q.lang).label }}</span>
-            <span class="qrow-name">{{ q.name }}</span>
+            <span class="qrow-name">{{ q.name }}<UnseenDot entity-type="data_query" :entity-id="q.id" /></span>
             <code class="qrow-snip">{{ firstLine(q.query) }}</code>
           </router-link>
         </li>
@@ -96,7 +101,7 @@ function firstLine(text) { return (text || '').split('\n')[0].slice(0, 80) || '(
         <li v-for="pl in plots" :key="pl.id">
           <router-link :to="`/studio/p/${project.id}/plot/${pl.id}`" class="qrow" data-testid="project-plot">
             <span class="qbadge">{{ (pl.spec && pl.spec.chart) || 'chart' }}</span>
-            <span class="qrow-name">{{ pl.name }}</span>
+            <span class="qrow-name">{{ pl.name }}<UnseenDot entity-type="data_plot" :entity-id="pl.id" /></span>
           </router-link>
         </li>
       </ul>

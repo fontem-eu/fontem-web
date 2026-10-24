@@ -4,8 +4,10 @@ import { useRouter, useRoute } from 'vue-router'
 import TickerSearch from './TickerSearch.vue'
 import ProfileMenu from './ProfileMenu.vue'
 import SettingsMenu from './SettingsMenu.vue'
+import NotificationBell from './NotificationBell.vue'
 import MosaicMark from './MosaicMark.vue'
 import { useSidebar } from '../composables/useSidebar.js'
+import { isAuthed } from '../api/session.js'
 
 const router = useRouter()
 const route = useRoute()
@@ -15,6 +17,8 @@ const { toggleMobile, toggleCollapsed, mobileOpen } = useSidebar()
  * card so the header search is redundant there. */
 const showSearch = computed(() => route.path !== '/login' && route.path !== '/spending')
 const hasNav = computed(() => route.path !== '/login')
+// Same test ProfileMenu uses: never on the server, where there is no session.
+const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)
 
 // The mark IS the menu control. Below the desktop breakpoint (the rail
 // is persistent from 900px up) a click opens the mobile drawer; above
@@ -61,6 +65,9 @@ function onTickerSelect(symbol) {
       <div class="header-settings">
         <SettingsMenu placement="header" />
       </div>
+      <!-- Signed-in only, and on every width: unlike the gear, a reply is
+           not something a phone user can go and look for elsewhere. -->
+      <NotificationBell v-if="authed && hasNav" />
       <ProfileMenu />
     </div>
   </header>

@@ -1277,6 +1277,26 @@
     "pipeline_never": "De dagelijkse spiegelsynchronisatie heeft in deze omgeving nog nooit gedraaid.",
     "pipeline_bad": "Probleem met de dagelijkse spiegelsynchronisatie"
   },
+  "live": {
+    "unseen_by_assistant": "Gewijzigd door de assistent sinds je laatste bezoek",
+    "unseen_by_someone": "Gewijzigd door iemand anders sinds je laatste bezoek",
+    "updated_by_assistant": "Zojuist bijgewerkt door de assistent.",
+    "updated_by_someone": "Zojuist bijgewerkt door iemand anders.",
+    "query_changed_by_assistant": "De assistent heeft deze query gewijzigd terwijl je hem bewerkte.",
+    "query_changed_by_someone": "Iemand anders heeft deze query gewijzigd terwijl je hem bewerkte.",
+    "plot_changed_by_assistant": "De assistent heeft deze grafiek gewijzigd terwijl je hem bewerkte.",
+    "plot_changed_by_someone": "Iemand anders heeft deze grafiek gewijzigd terwijl je hem bewerkte.",
+    "query_deleted": "Deze query is elders verwijderd. Hier wordt niets meer opgeslagen.",
+    "plot_deleted": "Deze grafiek is elders verwijderd.",
+    "story_deleted": "Dit verhaal is verwijderd.",
+    "story_published_meanwhile": "Terwijl je bewerkte, is er een nieuwere versie van dit verhaal gepubliceerd. Je concept is ongewijzigd.",
+    "story_meta_changed_by_assistant": "De assistent heeft de titel of samenvatting van dit verhaal gewijzigd.",
+    "story_meta_changed_by_someone": "Iemand anders heeft de titel of samenvatting van dit verhaal gewijzigd.",
+    "load_latest": "Nieuwste laden",
+    "keep_mine": "Mijn versie houden",
+    "use_theirs": "Hun versie gebruiken",
+    "dismiss": "Sluiten"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU-lobbyregister",
     "lobbying_cost_distribution": "Verdeling van lobbykosten",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Terug naar startpagina",
     "page_not_found": "Pagina niet gevonden",
     "the_page_youre_looking_for_doesnt_exist_": "De pagina die u zoekt bestaat niet of is verplaatst."
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "open": "Meldingen",
+    "open_unread": "Meldingen ({n} ongelezen)",
+    "empty": "Nog niets. Reacties in discussies waaraan je deelneemt, verschijnen hier.",
+    "loading": "Laden…",
+    "failed": "De meldingen konden niet worden geladen.",
+    "mark_all": "Alles als gelezen markeren",
+    "more": "Meer tonen",
+    "someone": "Iemand",
+    "reason": {
+      "reply_to_you": "{name} reageerde op je opmerking in “{title}”",
+      "your_discussion": "{name} reageerde in je discussie “{title}”",
+      "joined_discussion": "{name} reageerde in “{title}”, waar jij aan deelnam",
+      "following": "{name} reageerde in “{title}”, die je volgt",
+      "story_discussion": "{name} begon een discussie over je verhaal “{story}”: “{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-classificatie — geografische dekking van bedrijven en autoriteiten",

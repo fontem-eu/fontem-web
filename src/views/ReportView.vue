@@ -2,6 +2,7 @@
 import { isAuthed, currentUser } from '../api/session.js'
 import { ref, onMounted, onServerPrefetch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
@@ -21,6 +22,9 @@ import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 import TranslationBar from '../components/TranslationBar.vue'
 import EntitySidePanel from '../components/EntitySidePanel.vue'
 import AuthorCard from '../components/AuthorCard.vue'
+import LiveChangeBar from '../components/LiveChangeBar.vue'
+import { onLiveChange } from '../composables/useLive.js'
+import { markEntitySeen } from '../composables/useUnseen.js'
 import { getReport, getTranslation, getUserProfile } from '../api/community.js'
 import { fetchNutsRegions } from '../api/nuts.js'
 import { useLang } from '../composables/useLang.js'
@@ -227,6 +231,42 @@ onBeforeUnmount(() => {
   if (readOnlyEditor) readOnlyEditor.destroy()
 })
 
+// A co-author published, retitled or translated this story while it is
+// open: read it again and say so. Only the story's own people hear of it
+// (see useLive.js); its public readers get the new version on their next visit.
+const { t } = useI18n()
+const liveNote = ref('')
+const LIVE_NOTES = {
+  deleted: 'live.story_deleted',
+  agent: 'live.updated_by_assistant',
+  someone: 'live.updated_by_someone',
+}
+const liveNoteMessage = computed(() => (liveNote.value ? t(LIVE_NOTES[liveNote.value]) : ''))
+let liveNoteTimer = null
+async function reread(event) {
+  if (event.action === 'deleted') { liveNote.value = 'deleted'; return }
+  const fresh = await getReport(reportId)
+  report.value = fresh
+  const lang = activeLang.value
+  if (lang) {
+    activeLang.value = ''
+    await switchLanguage(lang)
+  } else if (readOnlyEditor && fresh.content_doc?.version === 2) {
+    readOnlyEditor.commands.setContent(fresh.content_doc.tiptap)
+  }
+  requestAnimationFrame(() => { bodyVersion.value += 1 })
+  liveNote.value = event.actor_kind === 'agent' ? 'agent' : 'someone'
+  clearTimeout(liveNoteTimer)
+  liveNoteTimer = setTimeout(() => { liveNote.value = '' }, 6000)
+  markEntitySeen('story', reportId)
+}
+const disposeLive = onLiveChange((event) => {
+  if (event.entity_type !== 'story' || event.entity_id !== reportId) return
+  reread(event).catch(() => { /* the next change, or a reload, will catch it up */ })
+})
+onBeforeUnmount(() => { disposeLive(); clearTimeout(liveNoteTimer) })
+onMounted(() => { markEntitySeen('story', reportId) })
+
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
@@ -339,6 +379,12 @@ function parseSectionContent(content) {
         >{{ $t('report.edit') }}</router-link>
       </div>
 
+      <LiveChangeBar
+        v-if="liveNote"
+        :tone="liveNote === 'deleted' ? 'warn' : 'info'"
+        :message="liveNoteMessage"
+        test-id="story-live-note"
+      />
       <h1 class="report-title" data-testid="story-title">{{ displayTitle }}</h1>
 
       <div class="report-meta" data-testid="story-meta">
