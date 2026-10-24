@@ -7,6 +7,7 @@
  */
 import { useI18n } from 'vue-i18n'
 import { entityPath } from '../../api/discussions.js'
+import { since as sinceIn } from '../../utils/since.js'
 import VoiceButton from './VoiceButton.vue'
 
 const props = defineProps({
@@ -15,17 +16,7 @@ const props = defineProps({
 })
 const { t, locale } = useI18n()
 
-function since(iso) {
-  if (!iso) return ''
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
-  const rtf = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' })
-  if (Math.abs(minutes) < 60) return rtf.format(-minutes, 'minute')
-  const hours = Math.round(minutes / 60)
-  if (hours < 24) return rtf.format(-hours, 'hour')
-  const days = Math.round(hours / 24)
-  if (days < 30) return rtf.format(-days, 'day')
-  return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(iso))
-}
+const since = (iso) => sinceIn(iso, locale.value)
 
 const statusLabel = (s) => (s === 'published' ? '' : t(`discussions.status.${s}`))
 </script>

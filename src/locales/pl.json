@@ -1277,6 +1277,26 @@
     "pipeline_never": "Codzienna synchronizacja kopii nigdy nie została uruchomiona w tym środowisku.",
     "pipeline_bad": "Problem z codzienną synchronizacją kopii"
   },
+  "live": {
+    "unseen_by_assistant": "Zmienione przez asystenta od Twojej ostatniej wizyty",
+    "unseen_by_someone": "Zmienione przez kogoś innego od Twojej ostatniej wizyty",
+    "updated_by_assistant": "Przed chwilą zaktualizowane przez asystenta.",
+    "updated_by_someone": "Przed chwilą zaktualizowane.",
+    "query_changed_by_assistant": "Asystent zmienił to zapytanie, gdy je edytowałeś.",
+    "query_changed_by_someone": "To zapytanie zostało zmienione gdzie indziej, gdy je edytowałeś.",
+    "plot_changed_by_assistant": "Asystent zmienił ten wykres, gdy go edytowałeś.",
+    "plot_changed_by_someone": "Ten wykres został zmieniony gdzie indziej, gdy go edytowałeś.",
+    "query_deleted": "To zapytanie zostało usunięte gdzie indziej. Nic więcej nie zostanie tu zapisane.",
+    "plot_deleted": "Ten wykres został usunięty gdzie indziej.",
+    "story_deleted": "Ta historia została usunięta.",
+    "story_published_meanwhile": "Podczas edycji opublikowano nowszą wersję tej historii. Twój szkic się nie zmienił.",
+    "story_meta_changed_by_assistant": "Asystent zmienił tytuł lub streszczenie tej historii.",
+    "story_meta_changed_by_someone": "Tytuł lub streszczenie tej historii zmieniono gdzie indziej.",
+    "load_latest": "Wczytaj najnowszą",
+    "keep_mine": "Zachowaj moją",
+    "use_theirs": "Użyj ich wersji",
+    "dismiss": "Zamknij"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Rejestr lobbingu UE",
     "lobbying_cost_distribution": "Rozkład kosztów lobbingu",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Powrót do strony głównej",
     "page_not_found": "Nie znaleziono strony",
     "the_page_youre_looking_for_doesnt_exist_": "Strona, której szukasz, nie istnieje lub została przeniesiona."
+  },
+  "notifications": {
+    "title": "Powiadomienia",
+    "open": "Powiadomienia",
+    "open_unread": "Powiadomienia (nieprzeczytane: {n})",
+    "empty": "Na razie nic. Tutaj pojawią się odpowiedzi w dyskusjach, w których bierzesz udział.",
+    "loading": "Wczytywanie…",
+    "failed": "Nie udało się wczytać powiadomień.",
+    "mark_all": "Oznacz wszystkie jako przeczytane",
+    "more": "Pokaż więcej",
+    "someone": "Ktoś",
+    "reason": {
+      "reply_to_you": "{name} odpowiada na Twój komentarz w „{title}”",
+      "your_discussion": "{name} komentuje Twoją dyskusję „{title}”",
+      "joined_discussion": "{name} komentuje „{title}”, gdzie zabierałeś głos",
+      "following": "{name} komentuje „{title}”, którą obserwujesz",
+      "story_discussion": "{name} rozpoczyna dyskusję o Twojej historii „{story}”: „{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Klasyfikacja NUTS Eurostatu — pokrycie geograficzne firm i instytucji",

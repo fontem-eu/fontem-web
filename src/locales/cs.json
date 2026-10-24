@@ -1277,6 +1277,26 @@
     "pipeline_never": "Denní synchronizace zrcadla v tomto prostředí nikdy neproběhla.",
     "pipeline_bad": "Problém s denní synchronizací zrcadla"
   },
+  "live": {
+    "unseen_by_assistant": "Změněno asistentem od vaší poslední návštěvy",
+    "unseen_by_someone": "Změněno někým jiným od vaší poslední návštěvy",
+    "updated_by_assistant": "Právě aktualizováno asistentem.",
+    "updated_by_someone": "Právě aktualizováno.",
+    "query_changed_by_assistant": "Asistent změnil tento dotaz, zatímco jste jej upravovali.",
+    "query_changed_by_someone": "Tento dotaz byl změněn jinde, zatímco jste jej upravovali.",
+    "plot_changed_by_assistant": "Asistent změnil tento graf, zatímco jste jej upravovali.",
+    "plot_changed_by_someone": "Tento graf byl změněn jinde, zatímco jste jej upravovali.",
+    "query_deleted": "Tento dotaz byl smazán jinde. Nic dalšího se zde neuloží.",
+    "plot_deleted": "Tento graf byl smazán jinde.",
+    "story_deleted": "Tento příběh byl smazán.",
+    "story_published_meanwhile": "Během úprav byla zveřejněna novější verze tohoto příběhu. Váš koncept se nezměnil.",
+    "story_meta_changed_by_assistant": "Asistent změnil název nebo shrnutí tohoto příběhu.",
+    "story_meta_changed_by_someone": "Název nebo shrnutí tohoto příběhu bylo změněno jinde.",
+    "load_latest": "Načíst nejnovější",
+    "keep_mine": "Ponechat moji",
+    "use_theirs": "Použít jejich",
+    "dismiss": "Zavřít"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Rejstřík lobbingu EU",
     "lobbying_cost_distribution": "Rozdělení nákladů na lobbing",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Zpět na domovskou stránku",
     "page_not_found": "Stránka nenalezena",
     "the_page_youre_looking_for_doesnt_exist_": "Hledaná stránka neexistuje nebo byla přesunuta."
+  },
+  "notifications": {
+    "title": "Oznámení",
+    "open": "Oznámení",
+    "open_unread": "Oznámení (nepřečtená: {n})",
+    "empty": "Zatím nic. Zde se objeví odpovědi v diskusích, kterých se účastníte.",
+    "loading": "Načítání…",
+    "failed": "Oznámení se nepodařilo načíst.",
+    "mark_all": "Označit vše jako přečtené",
+    "more": "Zobrazit více",
+    "someone": "Někdo",
+    "reason": {
+      "reply_to_you": "{name} odpověděl(a) na váš komentář v „{title}“",
+      "your_discussion": "{name} komentoval(a) vaši diskusi „{title}“",
+      "joined_discussion": "{name} komentoval(a) „{title}“, kde jste se zapojili",
+      "following": "{name} komentoval(a) „{title}“, kterou sledujete",
+      "story_discussion": "{name} zahájil(a) diskusi o vašem příběhu „{story}“: „{title}“"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Klasifikace Eurostat NUTS — geografické pokrytí společností a úřadů",

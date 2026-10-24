@@ -1,7 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 vi.mock('../../src/api/studio.js', async () => (await import('./helpers/studioApiMock.js')).makeStudioApiMock())
-vi.mock('../../src/api/session.js', () => ({ currentUser: { value: { id: 'me' } } }))
+// isAuthed: the rail's unseen dots and the live stream read it (signed out here).
+vi.mock('../../src/api/session.js', () => ({
+  currentUser: { value: { id: 'me' } },
+  isAuthed: { value: false },
+}))
 let routeParams = {}
 vi.mock('vue-router', () => ({ useRoute: () => ({ get params() { return routeParams } }), useRouter: () => ({ push: vi.fn() }) }))
 import * as api from '../../src/api/studio.js'

@@ -1277,6 +1277,26 @@
     "pipeline_never": "Níor ritheadh sioncronú laethúil an scátháin riamh sa timpeallacht seo.",
     "pipeline_bad": "Fadhb le sioncronú laethúil an scátháin"
   },
+  "live": {
+    "unseen_by_assistant": "Athraithe ag an gcúntóir ó d’fhéach tú air go deireanach",
+    "unseen_by_someone": "Athraithe ag duine eile ó d’fhéach tú air go deireanach",
+    "updated_by_assistant": "Nuashonraithe ag an gcúntóir díreach anois.",
+    "updated_by_someone": "Nuashonraithe díreach anois.",
+    "query_changed_by_assistant": "D’athraigh an cúntóir an cheist seo agus tú á cur in eagar.",
+    "query_changed_by_someone": "Athraíodh an cheist seo in áit eile agus tú á cur in eagar.",
+    "plot_changed_by_assistant": "D’athraigh an cúntóir an graf seo agus tú á chur in eagar.",
+    "plot_changed_by_someone": "Athraíodh an graf seo in áit eile agus tú á chur in eagar.",
+    "query_deleted": "Scriosadh an cheist seo in áit eile. Ní shábhálfar a thuilleadh anseo.",
+    "plot_deleted": "Scriosadh an graf seo in áit eile.",
+    "story_deleted": "Scriosadh an scéal seo.",
+    "story_published_meanwhile": "Foilsíodh leagan níos nuaí den scéal seo agus tú á chur in eagar. Níor athraíodh do dhréacht.",
+    "story_meta_changed_by_assistant": "D’athraigh an cúntóir teideal nó achoimre an scéil seo.",
+    "story_meta_changed_by_someone": "Athraíodh teideal nó achoimre an scéil seo in áit eile.",
+    "load_latest": "Lódáil an ceann is déanaí",
+    "keep_mine": "Coinnigh mo cheann féin",
+    "use_theirs": "Úsáid a gceann siúd",
+    "dismiss": "Dún"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Clár brústocaireachta AE",
     "lobbying_cost_distribution": "Dáileadh costais brústocaireachta",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Ar ais abhaile",
     "page_not_found": "Níor aimsíodh an leathanach",
     "the_page_youre_looking_for_doesnt_exist_": "Níl an leathanach atá á lorg agat ann nó bogadh é."
+  },
+  "notifications": {
+    "title": "Fógraí",
+    "open": "Fógraí",
+    "open_unread": "Fógraí ({n} gan léamh)",
+    "empty": "Faic fós. Beidh freagraí sna plé ina nglacann tú páirt le feiceáil anseo.",
+    "loading": "Á lódáil…",
+    "failed": "Níorbh fhéidir na fógraí a lódáil.",
+    "mark_all": "Marcáil iad go léir mar léite",
+    "more": "Taispeáin tuilleadh",
+    "someone": "Duine éigin",
+    "reason": {
+      "reply_to_you": "D’fhreagair {name} do thrácht in “{title}”",
+      "your_discussion": "Rinne {name} trácht ar do phlé “{title}”",
+      "joined_discussion": "Rinne {name} trácht in “{title}”, áit ar ghlac tú páirt",
+      "following": "Rinne {name} trácht in “{title}”, atá á leanúint agat",
+      "story_discussion": "Chuir {name} tús le plé faoi do scéal “{story}”: “{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Aicmiú NUTS Eurostat — clúdach geografach comhlachtaí agus údarás",

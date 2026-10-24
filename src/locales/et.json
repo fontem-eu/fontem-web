@@ -1277,6 +1277,26 @@
     "pipeline_never": "Igapäevast peeglisünkroonimist pole selles keskkonnas kunagi käivitatud.",
     "pipeline_bad": "Igapäevase peeglisünkroonimise probleem"
   },
+  "live": {
+    "unseen_by_assistant": "Assistent muutis seda pärast teie viimast külastust",
+    "unseen_by_someone": "Keegi teine muutis seda pärast teie viimast külastust",
+    "updated_by_assistant": "Assistent uuendas seda just praegu.",
+    "updated_by_someone": "Just uuendatud.",
+    "query_changed_by_assistant": "Assistent muutis seda päringut, kui te seda muutsite.",
+    "query_changed_by_someone": "Seda päringut muudeti mujal, kui te seda muutsite.",
+    "plot_changed_by_assistant": "Assistent muutis seda diagrammi, kui te seda muutsite.",
+    "plot_changed_by_someone": "Seda diagrammi muudeti mujal, kui te seda muutsite.",
+    "query_deleted": "See päring kustutati mujal. Siia ei salvestata enam midagi.",
+    "plot_deleted": "See diagramm kustutati mujal.",
+    "story_deleted": "See lugu on kustutatud.",
+    "story_published_meanwhile": "Muutmise ajal avaldati selle loo uuem versioon. Teie mustand on muutmata.",
+    "story_meta_changed_by_assistant": "Assistent muutis selle loo pealkirja või kokkuvõtet.",
+    "story_meta_changed_by_someone": "Selle loo pealkirja või kokkuvõtet muudeti mujal.",
+    "load_latest": "Laadi uusim",
+    "keep_mine": "Jäta minu oma",
+    "use_theirs": "Kasuta nende oma",
+    "dismiss": "Sulge"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EL lobitööregister",
     "lobbying_cost_distribution": "Lobikulude jaotus",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Tagasi avalehele",
     "page_not_found": "Lehte ei leitud",
     "the_page_youre_looking_for_doesnt_exist_": "Otsitud lehte pole olemas või on see liigutatud."
+  },
+  "notifications": {
+    "title": "Teavitused",
+    "open": "Teavitused",
+    "open_unread": "Teavitused ({n} lugemata)",
+    "empty": "Veel ei midagi. Siin kuvatakse vastused aruteludes, milles osalete.",
+    "loading": "Laadimine…",
+    "failed": "Teavitusi ei õnnestunud laadida.",
+    "mark_all": "Märgi kõik loetuks",
+    "more": "Näita rohkem",
+    "someone": "Keegi",
+    "reason": {
+      "reply_to_you": "{name} vastas teie kommentaarile arutelus „{title}“",
+      "your_discussion": "{name} kommenteeris teie arutelu „{title}“",
+      "joined_discussion": "{name} kommenteeris arutelu „{title}“, milles osalesite",
+      "following": "{name} kommenteeris arutelu „{title}“, mida jälgite",
+      "story_discussion": "{name} alustas arutelu teie loo „{story}“ kohta: „{title}“"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostati NUTS-klassifikatsioon — ettevõtete ja asutuste geograafiline kaetus",

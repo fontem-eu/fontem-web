@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import UnseenDot from './UnseenDot.vue'
 
 /**
  * One data story in the feed.
@@ -67,7 +68,7 @@ const label = computed(() => t('feed.data_story'))
     </p>
 
     <h3 class="bcard-headline">
-      <router-link :to="link" class="bcard-link">{{ story.title }}</router-link>
+      <router-link :to="link" class="bcard-link">{{ story.title }}<UnseenDot entity-type="story" :entity-id="story.id" /></router-link>
     </h3>
 
     <p v-if="story.abstract" class="bcard-abstract">{{ story.abstract }}</p>

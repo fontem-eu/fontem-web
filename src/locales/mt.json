@@ -1277,6 +1277,26 @@
     "pipeline_never": "Is-sinkronizzazzjoni ta' kuljum tal-mera qatt ma ġiet eżegwita f'dan l-ambjent.",
     "pipeline_bad": "Problema fis-sinkronizzazzjoni ta' kuljum tal-mera"
   },
+  "live": {
+    "unseen_by_assistant": "Mibdul mill-assistent minn meta ħarist l-aħħar darba",
+    "unseen_by_someone": "Mibdul minn xi ħadd ieħor minn meta ħarist l-aħħar darba",
+    "updated_by_assistant": "Aġġornat mill-assistent issa stess.",
+    "updated_by_someone": "Aġġornat issa stess.",
+    "query_changed_by_assistant": "L-assistent biddel din il-mistoqsija waqt li kont qed teditjaha.",
+    "query_changed_by_someone": "Din il-mistoqsija nbidlet x’imkien ieħor waqt li kont qed teditjaha.",
+    "plot_changed_by_assistant": "L-assistent biddel din il-grafika waqt li kont qed teditjaha.",
+    "plot_changed_by_someone": "Din il-grafika nbidlet x’imkien ieħor waqt li kont qed teditjaha.",
+    "query_deleted": "Din il-mistoqsija tħassret x’imkien ieħor. Xejn aktar mhu se jiġi ssejvjat hawn.",
+    "plot_deleted": "Din il-grafika tħassret x’imkien ieħor.",
+    "story_deleted": "Din l-istorja tħassret.",
+    "story_published_meanwhile": "Waqt li kont qed teditja, ġiet ippubblikata verżjoni aktar ġdida ta’ din l-istorja. L-abbozz tiegħek ma nbidilx.",
+    "story_meta_changed_by_assistant": "L-assistent biddel it-titlu jew is-sommarju ta’ din l-istorja.",
+    "story_meta_changed_by_someone": "It-titlu jew is-sommarju ta’ din l-istorja nbidel x’imkien ieħor.",
+    "load_latest": "Tella’ l-aktar riċenti",
+    "keep_mine": "Żomm tiegħi",
+    "use_theirs": "Uża tagħhom",
+    "dismiss": "Agħlaq"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Reġistru tal-lobbying tal-UE",
     "lobbying_cost_distribution": "Distribuzzjoni tal-ispiża tal-lobbying",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Lura lejn id-dar",
     "page_not_found": "Il-paġna ma nstabitx",
     "the_page_youre_looking_for_doesnt_exist_": "Il-paġna li qed tfittex ma teżistix jew ġiet mċaqilqa."
+  },
+  "notifications": {
+    "title": "Notifiki",
+    "open": "Notifiki",
+    "open_unread": "Notifiki ({n} mhux moqrija)",
+    "empty": "Għad m’hemm xejn. It-tweġibiet fid-diskussjonijiet li tieħu sehem fihom jidhru hawn.",
+    "loading": "Qed jitgħabba…",
+    "failed": "In-notifiki ma setgħux jitgħabbew.",
+    "mark_all": "Immarka kollha bħala moqrija",
+    "more": "Uri aktar",
+    "someone": "Xi ħadd",
+    "reason": {
+      "reply_to_you": "{name} wieġeb il-kumment tiegħek f’“{title}”",
+      "your_discussion": "{name} ikkummenta fid-diskussjoni tiegħek “{title}”",
+      "joined_discussion": "{name} ikkummenta f’“{title}”, fejn ħadt sehem",
+      "following": "{name} ikkummenta f’“{title}”, li qed issegwi",
+      "story_discussion": "{name} beda diskussjoni dwar l-istorja tiegħek “{story}”: “{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Klassifikazzjoni NUTS tal-Eurostat — kopertura ġeografika tal-kumpaniji u awtoritajiet",

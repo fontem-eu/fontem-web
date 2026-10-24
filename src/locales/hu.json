@@ -1277,6 +1277,26 @@
     "pipeline_never": "A napi tükörszinkronizálás ebben a környezetben még soha nem futott le.",
     "pipeline_bad": "Hiba a napi tükörszinkronizálásban"
   },
+  "live": {
+    "unseen_by_assistant": "Az asszisztens módosította legutóbbi látogatása óta",
+    "unseen_by_someone": "Valaki más módosította legutóbbi látogatása óta",
+    "updated_by_assistant": "Az asszisztens épp most frissítette.",
+    "updated_by_someone": "Épp most frissült.",
+    "query_changed_by_assistant": "Az asszisztens módosította ezt a lekérdezést, miközben szerkesztette.",
+    "query_changed_by_someone": "Ezt a lekérdezést máshol módosították, miközben szerkesztette.",
+    "plot_changed_by_assistant": "Az asszisztens módosította ezt a diagramot, miközben szerkesztette.",
+    "plot_changed_by_someone": "Ezt a diagramot máshol módosították, miközben szerkesztette.",
+    "query_deleted": "Ezt a lekérdezést máshol törölték. Itt már semmi sem kerül mentésre.",
+    "plot_deleted": "Ezt a diagramot máshol törölték.",
+    "story_deleted": "Ezt a történetet törölték.",
+    "story_published_meanwhile": "Szerkesztés közben megjelent a történet egy újabb változata. A piszkozata nem változott.",
+    "story_meta_changed_by_assistant": "Az asszisztens módosította a történet címét vagy összefoglalóját.",
+    "story_meta_changed_by_someone": "A történet címét vagy összefoglalóját máshol módosították.",
+    "load_latest": "A legújabb betöltése",
+    "keep_mine": "Az enyém megtartása",
+    "use_theirs": "Az övék használata",
+    "dismiss": "Bezárás"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU lobbinyilvántartás",
     "lobbying_cost_distribution": "Lobbiköltségek eloszlása",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Vissza a kezdőlapra",
     "page_not_found": "Az oldal nem található",
     "the_page_youre_looking_for_doesnt_exist_": "A keresett oldal nem létezik vagy áthelyezték."
+  },
+  "notifications": {
+    "title": "Értesítések",
+    "open": "Értesítések",
+    "open_unread": "Értesítések ({n} olvasatlan)",
+    "empty": "Még semmi. Itt jelennek meg a válaszok azokban a vitákban, amelyekben részt vesz.",
+    "loading": "Betöltés…",
+    "failed": "Az értesítéseket nem sikerült betölteni.",
+    "mark_all": "Összes megjelölése olvasottként",
+    "more": "Továbbiak",
+    "someone": "Valaki",
+    "reason": {
+      "reply_to_you": "{name} válaszolt a hozzászólására itt: „{title}”",
+      "your_discussion": "{name} hozzászólt a vitájához: „{title}”",
+      "joined_discussion": "{name} hozzászólt itt: „{title}”, ahol Ön is részt vett",
+      "following": "{name} hozzászólt itt: „{title}”, amelyet követ",
+      "story_discussion": "{name} vitát indított a(z) „{story}” történetéről: „{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-osztályozás — vállalatok és hatóságok földrajzi lefedettsége",

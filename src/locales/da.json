@@ -1277,6 +1277,26 @@
     "pipeline_never": "Den daglige spejlsynkronisering har aldrig kørt i dette miljø.",
     "pipeline_bad": "Problem med den daglige spejlsynkronisering"
   },
+  "live": {
+    "unseen_by_assistant": "Ændret af assistenten siden dit sidste besøg",
+    "unseen_by_someone": "Ændret af en anden siden dit sidste besøg",
+    "updated_by_assistant": "Opdateret af assistenten lige nu.",
+    "updated_by_someone": "Opdateret lige nu.",
+    "query_changed_by_assistant": "Assistenten ændrede denne forespørgsel, mens du redigerede den.",
+    "query_changed_by_someone": "Denne forespørgsel blev ændret et andet sted, mens du redigerede den.",
+    "plot_changed_by_assistant": "Assistenten ændrede dette diagram, mens du redigerede det.",
+    "plot_changed_by_someone": "Dette diagram blev ændret et andet sted, mens du redigerede det.",
+    "query_deleted": "Denne forespørgsel blev slettet et andet sted. Der gemmes ikke mere her.",
+    "plot_deleted": "Dette diagram blev slettet et andet sted.",
+    "story_deleted": "Denne historie er slettet.",
+    "story_published_meanwhile": "Mens du redigerede, blev en nyere version af denne historie offentliggjort. Dit udkast er uændret.",
+    "story_meta_changed_by_assistant": "Assistenten ændrede titlen eller resuméet af denne historie.",
+    "story_meta_changed_by_someone": "Titlen eller resuméet af denne historie blev ændret et andet sted.",
+    "load_latest": "Indlæs den nyeste",
+    "keep_mine": "Behold min",
+    "use_theirs": "Brug deres",
+    "dismiss": "Luk"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU-lobbyregister",
     "lobbying_cost_distribution": "Fordeling af lobbyomkostninger",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Tilbage til forsiden",
     "page_not_found": "Side ikke fundet",
     "the_page_youre_looking_for_doesnt_exist_": "Den side du leder efter findes ikke eller er flyttet."
+  },
+  "notifications": {
+    "title": "Notifikationer",
+    "open": "Notifikationer",
+    "open_unread": "Notifikationer ({n} ulæste)",
+    "empty": "Intet endnu. Svar i diskussioner, du deltager i, vises her.",
+    "loading": "Indlæser…",
+    "failed": "Notifikationerne kunne ikke indlæses.",
+    "mark_all": "Markér alle som læst",
+    "more": "Vis flere",
+    "someone": "En person",
+    "reason": {
+      "reply_to_you": "{name} svarede på din kommentar i »{title}«",
+      "your_discussion": "{name} kommenterede din diskussion »{title}«",
+      "joined_discussion": "{name} kommenterede i »{title}«, hvor du deltog",
+      "following": "{name} kommenterede i »{title}«, som du følger",
+      "story_discussion": "{name} startede en diskussion om din historie »{story}«: »{title}«"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-klassifikation — geografisk dækning af selskaber og myndigheder",

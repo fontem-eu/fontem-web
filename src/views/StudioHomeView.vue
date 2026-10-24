@@ -7,6 +7,7 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useStudio } from '../composables/useStudio.js'
+import UnseenDot from '../components/UnseenDot.vue'
 
 const router = useRouter()
 const studio = useStudio()
@@ -36,7 +37,7 @@ async function newProject() {
     <ul v-else class="plist">
       <li v-for="p in studio.projects.value" :key="p.id">
         <router-link :to="`/studio/p/${p.id}`" class="pcard" data-testid="studio-project-card">
-          <span class="pcard-name">{{ p.name }}</span>
+          <span class="pcard-name">{{ p.name }}<UnseenDot topic-type="data_project" :topic-id="p.id" /></span>
           <span class="pcard-meta">{{ p.queries.length }} {{ p.queries.length === 1 ? $t('studio_home.query') : $t('studio_home.queries') }} · {{ p.plots.length }} {{ p.plots.length === 1 ? $t('studio_home.plot') : $t('studio_home.plots') }}</span>
         </router-link>
       </li>

@@ -1277,6 +1277,26 @@
     "pipeline_never": "Denná synchronizácia zrkadla v tomto prostredí nikdy nebežala.",
     "pipeline_bad": "Problém s dennou synchronizáciou zrkadla"
   },
+  "live": {
+    "unseen_by_assistant": "Zmenené asistentom od vašej poslednej návštevy",
+    "unseen_by_someone": "Zmenené niekým iným od vašej poslednej návštevy",
+    "updated_by_assistant": "Práve aktualizované asistentom.",
+    "updated_by_someone": "Práve aktualizované.",
+    "query_changed_by_assistant": "Asistent zmenil tento dopyt, kým ste ho upravovali.",
+    "query_changed_by_someone": "Tento dopyt bol zmenený inde, kým ste ho upravovali.",
+    "plot_changed_by_assistant": "Asistent zmenil tento graf, kým ste ho upravovali.",
+    "plot_changed_by_someone": "Tento graf bol zmenený inde, kým ste ho upravovali.",
+    "query_deleted": "Tento dopyt bol vymazaný inde. Nič ďalšie sa tu neuloží.",
+    "plot_deleted": "Tento graf bol vymazaný inde.",
+    "story_deleted": "Tento príbeh bol vymazaný.",
+    "story_published_meanwhile": "Počas úprav bola zverejnená novšia verzia tohto príbehu. Váš koncept sa nezmenil.",
+    "story_meta_changed_by_assistant": "Asistent zmenil názov alebo zhrnutie tohto príbehu.",
+    "story_meta_changed_by_someone": "Názov alebo zhrnutie tohto príbehu bolo zmenené inde.",
+    "load_latest": "Načítať najnovšiu",
+    "keep_mine": "Ponechať moju",
+    "use_theirs": "Použiť ich",
+    "dismiss": "Zavrieť"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Register lobistov EÚ",
     "lobbying_cost_distribution": "Rozdelenie nákladov na lobing",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Späť na domovskú stránku",
     "page_not_found": "Stránka sa nenašla",
     "the_page_youre_looking_for_doesnt_exist_": "Hľadaná stránka neexistuje alebo bola presunutá."
+  },
+  "notifications": {
+    "title": "Upozornenia",
+    "open": "Upozornenia",
+    "open_unread": "Upozornenia (neprečítané: {n})",
+    "empty": "Zatiaľ nič. Tu sa zobrazia odpovede v diskusiách, do ktorých sa zapájate.",
+    "loading": "Načítava sa…",
+    "failed": "Upozornenia sa nepodarilo načítať.",
+    "mark_all": "Označiť všetko ako prečítané",
+    "more": "Zobraziť viac",
+    "someone": "Niekto",
+    "reason": {
+      "reply_to_you": "{name} odpovedal(a) na váš komentár v „{title}“",
+      "your_discussion": "{name} komentoval(a) vašu diskusiu „{title}“",
+      "joined_discussion": "{name} komentoval(a) „{title}“, kde ste sa zapojili",
+      "following": "{name} komentoval(a) „{title}“, ktorú sledujete",
+      "story_discussion": "{name} začal(a) diskusiu o vašom príbehu „{story}“: „{title}“"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Klasifikácia NUTS Eurostatu — geografické pokrytie firiem a úradov",

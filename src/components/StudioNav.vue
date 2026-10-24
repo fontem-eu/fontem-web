@@ -9,6 +9,7 @@ import { reactive, ref, computed, nextTick, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStudio } from '../composables/useStudio.js'
 import { currentUser } from '../api/session.js'
+import UnseenDot from './UnseenDot.vue'
 
 const props = defineProps({
   /**
@@ -127,7 +128,7 @@ async function doDelete(kind, pid, id) {
         <input
 v-if="isEditing('project', p.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
           @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
-        <button v-else type="button" class="srow-label" data-testid="nav-project-name" @click="go(`/studio/p/${p.id}`)">{{ p.name }}</button>
+        <button v-else type="button" class="srow-label" data-testid="nav-project-name" @click="go(`/studio/p/${p.id}`)">{{ p.name }}<UnseenDot topic-type="data_project" :topic-id="p.id" /></button>
         <button type="button" class="dots" data-testid="nav-project-menu" :aria-label="$t('studio_nav.project_actions')" @click="openMenu('project', p.id)">⋯</button>
       </div>
       <div v-if="menu.kind === 'project' && menu.id === p.id" class="menu" data-testid="nav-menu">
@@ -144,7 +145,7 @@ v-if="isEditing('project', p.id)" v-model="editing.buffer" class="rename" data-t
             <input
 v-if="isEditing('query', q.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
               @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
-            <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/q/${q.id}`)">{{ q.name }}</button>
+            <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/q/${q.id}`)">{{ q.name }}<UnseenDot entity-type="data_query" :entity-id="q.id" /></button>
             <button type="button" class="dots" data-testid="nav-query-menu" :aria-label="$t('studio_nav.query_actions')" @click="openMenu('query', p.id, q.id)">⋯</button>
           </div>
           <div v-if="menu.kind === 'query' && menu.id === q.id" class="menu" data-testid="nav-menu">
@@ -162,7 +163,7 @@ v-if="isEditing('query', q.id)" v-model="editing.buffer" class="rename" data-tes
             <input
 v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
               @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
-            <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/plot/${pl.id}`)">{{ pl.name }}</button>
+            <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/plot/${pl.id}`)">{{ pl.name }}<UnseenDot entity-type="data_plot" :entity-id="pl.id" /></button>
             <button type="button" class="dots" data-testid="nav-plot-menu" :aria-label="$t('studio_nav.plot_actions')" @click="openMenu('plot', p.id, pl.id)">⋯</button>
           </div>
           <div v-if="menu.kind === 'plot' && menu.id === pl.id" class="menu" data-testid="nav-menu">

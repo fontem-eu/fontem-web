@@ -1277,6 +1277,26 @@
     "pipeline_never": "Sincronizarea zilnică a oglinzii nu a rulat niciodată în acest mediu.",
     "pipeline_bad": "Problemă la sincronizarea zilnică a oglinzii"
   },
+  "live": {
+    "unseen_by_assistant": "Modificat de asistent de la ultima vizită",
+    "unseen_by_someone": "Modificat de altcineva de la ultima vizită",
+    "updated_by_assistant": "Actualizat chiar acum de asistent.",
+    "updated_by_someone": "Actualizat chiar acum.",
+    "query_changed_by_assistant": "Asistentul a modificat această interogare în timp ce o editați.",
+    "query_changed_by_someone": "Această interogare a fost modificată în altă parte în timp ce o editați.",
+    "plot_changed_by_assistant": "Asistentul a modificat acest grafic în timp ce îl editați.",
+    "plot_changed_by_someone": "Acest grafic a fost modificat în altă parte în timp ce îl editați.",
+    "query_deleted": "Această interogare a fost ștearsă în altă parte. Nu se va mai salva nimic aici.",
+    "plot_deleted": "Acest grafic a fost șters în altă parte.",
+    "story_deleted": "Această poveste a fost ștearsă.",
+    "story_published_meanwhile": "În timp ce editați, a fost publicată o versiune mai nouă a acestei povești. Ciorna dvs. nu s-a schimbat.",
+    "story_meta_changed_by_assistant": "Asistentul a modificat titlul sau rezumatul acestei povești.",
+    "story_meta_changed_by_someone": "Titlul sau rezumatul acestei povești a fost modificat în altă parte.",
+    "load_latest": "Încarcă cea mai nouă",
+    "keep_mine": "Păstrează-o pe a mea",
+    "use_theirs": "Folosește-o pe a lor",
+    "dismiss": "Închide"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Registrul de lobby UE",
     "lobbying_cost_distribution": "Distribuția costurilor de lobby",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Înapoi la pagina principală",
     "page_not_found": "Pagina nu a fost găsită",
     "the_page_youre_looking_for_doesnt_exist_": "Pagina pe care o cauți nu există sau a fost mutată."
+  },
+  "notifications": {
+    "title": "Notificări",
+    "open": "Notificări",
+    "open_unread": "Notificări ({n} necitite)",
+    "empty": "Nimic încă. Aici vor apărea răspunsurile din discuțiile la care participați.",
+    "loading": "Se încarcă…",
+    "failed": "Notificările nu au putut fi încărcate.",
+    "mark_all": "Marchează toate ca citite",
+    "more": "Afișează mai multe",
+    "someone": "Cineva",
+    "reason": {
+      "reply_to_you": "{name} a răspuns la comentariul dvs. din „{title}”",
+      "your_discussion": "{name} a comentat în discuția dvs. „{title}”",
+      "joined_discussion": "{name} a comentat în „{title}”, unde ați participat",
+      "following": "{name} a comentat în „{title}”, pe care o urmăriți",
+      "story_discussion": "{name} a început o discuție despre povestea dvs. „{story}”: „{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Clasificarea NUTS a Eurostat — acoperire geografică a companiilor și autorităților",

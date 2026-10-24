@@ -1277,6 +1277,26 @@
     "pipeline_never": "La synchronisation quotidienne du miroir n'a jamais été exécutée dans cet environnement.",
     "pipeline_bad": "Problème de synchronisation quotidienne du miroir"
   },
+  "live": {
+    "unseen_by_assistant": "Modifié par l’assistant depuis votre dernière visite",
+    "unseen_by_someone": "Modifié par quelqu’un d’autre depuis votre dernière visite",
+    "updated_by_assistant": "Mis à jour à l’instant par l’assistant.",
+    "updated_by_someone": "Mis à jour à l’instant.",
+    "query_changed_by_assistant": "L’assistant a modifié cette requête pendant que vous la modifiiez.",
+    "query_changed_by_someone": "Cette requête a été modifiée ailleurs pendant que vous la modifiiez.",
+    "plot_changed_by_assistant": "L’assistant a modifié ce graphique pendant que vous le modifiiez.",
+    "plot_changed_by_someone": "Ce graphique a été modifié ailleurs pendant que vous le modifiiez.",
+    "query_deleted": "Cette requête a été supprimée ailleurs. Rien de plus ne sera enregistré ici.",
+    "plot_deleted": "Ce graphique a été supprimé ailleurs.",
+    "story_deleted": "Cette histoire a été supprimée.",
+    "story_published_meanwhile": "Une version plus récente de cette histoire a été publiée pendant que vous l’éditiez. Votre brouillon n’a pas changé.",
+    "story_meta_changed_by_assistant": "L’assistant a modifié le titre ou le résumé de cette histoire.",
+    "story_meta_changed_by_someone": "Le titre ou le résumé de cette histoire a été modifié ailleurs.",
+    "load_latest": "Charger la dernière version",
+    "keep_mine": "Garder la mienne",
+    "use_theirs": "Prendre la leur",
+    "dismiss": "Fermer"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "Registre de lobbying de l'UE",
     "lobbying_cost_distribution": "Distribution des coûts de lobbying",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Retour à l'accueil",
     "page_not_found": "Page introuvable",
     "the_page_youre_looking_for_doesnt_exist_": "La page que vous cherchez n'existe pas ou a été déplacée."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications",
+    "open_unread": "Notifications ({n} non lues)",
+    "empty": "Rien pour l’instant. Les réponses dans les discussions auxquelles vous participez apparaîtront ici.",
+    "loading": "Chargement…",
+    "failed": "Impossible de charger les notifications.",
+    "mark_all": "Tout marquer comme lu",
+    "more": "Afficher plus",
+    "someone": "Quelqu’un",
+    "reason": {
+      "reply_to_you": "{name} a répondu à votre commentaire dans « {title} »",
+      "your_discussion": "{name} a commenté votre discussion « {title} »",
+      "joined_discussion": "{name} a commenté « {title} », où vous êtes intervenu",
+      "following": "{name} a commenté « {title} », que vous suivez",
+      "story_discussion": "{name} a lancé une discussion sur votre histoire « {story} » : « {title} »"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Classification NUTS d'Eurostat — couverture géographique des entreprises et autorités",

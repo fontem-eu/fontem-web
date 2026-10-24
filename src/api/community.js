@@ -16,6 +16,7 @@ import { PAGE_SIZE, MAX_PAGE_SIZE, pageQuery, fetchAll } from '../utils/paging.j
 import { capiBase } from './_origin.js'
 import { fetchRetrying } from './_retry.js'
 import { getAccessToken, refresh, whenSessionReady } from './session.js'
+import { clientId } from './clientId.js'
 
 
 function authHeaders() {
@@ -23,12 +24,19 @@ function authHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
+// Which tab sent this, so the live stream can tell this tab's own edits
+// from everyone else's (see ./clientId.js). Browser only: a server-side
+// render is nobody's tab.
+function tabHeader() {
+  return globalThis.window === undefined ? {} : { 'X-Client-Id': clientId() }
+}
+
 // Build fetch() init for a request. FormData (file uploads) must not be
 // JSON-stringified, and the browser has to set its own multipart
 // Content-Type (with the boundary), so we only set JSON otherwise.
 function buildRequestInit(method, body) {
   const isForm = typeof FormData !== 'undefined' && body instanceof FormData
-  const headers = { ...authHeaders() }
+  const headers = { ...authHeaders(), ...tabHeader() }
   if (!isForm) headers['Content-Type'] = 'application/json'
   const opts = { method, headers, credentials: 'include' }
   if (body !== undefined) opts.body = isForm ? body : JSON.stringify(body)

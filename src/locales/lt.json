@@ -1277,6 +1277,26 @@
     "pipeline_never": "Kasdienis veidrodžio sinchronizavimas šioje aplinkoje niekada nebuvo paleistas.",
     "pipeline_bad": "Kasdienio veidrodžio sinchronizavimo problema"
   },
+  "live": {
+    "unseen_by_assistant": "Asistentas pakeitė nuo jūsų paskutinio apsilankymo",
+    "unseen_by_someone": "Kažkas kitas pakeitė nuo jūsų paskutinio apsilankymo",
+    "updated_by_assistant": "Ką tik atnaujino asistentas.",
+    "updated_by_someone": "Ką tik atnaujinta.",
+    "query_changed_by_assistant": "Asistentas pakeitė šią užklausą, kol ją redagavote.",
+    "query_changed_by_someone": "Ši užklausa buvo pakeista kitur, kol ją redagavote.",
+    "plot_changed_by_assistant": "Asistentas pakeitė šią diagramą, kol ją redagavote.",
+    "plot_changed_by_someone": "Ši diagrama buvo pakeista kitur, kol ją redagavote.",
+    "query_deleted": "Ši užklausa buvo ištrinta kitur. Čia daugiau nieko nebus išsaugota.",
+    "plot_deleted": "Ši diagrama buvo ištrinta kitur.",
+    "story_deleted": "Ši istorija ištrinta.",
+    "story_published_meanwhile": "Kol redagavote, buvo paskelbta naujesnė šios istorijos versija. Jūsų juodraštis nepakito.",
+    "story_meta_changed_by_assistant": "Asistentas pakeitė šios istorijos pavadinimą arba santrauką.",
+    "story_meta_changed_by_someone": "Šios istorijos pavadinimas arba santrauka buvo pakeisti kitur.",
+    "load_latest": "Įkelti naujausią",
+    "keep_mine": "Palikti mano",
+    "use_theirs": "Naudoti jų",
+    "dismiss": "Uždaryti"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "ES lobistinis registras",
     "lobbying_cost_distribution": "Lobistinių išlaidų pasiskirstymas",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Atgal į pradžią",
     "page_not_found": "Puslapis nerastas",
     "the_page_youre_looking_for_doesnt_exist_": "Ieškomo puslapio nėra arba jis perkeltas."
+  },
+  "notifications": {
+    "title": "Pranešimai",
+    "open": "Pranešimai",
+    "open_unread": "Pranešimai (neperskaityti: {n})",
+    "empty": "Kol kas nieko. Čia bus rodomi atsakymai diskusijose, kuriose dalyvaujate.",
+    "loading": "Įkeliama…",
+    "failed": "Pranešimų įkelti nepavyko.",
+    "mark_all": "Pažymėti visus kaip perskaitytus",
+    "more": "Rodyti daugiau",
+    "someone": "Kažkas",
+    "reason": {
+      "reply_to_you": "{name} atsakė į jūsų komentarą diskusijoje „{title}“",
+      "your_discussion": "{name} pakomentavo jūsų diskusiją „{title}“",
+      "joined_discussion": "{name} pakomentavo diskusijoje „{title}“, kurioje dalyvavote",
+      "following": "{name} pakomentavo diskusijoje „{title}“, kurią sekate",
+      "story_discussion": "{name} pradėjo diskusiją apie jūsų istoriją „{story}“: „{title}“"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostato NUTS klasifikacija — geografinė įmonių ir institucijų aprėptis",

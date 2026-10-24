@@ -1277,6 +1277,26 @@
     "pipeline_never": "Dnevna sinhronizacija zrcala se v tem okolju še ni nikoli izvedla.",
     "pipeline_bad": "Težava z dnevno sinhronizacijo zrcala"
   },
+  "live": {
+    "unseen_by_assistant": "Spremenil asistent od vašega zadnjega ogleda",
+    "unseen_by_someone": "Spremenil nekdo drug od vašega zadnjega ogleda",
+    "updated_by_assistant": "Pravkar posodobil asistent.",
+    "updated_by_someone": "Pravkar posodobljeno.",
+    "query_changed_by_assistant": "Asistent je spremenil to poizvedbo, medtem ko ste jo urejali.",
+    "query_changed_by_someone": "Ta poizvedba je bila spremenjena drugje, medtem ko ste jo urejali.",
+    "plot_changed_by_assistant": "Asistent je spremenil ta graf, medtem ko ste ga urejali.",
+    "plot_changed_by_someone": "Ta graf je bil spremenjen drugje, medtem ko ste ga urejali.",
+    "query_deleted": "Ta poizvedba je bila izbrisana drugje. Tukaj se ne bo shranilo nič več.",
+    "plot_deleted": "Ta graf je bil izbrisan drugje.",
+    "story_deleted": "Ta zgodba je bila izbrisana.",
+    "story_published_meanwhile": "Med urejanjem je bila objavljena novejša različica te zgodbe. Vaš osnutek je nespremenjen.",
+    "story_meta_changed_by_assistant": "Asistent je spremenil naslov ali povzetek te zgodbe.",
+    "story_meta_changed_by_someone": "Naslov ali povzetek te zgodbe je bil spremenjen drugje.",
+    "load_latest": "Naloži najnovejšo",
+    "keep_mine": "Obdrži mojo",
+    "use_theirs": "Uporabi njihovo",
+    "dismiss": "Zapri"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU register lobiranja",
     "lobbying_cost_distribution": "Porazdelitev stroškov lobiranja",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Nazaj na domačo stran",
     "page_not_found": "Stran ni najdena",
     "the_page_youre_looking_for_doesnt_exist_": "Iskana stran ne obstaja ali je bila premaknjena."
+  },
+  "notifications": {
+    "title": "Obvestila",
+    "open": "Obvestila",
+    "open_unread": "Obvestila (neprebrana: {n})",
+    "empty": "Še nič. Tukaj bodo prikazani odgovori v razpravah, v katerih sodelujete.",
+    "loading": "Nalaganje…",
+    "failed": "Obvestil ni bilo mogoče naložiti.",
+    "mark_all": "Označi vse kot prebrano",
+    "more": "Pokaži več",
+    "someone": "Nekdo",
+    "reason": {
+      "reply_to_you": "{name} je odgovoril(a) na vaš komentar v »{title}«",
+      "your_discussion": "{name} je komentiral(a) vašo razpravo »{title}«",
+      "joined_discussion": "{name} je komentiral(a) »{title}«, kjer ste sodelovali",
+      "following": "{name} je komentiral(a) »{title}«, ki jo spremljate",
+      "story_discussion": "{name} je začel(a) razpravo o vaši zgodbi »{story}«: »{title}«"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "NUTS klasifikacija Eurostata — geografska pokritost podjetij in organov",

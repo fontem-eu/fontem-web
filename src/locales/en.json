@@ -1277,6 +1277,26 @@
     "pipeline_never": "Daily mirror sync has never run in this environment.",
     "pipeline_bad": "Daily mirror sync problem"
   },
+  "live": {
+    "unseen_by_assistant": "Changed by the assistant since you last looked",
+    "unseen_by_someone": "Changed by someone else since you last looked",
+    "updated_by_assistant": "Updated by the assistant just now.",
+    "updated_by_someone": "Updated just now.",
+    "query_changed_by_assistant": "The assistant changed this query while you were editing it.",
+    "query_changed_by_someone": "This query was changed elsewhere while you were editing it.",
+    "plot_changed_by_assistant": "The assistant changed this plot while you were editing it.",
+    "plot_changed_by_someone": "This plot was changed elsewhere while you were editing it.",
+    "query_deleted": "This query was deleted elsewhere. Nothing more will be saved here.",
+    "plot_deleted": "This plot was deleted elsewhere.",
+    "story_deleted": "This story was deleted.",
+    "story_published_meanwhile": "A newer version of this story was published while you were editing. Your draft is unchanged.",
+    "story_meta_changed_by_assistant": "The assistant changed this story's title or summary.",
+    "story_meta_changed_by_someone": "This story's title or summary was changed elsewhere.",
+    "load_latest": "Load the latest",
+    "keep_mine": "Keep mine",
+    "use_theirs": "Use theirs",
+    "dismiss": "Dismiss"
+  },
   "lobbying_d_q": {
     "eu_lobbying_register": "EU Lobbying Register",
     "lobbying_cost_distribution": "Lobbying Cost Distribution",
@@ -1488,6 +1508,24 @@
     "back_to_home": "Back to home",
     "page_not_found": "Page not found",
     "the_page_youre_looking_for_doesnt_exist_": "The page you're looking for doesn't exist or has been moved."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications",
+    "open_unread": "Notifications ({n} unread)",
+    "empty": "Nothing yet. Replies in the discussions you take part in will appear here.",
+    "loading": "Loading…",
+    "failed": "The notifications could not be loaded.",
+    "mark_all": "Mark all as read",
+    "more": "Show more",
+    "someone": "Someone",
+    "reason": {
+      "reply_to_you": "{name} replied to your comment in “{title}”",
+      "your_discussion": "{name} commented in your discussion “{title}”",
+      "joined_discussion": "{name} commented in “{title}”, where you took part",
+      "following": "{name} commented in “{title}”, which you follow",
+      "story_discussion": "{name} started a discussion on your story “{story}”: “{title}”"
+    }
   },
   "nuts_d_q": {
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS classification — geographic coverage of companies and authorities",
