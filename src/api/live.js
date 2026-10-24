@@ -27,7 +27,7 @@ const HEALTHY_MS = 30000
 /** This tab's fixed place in [0, 1): spreads reconnects across tabs. */
 function spread() {
   let h = 0
-  for (const ch of clientId()) h = (h * 31 + ch.charCodeAt(0)) % 997
+  for (const ch of clientId()) h = (h * 31 + ch.codePointAt(0)) % 997
   return h / 997
 }
 
@@ -36,26 +36,28 @@ function spread() {
  * Returns the frames ({event, id, data, retry}) and the unfinished rest.
  */
 export function parseFrames(buffer) {
-  const frames = []
   const blocks = buffer.split(/\r?\n\r?\n/)
   const rest = blocks.pop()
-  for (const block of blocks) {
-    const frame = { event: 'message', id: null, data: '', retry: null }
-    const data = []
-    for (const line of block.split(/\r?\n/)) {
-      if (!line || line.startsWith(':')) continue
-      const colon = line.indexOf(':')
-      const field = colon === -1 ? line : line.slice(0, colon)
-      const value = colon === -1 ? '' : line.slice(colon + 1).replace(/^ /, '')
-      if (field === 'event') frame.event = value
-      else if (field === 'id') frame.id = value
-      else if (field === 'data') data.push(value)
-      else if (field === 'retry') frame.retry = Number(value)
-    }
-    frame.data = data.join('\n')
-    if (frame.data || frame.id !== null || frame.event !== 'message') frames.push(frame)
-  }
+  const frames = blocks.map(parseBlock)
+    .filter((f) => f.data || f.id !== null || f.event !== 'message')
   return { frames, rest }
+}
+
+/** One SSE block (the lines between blank lines) as a frame. */
+function parseBlock(block) {
+  const frame = { event: 'message', id: null, data: '', retry: null }
+  const data = []
+  for (const line of block.split(/\r?\n/)) {
+    if (!line || line.startsWith(':')) continue   // a comment: the server's ping
+    const colon = line.indexOf(':')
+    const field = colon === -1 ? line : line.slice(0, colon)
+    const value = colon === -1 ? '' : line.slice(colon + 1).replace(/^ /, '')
+    if (field === 'data') data.push(value)
+    else if (field === 'retry') frame.retry = Number(value)
+    else if (field === 'event' || field === 'id') frame[field] = value
+  }
+  frame.data = data.join('\n')
+  return frame
 }
 
 function parseData(frame) {

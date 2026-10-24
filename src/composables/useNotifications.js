@@ -66,7 +66,7 @@ function refresh() {
 }
 
 function wire() {
-  if (wired || typeof window === 'undefined') return
+  if (wired || globalThis.window === undefined) return
   wired = true
   onLiveChange((event) => {
     if (event.entity_type === 'notification') refresh()

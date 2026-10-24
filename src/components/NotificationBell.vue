@@ -116,12 +116,12 @@ onBeforeUnmount(() => {
       <span v-if="state.unread" class="bell-badge" data-testid="notifications-unread">{{ badge }}</span>
     </button>
     <Teleport v-if="mounted" to="body">
-      <div
+      <dialog
         v-if="open"
         ref="menuRef"
+        open
         class="bell-menu"
         :style="menuStyle"
-        role="dialog"
         :aria-label="t('notifications.title')"
         data-testid="notifications-menu"
       >
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
         >
           {{ t('notifications.more') }}
         </button>
-      </div>
+      </dialog>
     </Teleport>
   </div>
 </template>
@@ -205,7 +205,12 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
+/* A non-modal <dialog>: undo the user agent's centring, border and padding. */
 .bell-menu {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
   width: 340px;
   max-width: calc(100vw - 16px);
   max-height: min(70vh, 32rem);

@@ -29,15 +29,18 @@ const label = computed(() => (state.by.value === 'agent'
 </script>
 
 <template>
-  <span
+  <svg
     v-if="state.unseen.value"
     class="unseen-dot"
     :class="`unseen-dot--${state.by.value}`"
+    viewBox="0 0 8 8"
     role="img"
     :aria-label="label"
-    :title="label"
     data-testid="unseen-dot"
-  />
+  >
+    <title>{{ label }}</title>
+    <circle cx="4" cy="4" :r="state.by.value === 'agent' ? 3 : 4" />
+  </svg>
 </template>
 
 <style scoped>
@@ -47,13 +50,13 @@ const label = computed(() => (state.by.value === 'agent'
   width: 0.5rem;
   height: 0.5rem;
   margin-inline-start: 0.35rem;
-  border-radius: 50%;
-  background: var(--accent);
   vertical-align: middle;
+  fill: var(--accent);
 }
 /* The assistant's changes ring the same dot, hollow: "yours, but not by your hand". */
 .unseen-dot--agent {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--accent);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 </style>

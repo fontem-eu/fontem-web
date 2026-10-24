@@ -28,7 +28,7 @@ let wired = false
 const key = (type, id) => `${type}:${id}`
 
 export function loadUnseen({ force = false } = {}) {
-  if (typeof window === 'undefined' || !isAuthed.value) return Promise.resolve()
+  if (globalThis.window === undefined || !isAuthed.value) return Promise.resolve()
   if (loading && !force) return loading
   loading = fetchUnseen()
     .then((items) => {
@@ -63,7 +63,7 @@ function onChange(event) {
 }
 
 function wire() {
-  if (wired || typeof window === 'undefined') return
+  if (wired || globalThis.window === undefined) return
   wired = true
   onLiveChange(onChange)
   onLiveReset(() => loadUnseen({ force: true }))
@@ -111,7 +111,7 @@ export function useTopicUnseen(topicType, topicId) {
  */
 export function markEntitySeen(entityType, entityId) {
   // A story is public; its anonymous readers have no marks to clear.
-  if (!entityId || typeof window === 'undefined' || !isAuthed.value) return Promise.resolve()
+  if (!entityId || globalThis.window === undefined || !isAuthed.value) return Promise.resolve()
   const k = key(entityType, entityId)
   const had = marks.delete(k)
   if (!had && loaded) return Promise.resolve()

@@ -194,7 +194,7 @@ function _changed(pid, event) {
 }
 
 function _tell(event, fresh) {
-  for (const fn of [..._remote]) {
+  for (const fn of _remote) {
     try { fn(event, fresh) } catch (err) { console.warn('studio live listener failed', err) }
   }
 }
@@ -262,7 +262,7 @@ async function _onReset() {
 }
 
 function _wire() {
-  if (_wired || typeof window === 'undefined') return
+  if (_wired || globalThis.window === undefined) return
   _wired = true
   onLiveChange(_onLive)
   onLiveReset(_onReset)

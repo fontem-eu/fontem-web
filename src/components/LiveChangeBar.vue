@@ -18,7 +18,7 @@ const emit = defineEmits(['primary', 'secondary'])
 </script>
 
 <template>
-  <div class="live-bar" :class="`live-bar--${tone}`" role="status" :data-testid="testId">
+  <div class="live-bar" :class="`live-bar--${tone}`" aria-live="polite" :data-testid="testId">
     <span class="live-bar__msg">{{ message }}</span>
     <span v-if="primaryLabel || secondaryLabel" class="live-bar__actions">
       <button

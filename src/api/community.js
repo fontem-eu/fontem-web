@@ -28,7 +28,7 @@ function authHeaders() {
 // from everyone else's (see ./clientId.js). Browser only: a server-side
 // render is nobody's tab.
 function tabHeader() {
-  return typeof window === 'undefined' ? {} : { 'X-Client-Id': clientId() }
+  return globalThis.window === undefined ? {} : { 'X-Client-Id': clientId() }
 }
 
 // Build fetch() init for a request. FormData (file uploads) must not be

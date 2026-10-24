@@ -53,7 +53,7 @@ export function onLiveReset(fn) {
 }
 
 function each(handlers, arg) {
-  for (const fn of [...handlers]) {
+  for (const fn of handlers) {
     try { fn(arg) } catch (err) { console.warn('live handler failed', err) }
   }
 }
@@ -92,7 +92,7 @@ function onVisibility() {
 }
 
 export function startLive() {
-  if (started || typeof window === 'undefined') return
+  if (started || globalThis.window === undefined) return
   started = true
   watch(isAuthed, (authed) => {
     if (authed) {
