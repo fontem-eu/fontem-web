@@ -112,4 +112,52 @@ describe('the bell', () => {
     expect(api.markRead).toHaveBeenCalledWith({ discussion_id: 'd1' })
     expect(n.state.items.find((x) => x.id === 'n1').read).toBe(true)
   })
+
+  it('pages on, without repeating what it already shows', async () => {
+    api.listNotifications
+      .mockResolvedValueOnce({ items: [item()], unread: 2, next: 'cursor-1' })
+      .mockResolvedValueOnce({ items: [item(), item({ id: 'n3', title: 'Older' })], unread: 2, next: null })
+    const w = mountBell()
+    await flushPromises()
+    await w.find('[data-testid="notifications-bell"]').trigger('click')
+    await flushPromises()
+    const more = [...document.body.querySelectorAll('.bell-more')]
+    expect(more).toHaveLength(1)
+    more[0].click()
+    await flushPromises()
+    expect(api.listNotifications).toHaveBeenLastCalledWith({ limit: 20, before: 'cursor-1' })
+    const ids = [...document.body.querySelectorAll('[data-testid^="notification-n"]')].map((e) => e.dataset.testid)
+    expect(ids).toEqual(['notification-n1', 'notification-n3'])
+    expect(document.body.querySelector('.bell-more')).toBeNull()
+  })
+
+  it('says so when the list cannot be loaded', async () => {
+    api.listNotifications.mockRejectedValueOnce(new Error('HTTP 503'))
+    const w = mountBell()
+    await flushPromises()
+    await w.find('[data-testid="notifications-bell"]').trigger('click')
+    await flushPromises()
+    expect(document.body.querySelector('[data-testid="notifications-menu"]').textContent)
+      .toMatch(/could not be loaded/i)
+  })
+
+  it('a read that fails puts the count back', async () => {
+    api.markRead.mockRejectedValueOnce(new Error('HTTP 503'))
+    const n = useNotifications()
+    await n.load()
+    await n.readAll()
+    expect(n.state.unread).toBe(2)
+  })
+
+  it('an empty bell says what will appear there', async () => {
+    api.unreadCount.mockResolvedValue({ unread: 0 })
+    api.listNotifications.mockResolvedValue({ items: [], unread: 0, next: null })
+    const w = mountBell()
+    await flushPromises()
+    expect(w.find('[data-testid="notifications-unread"]').exists()).toBe(false)
+    await w.find('[data-testid="notifications-bell"]').trigger('click')
+    await flushPromises()
+    expect(document.body.querySelector('[data-testid="notifications-empty"]')).not.toBeNull()
+  })
 })
+

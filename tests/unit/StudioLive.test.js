@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 vi.mock('../../src/api/studio.js', async () => (await import('./helpers/studioApiMock.js')).makeStudioApiMock())
 vi.mock('vue-router', () => ({
-  useRoute: () => ({ params: { projectId: 'p1', queryId: 'q1' } }),
+  useRoute: () => ({ params: { projectId: 'p1', queryId: 'q1' }, query: {} }),
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }))
 vi.mock('../../src/api/session.js', async () => {
@@ -17,6 +17,7 @@ import { useStudio } from '../../src/composables/useStudio.js'
 import { useStudioProposal } from '../../src/composables/useStudioProposal.js'
 import { _deliverForTests } from '../../src/composables/useLive.js'
 import StudioQueryView from '../../src/views/StudioQueryView.vue'
+import StudioProjectView from '../../src/views/StudioProjectView.vue'
 
 const T0 = '2026-10-24T10:00:00+00:00'
 const T1 = '2026-10-24T10:05:00+00:00'
@@ -142,5 +143,20 @@ describe('Data Studio, live', () => {
     expect(last.query).toBe('RETURN mine')
     expect(last.base_updated_at).toBeUndefined()
     expect(w.find('[data-testid="query-conflict"]').exists()).toBe(false)
+  })
+
+  it('a query the assistant adds appears in the open project, dotted as its work', async () => {
+    seed()
+    const w = mount(StudioProjectView, { global: { stubs } })
+    await flushPromises()
+    expect(w.findAll('[data-testid="project-query"]')).toHaveLength(1)
+    api.__db()[0].queries.push({ id: 'q-ai', name: 'MOCK-LIVE query', lang: 'cypher', query: 'RETURN 1' })
+    _deliverForTests({ topic_type: 'data_project', topic_id: 'p1', entity_type: 'data_query',
+      entity_id: 'q-ai', action: 'created', actor_kind: 'agent', actor_id: 'me', client_id: null })
+    await new Promise((r) => { setTimeout(r, 200) })
+    await flushPromises()
+    const rows = w.findAll('[data-testid="project-query"]')
+    expect(rows).toHaveLength(2)
+    expect(rows[1].text()).toContain('MOCK-LIVE query')
   })
 })
