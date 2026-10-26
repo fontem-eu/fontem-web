@@ -34,7 +34,7 @@ const DESCRIPTIONS = {
   '/about': 'The collaborative-argument platform. EU companies, procurement, lobbyists and cohesion funding in one graph, cross-checked against official registers.',
   '/privacy': 'How Dargle handles personal data. We store only account basics, no tracking cookies, no third-party analytics.',
   '/data-quality': 'Coverage, freshness, and source breakdowns for every dataset in the Dargle knowledge graph. Transparency about transparency.',
-  '/sparql': 'Query the Dargle knowledge graph directly via SPARQL. Companies, contracts, authorities, lobbyists, sanctions — all linked.',
+  '/sparql': 'Query the open datasets Dargle mirrors — EU law from EUR-Lex (CELLAR), EuroVoc and Wikidata — directly via SPARQL.',
   '/map': 'Interactive choropleth of curated Eurostat datasets at NUTS level — population, GDP, unemployment, R&D and more, mapped across Europe.',
   '/spending': 'Search EU companies, contracting authorities, lobbyists and EU-funded projects. Plus what is big in your country.',
   '/login': 'Sign in to Dargle to publish data stories, raise issues, and save your research.',

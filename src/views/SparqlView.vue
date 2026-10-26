@@ -20,36 +20,34 @@ const EXAMPLES = [
       // come back, and come back with something.
       query: `SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10`,
     },
+    // The store holds the reference mirrors only (EUR-Lex/CELLAR, EuroVoc,
+    // Wikidata): Dargle's own companies, contracts and sanctions live in
+    // Neo4j and its copy here was deleted on 2026-10-26. Both examples are
+    // lookups on an indexed value, so they answer in well under a second;
+    // a sort over every act in the CELLAR mirror took 57 s.
     {
-    title: 'sparql.sample_sanctioned_entities',
-    description: 'sparql.replace_limit_hint',
+    title: 'sparql.eu_act_by_celex',
+    description: 'sparql.eu_act_by_celex_hint',
     query:
-`PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX schema: <https://schema.org/>
+`PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT ?entity ?name WHERE {
-  GRAPH <http://data.fontem.eu/graph/sanctions> {
-    ?entity rdf:type schema:Organization ;
-            schema:name ?name .
-  }
-} LIMIT 5`,
+SELECT ?act ?adopted ?inForce WHERE {
+  ?act cdm:resource_legal_id_celex "32016R0679"^^xsd:string ;
+       cdm:work_date_document ?adopted .
+  OPTIONAL { ?act cdm:resource_legal_date_entry-into-force ?inForce }
+}`,
   },
   {
-    title: 'sparql.top_authorities_by_awarded_value',
-    description: 'sparql.shape_compatible_procurement_graph',
+    title: 'sparql.wikidata_facts',
+    description: 'sparql.wikidata_facts_hint',
     query:
-`PREFIX schema: <https://schema.org/>
-PREFIX epo: <http://data.europa.eu/a4g/ontology#>
+`PREFIX wd: <http://www.wikidata.org/entity/>
 
-SELECT ?authority ?name (SUM(?amount) AS ?total) WHERE {
-  ?contract a epo:Contract ;
-            epo:awardedBy ?authority ;
-            schema:amount ?amount .
-  ?authority schema:name ?name .
-}
-GROUP BY ?authority ?name
-ORDER BY DESC(?total)
-LIMIT 20`,
+SELECT DISTINCT ?property ?value WHERE {
+  wd:Q8880 ?property ?value .
+  FILTER(STRSTARTS(STR(?property), "http://www.wikidata.org/prop/direct/"))
+} LIMIT 25`,
   },
     {
     title: 'sparql.triple_store_inventory',
@@ -259,10 +257,7 @@ function cellIsIri(row, varName) {
       <h2>{{ $t('sparql.example_queries') }}</h2>
       <p class="sparql-hint">
         {{ $t('sparql.click') }} <em>{{ $t('sparql.use_this_query') }}</em> {{ $t('sparql.drop_query_into_editor_hint') }}
-        <a href="https://schema.org/">schema.org</a>
-        {{ $t('sparql.with_the_eu') }}
-        <a href="https://data.europa.eu/snb/procurement/">{{ $t('sparql.eprocurement_ontology') }}</a>
-        {{ $t('sparql.where_schemaorg_has_gaps') }}
+        {{ $t('sparql.vocabularies_note') }}
       </p>
       <article
         v-for="(ex, i) in EXAMPLES"
