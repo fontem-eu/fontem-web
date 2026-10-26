@@ -56,6 +56,22 @@ describe('SparqlView — editor + docs', () => {
     expect(seeded).not.toMatch(/COUNT\s*\(/i)
   })
 
+  it('examples query the mirrors, never the platform graphs the store dropped', () => {
+    // Dargle's companies, contracts, sanctions and filings live in Neo4j;
+    // their copy in Virtuoso was deleted on 2026-10-26. An example naming
+    // one of those graphs, or the platform ontology, now returns nothing.
+    const wrapper = mount(SparqlView)
+    const queries = wrapper.findAll('.sparql-example pre').map((p) => p.text())
+    expect(queries.length).toBeGreaterThanOrEqual(3)
+    for (const q of queries) {
+      // The inventory example's bare `graph/` prefix filter is fine; a named
+      // graph other than a mirror is not.
+      expect(q).not.toMatch(/data\.fontem\.eu\/(ontology|graph\/(?!wikidata|eu\/eurovoc|mirror\/)\w)/)
+    }
+    expect(queries.some((q) => q.includes('cdm:resource_legal_id_celex'))).toBe(true)
+    expect(queries.some((q) => q.includes('wd:Q8880'))).toBe(true)
+  })
+
   it('shows an explicit message when a query matches nothing', async () => {
     // An empty answer used to render neither table nor message: the server
     // said 200 in 24ms and the page stayed blank, which is what SPARQL-
@@ -175,9 +191,8 @@ describe('SparqlView — editor + docs', () => {
     }
     expect(seen.size, 'every example should load a distinct query')
       .toBe(loaders.length)
-    // And the sanctioned-entities sample is still among them.
-    expect([...seen].some((q) => q.includes('Organization') && q.includes('schema:name')))
-      .toBe(true)
+    // And the EUR-Lex lookup is still among them.
+    expect([...seen].some((q) => q.includes('cdm:resource_legal_id_celex'))).toBe(true)
   })
 
   it('Cmd/Ctrl+Enter in the editor runs the query (keyboard shortcut)', async () => {
