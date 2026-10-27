@@ -35,10 +35,11 @@ describe('AppSidebar (nav rail)', () => {
   beforeEach(() => { _internal.clearForTests(); localStorage.clear() })
   afterEach(() => { _internal.clearForTests(); localStorage.clear() })
 
-  it('shows one section to anonymous visitors: Feed, Petitions, Atlas, Dashboards', async () => {
+  it('shows one section to anonymous visitors: Feed, Petitions, Atlas, Countries, Dashboards', async () => {
     const { wrapper } = await mountAt('/')
-    expect(groupsOf(wrapper)).toEqual([['feed', 'petitions', 'atlas', 'dashboards']])
+    expect(groupsOf(wrapper)).toEqual([['feed', 'petitions', 'atlas', 'countries', 'dashboards']])
     expect(wrapper.find('[data-testid="nav-atlas"]').attributes('href')).toBe('/map')
+    expect(wrapper.find('[data-testid="nav-countries"]').attributes('href')).toBe('/countries')
     expect(wrapper.find('[data-testid="nav-dashboards"]').attributes('href')).toBe('/data-quality')
     // Spending and Stats are gone; Studio and the contribution entries
     // are signed-in only.
@@ -53,7 +54,7 @@ describe('AppSidebar (nav rail)', () => {
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
     expect(groups).toHaveLength(3)
-    expect(groups[0]).toEqual(['feed', 'petitions', 'atlas', 'dashboards'])
+    expect(groups[0]).toEqual(['feed', 'petitions', 'atlas', 'countries', 'dashboards'])
     expect(groups[1]).toEqual(['studio'])
     expect(groups[2].slice(0, 1)).toEqual(['my-reports'])
   })

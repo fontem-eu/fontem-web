@@ -111,6 +111,18 @@
       "description": "A single public procurement contract, with its award details."
     },
     {
+      "path": "/countries",
+      "description": "Every country in the EU goods-trade data: the 27 member states, every partner they trade with, and Eurostat's statistical partner codes."
+    },
+    {
+      "path": "/country/:code/:view?",
+      "params": [
+        "code",
+        "view"
+      ],
+      "description": "One country's goods trade (code in alpha-3, e.g. RUS). view: imports or exports (overview when omitted); ?year=&by=partner|product|chapter&product=<HS chapter or heading>&partner=<alpha-3>&metric=value|volume|price narrow the table and the monthly chart. A non-member's page shows its trade with the EU as declared by member states."
+    },
+    {
       "path": "/data-quality",
       "description": "Data quality dashboards and coverage reports."
     },

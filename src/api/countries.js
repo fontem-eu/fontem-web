@@ -1,0 +1,55 @@
+/**
+ * Countries and their goods trade (fontem-api /countries).
+ *
+ * Every answer carries `perspective`: 'reporter' for an EU member state,
+ * read from its own customs declarations, or 'partner' for any other
+ * country, which declares nothing to Eurostat — its page is the mirror of
+ * what members declared (its exports are what they imported from it).
+ *
+ * The figures move once a month, when Eurostat publishes, so answers are
+ * shared across the components that ask: the overview and a tab asking for
+ * the same table get one request.
+ */
+import { fetchRetrying } from './_retry.js'
+import { memoized } from './_memo.js'
+
+const BASE = '/api/countries'
+
+const getJson = memoized(async (url) => {
+  const res = await fetchRetrying(url)
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    throw new Error(`HTTP ${res.status}: ${text}`)
+  }
+  return res.json()
+}, { ttlMs: 30 * 60 * 1000, max: 64 })
+
+/** `?a=1&b=2`, leaving out empty values so the URL is the cache key. */
+function query(params) {
+  const qs = new URLSearchParams()
+  for (const [k, v] of Object.entries(params || {})) {
+    if (v !== undefined && v !== null && v !== '') qs.set(k, String(v))
+  }
+  const s = qs.toString()
+  return s ? `?${s}` : ''
+}
+
+const path = (code) => `${BASE}/${encodeURIComponent(code)}`
+
+/** Every country and territory the trade data names. */
+export const listCountries = () => getJson(BASE)
+
+/** Header, perspective, newest period and imports/exports per year. */
+export const getCountry = (code) => getJson(path(code))
+
+/**
+ * One year of imports or exports, grouped.
+ * @param {string} code alpha-3
+ * @param {{flow: 'import'|'export', year?: number, by?: 'partner'|'product'|'chapter',
+ *          product?: string, partner?: string, limit?: number}} params
+ */
+export const getCountryTrade = (code, params) => getJson(`${path(code)}/trade${query(params)}`)
+
+/** Month by month across every loaded year, for one selection. */
+export const getCountryTradeSeries = (code, params) =>
+  getJson(`${path(code)}/trade/series${query(params)}`)

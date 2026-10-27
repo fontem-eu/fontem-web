@@ -27,6 +27,8 @@ import PetitionDetailView from './views/PetitionDetailView.vue'
 import UserProfileView from './views/UserProfileView.vue'
 import ContractDetailView from './views/ContractDetailView.vue'
 import LobbyistView from './views/LobbyistView.vue'
+import CountryView from './views/CountryView.vue'
+import CountriesView from './views/CountriesView.vue'
 import DiscussionView from './views/DiscussionView.vue'
 import DiscussionsIndexView from './views/DiscussionsIndexView.vue'
 import GrantView from './views/GrantView.vue'
@@ -248,6 +250,12 @@ const ROUTES = [
   // carry (they have no gmr_id). Only ~1 in 5 registrants resolves to
   // a company, so this is the destination for the other four.
   { path: '/lobbyist/:disclosureId', component: LobbyistView },
+
+  // Countries and their goods trade (Eurostat Comext). Keyed on alpha-3,
+  // the graph's country code. Member states are read from their own customs
+  // declarations; any other country is the mirror of what members declared.
+  { path: '/countries', component: CountriesView },
+  { path: '/country/:code/:view?', component: CountryView },
 
   // An EU cohesion grant (a Kohesio project), keyed on its disclosure_id —
   // the project's Kohesio id. Grants had no page of their own before

@@ -52,6 +52,7 @@ const navGroups = computed(() => {
       { key: 'feed', label: t('feed.feed'), path: '/', icon: 'stories' },
       { key: 'petitions', label: t('nav.petitions'), path: '/petitions', icon: 'petitions' },
       { key: 'atlas', label: t('nav.atlas'), path: '/map', icon: 'map' },
+      { key: 'countries', label: t('nav.countries'), path: '/countries', icon: 'globe' },
       { key: 'dashboards', label: t('nav.dashboards'), path: '/data-quality', icon: 'dashboards' },
     ] },
   ]
