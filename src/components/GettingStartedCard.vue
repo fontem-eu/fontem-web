@@ -47,16 +47,14 @@ function showMeAround() {
         {{ t('achievements.progress', { done: progress.done, total: progress.total }) }}
       </span>
     </header>
-    <div
+    <progress
       class="gs-bar"
-      role="progressbar"
-      :aria-valuenow="progress.done"
-      aria-valuemin="0"
-      :aria-valuemax="progress.total"
+      :value="progress.done"
+      :max="progress.total"
       :aria-label="t('achievements.getting_started')"
     >
-      <span class="gs-bar-fill" :style="{ width: percent + '%' }" />
-    </div>
+      {{ percent }}%
+    </progress>
     <p v-if="complete" class="gs-done-note">{{ t('achievements.all_done') }}</p>
     <ol class="gs-list">
       <li
@@ -106,21 +104,21 @@ function showMeAround() {
 .gs-title { margin: 0; font-size: 1rem; font-weight: 700; }
 .gs-count { color: var(--muted); font-size: 0.82rem; }
 .gs-bar {
-  position: relative;
+  display: block;
+  width: 100%;
   height: 6px;
   margin: 0.55rem 0 0.7rem;
+  border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
   overflow: hidden;
+  appearance: none;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
 }
-.gs-bar-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: inherit;
-  background: var(--accent);
-  transition: width 0.4s ease;
-}
-@media (prefers-reduced-motion: reduce) { .gs-bar-fill { transition: none; } }
+.gs-bar::-webkit-progress-bar { background: transparent; }
+.gs-bar::-webkit-progress-value { background: var(--accent); border-radius: 999px; transition: width 0.4s ease; }
+.gs-bar::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .gs-bar::-webkit-progress-value { transition: none; } }
 .gs-done-note { margin: 0 0 0.6rem; font-size: 0.88rem; }
 .gs-list {
   list-style: none;

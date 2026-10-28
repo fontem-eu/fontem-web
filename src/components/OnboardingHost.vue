@@ -110,14 +110,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="offer" class="tour-offer" role="region" :aria-label="t('tours.chip')" data-testid="tour-offer">
+  <section v-if="offer" class="tour-offer" :aria-label="t('tours.chip')" data-testid="tour-offer">
     <button type="button" class="tour-offer-take" data-testid="tour-offer-take" @click="takeTour">
       {{ t('tours.chip') }}
     </button>
     <button type="button" class="tour-offer-decline" data-testid="tour-offer-decline" @click="declineTour">
       {{ t('tours.chip_dismiss') }}
     </button>
-  </div>
+  </section>
 </template>
 
 <style scoped>
