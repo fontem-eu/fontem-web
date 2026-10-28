@@ -112,7 +112,7 @@
     },
     {
       "path": "/countries",
-      "description": "Every country in the EU goods-trade data: the 27 member states, every partner they trade with, and Eurostat's statistical partner codes."
+      "description": "The member states ranked by how much of their wealth a group holds (?wealth=top1|top10|bottom50|households), then every country in the EU goods-trade data: the 27 member states, every partner they trade with, and Eurostat's statistical partner codes."
     },
     {
       "path": "/country/:code/:view?",
@@ -120,7 +120,7 @@
         "code",
         "view"
       ],
-      "description": "One country's goods trade (code in alpha-3, e.g. RUS). view: imports or exports (overview when omitted); ?year=&by=partner|product|chapter&product=<HS chapter or heading>&partner=<alpha-3>&metric=value|volume|price narrow the table and the monthly chart. A non-member's page shows its trade with the EU as declared by member states."
+      "description": "One country's goods trade (code in alpha-3, e.g. RUS). view: imports, exports, or wealth (a member state's wealth distribution: shares of the top 10%/1%/0.001% and bottom 50%, what it takes to join each group, what households own) — overview when omitted; ?year=&by=partner|product|chapter&product=<HS chapter or heading>&partner=<alpha-3>&metric=value|volume|price narrow the table and the monthly chart. A non-member's page shows its trade with the EU as declared by member states."
     },
     {
       "path": "/data-quality",
