@@ -86,8 +86,10 @@ const kpis = computed(() => {
 // Adults against their wealth, bottom to top: one bar each, the same four
 // groups, so the step from 50% of the people to 5% of the wealth is seen.
 const SPLIT = [
-  { key: 'bottom', size: 0.5 }, { key: 'middle', size: 0.4 },
-  { key: 'next', size: 0.09 }, { key: 'top', size: 0.01 },
+  { key: 'bottom', size: 0.5, label: 'wealth.group_bottom' },
+  { key: 'middle', size: 0.4, label: 'wealth.group_middle' },
+  { key: 'next', size: 0.09, label: 'wealth.group_next' },
+  { key: 'top', size: 0.01, label: 'wealth.group_top' },
 ]
 const split = computed(() => {
   const [b, m, top10, top1] = ['p0p50', 'p50p90', 'p90p100', 'p99p100'].map(share)
@@ -97,10 +99,7 @@ const split = computed(() => {
   const total = (wid.value.average_eur || 0) * adults
   return {
     parts: SPLIT.map((p, i) => ({
-      key: p.key, color: SEQUENTIAL_BLUE[i + 2],
-      label: p.key === 'next' ? t('wealth.group_next', { pct: size(p.size) })
-        : t(p.key === 'top' ? 'wealth.group_top' : p.key === 'bottom' ? 'wealth.group_bottom' : 'wealth.group_middle',
-            { pct: size(p.size) }),
+      key: p.key, color: SEQUENTIAL_BLUE[i + 2], label: t(p.label, { pct: size(p.size) }),
     })),
     rows: [
       { key: 'adults', label: t('wealth.adults'),

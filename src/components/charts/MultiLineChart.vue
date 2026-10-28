@@ -127,8 +127,14 @@ const paths = computed(() => clean.value.map((s) => {
   return { ...s, d, endX, endY,
     label: fits ? { x: endX + 6, y: endY, anchor: 'start' } : { x: endX - 2, y: endY - 8, anchor: 'end' } }
 }))
-const xTick = (k) => (props.formatX ? props.formatX(k)
-  : (props.xIsNumeric ? compact(Number(k)) : String(k).slice(0, 10)))
+function xTick(k) {
+  if (props.formatX) return props.formatX(k)
+  return props.xIsNumeric ? compact(Number(k)) : String(k).slice(0, 10)
+}
+function hoverX(k) {
+  if (props.formatX) return props.formatX(k)
+  return props.xIsNumeric ? Number(k) : k
+}
 const yTick = (v) => (props.formatY ? props.formatY(v) : compact(v))
 
 const yTicks = computed(() => {
@@ -221,7 +227,7 @@ ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMi
         <text :x="14" :y="topPad + IH / 2" text-anchor="middle" class="mlc-axislabel" :transform="`rotate(-90 14 ${topPad + IH / 2})`">{{ yLabel }}</text>
       </svg>
       <div v-if="hover && hoverRows.length" class="mlc-tooltip" :style="{ left: tooltipLeftPct + '%' }" data-testid="mlc-tooltip">
-        <div class="mlc-tt-x">{{ xLabel || 'x' }}: {{ formatX ? formatX(hover.key) : (xIsNumeric ? Number(hover.key) : hover.key) }}</div>
+        <div class="mlc-tt-x">{{ xLabel || 'x' }}: {{ hoverX(hover.key) }}</div>
         <div v-for="r in hoverRows" :key="'tt' + r.name" class="mlc-tt-row">
           <i class="mlc-dot" :style="{ background: r.color }" /><span class="mlc-tt-name">{{ r.name }}</span>
           <span class="mlc-tt-val">{{ formatValue(r.value) }}</span>

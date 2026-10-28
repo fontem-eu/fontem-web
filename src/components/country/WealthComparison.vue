@@ -80,7 +80,8 @@ const barColor = categorical(0)
     <p v-if="state === 'loading'" class="wc-msg">{{ $t('app.loading') }}</p>
     <p v-else-if="state === 'error'" class="wc-msg">{{ $t('wealth.load_error') }}</p>
     <template v-else-if="state === 'ready'">
-      <div class="wc-chips" role="group" :aria-label="$t('countries.wealth_measure')">
+      <fieldset class="wc-chips">
+        <legend class="sr-only">{{ $t('countries.wealth_measure') }}</legend>
         <button
           v-for="m in metrics" :key="m.key" type="button" class="wc-chip"
           :class="{ on: m.key === metric.key }" :aria-pressed="m.key === metric.key"
@@ -88,7 +89,7 @@ const barColor = categorical(0)
         >
           {{ m.label }}
         </button>
-      </div>
+      </fieldset>
       <p class="wc-caption">
         {{ $t(metric.source === 'ecb' ? 'countries.wealth_caption_households' : 'countries.wealth_caption',
               { group: metric.label, when }) }}
@@ -112,7 +113,7 @@ const barColor = categorical(0)
 .wc h2 { font-size: 1.1rem; margin: 0 0 0.3rem; }
 .wc-lead { color: var(--muted); margin: 0 0 0.75rem; max-width: 46rem; font-size: 0.9rem; }
 .wc-msg { color: var(--muted); }
-.wc-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
+.wc-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; padding: 0; border: 0; min-width: 0; }
 .wc-chip { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.7rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--border, rgba(127, 127, 127, 0.35)); background: transparent; color: var(--text); }
 .wc-chip.on { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }

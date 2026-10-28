@@ -60,21 +60,21 @@ const show = (row, seg) => { hover.value = { row: row.key, seg } }
     <div v-for="row in bars" :key="row.key" class="ssb-row" :data-testid="`ssb-row-${row.key}`">
       <span class="ssb-label">{{ row.label }}</span>
       <div class="ssb-track" @mouseleave="hover = null">
-        <span
-          v-for="seg in row.visible" :key="seg.key" class="ssb-seg" tabindex="0"
+        <button
+          v-for="seg in row.visible" :key="seg.key" type="button" class="ssb-seg"
           :style="{ flexGrow: seg.share, background: seg.color }"
           :aria-label="`${row.label}, ${seg.label}: ${pct(seg.share)}, ${row.fmt(seg.value)}`"
           @pointerenter="show(row, seg)" @focus="show(row, seg)" @blur="hover = null"
         />
-        <div
-          v-if="hover && hover.row === row.key" class="ssb-tip" role="status"
+        <output
+          v-if="hover && hover.row === row.key" class="ssb-tip"
           :style="{ left: `${Math.min(88, Math.max(12, hover.seg.mid * 100))}%` }"
         >
           <i :style="{ background: hover.seg.color }" />
           <span>{{ hover.seg.label }}</span>
           <strong>{{ pct(hover.seg.share) }}</strong>
           <span class="ssb-tip-v">{{ row.fmt(hover.seg.value) }}</span>
-        </div>
+        </output>
       </div>
       <span v-if="row.note" class="ssb-note">{{ row.note }}</span>
     </div>
@@ -83,7 +83,7 @@ const show = (row, seg) => { hover.value = { row: row.key, seg } }
       <div class="ssb-scroll">
         <table>
           <thead>
-            <tr><th />
+            <tr><td />
               <th v-for="row in bars" :key="row.key" scope="col">{{ row.label }}</th>
             </tr>
           </thead>
@@ -112,7 +112,7 @@ const show = (row, seg) => { hover.value = { row: row.key, seg } }
 .ssb-label { font-size: 0.82rem; }
 .ssb-note { font-size: 0.78rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .ssb-track { position: relative; display: flex; gap: 2px; height: 1.35rem; }
-.ssb-seg { flex-basis: 0; min-width: 0; cursor: default; }
+.ssb-seg { flex-basis: 0; min-width: 0; cursor: default; border: 0; padding: 0; margin: 0; font: inherit; }
 .ssb-seg:first-child { border-radius: 4px 0 0 4px; }
 .ssb-seg:last-child { border-radius: 0 4px 4px 0; }
 .ssb-seg:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
@@ -128,7 +128,7 @@ const show = (row, seg) => { hover.value = { row: row.key, seg } }
 .ssb-table table { border-collapse: collapse; margin-top: 0.4rem; min-width: 100%; }
 .ssb-table th, .ssb-table td { padding: 0.25rem 0.5rem; text-align: right; white-space: nowrap;
   border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
-.ssb-table th[scope="row"], .ssb-table thead th:first-child { text-align: left; }
+.ssb-table th[scope="row"] { text-align: left; }
 .ssb-share { color: var(--muted); margin-left: 0.3rem; }
 @media (max-width: 34rem) {
   .ssb-row { grid-template-columns: 1fr; gap: 0.2rem; }
