@@ -109,7 +109,21 @@ describe('CountryView', () => {
   it('marks the sanctions milestones on Russia\'s timeline', async () => {
     const { wrapper } = await mountAt('/country/RUS')
     const chart = wrapper.findComponent({ name: 'MultiLineChart' })
-    expect(chart.props('events').map((e) => e.x)).toContain('2022-12')
+    const marks = chart.props('events').map((e) => e.x)
+    expect(marks).toContain('2022-12')
+    expect(marks).toEqual(expect.arrayContaining(['2008-08', '2014-03', '2014-08']))
+    expect(chart.props('events').find((e) => e.x === '2014-03').label).toBe('Russia annexes Crimea')
+  })
+
+  it('warns that a mirror before 1999 covers only the members of the time', async () => {
+    const overview = (w) => w.find('[data-testid="country-mirror-overview"]').text()
+    const recent = await mountAt('/country/RUS')
+    expect(overview(recent.wrapper)).not.toContain('Before 1999')
+    api.getCountry.mockResolvedValueOnce({
+      ...RUSSIA, years: [{ year: 1992, months: 12, imports_eur: 9e9, exports_eur: 14e9 },
+                         ...RUSSIA.years] })
+    const { wrapper } = await mountAt('/country/RUS')
+    expect(overview(wrapper)).toContain('ten of today\'s 27 until 1994')
   })
 
   it('says plainly when a country is not in the data', async () => {
@@ -215,6 +229,6 @@ describe('country names', () => {
     expect(countryName('QS', null, 'Stores and provisions', 'fr')).toBe('Stores and provisions')
     expect(flagOf('PT')).toBe('🇵🇹')
     expect(flagOf(null)).toBe('')
-    expect(sanctionEvents((k) => k)[2]).toEqual({ x: '2022-12', label: 'country.event_crude_embargo' })
+    expect(sanctionEvents((k) => k).find((e) => e.x === '2022-12')).toEqual({ x: '2022-12', label: 'country.event_crude_embargo' })
   })
 })

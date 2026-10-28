@@ -59,6 +59,10 @@ const tabs = computed(() => [
 
 // ── Overview ──────────────────────────────────────────────────────
 const fullYear = computed(() => country.value?.latest_full_year)
+// A mirror sums today's 27 members, but before 1999 only those that were
+// members then report: ten until 1994, thirteen until 1998.
+const mirrorBefore1999 = computed(() =>
+  (country.value?.years || []).some((r) => r.year < 1999))
 const yearRow = (y) => (country.value?.years || []).find((r) => r.year === y) || {}
 const kpis = computed(() => {
   if (!fullYear.value) return []
@@ -176,6 +180,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
         <p v-if="mirror" class="cv-note" data-testid="country-mirror-overview">
           {{ $t('country.mirror_overview', { country: name }) }}
           {{ $t('country.mirror_confidential') }}
+          <template v-if="mirrorBefore1999">{{ $t('country.mirror_coverage') }}</template>
         </p>
         <p v-if="!fullYear" class="cv-msg" data-testid="country-no-trade">{{ $t('country.no_trade') }}</p>
         <template v-else>
