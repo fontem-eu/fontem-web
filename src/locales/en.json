@@ -54,6 +54,75 @@
     "title": "Account & settings",
     "your_activity": "Your activity"
   },
+  "achievements": {
+    "badges": "Badges",
+    "getting_started": "Getting started",
+    "progress": "{done} of {total} done",
+    "hide": "Hide",
+    "all_done": "All done. You know your way around Dargle.",
+    "show_me_around": "Show me around",
+    "unlocked": "Badge earned: {badge}",
+    "locked": "Not earned yet",
+    "empty": "No badges yet.",
+    "codes": {
+      "searched": {
+        "title": "First search",
+        "desc": "Searched for a company, authority or place.",
+        "task": "Search for a company, authority or place"
+      },
+      "explored_map": {
+        "title": "Map reader",
+        "desc": "Opened the Atlas.",
+        "task": "Open the Atlas"
+      },
+      "asked_assistant": {
+        "title": "Curious mind",
+        "desc": "Asked the assistant a question.",
+        "task": "Ask the assistant a question"
+      },
+      "followed_tag": {
+        "title": "Following a topic",
+        "desc": "Followed a topic in the feed.",
+        "task": "Follow a topic"
+      },
+      "first_story": {
+        "title": "Storyteller",
+        "desc": "Started a data story.",
+        "task": "Start a data story"
+      },
+      "studio_query": {
+        "title": "Query builder",
+        "desc": "Built a query in the Data Studio.",
+        "task": "Build a query in the Data Studio"
+      },
+      "first_post": {
+        "title": "In the discussion",
+        "desc": "Posted in a discussion.",
+        "task": "Join a discussion"
+      },
+      "published_story": {
+        "title": "Published",
+        "desc": "Published a data story.",
+        "task": "Publish a story"
+      },
+      "studio_chart": {
+        "title": "Chart maker",
+        "desc": "Made a chart in the Data Studio."
+      },
+      "briefing_watch": {
+        "title": "On watch",
+        "desc": "Subscribed to a briefing."
+      },
+      "profile_complete": {
+        "title": "Introduced",
+        "desc": "Wrote a profile summary."
+      },
+      "flower_received": {
+        "title": "Flowered",
+        "desc": "A reader gave one of your stories a flower."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Loading activity...",
     "no_activity_yet": "No activity yet. Start by exploring the graph or creating a data story.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "The public data it looks up on your behalf.",
     "privacy_item_article": "The article you are editing, while you are editing it.",
     "privacy_body_1": "It cannot see other people's private drafts, and it is offered only the tools that make sense where you are — it cannot propose edits when no article is open.",
-    "privacy_body_2": "Your provider key is stored encrypted and is never shown again after you save it. Tokens for external clients are stored only as a hash, so they cannot be recovered from our database — which is why a new one is shown exactly once."
+    "privacy_body_2": "Your provider key is stored encrypted and is never shown again after you save it. Tokens for external clients are stored only as a hash, so they cannot be recovered from our database — which is why a new one is shown exactly once.",
+    "tours_title": "Guided tours",
+    "tours_body": "Short walkthroughs of the site, your account and the story editor. Each one shows once; replay them whenever you like."
   },
   "history": {
     "by_assistant": "assistant",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} commented in your discussion “{title}”",
       "joined_discussion": "{name} commented in “{title}”, where you took part",
       "following": "{name} commented in “{title}”, which you follow",
-      "story_discussion": "{name} started a discussion on your story “{story}”: “{title}”"
+      "story_discussion": "{name} started a discussion on your story “{story}”: “{title}”",
+      "achievement": "You earned a badge: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Machine translation. Original title: {original}",
     "name_hint": "Machine translation. Original name: {original}",
     "original_title": "Original title"
+  },
+  "tours": {
+    "next": "Next",
+    "prev": "Back",
+    "done": "Done",
+    "skip": "Skip tour",
+    "progress": "{current} of {total}",
+    "chip": "New here? Take the 20-second tour",
+    "chip_dismiss": "No thanks",
+    "replay": "Replay the tours",
+    "replayed": "The tours will show again as you get to each part of Dargle.",
+    "welcome": {
+      "intro_title": "Welcome to Dargle",
+      "intro_body": "Public data on how Europe is run — contracts, companies, funding, lobbying, laws — in one place, so you can check a claim against the numbers. Here is a 20-second look around.",
+      "search_title": "Search anything",
+      "search_body": "Companies, public authorities, contracts, regions. When someone makes a claim, start here.",
+      "feed_title": "Stories and briefings",
+      "feed_body": "Data stories by the community and briefings drawn from new public records, each with the numbers behind it.",
+      "atlas_title": "The Atlas",
+      "atlas_body": "Europe region by region on one map: spending, funding and more.",
+      "assistant_title": "Ask the assistant",
+      "assistant_body": "It answers from Dargle's data and links every figure to its source, so you can check it yourself.",
+      "join_title": "Join in",
+      "join_body": "A free account lets you write data stories, take part in discussions, follow topics and get briefings.",
+      "menu_title": "Everything else",
+      "menu_body": "The Atlas, countries, dashboards and signing in are all in the menu."
+    },
+    "account": {
+      "intro_title": "You're in",
+      "intro_body": "Here is what your account adds. It takes 20 seconds.",
+      "studio_title": "Data Studio",
+      "studio_body": "Query the data yourself, build charts and maps, and keep them in projects.",
+      "stories_title": "Your data stories",
+      "stories_body": "Write a story around live charts and tables. It stays private until you publish it.",
+      "bell_title": "Notifications",
+      "bell_body": "Replies, new discussions on your stories and the badges you earn arrive here.",
+      "profile_title": "Your profile",
+      "profile_body": "Your badges, your stories and a Getting started checklist are on your profile.",
+      "menu_title": "Studio and stories",
+      "menu_body": "The Data Studio and your stories are in the menu."
+    },
+    "story": {
+      "title_title": "Lead with the finding",
+      "title_body": "A good title says what the numbers show, not just what the story is about.",
+      "data_title": "Add live data",
+      "data_body": "Insert a chart or table from your Data Studio or your pocket. It stays linked to the data.",
+      "write_title": "Write around the numbers",
+      "write_body": "Type {'@'} to link a company to its record, so readers can check it for themselves.",
+      "visibility_title": "Who can read it",
+      "visibility_body": "Only you, anyone signed in, or everyone. The story stays private until you change this.",
+      "menu_title": "Who can read it",
+      "menu_body": "Who can read the story, and its other settings, are in this menu.",
+      "review_title": "Review, then publish",
+      "review_body": "Save keeps a draft. Review shows your changes before they go live."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Materialized authority-company trade relationships from contracts",

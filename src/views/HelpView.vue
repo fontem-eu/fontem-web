@@ -10,6 +10,7 @@
  * better rather than merely cheaper for us.
  */
 import { computed } from 'vue'
+import ReplayToursButton from '../components/ReplayToursButton.vue'
 
 const mcpUrl = computed(() => {
   const host = typeof window !== 'undefined' ? window.location.host : 'dargle.eu'
@@ -22,11 +23,18 @@ const mcpUrl = computed(() => {
     <h1>{{ $t('help.title') }}</h1>
 
     <nav class="help-toc" :aria-label="$t('help.toc')">
+      <a href="#tours">{{ $t('help.tours_title') }}</a>
       <a href="#connect-ai">{{ $t('help.connect_title') }}</a>
       <a href="#why-own-key">{{ $t('help.why_key_short') }}</a>
       <a href="#assistant-in-app">{{ $t('help.in_app_title') }}</a>
       <a href="#privacy">{{ $t('help.privacy_short') }}</a>
     </nav>
+
+    <section id="tours" data-testid="help-tours">
+      <h2>{{ $t('help.tours_title') }}</h2>
+      <p>{{ $t('help.tours_body') }}</p>
+      <ReplayToursButton />
+    </section>
 
     <section id="connect-ai" data-testid="help-connect-ai">
       <h2>{{ $t('help.connect_title') }}</h2>

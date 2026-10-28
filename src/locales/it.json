@@ -54,6 +54,75 @@
     "title": "Account e impostazioni",
     "your_activity": "La tua attività"
   },
+  "achievements": {
+    "badges": "Badge",
+    "getting_started": "Primi passi",
+    "progress": "{done} di {total} completati",
+    "hide": "Nascondi",
+    "all_done": "Tutto fatto. Ormai conosci Dargle.",
+    "show_me_around": "Fammi fare un giro",
+    "unlocked": "Badge ottenuto: {badge}",
+    "locked": "Non ancora ottenuto",
+    "empty": "Ancora nessun badge.",
+    "codes": {
+      "searched": {
+        "title": "Prima ricerca",
+        "desc": "Hai cercato un'azienda, un ente o un luogo.",
+        "task": "Cerca un'azienda, un ente o un luogo"
+      },
+      "explored_map": {
+        "title": "Bussola alla mano",
+        "desc": "Hai aperto l'Atlante.",
+        "task": "Apri l'Atlante"
+      },
+      "asked_assistant": {
+        "title": "Mente curiosa",
+        "desc": "Hai fatto una domanda all'assistente.",
+        "task": "Fai una domanda all'assistente"
+      },
+      "followed_tag": {
+        "title": "Sul pezzo",
+        "desc": "Hai seguito un argomento nel feed.",
+        "task": "Segui un argomento"
+      },
+      "first_story": {
+        "title": "Cantastorie",
+        "desc": "Hai iniziato una storia di dati.",
+        "task": "Inizia una storia di dati"
+      },
+      "studio_query": {
+        "title": "Asso delle query",
+        "desc": "Hai creato una query nello Studio dati.",
+        "task": "Crea una query nello Studio dati"
+      },
+      "first_post": {
+        "title": "Nella discussione",
+        "desc": "Hai scritto in una discussione.",
+        "task": "Partecipa a una discussione"
+      },
+      "published_story": {
+        "title": "Pubblicato",
+        "desc": "Hai pubblicato una storia di dati.",
+        "task": "Pubblica una storia"
+      },
+      "studio_chart": {
+        "title": "Asso dei grafici",
+        "desc": "Hai creato un grafico nello Studio dati."
+      },
+      "briefing_watch": {
+        "title": "Di vedetta",
+        "desc": "Hai iniziato a seguire un bollettino."
+      },
+      "profile_complete": {
+        "title": "Presentazioni fatte",
+        "desc": "Hai scritto una breve presentazione nel profilo."
+      },
+      "flower_received": {
+        "title": "In fiore",
+        "desc": "Qualcuno ha regalato un fiore a una delle tue storie."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Caricamento attività...",
     "no_activity_yet": "Nessuna attività ancora. Inizia esplorando il grafo o creando una storia di dati.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "I dati pubblici che consulta per tuo conto.",
     "privacy_item_article": "L'articolo che stai modificando, mentre lo modifichi.",
     "privacy_body_1": "Non può vedere le bozze private di altre persone, e gli vengono offerti solo gli strumenti sensati per il punto in cui ti trovi: non può proporre modifiche se nessun articolo è aperto.",
-    "privacy_body_2": "La tua chiave del fornitore è conservata cifrata e non viene mai più mostrata dopo il salvataggio. I token per i client esterni sono conservati solo come hash, quindi non possono essere recuperati dal nostro database: ecco perché un token nuovo viene mostrato esattamente una volta."
+    "privacy_body_2": "La tua chiave del fornitore è conservata cifrata e non viene mai più mostrata dopo il salvataggio. I token per i client esterni sono conservati solo come hash, quindi non possono essere recuperati dal nostro database: ecco perché un token nuovo viene mostrato esattamente una volta.",
+    "tours_title": "Tour guidati",
+    "tours_body": "Brevi giri del sito, del tuo account e dell'editor delle storie. Ognuno compare una volta; puoi rivederli quando vuoi."
   },
   "history": {
     "by_assistant": "assistente",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} ha commentato la tua discussione «{title}»",
       "joined_discussion": "{name} ha commentato «{title}», dove sei intervenuto",
       "following": "{name} ha commentato «{title}», che segui",
-      "story_discussion": "{name} ha avviato una discussione sulla tua storia «{story}»: «{title}»"
+      "story_discussion": "{name} ha avviato una discussione sulla tua storia «{story}»: «{title}»",
+      "achievement": "Hai ottenuto un badge: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Traduzione automatica. Titolo originale: {original}",
     "name_hint": "Traduzione automatica. Nome originale: {original}",
     "original_title": "Titolo originale"
+  },
+  "tours": {
+    "next": "Avanti",
+    "prev": "Indietro",
+    "done": "Fine",
+    "skip": "Salta il tour",
+    "progress": "{current} di {total}",
+    "chip": "Prima volta qui? Fai il tour di 20 secondi",
+    "chip_dismiss": "No, grazie",
+    "replay": "Rivedi i tour",
+    "replayed": "I tour ricompariranno man mano che arrivi in ogni sezione di Dargle.",
+    "welcome": {
+      "intro_title": "Ti diamo il benvenuto su Dargle",
+      "intro_body": "Dati pubblici su come viene governata l'Europa — appalti, aziende, finanziamenti, lobbying, leggi — in un unico posto, così puoi verificare un'affermazione con i numeri. Ecco un giro di 20 secondi.",
+      "search_title": "Cerca qualsiasi cosa",
+      "search_body": "Aziende, enti pubblici, appalti, regioni. Quando qualcuno fa un'affermazione, parti da qui.",
+      "feed_title": "Storie e bollettini",
+      "feed_body": "Storie di dati della community e bollettini tratti da nuovi documenti pubblici, ognuno con i numeri che lo sostengono.",
+      "atlas_title": "L'Atlante",
+      "atlas_body": "L'Europa regione per regione su un'unica mappa: spesa, finanziamenti e altro ancora.",
+      "assistant_title": "Chiedi all'assistente",
+      "assistant_body": "Risponde con i dati di Dargle e collega ogni cifra alla sua fonte, così puoi verificarla di persona.",
+      "join_title": "Partecipa",
+      "join_body": "Con un account gratuito puoi scrivere storie di dati, partecipare alle discussioni, seguire argomenti e ricevere bollettini.",
+      "menu_title": "Tutto il resto",
+      "menu_body": "L'Atlante, i Paesi, le dashboard e l'accesso sono tutti nel menu."
+    },
+    "account": {
+      "intro_title": "Ci sei",
+      "intro_body": "Ecco cosa aggiunge il tuo account. Bastano 20 secondi.",
+      "studio_title": "Studio dati",
+      "studio_body": "Interroga i dati in prima persona, crea grafici e mappe e conservali nei progetti.",
+      "stories_title": "Le tue storie di dati",
+      "stories_body": "Scrivi una storia attorno a grafici e tabelle sempre aggiornati. Resta privata finché non la pubblichi.",
+      "bell_title": "Notifiche",
+      "bell_body": "Qui arrivano le risposte, le nuove discussioni sulle tue storie e i badge che ottieni.",
+      "profile_title": "Il tuo profilo",
+      "profile_body": "I tuoi badge, le tue storie e una lista «Primi passi» sono nel tuo profilo.",
+      "menu_title": "Studio e storie",
+      "menu_body": "Lo Studio dati e le tue storie sono nel menu."
+    },
+    "story": {
+      "title_title": "Parti dalla scoperta",
+      "title_body": "Un buon titolo dice cosa mostrano i numeri, non solo di cosa parla la storia.",
+      "data_title": "Aggiungi dati in tempo reale",
+      "data_body": "Inserisci un grafico o una tabella dal tuo Studio dati o da Pocket. Resta collegato ai dati.",
+      "write_title": "Scrivi attorno ai numeri",
+      "write_body": "Digita {'@'} per collegare un'azienda alla sua scheda, così i lettori possono verificarla da sé.",
+      "visibility_title": "Chi può leggerla",
+      "visibility_body": "Solo tu, chiunque abbia effettuato l'accesso, o tutti. La storia resta privata finché non cambi questa impostazione.",
+      "menu_title": "Chi può leggerla",
+      "menu_body": "Chi può leggere la storia e le sue altre impostazioni si trovano in questo menu.",
+      "review_title": "Rivedi, poi pubblica",
+      "review_body": "«Salva» conserva una bozza. La revisione ti mostra le modifiche prima che vengano pubblicate."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Relazioni commerciali autorità-azienda materializzate dai contratti",

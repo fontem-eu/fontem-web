@@ -9,6 +9,7 @@ import { loadBriefingStream } from '../composables/useBriefingStream.js'
 import BriefingCard from '../components/BriefingCard.vue'
 import StoryCard from '../components/StoryCard.vue'
 import ActiveDiscussions from '../components/discussions/ActiveDiscussions.vue'
+import GettingStartedCard from '../components/GettingStartedCard.vue'
 import { briefingLink } from '../utils/briefingLink.js'
 import { interleaveFeed, feedKey } from '../utils/feedOrder.js'
 import { loadNutsLabels, nutsLabel } from '../composables/useNutsLabels.js'
@@ -431,6 +432,9 @@ const subtitle = computed(() => ({
   <div class="feed" data-testid="feed">
     <h1 class="feed-title">{{ $t(title) }}</h1>
     <p class="feed-sub">{{ $t(subtitle) }}</p>
+
+    <!-- Signed in and not done yet: the eight things worth doing first. -->
+    <GettingStartedCard place="feed" />
 
     <!-- What to show. This used to be three menu entries — Feed, Stories,
          Briefings — for three pages over one stream. -->

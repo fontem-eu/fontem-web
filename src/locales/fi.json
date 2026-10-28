@@ -54,6 +54,75 @@
     "title": "Tili ja asetukset",
     "your_activity": "Oma toimintasi"
   },
+  "achievements": {
+    "badges": "Merkit",
+    "getting_started": "Aloitus",
+    "progress": "{done} / {total} tehty",
+    "hide": "Piilota",
+    "all_done": "Kaikki tehty. Osaat jo liikkua Darglessa.",
+    "show_me_around": "Näytä paikat",
+    "unlocked": "Merkki ansaittu: {badge}",
+    "locked": "Ei vielä ansaittu",
+    "empty": "Ei vielä merkkejä.",
+    "codes": {
+      "searched": {
+        "title": "Ensimmäinen haku",
+        "desc": "Hait yritystä, viranomaista tai paikkaa.",
+        "task": "Hae yritystä, viranomaista tai paikkaa"
+      },
+      "explored_map": {
+        "title": "Kartanlukija",
+        "desc": "Avasit Atlaksen.",
+        "task": "Avaa Atlas"
+      },
+      "asked_assistant": {
+        "title": "Utelias mieli",
+        "desc": "Esitit avustajalle kysymyksen.",
+        "task": "Esitä avustajalle kysymys"
+      },
+      "followed_tag": {
+        "title": "Aiheen seuraaja",
+        "desc": "Aloit seurata aihetta syötteessä.",
+        "task": "Seuraa aihetta"
+      },
+      "first_story": {
+        "title": "Tarinankertoja",
+        "desc": "Aloitit datatarinan.",
+        "task": "Aloita datatarina"
+      },
+      "studio_query": {
+        "title": "Kyselyiden rakentaja",
+        "desc": "Rakensit kyselyn Datastudiossa.",
+        "task": "Rakenna kysely Datastudiossa"
+      },
+      "first_post": {
+        "title": "Keskustelussa mukana",
+        "desc": "Kirjoitit keskusteluun.",
+        "task": "Osallistu keskusteluun"
+      },
+      "published_story": {
+        "title": "Julkaistu",
+        "desc": "Julkaisit datatarinan.",
+        "task": "Julkaise tarina"
+      },
+      "studio_chart": {
+        "title": "Kaavioseppä",
+        "desc": "Teit kaavion Datastudiossa."
+      },
+      "briefing_watch": {
+        "title": "Vahdissa",
+        "desc": "Aloit seurata katsausta."
+      },
+      "profile_complete": {
+        "title": "Esittäytynyt",
+        "desc": "Kirjoitit profiiliisi esittelyn."
+      },
+      "flower_received": {
+        "title": "Kukitettu",
+        "desc": "Lukija antoi kukan yhdelle tarinallesi."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Ladataan toimintaa...",
     "no_activity_yet": "Ei vielä toimintaa. Aloita tutkimalla graafia tai luomalla datatarina.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Julkiset tiedot, joita se hakee puolestasi.",
     "privacy_item_article": "Artikkelin, jota muokkaat, muokkauksen ajan.",
     "privacy_body_1": "Se ei näe muiden yksityisiä luonnoksia, ja sille tarjotaan vain ne työkalut, jotka ovat mielekkäitä siellä missä olet — se ei voi ehdottaa muokkauksia, kun yhtään artikkelia ei ole auki.",
-    "privacy_body_2": "Palveluntarjoaja-avaimesi säilytetään salattuna eikä sitä näytetä enää tallennuksen jälkeen. Ulkoisten asiakasohjelmien tunnisteet säilytetään vain tiivisteenä, joten niitä ei voi palauttaa tietokannastamme — siksi uusi tunniste näytetään täsmälleen kerran."
+    "privacy_body_2": "Palveluntarjoaja-avaimesi säilytetään salattuna eikä sitä näytetä enää tallennuksen jälkeen. Ulkoisten asiakasohjelmien tunnisteet säilytetään vain tiivisteenä, joten niitä ei voi palauttaa tietokannastamme — siksi uusi tunniste näytetään täsmälleen kerran.",
+    "tours_title": "Opastetut esittelyt",
+    "tours_body": "Lyhyet esittelyt sivustosta, tilistäsi ja tarinaeditorista. Kukin näytetään kerran; voit katsoa ne uudelleen milloin haluat."
   },
   "history": {
     "by_assistant": "avustaja",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} kommentoi keskusteluasi ”{title}”",
       "joined_discussion": "{name} kommentoi keskustelussa ”{title}”, johon osallistuit",
       "following": "{name} kommentoi keskustelussa ”{title}”, jota seuraat",
-      "story_discussion": "{name} aloitti keskustelun tarinastasi ”{story}”: ”{title}”"
+      "story_discussion": "{name} aloitti keskustelun tarinastasi ”{story}”: ”{title}”",
+      "achievement": "Ansaitsit merkin: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Konekäännös. Alkuperäinen otsikko: {original}",
     "name_hint": "Konekäännös. Alkuperäinen nimi: {original}",
     "original_title": "Alkuperäinen otsikko"
+  },
+  "tours": {
+    "next": "Seuraava",
+    "prev": "Takaisin",
+    "done": "Valmis",
+    "skip": "Ohita esittely",
+    "progress": "{current} / {total}",
+    "chip": "Uusi täällä? Katso 20 sekunnin esittely",
+    "chip_dismiss": "Ei kiitos",
+    "replay": "Näytä esittelyt uudelleen",
+    "replayed": "Esittelyt näytetään taas, kun tulet kuhunkin Darglen osaan.",
+    "welcome": {
+      "intro_title": "Tervetuloa Dargleen",
+      "intro_body": "Julkista tietoa siitä, miten Eurooppaa hallitaan — hankinnat, yritykset, rahoitus, lobbaus, lait — yhdessä paikassa, jotta voit verrata väitteitä lukuihin. Tässä 20 sekunnin kierros.",
+      "search_title": "Hae mitä tahansa",
+      "search_body": "Yrityksiä, viranomaisia, hankintasopimuksia, alueita. Kun joku esittää väitteen, aloita tästä.",
+      "feed_title": "Tarinat ja katsaukset",
+      "feed_body": "Yhteisön datatarinoita ja uusista julkisista tiedoista koottuja katsauksia, jokaisessa luvut mukana.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Eurooppa alue kerrallaan yhdellä kartalla: menot, rahoitus ja paljon muuta.",
+      "assistant_title": "Kysy avustajalta",
+      "assistant_body": "Se vastaa Darglen datan pohjalta ja linkittää jokaisen luvun lähteeseensä, joten voit tarkistaa sen itse.",
+      "join_title": "Liity mukaan",
+      "join_body": "Ilmaisella tilillä voit kirjoittaa datatarinoita, osallistua keskusteluihin, seurata aiheita ja tilata katsauksia.",
+      "menu_title": "Kaikki muu",
+      "menu_body": "Atlas, maat, dashboardit ja kirjautuminen löytyvät valikosta."
+    },
+    "account": {
+      "intro_title": "Olet sisällä",
+      "intro_body": "Tässä on, mitä tilisi tuo mukanaan. Vie vain 20 sekuntia.",
+      "studio_title": "Datastudio",
+      "studio_body": "Tee omia kyselyitä dataan, rakenna kaavioita ja karttoja ja säilytä ne projekteissa.",
+      "stories_title": "Omat datatarinasi",
+      "stories_body": "Kirjoita tarina reaaliaikaisten kaavioiden ja taulukoiden ympärille. Se pysyy yksityisenä, kunnes julkaiset sen.",
+      "bell_title": "Ilmoitukset",
+      "bell_body": "Vastaukset, uudet keskustelut tarinoistasi ja ansaitsemasi merkit tulevat tänne.",
+      "profile_title": "Profiilisi",
+      "profile_body": "Merkkisi, tarinasi ja Aloitus-tarkistuslista löytyvät profiilistasi.",
+      "menu_title": "Studio ja tarinat",
+      "menu_body": "Datastudio ja tarinasi löytyvät valikosta."
+    },
+    "story": {
+      "title_title": "Aloita löydöksestä",
+      "title_body": "Hyvä otsikko kertoo, mitä luvut näyttävät, eikä vain sitä, mistä tarinassa on kyse.",
+      "data_title": "Lisää elävää dataa",
+      "data_body": "Lisää kaavio tai taulukko Datastudiosta tai Pocketista. Se pysyy linkitettynä dataan.",
+      "write_title": "Kirjoita lukujen ympärille",
+      "write_body": "Kirjoita {'@'} linkittääksesi yrityksen sen tietoihin, niin lukijat voivat tarkistaa ne itse.",
+      "visibility_title": "Kuka voi lukea",
+      "visibility_body": "Vain sinä, kaikki kirjautuneet tai kaikki. Tarina pysyy yksityisenä, kunnes muutat tätä.",
+      "menu_title": "Kuka voi lukea",
+      "menu_body": "Tarinan näkyvyys ja sen muut asetukset löytyvät tästä valikosta.",
+      "review_title": "Tarkista ja julkaise",
+      "review_body": "Tallenna säilyttää luonnoksen. Tarkistuksessa näet muutoksesi ennen kuin ne julkaistaan."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Sopimuksista materialisoidut viranomais-yritys-kauppasuhteet",

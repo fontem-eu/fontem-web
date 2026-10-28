@@ -13,6 +13,7 @@ import VerifyEmailBanner from './components/VerifyEmailBanner.vue'
 import CookieConsentBanner from './components/CookieConsentBanner.vue'
 import AssistPanel from './components/AssistPanel.vue'
 import ToastStack from './components/ToastStack.vue'
+import OnboardingHost from './components/OnboardingHost.vue'
 import { rateLimited } from './api/_retry.js'
 import I18nPluralProbe from './components/I18nPluralProbe.vue'
 import { startLive } from './composables/useLive.js'
@@ -77,6 +78,8 @@ useVisibleViewportHeight()
     </div>
     <CookieConsentBanner />
     <ToastStack />
+    <!-- Guided tours and the "New here?" offer; see OnboardingHost.vue. -->
+    <OnboardingHost />
     <!-- The platform rate-limits its own API per client IP. When a burst
          trips it, the retry wrapper absorbs the 429 — this note is the
          only sign it happened, instead of a silently empty widget. -->

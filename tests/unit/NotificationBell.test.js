@@ -83,6 +83,32 @@ describe('the bell', () => {
     expect(push).toHaveBeenCalledWith('/discussions/d2')
   })
 
+  it('a badge says which, and leads to the badges on your profile', async () => {
+    api.listNotifications.mockResolvedValue({
+      items: [{ id: 'n7', kind: 'achievement', reason: 'achievement', code: 'first_story',
+        created_at: new Date().toISOString(), read: false }],
+      unread: 1, next: null,
+    })
+    const w = mountBell()
+    await flushPromises()
+    await w.find('[data-testid="notifications-bell"]').trigger('click')
+    await flushPromises()
+    const menu = document.body.querySelector('[data-testid="notifications-menu"]')
+    expect(menu.textContent).toContain('You earned a badge: Storyteller')
+    document.body.querySelector('[data-testid="notification-n7"]').click()
+    expect(push).toHaveBeenCalledWith('/users/me#badges')
+  })
+
+  it('rings when a badge arrives', async () => {
+    const w = mountBell()
+    await flushPromises()
+    api.unreadCount.mockResolvedValue({ unread: 3 })
+    _deliverForTests({ entity_type: 'achievement', action: 'created', topic_type: 'user',
+      topic_id: 'me', entity_id: 'first_story', actor_kind: 'user', actor_id: 'me', client_id: null })
+    await flushPromises()
+    expect(w.find('[data-testid="notifications-unread"]').text()).toBe('3')
+  })
+
   it('marks everything read', async () => {
     api.markRead.mockResolvedValue({ unread: 0 })
     const w = mountBell()

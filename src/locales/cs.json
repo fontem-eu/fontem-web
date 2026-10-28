@@ -54,6 +54,75 @@
     "title": "Účet a nastavení",
     "your_activity": "Vaše aktivita"
   },
+  "achievements": {
+    "badges": "Odznaky",
+    "getting_started": "Začínáme",
+    "progress": "{done} z {total} hotovo",
+    "hide": "Skrýt",
+    "all_done": "Vše hotovo. V Dargle se už vyznáte.",
+    "show_me_around": "Provést mě",
+    "unlocked": "Získaný odznak: {badge}",
+    "locked": "Zatím nezískáno",
+    "empty": "Zatím žádné odznaky.",
+    "codes": {
+      "searched": {
+        "title": "První hledání",
+        "desc": "Hledali jste firmu, instituci nebo místo.",
+        "task": "Vyhledejte firmu, instituci nebo místo"
+      },
+      "explored_map": {
+        "title": "S mapou v ruce",
+        "desc": "Otevřeli jste Atlas.",
+        "task": "Otevřete Atlas"
+      },
+      "asked_assistant": {
+        "title": "Zvídavá mysl",
+        "desc": "Položili jste otázku asistentovi.",
+        "task": "Položte otázku asistentovi"
+      },
+      "followed_tag": {
+        "title": "Na stopě tématu",
+        "desc": "Začali jste sledovat téma v kanálu.",
+        "task": "Sledujte téma"
+      },
+      "first_story": {
+        "title": "Vypravěčské začátky",
+        "desc": "Začali jste psát datový příběh.",
+        "task": "Začněte datový příběh"
+      },
+      "studio_query": {
+        "title": "Mistr dotazů",
+        "desc": "Vytvořili jste dotaz v Datovém studiu.",
+        "task": "Vytvořte dotaz v Datovém studiu"
+      },
+      "first_post": {
+        "title": "V diskusi",
+        "desc": "Přispěli jste do diskuse.",
+        "task": "Zapojte se do diskuse"
+      },
+      "published_story": {
+        "title": "Zveřejněno",
+        "desc": "Zveřejnili jste datový příběh.",
+        "task": "Zveřejněte příběh"
+      },
+      "studio_chart": {
+        "title": "Mistr grafů",
+        "desc": "Vytvořili jste graf v Datovém studiu."
+      },
+      "briefing_watch": {
+        "title": "Na stráži",
+        "desc": "Začali jste sledovat přehled."
+      },
+      "profile_complete": {
+        "title": "Představení",
+        "desc": "Napsali jste shrnutí profilu."
+      },
+      "flower_received": {
+        "title": "V květu",
+        "desc": "Někdo daroval jednomu z vašich příběhů květinu."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Načítání aktivity...",
     "no_activity_yet": "Zatím žádná aktivita. Začni průzkumem grafu nebo vytvořením datového příběhu.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Veřejná data, která za vás vyhledá.",
     "privacy_item_article": "Článek, který upravujete, po dobu jeho úprav.",
     "privacy_body_1": "Nevidí soukromé koncepty jiných lidí a jsou mu nabídnuty jen nástroje, které dávají smysl tam, kde právě jste — nemůže navrhovat úpravy, když není otevřen žádný článek.",
-    "privacy_body_2": "Váš klíč k poskytovateli je uložen šifrovaně a po uložení se už nikdy nezobrazí. Tokeny pro externí klienty ukládáme pouze jako otisk, takže je nelze z naší databáze obnovit — proto se nový token zobrazí přesně jednou."
+    "privacy_body_2": "Váš klíč k poskytovateli je uložen šifrovaně a po uložení se už nikdy nezobrazí. Tokeny pro externí klienty ukládáme pouze jako otisk, takže je nelze z naší databáze obnovit — proto se nový token zobrazí přesně jednou.",
+    "tours_title": "Prohlídky s průvodcem",
+    "tours_body": "Krátké prohlídky webu, vašeho účtu a editoru příběhů. Každá se zobrazí jednou; znovu je můžete spustit kdykoli."
   },
   "history": {
     "by_assistant": "asistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} komentoval(a) vaši diskusi „{title}“",
       "joined_discussion": "{name} komentoval(a) „{title}“, kde jste se zapojili",
       "following": "{name} komentoval(a) „{title}“, kterou sledujete",
-      "story_discussion": "{name} zahájil(a) diskusi o vašem příběhu „{story}“: „{title}“"
+      "story_discussion": "{name} zahájil(a) diskusi o vašem příběhu „{story}“: „{title}“",
+      "achievement": "Získali jste odznak: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Strojový překlad. Původní název: {original}",
     "name_hint": "Strojový překlad. Původní název: {original}",
     "original_title": "Původní název"
+  },
+  "tours": {
+    "next": "Další",
+    "prev": "Zpět",
+    "done": "Hotovo",
+    "skip": "Přeskočit prohlídku",
+    "progress": "{current} z {total}",
+    "chip": "Jste tu poprvé? Projděte si 20sekundovou prohlídku",
+    "chip_dismiss": "Ne, díky",
+    "replay": "Zobrazit prohlídky znovu",
+    "replayed": "Prohlídky se znovu zobrazí, až se dostanete do jednotlivých částí Dargle.",
+    "welcome": {
+      "intro_title": "Vítejte v Dargle",
+      "intro_body": "Veřejná data o tom, jak je Evropa řízena — zakázky, firmy, financování, lobbing, zákony — na jednom místě, abyste mohli každé tvrzení porovnat s čísly. Tady je 20sekundová prohlídka.",
+      "search_title": "Hledejte cokoli",
+      "search_body": "Firmy, veřejné instituce, zakázky, regiony. Když někdo něco tvrdí, začněte tady.",
+      "feed_title": "Příběhy a přehledy",
+      "feed_body": "Datové příběhy od komunity a přehledy z nových veřejných záznamů, vždy s čísly, o která se opírají.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Evropa region po regionu na jedné mapě: výdaje, financování a další.",
+      "assistant_title": "Zeptejte se asistenta",
+      "assistant_body": "Odpovídá z dat Dargle a u každého čísla uvádí odkaz na zdroj, takže si ho můžete ověřit sami.",
+      "join_title": "Zapojte se",
+      "join_body": "S bezplatným účtem můžete psát datové příběhy, zapojit se do diskusí, sledovat témata a dostávat přehledy.",
+      "menu_title": "Všechno ostatní",
+      "menu_body": "Atlas, země, dashboardy a přihlášení najdete v nabídce."
+    },
+    "account": {
+      "intro_title": "Jste uvnitř",
+      "intro_body": "Tohle vám účet přináší. Zabere to 20 sekund.",
+      "studio_title": "Datové studio",
+      "studio_body": "Dotazujte se na data sami, vytvářejte grafy a mapy a ukládejte je do projektů.",
+      "stories_title": "Vaše datové příběhy",
+      "stories_body": "Napište příběh kolem živých grafů a tabulek. Zůstane soukromý, dokud ho nezveřejníte.",
+      "bell_title": "Oznámení",
+      "bell_body": "Sem chodí odpovědi, nové diskuse k vašim příběhům a odznaky, které získáte.",
+      "profile_title": "Váš profil",
+      "profile_body": "Vaše odznaky, příběhy a kontrolní seznam Začínáme najdete na svém profilu.",
+      "menu_title": "Studio a příběhy",
+      "menu_body": "Datové studio a vaše příběhy najdete v nabídce."
+    },
+    "story": {
+      "title_title": "Začněte zjištěním",
+      "title_body": "Dobrý titulek říká, co čísla ukazují, nejen o čem příběh je.",
+      "data_title": "Přidejte živá data",
+      "data_body": "Vložte graf nebo tabulku z Datového studia nebo z Pocket. Zůstanou propojené s daty.",
+      "write_title": "Pište kolem čísel",
+      "write_body": "Napište {'@'} a propojte firmu s jejím záznamem, aby si to čtenáři mohli ověřit sami.",
+      "visibility_title": "Kdo si ho může přečíst",
+      "visibility_body": "Jen vy, kdokoli přihlášený, nebo všichni. Příběh zůstane soukromý, dokud to nezměníte.",
+      "menu_title": "Kdo si ho může přečíst",
+      "menu_body": "Viditelnost příběhu a jeho další nastavení najdete v této nabídce.",
+      "review_title": "Zkontrolujte, pak zveřejněte",
+      "review_body": "Uložit zachová koncept. Kontrola ukáže vaše změny dřív, než se zveřejní."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Materializované obchodní vztahy úřad-společnost ze zakázek",

@@ -54,6 +54,75 @@
     "title": "Account & instellingen",
     "your_activity": "Uw activiteit"
   },
+  "achievements": {
+    "badges": "Badges",
+    "getting_started": "Aan de slag",
+    "progress": "{done} van {total} klaar",
+    "hide": "Verbergen",
+    "all_done": "Alles gedaan. Je weet de weg in Dargle.",
+    "show_me_around": "Geef me een rondleiding",
+    "unlocked": "Badge verdiend: {badge}",
+    "locked": "Nog niet verdiend",
+    "empty": "Nog geen badges.",
+    "codes": {
+      "searched": {
+        "title": "Eerste zoekopdracht",
+        "desc": "Je hebt gezocht naar een bedrijf, instantie of plaats.",
+        "task": "Zoek een bedrijf, instantie of plaats"
+      },
+      "explored_map": {
+        "title": "Kaartlezer",
+        "desc": "Je hebt de Atlas geopend.",
+        "task": "Open de Atlas"
+      },
+      "asked_assistant": {
+        "title": "Nieuwsgierig",
+        "desc": "Je hebt de assistent een vraag gesteld.",
+        "task": "Stel de assistent een vraag"
+      },
+      "followed_tag": {
+        "title": "Op de hoogte",
+        "desc": "Je bent een onderwerp gaan volgen in de feed.",
+        "task": "Volg een onderwerp"
+      },
+      "first_story": {
+        "title": "Verteller",
+        "desc": "Je bent aan een dataverhaal begonnen.",
+        "task": "Begin een dataverhaal"
+      },
+      "studio_query": {
+        "title": "Querybouwer",
+        "desc": "Je hebt een query gemaakt in de Data Studio.",
+        "task": "Maak een query in de Data Studio"
+      },
+      "first_post": {
+        "title": "In gesprek",
+        "desc": "Je hebt gereageerd in een discussie.",
+        "task": "Doe mee aan een discussie"
+      },
+      "published_story": {
+        "title": "Gepubliceerd",
+        "desc": "Je hebt een dataverhaal gepubliceerd.",
+        "task": "Publiceer een verhaal"
+      },
+      "studio_chart": {
+        "title": "Grafiekmaker",
+        "desc": "Je hebt een grafiek gemaakt in de Data Studio."
+      },
+      "briefing_watch": {
+        "title": "Op wacht",
+        "desc": "Je bent een briefing gaan volgen."
+      },
+      "profile_complete": {
+        "title": "Voorgesteld",
+        "desc": "Je hebt een profielsamenvatting geschreven."
+      },
+      "flower_received": {
+        "title": "In de bloemetjes gezet",
+        "desc": "Een lezer gaf een van je verhalen een bloem."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Activiteit laden...",
     "no_activity_yet": "Nog geen activiteit. Begin met het verkennen van de graaf of het maken van een dataverhaal.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "De openbare gegevens die hij namens jou opzoekt.",
     "privacy_item_article": "Het artikel dat je bewerkt, terwijl je het bewerkt.",
     "privacy_body_1": "Hij kan de privéconcepten van anderen niet zien, en krijgt alleen de tools aangeboden die zinvol zijn waar je bent — hij kan geen bewerkingen voorstellen als er geen artikel open staat.",
-    "privacy_body_2": "Je sleutel van de aanbieder wordt versleuteld bewaard en na opslaan nooit meer getoond. Tokens voor externe clients worden alleen als hash bewaard, zodat ze niet uit onze database te herleiden zijn — daarom wordt een nieuw token precies één keer getoond."
+    "privacy_body_2": "Je sleutel van de aanbieder wordt versleuteld bewaard en na opslaan nooit meer getoond. Tokens voor externe clients worden alleen als hash bewaard, zodat ze niet uit onze database te herleiden zijn — daarom wordt een nieuw token precies één keer getoond.",
+    "tours_title": "Rondleidingen",
+    "tours_body": "Korte rondleidingen door de site, je account en de verhaaleditor. Elke rondleiding verschijnt één keer; bekijk ze opnieuw wanneer je wilt."
   },
   "history": {
     "by_assistant": "assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} reageerde in je discussie “{title}”",
       "joined_discussion": "{name} reageerde in “{title}”, waar jij aan deelnam",
       "following": "{name} reageerde in “{title}”, die je volgt",
-      "story_discussion": "{name} begon een discussie over je verhaal “{story}”: “{title}”"
+      "story_discussion": "{name} begon een discussie over je verhaal “{story}”: “{title}”",
+      "achievement": "Je hebt een badge verdiend: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Machinevertaling. Oorspronkelijke titel: {original}",
     "name_hint": "Machinevertaling. Oorspronkelijke naam: {original}",
     "original_title": "Oorspronkelijke titel"
+  },
+  "tours": {
+    "next": "Volgende",
+    "prev": "Terug",
+    "done": "Klaar",
+    "skip": "Rondleiding overslaan",
+    "progress": "{current} van {total}",
+    "chip": "Nieuw hier? Volg de rondleiding van 20 seconden",
+    "chip_dismiss": "Nee, bedankt",
+    "replay": "Rondleidingen opnieuw bekijken",
+    "replayed": "De rondleidingen verschijnen weer zodra je bij elk onderdeel van Dargle komt.",
+    "welcome": {
+      "intro_title": "Welkom bij Dargle",
+      "intro_body": "Openbare gegevens over hoe Europa wordt bestuurd — opdrachten, bedrijven, subsidies, lobbywerk, wetten — op één plek, zodat je een bewering aan de cijfers kunt toetsen. Hier is een rondleiding van 20 seconden.",
+      "search_title": "Doorzoek alles",
+      "search_body": "Bedrijven, overheidsinstanties, opdrachten, regio's. Beweert iemand iets? Begin dan hier.",
+      "feed_title": "Verhalen en briefings",
+      "feed_body": "Dataverhalen uit de community en briefings op basis van nieuwe openbare gegevens, elk met de cijfers erachter.",
+      "atlas_title": "De Atlas",
+      "atlas_body": "Europa regio voor regio op één kaart: uitgaven, financiering en meer.",
+      "assistant_title": "Vraag het de assistent",
+      "assistant_body": "Die antwoordt op basis van de gegevens van Dargle en koppelt elk cijfer aan de bron, zodat je het zelf kunt controleren.",
+      "join_title": "Doe mee",
+      "join_body": "Met een gratis account kun je dataverhalen schrijven, meedoen aan discussies, onderwerpen volgen en briefings ontvangen.",
+      "menu_title": "Al het andere",
+      "menu_body": "De Atlas, landen, dashboards en inloggen vind je allemaal in het menu."
+    },
+    "account": {
+      "intro_title": "Je bent binnen",
+      "intro_body": "Dit voegt je account toe. Het duurt 20 seconden.",
+      "studio_title": "Data Studio",
+      "studio_body": "Bevraag de gegevens zelf, maak grafieken en kaarten en bewaar ze in projecten.",
+      "stories_title": "Je dataverhalen",
+      "stories_body": "Schrijf een verhaal rond live grafieken en tabellen. Het blijft privé tot je het publiceert.",
+      "bell_title": "Meldingen",
+      "bell_body": "Reacties, nieuwe discussies over je verhalen en de badges die je verdient, komen hier binnen.",
+      "profile_title": "Je profiel",
+      "profile_body": "Je badges, je verhalen en een checklist 'Aan de slag' staan op je profiel.",
+      "menu_title": "Studio en verhalen",
+      "menu_body": "De Data Studio en je verhalen staan in het menu."
+    },
+    "story": {
+      "title_title": "Begin met de bevinding",
+      "title_body": "Een goede titel zegt wat de cijfers laten zien, niet alleen waar het verhaal over gaat.",
+      "data_title": "Voeg live data toe",
+      "data_body": "Voeg een grafiek of tabel in uit je Data Studio of uit Pocket. Die blijft gekoppeld aan de gegevens.",
+      "write_title": "Schrijf rond de cijfers",
+      "write_body": "Typ {'@'} om een bedrijf aan zijn gegevens te koppelen, zodat lezers het zelf kunnen controleren.",
+      "visibility_title": "Wie het kan lezen",
+      "visibility_body": "Alleen jij, iedereen die is ingelogd, of iedereen. Het verhaal blijft privé tot je dit wijzigt.",
+      "menu_title": "Wie het kan lezen",
+      "menu_body": "Wie het verhaal kan lezen en de andere instellingen ervan vind je in dit menu.",
+      "review_title": "Eerst nakijken, dan publiceren",
+      "review_body": "Opslaan bewaart een concept. Review laat je wijzigingen zien voordat ze live gaan."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Gematerialiseerde autoriteit-bedrijf-handelsrelaties uit contracten",

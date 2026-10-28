@@ -54,6 +54,75 @@
     "title": "Konto & inställningar",
     "your_activity": "Din aktivitet"
   },
+  "achievements": {
+    "badges": "Märken",
+    "getting_started": "Kom igång",
+    "progress": "{done} av {total} klara",
+    "hide": "Dölj",
+    "all_done": "Allt klart. Nu hittar du rätt i Dargle.",
+    "show_me_around": "Visa mig runt",
+    "unlocked": "Nytt märke: {badge}",
+    "locked": "Inte upplåst än",
+    "empty": "Inga märken än.",
+    "codes": {
+      "searched": {
+        "title": "Första sökningen",
+        "desc": "Sökte efter ett företag, en myndighet eller en plats.",
+        "task": "Sök efter ett företag, en myndighet eller en plats"
+      },
+      "explored_map": {
+        "title": "Kartläsare",
+        "desc": "Öppnade Atlasen.",
+        "task": "Öppna Atlasen"
+      },
+      "asked_assistant": {
+        "title": "Nyfiken",
+        "desc": "Ställde en fråga till assistenten.",
+        "task": "Ställ en fråga till assistenten"
+      },
+      "followed_tag": {
+        "title": "Följer ett ämne",
+        "desc": "Började följa ett ämne i flödet.",
+        "task": "Följ ett ämne"
+      },
+      "first_story": {
+        "title": "Berättare",
+        "desc": "Påbörjade en databerättelse.",
+        "task": "Påbörja en databerättelse"
+      },
+      "studio_query": {
+        "title": "Frågebyggare",
+        "desc": "Skapade en fråga i Data Studio.",
+        "task": "Skapa en fråga i Data Studio"
+      },
+      "first_post": {
+        "title": "Med i diskussionen",
+        "desc": "Skrev ett inlägg i en diskussion.",
+        "task": "Delta i en diskussion"
+      },
+      "published_story": {
+        "title": "Publicerad",
+        "desc": "Publicerade en databerättelse.",
+        "task": "Publicera en berättelse"
+      },
+      "studio_chart": {
+        "title": "Diagrammakare",
+        "desc": "Skapade ett diagram i Data Studio."
+      },
+      "briefing_watch": {
+        "title": "På vakt",
+        "desc": "Började bevaka ett nyhetsbrev."
+      },
+      "profile_complete": {
+        "title": "Presenterad",
+        "desc": "Skrev en profilsammanfattning."
+      },
+      "flower_received": {
+        "title": "Blomsterprydd",
+        "desc": "En läsare gav en av dina berättelser en blomma."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Laddar aktivitet...",
     "no_activity_yet": "Ingen aktivitet ännu. Börja med att utforska grafen eller skapa en datahistoria.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "De offentliga data den slår upp åt dig.",
     "privacy_item_article": "Artikeln du redigerar, medan du redigerar den.",
     "privacy_body_1": "Den kan inte se andras privata utkast, och erbjuds bara de verktyg som är meningsfulla där du befinner dig — den kan inte föreslå ändringar när ingen artikel är öppen.",
-    "privacy_body_2": "Din leverantörsnyckel lagras krypterad och visas aldrig igen efter att du sparat den. Token för externa klienter lagras endast som hash och kan därför inte återskapas ur vår databas — det är därför en ny token visas exakt en gång."
+    "privacy_body_2": "Din leverantörsnyckel lagras krypterad och visas aldrig igen efter att du sparat den. Token för externa klienter lagras endast som hash och kan därför inte återskapas ur vår databas — det är därför en ny token visas exakt en gång.",
+    "tours_title": "Guidade rundturer",
+    "tours_body": "Korta genomgångar av webbplatsen, ditt konto och berättelseredigeraren. Var och en visas en gång; spela upp dem igen när du vill."
   },
   "history": {
     "by_assistant": "assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} kommenterade din diskussion ”{title}”",
       "joined_discussion": "{name} kommenterade i ”{title}”, där du deltog",
       "following": "{name} kommenterade i ”{title}”, som du följer",
-      "story_discussion": "{name} startade en diskussion om din berättelse ”{story}”: ”{title}”"
+      "story_discussion": "{name} startade en diskussion om din berättelse ”{story}”: ”{title}”",
+      "achievement": "Du fick ett märke: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Maskinöversättning. Originaltitel: {original}",
     "name_hint": "Maskinöversättning. Ursprungligt namn: {original}",
     "original_title": "Originaltitel"
+  },
+  "tours": {
+    "next": "Nästa",
+    "prev": "Tillbaka",
+    "done": "Klar",
+    "skip": "Hoppa över rundturen",
+    "progress": "{current} av {total}",
+    "chip": "Ny här? Ta rundturen på 20 sekunder",
+    "chip_dismiss": "Nej tack",
+    "replay": "Visa rundturerna igen",
+    "replayed": "Rundturerna visas igen när du kommer till varje del av Dargle.",
+    "welcome": {
+      "intro_title": "Välkommen till Dargle",
+      "intro_body": "Offentliga data om hur Europa styrs — upphandlingar, företag, finansiering, lobbying, lagar — på ett ställe, så att du kan pröva ett påstående mot siffrorna. Här är en rundtur på 20 sekunder.",
+      "search_title": "Sök efter vad som helst",
+      "search_body": "Företag, myndigheter, kontrakt, regioner. När någon påstår något, börja här.",
+      "feed_title": "Berättelser och nyhetsbrev",
+      "feed_body": "Databerättelser från gemenskapen och nyhetsbrev som bygger på nya offentliga uppgifter, alla med siffrorna bakom.",
+      "atlas_title": "Atlasen",
+      "atlas_body": "Europa region för region på en karta: utgifter, finansiering och mer.",
+      "assistant_title": "Fråga assistenten",
+      "assistant_body": "Den svarar utifrån Dargles data och länkar varje siffra till sin källa, så att du kan kontrollera själv.",
+      "join_title": "Var med",
+      "join_body": "Med ett gratiskonto kan du skriva databerättelser, delta i diskussioner, följa ämnen och få nyhetsbrev.",
+      "menu_title": "Allt annat",
+      "menu_body": "Atlasen, länder, instrumentpaneler och inloggning finns i menyn."
+    },
+    "account": {
+      "intro_title": "Du är inne",
+      "intro_body": "Det här får du med ditt konto. Det tar 20 sekunder.",
+      "studio_title": "Data Studio",
+      "studio_body": "Ställ egna frågor mot datan, skapa diagram och kartor och spara dem i projekt.",
+      "stories_title": "Dina databerättelser",
+      "stories_body": "Skriv en berättelse kring levande diagram och tabeller. Den förblir privat tills du publicerar den.",
+      "bell_title": "Aviseringar",
+      "bell_body": "Svar, nya diskussioner om dina berättelser och märkena du får hamnar här.",
+      "profile_title": "Din profil",
+      "profile_body": "Dina märken, dina berättelser och en checklista för att komma igång finns på din profil.",
+      "menu_title": "Studio och berättelser",
+      "menu_body": "Data Studio och dina berättelser finns i menyn."
+    },
+    "story": {
+      "title_title": "Inled med fyndet",
+      "title_body": "En bra rubrik säger vad siffrorna visar, inte bara vad berättelsen handlar om.",
+      "data_title": "Lägg till levande data",
+      "data_body": "Infoga ett diagram eller en tabell från din Data Studio eller från Pocket. Kopplingen till datan finns kvar.",
+      "write_title": "Skriv kring siffrorna",
+      "write_body": "Skriv {'@'} för att länka ett företag till dess uppgifter, så att läsarna kan kontrollera själva.",
+      "visibility_title": "Vem som kan läsa",
+      "visibility_body": "Bara du, alla inloggade eller alla. Berättelsen förblir privat tills du ändrar detta.",
+      "menu_title": "Vem som kan läsa",
+      "menu_body": "Vem som kan läsa berättelsen och dess övriga inställningar finns i den här menyn.",
+      "review_title": "Granska, publicera sedan",
+      "review_body": "Spara behåller ett utkast. Granskningen visar dina ändringar innan de publiceras."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Materialiserade myndighet-företag handelsrelationer från kontrakt",

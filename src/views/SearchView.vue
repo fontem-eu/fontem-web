@@ -18,6 +18,7 @@ import { useI18n } from 'vue-i18n'
 import { useLang } from '../composables/useLang.js'
 import { searchGraph, searchStories } from '../api/search.js'
 import NutsRegionPicker from '../components/NutsRegionPicker.vue'
+import { noteMilestone } from '../composables/useOnboarding.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -142,6 +143,7 @@ function cardBind(r) {
 async function runSearch(reset = true) {
   const q = submittedQuery.value
   if (!q) { graphResults.value = []; storyResults.value = []; counts.value = {}; return }
+  noteMilestone('searched')
   if (reset) offset.value = 0
   loading.value = true
   error.value = ''

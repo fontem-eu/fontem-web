@@ -2,9 +2,10 @@
  * The bell's state: the latest notifications and the unread count, kept
  * current from the live stream. One copy per tab.
  *
- * Notifications are about discussion posts (see fontem-community-api
- * src/domain/notification.py). The stream says one arrived, was withdrawn,
- * or was read in another tab; the list itself is always re-read.
+ * Notifications are about discussion posts and badges earned (see
+ * fontem-community-api src/domain/notification.py). The stream says one
+ * arrived, was withdrawn, or was read in another tab — a badge arrives as
+ * its own event, with its notification — and the list is always re-read.
  */
 import { reactive, watch } from 'vue'
 import { listNotifications, markRead, unreadCount } from '../api/notifications.js'
@@ -69,7 +70,7 @@ function wire() {
   if (wired || globalThis.window === undefined) return
   wired = true
   onLiveChange((event) => {
-    if (event.entity_type === 'notification') refresh()
+    if (event.entity_type === 'notification' || event.entity_type === 'achievement') refresh()
   })
   onLiveReset(refresh)
   watch(isAuthed, (authed) => {
