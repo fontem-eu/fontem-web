@@ -54,6 +54,75 @@
     "title": "Račun in nastavitve",
     "your_activity": "Vaša aktivnost"
   },
+  "achievements": {
+    "badges": "Značke",
+    "getting_started": "Prvi koraki",
+    "progress": "{done} od {total} opravljeno",
+    "hide": "Skrij",
+    "all_done": "Vse opravljeno. Dargle že dobro poznate.",
+    "show_me_around": "Popeljite me naokoli",
+    "unlocked": "Prejeta značka: {badge}",
+    "locked": "Še ni prejeta",
+    "empty": "Še ni značk.",
+    "codes": {
+      "searched": {
+        "title": "Prvo iskanje",
+        "desc": "Iskali ste podjetje, organ ali kraj.",
+        "task": "Poiščite podjetje, organ ali kraj"
+      },
+      "explored_map": {
+        "title": "Z zemljevidom v roki",
+        "desc": "Odprli ste Atlas.",
+        "task": "Odprite Atlas"
+      },
+      "asked_assistant": {
+        "title": "Radoveden um",
+        "desc": "Pomočniku ste zastavili vprašanje.",
+        "task": "Zastavite vprašanje pomočniku"
+      },
+      "followed_tag": {
+        "title": "Na sledi temi",
+        "desc": "V viru ste začeli slediti temi.",
+        "task": "Sledite temi"
+      },
+      "first_story": {
+        "title": "Pripovedovalski začetki",
+        "desc": "Začeli ste podatkovno zgodbo.",
+        "task": "Začnite podatkovno zgodbo"
+      },
+      "studio_query": {
+        "title": "Mojster poizvedb",
+        "desc": "V Podatkovnem studiu ste sestavili poizvedbo.",
+        "task": "Sestavite poizvedbo v Podatkovnem studiu"
+      },
+      "first_post": {
+        "title": "V razpravi",
+        "desc": "Objavili ste prispevek v razpravi.",
+        "task": "Sodelujte v razpravi"
+      },
+      "published_story": {
+        "title": "Objavljeno",
+        "desc": "Objavili ste podatkovno zgodbo.",
+        "task": "Objavite zgodbo"
+      },
+      "studio_chart": {
+        "title": "Mojster grafikonov",
+        "desc": "V Podatkovnem studiu ste ustvarili grafikon."
+      },
+      "briefing_watch": {
+        "title": "Na straži",
+        "desc": "Začeli ste spremljati poročilo."
+      },
+      "profile_complete": {
+        "title": "Predstavitev",
+        "desc": "Napisali ste povzetek profila."
+      },
+      "flower_received": {
+        "title": "V cvetju",
+        "desc": "Nekdo je eni od vaših zgodb podaril cvet."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Nalaganje aktivnosti...",
     "no_activity_yet": "Še ni aktivnosti. Začni z raziskovanjem grafa ali ustvarjanjem podatkovne zgodbe.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Javne podatke, ki jih poišče namesto vas.",
     "privacy_item_article": "Članek, ki ga urejate, dokler ga urejate.",
     "privacy_body_1": "Ne vidi zasebnih osnutkov drugih ljudi in na voljo ima le orodja, ki so smiselna tam, kjer ste — ne more predlagati urejanja, kadar ni odprt noben članek.",
-    "privacy_body_2": "Vaš ključ ponudnika je shranjen šifrirano in po shranjevanju ni nikoli več prikazan. Žetoni za zunanje odjemalce se hranijo le kot zgoščena vrednost, zato jih iz naše zbirke podatkov ni mogoče obnoviti — zato se nov žeton prikaže natanko enkrat."
+    "privacy_body_2": "Vaš ključ ponudnika je shranjen šifrirano in po shranjevanju ni nikoli več prikazan. Žetoni za zunanje odjemalce se hranijo le kot zgoščena vrednost, zato jih iz naše zbirke podatkov ni mogoče obnoviti — zato se nov žeton prikaže natanko enkrat.",
+    "tours_title": "Vodeni ogledi",
+    "tours_body": "Kratki ogledi spletnega mesta, vašega računa in urejevalnika zgodb. Vsak se prikaže enkrat; znova si jih lahko ogledate kadar koli."
   },
   "history": {
     "by_assistant": "pomočnik",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} je komentiral(a) vašo razpravo »{title}«",
       "joined_discussion": "{name} je komentiral(a) »{title}«, kjer ste sodelovali",
       "following": "{name} je komentiral(a) »{title}«, ki jo spremljate",
-      "story_discussion": "{name} je začel(a) razpravo o vaši zgodbi »{story}«: »{title}«"
+      "story_discussion": "{name} je začel(a) razpravo o vaši zgodbi »{story}«: »{title}«",
+      "achievement": "Prejeli ste značko: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Strojni prevod. Izvirni naslov: {original}",
     "name_hint": "Strojni prevod. Izvirno ime: {original}",
     "original_title": "Izvirni naslov"
+  },
+  "tours": {
+    "next": "Naprej",
+    "prev": "Nazaj",
+    "done": "Končano",
+    "skip": "Preskoči ogled",
+    "progress": "{current} od {total}",
+    "chip": "Ste tu prvič? Začnite 20-sekundni ogled",
+    "chip_dismiss": "Ne, hvala",
+    "replay": "Znova prikaži oglede",
+    "replayed": "Ogledi se bodo znova prikazali, ko boste prišli do posameznih delov Dargle.",
+    "welcome": {
+      "intro_title": "Dobrodošli v Dargle",
+      "intro_body": "Javni podatki o tem, kako se upravlja Evropa — naročila, podjetja, financiranje, lobiranje, zakoni — na enem mestu, da lahko vsako trditev preverite s številkami. Tukaj je 20-sekundni ogled.",
+      "search_title": "Iščite karkoli",
+      "search_body": "Podjetja, javni organi, naročila, regije. Ko kdo nekaj trdi, začnite tukaj.",
+      "feed_title": "Zgodbe in poročila",
+      "feed_body": "Podatkovne zgodbe skupnosti in poročila iz novih javnih evidenc, vsako s številkami, na katerih temelji.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Evropa po regijah na enem zemljevidu: izdatki, financiranje in še več.",
+      "assistant_title": "Vprašajte pomočnika",
+      "assistant_body": "Odgovarja na podlagi podatkov Dargle in vsako številko poveže z njenim virom, da jo lahko preverite sami.",
+      "join_title": "Pridružite se",
+      "join_body": "Z brezplačnim računom lahko pišete podatkovne zgodbe, sodelujete v razpravah, sledite temam in prejemate poročila.",
+      "menu_title": "Vse drugo",
+      "menu_body": "Atlas, države, nadzorne plošče in prijava so v meniju."
+    },
+    "account": {
+      "intro_title": "Ste notri",
+      "intro_body": "To vam prinaša vaš račun. Traja 20 sekund.",
+      "studio_title": "Podatkovni studio",
+      "studio_body": "Sami poizvedujte po podatkih, ustvarjajte grafikone in zemljevide ter jih hranite v projektih.",
+      "stories_title": "Vaše podatkovne zgodbe",
+      "stories_body": "Napišite zgodbo okoli živih grafikonov in tabel. Ostane zasebna, dokler je ne objavite.",
+      "bell_title": "Obvestila",
+      "bell_body": "Sem prihajajo odgovori, nove razprave o vaših zgodbah in značke, ki jih prejmete.",
+      "profile_title": "Vaš profil",
+      "profile_body": "Vaše značke, zgodbe in kontrolni seznam Prvi koraki so na vašem profilu.",
+      "menu_title": "Studio in zgodbe",
+      "menu_body": "Podatkovni studio in vaše zgodbe so v meniju."
+    },
+    "story": {
+      "title_title": "Začnite z ugotovitvijo",
+      "title_body": "Dober naslov pove, kaj kažejo številke, ne le, o čem govori zgodba.",
+      "data_title": "Dodajte žive podatke",
+      "data_body": "Vstavite grafikon ali tabelo iz Podatkovnega studia ali iz Pocketa. Ostane povezan s podatki.",
+      "write_title": "Pišite okoli številk",
+      "write_body": "Vnesite {'@'}, da podjetje povežete z njegovim zapisom, tako da lahko bralci to preverijo sami.",
+      "visibility_title": "Kdo jo lahko bere",
+      "visibility_body": "Samo vi, vsi prijavljeni ali vsi. Zgodba ostane zasebna, dokler tega ne spremenite.",
+      "menu_title": "Kdo jo lahko bere",
+      "menu_body": "Vidnost zgodbe in njene druge nastavitve najdete v tem meniju.",
+      "review_title": "Preglejte, nato objavite",
+      "review_body": "Shrani ohrani osnutek. Pregled pokaže vaše spremembe, preden so objavljene."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Trgovinski odnosi organ-podjetje materializirani iz pogodb",

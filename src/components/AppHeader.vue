@@ -8,6 +8,7 @@ import NotificationBell from './NotificationBell.vue'
 import MosaicMark from './MosaicMark.vue'
 import { useSidebar } from '../composables/useSidebar.js'
 import { isAuthed } from '../api/session.js'
+import { noteMilestone } from '../composables/useOnboarding.js'
 
 const router = useRouter()
 const route = useRoute()
@@ -33,6 +34,7 @@ function onBrandClick() {
 }
 
 function onTickerSelect(symbol) {
+  noteMilestone('searched')
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(symbol)
   const currentView = route.params.view
   const view = isUuid ? 'profile' : (currentView || 'summary')
@@ -54,7 +56,7 @@ function onTickerSelect(symbol) {
     </button>
     <h1 class="header-title">{{ $t('wordmark.name') }}</h1>
 
-    <div v-if="showSearch" class="header-search">
+    <div v-if="showSearch" class="header-search" data-testid="header-search">
       <TickerSearch :compact="true" @select="onTickerSelect" />
     </div>
 

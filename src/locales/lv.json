@@ -54,6 +54,75 @@
     "title": "Konts un iestatījumi",
     "your_activity": "Jūsu aktivitāte"
   },
+  "achievements": {
+    "badges": "Nozīmītes",
+    "getting_started": "Pirmie soļi",
+    "progress": "{done} no {total} paveikti",
+    "hide": "Paslēpt",
+    "all_done": "Viss paveikts. Jūs jau labi orientējaties Dargle.",
+    "show_me_around": "Parādiet man visu",
+    "unlocked": "Nopelnīta nozīmīte: {badge}",
+    "locked": "Vēl nav nopelnīta",
+    "empty": "Vēl nav nozīmīšu.",
+    "codes": {
+      "searched": {
+        "title": "Pirmā meklēšana",
+        "desc": "Meklējāt uzņēmumu, iestādi vai vietu.",
+        "task": "Meklējiet uzņēmumu, iestādi vai vietu"
+      },
+      "explored_map": {
+        "title": "Ar karti rokā",
+        "desc": "Atvērāt Atlantu.",
+        "task": "Atveriet Atlantu"
+      },
+      "asked_assistant": {
+        "title": "Zinātkāre",
+        "desc": "Uzdevāt jautājumu asistentam.",
+        "task": "Uzdodiet jautājumu asistentam"
+      },
+      "followed_tag": {
+        "title": "Tēmas pēdās",
+        "desc": "Sākāt sekot tēmai plūsmā.",
+        "task": "Sekojiet tēmai"
+      },
+      "first_story": {
+        "title": "Stāsta sākums",
+        "desc": "Sākāt datu stāstu.",
+        "task": "Sāciet datu stāstu"
+      },
+      "studio_query": {
+        "title": "Vaicājumu meistars",
+        "desc": "Izveidojāt vaicājumu Datu studijā.",
+        "task": "Izveidojiet vaicājumu Datu studijā"
+      },
+      "first_post": {
+        "title": "Diskusijā",
+        "desc": "Publicējāt ierakstu diskusijā.",
+        "task": "Piedalieties diskusijā"
+      },
+      "published_story": {
+        "title": "Publicēts",
+        "desc": "Publicējāt datu stāstu.",
+        "task": "Publicējiet stāstu"
+      },
+      "studio_chart": {
+        "title": "Diagrammu meistars",
+        "desc": "Izveidojāt diagrammu Datu studijā."
+      },
+      "briefing_watch": {
+        "title": "Sardzē",
+        "desc": "Sākāt sekot pārskatam."
+      },
+      "profile_complete": {
+        "title": "Iepazīšanās",
+        "desc": "Uzrakstījāt profila kopsavilkumu."
+      },
+      "flower_received": {
+        "title": "Ar ziedu",
+        "desc": "Kāds uzdāvināja ziedu vienam no jūsu stāstiem."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Ielādē aktivitāti...",
     "no_activity_yet": "Vēl nav aktivitātes. Sāc pētot grafu vai veidojot datu stāstu.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Publiskos datus, ko tas meklē jūsu vārdā.",
     "privacy_item_article": "Rakstu, kuru rediģējat, tā rediģēšanas laikā.",
     "privacy_body_1": "Tas neredz citu cilvēku privātos melnrakstus, un tam tiek piedāvāti tikai tie rīki, kas ir jēgpilni tur, kur atrodaties — tas nevar ieteikt labojumus, ja nav atvērts neviens raksts.",
-    "privacy_body_2": "Jūsu pakalpojumu sniedzēja atslēga tiek glabāta šifrēta un pēc saglabāšanas vairs nekad netiek parādīta. Ārējo klientu pilnvaras tiek glabātas tikai kā jaucējvērtība, tāpēc tās nevar atgūt no mūsu datubāzes — tieši tāpēc jauna pilnvara tiek parādīta tieši vienu reizi."
+    "privacy_body_2": "Jūsu pakalpojumu sniedzēja atslēga tiek glabāta šifrēta un pēc saglabāšanas vairs nekad netiek parādīta. Ārējo klientu pilnvaras tiek glabātas tikai kā jaucējvērtība, tāpēc tās nevar atgūt no mūsu datubāzes — tieši tāpēc jauna pilnvara tiek parādīta tieši vienu reizi.",
+    "tours_title": "Iepazīšanās tūres",
+    "tours_body": "Īsas tūres pa vietni, jūsu kontu un stāstu redaktoru. Katra tiek parādīta vienreiz; varat tās atkārtot, kad vien vēlaties."
   },
   "history": {
     "by_assistant": "asistents",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} komentēja jūsu diskusiju „{title}”",
       "joined_discussion": "{name} komentēja diskusijā „{title}”, kurā piedalījāties",
       "following": "{name} komentēja diskusijā „{title}”, kurai sekojat",
-      "story_discussion": "{name} sāka diskusiju par jūsu stāstu „{story}”: „{title}”"
+      "story_discussion": "{name} sāka diskusiju par jūsu stāstu „{story}”: „{title}”",
+      "achievement": "Jūs nopelnījāt nozīmīti: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Mašīntulkojums. Oriģinālais nosaukums: {original}",
     "name_hint": "Mašīntulkojums. Oriģinālais nosaukums: {original}",
     "original_title": "Oriģinālais nosaukums"
+  },
+  "tours": {
+    "next": "Tālāk",
+    "prev": "Atpakaļ",
+    "done": "Gatavs",
+    "skip": "Izlaist tūri",
+    "progress": "{current} no {total}",
+    "chip": "Pirmo reizi šeit? Apskatiet 20 sekunžu tūri",
+    "chip_dismiss": "Nē, paldies",
+    "replay": "Rādīt tūres vēlreiz",
+    "replayed": "Tūres atkal parādīsies, kad nonāksiet katrā Dargle sadaļā.",
+    "welcome": {
+      "intro_title": "Laipni lūdzam Dargle",
+      "intro_body": "Publiski dati par to, kā tiek pārvaldīta Eiropa — līgumi, uzņēmumi, finansējums, lobēšana, likumi — vienuviet, lai jūs varētu jebkuru apgalvojumu pārbaudīt ar skaitļiem. Lūk, 20 sekunžu tūre.",
+      "search_title": "Meklējiet jebko",
+      "search_body": "Uzņēmumi, publiskās iestādes, līgumi, reģioni. Kad kāds kaut ko apgalvo, sāciet šeit.",
+      "feed_title": "Stāsti un pārskati",
+      "feed_body": "Kopienas datu stāsti un pārskati, kas veidoti no jauniem publiskiem ierakstiem, katrs ar skaitļiem, uz kuriem tas balstās.",
+      "atlas_title": "Atlants",
+      "atlas_body": "Eiropa pa reģioniem vienā kartē: izdevumi, finansējums un vēl daudz kas.",
+      "assistant_title": "Jautājiet asistentam",
+      "assistant_body": "Tas atbild, izmantojot Dargle datus, un katru skaitli saista ar tā avotu, lai jūs varētu to pārbaudīt paši.",
+      "join_title": "Pievienojieties",
+      "join_body": "Ar bezmaksas kontu varat rakstīt datu stāstus, piedalīties diskusijās, sekot tēmām un saņemt pārskatus.",
+      "menu_title": "Viss pārējais",
+      "menu_body": "Atlants, valstis, informācijas paneļi un pierakstīšanās ir izvēlnē."
+    },
+    "account": {
+      "intro_title": "Jūs esat iekšā",
+      "intro_body": "Lūk, ko sniedz jūsu konts. Tas aizņems 20 sekundes.",
+      "studio_title": "Datu studija",
+      "studio_body": "Vaicājiet datus paši, veidojiet diagrammas un kartes un glabājiet tās projektos.",
+      "stories_title": "Jūsu datu stāsti",
+      "stories_body": "Uzrakstiet stāstu ap dzīvām diagrammām un tabulām. Tas paliek privāts, līdz to publicējat.",
+      "bell_title": "Paziņojumi",
+      "bell_body": "Šeit pienāk atbildes, jaunas diskusijas par jūsu stāstiem un nopelnītās nozīmītes.",
+      "profile_title": "Jūsu profils",
+      "profile_body": "Jūsu nozīmītes, stāsti un saraksts “Pirmie soļi” ir jūsu profilā.",
+      "menu_title": "Studija un stāsti",
+      "menu_body": "Datu studija un jūsu stāsti ir izvēlnē."
+    },
+    "story": {
+      "title_title": "Sāciet ar atklājumu",
+      "title_body": "Labs virsraksts pasaka, ko rāda skaitļi, nevis tikai to, par ko ir stāsts.",
+      "data_title": "Pievienojiet dzīvus datus",
+      "data_body": "Ievietojiet diagrammu vai tabulu no savas Datu studijas vai no Pocket. Tā paliek saistīta ar datiem.",
+      "write_title": "Rakstiet ap skaitļiem",
+      "write_body": "Ierakstiet {'@'}, lai sasaistītu uzņēmumu ar tā ierakstu un lasītāji varētu to pārbaudīt paši.",
+      "visibility_title": "Kas var lasīt",
+      "visibility_body": "Tikai jūs, jebkurš pierakstījies lietotājs vai visi. Stāsts paliek privāts, līdz to maināt.",
+      "menu_title": "Kas var lasīt",
+      "menu_body": "Stāsta redzamība un citi tā iestatījumi ir šajā izvēlnē.",
+      "review_title": "Pārbaudiet, tad publicējiet",
+      "review_body": "“Saglabāt” saglabā melnrakstu. Pārbaude parāda jūsu izmaiņas, pirms tās tiek publicētas."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "No līgumiem materializētās iestāžu-uzņēmumu tirdzniecības attiecības",

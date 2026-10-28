@@ -39,6 +39,7 @@ import * as gmr from '../../src/api/gmr.js'
 import * as tickers from '../../src/api/tickers.js'
 import * as petitions from '../../src/api/petitions.js'
 import * as euroTracker from '../../src/api/euroTracker.js'
+import * as onboarding from '../../src/api/onboarding.js'
 
 const SPEC_PATH = path.resolve('contracts/fontem-community-api.openapi.json')
 
@@ -108,10 +109,14 @@ const ARGS = {
   saveTranslation: [UUID, 'pt', { title: 'T' }],
   resolveTranslation: [UUID, 'pt'],
   deleteTranslation: [UUID, 'pt'],
+  // Tours and browser-reported badges are named, not ids.
+  endTour: ['welcome', 'done'],
+  reportAchievement: ['searched'],
 }
 
 const MODULES = {
   community, studio, search, atlas: atlasApi, geo, gmr, tickers, petitions, euroTracker,
+  onboarding,
 }
 
 let spec

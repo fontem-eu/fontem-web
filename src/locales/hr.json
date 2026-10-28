@@ -54,6 +54,75 @@
     "title": "Račun i postavke",
     "your_activity": "Vaša aktivnost"
   },
+  "achievements": {
+    "badges": "Značke",
+    "getting_started": "Prvi koraci",
+    "progress": "{done} od {total} gotovo",
+    "hide": "Sakrij",
+    "all_done": "Sve je gotovo. Dargle više nema tajni za vas.",
+    "show_me_around": "Provedite me",
+    "unlocked": "Osvojena značka: {badge}",
+    "locked": "Još nije osvojena",
+    "empty": "Još nema znački.",
+    "codes": {
+      "searched": {
+        "title": "Prva pretraga",
+        "desc": "Pretražili ste tvrtku, tijelo ili mjesto.",
+        "task": "Pretražite tvrtku, tijelo ili mjesto"
+      },
+      "explored_map": {
+        "title": "S kartom u ruci",
+        "desc": "Otvorili ste Atlas.",
+        "task": "Otvorite Atlas"
+      },
+      "asked_assistant": {
+        "title": "Znatiželjan um",
+        "desc": "Postavili ste pitanje asistentu.",
+        "task": "Postavite pitanje asistentu"
+      },
+      "followed_tag": {
+        "title": "Na tragu teme",
+        "desc": "Počeli ste pratiti temu u feedu.",
+        "task": "Pratite temu"
+      },
+      "first_story": {
+        "title": "Pripovjedački počeci",
+        "desc": "Započeli ste podatkovnu priču.",
+        "task": "Započnite podatkovnu priču"
+      },
+      "studio_query": {
+        "title": "Majstor upita",
+        "desc": "Izradili ste upit u Podatkovnom studiju.",
+        "task": "Izradite upit u Podatkovnom studiju"
+      },
+      "first_post": {
+        "title": "U raspravi",
+        "desc": "Objavili ste u raspravi.",
+        "task": "Uključite se u raspravu"
+      },
+      "published_story": {
+        "title": "Objavljeno",
+        "desc": "Objavili ste podatkovnu priču.",
+        "task": "Objavite priču"
+      },
+      "studio_chart": {
+        "title": "Majstor grafikona",
+        "desc": "Izradili ste grafikon u Podatkovnom studiju."
+      },
+      "briefing_watch": {
+        "title": "Na straži",
+        "desc": "Počeli ste pratiti bilten."
+      },
+      "profile_complete": {
+        "title": "Predstavljanje",
+        "desc": "Napisali ste sažetak profila."
+      },
+      "flower_received": {
+        "title": "U cvijeću",
+        "desc": "Netko je jednoj od vaših priča darovao cvijet."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Učitavanje aktivnosti...",
     "no_activity_yet": "Još nema aktivnosti. Počni istraživanjem grafa ili stvaranjem podatkovne priče.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Javne podatke koje dohvaća u vaše ime.",
     "privacy_item_article": "Članak koji uređujete, dok ga uređujete.",
     "privacy_body_1": "Ne može vidjeti tuđe privatne skice, a nude mu se samo alati koji imaju smisla ondje gdje se nalazite — ne može predlagati izmjene kada nijedan članak nije otvoren.",
-    "privacy_body_2": "Vaš ključ pružatelja pohranjen je šifrirano i nakon spremanja se više nikada ne prikazuje. Tokeni za vanjske klijente pohranjuju se samo kao sažetak (hash), pa se ne mogu obnoviti iz naše baze — zbog toga se novi token prikazuje točno jednom."
+    "privacy_body_2": "Vaš ključ pružatelja pohranjen je šifrirano i nakon spremanja se više nikada ne prikazuje. Tokeni za vanjske klijente pohranjuju se samo kao sažetak (hash), pa se ne mogu obnoviti iz naše baze — zbog toga se novi token prikazuje točno jednom.",
+    "tours_title": "Vođeni obilasci",
+    "tours_body": "Kratki obilasci stranice, vašeg računa i uređivača priča. Svaki se prikazuje jednom; ponovite ih kad god želite."
   },
   "history": {
     "by_assistant": "asistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} je komentirao/la vašu raspravu „{title}”",
       "joined_discussion": "{name} je komentirao/la „{title}”, gdje ste sudjelovali",
       "following": "{name} je komentirao/la „{title}”, koju pratite",
-      "story_discussion": "{name} je pokrenuo/la raspravu o vašoj priči „{story}”: „{title}”"
+      "story_discussion": "{name} je pokrenuo/la raspravu o vašoj priči „{story}”: „{title}”",
+      "achievement": "Osvojili ste značku: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Strojni prijevod. Izvorni naslov: {original}",
     "name_hint": "Strojni prijevod. Izvorni naziv: {original}",
     "original_title": "Izvorni naslov"
+  },
+  "tours": {
+    "next": "Dalje",
+    "prev": "Natrag",
+    "done": "Gotovo",
+    "skip": "Preskoči obilazak",
+    "progress": "{current} od {total}",
+    "chip": "Prvi put ovdje? Krenite u obilazak od 20 sekundi",
+    "chip_dismiss": "Ne, hvala",
+    "replay": "Ponovi obilaske",
+    "replayed": "Obilasci će se ponovno prikazati kad dođete do pojedinih dijelova Dargle.",
+    "welcome": {
+      "intro_title": "Dobro došli u Dargle",
+      "intro_body": "Javni podaci o tome kako se upravlja Europom — ugovori, tvrtke, financiranje, lobiranje, zakoni — na jednom mjestu, kako biste svaku tvrdnju mogli provjeriti brojkama. Evo obilaska od 20 sekundi.",
+      "search_title": "Pretražite sve",
+      "search_body": "Tvrtke, tijela javne vlasti, ugovori, regije. Kad netko nešto tvrdi, krenite odavde.",
+      "feed_title": "Priče i bilteni",
+      "feed_body": "Podatkovne priče zajednice i bilteni nastali iz novih javnih evidencija, svaki s brojkama na kojima se temelji.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Europa regiju po regiju na jednoj karti: potrošnja, financiranje i još mnogo toga.",
+      "assistant_title": "Pitajte asistenta",
+      "assistant_body": "Odgovara na temelju podataka Dargle i svaku brojku povezuje s izvorom, tako da je možete sami provjeriti.",
+      "join_title": "Pridružite se",
+      "join_body": "Uz besplatan račun možete pisati podatkovne priče, sudjelovati u raspravama, pratiti teme i primati biltene.",
+      "menu_title": "Sve ostalo",
+      "menu_body": "Atlas, države, nadzorne ploče i prijava nalaze se u izborniku."
+    },
+    "account": {
+      "intro_title": "Tu ste",
+      "intro_body": "Evo što vam donosi račun. Traje 20 sekundi.",
+      "studio_title": "Podatkovni studio",
+      "studio_body": "Sami postavljajte upite nad podacima, izrađujte grafikone i karte te ih čuvajte u projektima.",
+      "stories_title": "Vaše podatkovne priče",
+      "stories_body": "Napišite priču oko živih grafikona i tablica. Ostaje privatna dok je ne objavite.",
+      "bell_title": "Obavijesti",
+      "bell_body": "Ovdje stižu odgovori, nove rasprave o vašim pričama i značke koje osvojite.",
+      "profile_title": "Vaš profil",
+      "profile_body": "Vaše značke, priče i popis Prvi koraci nalaze se na vašem profilu.",
+      "menu_title": "Studio i priče",
+      "menu_body": "Podatkovni studio i vaše priče nalaze se u izborniku."
+    },
+    "story": {
+      "title_title": "Počnite od nalaza",
+      "title_body": "Dobar naslov kaže što brojke pokazuju, a ne samo o čemu je priča.",
+      "data_title": "Dodajte žive podatke",
+      "data_body": "Umetnite grafikon ili tablicu iz Podatkovnog studija ili iz Pocketa. Ostaje povezan s podacima.",
+      "write_title": "Pišite oko brojki",
+      "write_body": "Upišite {'@'} da biste tvrtku povezali s njezinim zapisom, kako bi čitatelji to mogli sami provjeriti.",
+      "visibility_title": "Tko je može čitati",
+      "visibility_body": "Samo vi, svi prijavljeni ili svi. Priča ostaje privatna dok to ne promijenite.",
+      "menu_title": "Tko je može čitati",
+      "menu_body": "Vidljivost priče i njezine ostale postavke nalaze se u ovom izborniku.",
+      "review_title": "Pregledajte, zatim objavite",
+      "review_body": "Spremi čuva skicu. Pregled prikazuje vaše promjene prije nego što budu objavljene."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Trgovinski odnosi ustanove-tvrtke materijalizirani iz ugovora",

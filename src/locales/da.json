@@ -54,6 +54,75 @@
     "title": "Konto & indstillinger",
     "your_activity": "Din aktivitet"
   },
+  "achievements": {
+    "badges": "Badges",
+    "getting_started": "Kom godt i gang",
+    "progress": "{done} af {total} klaret",
+    "hide": "Skjul",
+    "all_done": "Alt klaret. Du kender vejen rundt i Dargle.",
+    "show_me_around": "Vis mig rundt",
+    "unlocked": "Badge optjent: {badge}",
+    "locked": "Ikke optjent endnu",
+    "empty": "Ingen badges endnu.",
+    "codes": {
+      "searched": {
+        "title": "Første søgning",
+        "desc": "Søgte efter en virksomhed, en myndighed eller et sted.",
+        "task": "Søg efter en virksomhed, en myndighed eller et sted"
+      },
+      "explored_map": {
+        "title": "Kortlæser",
+        "desc": "Åbnede Atlas.",
+        "task": "Åbn Atlas"
+      },
+      "asked_assistant": {
+        "title": "Nysgerrig",
+        "desc": "Stillede assistenten et spørgsmål.",
+        "task": "Stil assistenten et spørgsmål"
+      },
+      "followed_tag": {
+        "title": "Følger et emne",
+        "desc": "Begyndte at følge et emne i feedet.",
+        "task": "Følg et emne"
+      },
+      "first_story": {
+        "title": "Fortæller",
+        "desc": "Begyndte på en datahistorie.",
+        "task": "Begynd på en datahistorie"
+      },
+      "studio_query": {
+        "title": "Forespørgselsbygger",
+        "desc": "Byggede en forespørgsel i datastudiet.",
+        "task": "Byg en forespørgsel i datastudiet"
+      },
+      "first_post": {
+        "title": "Med i debatten",
+        "desc": "Skrev et indlæg i en diskussion.",
+        "task": "Deltag i en diskussion"
+      },
+      "published_story": {
+        "title": "Udgivet",
+        "desc": "Udgav en datahistorie.",
+        "task": "Udgiv en historie"
+      },
+      "studio_chart": {
+        "title": "Diagrammager",
+        "desc": "Lavede et diagram i datastudiet."
+      },
+      "briefing_watch": {
+        "title": "På vagt",
+        "desc": "Begyndte at følge en briefing."
+      },
+      "profile_complete": {
+        "title": "Præsenteret",
+        "desc": "Skrev et profilresumé."
+      },
+      "flower_received": {
+        "title": "Blomsterbud",
+        "desc": "En læser gav en af dine historier en blomst."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Indlæser aktivitet...",
     "no_activity_yet": "Ingen aktivitet endnu. Start ved at udforske grafen eller oprette en datahistorie.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "De offentlige data, den slår op på dine vegne.",
     "privacy_item_article": "Den artikel, du redigerer, mens du redigerer den.",
     "privacy_body_1": "Den kan ikke se andres private udkast, og den tilbydes kun de værktøjer, der giver mening dér, hvor du er — den kan ikke foreslå ændringer, når ingen artikel er åben.",
-    "privacy_body_2": "Din udbydernøgle gemmes krypteret og vises aldrig igen, efter du har gemt den. Tokens til eksterne klienter gemmes kun som hash og kan derfor ikke gendannes fra vores database — derfor vises et nyt token præcis én gang."
+    "privacy_body_2": "Din udbydernøgle gemmes krypteret og vises aldrig igen, efter du har gemt den. Tokens til eksterne klienter gemmes kun som hash og kan derfor ikke gendannes fra vores database — derfor vises et nyt token præcis én gang.",
+    "tours_title": "Guidede rundture",
+    "tours_body": "Korte gennemgange af sitet, din konto og historieeditoren. Hver vises én gang; se dem igen, når du har lyst."
   },
   "history": {
     "by_assistant": "assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} kommenterede din diskussion »{title}«",
       "joined_discussion": "{name} kommenterede i »{title}«, hvor du deltog",
       "following": "{name} kommenterede i »{title}«, som du følger",
-      "story_discussion": "{name} startede en diskussion om din historie »{story}«: »{title}«"
+      "story_discussion": "{name} startede en diskussion om din historie »{story}«: »{title}«",
+      "achievement": "Du har optjent et badge: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Maskinoversættelse. Original titel: {original}",
     "name_hint": "Maskinoversættelse. Oprindeligt navn: {original}",
     "original_title": "Original titel"
+  },
+  "tours": {
+    "next": "Næste",
+    "prev": "Tilbage",
+    "done": "Færdig",
+    "skip": "Spring rundturen over",
+    "progress": "{current} af {total}",
+    "chip": "Ny her? Tag rundturen på 20 sekunder",
+    "chip_dismiss": "Nej tak",
+    "replay": "Vis rundturene igen",
+    "replayed": "Rundturene vises igen, når du kommer til hver del af Dargle.",
+    "welcome": {
+      "intro_title": "Velkommen til Dargle",
+      "intro_body": "Offentlige data om, hvordan Europa styres — kontrakter, virksomheder, støtte, lobbyisme, love — samlet ét sted, så du kan holde en påstand op mod tallene. Her er en rundtur på 20 sekunder.",
+      "search_title": "Søg efter alt",
+      "search_body": "Virksomheder, offentlige myndigheder, kontrakter, regioner. Når nogen fremsætter en påstand, så start her.",
+      "feed_title": "Historier og briefinger",
+      "feed_body": "Datahistorier fra fællesskabet og briefinger baseret på nye offentlige oplysninger, hver med tallene bag.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Europa region for region på ét kort: udgifter, støtte og meget mere.",
+      "assistant_title": "Spørg assistenten",
+      "assistant_body": "Den svarer ud fra Dargles data og linker hvert tal til sin kilde, så du selv kan tjekke det.",
+      "join_title": "Vær med",
+      "join_body": "Med en gratis konto kan du skrive datahistorier, deltage i diskussioner, følge emner og få briefinger.",
+      "menu_title": "Alt det andet",
+      "menu_body": "Atlas, lande, dashboards og login finder du i menuen."
+    },
+    "account": {
+      "intro_title": "Du er med",
+      "intro_body": "Her er, hvad din konto giver dig. Det tager 20 sekunder.",
+      "studio_title": "Datastudie",
+      "studio_body": "Lav dine egne forespørgsler på dataene, byg diagrammer og kort, og gem dem i projekter.",
+      "stories_title": "Dine datahistorier",
+      "stories_body": "Skriv en historie omkring levende diagrammer og tabeller. Den forbliver privat, indtil du udgiver den.",
+      "bell_title": "Notifikationer",
+      "bell_body": "Svar, nye diskussioner om dine historier og de badges, du optjener, lander her.",
+      "profile_title": "Din profil",
+      "profile_body": "Dine badges, dine historier og en tjekliste til at komme godt i gang finder du på din profil.",
+      "menu_title": "Studie og historier",
+      "menu_body": "Datastudiet og dine historier ligger i menuen."
+    },
+    "story": {
+      "title_title": "Start med fundet",
+      "title_body": "En god titel siger, hvad tallene viser, ikke kun hvad historien handler om.",
+      "data_title": "Tilføj levende data",
+      "data_body": "Indsæt et diagram eller en tabel fra dit datastudie eller fra Pocket. Koblingen til dataene bevares.",
+      "write_title": "Skriv omkring tallene",
+      "write_body": "Skriv {'@'} for at linke en virksomhed til dens oplysninger, så læserne selv kan tjekke det.",
+      "visibility_title": "Hvem kan læse den",
+      "visibility_body": "Kun dig, alle der er logget ind, eller alle. Historien forbliver privat, indtil du ændrer det.",
+      "menu_title": "Hvem kan læse den",
+      "menu_body": "Hvem der kan læse historien, og dens øvrige indstillinger, finder du i denne menu.",
+      "review_title": "Gennemse, og udgiv så",
+      "review_body": "Gem beholder en kladde. Gennemgangen viser dine ændringer, før de bliver offentlige."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Materialiserede myndighed-selskab-handelsrelationer fra kontrakter",

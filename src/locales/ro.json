@@ -54,6 +54,75 @@
     "title": "Cont și setări",
     "your_activity": "Activitatea dvs."
   },
+  "achievements": {
+    "badges": "Insigne",
+    "getting_started": "Primii pași",
+    "progress": "{done} din {total} finalizate",
+    "hide": "Ascunde",
+    "all_done": "Gata. Acum știți să vă orientați în Dargle.",
+    "show_me_around": "Arătați-mi platforma",
+    "unlocked": "Insignă câștigată: {badge}",
+    "locked": "Încă necâștigată",
+    "empty": "Încă nicio insignă.",
+    "codes": {
+      "searched": {
+        "title": "Prima căutare",
+        "desc": "Ați căutat o companie, o autoritate sau un loc.",
+        "task": "Căutați o companie, o autoritate sau un loc"
+      },
+      "explored_map": {
+        "title": "Cu harta în mână",
+        "desc": "Ați deschis Atlasul.",
+        "task": "Deschideți Atlasul"
+      },
+      "asked_assistant": {
+        "title": "Minte curioasă",
+        "desc": "Ați pus o întrebare asistentului.",
+        "task": "Puneți o întrebare asistentului"
+      },
+      "followed_tag": {
+        "title": "Pe urmele unui subiect",
+        "desc": "Ați început să urmăriți un subiect în flux.",
+        "task": "Urmăriți un subiect"
+      },
+      "first_story": {
+        "title": "Povestitor",
+        "desc": "Ați început o poveste cu date.",
+        "task": "Începeți o poveste cu date"
+      },
+      "studio_query": {
+        "title": "Maestrul interogărilor",
+        "desc": "Ați creat o interogare în Data Studio.",
+        "task": "Creați o interogare în Data Studio"
+      },
+      "first_post": {
+        "title": "În discuție",
+        "desc": "Ați postat într-o discuție.",
+        "task": "Participați la o discuție"
+      },
+      "published_story": {
+        "title": "Publicat",
+        "desc": "Ați publicat o poveste cu date.",
+        "task": "Publicați o poveste"
+      },
+      "studio_chart": {
+        "title": "Maestrul graficelor",
+        "desc": "Ați creat un grafic în Data Studio."
+      },
+      "briefing_watch": {
+        "title": "De veghe",
+        "desc": "Ați început să urmăriți un buletin."
+      },
+      "profile_complete": {
+        "title": "Prezentări făcute",
+        "desc": "Ați scris un rezumat al profilului."
+      },
+      "flower_received": {
+        "title": "Cu flori",
+        "desc": "Cineva a oferit o floare uneia dintre poveștile dumneavoastră."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Se încarcă activitatea...",
     "no_activity_yet": "Încă fără activitate. Începe explorând graful sau creând o poveste de date.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Datele publice pe care le caută în numele dvs.",
     "privacy_item_article": "Articolul pe care îl editați, cât timp îl editați.",
     "privacy_body_1": "Nu poate vedea ciornele private ale altor persoane și i se oferă doar instrumentele care au sens acolo unde vă aflați — nu poate propune modificări când niciun articol nu este deschis.",
-    "privacy_body_2": "Cheia dvs. de furnizor este stocată criptat și nu mai este afișată niciodată după salvare. Tokenurile pentru clienți externi sunt stocate doar ca amprentă (hash), deci nu pot fi recuperate din baza noastră de date — de aceea un token nou este afișat exact o singură dată."
+    "privacy_body_2": "Cheia dvs. de furnizor este stocată criptat și nu mai este afișată niciodată după salvare. Tokenurile pentru clienți externi sunt stocate doar ca amprentă (hash), deci nu pot fi recuperate din baza noastră de date — de aceea un token nou este afișat exact o singură dată.",
+    "tours_title": "Tururi ghidate",
+    "tours_body": "Prezentări scurte ale site-ului, ale contului dumneavoastră și ale editorului de povești. Fiecare apare o dată; le puteți relua oricând."
   },
   "history": {
     "by_assistant": "asistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} a comentat în discuția dvs. „{title}”",
       "joined_discussion": "{name} a comentat în „{title}”, unde ați participat",
       "following": "{name} a comentat în „{title}”, pe care o urmăriți",
-      "story_discussion": "{name} a început o discuție despre povestea dvs. „{story}”: „{title}”"
+      "story_discussion": "{name} a început o discuție despre povestea dvs. „{story}”: „{title}”",
+      "achievement": "Ați câștigat o insignă: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Traducere automată. Titlul original: {original}",
     "name_hint": "Traducere automată. Denumirea originală: {original}",
     "original_title": "Titlul original"
+  },
+  "tours": {
+    "next": "Înainte",
+    "prev": "Înapoi",
+    "done": "Gata",
+    "skip": "Omite turul",
+    "progress": "{current} din {total}",
+    "chip": "Prima dată aici? Faceți turul de 20 de secunde",
+    "chip_dismiss": "Nu, mulțumesc",
+    "replay": "Reia tururile",
+    "replayed": "Tururile vor apărea din nou pe măsură ce ajungeți în fiecare parte din Dargle.",
+    "welcome": {
+      "intro_title": "Bun venit pe Dargle",
+      "intro_body": "Date publice despre cum este guvernată Europa — contracte, companii, finanțări, lobby, legi — într-un singur loc, ca să puteți verifica o afirmație pe baza cifrelor. Iată un tur de 20 de secunde.",
+      "search_title": "Căutați orice",
+      "search_body": "Companii, autorități publice, contracte, regiuni. Când cineva face o afirmație, începeți de aici.",
+      "feed_title": "Povești și buletine",
+      "feed_body": "Povești cu date de la comunitate și buletine întocmite din noi înregistrări publice, fiecare cu cifrele pe care se sprijină.",
+      "atlas_title": "Atlasul",
+      "atlas_body": "Europa, regiune cu regiune, pe o singură hartă: cheltuieli, finanțări și altele.",
+      "assistant_title": "Întrebați asistentul",
+      "assistant_body": "Răspunde pe baza datelor Dargle și leagă fiecare cifră de sursa ei, ca să o puteți verifica și dumneavoastră.",
+      "join_title": "Alăturați-vă",
+      "join_body": "Un cont gratuit vă permite să scrieți povești cu date, să participați la discuții, să urmăriți subiecte și să primiți buletine.",
+      "menu_title": "Tot restul",
+      "menu_body": "Atlasul, țările, dashboardurile și autentificarea sunt toate în meniu."
+    },
+    "account": {
+      "intro_title": "Sunteți înăuntru",
+      "intro_body": "Iată ce adaugă contul dumneavoastră. Durează 20 de secunde.",
+      "studio_title": "Data Studio",
+      "studio_body": "Interogați datele direct, creați grafice și hărți și păstrați-le în proiecte.",
+      "stories_title": "Poveștile dumneavoastră cu date",
+      "stories_body": "Scrieți o poveste în jurul unor grafice și tabele actualizate. Rămâne privată până o publicați.",
+      "bell_title": "Notificări",
+      "bell_body": "Aici sosesc răspunsurile, discuțiile noi despre poveștile dumneavoastră și insignele pe care le câștigați.",
+      "profile_title": "Profilul dumneavoastră",
+      "profile_body": "Insignele, poveștile și lista „Primii pași” se află în profilul dumneavoastră.",
+      "menu_title": "Studio și povești",
+      "menu_body": "Data Studio și poveștile dumneavoastră sunt în meniu."
+    },
+    "story": {
+      "title_title": "Începeți cu constatarea",
+      "title_body": "Un titlu bun spune ce arată cifrele, nu doar despre ce este povestea.",
+      "data_title": "Adăugați date actualizate",
+      "data_body": "Inserați un grafic sau un tabel din Data Studio sau din Pocket. Rămâne legat de date.",
+      "write_title": "Scrieți în jurul cifrelor",
+      "write_body": "Tastați {'@'} pentru a lega o companie de fișa ei, astfel încât cititorii să poată verifica singuri.",
+      "visibility_title": "Cine o poate citi",
+      "visibility_body": "Doar dumneavoastră, oricine este autentificat sau toată lumea. Povestea rămâne privată până schimbați această setare.",
+      "menu_title": "Cine o poate citi",
+      "menu_body": "Vizibilitatea poveștii și celelalte setări ale ei se află în acest meniu.",
+      "review_title": "Revizuiți, apoi publicați",
+      "review_body": "„Salvează” păstrează o ciornă. Revizuirea vă arată modificările înainte să fie publicate."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Relații comerciale autoritate-companie materializate din contracte",

@@ -14,6 +14,7 @@ vi.mock('../../src/api/community.js', () => ({
 }))
 vi.mock('../../src/api/session.js', () => ({
   currentUser: { value: null },  // viewer is not the profile owner
+  isAuthed: { value: false },
   setSessionAvatar: vi.fn(),
   setSessionName: vi.fn(),
 }))

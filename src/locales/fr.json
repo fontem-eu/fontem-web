@@ -54,6 +54,75 @@
     "title": "Compte et paramètres",
     "your_activity": "Votre activité"
   },
+  "achievements": {
+    "badges": "Badges",
+    "getting_started": "Premiers pas",
+    "progress": "{done} sur {total} terminés",
+    "hide": "Masquer",
+    "all_done": "Tout est fait. Vous connaissez Dargle sur le bout des doigts.",
+    "show_me_around": "Faites-moi visiter",
+    "unlocked": "Badge obtenu : {badge}",
+    "locked": "Pas encore obtenu",
+    "empty": "Aucun badge pour l'instant.",
+    "codes": {
+      "searched": {
+        "title": "Première recherche",
+        "desc": "Vous avez cherché une entreprise, une autorité ou un lieu.",
+        "task": "Rechercher une entreprise, une autorité ou un lieu"
+      },
+      "explored_map": {
+        "title": "Carte en main",
+        "desc": "Vous avez ouvert l'Atlas.",
+        "task": "Ouvrir l'Atlas"
+      },
+      "asked_assistant": {
+        "title": "Esprit curieux",
+        "desc": "Vous avez posé une question à l'assistant.",
+        "task": "Poser une question à l'assistant"
+      },
+      "followed_tag": {
+        "title": "Sur la piste",
+        "desc": "Vous avez suivi un thème dans le flux.",
+        "task": "Suivre un thème"
+      },
+      "first_story": {
+        "title": "Âme de conteur",
+        "desc": "Vous avez commencé une histoire de données.",
+        "task": "Commencer une histoire de données"
+      },
+      "studio_query": {
+        "title": "Pro des requêtes",
+        "desc": "Vous avez construit une requête dans le Studio de données.",
+        "task": "Construire une requête dans le Studio de données"
+      },
+      "first_post": {
+        "title": "Dans la discussion",
+        "desc": "Vous avez publié dans une discussion.",
+        "task": "Participer à une discussion"
+      },
+      "published_story": {
+        "title": "Publié !",
+        "desc": "Vous avez publié une histoire de données.",
+        "task": "Publier une histoire"
+      },
+      "studio_chart": {
+        "title": "As du graphique",
+        "desc": "Vous avez créé un graphique dans le Studio de données."
+      },
+      "briefing_watch": {
+        "title": "En veille",
+        "desc": "Vous avez commencé à suivre un bulletin."
+      },
+      "profile_complete": {
+        "title": "Présentations faites",
+        "desc": "Vous avez rédigé un résumé de profil."
+      },
+      "flower_received": {
+        "title": "Fleuri",
+        "desc": "Quelqu'un a offert une fleur à l'une de vos histoires."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Chargement de l'activité...",
     "no_activity_yet": "Pas encore d'activité. Commence en explorant le graphe ou en créant une histoire de données.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Les données publiques qu'il consulte pour vous.",
     "privacy_item_article": "L'article que vous éditez, pendant que vous l'éditez.",
     "privacy_body_1": "Il ne peut pas voir les brouillons privés d'autrui, et seuls les outils pertinents là où vous êtes lui sont proposés — il ne peut pas proposer de modifications si aucun article n'est ouvert.",
-    "privacy_body_2": "Votre clé fournisseur est stockée chiffrée et n'est jamais réaffichée après enregistrement. Les jetons des clients externes ne sont stockés que sous forme de hachage : ils ne peuvent donc pas être retrouvés dans notre base — c'est pourquoi un nouveau jeton n'est affiché qu'une seule fois."
+    "privacy_body_2": "Votre clé fournisseur est stockée chiffrée et n'est jamais réaffichée après enregistrement. Les jetons des clients externes ne sont stockés que sous forme de hachage : ils ne peuvent donc pas être retrouvés dans notre base — c'est pourquoi un nouveau jeton n'est affiché qu'une seule fois.",
+    "tours_title": "Visites guidées",
+    "tours_body": "De courtes présentations du site, de votre compte et de l'éditeur d'histoires. Chacune s'affiche une fois ; revoyez-les quand vous voulez."
   },
   "history": {
     "by_assistant": "assistant",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} a commenté votre discussion « {title} »",
       "joined_discussion": "{name} a commenté « {title} », où vous êtes intervenu",
       "following": "{name} a commenté « {title} », que vous suivez",
-      "story_discussion": "{name} a lancé une discussion sur votre histoire « {story} » : « {title} »"
+      "story_discussion": "{name} a lancé une discussion sur votre histoire « {story} » : « {title} »",
+      "achievement": "Vous avez obtenu un badge : {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Traduction automatique. Titre original : {original}",
     "name_hint": "Traduction automatique. Nom d'origine : {original}",
     "original_title": "Titre original"
+  },
+  "tours": {
+    "next": "Suivant",
+    "prev": "Retour",
+    "done": "Terminé",
+    "skip": "Passer la visite",
+    "progress": "{current} sur {total}",
+    "chip": "Vous débutez ? Faites la visite en 20 secondes",
+    "chip_dismiss": "Non merci",
+    "replay": "Revoir les visites",
+    "replayed": "Les visites s'afficheront de nouveau à mesure que vous découvrirez chaque partie de Dargle.",
+    "welcome": {
+      "intro_title": "Bienvenue sur Dargle",
+      "intro_body": "Des données publiques sur la façon dont l'Europe est gouvernée — marchés publics, entreprises, financements, lobbying, lois — réunies en un seul endroit, pour que vous puissiez confronter une affirmation aux chiffres. Voici un tour d'horizon en 20 secondes.",
+      "search_title": "Tout rechercher",
+      "search_body": "Entreprises, autorités publiques, marchés, régions. Quand quelqu'un avance une affirmation, commencez ici.",
+      "feed_title": "Histoires et bulletins",
+      "feed_body": "Des histoires de données écrites par la communauté et des bulletins tirés de nouveaux registres publics, chacun avec les chiffres qui le fondent.",
+      "atlas_title": "L'Atlas",
+      "atlas_body": "L'Europe, région par région, sur une seule carte : dépenses, financements et plus encore.",
+      "assistant_title": "Interrogez l'assistant",
+      "assistant_body": "Il répond à partir des données de Dargle et relie chaque chiffre à sa source, pour que vous puissiez vérifier par vous-même.",
+      "join_title": "Participez",
+      "join_body": "Un compte gratuit vous permet d'écrire des histoires de données, de participer aux discussions, de suivre des thèmes et de recevoir des bulletins.",
+      "menu_title": "Tout le reste",
+      "menu_body": "L'Atlas, les pays, les tableaux de bord et la connexion se trouvent dans le menu."
+    },
+    "account": {
+      "intro_title": "Bienvenue à bord",
+      "intro_body": "Voici ce que votre compte vous apporte. Cela prend 20 secondes.",
+      "studio_title": "Studio de données",
+      "studio_body": "Interrogez les données vous-même, créez des graphiques et des cartes, et conservez-les dans des projets.",
+      "stories_title": "Vos histoires de données",
+      "stories_body": "Rédigez une histoire autour de graphiques et de tableaux en direct. Elle reste privée jusqu'à ce que vous la publiiez.",
+      "bell_title": "Notifications",
+      "bell_body": "Les réponses, les nouvelles discussions sur vos histoires et les badges que vous obtenez arrivent ici.",
+      "profile_title": "Votre profil",
+      "profile_body": "Vos badges, vos histoires et une liste « Premiers pas » se trouvent sur votre profil.",
+      "menu_title": "Studio et histoires",
+      "menu_body": "Le Studio de données et vos histoires se trouvent dans le menu."
+    },
+    "story": {
+      "title_title": "Commencez par le constat",
+      "title_body": "Un bon titre dit ce que montrent les chiffres, pas seulement le sujet de l'histoire.",
+      "data_title": "Ajoutez des données en direct",
+      "data_body": "Insérez un graphique ou un tableau depuis votre Studio de données ou depuis Pocket. Il reste lié aux données.",
+      "write_title": "Écrivez autour des chiffres",
+      "write_body": "Tapez {'@'} pour lier une entreprise à sa fiche, afin que les lecteurs puissent vérifier par eux-mêmes.",
+      "visibility_title": "Qui peut la lire",
+      "visibility_body": "Uniquement vous, toute personne connectée, ou tout le monde. L'histoire reste privée tant que vous ne changez pas ce réglage.",
+      "menu_title": "Qui peut la lire",
+      "menu_body": "Le choix des lecteurs et les autres réglages de l'histoire se trouvent dans ce menu.",
+      "review_title": "Relisez, puis publiez",
+      "review_body": "« Enregistrer » conserve un brouillon. « Relire » affiche vos modifications avant leur mise en ligne."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Relations commerciales autorité-entreprise matérialisées à partir des marchés",

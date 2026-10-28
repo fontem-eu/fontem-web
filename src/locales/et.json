@@ -54,6 +54,75 @@
     "title": "Konto ja seaded",
     "your_activity": "Sinu tegevus"
   },
+  "achievements": {
+    "badges": "Märgid",
+    "getting_started": "Alustamine",
+    "progress": "{done} / {total} tehtud",
+    "hide": "Peida",
+    "all_done": "Kõik tehtud. Tunnete Dargle'it juba hästi.",
+    "show_me_around": "Tutvustage mulle",
+    "unlocked": "Märk teenitud: {badge}",
+    "locked": "Veel teenimata",
+    "empty": "Märke veel pole.",
+    "codes": {
+      "searched": {
+        "title": "Esimene otsing",
+        "desc": "Otsisite ettevõtet, asutust või kohta.",
+        "task": "Otsige ettevõtet, asutust või kohta"
+      },
+      "explored_map": {
+        "title": "Kaardilugeja",
+        "desc": "Avasite Atlase.",
+        "task": "Avage Atlas"
+      },
+      "asked_assistant": {
+        "title": "Uudishimulik",
+        "desc": "Esitasite assistendile küsimuse.",
+        "task": "Esitage assistendile küsimus"
+      },
+      "followed_tag": {
+        "title": "Teema jälgija",
+        "desc": "Hakkasite voos teemat jälgima.",
+        "task": "Jälgige teemat"
+      },
+      "first_story": {
+        "title": "Jutuvestja",
+        "desc": "Alustasite andmelugu.",
+        "task": "Alustage andmelugu"
+      },
+      "studio_query": {
+        "title": "Päringumeister",
+        "desc": "Koostasite andmestuudios päringu.",
+        "task": "Koostage andmestuudios päring"
+      },
+      "first_post": {
+        "title": "Arutelus",
+        "desc": "Postitasite arutellu.",
+        "task": "Osalege arutelus"
+      },
+      "published_story": {
+        "title": "Avaldatud",
+        "desc": "Avaldasite andmeloo.",
+        "task": "Avaldage lugu"
+      },
+      "studio_chart": {
+        "title": "Graafikumeister",
+        "desc": "Tegite andmestuudios graafiku."
+      },
+      "briefing_watch": {
+        "title": "Valvel",
+        "desc": "Hakkasite ülevaadet jälgima."
+      },
+      "profile_complete": {
+        "title": "Tutvustatud",
+        "desc": "Kirjutasite profiili kokkuvõtte."
+      },
+      "flower_received": {
+        "title": "Lillega pärjatud",
+        "desc": "Lugeja kinkis ühele teie loole lille."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Tegevust laaditakse...",
     "no_activity_yet": "Veel pole tegevust. Alusta graafi uurimisest või andmeloo loomisest.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Avalikke andmeid, mida ta teie eest otsib.",
     "privacy_item_article": "Artiklit, mida te redigeerite, redigeerimise ajal.",
     "privacy_body_1": "Ta ei näe teiste inimeste privaatseid mustandeid ja talle pakutakse ainult neid tööriistu, mis on mõttekad seal, kus te olete — ta ei saa soovitada muudatusi, kui ükski artikkel pole avatud.",
-    "privacy_body_2": "Teie teenusepakkuja võti hoitakse krüpteeritult ja seda ei kuvata pärast salvestamist enam kunagi. Väliste klientide lubasid hoitakse ainult räsina, mistõttu neid ei saa meie andmebaasist taastada — seepärast kuvatakse uut luba täpselt üks kord."
+    "privacy_body_2": "Teie teenusepakkuja võti hoitakse krüpteeritult ja seda ei kuvata pärast salvestamist enam kunagi. Väliste klientide lubasid hoitakse ainult räsina, mistõttu neid ei saa meie andmebaasist taastada — seepärast kuvatakse uut luba täpselt üks kord.",
+    "tours_title": "Juhendatud tutvustused",
+    "tours_body": "Lühikesed ringkäigud saidil, teie kontol ja looredaktoris. Iga tutvustus kuvatakse üks kord; saate neid millal tahes uuesti vaadata."
   },
   "history": {
     "by_assistant": "assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} kommenteeris teie arutelu „{title}“",
       "joined_discussion": "{name} kommenteeris arutelu „{title}“, milles osalesite",
       "following": "{name} kommenteeris arutelu „{title}“, mida jälgite",
-      "story_discussion": "{name} alustas arutelu teie loo „{story}“ kohta: „{title}“"
+      "story_discussion": "{name} alustas arutelu teie loo „{story}“ kohta: „{title}“",
+      "achievement": "Teenisite märgi: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Masintõlge. Algne pealkiri: {original}",
     "name_hint": "Masintõlge. Algne nimi: {original}",
     "original_title": "Algne pealkiri"
+  },
+  "tours": {
+    "next": "Edasi",
+    "prev": "Tagasi",
+    "done": "Valmis",
+    "skip": "Jäta tutvustus vahele",
+    "progress": "{current} / {total}",
+    "chip": "Olete siin esimest korda? Vaadake 20-sekundilist tutvustust",
+    "chip_dismiss": "Ei, aitäh",
+    "replay": "Näita tutvustusi uuesti",
+    "replayed": "Tutvustused kuvatakse uuesti, kui jõuate Dargle'i vastavasse ossa.",
+    "welcome": {
+      "intro_title": "Tere tulemast Dargle'isse",
+      "intro_body": "Avalikud andmed selle kohta, kuidas Euroopat juhitakse — lepingud, ettevõtted, rahastus, lobitöö, seadused — ühes kohas, et saaksite väiteid numbritega kontrollida. Siin on 20-sekundiline ringkäik.",
+      "search_title": "Otsige mida tahes",
+      "search_body": "Ettevõtted, avaliku sektori asutused, lepingud, piirkonnad. Kui keegi midagi väidab, alustage siit.",
+      "feed_title": "Lood ja ülevaated",
+      "feed_body": "Kogukonna andmelood ja uutest avalikest andmetest koostatud ülevaated, igaühel numbrid juures.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Euroopa piirkonniti ühel kaardil: kulutused, rahastus ja palju muud.",
+      "assistant_title": "Küsige assistendilt",
+      "assistant_body": "See vastab Dargle'i andmete põhjal ja lingib iga arvu selle allikaga, et saaksite ise kontrollida.",
+      "join_title": "Liituge",
+      "join_body": "Tasuta kontoga saate kirjutada andmelugusid, osaleda aruteludes, jälgida teemasid ja saada ülevaateid.",
+      "menu_title": "Kõik muu",
+      "menu_body": "Atlas, riigid, töölauad ja sisselogimine on kõik menüüs."
+    },
+    "account": {
+      "intro_title": "Olete sees",
+      "intro_body": "Vaadake, mida teie konto juurde annab. See võtab 20 sekundit.",
+      "studio_title": "Andmestuudio",
+      "studio_body": "Tehke andmetest ise päringuid, koostage graafikuid ja kaarte ning hoidke neid projektides.",
+      "stories_title": "Teie andmelood",
+      "stories_body": "Kirjutage lugu elavate graafikute ja tabelite ümber. See jääb privaatseks, kuni selle avaldate.",
+      "bell_title": "Teavitused",
+      "bell_body": "Siia jõuavad vastused, uued arutelud teie lugude kohta ja teenitud märgid.",
+      "profile_title": "Teie profiil",
+      "profile_body": "Teie märgid, lood ja alustamise kontrollnimekiri on teie profiilil.",
+      "menu_title": "Stuudio ja lood",
+      "menu_body": "Andmestuudio ja teie lood on menüüs."
+    },
+    "story": {
+      "title_title": "Alustage leiust",
+      "title_body": "Hea pealkiri ütleb, mida numbrid näitavad, mitte ainult seda, millest lugu räägib.",
+      "data_title": "Lisage elavaid andmeid",
+      "data_body": "Lisage graafik või tabel oma andmestuudiost või Pocketist. See jääb andmetega seotuks.",
+      "write_title": "Kirjutage numbrite ümber",
+      "write_body": "Sisestage {'@'}, et linkida ettevõte selle kirjega, nii saavad lugejad ise kontrollida.",
+      "visibility_title": "Kes saab lugeda",
+      "visibility_body": "Ainult teie, kõik sisselogitud kasutajad või kõik. Lugu jääb privaatseks, kuni te seda muudate.",
+      "menu_title": "Kes saab lugeda",
+      "menu_body": "Loo nähtavus ja muud seaded on selles menüüs.",
+      "review_title": "Vaadake üle, siis avaldage",
+      "review_body": "Salvesta hoiab mustandi alles. Ülevaatus näitab teie muudatusi enne, kui need avaldatakse."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Lepingutest materialiseeritud asutuse-ettevõtte kaubandussuhted",

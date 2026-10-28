@@ -1,8 +1,9 @@
 <script setup>
 /**
  * The bell: replies and new discussions the reader asked, by taking part,
- * to hear about (see useNotifications.js and, server-side,
- * fontem-community-api src/domain/notification.py). Signed-in only.
+ * to hear about, and the badges they earn (see useNotifications.js and,
+ * server-side, fontem-community-api src/domain/notification.py).
+ * Signed-in only.
  *
  * Teleported to <body> and placed in viewport coordinates, like the gear
  * (SettingsMenu.vue), so the sticky header cannot clip it.
@@ -11,6 +12,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useNotifications } from '../composables/useNotifications.js'
+import { currentUser } from '../api/session.js'
 import { since as sinceIn } from '../utils/since.js'
 
 const { t, locale } = useI18n()
@@ -54,6 +56,9 @@ async function toggleOpen() {
 function close() { open.value = false }
 
 function text(n) {
+  if (n.kind === 'achievement') {
+    return t('notifications.reason.achievement', { badge: t(`achievements.codes.${n.code}.title`) })
+  }
   const params = {
     name: n.actor?.name || t('notifications.someone'),
     title: n.title || '',
@@ -63,6 +68,7 @@ function text(n) {
 }
 
 function target(n) {
+  if (n.kind === 'achievement') return `/users/${currentUser.value?.id}#badges`
   return n.is_opening
     ? `/discussions/${n.discussion_id}`
     : `/discussions/${n.discussion_id}#post-${n.post_id}`

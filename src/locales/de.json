@@ -54,6 +54,75 @@
     "title": "Konto & Einstellungen",
     "your_activity": "Ihre Aktivität"
   },
+  "achievements": {
+    "badges": "Abzeichen",
+    "getting_started": "Erste Schritte",
+    "progress": "{done} von {total} erledigt",
+    "hide": "Ausblenden",
+    "all_done": "Alles erledigt. Sie kennen sich in Dargle aus.",
+    "show_me_around": "Rundgang starten",
+    "unlocked": "Abzeichen erhalten: {badge}",
+    "locked": "Noch nicht erhalten",
+    "empty": "Noch keine Abzeichen.",
+    "codes": {
+      "searched": {
+        "title": "Erste Suche",
+        "desc": "Nach einem Unternehmen, einer Behörde oder einem Ort gesucht.",
+        "task": "Nach einem Unternehmen, einer Behörde oder einem Ort suchen"
+      },
+      "explored_map": {
+        "title": "Kartenkundig",
+        "desc": "Den Atlas geöffnet.",
+        "task": "Den Atlas öffnen"
+      },
+      "asked_assistant": {
+        "title": "Neugierig",
+        "desc": "Dem Assistenten eine Frage gestellt.",
+        "task": "Dem Assistenten eine Frage stellen"
+      },
+      "followed_tag": {
+        "title": "Am Thema dran",
+        "desc": "Im Feed einem Thema gefolgt.",
+        "task": "Einem Thema folgen"
+      },
+      "first_story": {
+        "title": "Erzähltalent",
+        "desc": "Eine Datengeschichte begonnen.",
+        "task": "Eine Datengeschichte beginnen"
+      },
+      "studio_query": {
+        "title": "Abfrage-Profi",
+        "desc": "Im Daten-Studio eine Abfrage erstellt.",
+        "task": "Im Daten-Studio eine Abfrage erstellen"
+      },
+      "first_post": {
+        "title": "Mitten in der Diskussion",
+        "desc": "In einer Diskussion geschrieben.",
+        "task": "An einer Diskussion teilnehmen"
+      },
+      "published_story": {
+        "title": "Veröffentlicht",
+        "desc": "Eine Datengeschichte veröffentlicht.",
+        "task": "Eine Story veröffentlichen"
+      },
+      "studio_chart": {
+        "title": "Diagramm-Ass",
+        "desc": "Im Daten-Studio ein Diagramm erstellt."
+      },
+      "briefing_watch": {
+        "title": "Auf Beobachtungsposten",
+        "desc": "Ein Briefing abonniert."
+      },
+      "profile_complete": {
+        "title": "Vorgestellt",
+        "desc": "Eine Kurzbeschreibung fürs Profil geschrieben."
+      },
+      "flower_received": {
+        "title": "Blumengruß",
+        "desc": "Jemand hat einer Ihrer Stories eine Blume geschenkt."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Aktivität wird geladen...",
     "no_activity_yet": "Noch keine Aktivität. Beginne mit dem Erkunden des Graphen oder erstelle eine Datengeschichte.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Die öffentlichen Daten, die er für Sie abruft.",
     "privacy_item_article": "Den Artikel, den Sie bearbeiten, während Sie ihn bearbeiten.",
     "privacy_body_1": "Er kann die privaten Entwürfe anderer nicht sehen, und ihm werden nur die Werkzeuge angeboten, die dort sinnvoll sind, wo Sie gerade sind — er kann keine Änderungen vorschlagen, wenn kein Artikel geöffnet ist.",
-    "privacy_body_2": "Ihr Anbieterschlüssel wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Token für externe Clients werden nur als Hash gespeichert und können daher nicht aus unserer Datenbank wiederhergestellt werden — deshalb wird ein neuer Token genau einmal angezeigt."
+    "privacy_body_2": "Ihr Anbieterschlüssel wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Token für externe Clients werden nur als Hash gespeichert und können daher nicht aus unserer Datenbank wiederhergestellt werden — deshalb wird ein neuer Token genau einmal angezeigt.",
+    "tours_title": "Geführte Touren",
+    "tours_body": "Kurze Rundgänge durch die Website, Ihr Konto und den Story-Editor. Jede Tour erscheint einmal; Sie können sie jederzeit erneut ansehen."
   },
   "history": {
     "by_assistant": "Assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} hat Ihre Diskussion „{title}“ kommentiert",
       "joined_discussion": "{name} hat „{title}“ kommentiert, wo Sie mitdiskutiert haben",
       "following": "{name} hat „{title}“ kommentiert, der Sie folgen",
-      "story_discussion": "{name} hat eine Diskussion zu Ihrer Geschichte „{story}“ begonnen: „{title}“"
+      "story_discussion": "{name} hat eine Diskussion zu Ihrer Geschichte „{story}“ begonnen: „{title}“",
+      "achievement": "Sie haben ein Abzeichen erhalten: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Maschinelle Übersetzung. Originaltitel: {original}",
     "name_hint": "Maschinelle Übersetzung. Originalname: {original}",
     "original_title": "Originaltitel"
+  },
+  "tours": {
+    "next": "Weiter",
+    "prev": "Zurück",
+    "done": "Fertig",
+    "skip": "Tour überspringen",
+    "progress": "{current} von {total}",
+    "chip": "Neu hier? Machen Sie die 20-Sekunden-Tour",
+    "chip_dismiss": "Nein, danke",
+    "replay": "Touren erneut ansehen",
+    "replayed": "Die Touren erscheinen wieder, sobald Sie zum jeweiligen Bereich von Dargle kommen.",
+    "welcome": {
+      "intro_title": "Willkommen bei Dargle",
+      "intro_body": "Öffentliche Daten darüber, wie Europa regiert wird — Aufträge, Unternehmen, Fördermittel, Lobbyarbeit, Gesetze — an einem Ort, damit Sie Behauptungen anhand der Zahlen prüfen können. Hier ein kurzer Rundgang in 20 Sekunden.",
+      "search_title": "Alles durchsuchen",
+      "search_body": "Unternehmen, Behörden, Aufträge, Regionen. Wenn jemand etwas behauptet, fangen Sie hier an.",
+      "feed_title": "Stories und Briefings",
+      "feed_body": "Datengeschichten aus der Community und Briefings zu neu veröffentlichten öffentlichen Daten, jeweils mit den Zahlen dahinter.",
+      "atlas_title": "Der Atlas",
+      "atlas_body": "Europa Region für Region auf einer Karte: Ausgaben, Fördermittel und mehr.",
+      "assistant_title": "Fragen Sie den Assistenten",
+      "assistant_body": "Er antwortet mit den Daten von Dargle und verlinkt jede Zahl mit ihrer Quelle, damit Sie selbst nachprüfen können.",
+      "join_title": "Machen Sie mit",
+      "join_body": "Mit einem kostenlosen Konto können Sie Datengeschichten schreiben, an Diskussionen teilnehmen, Themen folgen und Briefings erhalten.",
+      "menu_title": "Alles Weitere",
+      "menu_body": "Atlas, Länder, Dashboards und Anmeldung finden Sie im Menü."
+    },
+    "account": {
+      "intro_title": "Sie sind dabei",
+      "intro_body": "Das bringt Ihnen Ihr Konto. Dauert nur 20 Sekunden.",
+      "studio_title": "Daten-Studio",
+      "studio_body": "Fragen Sie die Daten selbst ab, erstellen Sie Diagramme und Karten und bewahren Sie sie in Projekten auf.",
+      "stories_title": "Ihre Stories",
+      "stories_body": "Schreiben Sie eine Story rund um Live-Diagramme und -Tabellen. Sie bleibt privat, bis Sie sie veröffentlichen.",
+      "bell_title": "Benachrichtigungen",
+      "bell_body": "Antworten, neue Diskussionen zu Ihren Stories und die Abzeichen, die Sie erhalten, landen hier.",
+      "profile_title": "Ihr Profil",
+      "profile_body": "Ihre Abzeichen, Ihre Stories und eine Checkliste „Erste Schritte“ finden Sie in Ihrem Profil.",
+      "menu_title": "Studio und Stories",
+      "menu_body": "Das Daten-Studio und Ihre Stories finden Sie im Menü."
+    },
+    "story": {
+      "title_title": "Mit dem Ergebnis beginnen",
+      "title_body": "Ein guter Titel sagt, was die Zahlen zeigen, nicht nur, worum es in der Story geht.",
+      "data_title": "Live-Daten einfügen",
+      "data_body": "Fügen Sie ein Diagramm oder eine Tabelle aus Ihrem Daten-Studio oder aus Pocket ein. Die Verknüpfung mit den Daten bleibt bestehen.",
+      "write_title": "Rund um die Zahlen schreiben",
+      "write_body": "Tippen Sie {'@'}, um ein Unternehmen mit seinem Eintrag zu verlinken, damit Leser selbst nachprüfen können.",
+      "visibility_title": "Wer sie lesen kann",
+      "visibility_body": "Nur Sie, alle Angemeldeten oder alle. Die Story bleibt privat, bis Sie das ändern.",
+      "menu_title": "Wer sie lesen kann",
+      "menu_body": "Wer die Story lesen kann, und ihre weiteren Einstellungen finden Sie in diesem Menü.",
+      "review_title": "Erst prüfen, dann veröffentlichen",
+      "review_body": "„Speichern“ sichert einen Entwurf. „Review“ zeigt Ihre Änderungen, bevor sie live gehen."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Materialisierte Behörde-Unternehmen-Handelsbeziehungen aus Aufträgen",

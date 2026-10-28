@@ -54,6 +54,75 @@
     "title": "Kont u settings",
     "your_activity": "L-attività tiegħek"
   },
+  "achievements": {
+    "badges": "Badges",
+    "getting_started": "Biex tibda",
+    "progress": "{done} minn {total} lesti",
+    "hide": "Aħbi",
+    "all_done": "Kollox lest. Issa taf issib triqtek f'Dargle.",
+    "show_me_around": "Urini madwar",
+    "unlocked": "Badge miksuba: {badge}",
+    "locked": "Għadha ma nkisbitx",
+    "empty": "Għad m'hemmx badges.",
+    "codes": {
+      "searched": {
+        "title": "L-ewwel tfittxija",
+        "desc": "Fittixt kumpanija, awtorità jew post.",
+        "task": "Fittex kumpanija, awtorità jew post"
+      },
+      "explored_map": {
+        "title": "Qarrej tal-mapep",
+        "desc": "Ftaħt l-Atlas.",
+        "task": "Iftaħ l-Atlas"
+      },
+      "asked_assistant": {
+        "title": "Moħħ kurjuż",
+        "desc": "Staqsejt mistoqsija lill-assistent.",
+        "task": "Staqsi mistoqsija lill-assistent"
+      },
+      "followed_tag": {
+        "title": "Wara suġġett",
+        "desc": "Segwejt suġġett fil-feed.",
+        "task": "Segwi suġġett"
+      },
+      "first_story": {
+        "title": "Rakkontatur",
+        "desc": "Bdejt storja bid-data.",
+        "task": "Ibda storja bid-data"
+      },
+      "studio_query": {
+        "title": "Bennej tal-queries",
+        "desc": "Bnejt query fid-Data Studio.",
+        "task": "Ibni query fid-Data Studio"
+      },
+      "first_post": {
+        "title": "Fid-diskussjoni",
+        "desc": "Ippostjajt f'diskussjoni.",
+        "task": "Ingħaqad f'diskussjoni"
+      },
+      "published_story": {
+        "title": "Ippubblikat",
+        "desc": "Ippubblikajt storja bid-data.",
+        "task": "Ippubblika storja"
+      },
+      "studio_chart": {
+        "title": "Ħallieq taċ-ċarts",
+        "desc": "Għamilt ċart fid-Data Studio."
+      },
+      "briefing_watch": {
+        "title": "Għassa",
+        "desc": "Bdejt issegwi taqsira."
+      },
+      "profile_complete": {
+        "title": "Introduzzjoni",
+        "desc": "Ktibt sommarju tal-profil."
+      },
+      "flower_received": {
+        "title": "Bil-fjuri",
+        "desc": "Qarrej ta fjura lil waħda mill-istejjer tiegħek."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Qed jitgħabba l-attività...",
     "no_activity_yet": "L-ebda attività s'issa. Ibda billi tesplora l-graf jew toħloq storja tad-data.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Id-data pubblika li jfittex f'ismek.",
     "privacy_item_article": "L-artiklu li qed teditja, waqt li tkun qed teditjah.",
     "privacy_body_1": "Ma jistax jara l-abbozzi privati ta' ħaddieħor, u jiġu offruti lilu biss l-għodod li jagħmlu sens fejn tinsab int — ma jistax jissuġġerixxi tibdiliet meta ma jkun miftuħ l-ebda artiklu.",
-    "privacy_body_2": "Iċ-ċavetta tal-fornitur tiegħek tinħażen kriptata u qatt ma terġa' tintwera wara li tissejvjaha. It-tokens għal klijenti esterni jinħażnu biss bħala hash, għalhekk ma jistgħux jinkisbu mid-database tagħna — u għalhekk token ġdid jintwera eżattament darba."
+    "privacy_body_2": "Iċ-ċavetta tal-fornitur tiegħek tinħażen kriptata u qatt ma terġa' tintwera wara li tissejvjaha. It-tokens għal klijenti esterni jinħażnu biss bħala hash, għalhekk ma jistgħux jinkisbu mid-database tagħna — u għalhekk token ġdid jintwera eżattament darba.",
+    "tours_title": "Tours iggwidati",
+    "tours_body": "Dawriet qosra mas-sit, il-kont tiegħek u l-editur tal-istejjer. Kull wieħed jidher darba; erġa' arahom meta trid."
   },
   "history": {
     "by_assistant": "assistent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} ikkummenta fid-diskussjoni tiegħek “{title}”",
       "joined_discussion": "{name} ikkummenta f’“{title}”, fejn ħadt sehem",
       "following": "{name} ikkummenta f’“{title}”, li qed issegwi",
-      "story_discussion": "{name} beda diskussjoni dwar l-istorja tiegħek “{story}”: “{title}”"
+      "story_discussion": "{name} beda diskussjoni dwar l-istorja tiegħek “{story}”: “{title}”",
+      "achievement": "Ksibt badge: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Traduzzjoni awtomatika. Titlu oriġinali: {original}",
     "name_hint": "Traduzzjoni awtomatika. Isem oriġinali: {original}",
     "original_title": "Titlu oriġinali"
+  },
+  "tours": {
+    "next": "Li jmiss",
+    "prev": "Lura",
+    "done": "Lest",
+    "skip": "Aqbeż it-tour",
+    "progress": "{current} minn {total}",
+    "chip": "L-ewwel darba hawn? Agħmel it-tour ta' 20 sekonda",
+    "chip_dismiss": "Le, grazzi",
+    "replay": "Erġa' ara t-tours",
+    "replayed": "It-tours jerġgħu jidhru hekk kif tasal f'kull parti ta' Dargle.",
+    "welcome": {
+      "intro_title": "Merħba f'Dargle",
+      "intro_body": "Data pubblika dwar kif titmexxa l-Ewropa — kuntratti, kumpaniji, finanzjament, lobbying, liġijiet — f'post wieħed, biex tkun tista' tivverifika kull dikjarazzjoni mal-figuri. Hawn ħarsa ta' 20 sekonda.",
+      "search_title": "Fittex kollox",
+      "search_body": "Kumpaniji, awtoritajiet pubbliċi, kuntratti, reġjuni. Meta xi ħadd jagħmel dikjarazzjoni, ibda minn hawn.",
+      "feed_title": "Stejjer u taqsiriet",
+      "feed_body": "Stejjer bid-data mill-komunità u taqsiriet ibbażati fuq rekords pubbliċi ġodda, kull waħda bil-figuri ta' warajha.",
+      "atlas_title": "L-Atlas",
+      "atlas_body": "L-Ewropa reġjun b'reġjun fuq mappa waħda: infiq, finanzjament u aktar.",
+      "assistant_title": "Staqsi lill-assistent",
+      "assistant_body": "Iwieġeb mid-data ta' Dargle u jorbot kull figura mas-sors tagħha, biex tkun tista' tivverifikaha int stess.",
+      "join_title": "Ingħaqad magħna",
+      "join_body": "B'kont b'xejn tista' tikteb stejjer bid-data, tieħu sehem fid-diskussjonijiet, issegwi suġġetti u tirċievi taqsiriet.",
+      "menu_title": "Kull ħaġa oħra",
+      "menu_body": "L-Atlas, il-pajjiżi, id-dashboards u d-dħul huma kollha fil-menu."
+    },
+    "account": {
+      "intro_title": "Dħalt",
+      "intro_body": "Hawn x'iżid il-kont tiegħek. Jieħu 20 sekonda.",
+      "studio_title": "Data Studio",
+      "studio_body": "Fittex fid-data int stess, ibni ċarts u mapep, u żommhom fi proġetti.",
+      "stories_title": "L-istejjer tiegħek bid-data",
+      "stories_body": "Ikteb storja madwar ċarts u tabelli ħajjin. Tibqa' privata sakemm tippubblikaha.",
+      "bell_title": "Notifiki",
+      "bell_body": "Ir-risposti, diskussjonijiet ġodda fuq l-istejjer tiegħek u l-badges li tikseb jaslu hawn.",
+      "profile_title": "Il-profil tiegħek",
+      "profile_body": "Il-badges tiegħek, l-istejjer tiegħek u lista ta' kontroll Biex tibda jinsabu fil-profil tiegħek.",
+      "menu_title": "Studio u stejjer",
+      "menu_body": "Id-Data Studio u l-istejjer tiegħek jinsabu fil-menu."
+    },
+    "story": {
+      "title_title": "Ibda bis-sejba",
+      "title_body": "Titlu tajjeb jgħid x'juru l-figuri, mhux biss dwar xiex inhi l-istorja.",
+      "data_title": "Żid data ħajja",
+      "data_body": "Daħħal ċart jew tabella mid-Data Studio tiegħek jew minn Pocket. Tibqa' marbuta mad-data.",
+      "write_title": "Ikteb madwar il-figuri",
+      "write_body": "Ittajpja {'@'} biex torbot kumpanija mar-rekord tagħha, ħalli l-qarrejja jkunu jistgħu jivverifikaw huma stess.",
+      "visibility_title": "Min jista' jaqraha",
+      "visibility_body": "Int biss, kull min hu dieħel, jew kulħadd. L-istorja tibqa' privata sakemm tibdel dan.",
+      "menu_title": "Min jista' jaqraha",
+      "menu_body": "Il-viżibbiltà tal-istorja u s-settings l-oħra tagħha jinsabu f'dan il-menu.",
+      "review_title": "Irrevedi, imbagħad ippubblika",
+      "review_body": "Salva żżomm abbozz. Ir-reviżjoni turik il-bidliet tiegħek qabel ma jiġu ppubblikati."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Relazzjonijiet kummerċjali awtorità-kumpanija materjalizzati minn kuntratti",

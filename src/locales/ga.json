@@ -54,6 +54,75 @@
     "title": "Cuntas & socruithe",
     "your_activity": "Do ghníomhaíocht"
   },
+  "achievements": {
+    "badges": "Suaitheantais",
+    "getting_started": "Tús a chur leis",
+    "progress": "{done} as {total} déanta",
+    "hide": "Folaigh",
+    "all_done": "Gach rud déanta. Tá eolas na slí agat ar Dargle anois.",
+    "show_me_around": "Taispeáin timpeall mé",
+    "unlocked": "Suaitheantas tuillte: {badge}",
+    "locked": "Gan tuilleamh fós",
+    "empty": "Gan suaitheantais fós.",
+    "codes": {
+      "searched": {
+        "title": "An chéad chuardach",
+        "desc": "Chuardaigh tú comhlacht, údarás nó áit.",
+        "task": "Cuardaigh comhlacht, údarás nó áit"
+      },
+      "explored_map": {
+        "title": "Léitheoir léarscáileanna",
+        "desc": "D'oscail tú an tAtlas.",
+        "task": "Oscail an tAtlas"
+      },
+      "asked_assistant": {
+        "title": "Intinn fhiosrach",
+        "desc": "Chuir tú ceist ar an gcúntóir.",
+        "task": "Cuir ceist ar an gcúntóir"
+      },
+      "followed_tag": {
+        "title": "Ar lorg ábhair",
+        "desc": "Lean tú ábhar san fhotha.",
+        "task": "Lean ábhar"
+      },
+      "first_story": {
+        "title": "Scéalaí",
+        "desc": "Thosaigh tú scéal sonraí.",
+        "task": "Tosaigh scéal sonraí"
+      },
+      "studio_query": {
+        "title": "Máistir iarratas",
+        "desc": "Thóg tú iarratas sa Stiúideo Sonraí.",
+        "task": "Tóg iarratas sa Stiúideo Sonraí"
+      },
+      "first_post": {
+        "title": "Sa phlé",
+        "desc": "Phostáil tú i bplé.",
+        "task": "Glac páirt i bplé"
+      },
+      "published_story": {
+        "title": "Foilsithe",
+        "desc": "D'fhoilsigh tú scéal sonraí.",
+        "task": "Foilsigh scéal"
+      },
+      "studio_chart": {
+        "title": "Déantóir cairteacha",
+        "desc": "Rinne tú cairt sa Stiúideo Sonraí."
+      },
+      "briefing_watch": {
+        "title": "Ar faire",
+        "desc": "Thosaigh tú ag faire ar fhaisnéisiú."
+      },
+      "profile_complete": {
+        "title": "Curtha in aithne",
+        "desc": "Scríobh tú achoimre próifíle."
+      },
+      "flower_received": {
+        "title": "Faoi bhláth",
+        "desc": "Thug léitheoir bláth do cheann de do scéalta."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Gníomhaíocht á luchtú...",
     "no_activity_yet": "Níl aon ghníomhaíocht go fóill. Tosaigh trí thaiscéaladh an ghraif nó scéal sonraí a chruthú.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Na sonraí poiblí a chuardaíonn sé thar do cheann.",
     "privacy_item_article": "An t-alt atá á chur in eagar agat, fad is atá tú á chur in eagar.",
     "privacy_body_1": "Ní féidir leis dréachtaí príobháideacha daoine eile a fheiceáil, agus ní thairgtear dó ach na huirlisí a bhfuil ciall leo san áit ina bhfuil tú — ní féidir leis athruithe a mholadh nuair nach bhfuil aon alt oscailte.",
-    "privacy_body_2": "Stóráiltear d'eochair soláthraí criptithe agus ní thaispeántar arís í tar éis duit í a shábháil. Ní stóráiltear comharthaí do chliaint sheachtracha ach mar hais, mar sin ní féidir iad a aisghabháil ónár mbunachar sonraí — sin an fáth a dtaispeántar ceann nua díreach uair amháin."
+    "privacy_body_2": "Stóráiltear d'eochair soláthraí criptithe agus ní thaispeántar arís í tar éis duit í a shábháil. Ní stóráiltear comharthaí do chliaint sheachtracha ach mar hais, mar sin ní féidir iad a aisghabháil ónár mbunachar sonraí — sin an fáth a dtaispeántar ceann nua díreach uair amháin.",
+    "tours_title": "Turais threoraithe",
+    "tours_body": "Turais ghearra tríd an suíomh, do chuntas agus eagarthóir na scéalta. Taispeántar gach ceann uair amháin; féach arís orthu aon uair is mian leat."
   },
   "history": {
     "by_assistant": "cúntóir",
@@ -1610,7 +1681,8 @@
       "your_discussion": "Rinne {name} trácht ar do phlé “{title}”",
       "joined_discussion": "Rinne {name} trácht in “{title}”, áit ar ghlac tú páirt",
       "following": "Rinne {name} trácht in “{title}”, atá á leanúint agat",
-      "story_discussion": "Chuir {name} tús le plé faoi do scéal “{story}”: “{title}”"
+      "story_discussion": "Chuir {name} tús le plé faoi do scéal “{story}”: “{title}”",
+      "achievement": "Thuill tú suaitheantas: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Aistriúchán meaisín. Bunteideal: {original}",
     "name_hint": "Aistriúchán meaisín. Bunainm: {original}",
     "original_title": "Bunteideal"
+  },
+  "tours": {
+    "next": "Ar aghaidh",
+    "prev": "Siar",
+    "done": "Críochnaithe",
+    "skip": "Scipeáil an turas",
+    "progress": "{current} as {total}",
+    "chip": "Nua anseo? Glac an turas 20 soicind",
+    "chip_dismiss": "Ní raibh maith agat",
+    "replay": "Taispeáin na turais arís",
+    "replayed": "Taispeánfar na turais arís de réir mar a shroicheann tú gach cuid de Dargle.",
+    "welcome": {
+      "intro_title": "Fáilte go Dargle",
+      "intro_body": "Sonraí poiblí faoin gcaoi a rialaítear an Eoraip — conarthaí, comhlachtaí, maoiniú, stocaireacht, dlíthe — in aon áit amháin, ionas gur féidir leat éileamh a sheiceáil i gcoinne na bhfigiúirí. Seo sracfhéachaint 20 soicind.",
+      "search_title": "Cuardaigh aon rud",
+      "search_body": "Comhlachtaí, údaráis phoiblí, conarthaí, réigiúin. Nuair a dhéanann duine éileamh, tosaigh anseo.",
+      "feed_title": "Scéalta agus faisnéisithe",
+      "feed_body": "Scéalta sonraí ón bpobal agus faisnéisithe bunaithe ar thaifid phoiblí nua, gach ceann acu leis na figiúirí atá taobh thiar de.",
+      "atlas_title": "An tAtlas",
+      "atlas_body": "An Eoraip réigiún ar réigiún ar léarscáil amháin: caiteachas, maoiniú agus tuilleadh.",
+      "assistant_title": "Cuir ceist ar an gcúntóir",
+      "assistant_body": "Freagraíonn sé ó shonraí Dargle agus nascann sé gach figiúr lena fhoinse, ionas gur féidir leat é a sheiceáil tú féin.",
+      "join_title": "Bí páirteach",
+      "join_body": "Le cuntas saor in aisce is féidir leat scéalta sonraí a scríobh, páirt a ghlacadh i bplé, ábhair a leanúint agus faisnéisithe a fháil.",
+      "menu_title": "Gach rud eile",
+      "menu_body": "Tá an tAtlas, na tíortha, na deaiseanna agus síniú isteach ar fad sa roghchlár."
+    },
+    "account": {
+      "intro_title": "Tá tú istigh",
+      "intro_body": "Seo a gcuireann do chuntas leis. Tógann sé 20 soicind.",
+      "studio_title": "Stiúideo Sonraí",
+      "studio_body": "Ceistigh na sonraí tú féin, tóg cairteacha agus léarscáileanna, agus coinnigh i dtionscadail iad.",
+      "stories_title": "Do scéalta sonraí",
+      "stories_body": "Scríobh scéal timpeall ar chairteacha agus táblaí beo. Fanann sé príobháideach go dtí go bhfoilsíonn tú é.",
+      "bell_title": "Fógraí",
+      "bell_body": "Tagann freagraí, plé nua ar do scéalta agus na suaitheantais a thuilleann tú anseo.",
+      "profile_title": "Do phróifíl",
+      "profile_body": "Tá do shuaitheantais, do scéalta agus seicliosta Tús a chur leis ar do phróifíl.",
+      "menu_title": "Stiúideo agus scéalta",
+      "menu_body": "Tá an Stiúideo Sonraí agus do scéalta sa roghchlár."
+    },
+    "story": {
+      "title_title": "Cuir an toradh chun tosaigh",
+      "title_body": "Insíonn teideal maith cad a léiríonn na figiúirí, ní hamháin cad faoi a bhfuil an scéal.",
+      "data_title": "Cuir sonraí beo leis",
+      "data_body": "Ionsáigh cairt nó tábla ó do Stiúideo Sonraí nó ó Pocket. Fanann sé nasctha leis na sonraí.",
+      "write_title": "Scríobh timpeall ar na figiúirí",
+      "write_body": "Clóscríobh {'@'} chun comhlacht a nascadh lena thaifead, ionas gur féidir le léitheoirí é a sheiceáil iad féin.",
+      "visibility_title": "Cé atá in ann é a léamh",
+      "visibility_body": "Tusa amháin, aon duine atá sínithe isteach, nó gach duine. Fanann an scéal príobháideach go dtí go n-athraíonn tú é seo.",
+      "menu_title": "Cé atá in ann é a léamh",
+      "menu_body": "Tá infheictheacht an scéil agus a shocruithe eile sa roghchlár seo.",
+      "review_title": "Athbhreithnigh, ansin foilsigh",
+      "review_body": "Coinníonn Sábháil dréacht. Taispeánann an t-athbhreithniú d'athruithe sula bhfoilsítear iad."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Caidrimh thrádála údarás-comhlachtaí ábharaithe ó chonarthaí",

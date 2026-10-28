@@ -34,6 +34,7 @@ import {
   NULL_COLOR,
 } from '../widgets/atlas/colorScale.js'
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
+import { noteMilestone } from '../composables/useOnboarding.js'
 
 const { palette: atlasPalette } = useAtlasPalette()
 
@@ -712,6 +713,7 @@ function _createMap() {
 
 onMounted(async () => {
   document.title = 'Atlas — Map European statistics on Dargle'
+  noteMilestone('explored_map')
   _readUrl()
 
   try {

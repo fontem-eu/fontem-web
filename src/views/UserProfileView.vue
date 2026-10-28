@@ -7,6 +7,8 @@ import { fetchClientRegion } from '../api/geo.js'
 import { fetchNutsRegions } from '../api/nuts.js'
 import UserAvatar from '../components/UserAvatar.vue'
 import NutsRegionPicker from '../components/NutsRegionPicker.vue'
+import GettingStartedCard from '../components/GettingStartedCard.vue'
+import AchievementBadges from '../components/AchievementBadges.vue'
 
 const route = useRoute()
 const profile = ref(null)
@@ -386,6 +388,8 @@ async function saveReposition() {
 
       <!-- Right: articles + activity -->
       <main class="profile-main">
+        <GettingStartedCard v-if="isSelf" place="profile" />
+        <AchievementBadges :user-id="profile.id" :is-self="isSelf" />
         <section class="profile-section">
           <h2 class="profile-h2">{{ $t('user_profile.articles') }}</h2>
           <ul v-if="profile.articles.length" class="profile-articles" data-testid="profile-articles">

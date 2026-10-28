@@ -54,6 +54,75 @@
     "title": "Conta e definições",
     "your_activity": "A sua atividade"
   },
+  "achievements": {
+    "badges": "Distintivos",
+    "getting_started": "Primeiros passos",
+    "progress": "{done} de {total} concluídos",
+    "hide": "Ocultar",
+    "all_done": "Tudo feito. Já conhece bem o Dargle.",
+    "show_me_around": "Fazer a visita guiada",
+    "unlocked": "Distintivo ganho: {badge}",
+    "locked": "Ainda por ganhar",
+    "empty": "Ainda não há distintivos.",
+    "codes": {
+      "searched": {
+        "title": "Primeira pesquisa",
+        "desc": "Pesquisou uma empresa, uma entidade ou um local.",
+        "task": "Pesquisar uma empresa, uma entidade ou um local"
+      },
+      "explored_map": {
+        "title": "Mapa na mão",
+        "desc": "Abriu o Atlas.",
+        "task": "Abrir o Atlas"
+      },
+      "asked_assistant": {
+        "title": "Mente curiosa",
+        "desc": "Fez uma pergunta ao assistente.",
+        "task": "Fazer uma pergunta ao assistente"
+      },
+      "followed_tag": {
+        "title": "A seguir um tema",
+        "desc": "Seguiu um tema no feed.",
+        "task": "Seguir um tema"
+      },
+      "first_story": {
+        "title": "Era uma vez",
+        "desc": "Começou uma história com dados.",
+        "task": "Começar uma história com dados"
+      },
+      "studio_query": {
+        "title": "Ás das consultas",
+        "desc": "Criou uma consulta no Data Studio.",
+        "task": "Criar uma consulta no Data Studio"
+      },
+      "first_post": {
+        "title": "Na conversa",
+        "desc": "Publicou numa discussão.",
+        "task": "Participar numa discussão"
+      },
+      "published_story": {
+        "title": "Publicado",
+        "desc": "Publicou uma história com dados.",
+        "task": "Publicar uma história"
+      },
+      "studio_chart": {
+        "title": "Ás dos gráficos",
+        "desc": "Criou um gráfico no Data Studio."
+      },
+      "briefing_watch": {
+        "title": "De vigia",
+        "desc": "Começou a seguir um boletim."
+      },
+      "profile_complete": {
+        "title": "Apresentações feitas",
+        "desc": "Escreveu um resumo do seu perfil."
+      },
+      "flower_received": {
+        "title": "Em flor",
+        "desc": "Alguém deu uma flor a uma das suas histórias."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "A carregar atividade...",
     "no_activity_yet": "Ainda sem atividade. Começa a explorar o grafo ou a criar uma história com dados.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Os dados públicos que consulta em seu nome.",
     "privacy_item_article": "O artigo que está a editar, enquanto o edita.",
     "privacy_body_1": "Não consegue ver rascunhos privados de outras pessoas, e só lhe são oferecidas as ferramentas que fazem sentido onde está — não pode propor edições quando não há nenhum artigo aberto.",
-    "privacy_body_2": "A sua chave do fornecedor é guardada cifrada e nunca mais é mostrada depois de a gravar. Os tokens para clientes externos são guardados apenas como hash, pelo que não podem ser recuperados da nossa base de dados — é por isso que um token novo é mostrado exatamente uma vez."
+    "privacy_body_2": "A sua chave do fornecedor é guardada cifrada e nunca mais é mostrada depois de a gravar. Os tokens para clientes externos são guardados apenas como hash, pelo que não podem ser recuperados da nossa base de dados — é por isso que um token novo é mostrado exatamente uma vez.",
+    "tours_title": "Visitas guiadas",
+    "tours_body": "Visitas curtas ao site, à sua conta e ao editor de histórias. Cada uma aparece uma vez; pode repeti-las quando quiser."
   },
   "history": {
     "by_assistant": "assistente",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} comentou na sua discussão «{title}»",
       "joined_discussion": "{name} comentou em «{title}», onde participou",
       "following": "{name} comentou em «{title}», que segue",
-      "story_discussion": "{name} iniciou uma discussão na sua história «{story}»: «{title}»"
+      "story_discussion": "{name} iniciou uma discussão na sua história «{story}»: «{title}»",
+      "achievement": "Ganhou um distintivo: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Tradução automática. Título original: {original}",
     "name_hint": "Tradução automática. Nome original: {original}",
     "original_title": "Título original"
+  },
+  "tours": {
+    "next": "Seguinte",
+    "prev": "Voltar",
+    "done": "Concluído",
+    "skip": "Saltar a visita",
+    "progress": "{current} de {total}",
+    "chip": "Primeira vez aqui? Faça a visita guiada de 20 segundos",
+    "chip_dismiss": "Agora não",
+    "replay": "Repetir as visitas guiadas",
+    "replayed": "As visitas guiadas voltam a aparecer à medida que chega a cada parte do Dargle.",
+    "welcome": {
+      "intro_title": "Boas-vindas ao Dargle",
+      "intro_body": "Dados públicos sobre a forma como a Europa é governada — contratos, empresas, financiamento, lóbi, leis — num só lugar, para poder confrontar uma afirmação com os números. Aqui fica uma volta de 20 segundos.",
+      "search_title": "Pesquise tudo",
+      "search_body": "Empresas, entidades públicas, contratos, regiões. Quando alguém fizer uma afirmação, comece aqui.",
+      "feed_title": "Histórias e boletins",
+      "feed_body": "Histórias com dados da comunidade e boletins feitos a partir de novos registos públicos, cada um com os números que o sustentam.",
+      "atlas_title": "O Atlas",
+      "atlas_body": "A Europa, região a região, num só mapa: despesa, financiamento e muito mais.",
+      "assistant_title": "Pergunte ao assistente",
+      "assistant_body": "Responde com os dados do Dargle e liga cada número à sua fonte, para que possa confirmá-lo por si.",
+      "join_title": "Participe",
+      "join_body": "Uma conta gratuita permite escrever histórias com dados, participar em discussões, seguir temas e receber boletins.",
+      "menu_title": "Tudo o resto",
+      "menu_body": "O Atlas, os países, os dashboards e o início de sessão estão todos no menu."
+    },
+    "account": {
+      "intro_title": "Já está dentro",
+      "intro_body": "Eis o que a sua conta acrescenta. Leva 20 segundos.",
+      "studio_title": "Data Studio",
+      "studio_body": "Consulte os dados por si, crie gráficos e mapas e guarde-os em projetos.",
+      "stories_title": "As suas histórias com dados",
+      "stories_body": "Escreva uma história em torno de gráficos e tabelas em direto. Fica privada até a publicar.",
+      "bell_title": "Notificações",
+      "bell_body": "As respostas, as novas discussões sobre as suas histórias e os distintivos que ganhar chegam aqui.",
+      "profile_title": "O seu perfil",
+      "profile_body": "Os seus distintivos, as suas histórias e uma lista «Primeiros passos» estão no seu perfil.",
+      "menu_title": "Studio e histórias",
+      "menu_body": "O Data Studio e as suas histórias estão no menu."
+    },
+    "story": {
+      "title_title": "Comece pela conclusão",
+      "title_body": "Um bom título diz o que os números mostram, não apenas qual é o tema da história.",
+      "data_title": "Acrescente dados em direto",
+      "data_body": "Insira um gráfico ou uma tabela do seu Data Studio ou do Pocket. Fica ligado aos dados.",
+      "write_title": "Escreva à volta dos números",
+      "write_body": "Escreva {'@'} para ligar uma empresa ao respetivo registo, para que os leitores possam confirmar por si.",
+      "visibility_title": "Quem pode ler",
+      "visibility_body": "Só para si, para quem tiver sessão iniciada ou para toda a gente. A história fica privada até alterar esta opção.",
+      "menu_title": "Quem pode ler",
+      "menu_body": "A visibilidade da história e as restantes definições estão neste menu.",
+      "review_title": "Reveja e depois publique",
+      "review_body": "«Guardar» mantém um rascunho. «Rever» mostra as suas alterações antes de ficarem públicas."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Relações comerciais autoridade-empresa materializadas a partir dos contratos",

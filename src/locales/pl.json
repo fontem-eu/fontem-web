@@ -54,6 +54,75 @@
     "title": "Konto i ustawienia",
     "your_activity": "Twoja aktywność"
   },
+  "achievements": {
+    "badges": "Odznaki",
+    "getting_started": "Pierwsze kroki",
+    "progress": "{done} z {total} gotowe",
+    "hide": "Ukryj",
+    "all_done": "Wszystko gotowe. Znasz już Dargle.",
+    "show_me_around": "Oprowadź mnie",
+    "unlocked": "Zdobyta odznaka: {badge}",
+    "locked": "Jeszcze nie zdobyta",
+    "empty": "Brak odznak.",
+    "codes": {
+      "searched": {
+        "title": "Pierwsze wyszukiwanie",
+        "desc": "Wyszukano firmę, instytucję lub miejsce.",
+        "task": "Wyszukaj firmę, instytucję lub miejsce"
+      },
+      "explored_map": {
+        "title": "Mapa w dłoń",
+        "desc": "Otwarto Atlas.",
+        "task": "Otwórz Atlas"
+      },
+      "asked_assistant": {
+        "title": "Ciekawość świata",
+        "desc": "Zadano asystentowi pytanie.",
+        "task": "Zadaj asystentowi pytanie"
+      },
+      "followed_tag": {
+        "title": "Na tropie tematu",
+        "desc": "Zaobserwowano temat w strumieniu.",
+        "task": "Obserwuj temat"
+      },
+      "first_story": {
+        "title": "Pierwsza opowieść",
+        "desc": "Rozpoczęto historię danych.",
+        "task": "Rozpocznij historię danych"
+      },
+      "studio_query": {
+        "title": "As zapytań",
+        "desc": "Utworzono zapytanie w Studiu danych.",
+        "task": "Utwórz zapytanie w Studiu danych"
+      },
+      "first_post": {
+        "title": "W dyskusji",
+        "desc": "Dodano wpis w dyskusji.",
+        "task": "Dołącz do dyskusji"
+      },
+      "published_story": {
+        "title": "Opublikowano",
+        "desc": "Opublikowano historię danych.",
+        "task": "Opublikuj historię"
+      },
+      "studio_chart": {
+        "title": "As wykresów",
+        "desc": "Utworzono wykres w Studiu danych."
+      },
+      "briefing_watch": {
+        "title": "Na posterunku",
+        "desc": "Zaobserwowano biuletyn."
+      },
+      "profile_complete": {
+        "title": "Autoprezentacja",
+        "desc": "Napisano podsumowanie profilu."
+      },
+      "flower_received": {
+        "title": "Z kwiatkiem",
+        "desc": "Ktoś podarował kwiatek jednej z twoich historii."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Wczytywanie aktywności...",
     "no_activity_yet": "Brak aktywności. Zacznij od eksploracji grafu lub utworzenia historii danych.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Dane publiczne, które wyszukuje w Twoim imieniu.",
     "privacy_item_article": "Artykuł, który edytujesz, w trakcie jego edycji.",
     "privacy_body_1": "Nie widzi prywatnych szkiców innych osób i otrzymuje wyłącznie narzędzia sensowne w miejscu, w którym jesteś — nie może proponować zmian, gdy żaden artykuł nie jest otwarty.",
-    "privacy_body_2": "Twój klucz dostawcy przechowujemy zaszyfrowany i po zapisaniu nigdy nie jest ponownie pokazywany. Tokeny klientów zewnętrznych przechowujemy wyłącznie jako skrót, więc nie da się ich odtworzyć z naszej bazy — dlatego nowy token pokazywany jest dokładnie raz."
+    "privacy_body_2": "Twój klucz dostawcy przechowujemy zaszyfrowany i po zapisaniu nigdy nie jest ponownie pokazywany. Tokeny klientów zewnętrznych przechowujemy wyłącznie jako skrót, więc nie da się ich odtworzyć z naszej bazy — dlatego nowy token pokazywany jest dokładnie raz.",
+    "tours_title": "Przewodniki",
+    "tours_body": "Krótkie przewodniki po serwisie, twoim koncie i edytorze historii. Każdy pojawia się raz; możesz je obejrzeć ponownie w dowolnej chwili."
   },
   "history": {
     "by_assistant": "asystent",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} komentuje Twoją dyskusję „{title}”",
       "joined_discussion": "{name} komentuje „{title}”, gdzie zabierałeś głos",
       "following": "{name} komentuje „{title}”, którą obserwujesz",
-      "story_discussion": "{name} rozpoczyna dyskusję o Twojej historii „{story}”: „{title}”"
+      "story_discussion": "{name} rozpoczyna dyskusję o Twojej historii „{story}”: „{title}”",
+      "achievement": "Masz nową odznakę: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Tłumaczenie maszynowe. Oryginalny tytuł: {original}",
     "name_hint": "Tłumaczenie maszynowe. Oryginalna nazwa: {original}",
     "original_title": "Oryginalny tytuł"
+  },
+  "tours": {
+    "next": "Dalej",
+    "prev": "Wstecz",
+    "done": "Gotowe",
+    "skip": "Pomiń przewodnik",
+    "progress": "{current} z {total}",
+    "chip": "Pierwszy raz tutaj? Obejrzyj 20-sekundowy przewodnik",
+    "chip_dismiss": "Nie, dziękuję",
+    "replay": "Pokaż przewodniki ponownie",
+    "replayed": "Przewodniki pojawią się znowu, gdy dotrzesz do kolejnych części Dargle.",
+    "welcome": {
+      "intro_title": "Witaj w Dargle",
+      "intro_body": "Publiczne dane o tym, jak rządzona jest Europa — zamówienia, firmy, finansowanie, lobbing, prawo — w jednym miejscu, by każde twierdzenie dało się zestawić z liczbami. Oto 20-sekundowy przegląd.",
+      "search_title": "Szukaj czegokolwiek",
+      "search_body": "Firmy, instytucje publiczne, zamówienia, regiony. Gdy ktoś coś twierdzi, zacznij tutaj.",
+      "feed_title": "Historie i biuletyny",
+      "feed_body": "Historie danych od społeczności i biuletyny oparte na nowych rejestrach publicznych, każde z liczbami, które za nimi stoją.",
+      "atlas_title": "Atlas",
+      "atlas_body": "Europa region po regionie na jednej mapie: wydatki, finansowanie i nie tylko.",
+      "assistant_title": "Zapytaj asystenta",
+      "assistant_body": "Odpowiada na podstawie danych Dargle i przy każdej liczbie podaje link do źródła, więc możesz to sprawdzić samodzielnie.",
+      "join_title": "Dołącz",
+      "join_body": "Darmowe konto pozwala pisać historie danych, brać udział w dyskusjach, obserwować tematy i otrzymywać biuletyny.",
+      "menu_title": "Cała reszta",
+      "menu_body": "Atlas, kraje, dashboardy i logowanie znajdziesz w menu."
+    },
+    "account": {
+      "intro_title": "Jesteś w środku",
+      "intro_body": "Oto, co daje ci konto. To zajmie 20 sekund.",
+      "studio_title": "Studio danych",
+      "studio_body": "Samodzielnie odpytuj dane, twórz wykresy i mapy i przechowuj je w projektach.",
+      "stories_title": "Twoje historie danych",
+      "stories_body": "Napisz historię wokół wykresów i tabel z aktualnymi danymi. Pozostanie prywatna, dopóki jej nie opublikujesz.",
+      "bell_title": "Powiadomienia",
+      "bell_body": "Tutaj trafiają odpowiedzi, nowe dyskusje o twoich historiach i zdobyte odznaki.",
+      "profile_title": "Twój profil",
+      "profile_body": "Twoje odznaki, historie i lista „Pierwsze kroki” są w twoim profilu.",
+      "menu_title": "Studio i historie",
+      "menu_body": "Studio danych i twoje historie znajdziesz w menu."
+    },
+    "story": {
+      "title_title": "Zacznij od wniosku",
+      "title_body": "Dobry tytuł mówi, co pokazują liczby, a nie tylko, o czym jest historia.",
+      "data_title": "Dodaj aktualne dane",
+      "data_body": "Wstaw wykres lub tabelę ze Studia danych albo z Pocket. Pozostaną powiązane z danymi.",
+      "write_title": "Pisz wokół liczb",
+      "write_body": "Wpisz {'@'}, aby połączyć firmę z jej kartą, a czytelnicy będą mogli sami to sprawdzić.",
+      "visibility_title": "Kto może czytać",
+      "visibility_body": "Tylko ty, każdy zalogowany albo wszyscy. Historia pozostaje prywatna, dopóki tego nie zmienisz.",
+      "menu_title": "Kto może czytać",
+      "menu_body": "Widoczność historii i jej pozostałe ustawienia znajdziesz w tym menu.",
+      "review_title": "Przejrzyj, potem opublikuj",
+      "review_body": "„Zapisz” zachowuje wersję roboczą. Przegląd pokazuje twoje zmiany, zanim zostaną opublikowane."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Zmaterializowane relacje handlowe instytucja-firma z umów",

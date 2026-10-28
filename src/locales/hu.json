@@ -54,6 +54,75 @@
     "title": "Fiók és beállítások",
     "your_activity": "Az Ön tevékenysége"
   },
+  "achievements": {
+    "badges": "Jelvények",
+    "getting_started": "Első lépések",
+    "progress": "{done} / {total} kész",
+    "hide": "Elrejtés",
+    "all_done": "Minden kész. Már kiismeri magát a Dargle-ben.",
+    "show_me_around": "Vezessen körbe",
+    "unlocked": "Megszerzett jelvény: {badge}",
+    "locked": "Még nincs megszerezve",
+    "empty": "Még nincsenek jelvények.",
+    "codes": {
+      "searched": {
+        "title": "Első keresés",
+        "desc": "Keresett egy céget, hatóságot vagy helyet.",
+        "task": "Keressen egy céget, hatóságot vagy helyet"
+      },
+      "explored_map": {
+        "title": "Térképolvasó",
+        "desc": "Megnyitotta az Atlaszt.",
+        "task": "Nyissa meg az Atlaszt"
+      },
+      "asked_assistant": {
+        "title": "Kíváncsi elme",
+        "desc": "Kérdést tett fel az asszisztensnek.",
+        "task": "Tegyen fel egy kérdést az asszisztensnek"
+      },
+      "followed_tag": {
+        "title": "Témakövető",
+        "desc": "Követni kezdett egy témát a hírfolyamban.",
+        "task": "Kövessen egy témát"
+      },
+      "first_story": {
+        "title": "Mesélő",
+        "desc": "Elkezdett egy adattörténetet.",
+        "task": "Kezdjen el egy adattörténetet"
+      },
+      "studio_query": {
+        "title": "Lekérdezésmester",
+        "desc": "Lekérdezést készített az Adatstúdióban.",
+        "task": "Készítsen lekérdezést az Adatstúdióban"
+      },
+      "first_post": {
+        "title": "A beszélgetés részese",
+        "desc": "Hozzászólt egy beszélgetéshez.",
+        "task": "Szóljon hozzá egy beszélgetéshez"
+      },
+      "published_story": {
+        "title": "Közzétéve",
+        "desc": "Közzétett egy adattörténetet.",
+        "task": "Tegyen közzé egy történetet"
+      },
+      "studio_chart": {
+        "title": "Diagrammester",
+        "desc": "Diagramot készített az Adatstúdióban."
+      },
+      "briefing_watch": {
+        "title": "Őrségben",
+        "desc": "Követni kezdett egy tájékoztatót."
+      },
+      "profile_complete": {
+        "title": "Bemutatkozott",
+        "desc": "Megírta a profilja rövid bemutatkozását."
+      },
+      "flower_received": {
+        "title": "Virágot kapott",
+        "desc": "Egy olvasó virágot adott az egyik történetének."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Tevékenység betöltése...",
     "no_activity_yet": "Még nincs tevékenység. Kezdd a gráf felfedezésével vagy egy adat-történet létrehozásával.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "A nyilvános adatokat, amelyeket az Ön nevében lekérdez.",
     "privacy_item_article": "A cikket, amelyet szerkeszt, a szerkesztés ideje alatt.",
     "privacy_body_1": "Nem látja mások privát piszkozatait, és csak azokat az eszközöket kapja meg, amelyeknek ott van értelmük, ahol Ön éppen jár — nem javasolhat szerkesztést, ha nincs nyitva cikk.",
-    "privacy_body_2": "A szolgáltatói kulcsát titkosítva tároljuk, és mentés után soha többé nem jelenítjük meg. A külső kliensek tokenjeit csak hash formájában tároljuk, így az adatbázisunkból nem állíthatók helyre — ezért jelenik meg egy új token pontosan egyszer."
+    "privacy_body_2": "A szolgáltatói kulcsát titkosítva tároljuk, és mentés után soha többé nem jelenítjük meg. A külső kliensek tokenjeit csak hash formájában tároljuk, így az adatbázisunkból nem állíthatók helyre — ezért jelenik meg egy új token pontosan egyszer.",
+    "tours_title": "Vezetett bemutatók",
+    "tours_body": "Rövid bemutatók az oldalról, a fiókjáról és a történetszerkesztőről. Mindegyik egyszer jelenik meg; bármikor újra megnézheti őket."
   },
   "history": {
     "by_assistant": "asszisztens",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} hozzászólt a vitájához: „{title}”",
       "joined_discussion": "{name} hozzászólt itt: „{title}”, ahol Ön is részt vett",
       "following": "{name} hozzászólt itt: „{title}”, amelyet követ",
-      "story_discussion": "{name} vitát indított a(z) „{story}” történetéről: „{title}”"
+      "story_discussion": "{name} vitát indított a(z) „{story}” történetéről: „{title}”",
+      "achievement": "Jelvényt szerzett: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Gépi fordítás. Eredeti cím: {original}",
     "name_hint": "Gépi fordítás. Eredeti név: {original}",
     "original_title": "Eredeti cím"
+  },
+  "tours": {
+    "next": "Tovább",
+    "prev": "Vissza",
+    "done": "Kész",
+    "skip": "Bemutató kihagyása",
+    "progress": "{current} / {total}",
+    "chip": "Új itt? Nézze meg a 20 másodperces bemutatót",
+    "chip_dismiss": "Köszönöm, nem",
+    "replay": "Bemutatók újbóli megtekintése",
+    "replayed": "A bemutatók újra megjelennek, amikor a Dargle egyes részeihez ér.",
+    "welcome": {
+      "intro_title": "Üdvözöljük a Dargle oldalán",
+      "intro_body": "Nyilvános adatok arról, hogyan irányítják Európát — szerződések, cégek, támogatások, lobbizás, jogszabályok — egy helyen, hogy bármely állítást összevethessen a számokkal. Íme egy 20 másodperces körbevezetés.",
+      "search_title": "Keressen bármit",
+      "search_body": "Cégek, közintézmények, szerződések, régiók. Ha valaki állít valamit, kezdje itt.",
+      "feed_title": "Történetek és tájékoztatók",
+      "feed_body": "A közösség adattörténetei és új nyilvános adatokból készült tájékoztatók, mindegyik mögött a számokkal.",
+      "atlas_title": "Az Atlasz",
+      "atlas_body": "Európa régióról régióra egy térképen: kiadások, támogatások és még sok más.",
+      "assistant_title": "Kérdezze az asszisztenst",
+      "assistant_body": "A Dargle adataiból válaszol, és minden számot a forrásához kapcsol, így Ön is ellenőrizheti.",
+      "join_title": "Csatlakozzon",
+      "join_body": "Ingyenes fiókkal adattörténeteket írhat, részt vehet beszélgetésekben, témákat követhet és tájékoztatókat kaphat.",
+      "menu_title": "Minden más",
+      "menu_body": "Az Atlasz, az országok, az irányítópultok és a bejelentkezés mind a menüben található."
+    },
+    "account": {
+      "intro_title": "Bent van",
+      "intro_body": "Íme, mit ad a fiókja. Mindössze 20 másodperc.",
+      "studio_title": "Adatstúdió",
+      "studio_body": "Kérdezze le saját maga az adatokat, készítsen diagramokat és térképeket, és tárolja őket projektekben.",
+      "stories_title": "Az Ön adattörténetei",
+      "stories_body": "Írjon történetet élő diagramok és táblázatok köré. Privát marad, amíg közzé nem teszi.",
+      "bell_title": "Értesítések",
+      "bell_body": "Ide érkeznek a válaszok, a történeteihez kapcsolódó új beszélgetések és a megszerzett jelvények.",
+      "profile_title": "Az Ön profilja",
+      "profile_body": "Jelvényei, történetei és egy Első lépések ellenőrzőlista a profilján találhatók.",
+      "menu_title": "Stúdió és történetek",
+      "menu_body": "Az Adatstúdió és a történetei a menüben vannak."
+    },
+    "story": {
+      "title_title": "Kezdje a megállapítással",
+      "title_body": "A jó cím azt mondja meg, mit mutatnak a számok, nem csak azt, miről szól a történet.",
+      "data_title": "Adjon hozzá élő adatokat",
+      "data_body": "Szúrjon be egy diagramot vagy táblázatot az Adatstúdióból vagy a Pocketből. Az adatokhoz kapcsolva marad.",
+      "write_title": "Írjon a számok köré",
+      "write_body": "Írja be a {'@'} jelet, hogy egy céget a saját adatlapjához kapcsoljon, így az olvasók maguk is ellenőrizhetik.",
+      "visibility_title": "Ki olvashatja",
+      "visibility_body": "Csak Ön, minden bejelentkezett felhasználó vagy bárki. A történet privát marad, amíg ezt meg nem változtatja.",
+      "menu_title": "Ki olvashatja",
+      "menu_body": "A történet láthatósága és többi beállítása ebben a menüben található.",
+      "review_title": "Előbb ellenőrzés, aztán közzététel",
+      "review_body": "A Mentés piszkozatot tárol. Az ellenőrzésnél látja a módosításait, mielőtt élesbe kerülnének."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Szerződésekből materializált hatóság-vállalat kereskedelmi kapcsolatok",

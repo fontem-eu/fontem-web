@@ -54,6 +54,75 @@
     "title": "Paskyra ir nustatymai",
     "your_activity": "Jūsų veikla"
   },
+  "achievements": {
+    "badges": "Ženkleliai",
+    "getting_started": "Pirmieji žingsniai",
+    "progress": "{done} iš {total} atlikta",
+    "hide": "Slėpti",
+    "all_done": "Viskas atlikta. Jau puikiai susigaudote „Dargle“.",
+    "show_me_around": "Aprodykite man",
+    "unlocked": "Pelnytas ženklelis: {badge}",
+    "locked": "Dar nepelnytas",
+    "empty": "Ženklelių dar nėra.",
+    "codes": {
+      "searched": {
+        "title": "Pirmoji paieška",
+        "desc": "Ieškojote įmonės, institucijos ar vietos.",
+        "task": "Ieškokite įmonės, institucijos ar vietos"
+      },
+      "explored_map": {
+        "title": "Su žemėlapiu rankoje",
+        "desc": "Atidarėte Atlasą.",
+        "task": "Atidarykite Atlasą"
+      },
+      "asked_assistant": {
+        "title": "Smalsus protas",
+        "desc": "Uždavėte klausimą asistentui.",
+        "task": "Užduokite klausimą asistentui"
+      },
+      "followed_tag": {
+        "title": "Temos pėdsakais",
+        "desc": "Pradėjote sekti temą sraute.",
+        "task": "Sekite temą"
+      },
+      "first_story": {
+        "title": "Pasakojimo pradžia",
+        "desc": "Pradėjote duomenų istoriją.",
+        "task": "Pradėkite duomenų istoriją"
+      },
+      "studio_query": {
+        "title": "Užklausų meistras",
+        "desc": "Sukūrėte užklausą Duomenų studijoje.",
+        "task": "Sukurkite užklausą Duomenų studijoje"
+      },
+      "first_post": {
+        "title": "Diskusijoje",
+        "desc": "Parašėte diskusijoje.",
+        "task": "Prisidėkite prie diskusijos"
+      },
+      "published_story": {
+        "title": "Paskelbta",
+        "desc": "Paskelbėte duomenų istoriją.",
+        "task": "Paskelbkite istoriją"
+      },
+      "studio_chart": {
+        "title": "Diagramų meistras",
+        "desc": "Sukūrėte diagramą Duomenų studijoje."
+      },
+      "briefing_watch": {
+        "title": "Budrumas",
+        "desc": "Pradėjote sekti apžvalgą."
+      },
+      "profile_complete": {
+        "title": "Prisistatymas",
+        "desc": "Parašėte profilio santrauką."
+      },
+      "flower_received": {
+        "title": "Su gėle",
+        "desc": "Kažkas padovanojo gėlę vienai iš jūsų istorijų."
+      }
+    }
+  },
   "activity": {
     "loading_activity": "Įkeliama veikla...",
     "no_activity_yet": "Veiklos dar nėra. Pradėk tyrinėdamas grafą arba kurdamas duomenų istoriją.",
@@ -1215,7 +1284,9 @@
     "privacy_item_data": "Viešus duomenis, kuriuos jis ieško jūsų vardu.",
     "privacy_item_article": "Straipsnį, kurį redaguojate, jo redagavimo metu.",
     "privacy_body_1": "Jis nemato kitų žmonių privačių juodraščių, ir jam siūlomi tik tie įrankiai, kurie prasmingi ten, kur esate — jis negali siūlyti pakeitimų, kai neatidarytas nė vienas straipsnis.",
-    "privacy_body_2": "Jūsų tiekėjo raktas saugomas užšifruotas ir po išsaugojimo daugiau niekada nerodomas. Išorinių klientų prieigos raktai saugomi tik kaip maiša, todėl jų negalima atkurti iš mūsų duomenų bazės — būtent todėl naujas raktas parodomas lygiai vieną kartą."
+    "privacy_body_2": "Jūsų tiekėjo raktas saugomas užšifruotas ir po išsaugojimo daugiau niekada nerodomas. Išorinių klientų prieigos raktai saugomi tik kaip maiša, todėl jų negalima atkurti iš mūsų duomenų bazės — būtent todėl naujas raktas parodomas lygiai vieną kartą.",
+    "tours_title": "Pažintiniai turai",
+    "tours_body": "Trumpi svetainės, jūsų paskyros ir istorijų redaktoriaus pristatymai. Kiekvienas rodomas vieną kartą; peržiūrėkite juos iš naujo, kada tik norite."
   },
   "history": {
     "by_assistant": "asistentas",
@@ -1610,7 +1681,8 @@
       "your_discussion": "{name} pakomentavo jūsų diskusiją „{title}“",
       "joined_discussion": "{name} pakomentavo diskusijoje „{title}“, kurioje dalyvavote",
       "following": "{name} pakomentavo diskusijoje „{title}“, kurią sekate",
-      "story_discussion": "{name} pradėjo diskusiją apie jūsų istoriją „{story}“: „{title}“"
+      "story_discussion": "{name} pradėjo diskusiją apie jūsų istoriją „{story}“: „{title}“",
+      "achievement": "Pelnėte ženklelį: {badge}"
     }
   },
   "nuts_d_q": {
@@ -2337,6 +2409,61 @@
     "hint": "Mašininis vertimas. Originalus pavadinimas: {original}",
     "name_hint": "Mašininis vertimas. Originalus pavadinimas: {original}",
     "original_title": "Originalus pavadinimas"
+  },
+  "tours": {
+    "next": "Toliau",
+    "prev": "Atgal",
+    "done": "Baigta",
+    "skip": "Praleisti turą",
+    "progress": "{current} iš {total}",
+    "chip": "Čia pirmą kartą? Peržiūrėkite 20 sekundžių turą",
+    "chip_dismiss": "Ne, ačiū",
+    "replay": "Rodyti turus iš naujo",
+    "replayed": "Turai vėl bus rodomi, kai pasieksite kiekvieną „Dargle“ dalį.",
+    "welcome": {
+      "intro_title": "Sveiki atvykę į „Dargle“",
+      "intro_body": "Vieši duomenys apie tai, kaip valdoma Europa — sutartys, įmonės, finansavimas, lobizmas, įstatymai — vienoje vietoje, kad galėtumėte bet kurį teiginį patikrinti skaičiais. Štai trumpas 20 sekundžių turas.",
+      "search_title": "Ieškokite bet ko",
+      "search_body": "Įmonės, viešosios institucijos, sutartys, regionai. Kai kas nors ką nors teigia, pradėkite čia.",
+      "feed_title": "Istorijos ir apžvalgos",
+      "feed_body": "Bendruomenės duomenų istorijos ir apžvalgos, parengtos iš naujų viešų įrašų, kiekviena su ją pagrindžiančiais skaičiais.",
+      "atlas_title": "Atlasas",
+      "atlas_body": "Europa regionas po regiono viename žemėlapyje: išlaidos, finansavimas ir dar daugiau.",
+      "assistant_title": "Klauskite asistento",
+      "assistant_body": "Jis atsako remdamasis „Dargle“ duomenimis ir kiekvieną skaičių susieja su šaltiniu, kad galėtumėte patys patikrinti.",
+      "join_title": "Įsitraukite",
+      "join_body": "Su nemokama paskyra galite rašyti duomenų istorijas, dalyvauti diskusijose, sekti temas ir gauti apžvalgas.",
+      "menu_title": "Visa kita",
+      "menu_body": "Atlasas, šalys, skydeliai ir prisijungimas yra meniu."
+    },
+    "account": {
+      "intro_title": "Jūs jau viduje",
+      "intro_body": "Štai ką suteikia jūsų paskyra. Tai užtruks 20 sekundžių.",
+      "studio_title": "Duomenų studija",
+      "studio_body": "Patys teikite užklausas duomenims, kurkite diagramas ir žemėlapius ir laikykite juos projektuose.",
+      "stories_title": "Jūsų duomenų istorijos",
+      "stories_body": "Parašykite istoriją apie gyvas diagramas ir lenteles. Ji lieka privati, kol jos nepaskelbsite.",
+      "bell_title": "Pranešimai",
+      "bell_body": "Čia ateina atsakymai, naujos diskusijos apie jūsų istorijas ir pelnyti ženkleliai.",
+      "profile_title": "Jūsų profilis",
+      "profile_body": "Jūsų ženkleliai, istorijos ir sąrašas „Pirmieji žingsniai“ yra jūsų profilyje.",
+      "menu_title": "Studija ir istorijos",
+      "menu_body": "Duomenų studija ir jūsų istorijos yra meniu."
+    },
+    "story": {
+      "title_title": "Pradėkite nuo išvados",
+      "title_body": "Geras pavadinimas pasako, ką rodo skaičiai, o ne tik apie ką istorija.",
+      "data_title": "Pridėkite gyvų duomenų",
+      "data_body": "Įterpkite diagramą ar lentelę iš Duomenų studijos arba iš Pocket. Ji liks susieta su duomenimis.",
+      "write_title": "Rašykite apie skaičius",
+      "write_body": "Įveskite {'@'}, kad susietumėte įmonę su jos įrašu, ir skaitytojai galės patys patikrinti.",
+      "visibility_title": "Kas gali skaityti",
+      "visibility_body": "Tik jūs, bet kuris prisijungęs naudotojas arba visi. Istorija lieka privati, kol to nepakeisite.",
+      "menu_title": "Kas gali skaityti",
+      "menu_body": "Istorijos matomumas ir kiti jos nustatymai yra šiame meniu.",
+      "review_title": "Peržiūrėkite, tada paskelbkite",
+      "review_body": "„Išsaugoti“ išsaugo juodraštį. Peržiūra parodo jūsų pakeitimus, kol jie dar nepaskelbti."
+    }
   },
   "trade_edges_d_q": {
     "materialized_authority_company_trade_rel": "Iš sutarčių materializuoti institucijos-įmonės prekybos santykiai",

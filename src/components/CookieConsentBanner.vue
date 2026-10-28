@@ -80,16 +80,23 @@ onMounted(() => {
 
 onBeforeUnmount(stopMeasuring)
 
+// The guided tours wait for this question to be answered (OnboardingHost).
+function answered() {
+  globalThis.dispatchEvent(new CustomEvent('dargle:cookie-consent'))
+}
+
 function accept() {
   localStorage.setItem(STORAGE_KEY, 'accepted')
   visible.value = false
   stopMeasuring()
+  answered()
 }
 
 function decline() {
   localStorage.setItem(STORAGE_KEY, 'declined')
   visible.value = false
   stopMeasuring()
+  answered()
 }
 </script>
 

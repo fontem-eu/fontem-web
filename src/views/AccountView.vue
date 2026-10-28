@@ -12,6 +12,7 @@ import { useLang } from '../composables/useLang.js'
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
 import { EU_LANGUAGES } from '../composables/eu-languages.js'
 import UserAvatar from '../components/UserAvatar.vue'
+import ReplayToursButton from '../components/ReplayToursButton.vue'
 
 const authed = computed(() => isAuthed.value)
 const user = computed(() => currentUser.value)
@@ -69,6 +70,12 @@ async function doDeleteAccount() {
     </section>
 
     <section class="av-card">
+      <h2 class="av-h2">{{ $t('help.tours_title') }}</h2>
+      <p class="av-note">{{ $t('help.tours_body') }}</p>
+      <ReplayToursButton />
+    </section>
+
+    <section class="av-card">
       <h2 class="av-h2">{{ $t('account.activity_usage') }}</h2>
       <router-link to="/ai-usage" class="av-linkrow">{{ $t('account.ai_usage_metrics') }}</router-link>
       <router-link to="/activity" class="av-linkrow">{{ $t('account.your_activity') }}</router-link>
@@ -107,4 +114,5 @@ async function doDeleteAccount() {
 .av-linkrow:hover { color: var(--accent); }
 .av-danger { color: #dc2626; }
 .av-link { color: var(--accent); }
+.av-note { margin: 0 0 0.7rem; font-size: 0.88rem; line-height: 1.5; }
 </style>
