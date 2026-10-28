@@ -53,3 +53,14 @@ export const getCountryTrade = (code, params) => getJson(`${path(code)}/trade${q
 /** Month by month across every loaded year, for one selection. */
 export const getCountryTradeSeries = (code, params) =>
   getJson(`${path(code)}/trade/series${query(params)}`)
+
+/**
+ * How wealth is distributed in a member state: `wid` per adult (WID.world,
+ * yearly, groups down to the top 0.001%), `ecb` per household (ECB
+ * distributional wealth accounts, quarterly, null for the six members the
+ * ECB does not cover). Amounts in euros. 404 for a non-member.
+ */
+export const getCountryWealth = (code) => getJson(`${path(code)}/wealth`)
+
+/** Every member state's newest wealth shares, for comparing them. */
+export const listCountryWealth = () => getJson(`${BASE}/wealth`)

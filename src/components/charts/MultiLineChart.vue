@@ -11,6 +11,8 @@
  *   xLabel, yLabel: axis captions
  *   xIsNumeric: boolean — linear x when true, evenly-spaced ordinal otherwise
  *   formatValue: (n) => string
+ *   formatX, formatY: tick labels (default: compact numbers; a year axis
+ *     wants formatX = String, a share axis formatY = percent)
  */
 import { ref, computed } from 'vue'
 import { categorical } from '../../utils/vizPalette.js'
@@ -26,6 +28,8 @@ const props = defineProps({
   yLabel: { type: String, default: 'Value' },
   xIsNumeric: { type: Boolean, default: false },
   formatValue: { type: Function, default: (v) => (v == null ? '—' : Number(v).toLocaleString()) },
+  formatX: { type: Function, default: null },
+  formatY: { type: Function, default: null },
 })
 
 const W = 760
@@ -115,8 +119,23 @@ const paths = computed(() => clean.value.map((s) => {
     .map((k, i) => `${i === 0 ? 'M' : 'L'} ${xPos(k).toFixed(1)} ${yPos(byKey.get(String(k))).toFixed(1)}`)
     .join(' ')
   const last = [...byKey.keys()].findLast((k) => Number.isFinite(byKey.get(k)))
-  return { ...s, d, endX: last == null ? 0 : xPos(last), endY: last == null ? 0 : yPos(byKey.get(last)) }
+  const endX = last == null ? 0 : xPos(last)
+  const endY = last == null ? 0 : yPos(byKey.get(last))
+  // A label that would run off the right edge ends at the line instead,
+  // just above it. ~6px per character at the label's 10px size.
+  const fits = endX + 6 + s.name.length * 6 <= W - 2
+  return { ...s, d, endX, endY,
+    label: fits ? { x: endX + 6, y: endY, anchor: 'start' } : { x: endX - 2, y: endY - 8, anchor: 'end' } }
 }))
+function xTick(k) {
+  if (props.formatX) return props.formatX(k)
+  return props.xIsNumeric ? compact(Number(k)) : String(k).slice(0, 10)
+}
+function hoverX(k) {
+  if (props.formatX) return props.formatX(k)
+  return props.xIsNumeric ? Number(k) : k
+}
+const yTick = (v) => (props.formatY ? props.formatY(v) : compact(v))
 
 const yTicks = computed(() => {
   const lo = yMin.value; const hi = yMax.value; const n = 5
@@ -179,12 +198,12 @@ ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMi
         <g class="mlc-grid">
           <template v-for="t in yTicks" :key="'y' + t">
             <line :x1="M.left" :x2="W - M.right" :y1="yPos(t)" :y2="yPos(t)" />
-            <text :x="M.left - 8" :y="yPos(t)" text-anchor="end" dominant-baseline="middle" class="mlc-tick">{{ compact(t) }}</text>
+            <text :x="M.left - 8" :y="yPos(t)" text-anchor="end" dominant-baseline="middle" class="mlc-tick">{{ yTick(t) }}</text>
           </template>
         </g>
         <g class="mlc-xaxis">
           <text v-for="k in xTicks" :key="'x' + k" :x="xPos(k)" :y="H - M.bottom + 18" text-anchor="middle" class="mlc-tick">
-            {{ xIsNumeric ? compact(Number(k)) : String(k).slice(0, 10) }}
+            {{ xTick(k) }}
           </text>
         </g>
         <!-- event annotations: dotted verticals + laned labels (context, not data) -->
@@ -202,13 +221,13 @@ ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMi
           <circle v-for="r in hoverRows" :key="'h' + r.name" :cx="hover.px" :cy="yPos(r.value)" r="3.5" :fill="r.color" class="mlc-pt" />
         </template>
         <template v-if="showEndLabels">
-          <text v-for="s in paths" :key="'lbl' + s.name" :x="Math.min(s.endX + 6, W - 2)" :y="s.endY" dominant-baseline="middle" :fill="s.color" class="mlc-endlbl">{{ s.name }}</text>
+          <text v-for="s in paths" :key="'lbl' + s.name" :x="s.label.x" :y="s.label.y" :text-anchor="s.label.anchor" dominant-baseline="middle" :fill="s.color" class="mlc-endlbl">{{ s.name }}</text>
         </template>
         <text :x="M.left + IW / 2" :y="H - 4" text-anchor="middle" class="mlc-axislabel">{{ xLabel }}</text>
         <text :x="14" :y="topPad + IH / 2" text-anchor="middle" class="mlc-axislabel" :transform="`rotate(-90 14 ${topPad + IH / 2})`">{{ yLabel }}</text>
       </svg>
       <div v-if="hover && hoverRows.length" class="mlc-tooltip" :style="{ left: tooltipLeftPct + '%' }" data-testid="mlc-tooltip">
-        <div class="mlc-tt-x">{{ xLabel || 'x' }}: {{ xIsNumeric ? Number(hover.key) : hover.key }}</div>
+        <div class="mlc-tt-x">{{ xLabel || 'x' }}: {{ hoverX(hover.key) }}</div>
         <div v-for="r in hoverRows" :key="'tt' + r.name" class="mlc-tt-row">
           <i class="mlc-dot" :style="{ background: r.color }" /><span class="mlc-tt-name">{{ r.name }}</span>
           <span class="mlc-tt-val">{{ formatValue(r.value) }}</span>

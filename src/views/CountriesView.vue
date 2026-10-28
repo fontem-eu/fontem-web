@@ -4,11 +4,14 @@
  * declarations it is, then every partner they trade with, then Eurostat's
  * statistical codes (stores and provisions, confidential partners), which
  * are not countries but carry real trade. Names in the reader's language.
+ * Above them, the member states ranked by how concentrated their wealth is
+ * (WealthComparison).
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { listCountries } from '../api/countries.js'
 import { countryName, flagOf } from '../components/country/countryNames.js'
+import WealthComparison from '../components/country/WealthComparison.vue'
 
 const { locale } = useI18n()
 const countries = ref([])
@@ -49,6 +52,7 @@ const groups = computed(() => [
   <div class="countries" data-testid="countries-view">
     <h1>{{ $t('countries.title') }}</h1>
     <p class="cs-lead">{{ $t('countries.lead') }}</p>
+    <WealthComparison />
     <input
 v-model="q" type="search" class="cs-search" :placeholder="$t('countries.search')"
            :aria-label="$t('countries.search')" data-testid="countries-search">
