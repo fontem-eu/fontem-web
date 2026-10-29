@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Σχετικά",
     "data_quality": "Ποιότητα δεδομένων",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Πηγές δεδομένων: SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (δημόσιες συμβάσεις ΕΕ)",
     "footer": "Υποσέλιδο",
     "sparql": "SPARQL",
     "help": "Βοήθεια",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Πηγές δεδομένων"
   },
   "article": {
     "by": "από"
@@ -1623,7 +1623,8 @@
       "privacy": "Πώς διαχειρίζεται το Dargle τα προσωπικά δεδομένα. Αποθηκεύουμε μόνο βασικά στοιχεία λογαριασμού, χωρίς cookies παρακολούθησης, χωρίς αναλυτικά τρίτων.",
       "sparql": "Υποβάλετε ερωτήματα SPARQL στα ανοικτά σύνολα δεδομένων που αντικατοπτρίζει το Dargle — το δίκαιο της ΕΕ από το EUR-Lex (CELLAR), το EuroVoc και το Wikidata.",
       "spending": "Αναζητήστε εταιρείες ΕΕ, αναθέτουσες αρχές, εκπροσώπους και έργα χρηματοδοτούμενα από την ΕΕ. Συν τι είναι μεγάλο στη χώρα σας.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Όλες οι πηγές δεδομένων του Dargle: για ποιο σκοπό και πώς τις χρησιμοποιούμε, με εκδότη, άδεια και την παραπομπή που ζητούν."
     },
     "title": {
       "about": "Σχετικά — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Πολιτική απορρήτου — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Δαπάνες — δημόσιες προμήθειες της ΕΕ στο Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Πηγές δεδομένων — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Εβδομάδα",
     "month": "Μήνας",
     "year": "Έτος"
+  },
+  "sources": {
+    "title": "Πηγές δεδομένων",
+    "intro": "Ό,τι δείχνει αυτός ο ιστότοπος προέρχεται από τις παρακάτω πηγές. Για καθεμία: για ποιο σκοπό τη χρησιμοποιούμε και πώς την αντλούμε, ο εκδότης και η άδεια, και πώς ζητά να αναφέρεται. Οι περιγραφές των πηγών είναι στα αγγλικά.",
+    "used_for": "Για ποιο σκοπό τη χρησιμοποιούμε:",
+    "updated": "Ενημέρωση",
+    "publisher": "Εκδότης",
+    "maintainer": "Υπεύθυνος",
+    "licence": "Άδεια",
+    "cite_as": "Παραπομπή",
+    "load_error": "Δεν ήταν δυνατή η φόρτωση του καταλόγου πηγών.",
+    "theme_procurement": "Δημόσιες συμβάσεις",
+    "theme_corporate": "Εταιρείες και ιδιοκτησία",
+    "theme_securities": "Κινητές αξίες και αγορές",
+    "theme_influence": "Λόμπινγκ, κυρώσεις και δίκαιο της ΕΕ",
+    "theme_trade": "Εμπόριο",
+    "theme_geography": "Γεωγραφία και συγκρούσεις",
+    "theme_climate": "Κλίμα",
+    "theme_statistics": "Στατιστικά",
+    "theme_reference": "Δεδομένα αναφοράς"
   }
 }

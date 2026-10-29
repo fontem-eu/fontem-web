@@ -55,6 +55,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/account': 'Account settings: display preferences, profile, and LLM provider keys.',
   '/privacy': 'Privacy policy and data handling.',
   '/development': 'Dargle is open source: the GitHub organisation and a walkthrough video of how the platform is built.',
+  '/sources': 'Every data source the platform uses: what it is used for and how it is fetched, and its publisher, licence and the citation the publisher asks for.',
 
   '/briefings': 'Browse briefings — curated subjects you can watch to get new findings as they appear.',
   '/petitions': 'Browse and sign public petitions.',

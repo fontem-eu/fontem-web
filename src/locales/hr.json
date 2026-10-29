@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "O nama",
     "data_quality": "Kvaliteta podataka",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Izvori podataka SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (Javna nabava EU)",
     "footer": "Podnožje",
     "sparql": "SPARQL",
     "help": "Pomoć",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Izvori podataka"
   },
   "article": {
     "by": "autor:"
@@ -1623,7 +1623,8 @@
       "privacy": "Kako Dargle postupa s osobnim podacima. Pohranjujemo samo osnovne podatke računa, bez kolačića za praćenje i bez analitike trećih strana.",
       "sparql": "Pretražujte putem SPARQL-a otvorene skupove podataka koje Dargle zrcali — pravo EU-a iz EUR-Lexa (CELLAR), EuroVoc i Wikidatu.",
       "spending": "Pretraži tvrtke EU, ugovorne ustanove, lobiste i projekte koje financira EU. Plus što je veliko u tvojoj zemlji.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Svi izvori podataka koje Dargle koristi: za što i kako, s izdavačem, licencijom i traženim citiranjem."
     },
     "title": {
       "about": "O — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Pravila privatnosti — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Potrošnja — javna nabava EU na Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Izvori podataka — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Tjedan",
     "month": "Mjesec",
     "year": "Godina"
+  },
+  "sources": {
+    "title": "Izvori podataka",
+    "intro": "Sve što ova stranica prikazuje dolazi iz izvora navedenih u nastavku. Za svaki: za što ga koristimo i kako ga preuzimamo, izdavač, licencija i način citiranja koji izdavač traži. Opisi izvora su na engleskom.",
+    "used_for": "Za što ga koristimo:",
+    "updated": "Ažuriranje",
+    "publisher": "Izdavač",
+    "maintainer": "Održavatelj",
+    "licence": "Licencija",
+    "cite_as": "Citirati kao",
+    "load_error": "Popis izvora nije moguće učitati.",
+    "theme_procurement": "Javna nabava",
+    "theme_corporate": "Tvrtke i vlasništvo",
+    "theme_securities": "Vrijednosni papiri i tržišta",
+    "theme_influence": "Lobiranje, sankcije i pravo EU-a",
+    "theme_trade": "Trgovina",
+    "theme_geography": "Geografija i sukobi",
+    "theme_climate": "Klima",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Referentni podaci"
   }
 }

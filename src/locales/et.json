@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Info",
     "data_quality": "Andmekvaliteet",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Andmed pärinevad SEC EDGAR-ist, ESMA ESEF-ist, GLEIF-ist &amp; TED-ist (EL riigihanked)",
     "footer": "Jalus",
     "sparql": "SPARQL",
     "help": "Abi",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Andmeallikad"
   },
   "article": {
     "by": "autor:"
@@ -1623,7 +1623,8 @@
       "privacy": "Kuidas Dargle käitleb isikuandmeid. Salvestame ainult kontode põhiandmed, ilma jälgimisküpsisteta ja ilma kolmandate osapoolte analüütikata.",
       "sparql": "Päri SPARQL-i kaudu Dargle'i peegeldatud avaandmestikke — ELi õigust EUR-Lexist (CELLAR), EuroVoci ja Wikidatat.",
       "spending": "Otsi ELi ettevõtteid, hankivaid asutusi, lobiste ja ELi rahastatud projekte. Pluss see, mis on sinu riigis suur.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Kõik Dargle'i andmeallikad: milleks ja kuidas me neid kasutame, koos väljaandja, litsentsi ja soovitud viitega."
     },
     "title": {
       "about": "Teave — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Privaatsuspoliitika — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Kulutused — ELi riigihanked Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Andmeallikad — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Nädal",
     "month": "Kuu",
     "year": "Aasta"
+  },
+  "sources": {
+    "title": "Andmeallikad",
+    "intro": "Kõik, mida see sait näitab, pärineb allpool loetletud allikatest. Iga allika kohta: milleks me seda kasutame ja kuidas selle hangime, väljaandja ja litsents ning kuidas väljaandja palub sellele viidata. Allikate kirjeldused on inglise keeles.",
+    "used_for": "Milleks me seda kasutame:",
+    "updated": "Uuendamine",
+    "publisher": "Väljaandja",
+    "maintainer": "Hooldaja",
+    "licence": "Litsents",
+    "cite_as": "Viita nii",
+    "load_error": "Allikate loendit ei õnnestunud laadida.",
+    "theme_procurement": "Riigihanked",
+    "theme_corporate": "Ettevõtted ja omand",
+    "theme_securities": "Väärtpaberid ja turud",
+    "theme_influence": "Lobitöö, sanktsioonid ja ELi õigus",
+    "theme_trade": "Kaubandus",
+    "theme_geography": "Geograafia ja konfliktid",
+    "theme_climate": "Kliima",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Võrdlusandmed"
   }
 }

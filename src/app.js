@@ -20,6 +20,7 @@ import { createDargleI18n } from './i18n.js'
 import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import AboutView from './views/AboutView.vue'
+import SourcesView from './views/SourcesView.vue'
 import DevelopmentView from './views/DevelopmentView.vue'
 import HelpView from './views/HelpView.vue'
 import PetitionsView from './views/PetitionsView.vue'
@@ -118,6 +119,10 @@ const ROUTES = [
 
   // Development — open-source org + the how-we-build walkthrough video.
   { path: '/development', component: DevelopmentView },
+
+  // Data sources — every source the platform uses, with its credit; from the
+  // footer.
+  { path: '/sources', component: SourcesView },
 
   // Help / FAQ, including how to connect your own AI client.
   { path: '/help', component: HelpView },

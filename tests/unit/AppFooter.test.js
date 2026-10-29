@@ -6,7 +6,7 @@ import { _internal } from '../../src/api/session.js'
 import AppFooter from '../../src/components/AppFooter.vue'
 
 function makeRouter() {
-  const paths = ['/', '/privacy', '/data-quality', '/sparql', '/about', '/help', '/development', '/admin']
+  const paths = ['/', '/privacy', '/data-quality', '/sparql', '/about', '/help', '/development', '/admin', '/sources']
   return createRouter({
     history: createMemoryHistory(),
     routes: paths.map((p) => ({ path: p, component: { template: '<div/>' } })),
@@ -57,5 +57,17 @@ describe('AppFooter admin link', () => {
     _internal.setUserForTests({ name: 'M', email: 'm@x.com', trust_level: 'moderator' })
     const w = await mountFooter()
     expect(w.find('[data-testid="footer-admin"]').exists()).toBe(true)
+  })
+})
+
+
+describe('AppFooter data sources', () => {
+  it('links the data sources page and credits DB-IP, instead of naming a few sources', async () => {
+    const w = await mountFooter()
+    expect(w.find('[data-testid="footer-sources"]').attributes('href')).toBe('/sources')
+    expect(w.find('[data-testid="footer-sources"]').text()).toBe('Data sources')
+    const dbip = w.find('a[href="https://db-ip.com"]')
+    expect(dbip.text()).toBe('IP Geolocation by DB-IP')
+    expect(w.text()).not.toContain('Data sourced from')
   })
 })

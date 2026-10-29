@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Apie",
     "data_quality": "Duomenų kokybė",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Duomenys iš SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (ES viešieji pirkimai)",
     "footer": "Poraštė",
     "sparql": "SPARQL",
     "help": "Pagalba",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Duomenų šaltiniai"
   },
   "article": {
     "by": "autorius:"
@@ -1623,7 +1623,8 @@
       "privacy": "Kaip Dargle tvarko asmens duomenis. Saugome tik pagrindinius paskyros duomenis, jokių sekimo slapukų, jokios trečiųjų šalių analitikos.",
       "sparql": "Teikite SPARQL užklausas atviriesiems duomenų rinkiniams, kurių kopijas laiko Dargle — ES teisei iš EUR-Lex (CELLAR), EuroVoc ir Vikiduomenims.",
       "spending": "Ieškok ES įmonių, perkančiųjų institucijų, lobistų ir ES finansuojamų projektų. Plius kas didžiu tavo šalyje.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Visi Dargle duomenų šaltiniai: kam ir kaip juos naudojame, su leidėju, licencija ir prašomu citavimu."
     },
     "title": {
       "about": "Apie — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Privatumo politika — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Išlaidos — ES viešieji pirkimai Dargle'e",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Duomenų šaltiniai — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Savaitė",
     "month": "Mėnuo",
     "year": "Metai"
+  },
+  "sources": {
+    "title": "Duomenų šaltiniai",
+    "intro": "Viskas, ką rodo ši svetainė, gaunama iš toliau nurodytų šaltinių. Apie kiekvieną: kam jį naudojame ir kaip jį gauname, leidėjas ir licencija bei kaip leidėjas prašo jį cituoti. Šaltinių aprašymai pateikiami anglų kalba.",
+    "used_for": "Kam jį naudojame:",
+    "updated": "Atnaujinimas",
+    "publisher": "Leidėjas",
+    "maintainer": "Prižiūrėtojas",
+    "licence": "Licencija",
+    "cite_as": "Cituoti taip",
+    "load_error": "Nepavyko įkelti šaltinių sąrašo.",
+    "theme_procurement": "Viešieji pirkimai",
+    "theme_corporate": "Įmonės ir nuosavybė",
+    "theme_securities": "Vertybiniai popieriai ir rinkos",
+    "theme_influence": "Lobizmas, sankcijos ir ES teisė",
+    "theme_trade": "Prekyba",
+    "theme_geography": "Geografija ir konfliktai",
+    "theme_climate": "Klimatas",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Pamatiniai duomenys"
   }
 }

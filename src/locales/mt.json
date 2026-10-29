@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Dwar",
     "data_quality": "Kwalità tad-data",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Data minn SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (Akkwist pubbliku tal-UE)",
     "footer": "Qiegħ tal-paġna",
     "sparql": "SPARQL",
     "help": "Għajnuna",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Sorsi tad-data"
   },
   "article": {
     "by": "minn"
@@ -1623,7 +1623,8 @@
       "privacy": "Kif Dargle timmaniġġja d-data personali. Naħżnu biss l-essenzjali tal-kont, ebda cookies ta' traċċar, ebda analitika ta' partijiet terzi.",
       "sparql": "Fittex permezz ta' SPARQL fis-settijiet tad-data miftuħa li Dargle jżomm kopja tagħhom — il-liġi tal-UE minn EUR-Lex (CELLAR), EuroVoc u Wikidata.",
       "spending": "Fittex kumpaniji tal-UE, awtoritajiet kontraenti, lobbyists u proġetti ffinanzjati mill-UE. Plus dak li hu kbir f'pajjiżek.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Is-sorsi kollha tad-data ta' Dargle: għalxiex u kif nużawhom, bil-pubblikatur, il-liċenzja u l-kwotazzjoni mitluba."
     },
     "title": {
       "about": "Dwar — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Politika tal-privatezza — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Nefqa — akkwist pubbliku tal-UE fuq Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Sorsi tad-data — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Ġimgħa",
     "month": "Xahar",
     "year": "Sena"
+  },
+  "sources": {
+    "title": "Sorsi tad-data",
+    "intro": "Dak kollu li juri dan is-sit ġej mis-sorsi t'hawn taħt. Għal kull waħda: għalxiex nużawha u kif inġibuha, il-pubblikatur u l-liċenzja, u kif il-pubblikatur jitlob li tiġi kkwotata. Id-deskrizzjonijiet tas-sorsi huma bl-Ingliż.",
+    "used_for": "Għalxiex nużawha:",
+    "updated": "Aġġornament",
+    "publisher": "Pubblikatur",
+    "maintainer": "Manutentur",
+    "licence": "Liċenzja",
+    "cite_as": "Ikkwota bħala",
+    "load_error": "Il-lista tas-sorsi ma setgħetx titgħabba.",
+    "theme_procurement": "Akkwist pubbliku",
+    "theme_corporate": "Kumpaniji u sjieda",
+    "theme_securities": "Titoli u swieq",
+    "theme_influence": "Lobbying, sanzjonijiet u liġi tal-UE",
+    "theme_trade": "Kummerċ",
+    "theme_geography": "Ġeografija u kunflitti",
+    "theme_climate": "Klima",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Data ta' referenza"
   }
 }

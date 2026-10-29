@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Over",
     "data_quality": "Datakwaliteit",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Gegevens uit SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (EU-aanbestedingen)",
     "footer": "Voettekst",
     "sparql": "SPARQL",
     "help": "Help",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Gegevensbronnen"
   },
   "article": {
     "by": "door"
@@ -1623,7 +1623,8 @@
       "privacy": "Hoe Dargle omgaat met persoonsgegevens. We bewaren alleen accountbasisgegevens, geen trackingcookies, geen analytics van derden.",
       "sparql": "Bevraag via SPARQL de open datasets die Dargle spiegelt — EU-recht uit EUR-Lex (CELLAR), EuroVoc en Wikidata.",
       "spending": "Zoek EU-bedrijven, aanbestedende diensten, lobbyisten en door de EU gefinancierde projecten. Plus wat groot is in jouw land.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Alle gegevensbronnen van Dargle: waarvoor en hoe we ze gebruiken, met uitgever, licentie en de gevraagde bronvermelding."
     },
     "title": {
       "about": "Over — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Privacybeleid — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Uitgaven — EU-aanbestedingen op Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Gegevensbronnen — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Week",
     "month": "Maand",
     "year": "Jaar"
+  },
+  "sources": {
+    "title": "Gegevensbronnen",
+    "intro": "Alles wat deze site toont, komt uit de onderstaande bronnen. Bij elke bron: waarvoor we haar gebruiken en hoe we haar ophalen, de uitgever en de licentie, en hoe de bron geciteerd wil worden. De beschrijvingen van de bronnen zijn in het Engels.",
+    "used_for": "Waarvoor we haar gebruiken:",
+    "updated": "Bijgewerkt",
+    "publisher": "Uitgever",
+    "maintainer": "Beheerder",
+    "licence": "Licentie",
+    "cite_as": "Citeren als",
+    "load_error": "De lijst met bronnen kon niet worden geladen.",
+    "theme_procurement": "Overheidsopdrachten",
+    "theme_corporate": "Bedrijven en eigendom",
+    "theme_securities": "Effecten en markten",
+    "theme_influence": "Lobby, sancties en EU-recht",
+    "theme_trade": "Handel",
+    "theme_geography": "Geografie en conflicten",
+    "theme_climate": "Klimaat",
+    "theme_statistics": "Statistiek",
+    "theme_reference": "Referentiegegevens"
   }
 }

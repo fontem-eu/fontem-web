@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Informazioni",
     "data_quality": "Qualità dei dati",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Dati da SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (appalti pubblici UE)",
     "footer": "Piè di pagina",
     "sparql": "SPARQL",
     "help": "Aiuto",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Fonti dei dati"
   },
   "article": {
     "by": "di"
@@ -1623,7 +1623,8 @@
       "privacy": "Come Dargle gestisce i dati personali. Memorizziamo solo i dati essenziali dell'account, nessun cookie di tracciamento, nessuna analisi di terze parti.",
       "sparql": "Interroga via SPARQL i dataset aperti di cui Dargle mantiene una copia: il diritto dell'UE da EUR-Lex (CELLAR), EuroVoc e Wikidata.",
       "spending": "Cerca aziende UE, autorità appaltanti, lobbisti e progetti finanziati dall'UE. Più ciò che è grande nel tuo paese.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Tutte le fonti dei dati di Dargle: a cosa servono e come le usiamo, con editore, licenza e la citazione richiesta."
     },
     "title": {
       "about": "Informazioni — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Politica sulla privacy — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Spesa — appalti pubblici UE su Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Fonti dei dati — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Settimana",
     "month": "Mese",
     "year": "Anno"
+  },
+  "sources": {
+    "title": "Fonti dei dati",
+    "intro": "Tutto ciò che questo sito mostra proviene dalle fonti qui sotto. Per ciascuna: a cosa ci serve e come la otteniamo, l'editore, la licenza e come chiede di essere citata. Le descrizioni delle fonti sono in inglese.",
+    "used_for": "A cosa ci serve:",
+    "updated": "Aggiornamento",
+    "publisher": "Editore",
+    "maintainer": "Responsabile",
+    "licence": "Licenza",
+    "cite_as": "Citare come",
+    "load_error": "Impossibile caricare l'elenco delle fonti.",
+    "theme_procurement": "Appalti pubblici",
+    "theme_corporate": "Imprese e proprietà",
+    "theme_securities": "Titoli e mercati",
+    "theme_influence": "Lobbying, sanzioni e diritto dell'UE",
+    "theme_trade": "Commercio",
+    "theme_geography": "Geografia e conflitti",
+    "theme_climate": "Clima",
+    "theme_statistics": "Statistiche",
+    "theme_reference": "Dati di riferimento"
   }
 }

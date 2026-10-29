@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Über",
     "data_quality": "Datenqualität",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Daten aus SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (EU-Vergabewesen)",
     "footer": "Fußzeile",
     "sparql": "SPARQL",
     "help": "Hilfe",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Datenquellen"
   },
   "article": {
     "by": "von"
@@ -1623,7 +1623,8 @@
       "privacy": "Wie Dargle mit personenbezogenen Daten umgeht. Wir speichern nur Konto-Grunddaten, keine Tracking-Cookies, keine Drittanbieter-Analytik.",
       "sparql": "Fragen Sie per SPARQL die offenen Datensätze ab, die Dargle spiegelt — EU-Recht aus EUR-Lex (CELLAR), EuroVoc und Wikidata.",
       "spending": "Suchen Sie EU-Unternehmen, Vergabestellen, Lobbyisten und EU-finanzierte Projekte. Plus was in Ihrem Land groß ist.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Alle Datenquellen von Dargle: wofür und wie wir sie nutzen, mit Herausgeber, Lizenz und der gewünschten Zitierweise."
     },
     "title": {
       "about": "Über — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Datenschutzrichtlinie — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Ausgaben — EU-Beschaffung auf Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Datenquellen — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Woche",
     "month": "Monat",
     "year": "Jahr"
+  },
+  "sources": {
+    "title": "Datenquellen",
+    "intro": "Alles, was diese Website zeigt, stammt aus den folgenden Quellen. Zu jeder: wofür wir sie nutzen und wie wir sie beziehen, ihr Herausgeber und ihre Lizenz und wie sie zitiert werden möchte. Die Beschreibungen der Quellen sind auf Englisch.",
+    "used_for": "Wofür wir sie nutzen:",
+    "updated": "Aktualisierung",
+    "publisher": "Herausgeber",
+    "maintainer": "Betreuung",
+    "licence": "Lizenz",
+    "cite_as": "Zitieren als",
+    "load_error": "Die Liste der Quellen konnte nicht geladen werden.",
+    "theme_procurement": "Öffentliche Aufträge",
+    "theme_corporate": "Unternehmen und Eigentum",
+    "theme_securities": "Wertpapiere und Märkte",
+    "theme_influence": "Lobbyismus, Sanktionen und EU-Recht",
+    "theme_trade": "Handel",
+    "theme_geography": "Geografie und Konflikte",
+    "theme_climate": "Klima",
+    "theme_statistics": "Statistik",
+    "theme_reference": "Referenzdaten"
   }
 }

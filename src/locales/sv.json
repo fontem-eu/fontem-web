@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Om",
     "data_quality": "Datakvalitet",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Data från SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (EU offentlig upphandling)",
     "footer": "Sidfot",
     "sparql": "SPARQL",
     "help": "Hjälp",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Datakällor"
   },
   "article": {
     "by": "av"
@@ -1623,7 +1623,8 @@
       "privacy": "Hur Dargle hanterar personuppgifter. Vi lagrar endast kontogrunder, inga spårningscookies, ingen tredjepartsanalys.",
       "sparql": "Fråga via SPARQL de öppna datamängder som Dargle speglar — EU-rätt från EUR-Lex (CELLAR), EuroVoc och Wikidata.",
       "spending": "Sök EU-företag, upphandlande myndigheter, lobbyister och EU-finansierade projekt. Plus vad som är stort i ditt land.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Alla Dargles datakällor: vad och hur vi använder dem, med utgivare, licens och önskad källhänvisning."
     },
     "title": {
       "about": "Om — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Integritetspolicy — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Utgifter — EU offentlig upphandling på Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Datakällor — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Vecka",
     "month": "Månad",
     "year": "År"
+  },
+  "sources": {
+    "title": "Datakällor",
+    "intro": "Allt som den här webbplatsen visar kommer från källorna nedan. För varje källa: vad vi använder den till och hur vi hämtar den, utgivaren och licensen, och hur den vill bli citerad. Beskrivningarna av källorna är på engelska.",
+    "used_for": "Vad vi använder den till:",
+    "updated": "Uppdatering",
+    "publisher": "Utgivare",
+    "maintainer": "Förvaltare",
+    "licence": "Licens",
+    "cite_as": "Citera som",
+    "load_error": "Listan över källor kunde inte läsas in.",
+    "theme_procurement": "Offentlig upphandling",
+    "theme_corporate": "Företag och ägande",
+    "theme_securities": "Värdepapper och marknader",
+    "theme_influence": "Lobbying, sanktioner och EU-rätt",
+    "theme_trade": "Handel",
+    "theme_geography": "Geografi och konflikter",
+    "theme_climate": "Klimat",
+    "theme_statistics": "Statistik",
+    "theme_reference": "Referensdata"
   }
 }

@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Maidir le",
     "data_quality": "Cáilíocht sonraí",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Foinsí sonraí ó SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (Soláthar poiblí AE)",
     "footer": "Buntásc",
     "sparql": "SPARQL",
     "help": "Cabhair",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Foinsí sonraí"
   },
   "article": {
     "by": "le"
@@ -1623,7 +1623,8 @@
       "privacy": "Conas a láimhseálann Dargle sonraí pearsanta. Stóráimid bunsonraí cuntais amháin, gan fianáin rianaithe, gan anailís tríú páirtí.",
       "sparql": "Déan iarratais SPARQL ar na tacair sonraí oscailte a scáthánaíonn Dargle — dlí an AE ó EUR-Lex (CELLAR), EuroVoc agus Wikidata.",
       "spending": "Cuardaigh comhlachtaí AE, údaráis chonarthacha, brústocairí agus tionscadail mhaoinithe AE. Móide cad atá mór i do thír.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Gach foinse sonraí a úsáideann Dargle: cad chuige agus conas, leis an bhfoilsitheoir, an ceadúnas agus an lua a iarrtar."
     },
     "title": {
       "about": "Maidir le — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Beartas príobháideachta — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Caiteachas — soláthar poiblí AE ar Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Foinsí sonraí — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Seachtain",
     "month": "Mí",
     "year": "Bliain"
+  },
+  "sources": {
+    "title": "Foinsí sonraí",
+    "intro": "Tagann gach a thaispeánann an suíomh seo ó na foinsí thíos. I gcás gach ceann: cad chuige a n-úsáidimid é agus conas a fhaighimid é, an foilsitheoir agus an ceadúnas, agus conas a iarrann an foilsitheoir go luafaí é. Tá cur síos na bhfoinsí i mBéarla.",
+    "used_for": "Cad chuige a n-úsáidimid é:",
+    "updated": "Nuashonrú",
+    "publisher": "Foilsitheoir",
+    "maintainer": "Cothabhálaí",
+    "licence": "Ceadúnas",
+    "cite_as": "Luaigh mar",
+    "load_error": "Níorbh fhéidir liosta na bhfoinsí a lódáil.",
+    "theme_procurement": "Soláthar poiblí",
+    "theme_corporate": "Cuideachtaí agus úinéireacht",
+    "theme_securities": "Urrúis agus margaí",
+    "theme_influence": "Brústocaireacht, smachtbhannaí agus dlí an AE",
+    "theme_trade": "Trádáil",
+    "theme_geography": "Tíreolaíocht agus coinbhleachtaí",
+    "theme_climate": "Aeráid",
+    "theme_statistics": "Staitisticí",
+    "theme_reference": "Sonraí tagartha"
   }
 }

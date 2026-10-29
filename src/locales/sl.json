@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "O nas",
     "data_quality": "Kakovost podatkov",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Podatki iz SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (EU javna naročila)",
     "footer": "Noga",
     "sparql": "SPARQL",
     "help": "Pomoč",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Viri podatkov"
   },
   "article": {
     "by": "avtor:"
@@ -1623,7 +1623,8 @@
       "privacy": "Kako Dargle ravna z osebnimi podatki. Shranjujemo le osnovne podatke računa, brez sledilnih piškotkov in brez analitike tretjih oseb.",
       "sparql": "Poizvedujte prek SPARQL po odprtih zbirkah podatkov, ki jih Dargle zrcali — pravu EU iz EUR-Lex (CELLAR), EuroVoc in Wikipodatkih.",
       "spending": "Išči podjetja EU, naročnike, lobiste in projekte, ki jih financira EU. Plus kaj je veliko v tvoji državi.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Vsi viri podatkov, ki jih uporablja Dargle: za kaj in kako, z izdajateljem, licenco in zahtevanim citiranjem."
     },
     "title": {
       "about": "O — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Politika zasebnosti — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Poraba — EU javna naročila na Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Viri podatkov — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Teden",
     "month": "Mesec",
     "year": "Leto"
+  },
+  "sources": {
+    "title": "Viri podatkov",
+    "intro": "Vse, kar prikazuje to spletno mesto, izhaja iz spodnjih virov. Pri vsakem: za kaj ga uporabljamo in kako ga pridobimo, izdajatelj, licenca in način citiranja, ki ga izdajatelj želi. Opisi virov so v angleščini.",
+    "used_for": "Za kaj ga uporabljamo:",
+    "updated": "Posodabljanje",
+    "publisher": "Izdajatelj",
+    "maintainer": "Vzdrževalec",
+    "licence": "Licenca",
+    "cite_as": "Citiraj kot",
+    "load_error": "Seznama virov ni bilo mogoče naložiti.",
+    "theme_procurement": "Javna naročila",
+    "theme_corporate": "Podjetja in lastništvo",
+    "theme_securities": "Vrednostni papirji in trgi",
+    "theme_influence": "Lobiranje, sankcije in pravo EU",
+    "theme_trade": "Trgovina",
+    "theme_geography": "Geografija in spopadi",
+    "theme_climate": "Podnebje",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Referenčni podatki"
   }
 }

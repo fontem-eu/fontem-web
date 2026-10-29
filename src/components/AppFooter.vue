@@ -7,6 +7,7 @@ import { isPrivileged as privilegedUser } from '../utils/privilege.js'
  * Global footer, rendered on every non-login page.
  *
  * Link set:
+ *   - Data sources             (always, above the rest, with DB-IP's attribution)
  *   - Privacy policy           (always)
  *   - SPARQL                   (always — public query surface)
  *   - About                    (always)
@@ -27,7 +28,14 @@ const isPrivileged = computed(() => privilegedUser(user.value))
 
 <template>
   <footer class="app-footer" data-testid="app-footer">
-    <p class="app-footer-sources">{{ $t('app_footer.data_sourced_from_sec_edgar_esma_esef_gl') }}</p>
+    <!-- The sources are on their own page, built from the pipelines; the
+         DB-IP link is the attribution its licence asks for on every page that
+         uses it (a first visit's language comes from it). -->
+    <p class="app-footer-sources">
+      <router-link to="/sources" data-testid="footer-sources">{{ $t('app_footer.data_sources') }}</router-link>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
+    </p>
     <!-- Kept intentionally minimal: the everyday surfaces (Dashboards, Help)
          live in the left rail now, so the footer carries only the three
          links people look for HERE. Admin stays but is privilege-gated, so
@@ -66,6 +74,13 @@ const isPrivileged = computed(() => privilegedUser(user.value))
   color: var(--muted);
   letter-spacing: 0.01em;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.app-footer-sources a {
+  color: var(--accent);
 }
 .app-footer-links {
   display: flex;

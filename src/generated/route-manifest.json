@@ -376,6 +376,10 @@
       "description": "Full-text search across entities and stories."
     },
     {
+      "path": "/sources",
+      "description": "Every data source the platform uses: what it is used for and how it is fetched, and its publisher, licence and the citation the publisher asks for."
+    },
+    {
       "path": "/sparql",
       "description": "Advanced: run SPARQL queries directly against the graph."
     },

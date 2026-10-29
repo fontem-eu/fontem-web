@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Par",
     "data_quality": "Datu kvalitāte",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Datu avoti: SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (ES publiskais iepirkums)",
     "footer": "Kājene",
     "sparql": "SPARQL",
     "help": "Palīdzība",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Datu avoti"
   },
   "article": {
     "by": "autors:"
@@ -1623,7 +1623,8 @@
       "privacy": "Kā Dargle apstrādā personas datus. Mēs glabājam tikai konta pamatdatus, bez izsekošanas sīkdatnēm un bez trešo pušu analītikas.",
       "sparql": "Veiciet SPARQL vaicājumus atvērtajās datu kopās, kuru spoguļkopijas uztur Dargle, — ES tiesībās no EUR-Lex (CELLAR), EuroVoc un Vikidatos.",
       "spending": "Meklē ES uzņēmumus, līgumslēdzējus, lobistus un ES finansētus projektus. Plus tas, kas ir liels tavā valstī.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "Visi Dargle datu avoti: kam un kā mēs tos izmantojam, ar izdevēju, licenci un pieprasīto atsauci."
     },
     "title": {
       "about": "Par — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Privātuma politika — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Tēriņi — ES publiskais iepirkums Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Datu avoti — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Nedēļa",
     "month": "Mēnesis",
     "year": "Gads"
+  },
+  "sources": {
+    "title": "Datu avoti",
+    "intro": "Viss, ko rāda šī vietne, nāk no turpmāk norādītajiem avotiem. Par katru: kam mēs to izmantojam un kā to iegūstam, izdevējs un licence, kā arī tas, kā izdevējs lūdz uz to atsaukties. Avotu apraksti ir angļu valodā.",
+    "used_for": "Kam mēs to izmantojam:",
+    "updated": "Atjaunināšana",
+    "publisher": "Izdevējs",
+    "maintainer": "Uzturētājs",
+    "licence": "Licence",
+    "cite_as": "Atsauce",
+    "load_error": "Avotu sarakstu neizdevās ielādēt.",
+    "theme_procurement": "Publiskais iepirkums",
+    "theme_corporate": "Uzņēmumi un īpašumtiesības",
+    "theme_securities": "Vērtspapīri un tirgi",
+    "theme_influence": "Lobēšana, sankcijas un ES tiesības",
+    "theme_trade": "Tirdzniecība",
+    "theme_geography": "Ģeogrāfija un konflikti",
+    "theme_climate": "Klimats",
+    "theme_statistics": "Statistika",
+    "theme_reference": "Atsauces dati"
   }
 }

@@ -243,11 +243,11 @@
   "app_footer": {
     "about": "Rólunk",
     "data_quality": "Adatminőség",
-    "data_sourced_from_sec_edgar_esma_esef_gl": "Adatok forrása: SEC EDGAR, ESMA ESEF, GLEIF &amp; TED (EU közbeszerzések)",
     "footer": "Lábléc",
     "sparql": "SPARQL",
     "help": "Súgó",
-    "development": "Development"
+    "development": "Development",
+    "data_sources": "Adatforrások"
   },
   "article": {
     "by": "szerző:"
@@ -1623,7 +1623,8 @@
       "privacy": "Hogyan kezeli a Dargle a személyes adatokat. Csak alapvető fiókadatokat tárolunk, nincs követő süti, nincs harmadik féltől származó analitika.",
       "sparql": "Kérdezze le SPARQL-lel a Dargle által tükrözött nyílt adatkészleteket — az uniós jogot az EUR-Lexből (CELLAR), az EuroVocot és a Wikidatát.",
       "spending": "Keress EU vállalatokat, ajánlatkérőket, lobbistákat és EU-finanszírozású projekteket. Plusz ami nagy a te országodban.",
-      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way."
+      "development": "Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.",
+      "sources": "A Dargle összes adatforrása: mire és hogyan használjuk őket, a kiadóval, a licenccel és a kért hivatkozással."
     },
     "title": {
       "about": "Rólunk — Dargle",
@@ -1634,7 +1635,8 @@
       "privacy": "Adatvédelmi szabályzat — Dargle",
       "sparql": "SPARQL — Dargle",
       "spending": "Kiadások — EU közbeszerzések a Dargle",
-      "development": "Development — Dargle"
+      "development": "Development — Dargle",
+      "sources": "Adatforrások — Dargle"
     }
   },
   "moderation": {
@@ -2687,5 +2689,25 @@
     "week": "Hét",
     "month": "Hónap",
     "year": "Év"
+  },
+  "sources": {
+    "title": "Adatforrások",
+    "intro": "Minden, amit ez az oldal mutat, az alábbi forrásokból származik. Mindegyiknél: mire használjuk és hogyan szerezzük be, a kiadó és a licenc, valamint az, ahogyan a kiadó hivatkozást kér. A források leírása angol nyelvű.",
+    "used_for": "Mire használjuk:",
+    "updated": "Frissítés",
+    "publisher": "Kiadó",
+    "maintainer": "Karbantartó",
+    "licence": "Licenc",
+    "cite_as": "Hivatkozás",
+    "load_error": "A források listája nem tölthető be.",
+    "theme_procurement": "Közbeszerzés",
+    "theme_corporate": "Cégek és tulajdon",
+    "theme_securities": "Értékpapírok és piacok",
+    "theme_influence": "Lobbizás, szankciók és uniós jog",
+    "theme_trade": "Kereskedelem",
+    "theme_geography": "Földrajz és konfliktusok",
+    "theme_climate": "Éghajlat",
+    "theme_statistics": "Statisztika",
+    "theme_reference": "Referenciaadatok"
   }
 }
