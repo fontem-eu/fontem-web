@@ -15,6 +15,7 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { contractPath } from '../utils/contractPath.js'
 import { useLang } from '../composables/useLang.js'
 import { searchGraph, searchStories } from '../api/search.js'
 import NutsRegionPicker from '../components/NutsRegionPicker.vue'
@@ -98,7 +99,7 @@ function cardLink(r) {
   // the entity.
   if (r.type === 'company') return { to: `/company/${encodeURIComponent(r.id)}` }
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
-  if (r.type === 'contract') return { to: `/contract/${encodeURIComponent(r.id)}` }
+  if (r.type === 'contract') return { to: contractPath(r.id) }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
   // A cohesion project opens on its own grant page, which names who received
   // the money. It used to link to that company, so a grant whose

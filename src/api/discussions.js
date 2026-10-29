@@ -7,6 +7,7 @@
  * post until that check has answered.
  */
 import { request } from './community.js'
+import { contractPath } from '../utils/contractPath.js'
 
 /** The entity kinds a discussion can be about. */
 export const ENTITY_TYPES = ['story', 'company', 'authority', 'lobbyist', 'contract', 'grant']
@@ -138,7 +139,7 @@ export function entityPath(entityType, entityId) {
     case 'company': return `/company/${id}/discussions`
     case 'authority': return `/authority/${id}/discussions`
     case 'lobbyist': return `/lobbyist/${id}`
-    case 'contract': return `/contract/${id}`
+    case 'contract': return contractPath(entityId)
     case 'grant': return `/grant/${id}`
     default: return '/'
   }

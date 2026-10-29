@@ -6,6 +6,7 @@ import { useBack } from '../composables/useBack.js'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { fmtEur, fmtMoney } from '../utils/format.js'
 import { tedNoticeUrl } from '../utils/tedUrl.js'
+import { contractPath } from '../utils/contractPath.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
@@ -310,7 +311,7 @@ v-for="(sib, i) in frameworkSiblings" :key="sib.ted_notice_id || i"
                    notice id would otherwise be a click to /contract/undefined. -->
               <RouterLink
                 v-if="sib.ted_notice_id"
-                :to="`/contract/${sib.ted_notice_id}`"
+                :to="contractPath(sib.ted_notice_id)"
                 :title="sib.title_original ? t('title_translation.hint', { original: sib.title_original }) : undefined"
               >{{ sib.title || $t('contract_detail.untitled_contract') }}</RouterLink>
               <span

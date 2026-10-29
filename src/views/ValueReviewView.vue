@@ -10,6 +10,7 @@
 import { ref, onMounted } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { getAccessToken } from '../api/session.js'
+import { contractPath } from '../utils/contractPath.js'
 
 /**
  * These routes are restricted to platform data admins (fontem-api
@@ -107,7 +108,7 @@ function fmt(v) {
       <tbody>
         <tr v-for="item in items" :key="item.id">
           <td>
-            <router-link :to="`/contract/${item.ted_notice_id}`">{{ item.ted_notice_id }}</router-link>
+            <router-link :to="contractPath(item.ted_notice_id)">{{ item.ted_notice_id }}</router-link>
             <div v-if="item.detail" class="vr-detail">{{ item.detail }}</div>
           </td>
           <td>

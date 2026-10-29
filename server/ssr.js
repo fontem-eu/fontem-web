@@ -303,6 +303,11 @@ async function main() {
     }
 
     const route = classify(url)
+    if (route.kind === 'redirect') {
+      res.writeHead(301, { Location: route.location, 'Cache-Control': 'no-store' })
+      res.end()
+      return
+    }
     if (route.kind === 'private') {
       send(shell, { robots: 'noindex' })
       return

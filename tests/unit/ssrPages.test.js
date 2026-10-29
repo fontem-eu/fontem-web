@@ -105,7 +105,8 @@ describe('contract lists', () => {
     )
     expect(p.html).toContain('<a href="/company/g1">SACYR</a> (+5)')
     expect(p.html).toContain('€100,000,000')
-    expect(p.html).not.toContain('href="/contract/2017') // not addressable: named, not linked
+    // An OJ S reference links by its publication number, the form TED's URLs use.
+    expect(p.html).toContain('<a href="/contract/528558-2017">Old</a>')
     expect(p.html).not.toContain('<td>€5</td>') // held back from totals, so not shown as fact
     const c = companyPage({ ...COMPANY, recent_contracts: [
       { ted_notice_id: 'n2', title: 'IRV', authority: 'Bundesamt', authority_id: 'a9', value_eur: null },
@@ -139,9 +140,9 @@ describe('authority, contract, lobbyist, grant, country pages', () => {
     expect(p.jsonLd[0]['@type']).toBe('GovernmentOrganization')
   })
 
-  it('contract: an id with a slash is one encoded path segment', () => {
+  it('contract: an OJ S reference is addressed by its publication number', () => {
     const p = contractPage({ ted_notice_id: '2017/S 153-317645', title: 'Copiers', authority: {}, contractor: {} }, ctx)
-    expect(p.canonicalPath).toBe('/contract/2017%2FS%20153-317645')
+    expect(p.canonicalPath).toBe('/contract/317645-2017')
     expect(paths.contract('a/b')).toBe('/contract/a%2Fb')
   })
 
@@ -191,7 +192,7 @@ describe('search page', () => {
       { type: 'company', id: 'c1', name: 'Siemens AG', country: 'DEU' },
       { type: 'eu_lobbying', id: '123-45', name: 'Siemens lobbying' },
       { type: 'eu_cohesion', id: 'Q1', name: 'A grant' },
-      { type: 'contract', id: '2017/S 1-2', name: 'Old notice' },
+      { type: 'contract', id: '2017/S 1-000002', name: 'Old notice' },
     ],
   }
 
@@ -201,8 +202,8 @@ describe('search page', () => {
     expect(p.html).toContain('href="/lobbyist/123-45"')
     expect(p.html).toContain('href="/grant/Q1"')
     expect(p.html).toContain('href="/stories/s1"')
-    // An OJ S id has no page the route can address: named, not linked.
-    expect(p.html).not.toContain('href="/contract/2017')
+    // An OJ S reference links by its publication number.
+    expect(p.html).toContain('href="/contract/000002-2017"')
     expect(p.robots).toBe('noindex, follow')
   })
 
@@ -250,11 +251,19 @@ describe('classify', () => {
     expect(classify('/company/c1')).toEqual({ kind: 'company', id: 'c1' })
     expect(classify('/company/c1/contracts')).toEqual({ kind: 'company', id: 'c1' })
     expect(classify('/authority/a1/')).toEqual({ kind: 'authority', id: 'a1' })
-    expect(classify('/contract/2017%2FS%20153-317645')).toEqual({ kind: 'contract', id: '2017/S 153-317645' })
+    expect(classify('/contract/317645-2017')).toEqual({ kind: 'contract', id: '317645-2017' })
     expect(classify('/lobbyist/123-45')).toEqual({ kind: 'lobbyist', id: '123-45' })
     expect(classify('/grant/Q1')).toEqual({ kind: 'grant', id: 'Q1' })
     expect(classify('/country/prt')).toEqual({ kind: 'country', id: 'prt' })
     expect(classify('/stories/s1')).toEqual({ kind: 'story', id: 's1' })
+  })
+
+  it('sends a link built from an OJ S reference to the publication number', () => {
+    const to = { kind: 'redirect', location: '/contract/484950-2019' }
+    expect(classify('/contract/2019%2FS%20200-484950')).toEqual(to)
+    expect(classify('/contract/2019/S%20200-484950')).toEqual(to)
+    expect(classify('/contract/2019/S%20200-484950/')).toEqual(to)
+    expect(classify('/contract/2019/S%20200-48495').kind).toBe('app') // not a reference
   })
 
   it('home, search, countries', () => {

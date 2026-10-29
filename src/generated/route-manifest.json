@@ -111,6 +111,13 @@
       "description": "A single public procurement contract, with its award details."
     },
     {
+      "path": "/contract/:year(\\d{4})/:issue(S[^/]*)",
+      "params": [
+        "year",
+        "issue"
+      ]
+    },
+    {
       "path": "/countries",
       "description": "The member states ranked by how much of their wealth a group holds (?wealth=top1|top10|bottom50|households), then every country in the EU goods-trade data: the 27 member states, every partner they trade with, and Eurostat's statistical partner codes."
     },

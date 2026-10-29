@@ -92,6 +92,7 @@ import SparqlView from './views/SparqlView.vue'
 import AtlasView from './views/AtlasView.vue'
 import PublicSpendingView from './views/PublicSpendingView.vue'
 
+import { contractPath, isOjsReference } from './utils/contractPath.js'
 import './assets/main.css'
 
 const ROUTES = [
@@ -243,7 +244,19 @@ const ROUTES = [
   // /company/<id>/contracts still work.
   { path: '/company/:gmr_id/:view?', component: HomeView },
   { path: '/authority/:authority_id/:view?', component: HomeView },
-  { path: '/contract/:noticeId', component: ContractDetailView },
+  // Pre-eForms contracts are stored under their Official Journal reference
+  // ("2019/S 200-484950"); their pages live under the publication number
+  // ("484950-2019"), which carries no slash. A link built from the
+  // reference, encoded or not, still lands on the page.
+  {
+    path: '/contract/:noticeId',
+    component: ContractDetailView,
+    beforeEnter: (to) => (isOjsReference(to.params.noticeId) ? contractPath(to.params.noticeId) : true),
+  },
+  {
+    path: '/contract/:year(\\d{4})/:issue(S[^/]*)',
+    redirect: (to) => contractPath(`${to.params.year}/${to.params.issue}`),
+  },
 
   // Lobbyist — the EU Transparency Register entry, keyed on
   // disclosure_id because that is the only identifier these records

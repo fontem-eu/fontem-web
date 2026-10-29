@@ -18,6 +18,7 @@
  * { status, title, description, canonicalPath, jsonLd, html, robots? }.
  */
 import { escapeHtml as esc } from './head.js'
+import { contractPath } from '../utils/contractPath.js'
 
 const CANONICAL = (globalThis.process?.env?.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
 const SCHEMA = 'https://schema.org'
@@ -62,7 +63,7 @@ const seg = (id) => encodeURIComponent(String(id))
 export const paths = {
   company: (id) => `/company/${seg(id)}`,
   authority: (id) => `/authority/${seg(id)}`,
-  contract: (id) => `/contract/${seg(id)}`,
+  contract: contractPath,
   lobbyist: (id) => `/lobbyist/${seg(id)}`,
   grant: (id) => `/grant/${seg(id)}`,
   country: (code) => `/country/${seg(code)}`,
@@ -245,9 +246,6 @@ function countryCrumb(ctx, code) {
 
 // ── contracts in lists ───────────────────────────────────────────────
 
-/** A contract id the page route can address: pre-2014 OJ S references
- *  ("2017/S 153-317645") carry a slash the API cannot take as one segment. */
-const addressable = (id) => Boolean(id) && !String(id).includes('/')
 
 /** A value a reader may take at face value: published, and not held back. */
 const shownValue = (c) => (c.value_quarantined ? '' : eur(c.value_eur))
@@ -266,7 +264,7 @@ const partyCell = (p, toPath) => (p.id ? link(toPath(p.id), p.name) : esc(p.name
 function contractTitleCell(c) {
   const id = c.ted_notice_id || c.notice_id
   const title = c.title || c.title_original || c.ted_publication_number || id
-  return addressable(id) ? link(paths.contract(id), title) : esc(title)
+  return id ? link(paths.contract(id), title) : esc(title)
 }
 
 function supplierCell(c) {
@@ -730,7 +728,7 @@ const TYPE_LABEL = {
 const RESULT_PATH = {
   company: paths.company,
   authority: paths.authority,
-  contract: (id) => (addressable(id) ? paths.contract(id) : null),
+  contract: paths.contract,
   eu_lobbying: paths.lobbyist,
   lobbyist: paths.lobbyist,
   eu_cohesion: paths.grant,
