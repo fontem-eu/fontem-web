@@ -2630,7 +2630,8 @@
     "households_history": "Osa leibkondade varast kvartalite kaupa",
     "source_ecb": "Allikas: EKP statistika, vara jaotusarved (eksperimentaalstatistika).",
     "not_covered": "EKP vara jaotusarved hõlmavad euroala ja Ungarit; {country} nende hulka ei kuulu, seega leibkondade andmeid siin ei ole.",
-    "show_table": "Näita tabelina"
+    "show_table": "Näita tabelina",
+    "negative_share": "{group}: {share} kogu netovarast. Nende võlad ületavad nende varasid, seega ei ole ribal neile midagi näidata."
   },
   "widget_node": {
     "remove_widget": "Eemalda vidin"

@@ -2630,7 +2630,8 @@
     "households_history": "Mājsaimniecību bagātības daļa pa ceturkšņiem",
     "source_ecb": "Avots: ECB statistika, bagātības sadalījuma konti (eksperimentālā statistika).",
     "not_covered": "ECB bagātības sadalījuma konti aptver eurozonu un Ungāriju; valsts {country} tajos nav iekļauta, tāpēc mājsaimniecību datu šeit nav.",
-    "show_table": "Rādīt tabulā"
+    "show_table": "Rādīt tabulā",
+    "negative_share": "{group}: {share} no visas neto bagātības. Viņu parādi pārsniedz viņu aktīvus, tāpēc josla viņiem neko nerāda."
   },
   "widget_node": {
     "remove_widget": "Noņemt logrīku"

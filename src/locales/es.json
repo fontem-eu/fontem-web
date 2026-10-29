@@ -2630,7 +2630,8 @@
     "households_history": "Parte de la riqueza de los hogares, por trimestre",
     "source_ecb": "Fuente: estadísticas del BCE, cuentas distributivas de la riqueza (estadísticas experimentales).",
     "not_covered": "Las cuentas distributivas de la riqueza del BCE abarcan la zona del euro y Hungría; {country} no figura en ellas, así que aquí no hay datos por hogares.",
-    "show_table": "Mostrar como tabla"
+    "show_table": "Mostrar como tabla",
+    "negative_share": "{group}: {share} de toda la riqueza neta. Sus deudas superan sus activos, por lo que la barra no muestra nada para ellos."
   },
   "widget_node": {
     "remove_widget": "Eliminar widget"

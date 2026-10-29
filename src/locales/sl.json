@@ -2630,7 +2630,8 @@
     "households_history": "Delež premoženja gospodinjstev po četrtletjih",
     "source_ecb": "Vir: statistika ECB, porazdelitveni računi premoženja (eksperimentalna statistika).",
     "not_covered": "Porazdelitveni računi premoženja ECB zajemajo evrsko območje in Madžarsko; država {country} ni med njimi, zato tu ni podatkov za gospodinjstva.",
-    "show_table": "Prikaži kot tabelo"
+    "show_table": "Prikaži kot tabelo",
+    "negative_share": "{group}: {share} vsega neto premoženja. Njihovi dolgovi presegajo njihova sredstva, zato vrstica zanje nima česa prikazati."
   },
   "widget_node": {
     "remove_widget": "Odstrani pripomoček"

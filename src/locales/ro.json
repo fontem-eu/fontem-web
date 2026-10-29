@@ -2630,7 +2630,8 @@
     "households_history": "Ponderea în averea gospodăriilor, pe trimestre",
     "source_ecb": "Sursa: statisticile BCE, conturile distributive ale averii (statistici experimentale).",
     "not_covered": "Conturile distributive ale averii ale BCE acoperă zona euro și Ungaria; {country} nu se numără printre ele, de aceea aici nu există date pe gospodării.",
-    "show_table": "Afișează ca tabel"
+    "show_table": "Afișează ca tabel",
+    "negative_share": "{group}: {share} din toată averea netă. Datoriile lor depășesc activele, așa că bara nu are nimic de arătat pentru ei."
   },
   "widget_node": {
     "remove_widget": "Elimină widgetul"

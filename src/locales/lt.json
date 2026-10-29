@@ -2630,7 +2630,8 @@
     "households_history": "Namų ūkių turto dalis pagal ketvirčius",
     "source_ecb": "Šaltinis: ECB statistika, turto paskirstymo sąskaitos (eksperimentinė statistika).",
     "not_covered": "ECB turto paskirstymo sąskaitos apima euro zoną ir Vengriją; šalis {country} į jas neįtraukta, todėl namų ūkių duomenų čia nėra.",
-    "show_table": "Rodyti lentelėje"
+    "show_table": "Rodyti lentelėje",
+    "negative_share": "{group}: {share} viso grynojo turto. Jų skolos viršija jų turtą, todėl juosta jiems nieko nerodo."
   },
   "widget_node": {
     "remove_widget": "Pašalinti valdiklį"

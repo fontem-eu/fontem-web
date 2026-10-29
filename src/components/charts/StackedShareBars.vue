@@ -5,6 +5,11 @@
  * and the categorical hue of their position, so a kind has one colour in
  * every row; a part too thin to see stays in the tooltip and the table.
  *
+ * A negative part (a group whose debts exceed its assets) counts in the
+ * whole it belongs to, so every other part's share is its true share, but
+ * it has no width to draw: the bar spans the positive parts, and the table
+ * shows the negative one.
+ *
  * Props:
  *   rows:  [{ key, label, parts: { [partKey]: number }, note?, format? }]
  *   parts: [{ key, label, color? }] // order = stacking order = colour order
@@ -31,21 +36,26 @@ const MIN_VISIBLE = 0.004
 const colored = computed(() => props.parts.map((p, i) => ({ ...p, color: p.color || categorical(i) })))
 
 const bars = computed(() => props.rows.map((row) => {
-  const total = colored.value.reduce((s, p) => s + Math.max(0, row.parts[p.key] || 0), 0)
-  let start = 0
+  const total = colored.value.reduce((s, p) => s + (row.parts[p.key] || 0), 0)
   const segments = colored.value.map((p) => {
-    const value = Math.max(0, row.parts[p.key] || 0)
-    const share = total ? value / total : 0
-    const seg = { ...p, value, share, mid: start + share / 2 }
-    start += share
-    return seg
+    const value = row.parts[p.key] || 0
+    return { ...p, value, share: total > 0 ? value / total : 0 }
   })
+  // Where a drawn part's middle falls along the bar, which spans the
+  // positive shares only.
+  const drawn = segments.reduce((s, seg) => s + Math.max(0, seg.share), 0) || 1
+  let start = 0
+  for (const seg of segments) {
+    const width = Math.max(0, seg.share) / drawn
+    seg.mid = start + width / 2
+    start += width
+  }
   return { ...row, total, segments, fmt: row.format || props.formatValue,
            visible: segments.filter((s) => s.share >= MIN_VISIBLE) }
 }))
 
 const pct = (x) => new Intl.NumberFormat(locale.value, {
-  style: 'percent', maximumFractionDigits: x < 0.1 ? 1 : 0,
+  style: 'percent', maximumFractionDigits: Math.abs(x) < 0.1 ? 1 : 0,
 }).format(x)
 
 const hover = ref(null)

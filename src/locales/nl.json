@@ -2630,7 +2630,8 @@
     "households_history": "Aandeel in het vermogen van huishoudens, per kwartaal",
     "source_ecb": "Bron: ECB-statistieken, verdelingsrekeningen voor vermogen (experimentele statistieken).",
     "not_covered": "De verdelingsrekeningen voor vermogen van de ECB beslaan het eurogebied en Hongarije; {country} hoort daar niet bij, dus hier zijn geen cijfers per huishouden.",
-    "show_table": "Als tabel tonen"
+    "show_table": "Als tabel tonen",
+    "negative_share": "{group}: {share} van het totale nettovermogen. Hun schulden overtreffen hun bezittingen, dus de balk heeft voor hen niets te tonen."
   },
   "widget_node": {
     "remove_widget": "Widget verwijderen"

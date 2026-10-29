@@ -2630,7 +2630,8 @@
     "households_history": "Andel af husholdningernes formue, pr. kvartal",
     "source_ecb": "Kilde: ECB-statistik, fordelingsregnskaber for formue (eksperimentel statistik).",
     "not_covered": "ECB's fordelingsregnskaber for formue dækker euroområdet og Ungarn; {country} er ikke blandt dem, så her er der ingen tal for husholdninger.",
-    "show_table": "Vis som tabel"
+    "show_table": "Vis som tabel",
+    "negative_share": "{group}: {share} af al nettoformue. Deres gæld overstiger deres aktiver, så bjælken har intet at vise for dem."
   },
   "widget_node": {
     "remove_widget": "Fjern widget"

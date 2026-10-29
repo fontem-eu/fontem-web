@@ -2630,7 +2630,8 @@
     "households_history": "Parte da riqueza dos agregados familiares, por trimestre",
     "source_ecb": "Fonte: estatísticas do BCE, contas distributivas da riqueza (estatísticas experimentais).",
     "not_covered": "As contas distributivas da riqueza do BCE abrangem a área do euro e a Hungria; {country} não faz parte delas, pelo que aqui não há dados por agregado familiar.",
-    "show_table": "Mostrar como tabela"
+    "show_table": "Mostrar como tabela",
+    "negative_share": "{group}: {share} de toda a riqueza líquida. As suas dívidas excedem os seus ativos, pelo que a barra nada tem a mostrar para eles."
   },
   "widget_node": {
     "remove_widget": "Remover widget"

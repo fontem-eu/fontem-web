@@ -2630,7 +2630,8 @@
     "households_history": "Part du patrimoine des ménages, par trimestre",
     "source_ecb": "Source : statistiques de la BCE, comptes distributionnels du patrimoine (statistiques expérimentales).",
     "not_covered": "Les comptes distributionnels du patrimoine de la BCE couvrent la zone euro et la Hongrie ; {country} n'en fait pas partie, il n'y a donc pas de chiffres par ménage ici.",
-    "show_table": "Afficher en tableau"
+    "show_table": "Afficher en tableau",
+    "negative_share": "{group} : {share} de tout le patrimoine net. Leurs dettes dépassent leurs actifs, la barre n'a donc rien à montrer pour eux."
   },
   "widget_node": {
     "remove_widget": "Supprimer le widget"

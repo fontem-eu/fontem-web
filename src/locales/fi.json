@@ -2630,7 +2630,8 @@
     "households_history": "Osuus kotitalouksien varallisuudesta neljännesvuosittain",
     "source_ecb": "Lähde: EKP:n tilastot, varallisuuden jakaumatilinpito (kokeellinen tilasto).",
     "not_covered": "EKP:n varallisuuden jakaumatilinpito kattaa euroalueen ja Unkarin; {country} ei kuulu niihin, joten kotitalouksien lukuja ei ole.",
-    "show_table": "Näytä taulukkona"
+    "show_table": "Näytä taulukkona",
+    "negative_share": "{group}: {share} koko nettovarallisuudesta. Heidän velkansa ylittävät heidän varansa, joten palkki ei näytä heille mitään."
   },
   "widget_node": {
     "remove_widget": "Poista vimpain"

@@ -2630,7 +2630,8 @@
     "households_history": "Podiel na majetku domácností po štvrťrokoch",
     "source_ecb": "Zdroj: štatistika ECB, distribučné účty majetku (experimentálna štatistika).",
     "not_covered": "Distribučné účty majetku ECB zahŕňajú eurozónu a Maďarsko; krajina {country} medzi nimi nie je, preto tu údaje za domácnosti chýbajú.",
-    "show_table": "Zobraziť ako tabuľku"
+    "show_table": "Zobraziť ako tabuľku",
+    "negative_share": "{group}: {share} celkového čistého majetku. Ich dlhy prevyšujú ich aktíva, takže pruh pre nich nemá čo zobraziť."
   },
   "widget_node": {
     "remove_widget": "Odstrániť widget"

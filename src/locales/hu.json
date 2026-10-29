@@ -2630,7 +2630,8 @@
     "households_history": "Részesedés a háztartások vagyonából negyedévente",
     "source_ecb": "Forrás: EKB-statisztika, vagyoneloszlási számlák (kísérleti statisztika).",
     "not_covered": "Az EKB vagyoneloszlási számlái az euróövezetre és Magyarországra terjednek ki; {country} nincs köztük, ezért itt nincsenek háztartási adatok.",
-    "show_table": "Megjelenítés táblázatként"
+    "show_table": "Megjelenítés táblázatként",
+    "negative_share": "{group}: {share} a teljes nettó vagyonból. Tartozásaik meghaladják eszközeiket, ezért a sáv számukra nem mutat semmit."
   },
   "widget_node": {
     "remove_widget": "Widget eltávolítása"
