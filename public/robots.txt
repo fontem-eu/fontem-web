@@ -1,81 +1,43 @@
 # Dargle — the primary-source transparency platform.
 #
-# We explicitly allow the major AI crawlers. The platform exists so that
-# verifiable facts are easier to find and harder to hide; having our
-# content indexable and RAG-retrievable is part of that mission.
+# Search engines and AI crawlers are welcome. The platform exists so that
+# verifiable facts are easier to find and harder to hide; having its pages
+# indexed, cited and retrievable is part of that mission. Every entity page
+# is server-rendered, so no JavaScript is needed to read it. A guide for AI
+# assistants is at /llms.txt.
 #
-# The only disallow set is for routes that are either per-user
-# (my-reports, activity) or unlikely to be useful in search results
-# (admin tools, login). Everything else is fair game.
+# The only disallow set is for routes that are either per-user (my-reports,
+# activity) or not useful in an index (admin tools, login, the JSON APIs).
+#
+# One group, every crawler named: the policy is the same for all of them,
+# and naming them makes any future difference an explicit edit rather than
+# something inherited from `*`.
 
 User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
-# AI crawlers — spelled out so future policy tightening is explicit
-# rather than inherited from User-agent: *.
-User-agent: GPTBot
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
-User-agent: CCBot
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
 User-agent: Googlebot
-Allow: /
-Disallow: /admin
-Disallow: /my-reports
-Disallow: /activity
-Disallow: /ai-usage
-Disallow: /login
-Disallow: /api/
-Disallow: /capi/
-
+User-agent: Google-Extended
 User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: MistralAI-User
 Allow: /
 Disallow: /admin
 Disallow: /my-reports
+Disallow: /my-stories
+Disallow: /my-reviews
 Disallow: /activity
 Disallow: /ai-usage
+Disallow: /account
 Disallow: /login
 Disallow: /api/
 Disallow: /capi/

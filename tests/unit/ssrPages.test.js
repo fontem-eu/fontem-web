@@ -1,0 +1,294 @@
+/**
+ * The server-rendered reading pages (src/ssr/pages.js) and the routing
+ * that picks them (src/ssr/routes.js).
+ *
+ * These pages are what crawlers and LLM fetchers read, since neither runs
+ * JavaScript. What has to hold: every API value is escaped, a missing
+ * entity is a real 404 that nothing indexes, ids that carry slashes
+ * survive as one path segment, and titles and descriptions stay inside
+ * what search results show.
+ */
+import { describe, it, expect } from 'vitest'
+import {
+  authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
+  grantPage, homePage, lobbyistPage, notFoundPage, searchPage, paths,
+} from '../../src/ssr/pages.js'
+import { classify, looksAutomated } from '../../src/ssr/routes.js'
+import { jsonForScript, renderHead } from '../../src/ssr/head.js'
+
+const EVIL = '<script>alert(1)</script>"&\''
+const ctx = { countryName: (c) => ({ DEU: 'Germany', PRT: 'Portugal', NLD: 'Netherlands' })[c] }
+
+const COMPANY = {
+  gmr_id: 'c1',
+  company_name: 'ACME GmbH',
+  country: 'DEU',
+  contract_count: 3,
+  total_contract_value_eur: 4_500_000,
+  recent_contracts: [
+    { ted_notice_id: '481931-2023', title: 'Frigates', value_eur: 4_000_000, award_date: '2023-08-08',
+      authority: { authority_id: 'a1', name: 'Bundesamt' } },
+  ],
+  directors: [{ name: 'Jane Doe', role: 'CEO' }],
+  group: { root_id: 'r1', root_name: 'ACME Holding', entity_count: 4, members: [{ gmr_id: 'm1', name: 'ACME Sub', contracts: 2 }] },
+  wikidata_qid: 'Q42',
+}
+
+const GRAPH = {
+  nodes: [
+    { id: 'c1', type: 'Company', label: 'ACME GmbH', properties: { city: 'Berlin', lei: 'LEI123', aliases: ['ACME'] } },
+    { id: 'p1', type: 'Company', label: 'Parent AG', properties: {} },
+    { id: 's1', type: 'Company', label: 'Child BV', properties: {} },
+    { id: 'd1', type: 'Disclosure', label: 'ACME lobbying', properties: { system: 'eu-transparency-register', disclosure_id: '123-45' } },
+    { id: 'd2', type: 'Disclosure', label: 'A cohesion project', properties: { system: 'eu-cohesion', disclosure_id: 'Q99' } },
+  ],
+  edges: [
+    { source: 'c1', target: 'p1', type: 'SUBSIDIARY_OF' },
+    { source: 's1', target: 'c1', type: 'SUBSIDIARY_OF' },
+    { source: 'd1', target: 'c1', type: 'FILED_BY' },
+    { source: 'd2', target: 'c1', type: 'FILED_BY' },
+  ],
+}
+
+describe('company page', () => {
+  it('says what the profile says, with links a reader can follow', () => {
+    const p = companyPage(COMPANY, GRAPH, ctx)
+    expect(p.status).toBe(200)
+    expect(p.canonicalPath).toBe('/company/c1')
+    expect(p.html).toContain('<h1>ACME GmbH</h1>')
+    expect(p.html).toContain('href="/contract/481931-2023"')
+    expect(p.html).toContain('href="/authority/a1"')
+    expect(p.html).toContain('href="/company/r1"') // the group's root
+    expect(p.html).toContain('href="/company/m1"') // a group member
+    // Ownership comes from the profile's group, never the raw edges.
+    expect(p.html).not.toContain('href="/company/p1"')
+    expect(p.html).toContain('href="/lobbyist/123-45"')
+    expect(p.html).toContain('href="/grant/Q99"')
+    expect(p.html).toContain('href="/country/DEU"')
+    expect(p.description).toMatch(/registered in Germany/)
+    expect(p.jsonLd.find((d) => d['@type'] === 'Organization').leiCode).toBe('LEI123')
+    expect(p.jsonLd.some((d) => d['@type'] === 'BreadcrumbList')).toBe(true)
+  })
+
+  it('is a 404 that nothing indexes when the company does not exist', () => {
+    // /companies/<id> answers 200 with a null name for an unknown id.
+    const p = companyPage({ gmr_id: 'x', company_name: null }, null, ctx)
+    expect(p.status).toBe(404)
+    expect(p.robots).toBe('noindex')
+    expect(p.canonicalPath).toBeNull()
+  })
+
+  it('escapes every value from the API', () => {
+    const p = companyPage({ ...COMPANY, company_name: EVIL }, GRAPH, ctx)
+    expect(p.html).not.toContain('<script>')
+    expect(p.html).toContain('&lt;script&gt;')
+  })
+})
+
+describe('connections', () => {
+  it('sorts the neighbourhood into lobbying and grants', () => {
+    const c = connections(GRAPH, 'c1')
+    expect(c.lobbying.map((n) => n.id)).toEqual(['d1'])
+    expect(c.grants.map((n) => n.id)).toEqual(['d2'])
+  })
+})
+
+describe('contract lists', () => {
+  it('read the flattened list shape: buyer and supplier as names beside their ids', () => {
+    const p = authorityPage(
+      { authority_id: 'a1', authority_name: 'IP', contract_count: 1, recent_contracts: [] },
+      { contracts: [
+        { ted_notice_id: 'n1', title: 'Rail', value_eur: 1e8, contractor: 'SACYR', contractor_gmr_id: 'g1', contractor_count: 6 },
+        { ted_notice_id: '2017/S 250-528558', title: 'Old', value_eur: 5, value_quarantined: true },
+      ] },
+      ctx,
+    )
+    expect(p.html).toContain('<a href="/company/g1">SACYR</a> (+5)')
+    expect(p.html).toContain('€100,000,000')
+    expect(p.html).not.toContain('href="/contract/2017') // not addressable: named, not linked
+    expect(p.html).not.toContain('<td>€5</td>') // held back from totals, so not shown as fact
+    const c = companyPage({ ...COMPANY, recent_contracts: [
+      { ted_notice_id: 'n2', title: 'IRV', authority: 'Bundesamt', authority_id: 'a9', value_eur: null },
+    ] }, null, ctx)
+    expect(c.html).toContain('<a href="/authority/a9">Bundesamt</a>')
+  })
+})
+
+describe('country names', () => {
+  it('drop the trade statistics\' "(incl. …)" qualifier', () => {
+    const p = companyPage(COMPANY, GRAPH, { countryName: () => "Germany (incl. German Democratic Republic 'DD' from 1991)" })
+    expect(p.title).toBe('ACME GmbH (Germany) — Dargle')
+    expect(p.description).toMatch(/registered in Germany\./)
+  })
+})
+
+describe('authority, contract, lobbyist, grant, country pages', () => {
+  it('authority: names its suppliers and its spend', () => {
+    const p = authorityPage(
+      { authority_id: 'a1', authority_name: 'Infraestruturas de Portugal', country: 'PRT', contract_count: 1494, total_spend_eur: 2e9, recent_contracts: [] },
+      { contracts: [{ ted_notice_id: 'n1', title: 'Rail', value_eur: 1e8, contractor: { gmr_id: 'c9', name: 'Builder SA' } }] },
+      ctx,
+    )
+    expect(p.html).toContain('href="/company/c9"')
+    expect(p.description).toMatch(/awarded 1,494 public contracts/)
+    expect(p.jsonLd[0]['@type']).toBe('GovernmentOrganization')
+  })
+
+  it('contract: an id with a slash is one encoded path segment', () => {
+    const p = contractPage({ ted_notice_id: '2017/S 153-317645', title: 'Copiers', authority: {}, contractor: {} }, ctx)
+    expect(p.canonicalPath).toBe('/contract/2017%2FS%20153-317645')
+    expect(paths.contract('a/b')).toBe('/contract/a%2Fb')
+  })
+
+  it('contract: a missing one is a 404', () => {
+    expect(contractPage(null, ctx).status).toBe(404)
+  })
+
+  it('lobbyist: spend, goals and the register entry', () => {
+    const p = lobbyistPage({
+      disclosure_id: '000075850398-74', name: 'Biogasrat+ e.V.', category: 'Trade and business associations',
+      country_iso: 'DEU', declared_spend: { min_eur: 10000, max_eur: 24999 }, goals: 'Biogas.', goals_lang: 'de',
+      interests: ['Energy'], register_url: 'https://transparency-register.europa.eu/x',
+    }, ctx)
+    expect(p.html).toContain('<p lang="de">Biogas.</p>')
+    expect(p.html).toContain('href="https://transparency-register.europa.eu/x"')
+    expect(p.description).toMatch(/Declared lobbying spend/)
+  })
+
+  it('a link only becomes a link when it is http(s)', () => {
+    const p = lobbyistPage({ disclosure_id: '1', name: 'X', website: 'javascript:alert(1)' }, ctx)
+    expect(p.html).not.toContain('javascript:')
+  })
+
+  it('grant: beneficiaries link to their company', () => {
+    const p = grantPage({
+      disclosure_id: 'Q7389050', title: 'Innovation vouchers', country: 'CZE', eu_contribution: 3786.36,
+      beneficiaries: [{ name: 'H.L.F. spol. s r.o.', gmr_id: 'b1' }], kohesio_url: 'https://kohesio.ec.europa.eu/en/projects/Q7389050',
+    }, ctx)
+    expect(p.html).toContain('href="/company/b1"')
+    expect(p.jsonLd[0]['@type']).toBe('MonetaryGrant')
+  })
+
+  it('countries and a country', () => {
+    const list = [{ code: 'PRT', label: 'Portugal', reporter: true }, { code: 'AFG', label: 'Afghanistan', reporter: false }]
+    const all = countriesPage(list)
+    expect(all.html).toContain('href="/country/PRT"')
+    expect(all.html).not.toContain('Afghanistan')
+    const one = countryPage({ code: 'PRT', label: 'Portugal', years: [{ year: 2025, months: 12, exports_eur: 8e10, imports_eur: 1e11 }] })
+    expect(one.description).toMatch(/In 2025 it exported/)
+    expect(countryPage(null).status).toBe(404)
+  })
+})
+
+describe('search page', () => {
+  const graph = {
+    results: [
+      { type: 'company', id: 'c1', name: 'Siemens AG', country: 'DEU' },
+      { type: 'eu_lobbying', id: '123-45', name: 'Siemens lobbying' },
+      { type: 'eu_cohesion', id: 'Q1', name: 'A grant' },
+      { type: 'contract', id: '2017/S 1-2', name: 'Old notice' },
+    ],
+  }
+
+  it('links each result to its page and stays out of indexes', () => {
+    const p = searchPage('siemens', graph, [{ id: 's1', title: 'A story' }], ctx)
+    expect(p.html).toContain('href="/company/c1"')
+    expect(p.html).toContain('href="/lobbyist/123-45"')
+    expect(p.html).toContain('href="/grant/Q1"')
+    expect(p.html).toContain('href="/stories/s1"')
+    // An OJ S id has no page the route can address: named, not linked.
+    expect(p.html).not.toContain('href="/contract/2017')
+    expect(p.robots).toBe('noindex, follow')
+  })
+
+  it('works without JavaScript: a GET form to /search', () => {
+    const p = searchPage('', null, null, ctx)
+    expect(p.html).toContain('<form class="sp-search-big" action="/search" method="get">')
+    expect(p.html).toContain('name="q"')
+  })
+
+  it('escapes the query it echoes', () => {
+    expect(searchPage(EVIL, { results: [] }, [], ctx).html).not.toContain('<script>')
+  })
+})
+
+describe('home page', () => {
+  it('says what Dargle is and lists the latest stories', () => {
+    const p = homePage([{ id: 's1', title: 'Why X', abstract: 'Because Y.' }], [{ code: 'PRT', label: 'Portugal', reporter: true }])
+    expect(p.html).toContain('checking claims about Europe against the numbers')
+    expect(p.html).toContain('href="/stories/s1"')
+    expect(p.html).toContain('href="/country/PRT"')
+    expect(p.canonicalPath).toBe('/')
+  })
+})
+
+describe('every page fits what a results page shows', () => {
+  it('titles ≤ 60 characters, descriptions ≤ 160', () => {
+    const long = 'A'.repeat(300)
+    for (const p of [
+      companyPage({ ...COMPANY, company_name: long }, GRAPH, ctx),
+      authorityPage({ authority_id: 'a', authority_name: long, contract_count: 0 }, null, ctx),
+      contractPage({ ted_notice_id: 'n', title: long }, ctx),
+      lobbyistPage({ disclosure_id: '1', name: long, goals: long }, ctx),
+      grantPage({ disclosure_id: 'Q', title: long, description: long }, ctx),
+      searchPage(long, { results: [] }, [], ctx),
+      notFoundPage(),
+    ]) {
+      expect(p.title.length).toBeLessThanOrEqual(60)
+      expect(p.description.length).toBeLessThanOrEqual(160)
+    }
+  })
+})
+
+describe('classify', () => {
+  it('picks the entity routes and decodes their id once', () => {
+    expect(classify('/company/c1')).toEqual({ kind: 'company', id: 'c1' })
+    expect(classify('/company/c1/contracts')).toEqual({ kind: 'company', id: 'c1' })
+    expect(classify('/authority/a1/')).toEqual({ kind: 'authority', id: 'a1' })
+    expect(classify('/contract/2017%2FS%20153-317645')).toEqual({ kind: 'contract', id: '2017/S 153-317645' })
+    expect(classify('/lobbyist/123-45')).toEqual({ kind: 'lobbyist', id: '123-45' })
+    expect(classify('/grant/Q1')).toEqual({ kind: 'grant', id: 'Q1' })
+    expect(classify('/country/prt')).toEqual({ kind: 'country', id: 'prt' })
+    expect(classify('/stories/s1')).toEqual({ kind: 'story', id: 's1' })
+  })
+
+  it('home, search, countries', () => {
+    expect(classify('/').kind).toBe('home')
+    expect(classify('/search').kind).toBe('search')
+    expect(classify('/countries').kind).toBe('countries')
+  })
+
+  it('private pages are not rendered, and are marked for no index', () => {
+    for (const p of ['/admin', '/admin/users', '/account', '/login', '/my-stories', '/studio/p/1', '/stories/s1/edit', '/stories/s1/reviews/r1']) {
+      expect(classify(p).kind, p).toBe('private')
+    }
+  })
+
+  it('everything else is the SPA\'s to answer', () => {
+    expect(classify('/about').kind).toBe('app')
+    expect(classify('/no-such-page').kind).toBe('app')
+    expect(classify('/company/%E0%A4%A').kind).toBe('app') // undecodable id
+  })
+})
+
+describe('looksAutomated', () => {
+  it('tells crawlers from browsers', () => {
+    expect(looksAutomated('Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)')).toBe(true)
+    expect(looksAutomated('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0)')).toBe(true)
+    expect(looksAutomated('Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0')).toBe(false)
+  })
+})
+
+describe('head', () => {
+  it('JSON-LD cannot close its own script element', () => {
+    const out = jsonForScript({ headline: '</script><script>alert(1)</script>' })
+    expect(out).not.toContain('</script>')
+    expect(JSON.parse(out).headline).toBe('</script><script>alert(1)</script>')
+    expect(renderHead({ jsonLd: [{ a: '</script>' }] })).not.toMatch(/<\/script><\/script>/)
+  })
+
+  it('carries a robots directive when the page sets one', () => {
+    expect(renderHead({ title: 't', robots: 'noindex' })).toContain('<meta name="robots" content="noindex"/>')
+    expect(renderHead({ title: 't' })).not.toContain('name="robots"')
+  })
+})

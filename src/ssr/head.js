@@ -19,7 +19,19 @@ export function escapeHtml(s) {
 }
 
 /**
- * @param head  { title, description, canonical, ogImage, jsonLd }
+ * JSON for inside a <script> element. JSON.stringify leaves `<` alone, so a
+ * story titled `</script><script>…` would close the element and run as
+ * markup; \u003c is the same string to a JSON parser and inert to HTML.
+ */
+export function jsonForScript(doc) {
+  return JSON.stringify(doc)
+    .replaceAll('<', '\\u003c')
+    .replaceAll('\u2028', '\\u2028')
+    .replaceAll('\u2029', '\\u2029')
+}
+
+/**
+ * @param head  { title, description, canonical, ogImage, jsonLd, robots }
  * @param opts  { canonical: boolean } — false for the SPA fallback shell.
  *
  * Omitting the canonical is deliberate and is the whole point of the
@@ -61,7 +73,10 @@ export function renderHead(head, { canonical = true } = {}) {
       `<meta name="twitter:image" content="${img}"/>`,
     )
   }
+  if (head.robots) {
+    parts.push(`<meta name="robots" content="${escapeHtml(head.robots)}"/>`)
+  }
   parts.push(...(head.jsonLd || []).map(
-    (doc) => `<script type="application/ld+json">${JSON.stringify(doc)}</script>`))
+    (doc) => `<script type="application/ld+json">${jsonForScript(doc)}</script>`))
   return parts.join('\n    ')
 }

@@ -7,7 +7,7 @@
  * build time and served by nginx.
  */
 import { renderToString } from 'vue/server-renderer'
-import { createDargleApp } from './app.js'
+import { createDargleApp, createDargleRouter } from './app.js'
 import { buildJsonLd } from './ssr/jsonLd.js'
 import { titleForPath, descriptionForPath } from './ssr/meta.js'
 
@@ -45,6 +45,23 @@ export async function render(url, context = {}) {
     ogImage: `${origin}/og-card.png`,
   }
   return { html, head }
+}
+
+/**
+ * What the SPA router makes of a URL, for the SSR server to answer with
+ * the right status: `known: false` is the catch-all not-found route (a
+ * 404, not a 200 shell), and `redirect` the target of a route that only
+ * redirects (a 301 for crawlers, rather than a client-side hop).
+ */
+export function resolveRoute(url) {
+  const router = createDargleRouter(true)
+  const resolved = router.resolve(url)
+  if (resolved.name === 'not-found') return { known: false }
+  const record = resolved.matched[0]
+  let redirect = record?.redirect
+  if (typeof redirect === 'function') redirect = redirect(resolved)
+  if (redirect && typeof redirect === 'object') redirect = router.resolve(redirect).fullPath
+  return { known: true, ...(typeof redirect === 'string' ? { redirect } : {}) }
 }
 
 function absoluteOrigin(requestHost, requestProto) {
