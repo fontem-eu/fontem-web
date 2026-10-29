@@ -34,26 +34,3 @@ export function flagOf(iso2) {
   if (!iso2 || !/^[A-Z]{2}$/.test(iso2)) return ''
   return String.fromCodePoint(...[...iso2].map((c) => 0x1f1e6 + c.codePointAt(0) - 65))
 }
-
-/**
- * Events and EU measures that show in Russian trade, as the month they took
- * effect. Marked on a timeline only when Russia is one side of it: the dates
- * are what explains the cliffs — crude by sea stops in December 2022, refined
- * products in February 2023, while pipeline crude to Hungary and Slovakia
- * (exempt) carries on. The history from 1988 adds 2008 and 2014: the first
- * EU economic sanctions and Russia's ban on EU food came in August 2014.
- */
-const SANCTIONS = [
-  { x: '2008-08', key: 'georgia_war' },
-  { x: '2014-03', key: 'crimea' },
-  { x: '2014-08', key: 'first_sanctions' },
-  { x: '2022-02', key: 'invasion' },
-  { x: '2022-08', key: 'coal_embargo' },
-  { x: '2022-12', key: 'crude_embargo' },
-  { x: '2023-02', key: 'products_embargo' },
-  { x: '2025-03', key: 'lng_transshipment' },
-]
-
-export function sanctionEvents(t) {
-  return SANCTIONS.map((e) => ({ x: e.x, label: t(`country.event_${e.key}`) }))
-}

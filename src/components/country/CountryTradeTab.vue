@@ -21,7 +21,7 @@ import Sparkline from '../charts/Sparkline.vue'
 import GranularityToggle from './GranularityToggle.vue'
 import { getCountryTrade, getCountryTradeSeries } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
-import { countryName, flagOf, monthLabel, sanctionEvents } from './countryNames.js'
+import { countryName, flagOf, monthLabel } from './countryNames.js'
 import { atGranularity, granularityOf, granularityQuery, timelineMarks } from './tradeSeries.js'
 
 const props = defineProps({
@@ -201,13 +201,11 @@ const chartFormat = computed(() => ({
 }[metric.value]))
 
 // The newest month, which Eurostat publishes before every member state has
-// reported in full (per year: the year in progress); and sanctions
-// milestones when Russia is one side.
+// reported in full (per year: the year in progress).
 const events = computed(() => {
   const periods = new Set(atGranularity(series.value, granularity.value).map((p) => p.period))
-  const russia = props.country.code === 'RUS' || partner.value === 'RUS'
-  return timelineMarks(russia ? sanctionEvents(t) : [], props.country.latest_period,
-    granularity.value, t).filter((e) => periods.has(e.x))
+  return timelineMarks(props.country.latest_period, granularity.value, t)
+    .filter((e) => periods.has(e.x))
 })
 const latestLabel = computed(() => monthLabel(props.country.latest_period, locale.value))
 

@@ -23,7 +23,7 @@ vi.mock('../../src/api/countries.js', () => ({
 import * as api from '../../src/api/countries.js'
 import CountryView from '../../src/views/CountryView.vue'
 import CountriesView from '../../src/views/CountriesView.vue'
-import { countryName, flagOf, sanctionEvents } from '../../src/components/country/countryNames.js'
+import { countryName, flagOf } from '../../src/components/country/countryNames.js'
 
 const GERMANY = {
   code: 'DEU', iso2: 'DE', label: 'Germany', perspective: 'reporter', reporter: true,
@@ -108,13 +108,10 @@ describe('CountryView', () => {
     expect(wrapper.text()).toContain('EU members selling to it')
   })
 
-  it('marks the sanctions milestones on Russia\'s timeline', async () => {
+  it('marks only what the data says on Russia\'s timeline: the provisional month', async () => {
     const { wrapper } = await mountAt('/country/RUS')
     const chart = wrapper.findComponent({ name: 'MultiLineChart' })
-    const marks = chart.props('events').map((e) => e.x)
-    expect(marks).toContain('2022-12')
-    expect(marks).toEqual(expect.arrayContaining(['2008-08', '2014-03', '2014-08']))
-    expect(chart.props('events').find((e) => e.x === '2014-03').label).toBe('Russia annexes Crimea')
+    expect(chart.props('events').map((e) => e.x)).toEqual(['2026-08'])
   })
 
   it('warns that a mirror before 1999 covers only the members of the time', async () => {
@@ -128,7 +125,7 @@ describe('CountryView', () => {
     expect(overview(wrapper)).toContain('ten of today\'s 27 until 1994')
   })
 
-  it('plots the overview per year when asked, with events on their year', async () => {
+  it('plots the overview per year when asked, naming the year in progress', async () => {
     const { wrapper, router } = await mountAt('/country/RUS')
     await wrapper.find('[data-testid="granularity-year"]').trigger('click')
     await flushPromises()
@@ -137,10 +134,7 @@ describe('CountryView', () => {
     // Nov + Dec 2022 (€3bn + €1bn) are one point for 2022, on both lines.
     expect(chart.props('series').map((s) => s.points)).toEqual([
       [{ x: '2022', y: 4e9 }], [{ x: '2022', y: 4e9 }]])
-    const marks = chart.props('events')
-    expect(marks.filter((e) => e.x === '2014').map((e) => e.label)).toEqual([
-      'Russia annexes Crimea', 'EU economic sanctions; Russian food ban'])
-    expect(marks).toContainEqual({ x: '2026', label: '2026 (first 8 months)' })
+    expect(chart.props('events')).toEqual([{ x: '2026', label: '2026 (first 8 months)' }])
     expect(wrapper.find('[data-testid="country-overview"] h2').text())
       .toBe('Imports and exports per year')
     await wrapper.find('[data-testid="granularity-month"]').trigger('click')
@@ -276,6 +270,5 @@ describe('country names', () => {
     expect(countryName('QS', null, 'Stores and provisions', 'fr')).toBe('Stores and provisions')
     expect(flagOf('PT')).toBe('🇵🇹')
     expect(flagOf(null)).toBe('')
-    expect(sanctionEvents((k) => k).find((e) => e.x === '2022-12')).toEqual({ x: '2022-12', label: 'country.event_crude_embargo' })
   })
 })

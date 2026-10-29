@@ -680,14 +680,6 @@
     "showing": "Näytetään {shown} / {total}",
     "confidential_note": "Osa kaupasta on luottamuksellista. Eurostat julkaisee sen määrittelemättömien kumppanien alla (esimerkiksi ”ei eritelty kaupallisista tai sotilaallisista syistä”) tai ryhmätason koodeilla, kuten 27XX, joten puuttuva kumppani ei todista, ettei kauppaa olisi käyty.",
     "source": "Lähde: Eurostat Comext (DS-045409), EU:n jäsenvaltioiden tullitilastot HS-nimikkeittäin ja kuukausittain. Arvot euroina, määrät nettopainona.",
-    "event_georgia_war": "Venäjän ja Georgian sota",
-    "event_crimea": "Venäjä liittää Krimin itseensä",
-    "event_first_sanctions": "EU:n talouspakotteet; Venäjän elintarvikekielto",
-    "event_invasion": "Venäjä hyökkää Ukrainaan",
-    "event_coal_embargo": "EU:n kivihiilen tuontikielto",
-    "event_crude_embargo": "Raakaöljyn tuontikielto ja hintakatto",
-    "event_products_embargo": "Öljytuotteiden tuontikielto",
-    "event_lng_transshipment": "LNG:n uudelleenlastauskielto",
     "wealth": "Varallisuus"
   },
   "data_quality": {

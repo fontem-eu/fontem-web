@@ -680,14 +680,6 @@
     "showing": "{shown} sur {total} affichés",
     "confidential_note": "Une partie des échanges est confidentielle. Eurostat la publie sous des partenaires non spécifiés (par exemple « non spécifié pour raisons commerciales ou militaires ») ou sous des codes au niveau du chapitre comme 27XX : l'absence d'un partenaire ne prouve donc pas qu'aucun échange n'a eu lieu.",
     "source": "Source : Eurostat Comext (DS-045409), les statistiques douanières des États membres de l'UE, par position HS et par mois. Valeurs en euros, volumes en masse nette.",
-    "event_georgia_war": "Guerre russo-géorgienne",
-    "event_crimea": "La Russie annexe la Crimée",
-    "event_first_sanctions": "Sanctions économiques de l'UE ; embargo alimentaire russe",
-    "event_invasion": "La Russie envahit l'Ukraine",
-    "event_coal_embargo": "Embargo de l'UE sur le charbon",
-    "event_crude_embargo": "Embargo sur le pétrole brut et plafonnement des prix",
-    "event_products_embargo": "Embargo sur les produits pétroliers raffinés",
-    "event_lng_transshipment": "Interdiction du transbordement de GNL",
     "wealth": "Patrimoine"
   },
   "data_quality": {

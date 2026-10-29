@@ -19,7 +19,7 @@ import MultiLineChart from '../components/charts/MultiLineChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
 import GranularityToggle from '../components/country/GranularityToggle.vue'
-import { countryName, flagOf, monthLabel, sanctionEvents } from '../components/country/countryNames.js'
+import { countryName, flagOf, monthLabel } from '../components/country/countryNames.js'
 import {
   atGranularity, granularityOf, granularityQuery, timelineMarks,
 } from '../components/country/tradeSeries.js'
@@ -138,7 +138,6 @@ async function loadOverview() {
 watch([country, view], loadOverview)
 
 const events = computed(() => timelineMarks(
-  code.value === 'RUS' ? sanctionEvents(t) : [],
   country.value?.latest_period, granularity.value, t))
 
 function topLink(flow, by, row) {

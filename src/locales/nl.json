@@ -680,14 +680,6 @@
     "showing": "{shown} van {total} weergegeven",
     "confidential_note": "Een deel van de handel is vertrouwelijk. Eurostat publiceert die onder niet-gespecificeerde partners (bijvoorbeeld ‘niet gespecificeerd om commerciële of militaire redenen’) of onder codes op hoofdstukniveau zoals 27XX. Een ontbrekende partner bewijst dus niet dat er niets is verhandeld.",
     "source": "Bron: Eurostat Comext (DS-045409), de douanestatistieken van de EU-lidstaten, per HS-post en maand. Waarden in euro, volumes als nettomassa.",
-    "event_georgia_war": "Russisch-Georgische oorlog",
-    "event_crimea": "Rusland annexeert de Krim",
-    "event_first_sanctions": "Economische sancties van de EU; Russisch voedselembargo",
-    "event_invasion": "Rusland valt Oekraïne binnen",
-    "event_coal_embargo": "Kolenembargo van de EU",
-    "event_crude_embargo": "Embargo op ruwe olie en prijsplafond",
-    "event_products_embargo": "Embargo op geraffineerde producten",
-    "event_lng_transshipment": "Verbod op overslag van lng",
     "wealth": "Vermogen"
   },
   "data_quality": {

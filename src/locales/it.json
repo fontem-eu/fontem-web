@@ -680,14 +680,6 @@
     "showing": "{shown} di {total} visualizzati",
     "confidential_note": "Una parte degli scambi è riservata. Eurostat la pubblica sotto partner non specificati (ad esempio «non specificato per motivi commerciali o militari») o con codici a livello di capitolo come 27XX: l'assenza di un partner non prova quindi che non vi siano stati scambi.",
     "source": "Fonte: Eurostat Comext (DS-045409), le statistiche doganali degli Stati membri dell'UE, per voce HS e mese. Valori in euro, volumi in massa netta.",
-    "event_georgia_war": "Guerra russo-georgiana",
-    "event_crimea": "La Russia annette la Crimea",
-    "event_first_sanctions": "Sanzioni economiche dell'UE; embargo russo sugli alimenti",
-    "event_invasion": "La Russia invade l'Ucraina",
-    "event_coal_embargo": "Embargo UE sul carbone",
-    "event_crude_embargo": "Embargo sul petrolio greggio e tetto al prezzo",
-    "event_products_embargo": "Embargo sui prodotti petroliferi raffinati",
-    "event_lng_transshipment": "Divieto di trasbordo del GNL",
     "wealth": "Ricchezza"
   },
   "data_quality": {

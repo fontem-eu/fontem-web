@@ -680,14 +680,6 @@
     "showing": "{shown} / {total} megjelenítve",
     "confidential_note": "A kereskedelem egy része bizalmas. Az Eurostat meg nem határozott partnerek alatt (például „kereskedelmi vagy katonai okokból nem meghatározott”) vagy árucsoport-szintű kódokkal, például 27XX alatt teszi közzé, így egy partner hiánya nem bizonyítja, hogy nem volt kereskedelem.",
     "source": "Forrás: Eurostat Comext (DS-045409), az EU-tagállamok vámstatisztikája HS-vámtarifaszám és hónap szerint. Értékek euróban, mennyiségek nettó tömegben.",
-    "event_georgia_war": "Orosz–grúz háború",
-    "event_crimea": "Oroszország annektálja a Krímet",
-    "event_first_sanctions": "Uniós gazdasági szankciók; orosz élelmiszer-embargó",
-    "event_invasion": "Oroszország megtámadja Ukrajnát",
-    "event_coal_embargo": "Az EU szénembargója",
-    "event_crude_embargo": "Nyersolaj-embargó és árplafon",
-    "event_products_embargo": "Finomított termékek embargója",
-    "event_lng_transshipment": "Az LNG átrakodásának tilalma",
     "wealth": "Vagyon"
   },
   "data_quality": {

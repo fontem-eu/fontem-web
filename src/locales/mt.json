@@ -680,14 +680,6 @@
     "showing": "Qed jintwerew {shown} minn {total}",
     "confidential_note": "Parti mill-kummerċ hija kunfidenzjali. Il-Eurostat jippubblikaha taħt imsieħba mhux speċifikati (pereżempju “mhux speċifikat għal raġunijiet kummerċjali jew militari”) jew taħt kodiċijiet fil-livell tal-kapitolu bħal 27XX, għalhekk sieħeb nieqes mhuwiex prova li ma sar l-ebda kummerċ.",
     "source": "Sors: Eurostat Comext (DS-045409), l-istatistika doganali tal-Istati Membri tal-UE, skont l-intestatura HS u x-xahar. Valuri f'euro, volumi bħala massa netta.",
-    "event_georgia_war": "Gwerra bejn ir-Russja u l-Ġeorġja",
-    "event_crimea": "Ir-Russja tannessa l-Krimea",
-    "event_first_sanctions": "Sanzjonijiet ekonomiċi tal-UE; projbizzjoni Russa fuq l-ikel",
-    "event_invasion": "Ir-Russja tinvadi l-Ukrajna",
-    "event_coal_embargo": "Embargo tal-UE fuq il-faħam",
-    "event_crude_embargo": "Embargo fuq iż-żejt mhux maħdum u limitu massimu tal-prezz",
-    "event_products_embargo": "Embargo fuq il-prodotti raffinati",
-    "event_lng_transshipment": "Projbizzjoni fuq it-trażbord tal-LNG",
     "wealth": "Ġid"
   },
   "data_quality": {

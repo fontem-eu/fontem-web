@@ -680,14 +680,6 @@
     "showing": "Se afișează {shown} din {total}",
     "confidential_note": "O parte din comerț este confidențială. Eurostat o publică sub parteneri nespecificați (de exemplu, „nespecificat din motive comerciale sau militare”) sau sub coduri la nivel de capitol, precum 27XX, astfel încât lipsa unui partener nu dovedește că nu a existat comerț.",
     "source": "Sursa: Eurostat Comext (DS-045409), statisticile vamale ale statelor membre ale UE, pe poziții HS și luni. Valori în euro, volume ca masă netă.",
-    "event_georgia_war": "Războiul ruso-georgian",
-    "event_crimea": "Rusia anexează Crimeea",
-    "event_first_sanctions": "Sancțiuni economice ale UE; embargo alimentar rusesc",
-    "event_invasion": "Rusia invadează Ucraina",
-    "event_coal_embargo": "Embargoul UE asupra cărbunelui",
-    "event_crude_embargo": "Embargo asupra țițeiului și plafonarea prețului",
-    "event_products_embargo": "Embargo asupra produselor rafinate",
-    "event_lng_transshipment": "Interdicția transbordării GNL",
     "wealth": "Avere"
   },
   "data_quality": {

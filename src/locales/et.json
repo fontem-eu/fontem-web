@@ -680,14 +680,6 @@
     "showing": "Kuvatud {shown} / {total}",
     "confidential_note": "Osa kaubandusest on konfidentsiaalne. Eurostat avaldab selle täpsustamata partnerite all (näiteks „täpsustamata ärilistel või sõjalistel põhjustel“) või grupi tasandi koodidega, nagu 27XX, seega puuduv partner ei tõenda, et kaubavahetust ei toimunud.",
     "source": "Allikas: Eurostat Comext (DS-045409), ELi liikmesriikide tollistatistika HS-rubriikide ja kuude kaupa. Väärtused eurodes, kogused netomassina.",
-    "event_georgia_war": "Vene-Gruusia sõda",
-    "event_crimea": "Venemaa annekteerib Krimmi",
-    "event_first_sanctions": "ELi majandussanktsioonid; Venemaa toiduembargo",
-    "event_invasion": "Venemaa tungib Ukrainasse",
-    "event_coal_embargo": "ELi söeembargo",
-    "event_crude_embargo": "Toornafta embargo ja hinnalagi",
-    "event_products_embargo": "Naftatoodete embargo",
-    "event_lng_transshipment": "LNG ümberlaadimise keeld",
     "wealth": "Vara"
   },
   "data_quality": {
