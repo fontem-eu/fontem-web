@@ -4,6 +4,7 @@
  * Matched on the raw (still percent-encoded) path, so an id that carries
  * a slash or a space arrives as one segment and is decoded once here.
  */
+import { contractPath, isOjsReference } from '../utils/contractPath.js'
 
 const ENTITY_ROUTES = [
   ['story', /^\/stories\/([^/]+)\/?$/],
@@ -37,12 +38,27 @@ function decode(s) {
 }
 
 /**
- * @returns {{kind: string, id?: string}}
+ * A contract link built from its Official Journal reference
+ * ("/contract/2019/S 200-484950", slash raw or encoded): the page for it
+ * lives under the publication number, so this is where to send it.
+ */
+function legacyContract(pathname) {
+  const prefix = '/contract/'
+  if (!pathname.startsWith(prefix)) return null
+  const id = decode(pathname.slice(prefix.length).replace(/\/$/, ''))
+  return id && isOjsReference(id) ? contractPath(id) : null
+}
+
+/**
+ * @returns {{kind: string, id?: string, location?: string}}
  *   kind: 'home' | 'search' | 'countries' | an ENTITY_ROUTES kind
- *         | 'private' | 'app' (anything else; the router decides 404)
+ *         | 'redirect' (to location) | 'private'
+ *         | 'app' (anything else; the router decides 404)
  */
 export function classify(pathname) {
   if (pathname === '/' || pathname === '') return { kind: 'home' }
+  const legacy = legacyContract(pathname)
+  if (legacy) return { kind: 'redirect', location: legacy }
   if (/^\/search\/?$/.test(pathname)) return { kind: 'search' }
   if (/^\/countries\/?$/.test(pathname)) return { kind: 'countries' }
   if (PRIVATE.some((re) => re.test(pathname))) return { kind: 'private' }

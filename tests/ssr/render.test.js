@@ -116,4 +116,9 @@ describe('resolveRoute — the status the SSR server answers with', () => {
     expect(resolveRoute('/atlas')).toEqual({ known: true, redirect: '/map' })
     expect(resolveRoute('/reports/r1')).toEqual({ known: true, redirect: '/stories/r1' })
   })
+
+  it('an unencoded OJ S reference reaches the publication-number page', () => {
+    expect(resolveRoute('/contract/2019/S%20200-484950'))
+      .toEqual({ known: true, redirect: '/contract/484950-2019' })
+  })
 })

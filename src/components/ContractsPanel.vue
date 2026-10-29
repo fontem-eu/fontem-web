@@ -10,6 +10,7 @@ import DataConfidenceIcon from './DataConfidenceIcon.vue'
 import DataConfidenceModal from './DataConfidenceModal.vue'
 import { contractValueBadness } from '../utils/dataQuality.js'
 import { withLang } from '../api/_lang.js'
+import { contractPath } from '../utils/contractPath.js'
 import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
@@ -350,7 +351,7 @@ const topCpv = computed(() => {
                        key `null`. -->
                   <RouterLink
                     v-if="c.ted_notice_id"
-                    :to="`/contract/${c.ted_notice_id}`"
+                    :to="contractPath(c.ted_notice_id)"
                     :data-testid="`contract-title-link-${c.ted_notice_id}`"
                     :title="c.title_original ? $t('title_translation.hint', { original: c.title_original }) : undefined"
                   >{{ c.title }}</RouterLink>
@@ -392,7 +393,7 @@ const topCpv = computed(() => {
               <td class="nowrap">
                 <RouterLink
                   v-if="c.ted_notice_id"
-                  :to="`/contract/${c.ted_notice_id}`"
+                  :to="contractPath(c.ted_notice_id)"
                   class="ted-link"
                   :data-testid="`contract-details-link-${c.ted_notice_id}`"
                   :title="`Open contract details ${c.ted_notice_id}`"
@@ -415,7 +416,7 @@ const topCpv = computed(() => {
           <div class="cc-header">
             <RouterLink
               v-if="c.ted_notice_id"
-              :to="`/contract/${c.ted_notice_id}`"
+              :to="contractPath(c.ted_notice_id)"
               class="cc-title"
               :data-testid="`contract-card-title-link-${c.ted_notice_id}`"
               :title="c.title_original ? $t('title_translation.hint', { original: c.title_original }) : undefined"
@@ -456,7 +457,7 @@ const topCpv = computed(() => {
           </div>
           <RouterLink
             v-if="c.ted_notice_id"
-            :to="`/contract/${c.ted_notice_id}`"
+            :to="contractPath(c.ted_notice_id)"
             class="cc-ted-link"
             :data-testid="`contract-card-details-link-${c.ted_notice_id}`"
             :aria-label="`Open contract details ${c.ted_notice_id}`"
