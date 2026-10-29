@@ -19,10 +19,12 @@ import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
 import Sparkline from '../charts/Sparkline.vue'
 import GranularityToggle from './GranularityToggle.vue'
-import { getCountryTrade, getCountryTradeSeries } from '../../api/countries.js'
+import { getCountryEvents, getCountryTrade, getCountryTradeSeries } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
 import { countryName, flagOf, monthLabel } from './countryNames.js'
 import { atGranularity, granularityOf, granularityQuery, timelineMarks } from './tradeSeries.js'
+import { eventMarks } from './countryEvents.js'
+import CountryEvents from './CountryEvents.vue'
 
 const props = defineProps({
   country: { type: Object, required: true },
@@ -200,12 +202,36 @@ const chartFormat = computed(() => ({
   price: (v) => fmtPerTonne(v),
 }[metric.value]))
 
+// Sourced events of the country and, when the chart is filtered to one,
+// the partner's: conflicts, territorial changes and sanctions.
+const NONE = { events: [], sources: {} }
+const own = ref(NONE)
+const partnerOwn = ref(NONE)
+const eventsOf = (code) => getCountryEvents(code).catch(() => NONE)
+watch(() => props.country.code, async (code) => {
+  own.value = NONE
+  own.value = await eventsOf(code)
+}, { immediate: true })
+watch(partner, async (code) => {
+  partnerOwn.value = NONE
+  if (code) partnerOwn.value = await eventsOf(code)
+}, { immediate: true })
+const markedEvents = computed(() => [...own.value.events,
+  ...(partner.value ? partnerOwn.value.events : [])].filter((e) => e.prominent))
+const eventSources = computed(() => ({ ...own.value.sources,
+  ...(partner.value ? partnerOwn.value.sources : {}) }))
+
 // The newest month, which Eurostat publishes before every member state has
-// reported in full (per year: the year in progress).
+// reported in full (per year: the year in progress), and the sourced events.
 const events = computed(() => {
   const periods = new Set(atGranularity(series.value, granularity.value).map((p) => p.period))
-  return timelineMarks(props.country.latest_period, granularity.value, t)
-    .filter((e) => periods.has(e.x))
+  const groups = [{ name: countryName(props.country.code, props.country.iso2, props.country.label, locale.value),
+                    events: own.value.events }]
+  if (partner.value) groups.push({ name: partnerName(partner.value), events: partnerOwn.value.events })
+  return [
+    ...timelineMarks(props.country.latest_period, granularity.value, t).filter((e) => periods.has(e.x)),
+    ...eventMarks(groups, granularity.value, t, periods),
+  ]
 })
 const latestLabel = computed(() => monthLabel(props.country.latest_period, locale.value))
 
@@ -299,6 +325,7 @@ const counterpartLabel = computed(() => t(mirror.value ? 'country.member_state' 
     <p v-if="latestLabel" class="ct-fine" data-testid="trade-provisional">
       {{ $t('country.provisional_note', { period: latestLabel }) }}
     </p>
+    <CountryEvents :events="markedEvents" :sources="eventSources" :listed="false" />
     <p v-if="metric === 'price'" class="ct-fine">{{ $t('country.price_note') }}</p>
 
     <div class="ct-table-head">

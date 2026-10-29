@@ -19,11 +19,13 @@ import MultiLineChart from '../components/charts/MultiLineChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
 import GranularityToggle from '../components/country/GranularityToggle.vue'
+import CountryEvents from '../components/country/CountryEvents.vue'
+import { eventMarks } from '../components/country/countryEvents.js'
 import { countryName, flagOf, monthLabel } from '../components/country/countryNames.js'
 import {
   atGranularity, granularityOf, granularityQuery, timelineMarks,
 } from '../components/country/tradeSeries.js'
-import { getCountry, getCountryTrade, getCountryTradeSeries } from '../api/countries.js'
+import { getCountry, getCountryEvents, getCountryTrade, getCountryTradeSeries } from '../api/countries.js'
 import { fmtMoney } from '../utils/format.js'
 
 const route = useRoute()
@@ -137,8 +139,28 @@ async function loadOverview() {
 }
 watch([country, view], loadOverview)
 
-const events = computed(() => timelineMarks(
-  country.value?.latest_period, granularity.value, t))
+// Conflicts, territorial changes and sanctions, from their datasets. A
+// country without any, or an API without the route yet, shows none.
+const sourced = ref({ events: [], sources: {} })
+async function loadEvents() {
+  sourced.value = { events: [], sources: {} }
+  if (!country.value || view.value !== 'overview') return
+  // On an error the trade overview stands without them.
+  sourced.value = await getCountryEvents(country.value.code)
+    .catch(() => ({ events: [], sources: {} }))
+}
+watch([country, view], loadEvents)
+
+const chartStart = computed(() => overviewSeries.value
+  .flatMap((line) => line.points.map((p) => p.x)).sort()[0] || '')
+
+const events = computed(() => {
+  const periods = new Set(overviewSeries.value.flatMap((line) => line.points.map((p) => p.x)))
+  return [
+    ...timelineMarks(country.value?.latest_period, granularity.value, t),
+    ...eventMarks([{ name: name.value, events: sourced.value.events }], granularity.value, t, periods),
+  ]
+})
 
 function topLink(flow, by, row) {
   const tab = flow === 'import' ? 'imports' : 'exports'
@@ -230,6 +252,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
           <p v-if="latestLabel" class="cv-fine">
             {{ $t('country.provisional_note', { period: latestLabel }) }}
           </p>
+          <CountryEvents :events="sourced.events" :sources="sourced.sources" :since="chartStart" />
 
           <div class="cv-tops">
             <section v-for="list in topLists" :key="list.key" class="cv-top">

@@ -19,6 +19,7 @@ vi.mock('../../src/api/countries.js', () => ({
   getCountry: vi.fn(),
   getCountryTrade: vi.fn(),
   getCountryTradeSeries: vi.fn(),
+  getCountryEvents: vi.fn(async () => ({ events: [], sources: {} })),
   listCountries: vi.fn(),
   getCountryWealth: vi.fn(),
   listCountryWealth: vi.fn(),

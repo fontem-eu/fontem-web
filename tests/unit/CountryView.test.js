@@ -15,6 +15,7 @@ vi.mock('../../src/api/countries.js', () => ({
   getCountry: vi.fn(),
   getCountryTrade: vi.fn(),
   getCountryTradeSeries: vi.fn(),
+  getCountryEvents: vi.fn(async () => ({ events: [], sources: {} })),
   listCountries: vi.fn(),
   getCountryWealth: vi.fn(),
   listCountryWealth: vi.fn(async () => ({ countries: [] })),
@@ -54,6 +55,28 @@ function tradeAnswer(params) {
       : [{ code: params.by === 'chapter' ? '27' : '2709', label: 'Crude petroleum', value_eur: 4e9,
            quantity_kg: 9.7e9, share: 1, prev_value_eur: 6e9, monthly_value_eur: Array(12).fill(0.3e9) }],
   }
+}
+
+// /countries/RUS/events, cut to a day of Regulation 2022/2474 (amending
+// Regulation 833/2014) and a renewal, as the API answers.
+const RUSSIA_EVENTS = {
+  code: 'RUS',
+  events: [
+    { kind: 'sanctions', date: '2022-12-16', regime_id: 26, prominent: true,
+      regime: "Restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
+      regime_url: 'https://www.sanctionsmap.eu/#/main/details/26', adopted_by: 'EU',
+      counts: { amended: 1 }, source: 'eu_sanctions',
+      acts: [{ celex: '32022R2474', date: '2022-12-16', type: 'REG', kind: 'amended',
+               title: 'Council Regulation (EU) 2022/2474', url: 'http://data.europa.eu/eli/reg/2022/2474/oj' }] },
+    { kind: 'territorial_change', date: '1945-08', change_id: 1, role: 'gainer', other: 'JPN',
+      other_name: 'Japan', procedure: 1, prominent: true, source: 'cow' },
+    { kind: 'sanctions', date: '2023-01-27', regime_id: 26, prominent: false,
+      regime: "Restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
+      regime_url: 'https://www.sanctionsmap.eu/#/main/details/26', adopted_by: 'EU',
+      counts: { renewed: 1 }, source: 'eu_sanctions', acts: [] },
+  ],
+  sources: { eu_sanctions: { name: 'EU Sanctions Map and EUR-Lex', url: 'https://www.sanctionsmap.eu',
+                             publisher: 'European Commission' } },
 }
 
 beforeEach(() => {
@@ -112,6 +135,33 @@ describe('CountryView', () => {
     const { wrapper } = await mountAt('/country/RUS')
     const chart = wrapper.findComponent({ name: 'MultiLineChart' })
     expect(chart.props('events').map((e) => e.x)).toEqual(['2026-08'])
+  })
+
+  it('marks the sourced events on the chart and lists them with their sources', async () => {
+    api.getCountryEvents.mockImplementation(async (code) => (code === 'RUS' ? RUSSIA_EVENTS : { events: [], sources: {} }))
+    const { wrapper } = await mountAt('/country/RUS')
+    expect(api.getCountryEvents).toHaveBeenCalledWith('RUS')
+    const marks = wrapper.findComponent({ name: 'MultiLineChart' }).props('events')
+    expect(marks.map((e) => [e.x, e.label])).toEqual([['2026-08', 'Provisional'], ['2022-12', '§']])
+    expect(marks[1].detail).toContain('2022-12-16 · EU sanctions: Restrictive measures')
+    const list = wrapper.find('[data-testid="country-events"]')
+    // The renewal is not marked, and a change older than the chart is not in
+    // its period: both are listed only on asking for all.
+    expect(list.findAll('[data-testid="country-event-sanctions"]')).toHaveLength(1)
+    expect(list.find('[data-testid="country-event-territorial_change"]').exists()).toBe(false)
+    await list.find('[data-testid="country-events-toggle"]').trigger('click')
+    expect(list.findAll('[data-testid="country-event-sanctions"]')).toHaveLength(2)
+    expect(list.find('[data-testid="country-event-territorial_change"]').exists()).toBe(true)
+    expect(list.find('a[href="http://data.europa.eu/eli/reg/2022/2474/oj"]').exists()).toBe(true)
+    expect(list.find('[data-testid="country-events-sources"] a').attributes('href'))
+      .toBe('https://www.sanctionsmap.eu')
+  })
+
+  it('charts trade without events when the events cannot be read', async () => {
+    api.getCountryEvents.mockRejectedValue(new Error('HTTP 503'))
+    const { wrapper } = await mountAt('/country/RUS')
+    expect(wrapper.findComponent({ name: 'MultiLineChart' }).props('events').map((e) => e.x)).toEqual(['2026-08'])
+    expect(wrapper.find('[data-testid="country-events"]').exists()).toBe(false)
   })
 
   it('warns that a mirror before 1999 covers only the members of the time', async () => {
@@ -206,6 +256,22 @@ describe('Country trade tab', () => {
     const events = wrapper.findComponent({ name: 'MultiLineChart' }).props('events')
     expect(events).toEqual([{ x: '2026-08', label: 'Provisional' }])
     expect(wrapper.find('[data-testid="trade-provisional"]').text()).toContain('August 2026 is provisional')
+  })
+
+  it('adds the partner\'s events when the chart is filtered to it, naming each country', async () => {
+    api.getCountryEvents.mockImplementation(async (code) => (code === 'RUS' ? RUSSIA_EVENTS : { events: [], sources: {} }))
+    api.getCountryTrade.mockImplementation(async (_code, params) => (params.by === 'partner'
+      ? { ...tradeAnswer(params), rows: [{ code: 'RUS', iso2: 'RU', label: 'Russian Federation (Russia)',
+                                           value_eur: 1e9, quantity_kg: 1, share: 1 }] }
+      : tradeAnswer(params)))
+    const { wrapper } = await mountAt('/country/DEU/imports?partner=RUS')
+    expect(api.getCountryEvents).toHaveBeenCalledWith('DEU')
+    expect(api.getCountryEvents).toHaveBeenCalledWith('RUS')
+    const marks = wrapper.findComponent({ name: 'MultiLineChart' }).props('events')
+    const sanctions = marks.find((e) => e.x === '2022-12')
+    expect(sanctions.label).toBe('§')
+    expect(sanctions.detail).toContain('Russia')
+    expect(wrapper.find('[data-testid="country-events-sources"]').text()).toContain('EU Sanctions Map and EUR-Lex')
   })
 
   it('charts price per tonne as value over mass', async () => {

@@ -55,6 +55,13 @@ export const getCountryTradeSeries = (code, params) =>
   getJson(`${path(code)}/trade/series${query(params)}`)
 
 /**
+ * Armed conflicts (UCDP), territorial changes (Correlates of War) and EU
+ * sanctions concerning the country, oldest first, each with its source;
+ * `prominent` marks the ones a chart shows.
+ */
+export const getCountryEvents = (code) => getJson(`${path(code)}/events`)
+
+/**
  * How wealth is distributed in a member state: `wid` per adult (WID.world,
  * yearly, groups down to the top 0.001%), `ecb` per household (ECB
  * distributional wealth accounts, quarterly, null for the six members the
