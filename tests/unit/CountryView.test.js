@@ -157,6 +157,22 @@ describe('CountryView', () => {
       .toBe('https://www.sanctionsmap.eu')
   })
 
+  it('lists the newest dozen marked events until asked for all, after the top lists', async () => {
+    const day = RUSSIA_EVENTS.events[0]
+    const events = Array.from({ length: 14 }, (_, i) => ({
+      ...day, date: `2022-12-${String(i + 1).padStart(2, '0')}` }))
+    api.getCountryEvents.mockResolvedValue({ ...RUSSIA_EVENTS, events })
+    const { wrapper } = await mountAt('/country/RUS')
+    const list = wrapper.find('[data-testid="country-events"]')
+    const dates = () => list.findAll('[data-testid="country-event-sanctions"] .ce-date').map((d) => d.text())
+    expect(dates()).toHaveLength(12)
+    expect(dates()[0]).toBe('2022-12-14')
+    await list.find('[data-testid="country-events-toggle"]').trigger('click')
+    expect(dates()).toHaveLength(14)
+    const html = wrapper.find('[data-testid="country-overview"]').html()
+    expect(html.indexOf('country-events')).toBeGreaterThan(html.indexOf('cv-tops'))
+  })
+
   it('charts trade without events when the events cannot be read', async () => {
     api.getCountryEvents.mockRejectedValue(new Error('HTTP 503'))
     const { wrapper } = await mountAt('/country/RUS')

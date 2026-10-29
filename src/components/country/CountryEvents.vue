@@ -1,7 +1,8 @@
 <script setup>
 /**
  * A country's sourced events as a list under its chart: the prominent ones
- * in the chart's period, which it marks, or all of them, each linked to where it comes from (the
+ * in the chart's period, which it marks, newest first and the newest dozen
+ * until asked for all of them, each linked to where it comes from (the
  * UCDP conflict page, the EU Sanctions Map regime and every EUR-Lex act, the
  * Correlates of War data set), and the datasets named at the end. Unlisted,
  * it says only what a chart's marks mean and where they come from.
@@ -18,12 +19,16 @@ const props = defineProps({
   // The chart's first period ('1988-01' or '1988'): until asked for all, the
   // list is what the chart can mark, not two centuries of border changes.
   since: { type: String, default: '' },
+  // Until asked for all, the newest few: Russia has some 35 marked events.
+  limit: { type: Number, default: 12 },
 })
 const { t } = useI18n()
 
 const all = ref(false)
 const prominent = computed(() => props.events.filter((e) => e.prominent && e.date >= props.since))
-const shown = computed(() => [...(all.value ? props.events : prominent.value)].reverse())
+const shown = computed(() => (all.value
+  ? [...props.events].reverse()
+  : prominent.value.slice(-props.limit).reverse()))
 const legend = computed(() => KINDS
   .filter((k) => props.events.some((e) => e.kind === k))
   .map((k) => `${SYMBOLS[k]} ${t(KIND_LABELS[k])}`)
@@ -47,7 +52,7 @@ function link(e) {
     <div v-if="listed" class="ce-head">
       <h2>{{ $t('country.events_title') }}</h2>
       <button
-        v-if="prominent.length < events.length"
+        v-if="all || shown.length < events.length"
         type="button"
         class="ce-toggle"
         data-testid="country-events-toggle"

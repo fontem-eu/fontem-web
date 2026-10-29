@@ -252,7 +252,6 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
           <p v-if="latestLabel" class="cv-fine">
             {{ $t('country.provisional_note', { period: latestLabel }) }}
           </p>
-          <CountryEvents :events="sourced.events" :sources="sourced.sources" :since="chartStart" />
 
           <div class="cv-tops">
             <section v-for="list in topLists" :key="list.key" class="cv-top">
@@ -271,6 +270,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
               </ol>
             </section>
           </div>
+          <CountryEvents :events="sourced.events" :sources="sourced.sources" :since="chartStart" />
         </template>
       </section>
 
