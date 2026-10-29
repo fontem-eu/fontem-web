@@ -25,7 +25,7 @@ vi.mock('../../src/composables/useAnalytics.js', () => ({
   useAnalytics: () => ({ page: vi.fn(), track: vi.fn() }),
 }))
 
-const { render } = await import('../../src/entry-server.js')
+const { render, resolveRoute } = await import('../../src/entry-server.js')
 
 describe('SSR render — landing (/)', () => {
   it('renders real content, not an empty shell', async () => {
@@ -98,5 +98,22 @@ describe('SSR head canonical + og:image', () => {
     })
     expect(head.canonical).toBe('https://gmr.void42.net/privacy')
     expect(head.ogImage).toBe('https://gmr.void42.net/og-card.png')
+  })
+})
+
+describe('resolveRoute — the status the SSR server answers with', () => {
+  it('an unknown URL is not known: a 404, not a 200 shell', () => {
+    expect(resolveRoute('/no-such-page/at-all')).toEqual({ known: false })
+  })
+
+  it('a page the SPA owns is known', () => {
+    expect(resolveRoute('/about')).toEqual({ known: true })
+    expect(resolveRoute('/company/abc')).toEqual({ known: true })
+  })
+
+  it('a redirect-only route names its target, for a 301', () => {
+    expect(resolveRoute('/feed')).toEqual({ known: true, redirect: '/' })
+    expect(resolveRoute('/atlas')).toEqual({ known: true, redirect: '/map' })
+    expect(resolveRoute('/reports/r1')).toEqual({ known: true, redirect: '/stories/r1' })
   })
 })

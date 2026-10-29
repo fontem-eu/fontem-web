@@ -1,0 +1,810 @@
+/**
+ * Server-rendered reading pages for the entity routes.
+ *
+ * What a crawler or an LLM fetcher gets for /company/:id, /authority/:id,
+ * /contract/:id, /lobbyist/:id, /grant/:id, /country/:code, /countries,
+ * /search and the home page. None of them run JavaScript (Googlebot does,
+ * eventually and on its own budget), so before these existed every one of
+ * those URLs answered with an empty shell and the site's title.
+ *
+ * Plain HTML strings, not Vue: the client mounts with createApp, which
+ * clears #app and renders the SPA over it, so nothing here has to match
+ * what the views render. It only has to say the same things — the same
+ * facts the page shows, from the same endpoints — so a reader without JS
+ * and a reader with it are told one story (and nothing here is cloaking:
+ * every visitor receives this HTML first).
+ *
+ * Every value from an API passes through esc(). Every builder returns
+ * { status, title, description, canonicalPath, jsonLd, html, robots? }.
+ */
+import { escapeHtml as esc } from './head.js'
+
+const CANONICAL = (globalThis.process?.env?.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
+const SCHEMA = 'https://schema.org'
+
+const EUR = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+const EUR_SHORT = new Intl.NumberFormat('en-GB', {
+  style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1,
+})
+const INT = new Intl.NumberFormat('en-GB')
+
+const isAmount = (v) => v !== null && v !== '' && v !== undefined && Number.isFinite(Number(v))
+
+export function eur(v) {
+  return isAmount(v) ? EUR.format(Number(v)) : ''
+}
+
+function eurShort(v) {
+  return isAmount(v) ? EUR_SHORT.format(Number(v)) : ''
+}
+
+function int(v) {
+  return Number.isFinite(Number(v)) ? INT.format(Number(v)) : ''
+}
+
+function date(v) {
+  return typeof v === 'string' ? v.slice(0, 10) : ''
+}
+
+const plural = (n, word) => (Number(n) === 1 ? word : `${word}s`)
+
+/** Trim to a whole word inside `max`, so a description never ends mid-word. */
+export function clamp(text, max) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  const kept = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut
+  return `${kept.trimEnd()}…`
+}
+
+const seg = (id) => encodeURIComponent(String(id))
+export const paths = {
+  company: (id) => `/company/${seg(id)}`,
+  authority: (id) => `/authority/${seg(id)}`,
+  contract: (id) => `/contract/${seg(id)}`,
+  lobbyist: (id) => `/lobbyist/${seg(id)}`,
+  grant: (id) => `/grant/${seg(id)}`,
+  country: (code) => `/country/${seg(code)}`,
+  story: (id) => `/stories/${seg(id)}`,
+  petition: (id) => `/petitions/${seg(id)}`,
+}
+
+// ── markup helpers ───────────────────────────────────────────────────
+
+const attr = (name, value) => ` ${name}="${esc(value)}"`
+
+function el(tag, inner, attrs = '') {
+  return '<' + tag + attrs + '>' + inner + '</' + tag + '>'
+}
+
+const link = (href, text) => el('a', esc(text), attr('href', href))
+const isHttp = (href) => /^https?:\/\//.test(String(href || ''))
+const ext = (href, text) => (isHttp(href)
+  ? el('a', esc(text), attr('href', href) + ' rel="nofollow noopener"')
+  : '')
+
+function facts(rows) {
+  const items = rows.filter(([, v]) => v !== '' && v !== null && v !== undefined)
+  if (!items.length) return ''
+  return el('dl', items.map(([k, v]) => el('dt', esc(k)) + el('dd', v)).join(''), ' class="sp-facts"')
+}
+
+function section(title, inner) {
+  return inner ? el('section', el('h2', esc(title)) + inner) : ''
+}
+
+function list(items) {
+  return items.length ? el('ul', items.map((i) => el('li', i)).join('')) : ''
+}
+
+function table(head, rows) {
+  if (!rows.length) return ''
+  const thead = el('thead', el('tr', head.map((h) => el('th', esc(h), ' scope="col"')).join('')))
+  const tbody = el('tbody', rows.map((r) => el('tr', r.map((c) => el('td', c)).join(''))).join(''))
+  return el('table', thead + tbody)
+}
+
+const lede = (text) => el('p', esc(text), ' class="sp-lede"')
+const sub = (text) => (text ? el('p', esc(text), ' class="sp-sub"') : '')
+const paragraph = (text, max, lang) => el('p', esc(clamp(text, max)), lang ? attr('lang', lang) : '')
+
+function breadcrumbsJsonLd(crumbs) {
+  return {
+    '@context': SCHEMA,
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, path], i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: CANONICAL + path,
+    })),
+  }
+}
+
+const wikidataUrl = (qid) => (qid ? `https://www.wikidata.org/wiki/${qid}` : '')
+
+function address(country, city) {
+  if (!country) return null
+  const a = { '@type': 'PostalAddress', addressCountry: country }
+  if (city) a.addressLocality = city
+  return a
+}
+
+/** An object without its empty fields, for JSON-LD. */
+function compact(obj) {
+  return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== ''
+    && !(Array.isArray(v) && !v.length)))
+}
+
+// ── frame ────────────────────────────────────────────────────────────
+
+const NAV = [
+  ['/', 'Home'], ['/search', 'Search'], ['/countries', 'Countries'],
+  ['/map', 'Map'], ['/spending', 'Spending'], ['/about', 'About'],
+]
+
+const SOURCES_NOTE = 'Built from primary sources: TED (EU public procurement), GLEIF, '
+  + 'the EU Transparency Register, Kohesio (EU cohesion funding), the EU sanctions list, '
+  + 'Eurostat and Wikidata.'
+
+function trail(crumbs) {
+  if (crumbs.length < 2) return ''
+  const last = crumbs.length - 1
+  const items = crumbs.map(([name, path], i) => (i === last
+    ? el('li', esc(name), ' aria-current="page"')
+    : el('li', link(path, name))))
+  return el('nav', el('ol', items.join('')), ' class="sp-crumbs" aria-label="Breadcrumb"')
+}
+
+const HEADER = el('header',
+  '<a class="sp-brand" href="/">Dargle</a>'
+  + el('nav', NAV.map(([p, t]) => link(p, t)).join(' '), ' class="sp-nav" aria-label="Site"')
+  + '<form class="sp-search" action="/search" method="get">'
+  + '<label for="sp-q">Search Dargle</label>'
+  + '<input id="sp-q" name="q" type="search" placeholder="A company, public body, contract or lobbyist"/>'
+  + '<button type="submit">Search</button></form>',
+  ' class="sp-head"')
+
+const FOOTER = el('footer',
+  el('p', esc(SOURCES_NOTE))
+  + el('p', [
+    link('/about', 'About Dargle'), link('/data-quality', 'Data quality'),
+    link('/llms.txt', 'Guide for AI assistants'), link('/privacy', 'Privacy'),
+  ].join(' · ')),
+  ' class="sp-foot"')
+
+/**
+ * The page frame: a site header with a search form that works without
+ * JavaScript, breadcrumbs, the content, and a footer naming the sources.
+ */
+export function layout({ crumbs = [], body }) {
+  return el('div', HEADER + trail(crumbs) + el('main', body, ' class="sp-main"') + FOOTER, ' class="sp"')
+}
+
+function page({ status = 200, title, description, canonicalPath, jsonLd = [], crumbs = [], body, robots }) {
+  return {
+    status,
+    title: clamp(title, 60),
+    description: clamp(description, 160),
+    canonicalPath,
+    robots,
+    jsonLd: crumbs.length > 1 ? [...jsonLd, breadcrumbsJsonLd(crumbs)] : jsonLd,
+    html: layout({ crumbs, body }),
+  }
+}
+
+/** What every missing entity answers: a real 404 that nothing indexes. */
+export function notFoundPage(what = 'page') {
+  const text = `This ${what} does not exist on Dargle, or has been removed.`
+  return page({
+    status: 404,
+    title: 'Not found — Dargle',
+    description: text,
+    canonicalPath: null,
+    robots: 'noindex',
+    body: el('h1', 'Not found') + el('p', esc(text))
+      + el('p', link('/search', 'Search Dargle') + ' or go to the ' + link('/', 'home page') + '.'),
+  })
+}
+
+// ── countries ────────────────────────────────────────────────────────
+
+/** "Germany (incl. German Democratic Republic 'DD' from 1991)" is
+ *  Eurostat's trade-statistics label; a reader wants "Germany". */
+export function cleanCountry(label) {
+  const s = String(label || '')
+  const at = s.indexOf(' (incl.')
+  return at > 0 && s.endsWith(')') ? s.slice(0, at) : s
+}
+
+const countryOf = (ctx, code) => (code ? cleanCountry(ctx.countryName?.(code)) || code : '')
+const countryLink = (ctx, code) => (code ? link(paths.country(code), countryOf(ctx, code)) : '')
+
+function countryCrumb(ctx, code) {
+  return code ? [[countryOf(ctx, code), paths.country(code)]] : []
+}
+
+// ── contracts in lists ───────────────────────────────────────────────
+
+/** A contract id the page route can address: pre-2014 OJ S references
+ *  ("2017/S 153-317645") carry a slash the API cannot take as one segment. */
+const addressable = (id) => Boolean(id) && !String(id).includes('/')
+
+/** A value a reader may take at face value: published, and not held back. */
+const shownValue = (c) => (c.value_quarantined ? '' : eur(c.value_eur))
+
+// The list endpoints flatten buyer and supplier into strings beside their
+// ids; the detail endpoint nests them as objects. Read both.
+function party(objOrName, idKey, flatId, flatName) {
+  if (objOrName && typeof objOrName === 'object') {
+    return { id: objOrName[idKey] || flatId, name: objOrName.name || '' }
+  }
+  return { id: flatId, name: objOrName || flatName || '' }
+}
+
+const partyCell = (p, toPath) => (p.id ? link(toPath(p.id), p.name) : esc(p.name))
+
+function contractTitleCell(c) {
+  const id = c.ted_notice_id || c.notice_id
+  const title = c.title || c.title_original || c.ted_publication_number || id
+  return addressable(id) ? link(paths.contract(id), title) : esc(title)
+}
+
+function supplierCell(c) {
+  const s = party(c.contractor, 'gmr_id', c.contractor_gmr_id, c.contractor_name)
+  const more = c.contractor_count > 1 ? ` (+${int(c.contractor_count - 1)})` : ''
+  return partyCell(s, paths.company) + esc(more)
+}
+
+function contractRows(contracts, { buyer = true, supplier = false } = {}) {
+  return (contracts || []).map((c) => {
+    const row = [contractTitleCell(c)]
+    if (buyer) row.push(partyCell(party(c.authority, 'authority_id', c.authority_id, c.authority_name), paths.authority))
+    if (supplier) row.push(supplierCell(c))
+    row.push(esc(shownValue(c)), esc(date(c.award_date)))
+    return row
+  })
+}
+
+// ── company ──────────────────────────────────────────────────────────
+
+const LOBBYING_SYSTEMS = new Set(['eu-transparency-register', 'eu_lobbying', 'eu-lobbying', 'transparency-register'])
+
+function isGrant(node) {
+  return node.properties?.system === 'eu-cohesion' || node.type === 'CohesionProject'
+}
+
+function isLobbying(node) {
+  return LOBBYING_SYSTEMS.has(node.properties?.system) || node.type === 'Lobbyist'
+}
+
+const EDGE_SECTION = { LISTED_AS: 'listings', SANCTIONED: 'sanctions', DIRECTS: 'people' }
+const DISCLOSURE_EDGES = new Set(['FILED_BY', 'BENEFICIARY_OF', 'REPRESENTS'])
+
+/**
+ * Group the graph neighbourhood into the sections a reader cares about.
+ *
+ * Ownership is deliberately not read from here: the raw SUBSIDIARY_OF
+ * edges around a SAME_AS cluster can point both ways (HENSOLDT's holding
+ * came out as a subsidiary of its own optronics arm), and a page that
+ * crawlers quote must not say that. The profile's `group` — the root and
+ * members the SPA shows — is the ownership the page states.
+ */
+export function connections(graph, centreId) {
+  const nodes = new Map((graph?.nodes || []).map((n) => [n.id, n]))
+  const out = { lobbying: [], grants: [], listings: [], sanctions: [], people: [], wikidata: null }
+  for (const e of graph?.edges || []) {
+    const other = nodes.get(e.source === centreId ? e.target : e.source)
+    if (!other) continue
+    if (e.type === 'HAS_WIKI') {
+      out.wikidata = other.properties?.qid || null
+    } else if (DISCLOSURE_EDGES.has(e.type)) {
+      if (isGrant(other)) out.grants.push(other)
+      else if (isLobbying(other)) out.lobbying.push(other)
+    } else if (EDGE_SECTION[e.type]) {
+      out[EDGE_SECTION[e.type]].push(other)
+    }
+  }
+  return out
+}
+
+function disclosureLink(node) {
+  const id = node.properties?.disclosure_id
+  if (!id) return esc(node.label)
+  return isGrant(node) ? link(paths.grant(id), node.label) : link(paths.lobbyist(id), node.label)
+}
+
+function companySentence(profile, c, country) {
+  const n = Number(profile.contract_count || 0)
+  const group = profile.group
+  const where = country ? ` registered in ${country}` : ''
+  const parts = [`${profile.company_name} is a company${where}.`]
+  parts.push(n
+    ? `It won ${int(n)} public ${plural(n, 'contract')} worth ${eurShort(profile.total_contract_value_eur)} in the last five years.`
+    : 'No public contracts awarded to it in the last five years are on record.')
+  if (group?.root_name && group.root_id !== profile.gmr_id) {
+    parts.push(`It belongs to the ${group.root_name} group (${int(group.entity_count)} companies).`)
+  }
+  if (c.lobbying.length) parts.push('It is on the EU Transparency Register.')
+  if (c.grants.length) parts.push(`It received EU cohesion funding for ${int(c.grants.length)} ${plural(c.grants.length, 'project')}.`)
+  if (c.sanctions.length) parts.push('It appears on the EU sanctions list.')
+  return parts.join(' ')
+}
+
+function companyFacts(profile, centre, c, ctx) {
+  const n = Number(profile.contract_count || 0)
+  const group = profile.group
+  const inGroup = group?.root_id && group.root_id !== profile.gmr_id
+  const qid = profile.wikidata_qid || c.wikidata
+  return facts([
+    ['Country', countryLink(ctx, profile.country)],
+    ['City', esc(centre.city || '')],
+    ['LEI', esc(centre.lei || '')],
+    ['Also known as', esc((centre.aliases || []).slice(0, 5).join('; '))],
+    ['Public contracts (5 years)', n ? esc(int(n)) : ''],
+    ['Contract value (5 years)', n ? esc(eur(profile.total_contract_value_eur)) : ''],
+    ['Corporate group', inGroup ? link(paths.company(group.root_id), group.root_name) : ''],
+    ['Wikidata', ext(wikidataUrl(qid), qid || '')],
+  ])
+}
+
+function groupMember(m) {
+  const count = m.contracts ? ` — ${int(m.contracts)} contracts` : ''
+  return link(paths.company(m.gmr_id), m.name) + esc(count)
+}
+
+function companySections(profile, c) {
+  const listings = c.listings.map((l) => esc([l.label, l.properties?.isin, l.properties?.mic].filter(Boolean).join(' · ')))
+  const directors = (profile.directors || []).slice(0, 25).map((d) => esc([d.name, d.role].filter(Boolean).join(', ')))
+  const members = (profile.group?.members || []).filter((m) => m.gmr_id !== profile.gmr_id).slice(0, 50)
+  return section('Recent public contracts', table(['Contract', 'Buyer', 'Value', 'Awarded'], contractRows(profile.recent_contracts)))
+    + section('Lobbying registrations', list(c.lobbying.map(disclosureLink)))
+    + section('EU cohesion funding', list(c.grants.slice(0, 25).map(disclosureLink)))
+    + section('Stock market listings', list(listings))
+    + section('Sanctions', list(c.sanctions.map((s) => esc(s.label))))
+    + section('Directors', list(directors))
+    + section('Group members', list(members.map(groupMember)))
+}
+
+function companyJsonLd(profile, centre) {
+  const group = profile.group
+  const inGroup = group?.root_id && group.root_id !== profile.gmr_id
+  return compact({
+    '@context': SCHEMA,
+    '@type': 'Organization',
+    name: profile.company_name,
+    url: CANONICAL + paths.company(profile.gmr_id),
+    leiCode: centre.lei,
+    address: address(profile.country, centre.city),
+    sameAs: profile.wikidata_qid ? [wikidataUrl(profile.wikidata_qid)] : null,
+    parentOrganization: inGroup
+      ? { '@type': 'Organization', name: group.root_name, url: CANONICAL + paths.company(group.root_id) }
+      : null,
+  })
+}
+
+export function companyPage(profile, graph, ctx = {}) {
+  if (!profile?.company_name) return notFoundPage('company')
+  const id = profile.gmr_id
+  const name = profile.company_name
+  const country = countryOf(ctx, profile.country)
+  const c = connections(graph, id)
+  const centre = (graph?.nodes || []).find((n) => n.id === id)?.properties || {}
+  const sentence = companySentence(profile, c, country)
+  const suffix = country ? ` (${country})` : ''
+  return page({
+    title: `${name}${suffix} — Dargle`,
+    description: sentence,
+    canonicalPath: paths.company(id),
+    jsonLd: [companyJsonLd(profile, centre)],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, profile.country), [name, paths.company(id)]],
+    body: el('h1', esc(name)) + lede(sentence) + companyFacts(profile, centre, c, ctx) + companySections(profile, c),
+  })
+}
+
+// ── public body ──────────────────────────────────────────────────────
+
+function authoritySentence(profile, original, country) {
+  const n = Number(profile.contract_count || 0)
+  const aka = original ? ` (${original})` : ''
+  const where = country ? ` in ${country}` : ''
+  const spend = n
+    ? `It awarded ${int(n)} public ${plural(n, 'contract')} worth ${eurShort(profile.total_spend_eur)} in the last five years.`
+    : 'No contracts it awarded in the last five years are on record.'
+  return `${profile.authority_name}${aka} is a public body${where}. ${spend}`
+}
+
+export function authorityPage(profile, contracts, ctx = {}) {
+  if (!profile?.authority_name) return notFoundPage('public body')
+  const id = profile.authority_id
+  const name = profile.authority_name
+  const original = profile.authority_name_original === name ? '' : profile.authority_name_original || ''
+  const country = countryOf(ctx, profile.country)
+  const n = Number(profile.contract_count || 0)
+  const sentence = authoritySentence(profile, original, country)
+  const head = ['Contract', 'Supplier', 'Value', 'Awarded']
+  const asSupplier = { buyer: false, supplier: true }
+  const body = el('h1', esc(name)) + sub(original) + lede(sentence)
+    + facts([
+      ['Country', countryLink(ctx, profile.country)],
+      ['Contracts awarded (5 years)', n ? esc(int(n)) : ''],
+      ['Spend (5 years)', n ? esc(eur(profile.total_spend_eur)) : ''],
+      ['Wikidata', ext(wikidataUrl(profile.wikidata_qid), profile.wikidata_qid || '')],
+    ])
+    + section('Largest contracts', table(head, contractRows(contracts?.contracts, asSupplier)))
+    + section('Most recent contracts', table(head, contractRows(profile.recent_contracts, asSupplier)))
+  const org = compact({
+    '@context': SCHEMA,
+    '@type': 'GovernmentOrganization',
+    name,
+    alternateName: original,
+    url: CANONICAL + paths.authority(id),
+    address: address(profile.country),
+    sameAs: profile.wikidata_qid ? [wikidataUrl(profile.wikidata_qid)] : null,
+  })
+  return page({
+    title: `${name} — public contracts — Dargle`,
+    description: sentence,
+    canonicalPath: paths.authority(id),
+    jsonLd: [org],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, profile.country), [name, paths.authority(id)]],
+    body,
+  })
+}
+
+// ── contract ─────────────────────────────────────────────────────────
+
+function contractSentence(c, title) {
+  const buyer = c.authority?.name
+  const supplier = c.contractor?.name
+  const tenders = c.integrity?.tenders_received
+  const parts = [`Public contract "${title}"`]
+  if (buyer) parts.push(` awarded by ${buyer}`)
+  if (supplier) parts.push(` to ${supplier}`)
+  if (c.award_date) parts.push(` on ${date(c.award_date)}`)
+  if (c.value_eur && !c.value_quarantined) parts.push(`, worth ${eurShort(c.value_eur)}`)
+  parts.push('.')
+  if (tenders) parts.push(` Tenders received: ${int(tenders)}.`)
+  return parts.join('')
+}
+
+function supplierFact(c) {
+  const s = c.contractor || {}
+  if (s.gmr_id) return link(paths.company(s.gmr_id), s.name)
+  if (s.name) return esc(s.name)
+  const withheld = (c.suppliers_withheld || []).length || c.supplier_not_disclosed
+  return withheld ? 'Not disclosed' : ''
+}
+
+function contractFacts(c, ctx) {
+  const id = c.ted_notice_id
+  const buyer = c.authority || {}
+  const integ = c.integrity || {}
+  const notice = c.ted_publication_number || id
+  return facts([
+    ['Buyer', buyer.authority_id ? link(paths.authority(buyer.authority_id), buyer.name) : esc(buyer.name || '')],
+    ['Supplier', supplierFact(c)],
+    ['Supplier country', countryLink(ctx, c.contractor?.country)],
+    ['Value', esc(shownValue(c))],
+    ['Awarded', esc(date(c.award_date))],
+    ['Procedure', esc(c.procedure_type || integ.procedure_type || '')],
+    ['Tenders received', integ.tenders_received ? esc(int(integ.tenders_received)) : ''],
+    ['Main CPV code', esc(c.cpv_main || '')],
+    ['Framework agreement', c.framework || integ.is_framework ? 'Part of a framework agreement' : ''],
+    ['TED notice', c.ted_url ? ext(c.ted_url, notice) : esc(notice)],
+  ])
+}
+
+function contractCrumbs(c, ctx, title) {
+  const buyer = c.authority || {}
+  const id = c.ted_notice_id
+  if (buyer.authority_id) return [['Dargle', '/'], [buyer.name || 'Buyer', paths.authority(buyer.authority_id)], [title, paths.contract(id)]]
+  const code = buyer.country || c.contractor?.country
+  return [['Dargle', '/'], ...countryCrumb(ctx, code), [title, paths.contract(id)]]
+}
+
+export function contractPage(c, ctx = {}) {
+  if (!c?.ted_notice_id) return notFoundPage('contract')
+  const title = c.title || c.title_original || `Contract ${c.ted_notice_id}`
+  const sentence = contractSentence(c, title)
+  const original = c.title_original === title ? '' : c.title_original
+  const quarantine = c.value_quarantine_reason
+    ? el('p', esc(`The published value is held back from totals: ${c.value_quarantine_reason}`), ' class="sp-note"')
+    : ''
+  const body = el('h1', esc(title)) + sub(original) + lede(sentence) + contractFacts(c, ctx)
+    + (c.description ? section('Description', paragraph(c.description, 2000)) : '')
+    + quarantine
+  return page({
+    title: `${title} — Dargle`,
+    description: sentence,
+    canonicalPath: paths.contract(c.ted_notice_id),
+    crumbs: contractCrumbs(c, ctx, title),
+    body,
+  })
+}
+
+// ── lobbyist ─────────────────────────────────────────────────────────
+
+function spendRange(spend) {
+  if (!spend) return ''
+  if (spend.min_eur != null && spend.max_eur != null) return `${eur(spend.min_eur)}–${eur(spend.max_eur)}`
+  return eur(spend.min_eur ?? spend.max_eur)
+}
+
+function lobbyistSentence(l, country, spendText) {
+  const parts = [`${l.name} is registered on the EU Transparency Register`]
+  if (l.category) parts.push(` as "${l.category}"`)
+  if (country) parts.push(`, based in ${country}`)
+  parts.push('.')
+  if (spendText) parts.push(` Declared lobbying spend: ${spendText} a year.`)
+  const interests = (l.interests || []).slice(0, 4)
+  if (interests.length) parts.push(` Fields of interest: ${interests.join(', ')}.`)
+  return parts.join('')
+}
+
+function lobbyistFacts(l, ctx, country, spendText) {
+  return facts([
+    ['Category', esc(l.category || '')],
+    ['Interests represented', esc(l.interest_represented || '')],
+    ['Country', l.country_iso ? countryLink(ctx, l.country_iso) : esc(country)],
+    ['City', esc(l.city || '')],
+    ['Declared lobbying spend', esc(spendText)],
+    ['People involved', l.persons_involved ? esc(int(l.persons_involved)) : ''],
+    ['Full-time equivalent', l.members_fte ? esc(String(l.members_fte)) : ''],
+    ['European Parliament passes', l.ep_passes ? esc(int(l.ep_passes)) : ''],
+    ['Registered', esc(date(l.registered_on))],
+    ['Last updated', esc(date(l.last_updated))],
+    ['Website', ext(l.website, l.website || '')],
+    ['Register entry', ext(l.register_url, l.disclosure_id)],
+  ])
+}
+
+function lobbyistSections(l) {
+  const goals = l.goals || l.goals_summary
+  return (goals ? section('Goals', paragraph(goals, 3000, l.goals_lang)) : '')
+    + section('Fields of interest', list((l.interests || []).map(esc)))
+    + (l.eu_legislative_proposals ? section('EU legislation followed', paragraph(l.eu_legislative_proposals, 2000)) : '')
+    + (l.organisation_members ? section('Member of', paragraph(l.organisation_members, 1000)) : '')
+}
+
+function lobbyistJsonLd(l) {
+  const sameAs = [isHttp(l.website) ? l.website : null, wikidataUrl(l.wikidata_qid)].filter(Boolean)
+  return compact({
+    '@context': SCHEMA,
+    '@type': 'Organization',
+    name: l.name,
+    alternateName: l.acronym,
+    url: CANONICAL + paths.lobbyist(l.disclosure_id),
+    sameAs,
+    address: address(l.country_iso, l.city),
+  })
+}
+
+export function lobbyistPage(l, ctx = {}) {
+  if (!l?.disclosure_id || !l.name) return notFoundPage('lobbyist')
+  const id = l.disclosure_id
+  const country = countryOf(ctx, l.country_iso) || l.country || ''
+  const spendText = spendRange(l.declared_spend)
+  const sentence = lobbyistSentence(l, country, spendText)
+  return page({
+    title: `${l.name} — EU lobbying — Dargle`,
+    description: sentence,
+    canonicalPath: paths.lobbyist(id),
+    jsonLd: [lobbyistJsonLd(l)],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, l.country_iso), [l.name, paths.lobbyist(id)]],
+    body: el('h1', esc(l.name)) + sub(l.acronym) + lede(sentence) + lobbyistFacts(l, ctx, country, spendText)
+      + lobbyistSections(l),
+  })
+}
+
+// ── cohesion grant ───────────────────────────────────────────────────
+
+function grantSentence(g, country, who) {
+  const parts = [`EU cohesion project "${g.title}"`]
+  if (country) parts.push(` in ${country}`)
+  if (g.eu_contribution) parts.push(`, with ${eurShort(g.eu_contribution)} of EU funding`)
+  if (g.total_budget) parts.push(` from a total budget of ${eurShort(g.total_budget)}`)
+  parts.push('.')
+  if (who.length) parts.push(` Beneficiary: ${who.slice(0, 3).join(', ')}.`)
+  return parts.join('')
+}
+
+function grantJsonLd(g, who) {
+  return compact({
+    '@context': SCHEMA,
+    '@type': 'MonetaryGrant',
+    name: g.title,
+    url: CANONICAL + paths.grant(g.disclosure_id),
+    funder: { '@type': 'GovernmentOrganization', name: 'European Union' },
+    amount: g.eu_contribution ? { '@type': 'MonetaryAmount', currency: 'EUR', value: g.eu_contribution } : null,
+    fundedItem: who.map((name) => ({ '@type': 'Organization', name })),
+    sameAs: isHttp(g.kohesio_url) ? [g.kohesio_url] : null,
+  })
+}
+
+export function grantPage(g, ctx = {}) {
+  if (!g?.disclosure_id || !g.title) return notFoundPage('grant')
+  const id = g.disclosure_id
+  const country = countryOf(ctx, g.country)
+  const who = (g.beneficiaries || []).map((b) => b.name).filter(Boolean)
+  const sentence = grantSentence(g, country, who)
+  const original = g.title_original === g.title ? '' : g.title_original
+  const beneficiaries = (g.beneficiaries || []).map((b) => partyCell({ id: b.gmr_id, name: b.name }, paths.company))
+  const body = el('h1', esc(g.title)) + sub(original) + lede(sentence)
+    + facts([
+      ['Beneficiaries', beneficiaries.join(', ')],
+      ['Country', countryLink(ctx, g.country)],
+      ['Region (NUTS)', esc(g.nuts || '')],
+      ['EU contribution', esc(eur(g.eu_contribution))],
+      ['Total budget', esc(eur(g.total_budget))],
+      ['Fund', esc(g.fund || '')],
+      ['Programme', esc(g.programme || '')],
+      ['Start', esc(date(g.start_date))],
+      ['End', esc(date(g.end_date))],
+      ['Kohesio', ext(g.kohesio_url, id)],
+    ])
+    + (g.description ? section('Description', paragraph(g.description, 3000)) : '')
+  return page({
+    title: `${g.title} — EU funding — Dargle`,
+    description: sentence,
+    canonicalPath: paths.grant(id),
+    jsonLd: [grantJsonLd(g, who)],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, g.country), [g.title, paths.grant(id)]],
+    body,
+  })
+}
+
+// ── countries ────────────────────────────────────────────────────────
+
+const countryItem = (c) => link(paths.country(c.code), cleanCountry(c.label))
+
+export function countriesPage(countries) {
+  const reporters = (countries || []).filter((c) => c.reporter)
+  const body = el('h1', 'Countries')
+    + lede('Each country page shows its trade in goods with the rest of the world, '
+      + 'year by year: partners, products and the balance, from Eurostat.')
+    + section('European countries', list(reporters.map(countryItem)))
+  return page({
+    title: 'Countries — Dargle',
+    description: 'European countries on Dargle: trade in goods with the rest of the world, partners, products and the balance, from Eurostat.',
+    canonicalPath: '/countries',
+    crumbs: [['Dargle', '/'], ['Countries', '/countries']],
+    body,
+  })
+}
+
+export function countryPage(raw) {
+  if (!raw?.label) return notFoundPage('country')
+  const label = cleanCountry(raw.label)
+  const code = raw.code
+  const years = (raw.years || []).filter((y) => y.months === 12)
+  const last = years.at(-1)
+  const kind = raw.description ? ` (${raw.description})` : ''
+  const trade = last
+    ? ` In ${last.year} it exported ${eurShort(last.exports_eur)} and imported ${eurShort(last.imports_eur)} of goods (Eurostat).`
+    : ''
+  const sentence = `${label}${kind} on Dargle.${trade}`
+  const rows = years.slice(-10).reverse().map((y) => [esc(String(y.year)), esc(eur(y.exports_eur)), esc(eur(y.imports_eur))])
+  const iso = raw.iso2 ? `${code} / ${raw.iso2}` : code
+  const body = el('h1', esc(label)) + lede(sentence)
+    + facts([['ISO code', esc(iso)], ['Latest trade data', esc(raw.latest_period || '')]])
+    + section('Trade in goods by year', table(['Year', 'Exports', 'Imports'], rows))
+    + el('p', link(`/search?q=${encodeURIComponent(label)}`, `Search Dargle for ${label}`))
+  return page({
+    title: `${label} — trade in goods — Dargle`,
+    description: sentence,
+    canonicalPath: paths.country(code),
+    jsonLd: [{ '@context': SCHEMA, '@type': 'Country', name: label, url: CANONICAL + paths.country(code) }],
+    crumbs: [['Dargle', '/'], ['Countries', '/countries'], [label, paths.country(code)]],
+    body,
+  })
+}
+
+// ── search ───────────────────────────────────────────────────────────
+
+const TYPE_LABEL = {
+  company: 'Company', authority: 'Public body', contract: 'Contract', eu_lobbying: 'Lobbyist',
+  lobbyist: 'Lobbyist', eu_cohesion: 'EU grant', cohesion: 'EU grant', petition: 'Petition',
+  story: 'Data story', person: 'Person', sanction: 'Sanctioned entity', fund: 'Fund', legislation: 'EU law',
+}
+
+const RESULT_PATH = {
+  company: paths.company,
+  authority: paths.authority,
+  contract: (id) => (addressable(id) ? paths.contract(id) : null),
+  eu_lobbying: paths.lobbyist,
+  lobbyist: paths.lobbyist,
+  eu_cohesion: paths.grant,
+  cohesion: paths.grant,
+  petition: paths.petition,
+}
+
+function resultLink(r, name) {
+  if (r.type === 'legislation') return ext(r.meta?.eurlex_url, name) || esc(name)
+  const href = RESULT_PATH[r.type]?.(r.id)
+  return href ? link(href, name) : esc(name)
+}
+
+function resultItem(r, ctx) {
+  const name = r.name || r.title || r.label || r.id
+  const bits = [TYPE_LABEL[r.type] || r.type, countryOf(ctx, r.country), r.meta?.date || r.date || '']
+    .filter(Boolean).join(' · ')
+  return resultLink(r, name) + ' ' + el('span', esc(bits), ' class="sp-meta"')
+}
+
+function searchForm(query) {
+  return '<form class="sp-search-big" action="/search" method="get">'
+    + '<label for="sp-q2">Search companies, public bodies, contracts, lobbyists, EU grants and data stories</label>'
+    + '<input id="sp-q2" name="q" type="search"' + attr('value', query) + '/>'
+    + '<button type="submit">Search</button></form>'
+}
+
+function emptySearchPage() {
+  return page({
+    title: 'Search — Dargle',
+    description: 'Search EU companies, public bodies, public contracts, lobbyists, EU grants and data stories on Dargle.',
+    canonicalPath: '/search',
+    crumbs: [['Dargle', '/'], ['Search', '/search']],
+    body: el('h1', 'Search') + searchForm('')
+      + el('p', 'Every result links to a page with the facts and the primary sources behind them.'),
+  })
+}
+
+export function searchPage(q, graph, stories, ctx = {}) {
+  const query = String(q || '').trim()
+  if (!query) return emptySearchPage()
+  const results = (graph?.results || []).map((r) => resultItem(r, ctx))
+  const storyItems = (stories || []).map((s) => link(paths.story(s.id), s.title) + ' ' + el('span', 'Data story', ' class="sp-meta"'))
+  const total = results.length + storyItems.length
+  const summary = total
+    ? `${int(total)} ${plural(total, 'result')} shown.`
+    : 'Nothing matched. Try fewer or different words.'
+  const body = el('h1', esc(`Search results for “${query}”`)) + searchForm(query) + lede(summary)
+    + section('Data stories', list(storyItems))
+    + section('Entities', list(results))
+  return page({
+    title: `${query} — search — Dargle`,
+    description: `Dargle search results for "${query}": companies, public bodies, contracts, lobbyists and EU grants.`,
+    canonicalPath: `/search?q=${encodeURIComponent(query)}`,
+    // Readable by anyone who asks for it (an assistant fetching a search
+    // for a person); kept out of indexes, as search engines ask of sites.
+    robots: 'noindex, follow',
+    crumbs: [['Dargle', '/'], ['Search', '/search']],
+    body,
+  })
+}
+
+// ── home ─────────────────────────────────────────────────────────────
+
+const INTRO = 'Dargle is a public platform for checking claims about Europe '
+  + 'against the numbers. It links public procurement, companies and their owners, lobbying, '
+  + 'EU cohesion funding, sanctions, trade and official statistics into one graph, and every '
+  + 'figure points back to its primary source.'
+
+const LOOK_UP = [
+  link('/search', 'Search') + ' millions of companies and public contracts, hundreds of thousands of public bodies '
+    + 'and EU-funded projects, and every lobbyist on the EU Transparency Register',
+  link('/countries', 'Countries') + ': trade in goods per country, partners and products',
+  link('/map', 'The map') + ': Eurostat statistics by region',
+  link('/spending', 'Public spending') + ': who buys what, from whom',
+  link('/data-quality', 'Data quality') + ': coverage and freshness of every source',
+]
+
+function storyItem(s) {
+  const when = s.created_at ? ' ' + el('span', esc(date(s.created_at)), ' class="sp-meta"') : ''
+  const summary = s.abstract || s.summary || ''
+  return link(paths.story(s.id), s.title) + when + (summary ? el('p', esc(clamp(summary, 240))) : '')
+}
+
+export function homePage(stories, countries) {
+  const reporters = (countries || []).filter((c) => c.reporter)
+  const body = el('h1', 'Dargle — Discover. Argue. Learn. Enjoy.')
+    + lede(INTRO)
+    + section('What you can look up', list(LOOK_UP))
+    + section('Latest data stories', list((stories || []).slice(0, 20).map(storyItem)))
+    + section('Countries', list(reporters.map(countryItem)))
+  return page({
+    title: 'Dargle — Discover. Argue. Learn. Enjoy.',
+    description: 'Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.',
+    canonicalPath: '/',
+    body,
+  })
+}

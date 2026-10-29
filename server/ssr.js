@@ -16,6 +16,12 @@
  * arrive at an empty shell — the welcome mat is out for a room with
  * nothing in it.
  *
+ * Besides stories it now renders the entity pages, search, countries
+ * and the home page (src/ssr/pages.js), answers a real 404 for unknown
+ * URLs and missing entities, 301s the SPA's redirect-only routes, and
+ * marks private pages noindex. Everything the SPA owns otherwise still
+ * gets the shell, unchanged.
+ *
  * Failure is never fatal to the response. Every error path falls back to
  * the SPA shell, which is exactly what the site served before this
  * existed: a browser hydrates it and the reader sees the page. A crawler
@@ -27,6 +33,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderHead } from '../src/ssr/head.js'
+import { buildJsonLd } from '../src/ssr/jsonLd.js'
+import {
+  authorityPage, companyPage, contractPage, countriesPage, countryPage,
+  grantPage, homePage, lobbyistPage, notFoundPage, searchPage,
+} from '../src/ssr/pages.js'
+import { classify, looksAutomated } from '../src/ssr/routes.js'
 import { DEFAULT_DRAIN_MS, DEFAULT_GRACE_MS, installShutdown } from './shutdown.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -35,15 +47,28 @@ const DIST = process.env.SSR_DIST || path.join(ROOT, 'dist')
 const PORT = Number(process.env.SSR_PORT || 8081)
 const CANONICAL = (process.env.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
 const CAPI = (process.env.SSR_API_ORIGIN || '').replace(/\/$/, '')
+// fontem-api, in-cluster: the graph behind every entity page.
+const GRAPH = (process.env.SSR_GRAPH_API_ORIGIN || '').replace(/\/$/, '')
 
 // A render costs a Vue mount plus an upstream fetch. Crawlers arrive in
 // bursts on the same URLs, so a short TTL absorbs the burst without
 // holding anything long enough to serve visibly stale prose.
 const CACHE_TTL_MS = Number(process.env.SSR_CACHE_TTL_MS || 60_000)
-const CACHE_MAX = Number(process.env.SSR_CACHE_MAX || 500)
+// Entity pages change on ETL cadence, and a crawler walking a sitemap
+// asks for each once; the longer TTL is for the bursts around them.
+const ENTITY_CACHE_TTL_MS = Number(process.env.SSR_ENTITY_CACHE_TTL_MS || 600_000)
+const CACHE_MAX = Number(process.env.SSR_CACHE_MAX || 2000)
+// Renders in flight per pod. Past it a person still gets the shell at
+// once; a crawler gets 503 + Retry-After, which every engine reads as
+// "come back later" — not as a page to index.
+const MAX_INFLIGHT = Number(process.env.SSR_MAX_INFLIGHT || 24)
 // Upstream is in-cluster; if it cannot answer quickly the shell is the
 // better answer. This bound is what stops a slow API becoming a slow site.
 const FETCH_TIMEOUT_MS = Number(process.env.SSR_FETCH_TIMEOUT_MS || 3000)
+// The graph's slowest page read is a country profile (4.8 s on prod,
+// 2026-10-29). Inside nginx's read timeout for this upstream, and paid
+// once per cache period, not per visitor.
+const GRAPH_FETCH_TIMEOUT_MS = Number(process.env.SSR_GRAPH_FETCH_TIMEOUT_MS || 10_000)
 const RENDER_TIMEOUT_MS = Number(process.env.SSR_RENDER_TIMEOUT_MS || 5000)
 // Shutdown pacing. Kept as env knobs like the rest: the drain only has
 // to outlast endpoint propagation, and the deadline only has to outlast
@@ -51,21 +76,20 @@ const RENDER_TIMEOUT_MS = Number(process.env.SSR_RENDER_TIMEOUT_MS || 5000)
 const SHUTDOWN_DRAIN_MS = Number(process.env.SSR_SHUTDOWN_DRAIN_MS || DEFAULT_DRAIN_MS)
 const SHUTDOWN_GRACE_MS = Number(process.env.SSR_SHUTDOWN_GRACE_MS || DEFAULT_GRACE_MS)
 
-const STORY_RE = /^\/stories\/([^/]+)\/?$/
-
 const cache = new Map()
 
+/** A cached answer: { html, status, robots }. */
 function cacheGet(key) {
   const hit = cache.get(key)
   if (!hit) return null
   if (Date.now() > hit.expires) { cache.delete(key); return null }
-  return hit.html
+  return hit.value
 }
 
-function cacheSet(key, html) {
+function cacheSet(key, value, ttl = CACHE_TTL_MS) {
   // Oldest-first eviction; insertion order is Map's iteration order.
   if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value)
-  cache.set(key, { html, expires: Date.now() + CACHE_TTL_MS })
+  cache.set(key, { value, expires: Date.now() + ttl })
 }
 
 async function withTimeout(promise, ms, label) {
@@ -106,6 +130,109 @@ async function fetchStory(id) {
   }
 }
 
+/**
+ * GET JSON from an in-cluster API. `null` for a 404 (the entity does not
+ * exist), throws for anything else — the caller serves the shell, which
+ * must not be confused with "not found" and turned into a 404.
+ */
+async function getJson(origin, pathAndQuery) {
+  if (!origin) throw new Error('upstream not configured')
+  const ms = origin === GRAPH ? GRAPH_FETCH_TIMEOUT_MS : FETCH_TIMEOUT_MS
+  const res = await withTimeout(fetch(`${origin}${pathAndQuery}`), ms, pathAndQuery)
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`${pathAndQuery}: upstream ${res.status}`)
+  return res.json()
+}
+
+/** Like getJson, for the optional extras on a page: absent rather than fatal. */
+async function optionalJson(origin, pathAndQuery) {
+  try {
+    return await getJson(origin, pathAndQuery)
+  } catch (err) {
+    console.warn(`ssr: ${pathAndQuery}: ${err?.message || err}`)
+    return null
+  }
+}
+
+// Country names for alpha-3 codes, from the same list the SPA reads.
+let countries = { at: 0, list: [], names: new Map() }
+async function countryList() {
+  if (Date.now() - countries.at < 6 * 3600_000 && countries.list.length) return countries
+  const body = await optionalJson(GRAPH, '/countries')
+  const list = body?.countries || []
+  if (list.length) countries = { at: Date.now(), list, names: new Map(list.map((c) => [c.code, c.label])) }
+  return countries
+}
+
+const enc = encodeURIComponent
+const GRAPH_TYPES = 'Company,Authority,Lobbyist,CohesionProject,Listing,SanctionedEntity,Person,NUTSRegion,WikidataItem,Disclosure'
+
+/** The page for one classified URL, or null when this server has none. */
+async function buildPage(route, searchParams) {
+  const { names, list } = await countryList()
+  const ctx = { countryName: (code) => names.get(code) }
+  const id = route.id
+  switch (route.kind) {
+    case 'home': {
+      const stories = await optionalJson(CAPI, '/data-stories?scope=public&limit=20')
+      const p = homePage(Array.isArray(stories) ? stories : [], list)
+      return { ...p, jsonLd: buildJsonLd({ path: '/' }, { stories: Array.isArray(stories) ? stories : [] }) }
+    }
+    case 'company': {
+      const [profile, graph] = await Promise.all([
+        getJson(GRAPH, `/companies/${enc(id)}?lang=en`),
+        optionalJson(GRAPH, `/graph/${enc(id)}?depth=1&types=${GRAPH_TYPES}&lang=en`),
+      ])
+      return companyPage(profile, graph, ctx)
+    }
+    case 'authority': {
+      const [profile, top] = await Promise.all([
+        getJson(GRAPH, `/authorities/${enc(id)}?lang=en`),
+        optionalJson(GRAPH, `/authorities/${enc(id)}/contracts?limit=15&sort=value_desc&lang=en`),
+      ])
+      return authorityPage(profile, top, ctx)
+    }
+    case 'contract':
+      return contractPage(await getJson(GRAPH, `/contracts/${enc(id)}?lang=en`), ctx)
+    case 'lobbyist':
+      return lobbyistPage(await getJson(GRAPH, `/lobbyists/${enc(id)}?lang=en`), ctx)
+    case 'grant':
+      return grantPage(await getJson(GRAPH, `/cohesion-grants/${enc(id)}?lang=en`), ctx)
+    case 'countries':
+      return countriesPage(list)
+    case 'country': {
+      const code = id.toUpperCase()
+      if (list.length && !names.has(code)) return notFoundPage('country')
+      return countryPage(await getJson(GRAPH, `/countries/${enc(code)}`))
+    }
+    case 'search': {
+      const q = (searchParams.get('q') || '').trim().slice(0, 200)
+      if (!q) return searchPage('', null, null, ctx)
+      const [graph, stories] = await Promise.all([
+        optionalJson(GRAPH, `/search/results?q=${enc(q)}&limit=30&lang=en`),
+        optionalJson(CAPI, `/data-stories/search?q=${enc(q)}&limit=10`),
+      ])
+      return searchPage(q, graph, Array.isArray(stories) ? stories : [], ctx)
+    }
+    default:
+      return null
+  }
+}
+
+function assemble(template, built) {
+  const head = {
+    title: built.title,
+    description: built.description,
+    canonical: built.canonicalPath ? `${CANONICAL}${built.canonicalPath}` : null,
+    ogImage: `${CANONICAL}/og-card.png`,
+    jsonLd: built.jsonLd,
+    robots: built.robots,
+  }
+  return template
+    .replace(/<!--ssr-head-->[\s\S]*?<!--\/ssr-head-->/, renderHead(head, { canonical: Boolean(head.canonical) }))
+    .replace('<!--ssr-outlet-->', built.html)
+}
+
 async function renderStory(render, template, shell, url, id) {
   const story = await fetchStory(id)
   // No story — a bad id, a draft, or the API being slow. The shell is
@@ -126,7 +253,7 @@ async function renderStory(render, template, shell, url, id) {
 }
 
 async function main() {
-  const { render } = await import(path.join(DIST, 'server/entry-server.js'))
+  const { render, resolveRoute } = await import(path.join(DIST, 'server/entry-server.js'))
   // The PRISTINE template, not dist/client/index.html — that file is
   // the prerendered homepage (prerender.js writes route '/' over it),
   // so its markers are already consumed and every replace here would
@@ -147,8 +274,14 @@ async function main() {
   // the readiness probe going red that takes it out of the endpoints.
   let draining = false
 
+  // Renders in flight on this pod; see MAX_INFLIGHT.
+  let inflight = 0
+
   const server = http.createServer(async (req, res) => {
-    const url = (req.url || '/').split('?')[0]
+    // The raw path, still percent-encoded: classify() decodes ids itself,
+    // so one that carries a slash stays one segment.
+    const parsed = new URL(req.url || '/', 'http://ssr.invalid')
+    const url = parsed.pathname
 
     if (url === '/healthz') {
       const code = draining ? 503 : 200
@@ -157,32 +290,80 @@ async function main() {
       return
     }
 
-    const send = (html, cached) => {
-      res.writeHead(200, {
+    const send = (html, { status = 200, cached = false, robots } = {}) => {
+      res.writeHead(status, {
         'Content-Type': 'text/html; charset=utf-8',
         // Same posture as the static HTML: personalised once hydrated,
         // so never in a shared cache.
         'Cache-Control': 'no-store',
         'X-SSR-Cache': cached ? 'hit' : 'miss',
+        ...(robots ? { 'X-Robots-Tag': robots } : {}),
       })
       res.end(html)
     }
 
+    const route = classify(url)
+    if (route.kind === 'private') {
+      send(shell, { robots: 'noindex' })
+      return
+    }
+    if (route.kind === 'app') {
+      // The SPA owns it. Ask its router whether the URL exists at all, so
+      // an unknown one is a 404 rather than a 200 shell (a "soft 404"
+      // that search engines index as an empty page).
+      let resolved
+      try {
+        resolved = resolveRoute(`${url}${parsed.search}`)
+      } catch (err) {
+        console.error(`ssr: resolve ${url}: ${err?.message || err}`)
+        resolved = { known: true }
+      }
+      if (resolved.redirect) {
+        res.writeHead(301, { Location: resolved.redirect, 'Cache-Control': 'no-store' })
+        res.end()
+      } else if (resolved.known) {
+        send(shell)
+      } else {
+        send(shell, { status: 404, robots: 'noindex' })
+      }
+      return
+    }
+
+    const key = route.kind === 'search' ? `${url}${parsed.search}` : url
+    const hit = cacheGet(key)
+    if (hit) { send(hit.html, { status: hit.status, robots: hit.robots, cached: true }); return }
+
+    if (inflight >= MAX_INFLIGHT) {
+      if (looksAutomated(req.headers['user-agent'])) {
+        res.writeHead(503, { 'Retry-After': '120', 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' })
+        res.end('Busy; please retry shortly.')
+      } else {
+        send(shell)
+      }
+      return
+    }
+
+    inflight += 1
     try {
-      const story = STORY_RE.exec(url)
-      if (!story) { send(shell, false); return }
-
-      const hit = cacheGet(url)
-      if (hit) { send(hit, true); return }
-
-      const html = await renderStory(render, template, shell, url, story[1])
-      if (html !== shell) cacheSet(url, html)
-      send(html, false)
+      let out = null
+      if (route.kind === 'story') {
+        const html = await renderStory(render, template, shell, url, route.id)
+        if (html !== shell) out = { html, status: 200 }
+      } else {
+        const built = await buildPage(route, parsed.searchParams)
+        if (built) out = { html: assemble(template, built), status: built.status, robots: built.robots }
+      }
+      if (!out) { send(shell); return }
+      const ttl = route.kind === 'story' || route.kind === 'home' ? CACHE_TTL_MS : ENTITY_CACHE_TTL_MS
+      cacheSet(key, out, ttl)
+      send(out.html, { status: out.status, robots: out.robots })
     } catch (err) {
       // Renders must not take the page down. Serving the shell here is
       // the behaviour the site had before SSR existed.
       console.error(`ssr: ${url}: ${err?.message || err}`)
-      send(shell, false)
+      send(shell)
+    } finally {
+      inflight -= 1
     }
   })
 
@@ -198,7 +379,7 @@ async function main() {
 
   server.listen(PORT, () => {
     // eslint-disable-next-line no-console
-    console.log(`ssr listening on :${PORT} (api=${CAPI || 'unset'}, canonical=${CANONICAL})`)
+    console.log(`ssr listening on :${PORT} (api=${CAPI || 'unset'}, graph=${GRAPH || 'unset'}, canonical=${CANONICAL})`)
   })
 }
 

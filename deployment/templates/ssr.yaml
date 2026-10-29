@@ -64,6 +64,10 @@ spec:
             # nothing under Node.
             - name: SSR_API_ORIGIN
               value: "http://fontem-community-api.{{ .Release.Namespace }}.svc.cluster.local:8001"
+            # In-cluster fontem-api: the graph behind the entity pages,
+            # search and countries. Portless — its Service listens on 80.
+            - name: SSR_GRAPH_API_ORIGIN
+              value: "http://fontem-api.{{ .Release.Namespace }}.svc.cluster.local"
             # Absolute URLs in the rendered head. Apex, matching robots,
             # the sitemap and the baked canonical.
             - name: CANONICAL_URL
