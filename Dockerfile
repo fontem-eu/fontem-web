@@ -27,7 +27,7 @@ RUN npm run build
 # SSR-era Fastify runtime is gone — every URL we index is baked into a
 # static file at build time and cached hard by the CDN / Traefik edge.
 # ── Stage 2: static busybox (render entrypoint; distroless has no shell) ──────
-FROM dockerhub.void42.internal/library/busybox:musl@sha256:ea2b9914a16a4ac1981994af97b318f7c7d4db76b580c56177f08bf76f4a0be8 AS busybox
+FROM dockerhub.void42.internal/library/busybox:musl@sha256:fec1a451896b46904ea70824d256d46cb992530a731daf78259d1967e9828523 AS busybox
 
 # ── Stage 3: serve — hardened distroless Chainguard nginx (nonroot uid 65532) ─
 FROM cgr.void42.internal/chainguard/nginx:latest@sha256:0b4de0f60ae2295fdc852564d178b5473109baf9fc826fa5eb38a59f930e218e
