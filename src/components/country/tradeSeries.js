@@ -44,24 +44,18 @@ export function atGranularity(series, granularity) {
 }
 
 /**
- * Timeline marks at a granularity. Per year, a dated event ('2014-03') sits
- * on its year, and the newest month's "provisional" mark becomes the year in
- * progress, named with its months ("2026 (first 8 months)"): a partial
- * year's lower total is not a fall.
+ * Timeline marks at a granularity: the newest month, marked provisional, or
+ * per year the year in progress, named with its months ("2026 (first 8
+ * months)"): a partial year's lower total is not a fall.
  *
- * @param marks   [{ x: 'YYYY-MM', label }] — events, without the provisional mark
  * @param latest  the newest published month, 'YYYY-MM', or null
  * @param t       vue-i18n's t
  */
-export function timelineMarks(marks, latest, granularity, t) {
-  if (granularity !== 'year') {
-    return latest ? [...marks, { x: latest, label: t('country.provisional') }] : [...marks]
-  }
-  const out = marks.map((e) => ({ ...e, x: String(e.x).slice(0, 4) }))
-  const months = latest ? Number(latest.slice(5, 7)) : 12
-  if (latest && months < 12) {
-    const year = latest.slice(0, 4)
-    out.push({ x: year, label: t('country.year_partial', { year, months }) })
-  }
-  return out
+export function timelineMarks(latest, granularity, t) {
+  if (!latest) return []
+  if (granularity !== 'year') return [{ x: latest, label: t('country.provisional') }]
+  const months = Number(latest.slice(5, 7))
+  if (months === 12) return []
+  const year = latest.slice(0, 4)
+  return [{ x: year, label: t('country.year_partial', { year, months }) }]
 }

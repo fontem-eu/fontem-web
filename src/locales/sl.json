@@ -680,14 +680,6 @@
     "showing": "Prikazano {shown} od {total}",
     "confidential_note": "Del trgovine je zaupen. Eurostat ga objavlja pod nedoločenimi partnerji (na primer »nedoločeno iz komercialnih ali vojaških razlogov«) ali pod kodami na ravni poglavij, kot je 27XX, zato manjkajoči partner ne dokazuje, da trgovine ni bilo.",
     "source": "Vir: Eurostat Comext (DS-045409), carinska statistika držav članic EU po tarifnih številkah HS in mesecih. Vrednosti v evrih, količine kot neto masa.",
-    "event_georgia_war": "Rusko-gruzijska vojna",
-    "event_crimea": "Rusija priključi Krim",
-    "event_first_sanctions": "Gospodarske sankcije EU; ruska prepoved uvoza hrane",
-    "event_invasion": "Rusija napade Ukrajino",
-    "event_coal_embargo": "Embargo EU na premog",
-    "event_crude_embargo": "Embargo na surovo nafto in zgornja meja cene",
-    "event_products_embargo": "Embargo na rafinirane naftne derivate",
-    "event_lng_transshipment": "Prepoved pretovarjanja UZP",
     "wealth": "Premoženje"
   },
   "data_quality": {

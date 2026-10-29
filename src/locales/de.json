@@ -680,14 +680,6 @@
     "showing": "{shown} von {total} angezeigt",
     "confidential_note": "Ein Teil des Handels ist vertraulich. Eurostat veröffentlicht ihn unter nicht näher bestimmten Partnern (zum Beispiel „aus kommerziellen oder militärischen Gründen nicht angegeben“) oder unter Codes auf Kapitelebene wie 27XX. Ein fehlender Partner beweist also nicht, dass kein Handel stattfand.",
     "source": "Quelle: Eurostat Comext (DS-045409), die Zollstatistik der EU-Mitgliedstaaten, nach HS-Position und Monat. Werte in Euro, Mengen als Nettomasse.",
-    "event_georgia_war": "Russisch-Georgischer Krieg",
-    "event_crimea": "Russland annektiert die Krim",
-    "event_first_sanctions": "EU-Wirtschaftssanktionen; russisches Lebensmittelembargo",
-    "event_invasion": "Russland marschiert in die Ukraine ein",
-    "event_coal_embargo": "EU-Kohleembargo",
-    "event_crude_embargo": "Rohölembargo und Preisobergrenze",
-    "event_products_embargo": "Embargo für raffinierte Erdölerzeugnisse",
-    "event_lng_transshipment": "Verbot der LNG-Umladung",
     "wealth": "Vermögen"
   },
   "data_quality": {

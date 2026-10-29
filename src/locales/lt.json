@@ -680,14 +680,6 @@
     "showing": "Rodoma {shown} iš {total}",
     "confidential_note": "Dalis prekybos yra konfidenciali. Eurostatas ją skelbia prie nenurodytų partnerių (pavyzdžiui, „nenurodyta dėl komercinių ar karinių priežasčių“) arba skirsnio lygmens kodais, pvz., 27XX, todėl partnerio nebuvimas neįrodo, kad prekybos nebuvo.",
     "source": "Šaltinis: Eurostat Comext (DS-045409), ES valstybių narių muitinės statistika pagal HS pozicijas ir mėnesius. Vertės eurais, kiekiai – grynąja mase.",
-    "event_georgia_war": "Rusijos ir Gruzijos karas",
-    "event_crimea": "Rusija aneksuoja Krymą",
-    "event_first_sanctions": "ES ekonominės sankcijos; Rusijos maisto embargas",
-    "event_invasion": "Rusija įsiveržia į Ukrainą",
-    "event_coal_embargo": "ES anglių embargas",
-    "event_crude_embargo": "Žalios naftos embargas ir kainų viršutinė riba",
-    "event_products_embargo": "Rafinuotų produktų embargas",
-    "event_lng_transshipment": "SGD perkrovimo draudimas",
     "wealth": "Turtas"
   },
   "data_quality": {

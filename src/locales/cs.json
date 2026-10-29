@@ -680,14 +680,6 @@
     "showing": "Zobrazeno {shown} z {total}",
     "confidential_note": "Část obchodu je důvěrná. Eurostat ji zveřejňuje pod blíže neurčenými partnery (například „neurčeno z obchodních nebo vojenských důvodů“) nebo pod kódy na úrovni kapitol, jako je 27XX, takže chybějící partner nedokazuje, že se neobchodovalo.",
     "source": "Zdroj: Eurostat Comext (DS-045409), celní statistika členských států EU podle čísel HS a měsíců. Hodnoty v eurech, objemy jako čistá hmotnost.",
-    "event_georgia_war": "Rusko-gruzínská válka",
-    "event_crimea": "Rusko anektuje Krym",
-    "event_first_sanctions": "Hospodářské sankce EU; ruský zákaz dovozu potravin",
-    "event_invasion": "Rusko napadá Ukrajinu",
-    "event_coal_embargo": "Embargo EU na uhlí",
-    "event_crude_embargo": "Embargo na ropu a cenový strop",
-    "event_products_embargo": "Embargo na rafinované produkty",
-    "event_lng_transshipment": "Zákaz překládky LNG",
     "wealth": "Majetek"
   },
   "data_quality": {

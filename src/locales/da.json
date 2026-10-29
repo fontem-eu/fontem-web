@@ -680,14 +680,6 @@
     "showing": "Viser {shown} af {total}",
     "confidential_note": "En del af handlen er fortrolig. Eurostat offentliggør den under uspecificerede partnere (for eksempel »ikke specificeret af kommercielle eller militære grunde«) eller under koder på kapitelniveau som 27XX, så en manglende partner beviser ikke, at der ikke er handlet.",
     "source": "Kilde: Eurostat Comext (DS-045409), EU-medlemsstaternes toldstatistik efter HS-position og måned. Værdier i euro, mængder som nettovægt.",
-    "event_georgia_war": "Krigen mellem Rusland og Georgien",
-    "event_crimea": "Rusland annekterer Krim",
-    "event_first_sanctions": "EU's økonomiske sanktioner; russisk fødevareforbud",
-    "event_invasion": "Rusland invaderer Ukraine",
-    "event_coal_embargo": "EU's kulembargo",
-    "event_crude_embargo": "Embargo og prisloft på råolie",
-    "event_products_embargo": "Embargo på raffinerede olieprodukter",
-    "event_lng_transshipment": "Forbud mod omladning af LNG",
     "wealth": "Formue"
   },
   "data_quality": {

@@ -33,14 +33,11 @@ describe('tradeSeries', () => {
     expect(granularityQuery({ partner: 'RUS', granularity: 'year' }, 'month')).toEqual({ partner: 'RUS' })
   })
 
-  it('puts events on their year and names the year in progress', () => {
-    const marks = [{ x: '2014-03', label: 'Crimea' }, { x: '2014-08', label: 'Sanctions' }]
-    expect(timelineMarks(marks, '2026-08', 'month', t)).toEqual([
-      ...marks, { x: '2026-08', label: 'country.provisional' }])
-    expect(timelineMarks(marks, '2026-08', 'year', t)).toEqual([
-      { x: '2014', label: 'Crimea' }, { x: '2014', label: 'Sanctions' },
-      { x: '2026', label: '2026 (first 8 months)' }])
+  it('marks the newest month, and per year names the year in progress', () => {
+    expect(timelineMarks('2026-08', 'month', t)).toEqual([{ x: '2026-08', label: 'country.provisional' }])
+    expect(timelineMarks('2026-08', 'year', t)).toEqual([{ x: '2026', label: '2026 (first 8 months)' }])
     // A December release completes its year: nothing is partial.
-    expect(timelineMarks([], '2025-12', 'year', t)).toEqual([])
+    expect(timelineMarks('2025-12', 'year', t)).toEqual([])
+    expect(timelineMarks(null, 'month', t)).toEqual([])
   })
 })

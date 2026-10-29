@@ -680,14 +680,6 @@
     "showing": "{shown} as {total} á dtaispeáint",
     "confidential_note": "Tá cuid den trádáil faoi rún. Foilsíonn Eurostat í faoi chomhpháirtithe neamhshonraithe (mar shampla “neamhshonraithe ar chúiseanna tráchtála nó míleata”) nó faoi chóid ar leibhéal caibidle amhail 27XX, mar sin ní cruthúnas é comhpháirtí a bheith in easnamh nach ndearnadh aon trádáil.",
     "source": "Foinse: Eurostat Comext (DS-045409), na staitisticí custaim a thiomsaíonn Ballstáit an AE, de réir ceannteideal HS agus míosa. Luachanna in euro, méideanna mar mhais ghlan.",
-    "event_georgia_war": "Cogadh na Rúise agus na Seoirsia",
-    "event_crimea": "Cuireann an Rúis an Chrimé i gceangal",
-    "event_first_sanctions": "Smachtbhannaí eacnamaíocha an AE; cosc na Rúise ar bhia",
-    "event_invasion": "Déanann an Rúis ionradh ar an Úcráin",
-    "event_coal_embargo": "Lánchosc an AE ar ghual",
-    "event_crude_embargo": "Lánchosc ar amhola agus uasteorainn praghais",
-    "event_products_embargo": "Lánchosc ar tháirgí scagtha",
-    "event_lng_transshipment": "Cosc ar thrasloingsiú LNG",
     "wealth": "Saibhreas"
   },
   "data_quality": {

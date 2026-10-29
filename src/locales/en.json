@@ -680,14 +680,6 @@
     "showing": "Showing {shown} of {total}",
     "confidential_note": "Some trade is confidential. Eurostat publishes it under unspecified partners (for example \"not specified for commercial or military reasons\") or chapter-level codes such as 27XX, so a missing partner is not proof that nothing was traded.",
     "source": "Source: Eurostat Comext (DS-045409), the customs statistics of the EU member states, by HS heading and month. Values in euro, volumes as net mass.",
-    "event_georgia_war": "Russia–Georgia war",
-    "event_crimea": "Russia annexes Crimea",
-    "event_first_sanctions": "EU economic sanctions; Russian food ban",
-    "event_invasion": "Russia invades Ukraine",
-    "event_coal_embargo": "EU coal embargo",
-    "event_crude_embargo": "Crude oil embargo and price cap",
-    "event_products_embargo": "Refined products embargo",
-    "event_lng_transshipment": "LNG transshipment ban",
     "wealth": "Wealth"
   },
   "data_quality": {

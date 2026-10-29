@@ -680,14 +680,6 @@
     "showing": "Rāda {shown} no {total}",
     "confidential_note": "Daļa tirdzniecības ir konfidenciāla. Eurostat to publicē ar nenorādītiem partneriem (piemēram, “nav norādīts komerciālu vai militāru iemeslu dēļ”) vai ar nodaļas līmeņa kodiem, piemēram, 27XX, tāpēc partnera trūkums nepierāda, ka tirdzniecības nav bijis.",
     "source": "Avots: Eurostat Comext (DS-045409), ES dalībvalstu muitas statistika pa HS pozīcijām un mēnešiem. Vērtības eiro, apjomi neto masā.",
-    "event_georgia_war": "Krievijas–Gruzijas karš",
-    "event_crimea": "Krievija anektē Krimu",
-    "event_first_sanctions": "ES ekonomiskās sankcijas; Krievijas pārtikas embargo",
-    "event_invasion": "Krievija iebrūk Ukrainā",
-    "event_coal_embargo": "ES ogļu embargo",
-    "event_crude_embargo": "Jēlnaftas embargo un cenu griesti",
-    "event_products_embargo": "Rafinēto produktu embargo",
-    "event_lng_transshipment": "SDG pārkraušanas aizliegums",
     "wealth": "Bagātība"
   },
   "data_quality": {

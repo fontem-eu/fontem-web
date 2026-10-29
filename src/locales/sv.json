@@ -680,14 +680,6 @@
     "showing": "Visar {shown} av {total}",
     "confidential_note": "En del av handeln är konfidentiell. Eurostat publicerar den under ospecificerade partner (till exempel ”ej specificerat av kommersiella eller militära skäl”) eller under koder på kapitelnivå som 27XX, så en saknad partner bevisar inte att ingen handel har skett.",
     "source": "Källa: Eurostat Comext (DS-045409), EU-medlemsstaternas tullstatistik, per HS-nummer och månad. Värden i euro, volymer som nettovikt.",
-    "event_georgia_war": "Kriget mellan Ryssland och Georgien",
-    "event_crimea": "Ryssland annekterar Krim",
-    "event_first_sanctions": "EU:s ekonomiska sanktioner; ryskt livsmedelsförbud",
-    "event_invasion": "Ryssland invaderar Ukraina",
-    "event_coal_embargo": "EU:s kolembargo",
-    "event_crude_embargo": "Embargo och pristak för råolja",
-    "event_products_embargo": "Embargo mot raffinerade produkter",
-    "event_lng_transshipment": "Förbud mot omlastning av LNG",
     "wealth": "Förmögenhet"
   },
   "data_quality": {

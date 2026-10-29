@@ -680,14 +680,6 @@
     "showing": "Wyświetlono {shown} z {total}",
     "confidential_note": "Część handlu jest poufna. Eurostat publikuje ją pod nieokreślonymi partnerami (na przykład „nieokreślone ze względów handlowych lub wojskowych”) lub pod kodami na poziomie działu, takimi jak 27XX, więc brak partnera nie dowodzi, że nie było handlu.",
     "source": "Źródło: Eurostat Comext (DS-045409), statystyki celne państw członkowskich UE według pozycji HS i miesięcy. Wartości w euro, wolumeny jako masa netto.",
-    "event_georgia_war": "Wojna rosyjsko-gruzińska",
-    "event_crimea": "Rosja anektuje Krym",
-    "event_first_sanctions": "Sankcje gospodarcze UE; rosyjskie embargo na żywność",
-    "event_invasion": "Rosja dokonuje inwazji na Ukrainę",
-    "event_coal_embargo": "Embargo UE na węgiel",
-    "event_crude_embargo": "Embargo na ropę naftową i pułap cenowy",
-    "event_products_embargo": "Embargo na produkty rafinowane",
-    "event_lng_transshipment": "Zakaz przeładunku LNG",
     "wealth": "Majątek"
   },
   "data_quality": {
