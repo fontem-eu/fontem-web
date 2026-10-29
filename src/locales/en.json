@@ -2630,7 +2630,8 @@
     "households_history": "Share of household wealth, by quarter",
     "source_ecb": "Source: ECB statistics, distributional wealth accounts (experimental statistics).",
     "not_covered": "The ECB's distributional wealth accounts cover the euro area and Hungary; {country} is not among them, so there is no household view here.",
-    "show_table": "Show as a table"
+    "show_table": "Show as a table",
+    "negative_share": "{group}: {share} of all net wealth. Their debts exceed their assets, so the bar has nothing to draw for them."
   },
   "widget_node": {
     "remove_widget": "Remove widget"

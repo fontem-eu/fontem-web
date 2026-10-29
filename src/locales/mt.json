@@ -2630,7 +2630,8 @@
     "households_history": "Sehem mill-ġid tal-unitajiet domestiċi, skont it-trimestru",
     "source_ecb": "Sors: statistika tal-BĊE, kontijiet distributtivi tal-ġid (statistika sperimentali).",
     "not_covered": "Il-kontijiet distributtivi tal-ġid tal-BĊE jkopru ż-żona tal-euro u l-Ungerija; {country} mhux fosthom, għalhekk hawn m'hemmx ċifri għall-unitajiet domestiċi.",
-    "show_table": "Uri bħala tabella"
+    "show_table": "Uri bħala tabella",
+    "negative_share": "{group}: {share} mill-ġid nett kollu. Id-djun tagħhom jaqbżu l-assi tagħhom, għalhekk il-bar ma għandu xejn x'juri għalihom."
   },
   "widget_node": {
     "remove_widget": "Neħħi l-widget"

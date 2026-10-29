@@ -2630,7 +2630,8 @@
     "households_history": "Sciar de shaibhreas na dteaghlach, de réir ráithe",
     "source_ecb": "Foinse: staitisticí BCE, cuntais dháileacháin saibhris (staitisticí turgnamhacha).",
     "not_covered": "Clúdaíonn cuntais dháileacháin saibhris BCE limistéar an euro agus an Ungáir; níl {country} ina measc, mar sin níl aon fhigiúirí teaghlach anseo.",
-    "show_table": "Taispeáin mar thábla"
+    "show_table": "Taispeáin mar thábla",
+    "negative_share": "{group}: {share} den ghlansaibhreas ar fad. Is mó a gcuid fiacha ná a gcuid sócmhainní, mar sin níl aon rud le taispeáint dóibh sa bharra."
   },
   "widget_node": {
     "remove_widget": "Bain an ghiuirléid"

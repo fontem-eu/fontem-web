@@ -2630,7 +2630,8 @@
     "households_history": "Quota della ricchezza delle famiglie, per trimestre",
     "source_ecb": "Fonte: statistiche della BCE, conti distributivi della ricchezza (statistiche sperimentali).",
     "not_covered": "I conti distributivi della ricchezza della BCE coprono l'area dell'euro e l'Ungheria; {country} non vi rientra, quindi qui mancano i dati per famiglia.",
-    "show_table": "Mostra come tabella"
+    "show_table": "Mostra come tabella",
+    "negative_share": "{group}: {share} di tutta la ricchezza netta. I loro debiti superano le loro attività, quindi la barra non ha nulla da mostrare per loro."
   },
   "widget_node": {
     "remove_widget": "Rimuovi widget"

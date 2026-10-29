@@ -186,6 +186,17 @@ describe('Wealth tab', () => {
     expect(wrapper.text()).toContain('Source: WID.world')
   })
 
+  it('says so when the bottom half owes more than it owns', async () => {
+    // Sweden 2024: the bottom 50% hold -10.9% of net wealth.
+    const sweden = { ...FRANCE_WID, groups: FRANCE_WID.groups.map((g) => (g.group === 'p0p50'
+      ? { ...g, share: -0.1087 } : g)) }
+    api.getCountryWealth.mockResolvedValueOnce({ code: 'FRA', iso2: 'FR', wid: sweden, ecb: null, sources: [] })
+    const { wrapper } = await mountAt('/country/FRA/wealth')
+    expect(text(wrapper, 'wealth-negative')).toContain('Bottom 50%: -10.9% of all net wealth')
+    const fr = await mountAt('/country/FRA/wealth')
+    expect(fr.wrapper.find('[data-testid="wealth-negative"]').exists()).toBe(false)
+  })
+
   it('says why a member outside the ECB accounts has no household view', async () => {
     const { wrapper } = await mountAt('/country/POL/wealth')
     expect(text(wrapper, 'wealth-no-ecb')).toContain('euro area and Hungary')
@@ -228,6 +239,19 @@ describe('Wealth comparison on /countries', () => {
 
 describe('StackedShareBars', () => {
   const PARTS = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }, { key: 'c', label: 'C' }]
+
+  it('keeps a negative part in the whole, so the other shares stay true', async () => {
+    // Shares of a whole of 100 where one part is -10: the others are 60 and 50.
+    const wrapper = mount(StackedShareBars, {
+      props: { rows: [{ key: 'r', label: 'Row', parts: { a: -10, b: 60, c: 50 } }], parts: PARTS },
+      global: { plugins: [makeTestI18n()] },
+    })
+    const segs = wrapper.findAll('.ssb-seg')
+    expect(segs).toHaveLength(2)
+    await segs[0].trigger('focus')
+    expect(wrapper.find('.ssb-tip').text()).toContain('60%')
+    expect(wrapper.find('table').text()).toContain('-10%')
+  })
 
   it('sizes each part by its share and keeps a too-thin one in the table', async () => {
     const wrapper = mount(StackedShareBars, {

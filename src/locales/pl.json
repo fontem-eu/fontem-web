@@ -2630,7 +2630,8 @@
     "households_history": "Udział w majątku gospodarstw domowych, kwartalnie",
     "source_ecb": "Źródło: statystyki EBC, rachunki dystrybucyjne majątku (statystyki eksperymentalne).",
     "not_covered": "Rachunki dystrybucyjne majątku EBC obejmują strefę euro i Węgry; kraj {country} do nich nie należy, więc nie ma tu danych dla gospodarstw domowych.",
-    "show_table": "Pokaż jako tabelę"
+    "show_table": "Pokaż jako tabelę",
+    "negative_share": "{group}: {share} całego majątku netto. Ich długi przewyższają ich aktywa, więc pasek nie ma dla nich czego pokazać."
   },
   "widget_node": {
     "remove_widget": "Usuń widget"

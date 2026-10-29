@@ -2630,7 +2630,8 @@
     "households_history": "Andel av hushållens förmögenhet, per kvartal",
     "source_ecb": "Källa: ECB:s statistik, fördelningsräkenskaper för förmögenhet (experimentell statistik).",
     "not_covered": "ECB:s fördelningsräkenskaper för förmögenhet omfattar euroområdet och Ungern; {country} ingår inte, så här finns inga siffror för hushåll.",
-    "show_table": "Visa som tabell"
+    "show_table": "Visa som tabell",
+    "negative_share": "{group}: {share} av all nettoförmögenhet. Deras skulder överstiger deras tillgångar, så stapeln har inget att visa för dem."
   },
   "widget_node": {
     "remove_widget": "Ta bort widget"

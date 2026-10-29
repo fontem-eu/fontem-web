@@ -2630,7 +2630,8 @@
     "households_history": "Anteil am Vermögen der Haushalte, je Quartal",
     "source_ecb": "Quelle: EZB-Statistik, Verteilungsrechnungen zum Vermögen (experimentelle Statistik).",
     "not_covered": "Die Verteilungsrechnungen zum Vermögen der EZB umfassen den Euroraum und Ungarn; {country} gehört nicht dazu, daher fehlen hier die Zahlen für Haushalte.",
-    "show_table": "Als Tabelle anzeigen"
+    "show_table": "Als Tabelle anzeigen",
+    "negative_share": "{group}: {share} des gesamten Nettovermögens. Ihre Schulden übersteigen ihr Vermögen, daher zeigt der Balken für sie nichts."
   },
   "widget_node": {
     "remove_widget": "Widget entfernen"

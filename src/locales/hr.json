@@ -2630,7 +2630,8 @@
     "households_history": "Udio u bogatstvu kućanstava, po tromjesečjima",
     "source_ecb": "Izvor: statistika ESB-a, distribucijski računi bogatstva (eksperimentalna statistika).",
     "not_covered": "ESB-ovi distribucijski računi bogatstva obuhvaćaju europodručje i Mađarsku; država {country} nije među njima, pa ovdje nema podataka za kućanstva.",
-    "show_table": "Prikaži kao tablicu"
+    "show_table": "Prikaži kao tablicu",
+    "negative_share": "{group}: {share} ukupnog neto bogatstva. Njihovi dugovi premašuju njihovu imovinu, pa traka za njih nema što prikazati."
   },
   "widget_node": {
     "remove_widget": "Ukloni widget"

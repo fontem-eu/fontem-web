@@ -110,6 +110,15 @@ const split = computed(() => {
   }
 })
 
+// A bottom half in debt (Sweden's holds -10.9%) has no width in the bar:
+// say so in words rather than let the bar suggest it holds nothing.
+const negativeNote = computed(() => {
+  const bottom = share('p0p50')
+  return bottom != null && bottom < 0
+    ? t('wealth.negative_share', { group: groupLabel('p0p50'), share: pct(bottom) })
+    : null
+})
+
 const topRows = computed(() => (wid.value?.groups || []).map((g) => ({ ...g, label: groupLabel(g.group) })))
 
 const widSeries = computed(() => {
@@ -182,6 +191,7 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
             :rows="split.rows" :parts="split.parts" :table-label="$t('wealth.show_table')"
             data-testid="wealth-split"
           />
+          <p v-if="negativeNote" class="cw-fine" data-testid="wealth-negative">{{ negativeNote }}</p>
         </template>
 
         <h3>{{ $t('wealth.top_heading') }}</h3>
