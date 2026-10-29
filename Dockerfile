@@ -21,6 +21,12 @@ RUN npm ci
 
 COPY . .
 RUN npm run build
+# The Data Studio's DuckDB is a 36 MB wasm (two variants, one fetched) that
+# nginx served uncompressed: wasm is not in gzip_types, and gzipping 36 MB on
+# every request would cost more CPU than it saves. Compressed once here, it
+# is 8.3 MB, and /assets/ serves the .gz to any browser that accepts gzip
+# (gzip_static in nginx.conf).
+RUN find dist/client/assets -name '*.wasm' -exec gzip -9 -k {} +
 
 # ── Stage 2: serve ────────────────────────────────────────────────────────────
 # Plain nginx serving the prerendered HTML + client assets.  The
