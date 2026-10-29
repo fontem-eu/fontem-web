@@ -38,7 +38,7 @@ const WEBSITE = {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${CANONICAL}/c/{search_term_string}/profile`,
+      urlTemplate: `${CANONICAL}/search?q={search_term_string}`,
     },
     'query-input': 'required name=search_term_string',
   },

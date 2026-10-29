@@ -1,0 +1,65 @@
+/**
+ * Which kind of answer a navigation gets from the SSR server.
+ *
+ * Matched on the raw (still percent-encoded) path, so an id that carries
+ * a slash or a space arrives as one segment and is decoded once here.
+ */
+
+const ENTITY_ROUTES = [
+  ['story', /^\/stories\/([^/]+)\/?$/],
+  ['company', /^\/company\/([^/]+)(?:\/[^/]+)?\/?$/],
+  ['authority', /^\/authority\/([^/]+)(?:\/[^/]+)?\/?$/],
+  ['contract', /^\/contract\/([^/]+)\/?$/],
+  ['lobbyist', /^\/lobbyist\/([^/]+)\/?$/],
+  ['grant', /^\/grant\/([^/]+)\/?$/],
+  ['country', /^\/country\/([^/]+)(?:\/[^/]+)?\/?$/],
+]
+
+/**
+ * Pages for one signed-in person, or for running the site. They render
+ * as the SPA shell like before, plus `X-Robots-Tag: noindex`: robots.txt
+ * keeps polite crawlers out, this keeps the URLs out of an index when
+ * someone links to them anyway.
+ */
+const PRIVATE = [
+  /^\/admin(?:\/|$)/, /^\/account\/?$/, /^\/activity\/?$/, /^\/ai-usage\/?$/,
+  /^\/login\/?$/, /^\/verify-email\/?$/, /^\/forgot-password\/?$/, /^\/reset-password\/?$/,
+  /^\/my-/, /^\/studio(?:\/|$)/, /^\/investigations(?:\/|$)/, /^\/dossiers\//,
+  /^\/stories\/[^/]+\/(?:edit|reviews)(?:\/|$)/,
+]
+
+function decode(s) {
+  try {
+    return decodeURIComponent(s)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * @returns {{kind: string, id?: string}}
+ *   kind: 'home' | 'search' | 'countries' | an ENTITY_ROUTES kind
+ *         | 'private' | 'app' (anything else; the router decides 404)
+ */
+export function classify(pathname) {
+  if (pathname === '/' || pathname === '') return { kind: 'home' }
+  if (/^\/search\/?$/.test(pathname)) return { kind: 'search' }
+  if (/^\/countries\/?$/.test(pathname)) return { kind: 'countries' }
+  if (PRIVATE.some((re) => re.test(pathname))) return { kind: 'private' }
+  for (const [kind, re] of ENTITY_ROUTES) {
+    const m = re.exec(pathname)
+    if (m) {
+      const id = decode(m[1])
+      return id ? { kind, id } : { kind: 'app' }
+    }
+  }
+  return { kind: 'app' }
+}
+
+const BOT = /bot|crawl|spider|slurp|fetch|scrape|python|curl|wget|httpx|go-http|java\/|headless/i
+
+/** Crawler-ish User-Agents. Only ever used to choose WHICH failure to
+ *  send when the renderer is saturated — never what content to send. */
+export function looksAutomated(userAgent) {
+  return BOT.test(String(userAgent || ''))
+}

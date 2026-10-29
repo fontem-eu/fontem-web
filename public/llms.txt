@@ -1,0 +1,29 @@
+# Dargle
+
+> Dargle (https://dargle.eu) is a public platform for checking claims about Europe against the numbers. It links EU public procurement (TED), companies and their corporate groups (GLEIF), lobbying (the EU Transparency Register), EU cohesion funding (Kohesio), the EU sanctions list, trade and Eurostat statistics, EU law (EUR-Lex) and Wikidata into one knowledge graph. Every figure on a page points back to its primary source.
+
+Every page listed here is server-rendered HTML: it can be read without running JavaScript. Entity ids come from search results or from links on other pages.
+
+## Look things up
+
+- [Search](https://dargle.eu/search?q=siemens): companies, public bodies, public contracts, lobbyists, EU cohesion grants and data stories. Put any words in `q`; every result links to its page.
+- [Company](https://dargle.eu/company/{id}): public contracts won in the last five years, corporate group, directors, lobbying registrations, EU funding, stock market listings, sanctions, Wikidata link.
+- [Public body](https://dargle.eu/authority/{id}): contracts awarded in the last five years, the largest and the most recent, with their suppliers.
+- [Public contract](https://dargle.eu/contract/{ted_notice_id}): buyer, supplier, value, award date, procedure, tenders received, link to the TED notice.
+- [Lobbyist](https://dargle.eu/lobbyist/{transparency_register_id}): category, declared lobbying spend, staff, goals, fields of interest, EU legislation followed, link to the register entry.
+- [EU cohesion grant](https://dargle.eu/grant/{kohesio_id}): beneficiaries, EU contribution and total budget, fund, programme, region, link to Kohesio.
+- [Country](https://dargle.eu/country/{iso_alpha3}): trade in goods with the rest of the world, by year. [All countries](https://dargle.eu/countries).
+- [Data stories](https://dargle.eu/): analyses people have published on the platform, with their sources.
+
+## Reading the numbers
+
+- [Data quality](https://dargle.eu/data-quality): coverage, freshness and known gaps for every source.
+- "Last five years" counts award notices published in that window.
+- Contract values are as published in the award notice. Values that fail plausibility checks are held back from totals, and the contract page says so.
+- A company that wins no contracts can still matter: check its group, lobbying and funding sections.
+
+## Optional
+
+- [About Dargle](https://dargle.eu/about)
+- [Sitemap](https://dargle.eu/sitemap.xml)
+- [SPARQL endpoint](https://dargle.eu/sparql): EU law (EUR-Lex/CELLAR), EuroVoc and Wikidata mirrors.
