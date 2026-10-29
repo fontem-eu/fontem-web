@@ -13,16 +13,21 @@
  * mistake this data invites.
  */
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../components/charts/MultiLineChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
+import GranularityToggle from '../components/country/GranularityToggle.vue'
 import { countryName, flagOf, monthLabel, sanctionEvents } from '../components/country/countryNames.js'
+import {
+  atGranularity, granularityOf, granularityQuery, timelineMarks,
+} from '../components/country/tradeSeries.js'
 import { getCountry, getCountryTrade, getCountryTradeSeries } from '../api/countries.js'
 import { fmtMoney } from '../utils/format.js'
 
 const route = useRoute()
+const router = useRouter()
 const { t, locale } = useI18n()
 
 const code = computed(() => String(route.params.code || '').toUpperCase())
@@ -93,11 +98,24 @@ const fmtPct = (c) => new Intl.NumberFormat(locale.value, {
   style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero',
 }).format(c)
 
-const overviewSeries = ref([])
+// Per month or per year, from the URL (?granularity=year).
+const granularity = computed(() => granularityOf(route.query))
+function setGranularity(g) {
+  router.replace({ query: granularityQuery(route.query, g) })
+}
+
+const monthly = ref({ import: [], export: [] })
+const overviewSeries = computed(() => ['import', 'export']
+  .map((flow, i) => ({
+    name: tabs.value[i + 1].label,
+    points: atGranularity(monthly.value[flow], granularity.value)
+      .map((p) => ({ x: p.period, y: p.value_eur })),
+  }))
+  .filter((line) => line.points.length))
 const tops = ref({})
 
 async function loadOverview() {
-  overviewSeries.value = []
+  monthly.value = { import: [], export: [] }
   tops.value = {}
   if (!country.value || view.value !== 'overview') return
   const c = country.value.code
@@ -105,13 +123,8 @@ async function loadOverview() {
     getCountryTradeSeries(c, { flow: 'import' }),
     getCountryTradeSeries(c, { flow: 'export' }),
   ])
-  const line = (r, label) => (r.status === 'fulfilled' && r.value.series.length
-    ? [{ name: label, points: r.value.series.map((p) => ({ x: p.period, y: p.value_eur })) }]
-    : [])
-  overviewSeries.value = [
-    ...line(imp, tabs.value[1].label),
-    ...line(exp, tabs.value[2].label),
-  ]
+  const months = (r) => (r.status === 'fulfilled' ? r.value.series : [])
+  monthly.value = { import: months(imp), export: months(exp) }
   const year = fullYear.value
   const asks = [['import', 'partner'], ['export', 'partner'], ['import', 'product'], ['export', 'product']]
   const answers = await Promise.allSettled(asks.map(([flow, by]) =>
@@ -124,11 +137,9 @@ async function loadOverview() {
 }
 watch([country, view], loadOverview)
 
-const events = computed(() => {
-  const marks = code.value === 'RUS' ? sanctionEvents(t) : []
-  const latest = country.value?.latest_period
-  return latest ? [...marks, { x: latest, label: t('country.provisional') }] : marks
-})
+const events = computed(() => timelineMarks(
+  code.value === 'RUS' ? sanctionEvents(t) : [],
+  country.value?.latest_period, granularity.value, t))
 
 function topLink(flow, by, row) {
   const tab = flow === 'import' ? 'imports' : 'exports'
@@ -206,7 +217,10 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
             </div>
           </div>
 
-          <h2>{{ $t('country.monthly_trade') }}</h2>
+          <div class="cv-chart-head">
+            <h2>{{ $t(granularity === 'year' ? 'country.yearly_trade' : 'country.monthly_trade') }}</h2>
+            <GranularityToggle :value="granularity" @change="setGranularity" />
+          </div>
           <MultiLineChart
             v-if="overviewSeries.length"
             :series="overviewSeries"
@@ -257,7 +271,9 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
 .cv-tab { padding: 0.45rem 0.9rem; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .cv-tab.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .cv-overview { display: flex; flex-direction: column; gap: 1rem; }
-.cv-overview h2 { font-size: 1rem; margin: 0.5rem 0 0; }
+.cv-overview h2 { font-size: 1rem; margin: 0; }
+.cv-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  flex-wrap: wrap; margin: 0.5rem 0 0; }
 .cv-note { margin: 0; padding: 0.6rem 0.8rem; border-left: 3px solid var(--accent);
   background: var(--surface-2, rgba(127, 127, 127, 0.08)); font-size: 0.9rem; }
 .cv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }

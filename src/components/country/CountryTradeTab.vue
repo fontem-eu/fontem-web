@@ -4,9 +4,9 @@
  * partner, HS heading or chapter, filtered by commodity and partner, with
  * the selection's month-by-month line above the table.
  *
- * The selection lives in the URL (?year=&by=&product=&partner=&metric=) so a
- * view can be shared or cited: "Hungary's crude oil imports from Russia,
- * monthly" is one link. Clicking a row narrows to it — a partner shows what
+ * The selection lives in the URL (?year=&by=&product=&partner=&metric=
+ * &granularity=) so a view can be shared or cited: "Hungary's crude oil
+ * imports from Russia, monthly" is one link. Clicking a row narrows to it — a partner shows what
  * is traded with it, a chapter its headings, a heading who trades it.
  *
  * For a country outside the EU the figures are the mirror of what member
@@ -18,9 +18,11 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
 import Sparkline from '../charts/Sparkline.vue'
+import GranularityToggle from './GranularityToggle.vue'
 import { getCountryTrade, getCountryTradeSeries } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
 import { countryName, flagOf, monthLabel, sanctionEvents } from './countryNames.js'
+import { atGranularity, granularityOf, granularityQuery, timelineMarks } from './tradeSeries.js'
 
 const props = defineProps({
   country: { type: Object, required: true },
@@ -43,6 +45,7 @@ const partner = computed(() => route.query.partner || null)
 const metric = computed(() => (['value', 'volume', 'price'].includes(route.query.metric)
   ? route.query.metric : 'value'))
 const chapter = computed(() => (product.value ? product.value.slice(0, 2) : null))
+const granularity = computed(() => granularityOf(route.query))
 
 function select(changes) {
   const query = { ...route.query, ...changes }
@@ -187,7 +190,8 @@ const chartSeries = computed(() => {
     volume: (p) => tonnes(p.quantity_kg),
     price: (p) => (p.quantity_kg ? p.value_eur / tonnes(p.quantity_kg) : null),
   }[metric.value]
-  const points = series.value.map((p) => ({ x: p.period, y: pick(p) })).filter((p) => p.y != null)
+  const points = atGranularity(series.value, granularity.value)
+    .map((p) => ({ x: p.period, y: pick(p) })).filter((p) => p.y != null)
   return points.length ? [{ name: t(`country.metric_${metric.value}`), points }] : []
 })
 const chartFormat = computed(() => ({
@@ -197,14 +201,13 @@ const chartFormat = computed(() => ({
 }[metric.value]))
 
 // The newest month, which Eurostat publishes before every member state has
-// reported in full; and sanctions milestones when Russia is one side.
+// reported in full (per year: the year in progress); and sanctions
+// milestones when Russia is one side.
 const events = computed(() => {
-  const periods = new Set(series.value.map((p) => p.period))
+  const periods = new Set(atGranularity(series.value, granularity.value).map((p) => p.period))
   const russia = props.country.code === 'RUS' || partner.value === 'RUS'
-  const marks = russia ? sanctionEvents(t) : []
-  const latest = props.country.latest_period
-  if (latest) marks.push({ x: latest, label: t('country.provisional') })
-  return marks.filter((e) => periods.has(e.x))
+  return timelineMarks(russia ? sanctionEvents(t) : [], props.country.latest_period,
+    granularity.value, t).filter((e) => periods.has(e.x))
 })
 const latestLabel = computed(() => monthLabel(props.country.latest_period, locale.value))
 
@@ -265,21 +268,27 @@ const counterpartLabel = computed(() => t(mirror.value ? 'country.member_state' 
     </div>
 
     <div class="ct-chart-head">
-      <h2>{{ flowTitle }} · {{ $t('country.per_month') }}</h2>
-      <fieldset class="ct-seg">
-        <legend class="sr-only">{{ $t('country.metric') }}</legend>
-        <button
-          v-for="m in ['value', 'volume', 'price']"
-          :key="m"
-          type="button"
-          :class="{ on: metric === m }"
-          :aria-pressed="metric === m"
-          :data-testid="`trade-metric-${m}`"
-          @click="select({ metric: m === 'value' ? null : m })"
-        >
-          {{ $t(`country.metric_${m}`) }}
-        </button>
-      </fieldset>
+      <h2>{{ flowTitle }} · {{ $t(granularity === 'year' ? 'country.per_year' : 'country.per_month') }}</h2>
+      <div class="ct-chart-controls">
+        <GranularityToggle
+          :value="granularity"
+          @change="(g) => router.replace({ query: granularityQuery(route.query, g) })"
+        />
+        <fieldset class="ct-seg">
+          <legend class="sr-only">{{ $t('country.metric') }}</legend>
+          <button
+            v-for="m in ['value', 'volume', 'price']"
+            :key="m"
+            type="button"
+            :class="{ on: metric === m }"
+            :aria-pressed="metric === m"
+            :data-testid="`trade-metric-${m}`"
+            @click="select({ metric: m === 'value' ? null : m })"
+          >
+            {{ $t(`country.metric_${m}`) }}
+          </button>
+        </fieldset>
+      </div>
     </div>
     <MultiLineChart
       v-if="chartSeries.length"
@@ -376,6 +385,7 @@ v-if="isPartnerRow && row.code.length === 3" :to="`/country/${row.code}`"
   background: none; padding: 0.15rem 0.6rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
 .ct-chart-head, .ct-table-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .ct-chart-head h2 { font-size: 1rem; margin: 0; }
+.ct-chart-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .ct-seg { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 6px;
   overflow: hidden; margin: 0; padding: 0; min-width: 0; }
 .ct-seg button { border: 0; background: none; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }

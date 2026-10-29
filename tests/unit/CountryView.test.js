@@ -128,6 +128,26 @@ describe('CountryView', () => {
     expect(overview(wrapper)).toContain('ten of today\'s 27 until 1994')
   })
 
+  it('plots the overview per year when asked, with events on their year', async () => {
+    const { wrapper, router } = await mountAt('/country/RUS')
+    await wrapper.find('[data-testid="granularity-year"]').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toMatchObject({ granularity: 'year' })
+    const chart = wrapper.findComponent({ name: 'MultiLineChart' })
+    // Nov + Dec 2022 (€3bn + €1bn) are one point for 2022, on both lines.
+    expect(chart.props('series').map((s) => s.points)).toEqual([
+      [{ x: '2022', y: 4e9 }], [{ x: '2022', y: 4e9 }]])
+    const marks = chart.props('events')
+    expect(marks.filter((e) => e.x === '2014').map((e) => e.label)).toEqual([
+      'Russia annexes Crimea', 'EU economic sanctions; Russian food ban'])
+    expect(marks).toContainEqual({ x: '2026', label: '2026 (first 8 months)' })
+    expect(wrapper.find('[data-testid="country-overview"] h2').text())
+      .toBe('Imports and exports per year')
+    await wrapper.find('[data-testid="granularity-month"]').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query.granularity).toBeUndefined()
+  })
+
   it('says plainly when a country is not in the data', async () => {
     const { wrapper } = await mountAt('/country/ATL')
     expect(wrapper.find('[data-testid="country-not-found"]').exists()).toBe(true)
@@ -198,6 +218,31 @@ describe('Country trade tab', () => {
     const { wrapper } = await mountAt('/country/DEU/imports?metric=price')
     const points = wrapper.findComponent({ name: 'MultiLineChart' }).props('series')[0].points
     expect(points[0]).toEqual({ x: '2022-11', y: 500 })   // €3bn / 6m t
+  })
+
+  it('per year, prices a tonne as the year\'s value over its mass', async () => {
+    api.getCountryTradeSeries.mockResolvedValue({ series: [
+      { period: '2022-11', value_eur: 3e9, quantity_kg: 6e9 },   // €500/t
+      { period: '2022-12', value_eur: 1e9, quantity_kg: 1e9 },   // €1,000/t
+    ] })
+    const { wrapper } = await mountAt('/country/DEU/imports?metric=price&granularity=year')
+    const points = wrapper.findComponent({ name: 'MultiLineChart' }).props('series')[0].points
+    // €4bn over 7m t, not the €750 average of the two months.
+    expect(points).toHaveLength(1)
+    expect(points[0].x).toBe('2022')
+    expect(points[0].y).toBeCloseTo(571.43, 2)
+    expect(wrapper.find('[data-testid="granularity-year"]').attributes('aria-pressed')).toBe('true')
+    expect(wrapper.text()).toContain('per year')
+  })
+
+  it('per year, marks the year in progress instead of the newest month', async () => {
+    api.getCountryTradeSeries.mockResolvedValue({ series: [
+      { period: '2026-07', value_eur: 50e9, quantity_kg: 1 },
+      { period: '2026-08', value_eur: 24e9, quantity_kg: 1 },
+    ] })
+    const { wrapper } = await mountAt('/country/DEU/imports?granularity=year')
+    expect(wrapper.findComponent({ name: 'MultiLineChart' }).props('events'))
+      .toEqual([{ x: '2026', label: '2026 (first 8 months)' }])
   })
 
   it('calls the partners of a mirror country member states', async () => {
