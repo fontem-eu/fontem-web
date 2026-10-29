@@ -115,6 +115,11 @@ describe('contract lists', () => {
 })
 
 describe('country names', () => {
+  it('fall back to a built-in name when the trade list has none', () => {
+    const p = companyPage(COMPANY, GRAPH, { countryName: () => undefined })
+    expect(p.title).toBe('ACME GmbH (Germany) — Dargle')
+  })
+
   it('drop the trade statistics\' "(incl. …)" qualifier', () => {
     const p = companyPage(COMPANY, GRAPH, { countryName: () => "Germany (incl. German Democratic Republic 'DD' from 1991)" })
     expect(p.title).toBe('ACME GmbH (Germany) — Dargle')
