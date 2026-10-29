@@ -215,7 +215,28 @@ export function cleanCountry(label) {
   return at > 0 && s.endsWith(')') ? s.slice(0, at) : s
 }
 
-const countryOf = (ctx, code) => (code ? cleanCountry(ctx.countryName?.(code)) || code : '')
+// The covered countries' alpha-2, so a name never depends on the trade
+// list: environments without trade data serve an empty one, and a fetch
+// that fails would otherwise put "DEU" in a page title.
+const ALPHA2 = {
+  AUT: 'AT', BEL: 'BE', BGR: 'BG', HRV: 'HR', CYP: 'CY', CZE: 'CZ', DNK: 'DK', EST: 'EE',
+  FIN: 'FI', FRA: 'FR', DEU: 'DE', GRC: 'GR', HUN: 'HU', IRL: 'IE', ITA: 'IT', LVA: 'LV',
+  LTU: 'LT', LUX: 'LU', MLT: 'MT', NLD: 'NL', POL: 'PL', PRT: 'PT', ROU: 'RO', SVK: 'SK',
+  SVN: 'SI', ESP: 'ES', SWE: 'SE', ISL: 'IS', LIE: 'LI', NOR: 'NO', CHE: 'CH', GBR: 'GB',
+  USA: 'US', CHN: 'CN', JPN: 'JP', CAN: 'CA', AUS: 'AU', IND: 'IN', BRA: 'BR', TUR: 'TR',
+  UKR: 'UA', SRB: 'RS', ALB: 'AL', MKD: 'MK', MNE: 'ME', BIH: 'BA', MDA: 'MD', GEO: 'GE',
+}
+const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' })
+
+function builtInName(code) {
+  const a2 = ALPHA2[code]
+  return a2 ? REGION_NAMES.of(a2) : ''
+}
+
+const countryOf = (ctx, code) => {
+  if (!code) return ''
+  return cleanCountry(ctx.countryName?.(code)) || builtInName(code) || code
+}
 const countryLink = (ctx, code) => (code ? link(paths.country(code), countryOf(ctx, code)) : '')
 
 function countryCrumb(ctx, code) {
