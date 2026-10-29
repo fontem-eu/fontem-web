@@ -26,7 +26,7 @@ export const NOT_NAVIGABLE = new Set([
   '/:pathMatch(.*)*',   // 404 catch-all
   // Forwards a contract link built from its Official Journal reference;
   // the agent links contracts by the id the API gave it.
-  '/contract/:year(\\d{4})/:issue(S[^/]*)',
+  '/contract/:year([0-9]{4})/:issue(S[^/]*)',
   '/forgot-password',   // auth utility: reached from /login, not navigated to
   '/reset-password',    // reached from an emailed token
   '/verify-email',      // reached from an emailed token

@@ -254,7 +254,7 @@ const ROUTES = [
     beforeEnter: (to) => (isOjsReference(to.params.noticeId) ? contractPath(to.params.noticeId) : true),
   },
   {
-    path: '/contract/:year(\\d{4})/:issue(S[^/]*)',
+    path: '/contract/:year([0-9]{4})/:issue(S[^/]*)',
     redirect: (to) => contractPath(`${to.params.year}/${to.params.issue}`),
   },
 

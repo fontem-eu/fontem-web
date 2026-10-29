@@ -111,7 +111,7 @@
       "description": "A single public procurement contract, with its award details."
     },
     {
-      "path": "/contract/:year(\\d{4})/:issue(S[^/]*)",
+      "path": "/contract/:year([0-9]{4})/:issue(S[^/]*)",
       "params": [
         "year",
         "issue"
