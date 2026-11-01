@@ -834,11 +834,26 @@ export function homePage(stories, countries) {
 
 const CHART_LINE = '[[chart:'
 
+/** Markdown links `[text](url)` as their text, by scanning forward: no
+ *  pattern to backtrack over a long run of brackets. */
+function linkTexts(text) {
+  let out = ''
+  let rest = String(text)
+  for (;;) {
+    const mid = rest.indexOf('](')
+    const open = mid < 0 ? -1 : rest.lastIndexOf('[', mid)
+    const end = mid < 0 ? -1 : rest.indexOf(')', mid + 2)
+    if (open < 0 || end < 0) return out + rest
+    out += rest.slice(0, open) + rest.slice(open + 1, mid)
+    rest = rest.slice(end + 1)
+  }
+}
+
 /** One line of answer markdown as escaped HTML: **bold** kept, links as
  *  their text. Escaped first, so nothing from the answer reaches the page
  *  as markup. */
 function inline(text) {
-  const parts = esc(String(text).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')).split('**')
+  const parts = esc(linkTexts(text)).split('**')
   return parts.map((p, i) => (i % 2 ? el('strong', p) : p)).join('')
 }
 

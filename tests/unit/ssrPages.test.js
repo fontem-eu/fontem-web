@@ -333,6 +333,8 @@ describe('answerPage', () => {
     expect(html).toContain('<h2>Evidence</h2>')
     expect(html).toContain('<li><strong>1,234</strong> contracts</li>')
     expect(html).toContain('<li>2 sources</li>')
+    expect(answerHtml('See [the notice](https://ted) and [x] [y](z) then [[[[ok')).toBe(
+      '<p>See the notice and [x] y then [[[[ok</p>')
     expect(html).toContain('Chart: By year')
     expect(html).toContain('<table>')
     expect(html).not.toContain('<script>')

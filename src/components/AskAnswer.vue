@@ -90,7 +90,7 @@ const HANDLERS = {
   ask_done(data) {
     gaps.value = data.gaps || []
     for (const c of data.charts || []) captureChart({ tool: CHART_TOOL, result: c })
-    if (data.answer_id) kept.value = { ...(kept.value || {}), ...data }
+    if (data.answer_id) kept.value = { ...kept.value, ...data }
     if (state.value === 'answering') state.value = data.answered ? 'done' : 'error'
   },
   error(data) { errorText.value = data.error || '' },
