@@ -31,7 +31,7 @@ describe('TickerSearch navigation', () => {
     await input.setValue('carbon lobbyists')
     await input.trigger('keydown', { key: 'Enter' })
 
-    expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'carbon lobbyists' } })
+    expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'carbon lobbyists' }, state: { ask: true } })
   })
 
   it('Enter with an empty query does not navigate', async () => {
@@ -53,7 +53,7 @@ describe('TickerSearch navigation', () => {
     const w = mount(TickerSearch, { global: { plugins: [router] } })
     await w.find('input').setValue('carbon')
     await w.find('[data-testid="ticker-search-btn"]').trigger('click')
-    expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'carbon' } })
+    expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'carbon' }, state: { ask: true } })
   })
 
   it('a search that was in-flight cannot repopulate the dropdown after navigating', async () => {

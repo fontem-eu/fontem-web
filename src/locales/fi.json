@@ -2709,5 +2709,36 @@
     "theme_climate": "Ilmasto",
     "theme_statistics": "Tilastot",
     "theme_reference": "Viitetiedot"
+  },
+  "ask": {
+    "title": "Darglen vastaus",
+    "kind_fact_check": "Faktantarkistus",
+    "offer": "Tämä näyttää kysymykseltä, johon Dargle voi vastata datan perusteella.",
+    "ask_button": "Kysy Darglelta",
+    "lookup_hint": "Tulokset nimelle. Haluatko mieluummin vastauksen?",
+    "out_of_scope": "Dargle vastaa kysymyksiin julkisesta datasta: hankinnat, avustukset, lobbaus, kauppa, yritykset.",
+    "thinking": "Tutkin dataa…",
+    "dismiss": "Näytä vain tulokset",
+    "chart_pending": "Luon kaaviota…",
+    "figures_traced": "{traced}/{checked} lukua löytyi Darglen datasta.",
+    "figures_untraced": "Ei löytynyt: {list}",
+    "missing_data": "Data, jota Darglella ei vielä ole",
+    "error": "Vastausta ei saatu valmiiksi. Yritä uudelleen.",
+    "allowance_spent": "Olet käyttänyt tämän päivän ilmaiset vastaukset.",
+    "sign_in": "Kirjaudu jatkaaksesi",
+    "open_story": "Avaa datatarina",
+    "save_story": "Tallenna datatarinana",
+    "saving": "Tallennetaan…",
+    "continue_chat": "Jatka avustajassa",
+    "sign_in_for_more": "Kirjaudu tallentaaksesi vastaukset datatarinoina kaavioineen",
+    "allowance_left": "{remaining}/{limit} ilmaista vastausta jäljellä tänään",
+    "verdict": {
+      "supported": "Vahvistettu",
+      "partly_supported": "Osittain vahvistettu",
+      "missing_context": "Konteksti puuttuu",
+      "not_supported": "Ei vahvistettu",
+      "cant_check": "Ei vielä tarkistettavissa",
+      "not_a_claim": "Ei faktaväite"
+    }
   }
 }

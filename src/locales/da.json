@@ -2709,5 +2709,36 @@
     "theme_climate": "Klima",
     "theme_statistics": "Statistik",
     "theme_reference": "Referencedata"
+  },
+  "ask": {
+    "title": "Dargles svar",
+    "kind_fact_check": "Faktatjek",
+    "offer": "Det ligner et spørgsmål, Dargle kan besvare ud fra data.",
+    "ask_button": "Spørg Dargle",
+    "lookup_hint": "Resultater for et navn. Vil du hellere have et svar?",
+    "out_of_scope": "Dargle besvarer spørgsmål om offentlige data: udbud, tilskud, lobbyisme, handel, virksomheder.",
+    "thinking": "Ser på data…",
+    "dismiss": "Vis kun resultater",
+    "chart_pending": "Laver grafen…",
+    "figures_traced": "{traced} af {checked} tal fundet i Dargles data.",
+    "figures_untraced": "Ikke fundet: {list}",
+    "missing_data": "Data, Dargle ikke har endnu",
+    "error": "Svaret kunne ikke gøres færdigt. Prøv igen.",
+    "allowance_spent": "Du har brugt dagens gratis svar.",
+    "sign_in": "Log ind for at spørge videre",
+    "open_story": "Åbn datahistorien",
+    "save_story": "Gem som datahistorie",
+    "saving": "Gemmer…",
+    "continue_chat": "Fortsæt i assistenten",
+    "sign_in_for_more": "Log ind for at gemme svar som datahistorier med grafer",
+    "allowance_left": "{remaining} af {limit} gratis svar tilbage i dag",
+    "verdict": {
+      "supported": "Bekræftet",
+      "partly_supported": "Delvist bekræftet",
+      "missing_context": "Mangler kontekst",
+      "not_supported": "Ikke bekræftet",
+      "cant_check": "Kan endnu ikke tjekkes",
+      "not_a_claim": "Ikke en faktuel påstand"
+    }
   }
 }

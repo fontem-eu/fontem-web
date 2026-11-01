@@ -2709,5 +2709,36 @@
     "theme_climate": "Éghajlat",
     "theme_statistics": "Statisztika",
     "theme_reference": "Referenciaadatok"
+  },
+  "ask": {
+    "title": "Dargle válasza",
+    "kind_fact_check": "Tényellenőrzés",
+    "offer": "Ez olyan kérdésnek tűnik, amelyre Dargle az adatokból tud válaszolni.",
+    "ask_button": "Kérdezd Dargle-t",
+    "lookup_hint": "Találatok egy névre. Inkább választ szeretnél?",
+    "out_of_scope": "Dargle közadatokkal kapcsolatos kérdésekre válaszol: közbeszerzések, támogatások, lobbi, kereskedelem, cégek.",
+    "thinking": "Az adatok vizsgálata…",
+    "dismiss": "Csak a találatok",
+    "chart_pending": "Diagram készül…",
+    "figures_traced": "{checked} számból {traced} visszakereshető Dargle adataiban.",
+    "figures_untraced": "Nem visszakereshető: {list}",
+    "missing_data": "Adatok, amelyek Dargle-nél még nincsenek",
+    "error": "A választ nem sikerült befejezni. Próbáld újra.",
+    "allowance_spent": "A mai ingyenes válaszokat felhasználtad.",
+    "sign_in": "Jelentkezz be a további kérdésekhez",
+    "open_story": "Az adattörténet megnyitása",
+    "save_story": "Mentés adattörténetként",
+    "saving": "Mentés…",
+    "continue_chat": "Folytatás az asszisztensben",
+    "sign_in_for_more": "Jelentkezz be, hogy a válaszokat diagramos adattörténetként mentsd",
+    "allowance_left": "Ma még {remaining} ingyenes válasz maradt a {limit}-ból",
+    "verdict": {
+      "supported": "Alátámasztva",
+      "partly_supported": "Részben alátámasztva",
+      "missing_context": "Hiányzik a kontextus",
+      "not_supported": "Nincs alátámasztva",
+      "cant_check": "Még nem ellenőrizhető",
+      "not_a_claim": "Nem ténybeli állítás"
+    }
   }
 }

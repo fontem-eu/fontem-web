@@ -2709,5 +2709,36 @@
     "theme_climate": "Clima",
     "theme_statistics": "Estatísticas",
     "theme_reference": "Dados de referência"
+  },
+  "ask": {
+    "title": "Resposta do Dargle",
+    "kind_fact_check": "Verificação de factos",
+    "offer": "Isto parece uma pergunta a que o Dargle pode responder com os dados.",
+    "ask_button": "Perguntar ao Dargle",
+    "lookup_hint": "A mostrar resultados para um nome. Prefere uma resposta?",
+    "out_of_scope": "O Dargle responde a perguntas sobre dados públicos: contratos, subvenções, lóbi, comércio, empresas.",
+    "thinking": "A analisar os dados…",
+    "dismiss": "Mostrar só os resultados",
+    "chart_pending": "A construir o gráfico…",
+    "figures_traced": "{traced} de {checked} números confirmados nos dados do Dargle.",
+    "figures_untraced": "Não confirmados: {list}",
+    "missing_data": "Dados que o Dargle ainda não tem",
+    "error": "Não foi possível concluir a resposta. Tente novamente.",
+    "allowance_spent": "Já usou as respostas gratuitas de hoje.",
+    "sign_in": "Inicie sessão para continuar a perguntar",
+    "open_story": "Abrir a história de dados",
+    "save_story": "Guardar como história de dados",
+    "saving": "A guardar…",
+    "continue_chat": "Continuar no assistente",
+    "sign_in_for_more": "Inicie sessão para guardar respostas como histórias de dados com gráficos",
+    "allowance_left": "Restam {remaining} de {limit} respostas gratuitas hoje",
+    "verdict": {
+      "supported": "Confirmado",
+      "partly_supported": "Parcialmente confirmado",
+      "missing_context": "Falta contexto",
+      "not_supported": "Não confirmado",
+      "cant_check": "Ainda não verificável",
+      "not_a_claim": "Não é uma afirmação factual"
+    }
   }
 }

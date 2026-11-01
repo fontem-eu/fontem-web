@@ -2709,5 +2709,36 @@
     "theme_climate": "Klimatas",
     "theme_statistics": "Statistika",
     "theme_reference": "Pamatiniai duomenys"
+  },
+  "ask": {
+    "title": "Dargle atsakymas",
+    "kind_fact_check": "Faktų patikra",
+    "offer": "Panašu į klausimą, į kurį Dargle gali atsakyti remdamasi duomenimis.",
+    "ask_button": "Klausti Dargle",
+    "lookup_hint": "Rezultatai pagal pavadinimą. Gal norite atsakymo?",
+    "out_of_scope": "Dargle atsako į klausimus apie viešuosius duomenis: pirkimus, paramą, lobizmą, prekybą, įmones.",
+    "thinking": "Peržiūrimi duomenys…",
+    "dismiss": "Rodyti tik rezultatus",
+    "chart_pending": "Kuriama diagrama…",
+    "figures_traced": "{traced} iš {checked} skaičių rasta Dargle duomenyse.",
+    "figures_untraced": "Nerasta: {list}",
+    "missing_data": "Duomenys, kurių Dargle dar neturi",
+    "error": "Atsakymo užbaigti nepavyko. Bandykite dar kartą.",
+    "allowance_spent": "Jau išnaudojote šiandienos nemokamus atsakymus.",
+    "sign_in": "Prisijunkite ir klauskite toliau",
+    "open_story": "Atverti duomenų istoriją",
+    "save_story": "Išsaugoti kaip duomenų istoriją",
+    "saving": "Saugoma…",
+    "continue_chat": "Tęsti asistente",
+    "sign_in_for_more": "Prisijunkite, kad išsaugotumėte atsakymus kaip duomenų istorijas su diagramomis",
+    "allowance_left": "Šiandien liko {remaining} iš {limit} nemokamų atsakymų",
+    "verdict": {
+      "supported": "Patvirtinta",
+      "partly_supported": "Iš dalies patvirtinta",
+      "missing_context": "Trūksta konteksto",
+      "not_supported": "Nepatvirtinta",
+      "cant_check": "Kol kas nepatikrinama",
+      "not_a_claim": "Ne faktinis teiginys"
+    }
   }
 }

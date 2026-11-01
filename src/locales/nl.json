@@ -2709,5 +2709,36 @@
     "theme_climate": "Klimaat",
     "theme_statistics": "Statistiek",
     "theme_reference": "Referentiegegevens"
+  },
+  "ask": {
+    "title": "Het antwoord van Dargle",
+    "kind_fact_check": "Factcheck",
+    "offer": "Dit lijkt een vraag die Dargle met de data kan beantwoorden.",
+    "ask_button": "Vraag het Dargle",
+    "lookup_hint": "Resultaten voor een naam. Liever een antwoord?",
+    "out_of_scope": "Dargle beantwoordt vragen over openbare data: aanbestedingen, subsidies, lobby, handel, bedrijven.",
+    "thinking": "De data worden bekeken…",
+    "dismiss": "Alleen resultaten tonen",
+    "chart_pending": "Grafiek wordt gemaakt…",
+    "figures_traced": "{traced} van {checked} cijfers teruggevonden in de data van Dargle.",
+    "figures_untraced": "Niet teruggevonden: {list}",
+    "missing_data": "Data die Dargle nog niet heeft",
+    "error": "Het antwoord kon niet worden afgerond. Probeer het opnieuw.",
+    "allowance_spent": "Je hebt de gratis antwoorden van vandaag gebruikt.",
+    "sign_in": "Log in om verder te vragen",
+    "open_story": "Het dataverhaal openen",
+    "save_story": "Opslaan als dataverhaal",
+    "saving": "Opslaan…",
+    "continue_chat": "Verder in de assistent",
+    "sign_in_for_more": "Log in om antwoorden als dataverhalen met grafieken op te slaan",
+    "allowance_left": "Nog {remaining} van {limit} gratis antwoorden vandaag",
+    "verdict": {
+      "supported": "Bevestigd",
+      "partly_supported": "Deels bevestigd",
+      "missing_context": "Context ontbreekt",
+      "not_supported": "Niet bevestigd",
+      "cant_check": "Nog niet te controleren",
+      "not_a_claim": "Geen feitelijke bewering"
+    }
   }
 }

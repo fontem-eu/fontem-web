@@ -2709,5 +2709,36 @@
     "theme_climate": "Klimat",
     "theme_statistics": "Statistik",
     "theme_reference": "Referensdata"
+  },
+  "ask": {
+    "title": "Dargles svar",
+    "kind_fact_check": "Faktakoll",
+    "offer": "Det här ser ut som en fråga Dargle kan besvara med data.",
+    "ask_button": "Fråga Dargle",
+    "lookup_hint": "Resultat för ett namn. Vill du hellre ha ett svar?",
+    "out_of_scope": "Dargle svarar på frågor om offentliga data: upphandlingar, bidrag, lobbying, handel, företag.",
+    "thinking": "Tittar på data…",
+    "dismiss": "Visa bara resultat",
+    "chart_pending": "Skapar diagrammet…",
+    "figures_traced": "{traced} av {checked} siffror hittade i Dargles data.",
+    "figures_untraced": "Inte hittade: {list}",
+    "missing_data": "Data som Dargle ännu inte har",
+    "error": "Svaret kunde inte slutföras. Försök igen.",
+    "allowance_spent": "Du har använt dagens gratis svar.",
+    "sign_in": "Logga in för att fortsätta fråga",
+    "open_story": "Öppna databerättelsen",
+    "save_story": "Spara som databerättelse",
+    "saving": "Sparar…",
+    "continue_chat": "Fortsätt i assistenten",
+    "sign_in_for_more": "Logga in för att spara svar som databerättelser med diagram",
+    "allowance_left": "{remaining} av {limit} gratis svar kvar i dag",
+    "verdict": {
+      "supported": "Bekräftat",
+      "partly_supported": "Delvis bekräftat",
+      "missing_context": "Saknar sammanhang",
+      "not_supported": "Inte bekräftat",
+      "cant_check": "Kan ännu inte kontrolleras",
+      "not_a_claim": "Inte ett faktapåstående"
+    }
   }
 }

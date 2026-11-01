@@ -828,13 +828,14 @@ export function unwatch(watchId) {
  * assistant (smallest model, navigate-only, no memory) with nothing in
  * the UI saying so.
  */
-export async function streamRequest(path, body, { refreshed = false } = {}) {
+export async function streamRequest(path, body, { refreshed = false, signal } = {}) {
   await whenSessionReady()
   const { opts, sentAuth } = buildRequestInit('POST', body)
+  if (signal) opts.signal = signal
   const res = await fetch(`/capi${withLang(path)}`, opts)
   if (res.status === 401 && sentAuth && !refreshed) {
     const ok = await refresh()
-    if (ok) return streamRequest(path, body, { refreshed: true })
+    if (ok) return streamRequest(path, body, { refreshed: true, signal })
     if (typeof globalThis !== 'undefined' && globalThis.location) {
       globalThis.location.href = '/login'
     }
