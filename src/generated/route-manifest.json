@@ -65,6 +65,17 @@
       "description": "Your assistant usage and token history."
     },
     {
+      "path": "/answers",
+      "description": "Questions answered by Dargle's assistant from the data: your own, and the public ones."
+    },
+    {
+      "path": "/answers/:id",
+      "params": [
+        "id"
+      ],
+      "description": "One structured answer: the question, the answer with its charts, and its versions."
+    },
+    {
       "path": "/atlas",
       "redirects_to": "/map"
     },

@@ -38,6 +38,8 @@ import * as geo from '../../src/api/geo.js'
 import * as gmr from '../../src/api/gmr.js'
 import * as tickers from '../../src/api/tickers.js'
 import * as petitions from '../../src/api/petitions.js'
+import * as ask from '../../src/api/ask.js'
+import * as answers from '../../src/api/answers.js'
 import * as euroTracker from '../../src/api/euroTracker.js'
 import * as onboarding from '../../src/api/onboarding.js'
 
@@ -48,6 +50,7 @@ const SPEC_PATH = path.resolve('contracts/fontem-community-api.openapi.json')
 const SKIP = new Set([
   'request', 'streamRequest', 'buildRequestInit', 'authHeaders', 'withLang',
   'uploadReportImage', 'uploadAvatar', // multipart; covered by their own tests
+  'parseSseBlock', 'readEventStream', // read a response; they send nothing
 ])
 
 const UUID = '6f9a2b1c-3d4e-5f60-8a9b-0c1d2e3f4a5b'
@@ -92,6 +95,10 @@ function inferArgs(fn) {
 
 const ARGS = {
   createReport: ['Title', 'Abstract'],
+  streamAsk: [{ query: 'How many contracts?' }, () => {}],
+  streamRevision: [UUID, 'Add the 2023 figures.', () => {}],
+  removeAnswer: [UUID, 'Off topic.'],
+  getAnswer: [UUID, 2],
   updateReport: [UUID, { title: 'T' }],
   putReportTags: [UUID, ['water']],
   chooseAssistantModel: ['claude-sonnet-4'],
@@ -116,7 +123,7 @@ const ARGS = {
 
 const MODULES = {
   community, studio, search, atlas: atlasApi, geo, gmr, tickers, petitions, euroTracker,
-  onboarding,
+  onboarding, ask, answers,
 }
 
 let spec

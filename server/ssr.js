@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url'
 import { renderHead } from '../src/ssr/head.js'
 import { buildJsonLd } from '../src/ssr/jsonLd.js'
 import {
-  authorityPage, companyPage, contractPage, countriesPage, countryPage,
+  answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage,
   grantPage, homePage, lobbyistPage, notFoundPage, searchPage,
 } from '../src/ssr/pages.js'
 import { classify, looksAutomated } from '../src/ssr/routes.js'
@@ -192,6 +192,8 @@ async function buildPage(route, searchParams) {
       ])
       return authorityPage(profile, top, ctx)
     }
+    case 'answer':
+      return answerPage(await getJson(CAPI, `/answers/${enc(id)}`))
     case 'contract':
       return contractPage(await getJson(GRAPH, `/contracts/${enc(id)}?lang=en`), ctx)
     case 'lobbyist':
@@ -359,7 +361,9 @@ async function main() {
         if (built) out = { html: assemble(template, built), status: built.status, robots: built.robots }
       }
       if (!out) { send(shell); return }
-      const ttl = route.kind === 'story' || route.kind === 'home' ? CACHE_TTL_MS : ENTITY_CACHE_TTL_MS
+      // Answers change when someone publishes one or asks for a new version,
+      // like stories: the short TTL.
+      const ttl = ['story', 'home', 'answer'].includes(route.kind) ? CACHE_TTL_MS : ENTITY_CACHE_TTL_MS
       cacheSet(key, out, ttl)
       send(out.html, { status: out.status, robots: out.robots })
     } catch (err) {

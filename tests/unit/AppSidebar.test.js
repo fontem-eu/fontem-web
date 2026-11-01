@@ -3,6 +3,12 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
 // Signed in, the rail mounts the Studio tree on every page, and the tree
 // loads your projects. Keep that off the network.
 vi.mock('../../src/api/studio.js', async () => (await import('./helpers/studioApiMock.js')).makeStudioApiMock())
+// And the answers list under Answers.
+vi.mock('../../src/api/answers.js', () => ({
+  listMyAnswers: vi.fn(async () => ({ items: [
+    { id: 'a1', path: '/answers/a1', question: 'How much did Portugal spend on hospitals?', visibility: 'private' },
+  ] })),
+}))
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { makeTestI18n } from './helpers/i18n.js'
@@ -11,7 +17,7 @@ import AppSidebar from '../../src/components/AppSidebar.vue'
 function makeRouter() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: ['/', '/stories-feed', '/petitions', '/spending', '/map', '/explore', '/data-quality', '/my-stories', '/my-reviews', '/briefings', '/my-briefings', '/account', '/studio', '/studio/p/:projectId'].map((p) => ({ path: p, component: { template: '<div />' } })),
+    routes: ['/', '/answers', '/answers/:id', '/stories-feed', '/petitions', '/spending', '/map', '/explore', '/data-quality', '/my-stories', '/my-reviews', '/briefings', '/my-briefings', '/account', '/studio', '/studio/p/:projectId'].map((p) => ({ path: p, component: { template: '<div />' } })),
   })
 }
 async function mountAt(path = '/') {
@@ -35,9 +41,12 @@ describe('AppSidebar (nav rail)', () => {
   beforeEach(() => { _internal.clearForTests(); localStorage.clear() })
   afterEach(() => { _internal.clearForTests(); localStorage.clear() })
 
-  it('shows one section to anonymous visitors: Feed, Petitions, Atlas, Countries, Dashboards', async () => {
+  it('shows one section to anonymous visitors: Feed, Answers, Petitions, Atlas, Countries, Dashboards', async () => {
     const { wrapper } = await mountAt('/')
-    expect(groupsOf(wrapper)).toEqual([['feed', 'petitions', 'atlas', 'countries', 'dashboards']])
+    expect(groupsOf(wrapper)).toEqual([['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards']])
+    expect(wrapper.find('[data-testid="nav-answers"]').attributes('href')).toBe('/answers')
+    // The public answers are for everyone; the list of your own is not.
+    expect(wrapper.find('[data-testid="answers-nav"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="nav-atlas"]').attributes('href')).toBe('/map')
     expect(wrapper.find('[data-testid="nav-countries"]').attributes('href')).toBe('/countries')
     expect(wrapper.find('[data-testid="nav-dashboards"]').attributes('href')).toBe('/data-quality')
@@ -54,9 +63,19 @@ describe('AppSidebar (nav rail)', () => {
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
     expect(groups).toHaveLength(3)
-    expect(groups[0]).toEqual(['feed', 'petitions', 'atlas', 'countries', 'dashboards'])
+    expect(groups[0]).toEqual(['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards'])
     expect(groups[1]).toEqual(['studio'])
     expect(groups[2].slice(0, 1)).toEqual(['my-reports'])
+  })
+
+  it('lists your questions under Answers when signed in, each a link to its answer', async () => {
+    _internal.setAccessToken('test-token')
+    const { wrapper } = await mountAt('/answers/a1')
+    const items = wrapper.findAll('[data-testid="answers-nav-item"]')
+    expect(items.map((i) => i.text())).toEqual(['How much did Portugal spend on hospitals?'])
+    expect(items[0].attributes('href')).toBe('/answers/a1')
+    expect(items[0].classes()).toContain('active')
+    expect(wrapper.find('[data-testid="answers-nav-all"]').attributes('href')).toBe('/answers?tab=mine')
   })
 
   it('has no link to the retired Stats hub or geographic explorer', async () => {

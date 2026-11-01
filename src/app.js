@@ -89,6 +89,8 @@ import StudioQueryView from './views/StudioQueryView.vue'
 import StudioPlotView from './views/StudioPlotView.vue'
 import NotFoundView from './views/NotFoundView.vue'
 import SearchView from './views/SearchView.vue'
+import AnswerView from './views/AnswerView.vue'
+import AnswersView from './views/AnswersView.vue'
 import SparqlView from './views/SparqlView.vue'
 import AtlasView from './views/AtlasView.vue'
 import PublicSpendingView from './views/PublicSpendingView.vue'
@@ -193,6 +195,10 @@ const ROUTES = [
   // aggregates, and more, so old links go there.
   { path: '/geo', redirect: '/studio' },
   { path: '/search', component: SearchView },
+  // Structured answers: the search bar's questions, answered and kept
+  // (community-api src/ask/answers.py). /answers/<uuid> is permanent.
+  { path: '/answers', component: AnswersView },
+  { path: '/answers/:id', component: AnswerView },
 
   // User
   { path: '/activity', component: ActivityView },

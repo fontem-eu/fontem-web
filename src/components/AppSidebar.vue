@@ -13,6 +13,7 @@ import MosaicMark from './MosaicMark.vue'
 import Wordmark from './Wordmark.vue'
 import RailIcon from './RailIcon.vue'
 import StudioNav from './StudioNav.vue'
+import AnswersNav from './AnswersNav.vue'
 import { useSidebar } from '../composables/useSidebar.js'
 
 const route = useRoute()
@@ -45,11 +46,15 @@ const user = computed(() => currentUser.value)
 // The rail draws the Data Studio tree on every page, so it shows the
 // most recently updated projects rather than all of them (see StudioNav).
 const STUDIO_RAIL_LIMIT = 8
+// Answers sit with the reading entries: anyone can read the public ones.
+// Signed in, your own questions are listed under it like the Studio tree.
+const ANSWERS_RAIL_LIMIT = 8
 
 const navGroups = computed(() => {
   const groups = [
     { key: 'view', items: [
       { key: 'feed', label: t('feed.feed'), path: '/', icon: 'stories' },
+      { key: 'answers', label: t('nav.answers'), path: '/answers', icon: 'answers' },
       { key: 'petitions', label: t('nav.petitions'), path: '/petitions', icon: 'petitions' },
       { key: 'atlas', label: t('nav.atlas'), path: '/map', icon: 'map' },
       { key: 'countries', label: t('nav.countries'), path: '/countries', icon: 'globe' },
@@ -111,6 +116,9 @@ function isActive(path) {
           </router-link>
           <div v-if="item.key === 'studio'" class="rail-studio">
             <StudioNav :limit="STUDIO_RAIL_LIMIT" @navigate="closeMobile" />
+          </div>
+          <div v-if="item.key === 'answers' && authed" class="rail-studio">
+            <AnswersNav :limit="ANSWERS_RAIL_LIMIT" @navigate="closeMobile" />
           </div>
         </template>
       </template>
