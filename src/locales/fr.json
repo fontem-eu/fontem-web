@@ -2709,5 +2709,36 @@
     "theme_climate": "Climat",
     "theme_statistics": "Statistiques",
     "theme_reference": "Données de référence"
+  },
+  "ask": {
+    "title": "La réponse de Dargle",
+    "kind_fact_check": "Vérification",
+    "offer": "Cela ressemble à une question à laquelle Dargle peut répondre avec les données.",
+    "ask_button": "Demander à Dargle",
+    "lookup_hint": "Résultats pour un nom. Vous préférez une réponse ?",
+    "out_of_scope": "Dargle répond aux questions sur les données publiques : marchés, subventions, lobbying, commerce, entreprises.",
+    "thinking": "Analyse des données…",
+    "dismiss": "Afficher seulement les résultats",
+    "chart_pending": "Création du graphique…",
+    "figures_traced": "{traced} chiffres sur {checked} retrouvés dans les données de Dargle.",
+    "figures_untraced": "Non retrouvés : {list}",
+    "missing_data": "Données que Dargle n'a pas encore",
+    "error": "La réponse n'a pas pu être terminée. Veuillez réessayer.",
+    "allowance_spent": "Vous avez utilisé vos réponses gratuites du jour.",
+    "sign_in": "Connectez-vous pour continuer",
+    "open_story": "Ouvrir le récit de données",
+    "save_story": "Enregistrer comme récit de données",
+    "saving": "Enregistrement…",
+    "continue_chat": "Continuer dans l'assistant",
+    "sign_in_for_more": "Connectez-vous pour enregistrer les réponses comme récits de données avec graphiques",
+    "allowance_left": "{remaining} réponses gratuites sur {limit} restantes aujourd'hui",
+    "verdict": {
+      "supported": "Confirmé",
+      "partly_supported": "Partiellement confirmé",
+      "missing_context": "Contexte manquant",
+      "not_supported": "Non confirmé",
+      "cant_check": "Pas encore vérifiable",
+      "not_a_claim": "Pas une affirmation factuelle"
+    }
   }
 }

@@ -99,8 +99,14 @@ export function registerStudioContext({ projectId, projectName, getQuery }) {
  * Unsent on purpose: the user sees exactly what will be asked and can
  * change it — and an e2e can, too.
  */
-export function requestAssist({ prompt }) {
-  assistRequest.value = { prompt: String(prompt ?? ''), seq: ++requestSeq }
+export function requestAssist({ prompt, conversationKey } = {}) {
+  assistRequest.value = {
+    prompt: String(prompt ?? ''),
+    // An answer from the search bar is its own conversation (`ask:<id>`):
+    // "Continue in the assistant" opens that one rather than the global chat.
+    conversationKey: conversationKey ? String(conversationKey) : null,
+    seq: ++requestSeq,
+  }
 }
 
 export function clearAssistRequest() {

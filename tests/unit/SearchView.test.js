@@ -17,6 +17,14 @@ vi.mock('../../src/api/search.js', () => ({
 vi.mock('../../src/api/nuts.js', () => ({
   fetchNutsRegions: (...a) => fetchNutsRegions(...a),
 }))
+const routeQuery = vi.fn(async () => ({ route: 'lookup', answers: false }))
+const streamAsk = vi.fn(async () => {})
+vi.mock('../../src/api/ask.js', () => ({
+  routeQuery: (...a) => routeQuery(...a),
+  streamAsk: (...a) => streamAsk(...a),
+  askAllowance: vi.fn(async () => null),
+  saveAskStory: vi.fn(),
+}))
 
 import SearchView from '../../src/views/SearchView.vue'
 
@@ -312,3 +320,40 @@ describe('SearchView — entity results reach the full profile', () => {
     expect(w.findAll('a.result-card')).toHaveLength(2)
   })
 })
+
+
+describe('Ask Dargle on the results page', () => {
+  beforeEach(() => {
+    searchGraph.mockResolvedValue({ results: [], counts: {}, has_more: false })
+    searchStories.mockResolvedValue([])
+    routeQuery.mockClear()
+    streamAsk.mockClear()
+  })
+
+  it('a link or a page view only asks the router, and runs no answer', async () => {
+    routeQuery.mockResolvedValueOnce({ route: 'research', answers: true })
+    const { w } = await mountAt({ q: 'how much does a gigafactory cost' })
+    expect(routeQuery).toHaveBeenCalledWith('how much does a gigafactory cost')
+    expect(streamAsk).not.toHaveBeenCalled()
+    expect(w.find('[data-testid="ask-start"]').exists()).toBe(true)
+  })
+
+  it('a search the reader submitted is answered', async () => {
+    const router = makeRouter()
+    router.push('/')
+    await router.isReady()
+    const w = mount(SearchView, { global: { plugins: [router, makeTestI18n()] } })
+    await router.push({ path: '/search', query: { q: 'how many contracts' }, state: { ask: true } })
+    await flushPromises()
+    expect(streamAsk).toHaveBeenCalledTimes(1)
+    expect(streamAsk.mock.calls[0][0]).toEqual({ query: 'how many contracts' })
+    expect(w.find('[data-testid="ask-answer"]').exists()).toBe(true)
+  })
+
+  it('a name is a lookup: no panel beyond the router call', async () => {
+    const { w } = await mountAt({ q: 'Siemens AG' })
+    expect(w.find('[data-testid="ask-answer"]').exists()).toBe(false)
+    expect(streamAsk).not.toHaveBeenCalled()
+  })
+})
+

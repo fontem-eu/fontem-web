@@ -2709,5 +2709,36 @@
     "theme_climate": "Climă",
     "theme_statistics": "Statistici",
     "theme_reference": "Date de referință"
+  },
+  "ask": {
+    "title": "Răspunsul Dargle",
+    "kind_fact_check": "Verificarea faptelor",
+    "offer": "Pare o întrebare la care Dargle poate răspunde din date.",
+    "ask_button": "Întreabă Dargle",
+    "lookup_hint": "Rezultate pentru un nume. Preferi un răspuns?",
+    "out_of_scope": "Dargle răspunde la întrebări despre date publice: contracte, granturi, lobby, comerț, companii.",
+    "thinking": "Se analizează datele…",
+    "dismiss": "Arată doar rezultatele",
+    "chart_pending": "Se creează graficul…",
+    "figures_traced": "{traced} din {checked} cifre regăsite în datele Dargle.",
+    "figures_untraced": "Neregăsite: {list}",
+    "missing_data": "Date pe care Dargle nu le are încă",
+    "error": "Răspunsul nu a putut fi finalizat. Încearcă din nou.",
+    "allowance_spent": "Ai folosit răspunsurile gratuite de azi.",
+    "sign_in": "Autentifică-te pentru a continua",
+    "open_story": "Deschide povestea de date",
+    "save_story": "Salvează ca poveste de date",
+    "saving": "Se salvează…",
+    "continue_chat": "Continuă în asistent",
+    "sign_in_for_more": "Autentifică-te pentru a salva răspunsurile ca povești de date cu grafice",
+    "allowance_left": "Mai ai {remaining} din {limit} răspunsuri gratuite azi",
+    "verdict": {
+      "supported": "Confirmat",
+      "partly_supported": "Parțial confirmat",
+      "missing_context": "Lipsește contextul",
+      "not_supported": "Neconfirmat",
+      "cant_check": "Încă neverificabil",
+      "not_a_claim": "Nu este o afirmație factuală"
+    }
   }
 }

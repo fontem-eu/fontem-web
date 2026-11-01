@@ -19,6 +19,7 @@ import { contractPath } from '../utils/contractPath.js'
 import { useLang } from '../composables/useLang.js'
 import { searchGraph, searchStories } from '../api/search.js'
 import NutsRegionPicker from '../components/NutsRegionPicker.vue'
+import AskAnswer from '../components/AskAnswer.vue'
 import { noteMilestone } from '../composables/useOnboarding.js'
 
 const route = useRoute()
@@ -53,6 +54,16 @@ const hasMore = ref(false)
 const offset = ref(0)
 
 const submittedQuery = computed(() => route.query.q || '')
+
+// Whether the reader asked: a search submitted from a search box carries
+// history state `ask` and is answered (AskAnswer); a link or a crawler's
+// page view does not, and is only offered an answer. No model runs for a
+// page view.
+function submittedNow() {
+  return Boolean(router.options.history.state?.ask)
+}
+const askAuto = ref(submittedNow())
+watch(() => route.query.q, () => { askAuto.value = submittedNow() })
 
 // The active region filter (a single NUTS code from the cascading picker).
 const activeNuts = computed(() => regionCode.value)
@@ -194,7 +205,7 @@ function applyToUrl() {
   if (activeNuts.value) q.nuts = activeNuts.value
   if (dateFrom.value) q.date_from = dateFrom.value
   if (dateTo.value) q.date_to = dateTo.value
-  router.push({ path: '/search', query: q })
+  router.push({ path: '/search', query: q, state: { ask: true } })
 }
 
 function onSubmit() { applyToUrl() }
@@ -257,6 +268,8 @@ onMounted(() => {
     <p v-if="submittedQuery" class="search-summary" data-testid="search-summary">
       {{ t('search.results_for') }} <strong>“{{ submittedQuery }}”</strong>
     </p>
+
+    <AskAnswer v-if="submittedQuery" :query="submittedQuery" :auto-start="askAuto" />
 
     <div class="search-body">
       <aside class="search-facets" data-testid="search-facets">

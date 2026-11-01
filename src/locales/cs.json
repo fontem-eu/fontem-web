@@ -2709,5 +2709,36 @@
     "theme_climate": "Klima",
     "theme_statistics": "Statistika",
     "theme_reference": "Referenční data"
+  },
+  "ask": {
+    "title": "Odpověď Dargle",
+    "kind_fact_check": "Ověření faktů",
+    "offer": "Vypadá to na otázku, na kterou Dargle umí odpovědět z dat.",
+    "ask_button": "Zeptat se Dargle",
+    "lookup_hint": "Výsledky pro název. Chcete raději odpověď?",
+    "out_of_scope": "Dargle odpovídá na otázky o veřejných datech: zakázky, dotace, lobbing, obchod, firmy.",
+    "thinking": "Procházím data…",
+    "dismiss": "Zobrazit jen výsledky",
+    "chart_pending": "Vytvářím graf…",
+    "figures_traced": "{traced} z {checked} čísel dohledáno v datech Dargle.",
+    "figures_untraced": "Nedohledáno: {list}",
+    "missing_data": "Data, která Dargle zatím nemá",
+    "error": "Odpověď se nepodařilo dokončit. Zkuste to znovu.",
+    "allowance_spent": "Dnešní bezplatné odpovědi jste vyčerpali.",
+    "sign_in": "Přihlaste se a ptejte se dál",
+    "open_story": "Otevřít datový příběh",
+    "save_story": "Uložit jako datový příběh",
+    "saving": "Ukládám…",
+    "continue_chat": "Pokračovat v asistentovi",
+    "sign_in_for_more": "Přihlaste se a ukládejte odpovědi jako datové příběhy s grafy",
+    "allowance_left": "Zbývá {remaining} z {limit} bezplatných odpovědí dnes",
+    "verdict": {
+      "supported": "Potvrzeno",
+      "partly_supported": "Částečně potvrzeno",
+      "missing_context": "Chybí kontext",
+      "not_supported": "Nepotvrzeno",
+      "cant_check": "Zatím nelze ověřit",
+      "not_a_claim": "Nejde o faktické tvrzení"
+    }
   }
 }

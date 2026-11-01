@@ -2709,5 +2709,36 @@
     "theme_climate": "Klima",
     "theme_statistics": "Statistika",
     "theme_reference": "Data ta' referenza"
+  },
+  "ask": {
+    "title": "It-tweġiba ta' Dargle",
+    "kind_fact_check": "Verifika tal-fatti",
+    "offer": "Din tidher mistoqsija li Dargle jista' jwieġeb mid-dejta.",
+    "ask_button": "Staqsi lil Dargle",
+    "lookup_hint": "Riżultati għal isem. Tippreferi tweġiba?",
+    "out_of_scope": "Dargle iwieġeb mistoqsijiet dwar dejta pubblika: kuntratti, għotjiet, lobbying, kummerċ, kumpaniji.",
+    "thinking": "Qed inħares lejn id-dejta…",
+    "dismiss": "Uri r-riżultati biss",
+    "chart_pending": "Qed tinbena l-grafika…",
+    "figures_traced": "{traced} minn {checked} figuri nstabu fid-dejta ta' Dargle.",
+    "figures_untraced": "Ma nstabux: {list}",
+    "missing_data": "Dejta li Dargle għad m'għandux",
+    "error": "It-tweġiba ma setgħetx titlesta. Erġa' pprova.",
+    "allowance_spent": "Użajt it-tweġibiet b'xejn tal-lum.",
+    "sign_in": "Idħol biex tkompli tistaqsi",
+    "open_story": "Iftaħ l-istorja tad-dejta",
+    "save_story": "Issejvja bħala storja tad-dejta",
+    "saving": "Qed jissejvja…",
+    "continue_chat": "Kompli fl-assistent",
+    "sign_in_for_more": "Idħol biex tissejvja t-tweġibiet bħala stejjer tad-dejta bil-grafiċi",
+    "allowance_left": "Fadal {remaining} minn {limit} tweġibiet b'xejn illum",
+    "verdict": {
+      "supported": "Ikkonfermat",
+      "partly_supported": "Ikkonfermat parzjalment",
+      "missing_context": "Nieqes il-kuntest",
+      "not_supported": "Mhux ikkonfermat",
+      "cant_check": "Għadu ma jistax jiġi vverifikat",
+      "not_a_claim": "Mhix stqarrija fattwali"
+    }
   }
 }

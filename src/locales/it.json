@@ -2709,5 +2709,36 @@
     "theme_climate": "Clima",
     "theme_statistics": "Statistiche",
     "theme_reference": "Dati di riferimento"
+  },
+  "ask": {
+    "title": "La risposta di Dargle",
+    "kind_fact_check": "Verifica dei fatti",
+    "offer": "Sembra una domanda a cui Dargle può rispondere con i dati.",
+    "ask_button": "Chiedi a Dargle",
+    "lookup_hint": "Risultati per un nome. Preferisci una risposta?",
+    "out_of_scope": "Dargle risponde a domande sui dati pubblici: appalti, finanziamenti, lobbying, commercio, imprese.",
+    "thinking": "Analisi dei dati…",
+    "dismiss": "Mostra solo i risultati",
+    "chart_pending": "Creazione del grafico…",
+    "figures_traced": "{traced} cifre su {checked} ritrovate nei dati di Dargle.",
+    "figures_untraced": "Non ritrovate: {list}",
+    "missing_data": "Dati che Dargle non ha ancora",
+    "error": "Non è stato possibile completare la risposta. Riprova.",
+    "allowance_spent": "Hai usato le risposte gratuite di oggi.",
+    "sign_in": "Accedi per continuare a chiedere",
+    "open_story": "Apri la storia di dati",
+    "save_story": "Salva come storia di dati",
+    "saving": "Salvataggio…",
+    "continue_chat": "Continua nell'assistente",
+    "sign_in_for_more": "Accedi per salvare le risposte come storie di dati con grafici",
+    "allowance_left": "Restano {remaining} risposte gratuite su {limit} oggi",
+    "verdict": {
+      "supported": "Confermato",
+      "partly_supported": "Parzialmente confermato",
+      "missing_context": "Manca il contesto",
+      "not_supported": "Non confermato",
+      "cant_check": "Non ancora verificabile",
+      "not_a_claim": "Non è un'affermazione fattuale"
+    }
   }
 }

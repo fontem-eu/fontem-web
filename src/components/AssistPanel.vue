@@ -1397,6 +1397,7 @@ const showProposalLink = computed(() => (
 watch(ctx.assistRequest, async (req) => {
   if (!req) return
   if (!open.value) toggle()
+  if (req.conversationKey) await switchConversation(req.conversationKey)
   input.value = req.prompt
   await nextTick()
   autoGrow()

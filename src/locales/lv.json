@@ -2709,5 +2709,36 @@
     "theme_climate": "Klimats",
     "theme_statistics": "Statistika",
     "theme_reference": "Atsauces dati"
+  },
+  "ask": {
+    "title": "Dargle atbilde",
+    "kind_fact_check": "Faktu pārbaude",
+    "offer": "Šis izskatās pēc jautājuma, uz kuru Dargle var atbildēt no datiem.",
+    "ask_button": "Jautāt Dargle",
+    "lookup_hint": "Rezultāti nosaukumam. Vai labāk vēlaties atbildi?",
+    "out_of_scope": "Dargle atbild uz jautājumiem par publiskiem datiem: iepirkumi, dotācijas, lobēšana, tirdzniecība, uzņēmumi.",
+    "thinking": "Aplūkoju datus…",
+    "dismiss": "Rādīt tikai rezultātus",
+    "chart_pending": "Veidoju diagrammu…",
+    "figures_traced": "{traced} no {checked} skaitļiem atrasti Dargle datos.",
+    "figures_untraced": "Nav atrasti: {list}",
+    "missing_data": "Dati, kuru Dargle vēl nav",
+    "error": "Atbildi neizdevās pabeigt. Mēģiniet vēlreiz.",
+    "allowance_spent": "Jūs esat izmantojis šodienas bezmaksas atbildes.",
+    "sign_in": "Piesakieties, lai jautātu tālāk",
+    "open_story": "Atvērt datu stāstu",
+    "save_story": "Saglabāt kā datu stāstu",
+    "saving": "Saglabā…",
+    "continue_chat": "Turpināt asistentā",
+    "sign_in_for_more": "Piesakieties, lai atbildes saglabātu kā datu stāstus ar diagrammām",
+    "allowance_left": "Šodien atlikušas {remaining} no {limit} bezmaksas atbildēm",
+    "verdict": {
+      "supported": "Apstiprināts",
+      "partly_supported": "Daļēji apstiprināts",
+      "missing_context": "Trūkst konteksta",
+      "not_supported": "Nav apstiprināts",
+      "cant_check": "Vēl nevar pārbaudīt",
+      "not_a_claim": "Nav faktu apgalvojums"
+    }
   }
 }

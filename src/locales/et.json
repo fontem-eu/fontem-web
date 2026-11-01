@@ -2709,5 +2709,36 @@
     "theme_climate": "Kliima",
     "theme_statistics": "Statistika",
     "theme_reference": "Võrdlusandmed"
+  },
+  "ask": {
+    "title": "Dargle vastus",
+    "kind_fact_check": "Faktikontroll",
+    "offer": "See paistab küsimusena, millele Dargle saab andmete põhjal vastata.",
+    "ask_button": "Küsi Darglelt",
+    "lookup_hint": "Tulemused nime kohta. Kas eelistad vastust?",
+    "out_of_scope": "Dargle vastab küsimustele avalike andmete kohta: hanked, toetused, lobitöö, kaubandus, ettevõtted.",
+    "thinking": "Vaatan andmeid…",
+    "dismiss": "Näita ainult tulemusi",
+    "chart_pending": "Loon diagrammi…",
+    "figures_traced": "{checked} arvust {traced} leiti Dargle andmetest.",
+    "figures_untraced": "Ei leitud: {list}",
+    "missing_data": "Andmed, mida Darglel veel pole",
+    "error": "Vastust ei õnnestunud lõpetada. Proovi uuesti.",
+    "allowance_spent": "Oled tänased tasuta vastused ära kasutanud.",
+    "sign_in": "Logi sisse, et edasi küsida",
+    "open_story": "Ava andmelugu",
+    "save_story": "Salvesta andmeloona",
+    "saving": "Salvestan…",
+    "continue_chat": "Jätka assistendis",
+    "sign_in_for_more": "Logi sisse, et salvestada vastuseid diagrammidega andmelugudena",
+    "allowance_left": "Täna on jäänud {remaining} tasuta vastust {limit}-st",
+    "verdict": {
+      "supported": "Kinnitatud",
+      "partly_supported": "Osaliselt kinnitatud",
+      "missing_context": "Kontekst puudub",
+      "not_supported": "Ei ole kinnitatud",
+      "cant_check": "Veel ei saa kontrollida",
+      "not_a_claim": "Pole faktiväide"
+    }
   }
 }

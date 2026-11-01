@@ -142,7 +142,9 @@ function resetSearch() {
 function goToResults() {
   const q = query.value.trim()
   if (!q) return
-  router.push({ path: '/search', query: { q } })
+  // `ask`: the reader submitted this, so the results page may answer it
+  // (AskAnswer); a link to the same URL only offers to.
+  router.push({ path: '/search', query: { q }, state: { ask: true } })
   resetSearch()
 }
 

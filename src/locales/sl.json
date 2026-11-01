@@ -2709,5 +2709,36 @@
     "theme_climate": "Podnebje",
     "theme_statistics": "Statistika",
     "theme_reference": "Referenčni podatki"
+  },
+  "ask": {
+    "title": "Dargleov odgovor",
+    "kind_fact_check": "Preverjanje dejstev",
+    "offer": "To je videti kot vprašanje, na katero lahko Dargle odgovori iz podatkov.",
+    "ask_button": "Vprašaj Dargle",
+    "lookup_hint": "Rezultati za ime. Bi raje odgovor?",
+    "out_of_scope": "Dargle odgovarja na vprašanja o javnih podatkih: naročila, nepovratna sredstva, lobiranje, trgovina, podjetja.",
+    "thinking": "Pregledujem podatke…",
+    "dismiss": "Prikaži samo rezultate",
+    "chart_pending": "Ustvarjam graf…",
+    "figures_traced": "{traced} od {checked} številk najdenih v Dargleovih podatkih.",
+    "figures_untraced": "Ni najdeno: {list}",
+    "missing_data": "Podatki, ki jih Dargle še nima",
+    "error": "Odgovora ni bilo mogoče dokončati. Poskusite znova.",
+    "allowance_spent": "Porabili ste današnje brezplačne odgovore.",
+    "sign_in": "Prijavite se za nadaljevanje",
+    "open_story": "Odpri podatkovno zgodbo",
+    "save_story": "Shrani kot podatkovno zgodbo",
+    "saving": "Shranjujem…",
+    "continue_chat": "Nadaljuj v pomočniku",
+    "sign_in_for_more": "Prijavite se, da odgovore shranjujete kot podatkovne zgodbe z grafi",
+    "allowance_left": "Danes ostaja {remaining} od {limit} brezplačnih odgovorov",
+    "verdict": {
+      "supported": "Potrjeno",
+      "partly_supported": "Delno potrjeno",
+      "missing_context": "Manjka kontekst",
+      "not_supported": "Ni potrjeno",
+      "cant_check": "Še ni mogoče preveriti",
+      "not_a_claim": "Ni dejanska trditev"
+    }
   }
 }

@@ -2709,5 +2709,36 @@
     "theme_climate": "Aeráid",
     "theme_statistics": "Staitisticí",
     "theme_reference": "Sonraí tagartha"
+  },
+  "ask": {
+    "title": "Freagra Dargle",
+    "kind_fact_check": "Seiceáil fíricí",
+    "offer": "Is cosúil gur ceist í seo ar féidir le Dargle í a fhreagairt ó na sonraí.",
+    "ask_button": "Fiafraigh de Dargle",
+    "lookup_hint": "Torthaí d'ainm. Arbh fhearr leat freagra?",
+    "out_of_scope": "Freagraíonn Dargle ceisteanna faoi shonraí poiblí: conarthaí, deontais, brústocaireacht, trádáil, cuideachtaí.",
+    "thinking": "Ag féachaint ar na sonraí…",
+    "dismiss": "Taispeáin na torthaí amháin",
+    "chart_pending": "Ag tógáil na cairte…",
+    "figures_traced": "{traced} as {checked} figiúr aimsithe i sonraí Dargle.",
+    "figures_untraced": "Gan aimsiú: {list}",
+    "missing_data": "Sonraí nach bhfuil ag Dargle fós",
+    "error": "Níorbh fhéidir an freagra a chríochnú. Bain triail eile as.",
+    "allowance_spent": "D'úsáid tú freagraí saor in aisce an lae inniu.",
+    "sign_in": "Sínigh isteach chun leanúint ar aghaidh",
+    "open_story": "Oscail an scéal sonraí",
+    "save_story": "Sábháil mar scéal sonraí",
+    "saving": "Á shábháil…",
+    "continue_chat": "Lean ar aghaidh sa chúntóir",
+    "sign_in_for_more": "Sínigh isteach chun freagraí a shábháil mar scéalta sonraí le cairteacha",
+    "allowance_left": "{remaining} as {limit} freagra saor in aisce fágtha inniu",
+    "verdict": {
+      "supported": "Deimhnithe",
+      "partly_supported": "Deimhnithe go páirteach",
+      "missing_context": "Comhthéacs in easnamh",
+      "not_supported": "Gan deimhniú",
+      "cant_check": "Ní féidir é a sheiceáil fós",
+      "not_a_claim": "Ní ráiteas fíorasach é"
+    }
   }
 }

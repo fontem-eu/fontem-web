@@ -2709,5 +2709,36 @@
     "theme_climate": "Klima",
     "theme_statistics": "Statistik",
     "theme_reference": "Referenzdaten"
+  },
+  "ask": {
+    "title": "Dargles Antwort",
+    "kind_fact_check": "Faktencheck",
+    "offer": "Das sieht nach einer Frage aus, die Dargle mit den Daten beantworten kann.",
+    "ask_button": "Dargle fragen",
+    "lookup_hint": "Ergebnisse für einen Namen. Lieber eine Antwort?",
+    "out_of_scope": "Dargle beantwortet Fragen zu öffentlichen Daten: Aufträge, Förderungen, Lobbying, Handel, Unternehmen.",
+    "thinking": "Die Daten werden geprüft…",
+    "dismiss": "Nur Ergebnisse zeigen",
+    "chart_pending": "Diagramm wird erstellt…",
+    "figures_traced": "{traced} von {checked} Zahlen in Dargles Daten belegt.",
+    "figures_untraced": "Nicht belegt: {list}",
+    "missing_data": "Daten, die Dargle noch nicht hat",
+    "error": "Die Antwort konnte nicht fertiggestellt werden. Bitte erneut versuchen.",
+    "allowance_spent": "Du hast die kostenlosen Antworten für heute verbraucht.",
+    "sign_in": "Anmelden, um weiter zu fragen",
+    "open_story": "Datengeschichte öffnen",
+    "save_story": "Als Datengeschichte speichern",
+    "saving": "Wird gespeichert…",
+    "continue_chat": "Im Assistenten fortsetzen",
+    "sign_in_for_more": "Anmelden, um Antworten als Datengeschichten mit Diagrammen zu speichern",
+    "allowance_left": "Noch {remaining} von {limit} kostenlosen Antworten heute",
+    "verdict": {
+      "supported": "Belegt",
+      "partly_supported": "Teilweise belegt",
+      "missing_context": "Kontext fehlt",
+      "not_supported": "Nicht belegt",
+      "cant_check": "Noch nicht prüfbar",
+      "not_a_claim": "Keine Tatsachenbehauptung"
+    }
   }
 }
