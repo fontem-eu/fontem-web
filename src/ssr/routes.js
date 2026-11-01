@@ -8,6 +8,7 @@ import { contractPath, isOjsReference } from '../utils/contractPath.js'
 
 const ENTITY_ROUTES = [
   ['story', /^\/stories\/([^/]+)\/?$/],
+  ['answer', /^\/answers\/([0-9a-fA-F-]{36})\/?$/],
   ['company', /^\/company\/([^/]+)(?:\/[^/]+)?\/?$/],
   ['authority', /^\/authority\/([^/]+)(?:\/[^/]+)?\/?$/],
   ['contract', /^\/contract\/([^/]+)\/?$/],

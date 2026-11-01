@@ -3,10 +3,11 @@
  *
  * `streamAsk` posts the query and calls `onEvent(name, data)` for every
  * server-sent event until the stream ends: ask_route, then for an answered
- * route ask_started, the assistant's own events (status, chunk, thinking,
- * tool_result, usage, error), ask_verdicts, ask_grounding, ask_story and
- * finally ask_done. A refused answer (the visitor's allowance spent) throws
- * an error carrying `status` and the server's `detail`.
+ * route either ask_refused (the question check said no) or ask_answer (the
+ * kept answer's id and address), ask_started, the assistant's own events
+ * (status, chunk, thinking, tool_result, usage, error), ask_verdicts,
+ * ask_grounding and finally ask_done. A refused request (the allowance
+ * spent) throws an error carrying `status` and the server's `detail`.
  */
 import { request, streamRequest } from './community.js'
 
@@ -16,10 +17,6 @@ export function routeQuery(query, quote = '') {
 
 export function askAllowance() {
   return request('GET', '/ask/allowance')
-}
-
-export function saveAskStory(askId) {
-  return request('POST', `/ask/${encodeURIComponent(askId)}/story`)
 }
 
 /** One `event:` / `data:` block, or null when it carries no event. */
@@ -36,8 +33,12 @@ export function parseSseBlock(block) {
   return { event, data: parsed && typeof parsed === 'object' ? parsed : {} }
 }
 
-export async function streamAsk(body, onEvent, { signal } = {}) {
-  const res = await streamRequest('/ask/stream', body, { signal })
+/**
+ * Read a server-sent event response to its end, calling `onEvent(name,
+ * data)` for each event. A non-2xx response throws an error carrying
+ * `status` and the server's `detail` instead.
+ */
+export async function readEventStream(res, onEvent) {
   if (!res.ok) {
     let detail = null
     try { detail = (await res.json()).detail } catch { detail = null }
@@ -61,4 +62,8 @@ export async function streamAsk(body, onEvent, { signal } = {}) {
       end = buffer.indexOf('\n\n')
     }
   }
+}
+
+export async function streamAsk(body, onEvent, { signal } = {}) {
+  return readEventStream(await streamRequest('/ask/stream', body, { signal }), onEvent)
 }

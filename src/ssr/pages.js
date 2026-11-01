@@ -68,6 +68,7 @@ export const paths = {
   grant: (id) => `/grant/${seg(id)}`,
   country: (code) => `/country/${seg(code)}`,
   story: (id) => `/stories/${seg(id)}`,
+  answer: (id) => `/answers/${seg(id)}`,
   petition: (id) => `/petitions/${seg(id)}`,
 }
 
@@ -825,5 +826,158 @@ export function homePage(stories, countries) {
     description: 'Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.',
     canonicalPath: '/',
     body,
+  })
+}
+
+
+// ── structured answer ────────────────────────────────────────────────
+
+const CHART_LINE = '[[chart:'
+
+/** Markdown links `[text](url)` as their text, by scanning forward: no
+ *  pattern to backtrack over a long run of brackets. */
+function linkTexts(text) {
+  let out = ''
+  let rest = String(text)
+  for (;;) {
+    const mid = rest.indexOf('](')
+    const open = mid < 0 ? -1 : rest.lastIndexOf('[', mid)
+    const end = mid < 0 ? -1 : rest.indexOf(')', mid + 2)
+    if (open < 0 || end < 0) return out + rest
+    out += rest.slice(0, open) + rest.slice(open + 1, mid)
+    rest = rest.slice(end + 1)
+  }
+}
+
+/** One line of answer markdown as escaped HTML: **bold** kept, links as
+ *  their text. Escaped first, so nothing from the answer reaches the page
+ *  as markup. */
+function inline(text) {
+  const parts = esc(linkTexts(text)).split('**')
+  return parts.map((p, i) => (i % 2 ? el('strong', p) : p)).join('')
+}
+
+const BULLETS = ['- ', '* ', '+ ']
+const ORDERED = /^\d{1,3}[.)] /
+
+/** A list item's text, or null when the line is not one. */
+function itemText(line) {
+  const text = line.trim()
+  const bullet = BULLETS.find((b) => text.startsWith(b))
+  if (bullet) return text.slice(bullet.length)
+  const ordered = ORDERED.exec(text)
+  return ordered ? text.slice(ordered[0].length) : null
+}
+
+const isTableRule = (line) => line.includes('-') && [...line.trim()].every((c) => '|:- '.includes(c))
+
+function cells(line) {
+  let text = line.trim()
+  if (text.startsWith('|')) text = text.slice(1)
+  if (text.endsWith('|')) text = text.slice(0, -1)
+  return text.split('|').map((c) => inline(c.trim()))
+}
+
+function headingLevel(line) {
+  let n = 0
+  while (line[n] === '#') n += 1
+  return n
+}
+
+function answerBlock(lines) {
+  if (!lines.length) return ''
+  const first = lines[0].trim()
+  if (first.startsWith('#')) {
+    const level = headingLevel(first)
+    const head = el(level <= 2 ? 'h2' : 'h3', inline(first.slice(level).trim()))
+    return head + answerBlock(lines.slice(1))
+  }
+  if (first.startsWith(CHART_LINE) && first.endsWith(']]')) {
+    return el('p', esc(`Chart: ${first.slice(CHART_LINE.length, -2).trim()}`), ' class="sp-sub"')
+  }
+  const items = lines.map(itemText)
+  if (items.every((i) => i !== null)) {
+    const tag = ORDERED.test(first) ? 'ol' : 'ul'
+    return el(tag, items.map((i) => el('li', inline(i))).join(''))
+  }
+  if (first.startsWith('|')) {
+    const rows = lines.filter((l) => !isTableRule(l)).map(cells)
+    return el('table', el('tbody', rows.map((r) => el('tr', r.map((c) => el('td', c)).join(''))).join('')))
+  }
+  if (first.startsWith('>')) {
+    return el('blockquote', inline(lines.map((l) => l.trim().slice(1).trim()).join(' ')))
+  }
+  return el('p', inline(lines.join(' ')))
+}
+
+/** An answer's markdown as plain, escaped HTML for readers without
+ *  JavaScript: headings, lists, tables, paragraphs, and a line naming each
+ *  chart (the charts themselves need the app). Blocks are runs of non-blank
+ *  lines. */
+export function answerHtml(md) {
+  const blocks = [[]]
+  for (const line of String(md || '').split('\n')) {
+    if (line.trim()) blocks.at(-1).push(line)
+    else if (blocks.at(-1).length) blocks.push([])
+  }
+  return blocks.map(answerBlock).join('')
+}
+
+const VERDICT_LABEL = {
+  supported: 'Supported', partly_supported: 'Partly supported', missing_context: 'Missing context',
+  not_supported: 'Not supported', cant_check: "Can't check yet", not_a_claim: 'Not a factual claim',
+}
+
+function answerJsonLd(a, rev, url) {
+  return compact({
+    '@context': SCHEMA,
+    '@type': 'QAPage',
+    mainEntity: compact({
+      '@type': 'Question',
+      name: a.question,
+      text: a.quote ? `${a.question}\n\n${a.quote}` : a.question,
+      answerCount: 1,
+      dateCreated: a.created_at,
+      acceptedAnswer: compact({
+        '@type': 'Answer',
+        text: clamp(rev.body_md || a.summary || '', 5000),
+        dateCreated: rev.created_at,
+        url,
+        author: { '@type': 'Organization', name: 'Dargle', url: CANONICAL },
+      }),
+    }),
+  })
+}
+
+/**
+ * /answers/:id — a structured answer, written by the Dargle assistant
+ * (community-api src/ask/answers.py). The API answers 404 for one this
+ * server may not show (private, removed): that is a 404 here too, and the
+ * app, which has the reader's session, takes it from there. Held answers
+ * render but are kept out of indexes; only listed ones carry the QAPage.
+ */
+export function answerPage(a) {
+  if (!a?.id || !a.question) return notFoundPage('answer')
+  const rev = a.current || {}
+  const path = paths.answer(a.id)
+  const verdicts = (rev.verdicts || []).map((c) => `${esc(VERDICT_LABEL[c.verdict] || c.verdict)}: `
+    + el('strong', esc(c.claim)) + ` — ${esc(c.summary)}`)
+  const gaps = (rev.gaps || []).map((g) => esc(g.missing) + (g.dataset ? ` (${esc(g.dataset)})` : ''))
+  const by = a.anonymous
+    ? 'Asked without an account: public, and owned by no one.'
+    : 'Published by the person who asked.'
+  return page({
+    title: `${a.question} — Dargle`,
+    description: a.summary || `What Dargle's data says: ${a.question}`,
+    canonicalPath: path,
+    robots: a.listed ? undefined : 'noindex',
+    jsonLd: a.listed ? [answerJsonLd(a, rev, CANONICAL + path)] : [],
+    crumbs: [['Dargle', '/'], ['Answers', '/answers'], [clamp(a.question, 60), path]],
+    body: el('h1', esc(a.question))
+      + (a.quote ? el('blockquote', esc(a.quote)) : '')
+      + sub(`Written by the Dargle assistant from Dargle's data. Version ${int(a.revision)}. ${by}`)
+      + section('Verdicts', list(verdicts))
+      + el('div', answerHtml(rev.body_md), ' class="sp-answer"')
+      + section("Data Dargle doesn't hold yet", list(gaps)),
   })
 }

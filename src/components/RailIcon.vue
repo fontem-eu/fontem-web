@@ -22,6 +22,7 @@ defineProps({ name: { type: String, required: true } })
     <template v-else-if="name === 'mystories'"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></template>
     <template v-else-if="name === 'account'"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></template>
     <template v-else-if="name === 'studio'"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3"/></template>
+    <template v-else-if="name === 'answers'"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M9.5 8.5a2.5 2.5 0 0 1 4.86.83c0 1.67-2.36 2.17-2.36 2.17" /><line x1="12" y1="13.5" x2="12.01" y2="13.5" /></template>
     <template v-else-if="name === 'help'"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></template>
     <template v-else-if="name === 'chevron'"><polyline points="15 18 9 12 15 6" /></template>
     <template v-else-if="name === 'dashboards'"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></template>

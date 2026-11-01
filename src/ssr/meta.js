@@ -28,6 +28,7 @@ const TITLES = {
   '/login': 'Sign in — Dargle',
   '/development': 'Development — Dargle',
   '/sources': 'Data sources — Dargle',
+  '/answers': 'Answers — questions checked against the data — Dargle',
 }
 
 const DESCRIPTIONS = {
@@ -41,6 +42,7 @@ const DESCRIPTIONS = {
   '/login': 'Sign in to Dargle to publish data stories, raise issues, and save your research.',
   '/development': 'Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.',
   '/sources': 'Every data source Dargle uses, what we use it for and how, with its publisher, licence and the citation the publisher asks for.',
+  '/answers': "Questions about public spending, EU funds, companies and lobbying, answered by Dargle's assistant from the data, with charts and the sources of every figure.",
 }
 
 const DEFAULT_TITLE = 'Dargle — Argue it. With data. Together.'

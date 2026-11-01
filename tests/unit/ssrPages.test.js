@@ -10,7 +10,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import {
-  authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
+  answerHtml, answerPage, authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
   grantPage, homePage, lobbyistPage, notFoundPage, searchPage, paths,
 } from '../../src/ssr/pages.js'
 import { classify, looksAutomated } from '../../src/ssr/routes.js'
@@ -304,5 +304,63 @@ describe('head', () => {
   it('carries a robots directive when the page sets one', () => {
     expect(renderHead({ title: 't', robots: 'noindex' })).toContain('<meta name="robots" content="noindex"/>')
     expect(renderHead({ title: 't' })).not.toContain('name="robots"')
+  })
+})
+
+
+describe('answerPage', () => {
+  const ID = '2f1c0d5e-8a7b-4c3d-9e0f-1a2b3c4d5e6f'
+  const ANSWER = {
+    id: ID, question: `Did ${EVIL} get the most?`, quote: '', anonymous: true, listed: true,
+    revision: 2, summary: 'Germany received the most.', created_at: '2026-11-01T09:00:00Z',
+    current: {
+      n: 2, created_at: '2026-11-01T10:00:00Z',
+      body_md: '## Evidence\n\n- **1,234** contracts\n- 2 [sources](https://x)\n\n[[chart: By year]]\n\n'
+        + `| a | b |\n|---|---|\n| ${EVIL} | 2 |\n\nPlain ${EVIL} text.`,
+      verdicts: [{ claim: 'Most', verdict: 'supported', summary: 'Yes.' }],
+      gaps: [{ missing: 'plant progress', dataset: '' }],
+    },
+  }
+
+  it('is routed by a UUID only', () => {
+    expect(classify(`/answers/${ID}`)).toEqual({ kind: 'answer', id: ID })
+    expect(classify('/answers/not-a-uuid').kind).toBe('app')
+    expect(classify('/answers').kind).toBe('app')
+  })
+
+  it('writes the answer as escaped HTML, with its charts named', () => {
+    const html = answerHtml(ANSWER.current.body_md)
+    expect(html).toContain('<h2>Evidence</h2>')
+    expect(html).toContain('<li><strong>1,234</strong> contracts</li>')
+    expect(html).toContain('<li>2 sources</li>')
+    expect(answerHtml('See [the notice](https://ted) and [x] [y](z) then [[[[ok')).toBe(
+      '<p>See the notice and [x] y then [[[[ok</p>')
+    expect(html).toContain('Chart: By year')
+    expect(html).toContain('<table>')
+    expect(html).not.toContain('<script>')
+    expect(html).not.toContain('|---|')
+  })
+
+  it('a listed answer is a QAPage with its canonical address', () => {
+    const p = answerPage(ANSWER)
+    expect(p.status).toBe(200)
+    expect(p.canonicalPath).toBe(`/answers/${ID}`)
+    expect(p.robots).toBeUndefined()
+    expect(p.description).toBe('Germany received the most.')
+    expect(p.html).not.toContain('<script>alert')
+    expect(p.html).toContain('owned by no one')
+    const qa = p.jsonLd.find((j) => j['@type'] === 'QAPage')
+    expect(qa.mainEntity.acceptedAnswer.author.name).toBe('Dargle')
+    expect(p.title.length).toBeLessThanOrEqual(60)
+  })
+
+  it('an answer not listed is not indexed and carries no QAPage', () => {
+    const p = answerPage({ ...ANSWER, listed: false })
+    expect(p.robots).toBe('noindex')
+    expect(p.jsonLd.find((j) => j['@type'] === 'QAPage')).toBeUndefined()
+  })
+
+  it('no answer is a 404', () => {
+    expect(answerPage(null).status).toBe(404)
   })
 })
