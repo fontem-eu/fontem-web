@@ -24,20 +24,36 @@ const marks = reactive(new Map())
 let loaded = false
 let loading = null
 let wired = false
+// The read of the list now under way, and what happened since it started.
+// The server may have read the list before those things happened, so they
+// are done again on top of what it returns.
+let reading = null
 
 const key = (type, id) => `${type}:${id}`
 
 export function loadUnseen({ force = false } = {}) {
   if (globalThis.window === undefined || !isAuthed.value) return Promise.resolve()
   if (loading && !force) return loading
+  const read = { since: reading?.since || [] }
+  reading = read
   loading = fetchUnseen()
     .then((items) => {
+      // Overtaken by a newer read, or the user has signed out since.
+      if (reading !== read) return
       marks.clear()
       for (const item of items) marks.set(key(item.entity_type, item.entity_id), item)
+      for (const change of read.since) change()
       loaded = true
     })
     .catch(() => { /* no marks is a fine way to fail */ })
+    .finally(() => { if (reading === read) reading = null })
   return loading
+}
+
+/** Change the marks now, and again over any list still on its way. */
+function change(apply) {
+  apply()
+  reading?.since.push(apply)
 }
 
 function forgetTopic(topicType, topicId) {
@@ -46,8 +62,7 @@ function forgetTopic(topicType, topicId) {
   }
 }
 
-function onChange(event) {
-  if (!TRACKED.has(event.entity_type)) return
+function applyEvent(event) {
   const k = key(event.entity_type, event.entity_id)
   if (event.action === 'deleted') {
     marks.delete(k)
@@ -62,6 +77,10 @@ function onChange(event) {
   marks.set(k, event)
 }
 
+function onChange(event) {
+  if (TRACKED.has(event.entity_type)) change(() => applyEvent(event))
+}
+
 function wire() {
   if (wired || globalThis.window === undefined) return
   wired = true
@@ -71,6 +90,7 @@ function wire() {
     marks.clear()
     loaded = false
     loading = null
+    reading = null
     if (authed) loadUnseen()
   })
 }
@@ -113,7 +133,8 @@ export function markEntitySeen(entityType, entityId) {
   // A story is public; its anonymous readers have no marks to clear.
   if (!entityId || globalThis.window === undefined || !isAuthed.value) return Promise.resolve()
   const k = key(entityType, entityId)
-  const had = marks.delete(k)
+  const had = marks.has(k)
+  change(() => marks.delete(k))
   if (!had && loaded) return Promise.resolve()
   return markSeen([{ entity_type: entityType, entity_id: String(entityId) }]).catch(() => {})
 }
@@ -123,5 +144,6 @@ export function _resetUnseenForTests() {
   marks.clear()
   loaded = false
   loading = null
+  reading = null
   wired = false
 }
