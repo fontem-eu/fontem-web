@@ -32,7 +32,8 @@ restoreSession()
 // Page-view tracking — client only; the analytics composable handles
 // its own consent + dev-mode guards.
 const { page } = useAnalytics()
-router.afterEach((to) => { page(to.fullPath) })
+// /ask can carry text someone selected on another site: only its path counts.
+router.afterEach((to) => { page(to.path === '/ask' ? '/ask' : to.fullPath) })
 
 router.isReady().then(() => {
   // Mount over whatever prerendered HTML lives in #app; Vue's

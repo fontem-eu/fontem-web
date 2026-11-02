@@ -2794,5 +2794,20 @@
     "kept_pending": "Spremljeno, ali zadržano radi provjere prije nego što bude navedeno.",
     "declined": "Dargle neće javno odgovoriti na ovo. {reason}",
     "declined_unavailable": "Dargle trenutačno ne može provjeravati pitanja. Pokušajte ponovno za nekoliko minuta ili se prijavite za privatni odgovor."
+  },
+  "ask_page": {
+    "title": "Pitaj Dargle",
+    "lede": "Provjerite tvrdnju ili postavite pitanje. Dargleov asistent odgovara iz javnih podataka, s grafikonima i izvorom svake brojke.",
+    "quote_label": "Tekst za provjeru",
+    "question_label": "Vaše pitanje",
+    "default_question": "Je li ovo točno?",
+    "placeholder": "Što želite znati?",
+    "source_label": "Izvor",
+    "remove_source": "Ukloni",
+    "trimmed": "Koristi se samo prvih {n} znakova.",
+    "submit": "Pitaj",
+    "public_notice": "Niste prijavljeni, pa će ovo pitanje i odgovor na njega biti javni, na stranici koju svatko može pročitati, zajedno sa stranicom s koje potječe.",
+    "sign_in_first": "Prvo se prijavite",
+    "ask_publicly": "Pitaj javno"
   }
 }

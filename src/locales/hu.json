@@ -2794,5 +2794,20 @@
     "kept_pending": "Elmentve, de a listázás előtt ellenőrzésre vár.",
     "declined": "Dargle erre nem válaszol nyilvánosan. {reason}",
     "declined_unavailable": "Dargle most nem tud kérdéseket ellenőrizni. Próbáld újra néhány perc múlva, vagy jelentkezz be egy privát válaszért."
+  },
+  "ask_page": {
+    "title": "Kérdezd Dargle-t",
+    "lede": "Ellenőrizz egy állítást, vagy tegyél fel egy kérdést. Dargle asszisztense közadatokból válaszol, diagramokkal és minden szám forrásával.",
+    "quote_label": "Ellenőrizendő szöveg",
+    "question_label": "A kérdésed",
+    "default_question": "Ez helyes?",
+    "placeholder": "Mit szeretnél tudni?",
+    "source_label": "Forrás",
+    "remove_source": "Eltávolítás",
+    "trimmed": "Csak az első {n} karaktert használjuk.",
+    "submit": "Kérdezz",
+    "public_notice": "Nem vagy bejelentkezve, ezért ez a kérdés és a rá adott válasz nyilvános lesz, egy bárki által olvasható oldalon, azzal az oldallal együtt, ahonnan származik.",
+    "sign_in_first": "Előbb jelentkezz be",
+    "ask_publicly": "Kérdezz nyilvánosan"
   }
 }

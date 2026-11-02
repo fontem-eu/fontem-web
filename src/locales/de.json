@@ -2794,5 +2794,20 @@
     "kept_pending": "Gespeichert, aber zur Prüfung zurückgehalten, bevor sie aufgeführt wird.",
     "declined": "Dargle beantwortet das nicht öffentlich. {reason}",
     "declined_unavailable": "Dargle kann Fragen gerade nicht prüfen. Versuchen Sie es in ein paar Minuten erneut, oder melden Sie sich für eine private Antwort an."
+  },
+  "ask_page": {
+    "title": "Dargle fragen",
+    "lede": "Prüfen Sie eine Behauptung oder stellen Sie eine Frage. Der Dargle-Assistent antwortet auf Basis öffentlicher Daten, mit Diagrammen und der Quelle jeder Zahl.",
+    "quote_label": "Zu prüfender Text",
+    "question_label": "Ihre Frage",
+    "default_question": "Stimmt das?",
+    "placeholder": "Was möchten Sie wissen?",
+    "source_label": "Quelle",
+    "remove_source": "Entfernen",
+    "trimmed": "Nur die ersten {n} Zeichen werden verwendet.",
+    "submit": "Frage stellen",
+    "public_notice": "Sie sind nicht angemeldet, daher werden diese Frage und ihre Antwort öffentlich, auf einer Seite, die alle lesen können, zusammen mit der Seite, von der die Frage stammt.",
+    "sign_in_first": "Zuerst anmelden",
+    "ask_publicly": "Öffentlich fragen"
   }
 }

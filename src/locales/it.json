@@ -2794,5 +2794,20 @@
     "kept_pending": "Salvata, ma in attesa di revisione prima di comparire negli elenchi.",
     "declined": "Dargle non risponderà pubblicamente a questa domanda. {reason}",
     "declined_unavailable": "Dargle non può verificare le domande in questo momento. Riprova tra qualche minuto, oppure accedi per una risposta privata."
+  },
+  "ask_page": {
+    "title": "Chiedi a Dargle",
+    "lede": "Verifica un'affermazione o fai una domanda. L'assistente di Dargle risponde a partire da dati pubblici, con grafici e la fonte di ogni cifra.",
+    "quote_label": "Testo da verificare",
+    "question_label": "La tua domanda",
+    "default_question": "È corretto?",
+    "placeholder": "Che cosa vuoi sapere?",
+    "source_label": "Fonte",
+    "remove_source": "Rimuovi",
+    "trimmed": "Vengono usati solo i primi {n} caratteri.",
+    "submit": "Chiedi",
+    "public_notice": "Non hai effettuato l'accesso, quindi questa domanda e la sua risposta saranno pubbliche, su una pagina che chiunque può leggere, insieme alla pagina da cui proviene.",
+    "sign_in_first": "Accedi prima",
+    "ask_publicly": "Chiedi pubblicamente"
   }
 }

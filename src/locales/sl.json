@@ -2794,5 +2794,20 @@
     "kept_pending": "Shranjeno, vendar zadržano za pregled, preden bo navedeno.",
     "declined": "Dargle na to ne bo javno odgovoril. {reason}",
     "declined_unavailable": "Dargle trenutno ne more preverjati vprašanj. Poskusite znova čez nekaj minut ali se prijavite za zasebni odgovor."
+  },
+  "ask_page": {
+    "title": "Vprašaj Dargle",
+    "lede": "Preverite trditev ali postavite vprašanje. Dargleov pomočnik odgovarja iz javnih podatkov, z grafi in virom vsake številke.",
+    "quote_label": "Besedilo za preverjanje",
+    "question_label": "Vaše vprašanje",
+    "default_question": "Ali je to pravilno?",
+    "placeholder": "Kaj želite vedeti?",
+    "source_label": "Vir",
+    "remove_source": "Odstrani",
+    "trimmed": "Uporabi se samo prvih {n} znakov.",
+    "submit": "Vprašaj",
+    "public_notice": "Niste prijavljeni, zato bosta to vprašanje in odgovor nanj javna, na strani, ki jo lahko prebere vsakdo, skupaj s stranjo, s katere izvira.",
+    "sign_in_first": "Najprej se prijavite",
+    "ask_publicly": "Vprašaj javno"
   }
 }

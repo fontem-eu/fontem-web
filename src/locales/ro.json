@@ -2794,5 +2794,20 @@
     "kept_pending": "Păstrat, dar reținut pentru verificare înainte de a fi listat.",
     "declined": "Dargle nu va răspunde public la asta. {reason}",
     "declined_unavailable": "Dargle nu poate verifica întrebările acum. Încearcă din nou peste câteva minute sau autentifică-te pentru un răspuns privat."
+  },
+  "ask_page": {
+    "title": "Întreabă Dargle",
+    "lede": "Verifică o afirmație sau pune o întrebare. Asistentul Dargle răspunde pe baza datelor publice, cu grafice și sursa fiecărei cifre.",
+    "quote_label": "Text de verificat",
+    "question_label": "Întrebarea ta",
+    "default_question": "Este corect?",
+    "placeholder": "Ce vrei să afli?",
+    "source_label": "Sursă",
+    "remove_source": "Elimină",
+    "trimmed": "Se folosesc doar primele {n} de caractere.",
+    "submit": "Întreabă",
+    "public_notice": "Nu ești autentificat(ă), așa că această întrebare și răspunsul ei vor fi publice, pe o pagină pe care o poate citi oricine, împreună cu pagina de pe care provine.",
+    "sign_in_first": "Autentifică-te mai întâi",
+    "ask_publicly": "Întreabă public"
   }
 }

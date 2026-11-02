@@ -2794,5 +2794,20 @@
     "kept_pending": "Uloženo, ale před zařazením do přehledů čeká na kontrolu.",
     "declined": "Dargle na tuto otázku veřejně neodpoví. {reason}",
     "declined_unavailable": "Dargle teď nemůže kontrolovat otázky. Zkuste to znovu za pár minut, nebo se přihlaste a získejte soukromou odpověď."
+  },
+  "ask_page": {
+    "title": "Zeptat se Dargle",
+    "lede": "Ověřte tvrzení nebo položte otázku. Asistent Dargle odpovídá z veřejných dat, s grafy a zdrojem každého čísla.",
+    "quote_label": "Text k ověření",
+    "question_label": "Vaše otázka",
+    "default_question": "Je to správně?",
+    "placeholder": "Co chcete vědět?",
+    "source_label": "Zdroj",
+    "remove_source": "Odstranit",
+    "trimmed": "Použije se jen prvních {n} znaků.",
+    "submit": "Zeptat se",
+    "public_notice": "Nejste přihlášeni, takže tato otázka a odpověď na ni budou veřejné, na stránce, kterou si může přečíst kdokoli, spolu se stránkou, ze které pochází.",
+    "sign_in_first": "Nejdřív se přihlaste",
+    "ask_publicly": "Zeptat se veřejně"
   }
 }

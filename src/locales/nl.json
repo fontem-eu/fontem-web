@@ -2794,5 +2794,20 @@
     "kept_pending": "Bewaard, maar vastgehouden voor controle voordat het in lijsten verschijnt.",
     "declined": "Dargle beantwoordt dit niet openbaar. {reason}",
     "declined_unavailable": "Dargle kan nu geen vragen controleren. Probeer het over een paar minuten opnieuw, of log in voor een privéantwoord."
+  },
+  "ask_page": {
+    "title": "Vraag het Dargle",
+    "lede": "Controleer een bewering of stel een vraag. De Dargle-assistent antwoordt op basis van openbare data, met grafieken en de bron van elk cijfer.",
+    "quote_label": "Te controleren tekst",
+    "question_label": "Je vraag",
+    "default_question": "Klopt dit?",
+    "placeholder": "Wat wil je weten?",
+    "source_label": "Bron",
+    "remove_source": "Verwijderen",
+    "trimmed": "Alleen de eerste {n} tekens worden gebruikt.",
+    "submit": "Vraag stellen",
+    "public_notice": "Je bent niet ingelogd, dus deze vraag en het antwoord worden openbaar, op een pagina die iedereen kan lezen, samen met de pagina waar de vraag vandaan komt.",
+    "sign_in_first": "Log eerst in",
+    "ask_publicly": "Openbaar vragen"
   }
 }

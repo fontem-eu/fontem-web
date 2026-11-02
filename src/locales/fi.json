@@ -2794,5 +2794,20 @@
     "kept_pending": "Tallennettu, mutta odottaa tarkistusta ennen kuin se näytetään luetteloissa.",
     "declined": "Dargle ei vastaa tähän julkisesti. {reason}",
     "declined_unavailable": "Dargle ei voi tarkistaa kysymyksiä juuri nyt. Yritä uudelleen muutaman minuutin kuluttua tai kirjaudu saadaksesi yksityisen vastauksen."
+  },
+  "ask_page": {
+    "title": "Kysy Darglelta",
+    "lede": "Tarkista väite tai esitä kysymys. Darglen avustaja vastaa julkisen datan perusteella ja näyttää kaaviot sekä jokaisen luvun lähteen.",
+    "quote_label": "Tarkistettava teksti",
+    "question_label": "Kysymyksesi",
+    "default_question": "Pitääkö tämä paikkansa?",
+    "placeholder": "Mitä haluat tietää?",
+    "source_label": "Lähde",
+    "remove_source": "Poista",
+    "trimmed": "Käytetään vain {n} ensimmäistä merkkiä.",
+    "submit": "Kysy",
+    "public_notice": "Et ole kirjautunut sisään, joten tämä kysymys ja sen vastaus ovat julkisia: ne näkyvät sivulla, jota kuka tahansa voi lukea, yhdessä sen sivun kanssa, jolta kysymys on peräisin.",
+    "sign_in_first": "Kirjaudu ensin",
+    "ask_publicly": "Kysy julkisesti"
   }
 }

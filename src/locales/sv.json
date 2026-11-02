@@ -2794,5 +2794,20 @@
     "kept_pending": "Sparat, men väntar på granskning innan det listas.",
     "declined": "Dargle svarar inte på det här offentligt. {reason}",
     "declined_unavailable": "Dargle kan inte kontrollera frågor just nu. Försök igen om några minuter, eller logga in för ett privat svar."
+  },
+  "ask_page": {
+    "title": "Fråga Dargle",
+    "lede": "Kontrollera ett påstående eller ställ en fråga. Dargles assistent svarar utifrån offentliga data, med diagram och källan till varje siffra.",
+    "quote_label": "Text att kontrollera",
+    "question_label": "Din fråga",
+    "default_question": "Stämmer det här?",
+    "placeholder": "Vad vill du veta?",
+    "source_label": "Källa",
+    "remove_source": "Ta bort",
+    "trimmed": "Bara de första {n} tecknen används.",
+    "submit": "Fråga",
+    "public_notice": "Du är inte inloggad, så den här frågan och svaret blir offentliga, på en sida som alla kan läsa, tillsammans med sidan den kom från.",
+    "sign_in_first": "Logga in först",
+    "ask_publicly": "Fråga offentligt"
   }
 }

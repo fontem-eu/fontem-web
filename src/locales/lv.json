@@ -2794,5 +2794,20 @@
     "kept_pending": "Saglabāta, bet pirms iekļaušanas sarakstos aizturēta pārskatīšanai.",
     "declined": "Dargle uz šo publiski neatbildēs. {reason}",
     "declined_unavailable": "Dargle pašlaik nevar pārbaudīt jautājumus. Mēģiniet vēlreiz pēc dažām minūtēm vai piesakieties, lai saņemtu privātu atbildi."
+  },
+  "ask_page": {
+    "title": "Jautāt Dargle",
+    "lede": "Pārbaudiet apgalvojumu vai uzdodiet jautājumu. Dargle asistents atbild, izmantojot publiskus datus, ar diagrammām un katra skaitļa avotu.",
+    "quote_label": "Pārbaudāmais teksts",
+    "question_label": "Jūsu jautājums",
+    "default_question": "Vai tas ir pareizi?",
+    "placeholder": "Ko vēlaties uzzināt?",
+    "source_label": "Avots",
+    "remove_source": "Noņemt",
+    "trimmed": "Tiek izmantotas tikai pirmās {n} rakstzīmes.",
+    "submit": "Jautāt",
+    "public_notice": "Jūs neesat pieteikušies, tāpēc šis jautājums un atbilde uz to būs publiski, lapā, ko var lasīt ikviens, kopā ar lapu, no kuras tas nācis.",
+    "sign_in_first": "Vispirms piesakieties",
+    "ask_publicly": "Jautāt publiski"
   }
 }

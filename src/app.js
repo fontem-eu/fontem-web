@@ -89,6 +89,7 @@ import StudioQueryView from './views/StudioQueryView.vue'
 import StudioPlotView from './views/StudioPlotView.vue'
 import NotFoundView from './views/NotFoundView.vue'
 import SearchView from './views/SearchView.vue'
+import AskView from './views/AskView.vue'
 import AnswerView from './views/AnswerView.vue'
 import AnswersView from './views/AnswersView.vue'
 import SparqlView from './views/SparqlView.vue'
@@ -197,6 +198,8 @@ const ROUTES = [
   { path: '/search', component: SearchView },
   // Structured answers: the search bar's questions, answered and kept
   // (community-api src/ask/answers.py). /answers/<uuid> is permanent.
+  // Where the browser extension and the phone's share sheet send selected text.
+  { path: '/ask', component: AskView },
   { path: '/answers', component: AnswersView },
   { path: '/answers/:id', component: AnswerView },
 

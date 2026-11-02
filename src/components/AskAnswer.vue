@@ -24,6 +24,9 @@ const props = defineProps({
   query: { type: String, default: '' },
   // True when the reader submitted the search; false for a page view.
   autoStart: { type: Boolean, default: false },
+  // Selected text the question is about, and the page it came from (/ask).
+  quote: { type: String, default: '' },
+  sourceUrl: { type: String, default: '' },
 })
 
 const { t } = useI18n()
@@ -111,7 +114,12 @@ async function start(forcedRoute = null) {
   reset()
   state.value = 'routing'
   try {
-    const body = { query: props.query, ...(forcedRoute ? { route: forcedRoute } : {}) }
+    const body = {
+      query: props.query,
+      ...(props.quote ? { quote: props.quote } : {}),
+      ...(props.sourceUrl ? { source_url: props.sourceUrl } : {}),
+      ...(forcedRoute ? { route: forcedRoute } : {}),
+    }
     await streamAsk(body, onEvent, { signal: controller.signal })
     if (state.value === 'routing' || state.value === 'answering') state.value = 'error'
   } catch (e) {

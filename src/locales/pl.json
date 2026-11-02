@@ -2794,5 +2794,20 @@
     "kept_pending": "Zapisana, ale wstrzymana do sprawdzenia, zanim pojawi się na listach.",
     "declined": "Dargle nie odpowie na to publicznie. {reason}",
     "declined_unavailable": "Dargle nie może teraz sprawdzać pytań. Spróbuj ponownie za kilka minut albo zaloguj się, aby otrzymać prywatną odpowiedź."
+  },
+  "ask_page": {
+    "title": "Zapytaj Dargle",
+    "lede": "Sprawdź twierdzenie lub zadaj pytanie. Asystent Dargle odpowiada na podstawie danych publicznych, z wykresami i źródłem każdej liczby.",
+    "quote_label": "Tekst do sprawdzenia",
+    "question_label": "Twoje pytanie",
+    "default_question": "Czy to się zgadza?",
+    "placeholder": "Co chcesz wiedzieć?",
+    "source_label": "Źródło",
+    "remove_source": "Usuń",
+    "trimmed": "Używanych jest tylko pierwszych {n} znaków.",
+    "submit": "Zapytaj",
+    "public_notice": "Nie jesteś zalogowany(-a), więc to pytanie i odpowiedź na nie będą publiczne, na stronie, którą każdy może przeczytać, wraz ze stroną, z której pochodzi.",
+    "sign_in_first": "Najpierw się zaloguj",
+    "ask_publicly": "Zapytaj publicznie"
   }
 }

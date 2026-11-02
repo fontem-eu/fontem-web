@@ -39,6 +39,7 @@ Disallow: /activity
 Disallow: /ai-usage
 Disallow: /account
 Disallow: /login
+Disallow: /ask
 Disallow: /api/
 Disallow: /capi/
 

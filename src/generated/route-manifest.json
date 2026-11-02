@@ -76,6 +76,10 @@
       "description": "One structured answer: the question, the answer with its charts, and its versions."
     },
     {
+      "path": "/ask",
+      "description": "Ask a question or check a claim; the browser extension and the phone share sheet open it."
+    },
+    {
       "path": "/atlas",
       "redirects_to": "/map"
     },
