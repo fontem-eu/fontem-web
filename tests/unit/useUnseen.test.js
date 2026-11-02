@@ -59,6 +59,68 @@ describe('unseen marks', () => {
     expect(project.unseen.value).toBe(false)
   })
 
+  describe('while the list is being read', () => {
+    let answer
+    const reading = () => { live.fetchUnseen.mockReturnValue(new Promise((r) => { answer = r })) }
+
+    it('a change heard meanwhile survives a list read before it happened', async () => {
+      reading()
+      const q = useUnseen('data_query', 'q1')
+      _deliverForTests(event({ entity_type: 'data_query', entity_id: 'q1' }))
+      expect(q.unseen.value).toBe(true)
+      answer([])
+      await flushPromises()
+      expect(q.unseen.value).toBe(true)
+    })
+
+    it('something opened meanwhile stays cleared, though the list still has it', async () => {
+      reading()
+      const q = useUnseen('data_query', 'q1')
+      markEntitySeen('data_query', 'q1')
+      answer([mark({ entity_type: 'data_query', entity_id: 'q1' })])
+      await flushPromises()
+      expect(q.unseen.value).toBe(false)
+      expect(live.markSeen).toHaveBeenCalledWith([{ entity_type: 'data_query', entity_id: 'q1' }])
+    })
+
+    it('a delete heard meanwhile is not undone by the list', async () => {
+      reading()
+      const q = useUnseen('data_query', 'q1')
+      _deliverForTests(event({ entity_type: 'data_query', entity_id: 'q1', action: 'deleted' }))
+      answer([mark({ entity_type: 'data_query', entity_id: 'q1' })])
+      await flushPromises()
+      expect(q.unseen.value).toBe(false)
+    })
+
+    it('an older read arriving last does not replace a newer one, nor lose what was heard', async () => {
+      reading()
+      const q = useUnseen('data_query', 'q1')
+      const older = answer
+      _deliverForTests(event({ entity_type: 'data_query', entity_id: 'q1' }))
+      reading()
+      const newer = loadUnseen({ force: true })
+      const newest = answer
+      newest([mark({ entity_type: 'data_query', entity_id: 'q2' })])
+      await newer
+      older([mark({ entity_type: 'data_query', entity_id: 'q3' })])
+      await flushPromises()
+      expect(q.unseen.value).toBe(true)
+      expect(useUnseen('data_query', 'q2').unseen.value).toBe(true)
+      expect(useUnseen('data_query', 'q3').unseen.value).toBe(false)
+    })
+
+    it('what happened before a read is not done again over a later list', async () => {
+      const q = useUnseen('data_query', 'q1')
+      await flushPromises()
+      _deliverForTests(event({ entity_type: 'data_query', entity_id: 'q1' }))
+      markEntitySeen('data_query', 'q1')
+      expect(q.unseen.value).toBe(false)
+      live.fetchUnseen.mockResolvedValue([mark({ entity_type: 'data_query', entity_id: 'q1', seq: 2 })])
+      await loadUnseen({ force: true })
+      expect(q.unseen.value).toBe(true)
+    })
+  })
+
   it('opening something clears it and tells the server only when there was a mark', async () => {
     live.fetchUnseen.mockResolvedValue([mark({ entity_type: 'story', entity_id: 's1', topic_type: 'story', topic_id: 's1' })])
     await loadUnseen()
