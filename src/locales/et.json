@@ -2794,5 +2794,20 @@
     "kept_pending": "Salvestatud, kuid ootab enne loetlemist ülevaatust.",
     "declined": "Dargle ei vasta sellele avalikult. {reason}",
     "declined_unavailable": "Dargle ei saa praegu küsimusi kontrollida. Proovi mõne minuti pärast uuesti või logi sisse, et saada privaatne vastus."
+  },
+  "ask_page": {
+    "title": "Küsi Darglelt",
+    "lede": "Kontrolli väidet või esita küsimus. Dargle assistent vastab avalike andmete põhjal, lisades diagrammid ja iga arvu allika.",
+    "quote_label": "Kontrollitav tekst",
+    "question_label": "Sinu küsimus",
+    "default_question": "Kas see on õige?",
+    "placeholder": "Mida sa teada tahad?",
+    "source_label": "Allikas",
+    "remove_source": "Eemalda",
+    "trimmed": "Kasutatakse ainult esimest {n} märki.",
+    "submit": "Küsi",
+    "public_notice": "Sa pole sisse logitud, seega on see küsimus ja selle vastus avalikud, lehel, mida kõik saavad lugeda, koos lehega, kust küsimus pärineb.",
+    "sign_in_first": "Logi kõigepealt sisse",
+    "ask_publicly": "Küsi avalikult"
   }
 }

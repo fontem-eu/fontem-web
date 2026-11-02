@@ -2794,5 +2794,20 @@
     "kept_pending": "Coinnithe, ach ag fanacht le hathbhreithniú sula liostaítear é.",
     "declined": "Ní fhreagróidh Dargle é seo go poiblí. {reason}",
     "declined_unavailable": "Ní féidir le Dargle ceisteanna a sheiceáil faoi láthair. Bain triail eile as i gceann cúpla nóiméad, nó sínigh isteach chun freagra príobháideach a fháil."
+  },
+  "ask_page": {
+    "title": "Fiafraigh de Dargle",
+    "lede": "Seiceáil ráiteas nó cuir ceist. Freagraíonn cúntóir Dargle ó shonraí poiblí, le cairteacha agus foinse gach figiúir.",
+    "quote_label": "Téacs le seiceáil",
+    "question_label": "Do cheist",
+    "default_question": "An bhfuil sé seo ceart?",
+    "placeholder": "Cad ba mhaith leat a fháil amach?",
+    "source_label": "Foinse",
+    "remove_source": "Bain",
+    "trimmed": "Ní úsáidtear ach na chéad {n} carachtar.",
+    "submit": "Cuir ceist",
+    "public_notice": "Níl tú sínithe isteach, mar sin beidh an cheist seo agus a freagra poiblí, ar leathanach is féidir le duine ar bith a léamh, mar aon leis an leathanach ónar tháinig sí.",
+    "sign_in_first": "Sínigh isteach ar dtús",
+    "ask_publicly": "Cuir ceist go poiblí"
   }
 }

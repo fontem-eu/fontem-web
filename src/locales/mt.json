@@ -2794,5 +2794,20 @@
     "kept_pending": "Miżmuma, iżda qed tistenna r-reviżjoni qabel ma tiġi elenkata.",
     "declined": "Dargle mhux se jwieġeb dan pubblikament. {reason}",
     "declined_unavailable": "Dargle ma jistax jiċċekkja mistoqsijiet bħalissa. Erġa' pprova fi ftit minuti, jew idħol għal tweġiba privata."
+  },
+  "ask_page": {
+    "title": "Staqsi lil Dargle",
+    "lede": "Iċċekkja stqarrija jew agħmel mistoqsija. L-assistent ta' Dargle iwieġeb minn dejta pubblika, bi grafiki u s-sors ta' kull figura.",
+    "quote_label": "Test biex jiġi ċċekkjat",
+    "question_label": "Il-mistoqsija tiegħek",
+    "default_question": "Dan huwa korrett?",
+    "placeholder": "X'trid tkun taf?",
+    "source_label": "Sors",
+    "remove_source": "Neħħi",
+    "trimmed": "Jintużaw biss l-ewwel {n} karattru.",
+    "submit": "Staqsi",
+    "public_notice": "Ma dħaltx, għalhekk din il-mistoqsija u t-tweġiba tagħha se jkunu pubbliċi, f'paġna li kulħadd jista' jaqra, flimkien mal-paġna minn fejn ġiet.",
+    "sign_in_first": "L-ewwel idħol",
+    "ask_publicly": "Staqsi pubblikament"
   }
 }

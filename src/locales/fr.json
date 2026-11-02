@@ -2794,5 +2794,20 @@
     "kept_pending": "Conservée, mais en attente d'examen avant d'être listée.",
     "declined": "Dargle ne répondra pas à cela publiquement. {reason}",
     "declined_unavailable": "Dargle ne peut pas vérifier les questions pour le moment. Réessayez dans quelques minutes, ou connectez-vous pour obtenir une réponse privée."
+  },
+  "ask_page": {
+    "title": "Demander à Dargle",
+    "lede": "Vérifiez une affirmation ou posez une question. L'assistant de Dargle répond à partir de données publiques, avec des graphiques et la source de chaque chiffre.",
+    "quote_label": "Texte à vérifier",
+    "question_label": "Votre question",
+    "default_question": "Est-ce exact ?",
+    "placeholder": "Que voulez-vous savoir ?",
+    "source_label": "Source",
+    "remove_source": "Supprimer",
+    "trimmed": "Seuls les {n} premiers caractères sont utilisés.",
+    "submit": "Demander",
+    "public_notice": "Vous n'êtes pas connecté(e) : cette question et sa réponse seront donc publiques, sur une page que tout le monde peut lire, avec la page dont elle provient.",
+    "sign_in_first": "Connectez-vous d'abord",
+    "ask_publicly": "Demander publiquement"
   }
 }

@@ -1,5 +1,6 @@
 <script setup>
 import { isAuthed, login, register, loginWithGoogle, logout } from '../api/session.js'
+import { takeAfterLogin } from '../utils/afterLogin.js'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 
@@ -95,7 +96,7 @@ async function onGoogleResponse(response) {
   loading.value = true
   try {
     await loginWithGoogle(response.credential)
-    window.location.href = '/'
+    window.location.href = takeAfterLogin()
   } catch (err) {
     error.value = err.message
   } finally {
@@ -118,7 +119,7 @@ async function handleLocalLogin() {
   loading.value = true
   try {
     await login(loginEmail.value, loginPassword.value)
-    window.location.href = '/'
+    window.location.href = takeAfterLogin()
   } catch (err) {
     error.value = err.message
   } finally {
@@ -138,7 +139,7 @@ async function handleRegister() {
   loading.value = true
   try {
     await register(regEmail.value, regPassword.value, regName.value)
-    window.location.href = '/'
+    window.location.href = takeAfterLogin()
   } catch (err) {
     error.value = err.message
   } finally {

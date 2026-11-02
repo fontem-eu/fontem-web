@@ -2794,5 +2794,20 @@
     "kept_pending": "Išsaugota, bet prieš įtraukiant į sąrašus sulaikyta peržiūrai.",
     "declined": "Dargle į tai viešai neatsakys. {reason}",
     "declined_unavailable": "Dargle šiuo metu negali tikrinti klausimų. Bandykite dar kartą po kelių minučių arba prisijunkite ir gaukite privatų atsakymą."
+  },
+  "ask_page": {
+    "title": "Klausti Dargle",
+    "lede": "Patikrinkite teiginį arba užduokite klausimą. Dargle asistentas atsako remdamasis viešaisiais duomenimis, su diagramomis ir kiekvieno skaičiaus šaltiniu.",
+    "quote_label": "Tikrinamas tekstas",
+    "question_label": "Jūsų klausimas",
+    "default_question": "Ar tai teisinga?",
+    "placeholder": "Ką norite sužinoti?",
+    "source_label": "Šaltinis",
+    "remove_source": "Pašalinti",
+    "trimmed": "Naudojami tik pirmieji {n} simbolių.",
+    "submit": "Klausti",
+    "public_notice": "Neprisijungėte, todėl šis klausimas ir atsakymas į jį bus vieši, puslapyje, kurį gali skaityti bet kas, kartu su puslapiu, iš kurio jis paimtas.",
+    "sign_in_first": "Pirmiausia prisijunkite",
+    "ask_publicly": "Klausti viešai"
   }
 }

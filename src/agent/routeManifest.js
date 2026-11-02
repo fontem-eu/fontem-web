@@ -64,6 +64,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/map': 'Atlas: geographic view of the data by region.',
   '/spending': 'Public spending overview and search.',
   '/search': 'Full-text search across entities and stories.',
+  '/ask': 'Ask a question or check a claim; the browser extension and the phone share sheet open it.',
   '/answers': "Questions answered by Dargle's assistant from the data: your own, and the public ones.",
   '/answers/:id': 'One structured answer: the question, the answer with its charts, and its versions.',
   '/sparql': 'Advanced: run SPARQL queries directly against the graph.',

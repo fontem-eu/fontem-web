@@ -2794,5 +2794,20 @@
     "kept_pending": "Kept, but held for review before it is listed.",
     "declined": "Dargle won't answer this publicly. {reason}",
     "declined_unavailable": "Dargle can't check questions right now. Try again in a few minutes, or sign in for a private answer."
+  },
+  "ask_page": {
+    "title": "Ask Dargle",
+    "lede": "Check a claim or ask a question. Dargle's assistant answers from public data, with charts and the source of every figure.",
+    "quote_label": "Text to check",
+    "question_label": "Your question",
+    "default_question": "Is this correct?",
+    "placeholder": "What do you want to know?",
+    "source_label": "From",
+    "remove_source": "Remove",
+    "trimmed": "Only the first {n} characters are used.",
+    "submit": "Ask",
+    "public_notice": "You're not signed in, so this question and its answer will be public, on a page anyone can read, along with the page it came from.",
+    "sign_in_first": "Sign in first",
+    "ask_publicly": "Ask publicly"
   }
 }

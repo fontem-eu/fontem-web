@@ -2794,5 +2794,20 @@
     "kept_pending": "Gemt, men tilbageholdt til gennemsyn, før det bliver vist i oversigter.",
     "declined": "Dargle vil ikke besvare dette offentligt. {reason}",
     "declined_unavailable": "Dargle kan ikke tjekke spørgsmål lige nu. Prøv igen om et par minutter, eller log ind for at få et privat svar."
+  },
+  "ask_page": {
+    "title": "Spørg Dargle",
+    "lede": "Tjek en påstand, eller stil et spørgsmål. Dargle-assistenten svarer ud fra offentlige data, med grafer og kilden til hvert tal.",
+    "quote_label": "Tekst, der skal tjekkes",
+    "question_label": "Dit spørgsmål",
+    "default_question": "Er det korrekt?",
+    "placeholder": "Hvad vil du vide?",
+    "source_label": "Kilde",
+    "remove_source": "Fjern",
+    "trimmed": "Kun de første {n} tegn bruges.",
+    "submit": "Spørg",
+    "public_notice": "Du er ikke logget ind, så dette spørgsmål og svaret på det bliver offentlige, på en side alle kan læse, sammen med den side, det kom fra.",
+    "sign_in_first": "Log ind først",
+    "ask_publicly": "Spørg offentligt"
   }
 }

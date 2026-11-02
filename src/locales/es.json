@@ -2794,5 +2794,20 @@
     "kept_pending": "Guardada, pero retenida para revisión antes de aparecer en las listas.",
     "declined": "Dargle no responderá a esto públicamente. {reason}",
     "declined_unavailable": "Dargle no puede comprobar preguntas ahora. Inténtalo de nuevo en unos minutos o inicia sesión para obtener una respuesta privada."
+  },
+  "ask_page": {
+    "title": "Preguntar a Dargle",
+    "lede": "Comprueba una afirmación o haz una pregunta. El asistente de Dargle responde a partir de datos públicos, con gráficos y la fuente de cada cifra.",
+    "quote_label": "Texto que comprobar",
+    "question_label": "Tu pregunta",
+    "default_question": "¿Esto es correcto?",
+    "placeholder": "¿Qué quieres saber?",
+    "source_label": "Fuente",
+    "remove_source": "Eliminar",
+    "trimmed": "Solo se usan los primeros {n} caracteres.",
+    "submit": "Preguntar",
+    "public_notice": "No has iniciado sesión, así que esta pregunta y su respuesta serán públicas, en una página que cualquiera puede leer, junto con la página de la que procede.",
+    "sign_in_first": "Inicia sesión primero",
+    "ask_publicly": "Preguntar públicamente"
   }
 }
