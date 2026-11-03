@@ -2719,7 +2719,6 @@
     "lookup_hint": "Rezultati za naziv. Želite li radije odgovor?",
     "out_of_scope": "Dargle odgovara na pitanja o javnim podacima: nabave, potpore, lobiranje, trgovina, tvrtke.",
     "thinking": "Pregledavam podatke…",
-    "dismiss": "Prikaži samo rezultate",
     "chart_pending": "Izrađujem grafikon…",
     "figures_traced": "{traced} od {checked} brojki pronađeno u Dargleovim podacima.",
     "figures_untraced": "Nije pronađeno: {list}",

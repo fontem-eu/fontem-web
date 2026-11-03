@@ -2719,7 +2719,6 @@
     "lookup_hint": "A mostrar resultados para um nome. Prefere uma resposta?",
     "out_of_scope": "O Dargle responde a perguntas sobre dados públicos: contratos, subvenções, lóbi, comércio, empresas.",
     "thinking": "A analisar os dados…",
-    "dismiss": "Mostrar só os resultados",
     "chart_pending": "A construir o gráfico…",
     "figures_traced": "{traced} de {checked} números confirmados nos dados do Dargle.",
     "figures_untraced": "Não confirmados: {list}",

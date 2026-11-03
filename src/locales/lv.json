@@ -2719,7 +2719,6 @@
     "lookup_hint": "Rezultāti nosaukumam. Vai labāk vēlaties atbildi?",
     "out_of_scope": "Dargle atbild uz jautājumiem par publiskiem datiem: iepirkumi, dotācijas, lobēšana, tirdzniecība, uzņēmumi.",
     "thinking": "Aplūkoju datus…",
-    "dismiss": "Rādīt tikai rezultātus",
     "chart_pending": "Veidoju diagrammu…",
     "figures_traced": "{traced} no {checked} skaitļiem atrasti Dargle datos.",
     "figures_untraced": "Nav atrasti: {list}",

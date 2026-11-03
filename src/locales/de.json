@@ -2719,7 +2719,6 @@
     "lookup_hint": "Ergebnisse für einen Namen. Lieber eine Antwort?",
     "out_of_scope": "Dargle beantwortet Fragen zu öffentlichen Daten: Aufträge, Förderungen, Lobbying, Handel, Unternehmen.",
     "thinking": "Die Daten werden geprüft…",
-    "dismiss": "Nur Ergebnisse zeigen",
     "chart_pending": "Diagramm wird erstellt…",
     "figures_traced": "{traced} von {checked} Zahlen in Dargles Daten belegt.",
     "figures_untraced": "Nicht belegt: {list}",

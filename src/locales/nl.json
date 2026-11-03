@@ -2719,7 +2719,6 @@
     "lookup_hint": "Resultaten voor een naam. Liever een antwoord?",
     "out_of_scope": "Dargle beantwoordt vragen over openbare data: aanbestedingen, subsidies, lobby, handel, bedrijven.",
     "thinking": "De data worden bekeken…",
-    "dismiss": "Alleen resultaten tonen",
     "chart_pending": "Grafiek wordt gemaakt…",
     "figures_traced": "{traced} van {checked} cijfers teruggevonden in de data van Dargle.",
     "figures_untraced": "Niet teruggevonden: {list}",

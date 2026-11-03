@@ -2719,7 +2719,6 @@
     "lookup_hint": "Találatok egy névre. Inkább választ szeretnél?",
     "out_of_scope": "Dargle közadatokkal kapcsolatos kérdésekre válaszol: közbeszerzések, támogatások, lobbi, kereskedelem, cégek.",
     "thinking": "Az adatok vizsgálata…",
-    "dismiss": "Csak a találatok",
     "chart_pending": "Diagram készül…",
     "figures_traced": "{checked} számból {traced} visszakereshető Dargle adataiban.",
     "figures_untraced": "Nem visszakereshető: {list}",

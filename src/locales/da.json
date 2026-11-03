@@ -2719,7 +2719,6 @@
     "lookup_hint": "Resultater for et navn. Vil du hellere have et svar?",
     "out_of_scope": "Dargle besvarer spørgsmål om offentlige data: udbud, tilskud, lobbyisme, handel, virksomheder.",
     "thinking": "Ser på data…",
-    "dismiss": "Vis kun resultater",
     "chart_pending": "Laver grafen…",
     "figures_traced": "{traced} af {checked} tal fundet i Dargles data.",
     "figures_untraced": "Ikke fundet: {list}",

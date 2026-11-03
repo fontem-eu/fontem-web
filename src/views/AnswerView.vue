@@ -143,7 +143,11 @@ function liveChart(data) {
 }
 
 const LIVE = {
-  status(data) { if (data.detail) live.value.progress = data.detail },
+  status(data) {
+    if (data.detail) live.value.progress = data.detail
+    // Words before a tool call are the model working, not the new version.
+    if (data.phase === 'tool_use') live.value.markdown = ''
+  },
   chunk(data) { live.value.markdown += data.text || '' },
   tool_result: liveChart,
   ask_verdicts(data) { live.value.verdicts = data.claims || [] },

@@ -155,10 +155,24 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="ask-refused"]').exists()).toBe(true)
   })
 
-  it('"just show results" hides the panel', async () => {
+  it('offers no way to hide the answer: the results sit below it', async () => {
     streamAsk.mockImplementation(scripted(ANSWERED))
     const w = await mountWith({ query: 'how many contracts?', autoStart: true })
-    await w.find('[data-testid="ask-dismiss"]').trigger('click')
-    expect(w.find('[data-testid="ask-answer"]').exists()).toBe(false)
+    expect(w.find('[data-testid="ask-dismiss"]').exists()).toBe(false)
+    expect(w.find('[data-testid="ask-answer"]').exists()).toBe(true)
+  })
+
+  it('shows only what follows the last tool call as the answer', async () => {
+    streamAsk.mockImplementation(scripted([
+      ['ask_route', { route: 'fact_check', answers: true }],
+      ['ask_started', {}],
+      ['chunk', { text: 'Let me check the data.' }],
+      ['status', { phase: 'tool_use', detail: 'Probing the data store' }],
+      ['chunk', { text: 'Not supported: 14-35%.' }],
+      ['ask_done', { answered: true }],
+    ]))
+    const w = await mountWith({ query: 'does the top 1% hold 90%?', autoStart: true })
+    expect(w.text()).toContain('Not supported: 14-35%.')
+    expect(w.text()).not.toContain('Let me check')
   })
 })

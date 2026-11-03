@@ -85,7 +85,12 @@ const HANDLERS = {
   },
   ask_answer(data) { kept.value = data },
   ask_started() { state.value = 'answering' },
-  status(data) { if (data.detail) progress.value = data.detail },
+  status(data) {
+    if (data.detail) progress.value = data.detail
+    // Words before a tool call are the model working, not the answer; the
+    // service keeps only what follows the last one.
+    if (data.phase === 'tool_use') answer.value = ''
+  },
   chunk(data) { answer.value += data.text || '' },
   tool_result: captureChart,
   ask_verdicts(data) { verdicts.value = data.claims || [] },
@@ -138,11 +143,6 @@ async function offer() {
     const decision = await routeQuery(props.query)
     if (decision?.answers) state.value = 'offer'
   } catch { state.value = 'hidden' }
-}
-
-function dismiss() {
-  controller?.abort()
-  state.value = 'hidden'
 }
 
 const working = computed(() => state.value === 'routing' || state.value === 'answering')
@@ -201,7 +201,6 @@ onBeforeUnmount(() => controller?.abort())
       <header class="ask-head">
         <span class="ask-title">{{ t('ask.title') }}</span>
         <span v-if="routeName === 'fact_check'" class="ask-kind">{{ t('ask.kind_fact_check') }}</span>
-        <button type="button" class="ask-link" data-testid="ask-dismiss" @click="dismiss">{{ t('ask.dismiss') }}</button>
       </header>
 
       <p v-if="working" class="ask-progress" data-testid="ask-progress">
@@ -251,7 +250,6 @@ onBeforeUnmount(() => controller?.abort())
 .ask-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
 .ask-title { font-weight: 700; }
 .ask-kind { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.7; }
-.ask-link { margin-left: auto; background: none; border: none; color: var(--text); opacity: 0.7; cursor: pointer; font-size: 0.85rem; text-decoration: underline; }
 .ask-progress { display: flex; align-items: center; gap: 0.5rem; opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
 .ask-spinner {
   width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--border);

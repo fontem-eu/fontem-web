@@ -2719,7 +2719,6 @@
     "lookup_hint": "Wyniki dla nazwy. Wolisz odpowiedź?",
     "out_of_scope": "Dargle odpowiada na pytania o dane publiczne: zamówienia, dotacje, lobbing, handel, firmy.",
     "thinking": "Analiza danych…",
-    "dismiss": "Pokaż tylko wyniki",
     "chart_pending": "Tworzenie wykresu…",
     "figures_traced": "{traced} z {checked} liczb potwierdzonych w danych Dargle.",
     "figures_untraced": "Niepotwierdzone: {list}",
