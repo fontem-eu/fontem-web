@@ -16,7 +16,12 @@ vi.mock('../../src/api/ask.js', () => ({
 }))
 const refreshMine = vi.fn()
 vi.mock('../../src/composables/useMyAnswers.js', () => ({
-  useMyAnswers: () => ({ refresh: (...a) => refreshMine(...a) }),
+  useMyAnswers: () => ({ refresh: (...a) => refreshMine(...a), upsert: vi.fn() }),
+}))
+const publishAnswer = vi.fn()
+vi.mock('../../src/api/answers.js', () => ({
+  publishAnswer: (...a) => publishAnswer(...a),
+  unpublishAnswer: vi.fn(),
 }))
 vi.mock('../../src/api/session.js', async () => {
   const { ref } = await import('vue')
@@ -28,6 +33,7 @@ vi.mock('../../src/widgets/PipelineEmbed.vue', () => ({
 
 import AskAnswer from '../../src/components/AskAnswer.vue'
 import { isAuthed as authed } from '../../src/api/session.js'
+import { forgetVisitorKey, hasVisitorKey } from '../../src/utils/visitorKey.js'
 
 const PLOT = {
   id: 'chart-1', name: 'Contracts by year',
@@ -41,7 +47,7 @@ function scripted(events) {
 }
 
 function answered(visibility = 'public') {
-  const kept = { answer_id: 'a1', path: '/answers/a1', visibility, anonymous: visibility !== 'private', revision: 0 }
+  const kept = { answer_id: 'a1', path: '/answers/a1', visibility, anonymous: !authed.value, revision: 0 }
   return [
     ['ask_route', { route: 'research', answers: true, ask_id: 'q1' }],
     ['ask_answer', kept],
@@ -69,6 +75,9 @@ describe('AskAnswer', () => {
     streamAsk.mockReset()
     routeQuery.mockReset()
     refreshMine.mockReset()
+    publishAnswer.mockReset().mockResolvedValue({ id: 'a1', visibility: 'public' })
+    askAllowance.mockReset().mockResolvedValue({ signed_in: false, window: 'day', limit: 3, remaining: 2 })
+    forgetVisitorKey()
     authed.value = false
   })
 
@@ -84,14 +93,50 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="ask-gaps"]').text()).toContain('plant progress')
   })
 
-  it("a visitor's answer is public at its own address, and sign-in is offered", async () => {
-    streamAsk.mockImplementation(scripted(ANSWERED))
+  it("a visitor's answer is private and theirs, and sign-in is offered", async () => {
+    streamAsk.mockImplementation(scripted(answered('private')))
     const w = await mountWith({ query: 'how many contracts?', autoStart: true })
     expect(w.find('[data-testid="ask-open-answer"]').attributes('href')).toBe('/answers/a1')
-    expect(w.find('[data-testid="ask-kept"]').text()).toContain('public')
-    expect(w.find('[data-testid="ask-sign-in"]').exists()).toBe(true)
-    expect(w.find('[data-testid="ask-allowance"]').text()).toContain('2')
-    expect(refreshMine).not.toHaveBeenCalled()
+    expect(w.find('[data-testid="answer-visibility"]').text()).toContain('Private')
+    expect(w.find('[data-testid="answer-note"]').text()).toContain("Dargle's administrators")
+    expect(w.find('[data-testid="answer-publish"]').exists()).toBe(true)
+    expect(w.find('[data-testid="ask-sign-in"]').text()).toContain('no limit')
+    expect(w.find('[data-testid="ask-allowance"]').text()).toBe('2 of 3 free questions left today')
+    expect(refreshMine).toHaveBeenCalled()
+  })
+
+  it('makes the answer theirs before asking, if they have no account', async () => {
+    streamAsk.mockImplementation(scripted(answered('private')))
+    await mountWith({ query: 'how many contracts?', autoStart: true })
+    expect(hasVisitorKey()).toBe(true)
+  })
+
+  it('it can be made public from right here', async () => {
+    streamAsk.mockImplementation(scripted(answered('private')))
+    const w = await mountWith({ query: 'how many contracts?', autoStart: true })
+    await w.find('[data-testid="answer-publish"]').trigger('click')
+    expect(w.find('[data-testid="answer-publish-dialog"]').text()).toContain('search engines')
+    await w.find('[data-testid="answer-publish-confirm"]').trigger('click')
+    await flushPromises()
+    expect(publishAnswer).toHaveBeenCalledWith('a1')
+    expect(w.find('[data-testid="answer-visibility"]').text()).toContain('Public')
+  })
+
+  it.each([
+    ['day', 'today'], ['week', 'this week'], ['month', 'this month'],
+  ])('says which window is the one that binds: %s', async (window, words) => {
+    askAllowance.mockResolvedValue({ signed_in: false, window, limit: 10, remaining: 1 })
+    streamAsk.mockImplementation(scripted(answered('private')))
+    const w = await mountWith({ query: 'how many contracts?', autoStart: true })
+    expect(w.find('[data-testid="ask-allowance"]').text()).toBe(`1 of 10 free questions left ${words}`)
+  })
+
+  it('a spent allowance says when it comes back', async () => {
+    streamAsk.mockRejectedValue(Object.assign(new Error('spent'), {
+      status: 429, detail: { reason: 'ask_allowance', window: 'week', reset_at: 1893499200 } }))
+    const w = await mountWith({ query: 'how many?', autoStart: true })
+    expect(w.find('[data-testid="ask-refused"]').text()).toContain('You can ask again on')
+    expect(w.find('[data-testid="ask-refused"]').text()).toContain('January')
   })
 
   it("a signed-in reader's answer is kept privately and joins their list", async () => {
@@ -99,7 +144,8 @@ describe('AskAnswer', () => {
     streamAsk.mockImplementation(scripted(answered('private')))
     const w = await mountWith({ query: 'how many contracts?', autoStart: true })
     expect(w.find('[data-testid="ask-open-answer"]').attributes('href')).toBe('/answers/a1')
-    expect(w.find('[data-testid="ask-kept"]').text()).toContain('only to you')
+    expect(w.find('[data-testid="answer-note"]').text()).toBe('Only you can see this answer.')
+    expect(hasVisitorKey()).toBe(false)
     expect(w.find('[data-testid="ask-sign-in"]').exists()).toBe(false)
     expect(refreshMine).toHaveBeenCalled()
   })

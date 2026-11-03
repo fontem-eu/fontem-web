@@ -4,10 +4,10 @@
  * the browser extension and the phone's share sheet.
  *
  * The text leaves the address bar at once, so it is not in the history or a
- * copied link, and nothing is sent until the reader asks. Signed in, the
- * extension's "Is this correct?" asks straight away: it was one click on one
- * thing, and the answer is private. A visitor always sees first that the answer
- * will be public, with the source it would show, and chooses.
+ * copied link, and nothing is sent until the reader asks. The extension's "Is this
+ * correct?" asks straight away, for anyone: it was one click on one thing, and the
+ * answer is private. A visitor is told what that means and that signing in lifts
+ * the limit.
  */
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -75,7 +75,7 @@ onMounted(() => {
     globalThis.history?.replaceState(globalThis.history.state, '', '/ask')
   }
   if (globalThis.document) document.title = `${t('ask_page.title')} | Dargle`
-  if (incoming.auto && isAuthed.value) submit()
+  if (incoming.auto) submit()
 })
 </script>
 
@@ -111,22 +111,15 @@ onMounted(() => {
         >
       </label>
 
-      <template v-if="isAuthed">
+      <p v-if="!isAuthed" class="ask-note" data-testid="ask-visitor-notice">{{ t('ask_page.visitor_notice') }}</p>
+      <div class="ask-choices">
         <button type="submit" class="ask-btn ask-btn--primary" :disabled="!canAsk" data-testid="ask-submit">
           {{ t('ask_page.submit') }}
         </button>
-      </template>
-      <template v-else>
-        <p class="ask-note" data-testid="ask-public-notice">{{ t('ask_page.public_notice') }}</p>
-        <div class="ask-choices">
-          <button type="button" class="ask-btn ask-btn--primary" data-testid="ask-sign-in-first" @click="signInFirst">
-            {{ t('ask_page.sign_in_first') }}
-          </button>
-          <button type="submit" class="ask-btn" :disabled="!canAsk" data-testid="ask-publicly">
-            {{ t('ask_page.ask_publicly') }}
-          </button>
-        </div>
-      </template>
+        <button v-if="!isAuthed" type="button" class="ask-btn" data-testid="ask-sign-in-first" @click="signInFirst">
+          {{ t('ask_page.sign_in_first') }}
+        </button>
+      </div>
     </form>
 
     <template v-else>

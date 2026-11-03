@@ -4,7 +4,7 @@
  * icon+label (state persisted). Mobile: off-canvas drawer over a scrim,
  * opened by the header hamburger. Account/settings sits at the bottom.
  */
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { isAuthed, currentUser } from '../api/session.js'
@@ -15,12 +15,17 @@ import RailIcon from './RailIcon.vue'
 import StudioNav from './StudioNav.vue'
 import AnswersNav from './AnswersNav.vue'
 import { useSidebar } from '../composables/useSidebar.js'
+import { useMyAnswers } from '../composables/useMyAnswers.js'
 
 const route = useRoute()
 const { t } = useI18n()
 const { collapsed, mobileOpen, toggleCollapsed, closeMobile } = useSidebar()
 
 const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)
+// A visitor who has asked has answers of their own to get back to.
+const myAnswers = useMyAnswers()
+onMounted(() => myAnswers.ensureLoaded())
+const showAnswersNav = computed(() => authed.value || myAnswers.items.value.length > 0)
 const user = computed(() => currentUser.value)
 
 // Sections: what you read and look at (Feed, Petitions, Atlas,
@@ -117,7 +122,7 @@ function isActive(path) {
           <div v-if="item.key === 'studio'" class="rail-studio">
             <StudioNav :limit="STUDIO_RAIL_LIMIT" @navigate="closeMobile" />
           </div>
-          <div v-if="item.key === 'answers' && authed" class="rail-studio">
+          <div v-if="item.key === 'answers' && showAnswersNav" class="rail-studio">
             <AnswersNav :limit="ANSWERS_RAIL_LIMIT" @navigate="closeMobile" />
           </div>
         </template>

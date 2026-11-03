@@ -2724,10 +2724,9 @@
     "figures_untraced": "Ei leitud: {list}",
     "missing_data": "Andmed, mida Darglel veel pole",
     "error": "Vastust ei õnnestunud lõpetada. Proovi uuesti.",
-    "allowance_spent": "Oled tänased tasuta vastused ära kasutanud.",
+    "allowance_spent": "Olete oma tasuta küsimused praeguseks ära kasutanud. Saate uuesti küsida {date}.",
     "sign_in": "Logi sisse, et edasi küsida",
-    "sign_in_for_more": "Logi sisse, et hoida oma vastused privaatsena ja küsida uusi versioone",
-    "allowance_left": "Täna on jäänud {remaining} tasuta vastust {limit}-st",
+    "sign_in_for_more": "Logige sisse, et piirangut poleks",
     "verdict": {
       "supported": "Kinnitatud",
       "partly_supported": "Osaliselt kinnitatud",
@@ -2735,7 +2734,10 @@
       "not_supported": "Ei ole kinnitatud",
       "cant_check": "Veel ei saa kontrollida",
       "not_a_claim": "Pole faktiväide"
-    }
+    },
+    "allowance_left_day": "Täna on jäänud {remaining} tasuta küsimust {limit}-st",
+    "allowance_left_week": "Sel nädalal on jäänud {remaining} tasuta küsimust {limit}-st",
+    "allowance_left_month": "Sel kuul on jäänud {remaining} tasuta küsimust {limit}-st"
   },
   "answers": {
     "yours": "Sinu vastused",
@@ -2746,7 +2748,7 @@
     "none_public": "Avalikke vastuseid veel pole.",
     "none_held": "Midagi ei oota ülevaatust.",
     "index_title": "Vastused",
-    "index_lede": "Küsimused, millele Dargle assistent on vastanud Dargle andmete põhjal. Ilma kontota esitatud küsimuste vastused on avalikud ega kuulu kellelegi.",
+    "index_lede": "Küsimused, millele Dargle'i assistent on Dargle'i andmete põhjal vastanud. Iga vastus jääb privaatseks, kuni küsija selle avalikuks teeb.",
     "load_more": "Näita rohkem",
     "loading": "Laadimine…",
     "not_found": "Seda vastust pole olemas või sa ei saa seda näha.",
@@ -2764,8 +2766,8 @@
       "removed": "Eemaldatud"
     },
     "private_note": "Seda vastust näed ainult sina.",
-    "anonymous_note": "Esitatud ilma kontota: see vastus on avalik ega kuulu kellelegi. Muuta saavad seda ainult administraatorid.",
-    "pending_note": "See küsimus ootab, et inimene selle üle vaataks. Seni pole vastust kuskil loetletud, kuid igaüks, kellel on selle link, saab seda siiski lugeda.",
+    "anonymous_note": "Küsitud ilma kontota.",
+    "pending_note": "Inimene kontrollib seda küsimust enne selle avalikuks tegemist. Seni näete seda ainult teie ja administraatorid.",
     "removed_note": "Administraator eemaldas selle vastuse avalikust vaatest.",
     "cite": "Link sellele versioonile",
     "copy": "Kopeeri",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Näiteks: lisa 2023. aasta arvud ja võrdle neid 2022. aastaga.",
     "revise_button": "Kirjuta uus versioon",
     "revising": "Kirjutan uut versiooni…",
-    "publish": "Avalda",
-    "publish_hint": "Kõik saavad seda lugeda ja otsingumootorid võivad seda näidata. Küsimust kontrollitakse enne.",
     "unpublish": "Muuda privaatseks",
     "remove": "Eemalda avalikust vaatest",
     "remove_reason": "Põhjus (arhiivi jaoks)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle ei saa seda praegu kontrollida. Proovi mõne minuti pärast uuesti.",
     "action_failed": "See ei õnnestunud. Proovi uuesti.",
     "open": "Ava vastus",
-    "kept_private": "Salvestatud sinu vastuste hulka, nähtav ainult sulle. Saad selle avaldada vastuse lehelt.",
-    "kept_public": "See vastus on avalik: igaüks, kellel on selle link, saab seda lugeda.",
-    "kept_pending": "Salvestatud, kuid ootab enne loetlemist ülevaatust.",
-    "declined": "Dargle ei vasta sellele avalikult. {reason}",
-    "declined_unavailable": "Dargle ei saa praegu küsimusi kontrollida. Proovi mõne minuti pärast uuesti või logi sisse, et saada privaatne vastus."
+    "declined": "Dargle ei vasta sellele. {reason}",
+    "anonymous_tab": "Küsitud ilma kontota",
+    "none_anonymous": "Keegi pole veel ilma kontota küsinud.",
+    "private_note_visitor": "Seda näete ainult teie selles brauseris ja Dargle'i administraatorid. Logige sisse, et see oma kontole salvestada, nähtav ainult teile.",
+    "public_note": "Seda vastust saab lugeda igaüks ja see on loetletud jaotises „Avalikud vastused“.",
+    "make_public": "Tee avalikuks",
+    "make_public_title": "Kas teha see vastus avalikuks?",
+    "make_public_explain": "Seda küsimust ja selle vastust saab lugeda igaüks, see loetletakse jaotises „Avalikud vastused“ ja otsingumootorid võivad selle leida. Esmalt kontrollitakse küsimust. Saate selle igal ajal uuesti privaatseks teha.",
+    "make_public_confirm": "Jah, tee avalikuks",
+    "not_now": "Mitte praegu",
+    "copy_link": "Kopeeri link"
   },
   "ask_page": {
     "title": "Küsi Darglelt",
@@ -2805,8 +2811,7 @@
     "remove_source": "Eemalda",
     "trimmed": "Kasutatakse ainult esimest {n} märki.",
     "submit": "Küsi",
-    "public_notice": "Sa pole sisse logitud, seega on see küsimus ja selle vastus avalikud, lehel, mida kõik saavad lugeda, koos lehega, kust küsimus pärineb.",
     "sign_in_first": "Logi kõigepealt sisse",
-    "ask_publicly": "Küsi avalikult"
+    "visitor_notice": "Te pole sisse logitud. Teie küsimus jääb privaatseks sellele brauserile ja Dargle'i administraatoritele ning teil on mõned tasuta küsimused. Logige sisse, et küsida piiranguteta ja hoida vastused enda teada."
   }
 }

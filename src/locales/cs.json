@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nedohledáno: {list}",
     "missing_data": "Data, která Dargle zatím nemá",
     "error": "Odpověď se nepodařilo dokončit. Zkuste to znovu.",
-    "allowance_spent": "Dnešní bezplatné odpovědi jste vyčerpali.",
+    "allowance_spent": "Prozatím jste využili své bezplatné otázky. Znovu se můžete zeptat {date}.",
     "sign_in": "Přihlaste se a ptejte se dál",
-    "sign_in_for_more": "Přihlaste se, aby vaše odpovědi zůstaly soukromé a mohli jste žádat o nové verze",
-    "allowance_left": "Zbývá {remaining} z {limit} bezplatných odpovědí dnes",
+    "sign_in_for_more": "Přihlaste se a ptejte se bez omezení",
     "verdict": {
       "supported": "Potvrzeno",
       "partly_supported": "Částečně potvrzeno",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nepotvrzeno",
       "cant_check": "Zatím nelze ověřit",
       "not_a_claim": "Nejde o faktické tvrzení"
-    }
+    },
+    "allowance_left_day": "Dnes zbývá {remaining} z {limit} bezplatných otázek",
+    "allowance_left_week": "Tento týden zbývá {remaining} z {limit} bezplatných otázek",
+    "allowance_left_month": "Tento měsíc zbývá {remaining} z {limit} bezplatných otázek"
   },
   "answers": {
     "yours": "Vaše odpovědi",
@@ -2746,7 +2748,7 @@
     "none_public": "Zatím žádné veřejné odpovědi.",
     "none_held": "Nic nečeká na kontrolu.",
     "index_title": "Odpovědi",
-    "index_lede": "Otázky, na které odpověděl asistent Dargle z dat Dargle. Odpovědi na otázky položené bez účtu jsou veřejné a nepatří nikomu.",
+    "index_lede": "Otázky zodpovězené asistentem Dargle z dat Dargle. Každá odpověď zůstává soukromá, dokud ji tazatel nezveřejní.",
     "load_more": "Zobrazit další",
     "loading": "Načítání…",
     "not_found": "Tato odpověď neexistuje, nebo ji nemůžete zobrazit.",
@@ -2764,8 +2766,8 @@
       "removed": "Odstraněná"
     },
     "private_note": "Tuto odpověď vidíte jen vy.",
-    "anonymous_note": "Položeno bez účtu: tato odpověď je veřejná a nepatří nikomu. Změnit ji mohou jen administrátoři.",
-    "pending_note": "Tato otázka čeká, až ji zkontroluje člověk. Do té doby není odpověď nikde uvedena; kdokoli s odkazem si ji ale může přečíst.",
+    "anonymous_note": "Položeno bez účtu.",
+    "pending_note": "Než se tato otázka zveřejní, kontroluje ji člověk. Do té doby ji vidíte jen vy a správci.",
     "removed_note": "Administrátor tuto odpověď stáhl z veřejného zobrazení.",
     "cite": "Odkaz na tuto verzi",
     "copy": "Kopírovat",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Například: doplňte údaje za rok 2023 a porovnejte je s rokem 2022.",
     "revise_button": "Napsat novou verzi",
     "revising": "Píšu novou verzi…",
-    "publish": "Zveřejnit",
-    "publish_hint": "Bude ji moci číst kdokoli a vyhledávače ji mohou zařadit do výsledků. Otázka se nejdřív zkontroluje.",
     "unpublish": "Nastavit jako soukromou",
     "remove": "Stáhnout z veřejného zobrazení",
     "remove_reason": "Důvod (pro záznam)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle to teď nemůže zkontrolovat. Zkuste to znovu za pár minut.",
     "action_failed": "To se nepovedlo. Zkuste to znovu.",
     "open": "Otevřít odpověď",
-    "kept_private": "Uloženo mezi vaše odpovědi, vidíte ji jen vy. Zveřejnit ji můžete na její stránce.",
-    "kept_public": "Tato odpověď je veřejná: přečíst si ji může kdokoli s odkazem.",
-    "kept_pending": "Uloženo, ale před zařazením do přehledů čeká na kontrolu.",
-    "declined": "Dargle na tuto otázku veřejně neodpoví. {reason}",
-    "declined_unavailable": "Dargle teď nemůže kontrolovat otázky. Zkuste to znovu za pár minut, nebo se přihlaste a získejte soukromou odpověď."
+    "declined": "Dargle na toto neodpoví. {reason}",
+    "anonymous_tab": "Položeno bez účtu",
+    "none_anonymous": "Zatím se nikdo bez účtu na nic nezeptal.",
+    "private_note_visitor": "Vidíte to jen vy v tomto prohlížeči a správci Dargle. Přihlaste se, abyste si to uložili do účtu, viditelné jen pro vás.",
+    "public_note": "Tuto odpověď si může přečíst kdokoli a je uvedena v části „Veřejné odpovědi“.",
+    "make_public": "Zveřejnit",
+    "make_public_title": "Zveřejnit tuto odpověď?",
+    "make_public_explain": "Tuto otázku a její odpověď si bude moci přečíst kdokoli, bude uvedena v části „Veřejné odpovědi“ a najdou ji vyhledávače. Otázka se nejprve zkontroluje. Kdykoli ji můžete znovu nastavit jako soukromou.",
+    "make_public_confirm": "Ano, zveřejnit",
+    "not_now": "Teď ne",
+    "copy_link": "Kopírovat odkaz"
   },
   "ask_page": {
     "title": "Zeptat se Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Odstranit",
     "trimmed": "Použije se jen prvních {n} znaků.",
     "submit": "Zeptat se",
-    "public_notice": "Nejste přihlášeni, takže tato otázka a odpověď na ni budou veřejné, na stránce, kterou si může přečíst kdokoli, spolu se stránkou, ze které pochází.",
     "sign_in_first": "Nejdřív se přihlaste",
-    "ask_publicly": "Zeptat se veřejně"
+    "visitor_notice": "Nejste přihlášeni. Vaše otázka zůstává soukromá pro tento prohlížeč a správce Dargle a máte několik bezplatných otázek. Přihlaste se, abyste se mohli ptát bez omezení a odpovědi si nechat pro sebe."
   }
 }

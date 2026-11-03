@@ -32,6 +32,14 @@ export function listHeldAnswers({ limit = 50 } = {}) {
   return request('GET', `/answers/held${query({ limit })}`)
 }
 
+/** What visitors have asked (administrators). */
+export function listAnonymousAnswers({ limit = 50, before } = {}) {
+  return request('GET', `/answers/anonymous${query({ limit, before })}`)
+}
+
+/** A visitor signed in: what this browser asked becomes the account's. */
+export const claimVisitorAnswers = () => request('POST', '/answers/claim')
+
 export const publishAnswer = (id) => request('POST', `/answers/${enc(id)}/publish`)
 export const unpublishAnswer = (id) => request('POST', `/answers/${enc(id)}/unpublish`)
 export const removeAnswer = (id, reason = '') => request('POST', `/answers/${enc(id)}/remove`, { reason })

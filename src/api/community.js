@@ -17,6 +17,7 @@ import { capiBase } from './_origin.js'
 import { fetchRetrying } from './_retry.js'
 import { getAccessToken, refresh, whenSessionReady } from './session.js'
 import { clientId } from './clientId.js'
+import { visitorKey } from '../utils/visitorKey.js'
 
 
 function authHeaders() {
@@ -31,12 +32,20 @@ function tabHeader() {
   return globalThis.window === undefined ? {} : { 'X-Client-Id': clientId() }
 }
 
+// A visitor's key (../utils/visitorKey.js), to the two API areas that read it:
+// it is nobody else's business.
+function visitorHeader(path) {
+  if (!/^\/(ask|answers)(\/|$|\?)/.test(path || '')) return {}
+  const key = visitorKey()
+  return key ? { 'X-Visitor-Key': key } : {}
+}
+
 // Build fetch() init for a request. FormData (file uploads) must not be
 // JSON-stringified, and the browser has to set its own multipart
 // Content-Type (with the boundary), so we only set JSON otherwise.
-function buildRequestInit(method, body) {
+function buildRequestInit(method, body, path) {
   const isForm = typeof FormData !== 'undefined' && body instanceof FormData
-  const headers = { ...authHeaders(), ...tabHeader() }
+  const headers = { ...authHeaders(), ...tabHeader(), ...visitorHeader(path) }
   if (!isForm) headers['Content-Type'] = 'application/json'
   const opts = { method, headers, credentials: 'include' }
   if (body !== undefined) opts.body = isForm ? body : JSON.stringify(body)
@@ -49,7 +58,7 @@ export async function request(method, path, body, { retries = 0, refreshed = fal
   // of the cookie→token refresh and go out anonymous, which 404s any
   // private resource. No-op once settled (and on SSR).
   await whenSessionReady()
-  const { opts, sentAuth } = buildRequestInit(method, body)
+  const { opts, sentAuth } = buildRequestInit(method, body, path)
   // GETs ride the 429-retry wrapper; it passes writes through untouched.
   const res = await fetchRetrying(`${capiBase()}${withLang(path)}`, opts)
 
@@ -830,7 +839,7 @@ export function unwatch(watchId) {
  */
 export async function streamRequest(path, body, { refreshed = false, signal } = {}) {
   await whenSessionReady()
-  const { opts, sentAuth } = buildRequestInit('POST', body)
+  const { opts, sentAuth } = buildRequestInit('POST', body, path)
   if (signal) opts.signal = signal
   const res = await fetch(`/capi${withLang(path)}`, opts)
   if (res.status === 401 && sentAuth && !refreshed) {

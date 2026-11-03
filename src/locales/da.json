@@ -2724,10 +2724,9 @@
     "figures_untraced": "Ikke fundet: {list}",
     "missing_data": "Data, Dargle ikke har endnu",
     "error": "Svaret kunne ikke gøres færdigt. Prøv igen.",
-    "allowance_spent": "Du har brugt dagens gratis svar.",
+    "allowance_spent": "Du har brugt dine gratis spørgsmål for nu. Du kan spørge igen den {date}.",
     "sign_in": "Log ind for at spørge videre",
-    "sign_in_for_more": "Log ind for at holde dine svar private og bede om nye versioner",
-    "allowance_left": "{remaining} af {limit} gratis svar tilbage i dag",
+    "sign_in_for_more": "Log ind for ingen grænse",
     "verdict": {
       "supported": "Bekræftet",
       "partly_supported": "Delvist bekræftet",
@@ -2735,7 +2734,10 @@
       "not_supported": "Ikke bekræftet",
       "cant_check": "Kan endnu ikke tjekkes",
       "not_a_claim": "Ikke en faktuel påstand"
-    }
+    },
+    "allowance_left_day": "{remaining} af {limit} gratis spørgsmål tilbage i dag",
+    "allowance_left_week": "{remaining} af {limit} gratis spørgsmål tilbage i denne uge",
+    "allowance_left_month": "{remaining} af {limit} gratis spørgsmål tilbage i denne måned"
   },
   "answers": {
     "yours": "Dine svar",
@@ -2746,7 +2748,7 @@
     "none_public": "Ingen offentlige svar endnu.",
     "none_held": "Intet venter på gennemsyn.",
     "index_title": "Svar",
-    "index_lede": "Spørgsmål besvaret af Dargle-assistenten ud fra Dargles data. Svar på spørgsmål, der er stillet uden en konto, er offentlige og tilhører ingen.",
+    "index_lede": "Spørgsmål besvaret af Dargle-assistenten ud fra Dargles data. Hvert svar forbliver privat, indtil den, der spurgte, gør det offentligt.",
     "load_more": "Vis flere",
     "loading": "Indlæser…",
     "not_found": "Dette svar findes ikke, eller du kan ikke se det.",
@@ -2764,8 +2766,8 @@
       "removed": "Fjernet"
     },
     "private_note": "Kun du kan se dette svar.",
-    "anonymous_note": "Stillet uden en konto: dette svar er offentligt og tilhører ingen. Kun administratorer kan ændre det.",
-    "pending_note": "Dette spørgsmål venter på, at et menneske tjekker det. Indtil da er svaret ikke opført nogen steder; alle med linket kan dog stadig læse det.",
+    "anonymous_note": "Stillet uden konto.",
+    "pending_note": "En person tjekker dette spørgsmål, før det bliver offentligt. Indtil da kan kun du og administratorerne se det.",
     "removed_note": "En administrator har fjernet dette svar fra offentlig visning.",
     "cite": "Link til denne version",
     "copy": "Kopiér",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "For eksempel: tilføj tallene for 2023, og sammenlign dem med 2022.",
     "revise_button": "Skriv en ny version",
     "revising": "Skriver en ny version…",
-    "publish": "Offentliggør",
-    "publish_hint": "Alle vil kunne læse det, og søgemaskiner kan vise det. Spørgsmålet bliver tjekket først.",
     "unpublish": "Gør privat",
     "remove": "Fjern fra offentlig visning",
     "remove_reason": "Begrundelse (til loggen)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle kan ikke tjekke dette lige nu. Prøv igen om et par minutter.",
     "action_failed": "Det lykkedes ikke. Prøv igen.",
     "open": "Åbn svaret",
-    "kept_private": "Gemt i dine svar, kun synligt for dig. Du kan offentliggøre det fra dets side.",
-    "kept_public": "Dette svar er offentligt: alle med linket kan læse det.",
-    "kept_pending": "Gemt, men tilbageholdt til gennemsyn, før det bliver vist i oversigter.",
-    "declined": "Dargle vil ikke besvare dette offentligt. {reason}",
-    "declined_unavailable": "Dargle kan ikke tjekke spørgsmål lige nu. Prøv igen om et par minutter, eller log ind for at få et privat svar."
+    "declined": "Dargle vil ikke besvare dette. {reason}",
+    "anonymous_tab": "Stillet uden konto",
+    "none_anonymous": "Ingen har endnu spurgt uden konto.",
+    "private_note_visitor": "Kun du, i denne browser, og Dargles administratorer kan se dette. Log ind for at gemme det på din konto, kun synligt for dig.",
+    "public_note": "Alle kan læse dette svar, og det står under “Offentlige svar”.",
+    "make_public": "Gør offentlig",
+    "make_public_title": "Gør dette svar offentligt?",
+    "make_public_explain": "Alle vil kunne læse dette spørgsmål og svaret, det vil stå under “Offentlige svar”, og søgemaskiner kan finde det. Spørgsmålet tjekkes først. Du kan gøre det privat igen når som helst.",
+    "make_public_confirm": "Ja, gør det offentligt",
+    "not_now": "Ikke nu",
+    "copy_link": "Kopiér link"
   },
   "ask_page": {
     "title": "Spørg Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Fjern",
     "trimmed": "Kun de første {n} tegn bruges.",
     "submit": "Spørg",
-    "public_notice": "Du er ikke logget ind, så dette spørgsmål og svaret på det bliver offentlige, på en side alle kan læse, sammen med den side, det kom fra.",
     "sign_in_first": "Log ind først",
-    "ask_publicly": "Spørg offentligt"
+    "visitor_notice": "Du er ikke logget ind. Dit spørgsmål forbliver privat for denne browser og Dargles administratorer, og du har et par gratis spørgsmål. Log ind for at spørge uden grænse og holde dine svar for dig selv."
   }
 }

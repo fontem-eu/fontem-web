@@ -1,19 +1,32 @@
 /**
- * The signed-in user's answers, newest first: one list shared by the rail
- * (AnswersNav), the answers page and the search panel, which refreshes it
- * when a new answer is kept. Module-level state, like useSidebar.
+ * Your answers, newest first: a signed-in user's, or those of this browser's
+ * visitor key. One list shared by the rail (AnswersNav), the answers page and the
+ * search panel, which refreshes it when a new answer is kept. Module-level state,
+ * like useSidebar.
+ *
+ * Signing in claims what the browser asked for the account, so nothing is left
+ * behind by making one.
  */
 import { ref, watch } from 'vue'
 import { isAuthed } from '../api/session.js'
-import { listMyAnswers } from '../api/answers.js'
+import { claimVisitorAnswers, listMyAnswers } from '../api/answers.js'
+import { forgetVisitorKey, hasVisitorKey } from '../utils/visitorKey.js'
 
 const items = ref([])
 const loaded = ref(false)
 const loading = ref(false)
 let pending = null
 
+let claiming = null
+
+function claimIfSignedIn() {
+  if (!isAuthed.value || !hasVisitorKey()) return Promise.resolve()
+  claiming ||= claimVisitorAnswers().then(forgetVisitorKey).finally(() => { claiming = null })
+  return claiming
+}
+
 async function refresh() {
-  if (!isAuthed.value) {
+  if (!isAuthed.value && !hasVisitorKey()) {
     items.value = []
     loaded.value = false
     return
@@ -21,6 +34,7 @@ async function refresh() {
   loading.value = true
   pending = (async () => {
     try {
+      await claimIfSignedIn()
       const res = await listMyAnswers({ limit: 50 })
       items.value = Array.isArray(res?.items) ? res.items : []
       loaded.value = true
@@ -54,6 +68,7 @@ watch(isAuthed, (now, before) => {
   if (now === before) return
   items.value = []
   loaded.value = false
+  if (now) refresh()
 })
 
 export function useMyAnswers() {

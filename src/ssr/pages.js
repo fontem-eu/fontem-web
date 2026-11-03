@@ -964,7 +964,7 @@ export function answerPage(a) {
     + el('strong', esc(c.claim)) + ` — ${esc(c.summary)}`)
   const gaps = (rev.gaps || []).map((g) => esc(g.missing) + (g.dataset ? ` (${esc(g.dataset)})` : ''))
   const by = a.anonymous
-    ? 'Asked without an account: public, and owned by no one.'
+    ? 'Asked without an account, and published by the person who asked.'
     : 'Published by the person who asked.'
   return page({
     title: `${a.question} — Dargle`,

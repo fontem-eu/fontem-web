@@ -2724,10 +2724,9 @@
     "figures_untraced": "Não confirmados: {list}",
     "missing_data": "Dados que o Dargle ainda não tem",
     "error": "Não foi possível concluir a resposta. Tente novamente.",
-    "allowance_spent": "Já usou as respostas gratuitas de hoje.",
+    "allowance_spent": "Usou as suas perguntas gratuitas por agora. Pode voltar a perguntar a {date}.",
     "sign_in": "Inicie sessão para continuar a perguntar",
-    "sign_in_for_more": "Inicie sessão para manter as suas respostas privadas e pedir novas versões",
-    "allowance_left": "Restam {remaining} de {limit} respostas gratuitas hoje",
+    "sign_in_for_more": "Inicie sessão para não ter limite",
     "verdict": {
       "supported": "Confirmado",
       "partly_supported": "Parcialmente confirmado",
@@ -2735,7 +2734,10 @@
       "not_supported": "Não confirmado",
       "cant_check": "Ainda não verificável",
       "not_a_claim": "Não é uma afirmação factual"
-    }
+    },
+    "allowance_left_day": "Restam {remaining} de {limit} perguntas gratuitas hoje",
+    "allowance_left_week": "Restam {remaining} de {limit} perguntas gratuitas esta semana",
+    "allowance_left_month": "Restam {remaining} de {limit} perguntas gratuitas este mês"
   },
   "answers": {
     "yours": "As suas respostas",
@@ -2746,7 +2748,7 @@
     "none_public": "Ainda não há respostas públicas.",
     "none_held": "Nada aguarda revisão.",
     "index_title": "Respostas",
-    "index_lede": "Perguntas respondidas pelo assistente do Dargle com os dados do Dargle. As respostas a perguntas feitas sem conta são públicas e não pertencem a ninguém.",
+    "index_lede": "Perguntas respondidas pelo assistente do Dargle a partir dos dados do Dargle. Cada resposta fica privada até quem perguntou a tornar pública.",
     "load_more": "Mostrar mais",
     "loading": "A carregar…",
     "not_found": "Esta resposta não existe ou não a pode ver.",
@@ -2764,8 +2766,8 @@
       "removed": "Removida"
     },
     "private_note": "Esta resposta só é visível para si.",
-    "anonymous_note": "Feita sem conta: esta resposta é pública e não pertence a ninguém. Só os administradores a podem alterar.",
-    "pending_note": "Esta pergunta aguarda a verificação de uma pessoa. Até lá, a resposta não aparece em nenhuma lista; ainda assim, quem tiver a ligação pode lê-la.",
+    "anonymous_note": "Feita sem conta.",
+    "pending_note": "Uma pessoa está a verificar esta pergunta antes de se tornar pública. Até lá, só pode ser vista por si e pelos administradores.",
     "removed_note": "Um administrador removeu esta resposta da vista pública.",
     "cite": "Ligação para esta versão",
     "copy": "Copiar",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Por exemplo: acrescente os valores de 2023 e compare-os com os de 2022.",
     "revise_button": "Escrever uma nova versão",
     "revising": "A escrever uma nova versão…",
-    "publish": "Publicar",
-    "publish_hint": "Qualquer pessoa a poderá ler, e os motores de pesquisa podem indexá-la. A pergunta é verificada primeiro.",
     "unpublish": "Tornar privada",
     "remove": "Remover da vista pública",
     "remove_reason": "Motivo, para registo",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "O Dargle não consegue verificar isto agora. Tente novamente dentro de alguns minutos.",
     "action_failed": "Não funcionou. Tente novamente.",
     "open": "Abrir a resposta",
-    "kept_private": "Guardada nas suas respostas, visível apenas para si. Pode publicá-la a partir da página dela.",
-    "kept_public": "Esta resposta é pública: qualquer pessoa com a ligação pode lê-la.",
-    "kept_pending": "Guardada, mas retida para revisão antes de ser listada.",
-    "declined": "O Dargle não vai responder a isto publicamente. {reason}",
-    "declined_unavailable": "O Dargle não consegue verificar perguntas agora. Tente novamente dentro de alguns minutos ou inicie sessão para obter uma resposta privada."
+    "declined": "O Dargle não responde a isto. {reason}",
+    "anonymous_tab": "Feitas sem conta",
+    "none_anonymous": "Ainda ninguém perguntou sem conta.",
+    "private_note_visitor": "Só pode ser vista por si, neste navegador, e pelos administradores do Dargle. Inicie sessão para a guardar na sua conta, visível apenas para si.",
+    "public_note": "Qualquer pessoa pode ler esta resposta, e está listada em «Respostas públicas».",
+    "make_public": "Tornar pública",
+    "make_public_title": "Tornar esta resposta pública?",
+    "make_public_explain": "Qualquer pessoa poderá ler esta pergunta e a resposta, ficará listada em «Respostas públicas» e os motores de pesquisa poderão encontrá-la. A pergunta é verificada primeiro. Pode torná-la privada outra vez a qualquer momento.",
+    "make_public_confirm": "Sim, tornar pública",
+    "not_now": "Agora não",
+    "copy_link": "Copiar ligação"
   },
   "ask_page": {
     "title": "Perguntar ao Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Remover",
     "trimmed": "Só são usados os primeiros {n} caracteres.",
     "submit": "Perguntar",
-    "public_notice": "Não tem sessão iniciada, por isso esta pergunta e a respetiva resposta serão públicas, numa página que qualquer pessoa pode ler, juntamente com a página de onde veio.",
     "sign_in_first": "Inicie sessão primeiro",
-    "ask_publicly": "Perguntar publicamente"
+    "visitor_notice": "Não tem sessão iniciada. A sua pergunta fica privada para este navegador e para os administradores do Dargle, e tem algumas perguntas gratuitas. Inicie sessão para perguntar sem limite e guardar as respostas só para si."
   }
 }

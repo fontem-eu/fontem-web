@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nav atrasti: {list}",
     "missing_data": "Dati, kuru Dargle vēl nav",
     "error": "Atbildi neizdevās pabeigt. Mēģiniet vēlreiz.",
-    "allowance_spent": "Jūs esat izmantojis šodienas bezmaksas atbildes.",
+    "allowance_spent": "Pagaidām esat izmantojis bezmaksas jautājumus. Varēsiet jautāt vēlreiz {date}.",
     "sign_in": "Piesakieties, lai jautātu tālāk",
-    "sign_in_for_more": "Piesakieties, lai jūsu atbildes paliktu privātas un jūs varētu pieprasīt jaunas versijas",
-    "allowance_left": "Šodien atlikušas {remaining} no {limit} bezmaksas atbildēm",
+    "sign_in_for_more": "Piesakieties, lai nebūtu ierobežojumu",
     "verdict": {
       "supported": "Apstiprināts",
       "partly_supported": "Daļēji apstiprināts",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nav apstiprināts",
       "cant_check": "Vēl nevar pārbaudīt",
       "not_a_claim": "Nav faktu apgalvojums"
-    }
+    },
+    "allowance_left_day": "Šodien atlikuši {remaining} no {limit} bezmaksas jautājumiem",
+    "allowance_left_week": "Šonedēļ atlikuši {remaining} no {limit} bezmaksas jautājumiem",
+    "allowance_left_month": "Šomēnes atlikuši {remaining} no {limit} bezmaksas jautājumiem"
   },
   "answers": {
     "yours": "Jūsu atbildes",
@@ -2746,7 +2748,7 @@
     "none_public": "Publisku atbilžu vēl nav.",
     "none_held": "Nekas negaida pārskatīšanu.",
     "index_title": "Atbildes",
-    "index_lede": "Jautājumi, uz kuriem Dargle asistents ir atbildējis, izmantojot Dargle datus. Atbildes uz jautājumiem, kas uzdoti bez konta, ir publiskas un nevienam nepieder.",
+    "index_lede": "Jautājumi, uz kuriem Dargle asistents atbildējis, izmantojot Dargle datus. Katra atbilde paliek privāta, līdz jautātājs to padara publisku.",
     "load_more": "Rādīt vairāk",
     "loading": "Ielādē…",
     "not_found": "Šī atbilde neeksistē, vai jūs to nevarat redzēt.",
@@ -2764,8 +2766,8 @@
       "removed": "Noņemta"
     },
     "private_note": "Šo atbildi redzat tikai jūs.",
-    "anonymous_note": "Uzdots bez konta: šī atbilde ir publiska un nevienam nepieder. To var mainīt tikai administratori.",
-    "pending_note": "Šis jautājums gaida, kad to pārbaudīs cilvēks. Līdz tam atbilde nekur nav iekļauta sarakstos, taču ikviens, kam ir tās saite, to joprojām var izlasīt.",
+    "anonymous_note": "Uzdots bez konta.",
+    "pending_note": "Cilvēks pārbauda šo jautājumu, pirms tas kļūst publisks. Līdz tam to redzat tikai jūs un administratori.",
     "removed_note": "Administrators noņēma šo atbildi no publiskā skata.",
     "cite": "Saite uz šo versiju",
     "copy": "Kopēt",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Piemēram: pievienojiet 2023. gada skaitļus un salīdziniet tos ar 2022. gadu.",
     "revise_button": "Uzrakstīt jaunu versiju",
     "revising": "Raksta jaunu versiju…",
-    "publish": "Publicēt",
-    "publish_hint": "To varēs lasīt ikviens, un meklētājprogrammas var to iekļaut rezultātos. Vispirms tiek pārbaudīts jautājums.",
     "unpublish": "Padarīt privātu",
     "remove": "Noņemt no publiskā skata",
     "remove_reason": "Iemesls (ierakstam)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle pašlaik nevar to pārbaudīt. Mēģiniet vēlreiz pēc dažām minūtēm.",
     "action_failed": "Tas neizdevās. Mēģiniet vēlreiz.",
     "open": "Atvērt atbildi",
-    "kept_private": "Saglabāta jūsu atbildēs, redzama tikai jums. To var publicēt atbildes lapā.",
-    "kept_public": "Šī atbilde ir publiska: ikviens, kam ir tās saite, var to izlasīt.",
-    "kept_pending": "Saglabāta, bet pirms iekļaušanas sarakstos aizturēta pārskatīšanai.",
-    "declined": "Dargle uz šo publiski neatbildēs. {reason}",
-    "declined_unavailable": "Dargle pašlaik nevar pārbaudīt jautājumus. Mēģiniet vēlreiz pēc dažām minūtēm vai piesakieties, lai saņemtu privātu atbildi."
+    "declined": "Dargle uz to neatbildēs. {reason}",
+    "anonymous_tab": "Uzdots bez konta",
+    "none_anonymous": "Neviens vēl nav jautājis bez konta.",
+    "private_note_visitor": "To redzat tikai jūs šajā pārlūkā un Dargle administratori. Piesakieties, lai saglabātu to savā kontā, redzamu tikai jums.",
+    "public_note": "Šo atbildi var izlasīt ikviens, un tā ir iekļauta sadaļā “Publiskās atbildes”.",
+    "make_public": "Padarīt publisku",
+    "make_public_title": "Vai padarīt šo atbildi publisku?",
+    "make_public_explain": "Šo jautājumu un atbildi varēs izlasīt ikviens, tā būs iekļauta sadaļā “Publiskās atbildes”, un meklētājprogrammas varēs to atrast. Vispirms tiek pārbaudīts jautājums. Jebkurā laikā varat to atkal padarīt privātu.",
+    "make_public_confirm": "Jā, padarīt publisku",
+    "not_now": "Ne tagad",
+    "copy_link": "Kopēt saiti"
   },
   "ask_page": {
     "title": "Jautāt Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Noņemt",
     "trimmed": "Tiek izmantotas tikai pirmās {n} rakstzīmes.",
     "submit": "Jautāt",
-    "public_notice": "Jūs neesat pieteikušies, tāpēc šis jautājums un atbilde uz to būs publiski, lapā, ko var lasīt ikviens, kopā ar lapu, no kuras tas nācis.",
     "sign_in_first": "Vispirms piesakieties",
-    "ask_publicly": "Jautāt publiski"
+    "visitor_notice": "Jūs neesat pieteicies. Jūsu jautājums paliek privāts šim pārlūkam un Dargle administratoriem, un jums ir daži bezmaksas jautājumi. Piesakieties, lai jautātu bez ierobežojumiem un paturētu atbildes sev."
   }
 }

@@ -2724,10 +2724,9 @@
     "figures_untraced": "Neregăsite: {list}",
     "missing_data": "Date pe care Dargle nu le are încă",
     "error": "Răspunsul nu a putut fi finalizat. Încearcă din nou.",
-    "allowance_spent": "Ai folosit răspunsurile gratuite de azi.",
+    "allowance_spent": "Ați folosit întrebările gratuite deocamdată. Puteți întreba din nou pe {date}.",
     "sign_in": "Autentifică-te pentru a continua",
-    "sign_in_for_more": "Autentifică-te pentru a-ți păstra răspunsurile private și a cere versiuni noi",
-    "allowance_left": "Mai ai {remaining} din {limit} răspunsuri gratuite azi",
+    "sign_in_for_more": "Conectați-vă pentru a nu avea limită",
     "verdict": {
       "supported": "Confirmat",
       "partly_supported": "Parțial confirmat",
@@ -2735,7 +2734,10 @@
       "not_supported": "Neconfirmat",
       "cant_check": "Încă neverificabil",
       "not_a_claim": "Nu este o afirmație factuală"
-    }
+    },
+    "allowance_left_day": "Au mai rămas {remaining} din {limit} întrebări gratuite astăzi",
+    "allowance_left_week": "Au mai rămas {remaining} din {limit} întrebări gratuite săptămâna aceasta",
+    "allowance_left_month": "Au mai rămas {remaining} din {limit} întrebări gratuite luna aceasta"
   },
   "answers": {
     "yours": "Răspunsurile tale",
@@ -2746,7 +2748,7 @@
     "none_public": "Încă nu există răspunsuri publice.",
     "none_held": "Nimic nu așteaptă verificarea.",
     "index_title": "Răspunsuri",
-    "index_lede": "Întrebări la care a răspuns asistentul Dargle pe baza datelor Dargle. Răspunsurile la întrebările puse fără cont sunt publice și nu aparțin nimănui.",
+    "index_lede": "Întrebări la care asistentul Dargle a răspuns pe baza datelor Dargle. Fiecare răspuns rămâne privat până când cel care a întrebat îl face public.",
     "load_more": "Afișează mai multe",
     "loading": "Se încarcă…",
     "not_found": "Acest răspuns nu există sau nu îl poți vedea.",
@@ -2764,8 +2766,8 @@
       "removed": "Retras"
     },
     "private_note": "Doar tu poți vedea acest răspuns.",
-    "anonymous_note": "Întrebare pusă fără cont: acest răspuns este public și nu aparține nimănui. Doar administratorii îl pot modifica.",
-    "pending_note": "Această întrebare așteaptă să fie verificată de o persoană. Până atunci, răspunsul nu apare în nicio listă; totuși, oricine are linkul îl poate citi.",
+    "anonymous_note": "Pusă fără cont.",
+    "pending_note": "O persoană verifică această întrebare înainte de a deveni publică. Până atunci, doar dumneavoastră și administratorii o puteți vedea.",
     "removed_note": "Un administrator a retras acest răspuns din vizualizarea publică.",
     "cite": "Link către această versiune",
     "copy": "Copiază",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "De exemplu: adaugă cifrele din 2023 și compară-le cu cele din 2022.",
     "revise_button": "Scrie o versiune nouă",
     "revising": "Se scrie o versiune nouă…",
-    "publish": "Publică",
-    "publish_hint": "Oricine îl va putea citi, iar motoarele de căutare îl pot indexa. Întrebarea este verificată mai întâi.",
     "unpublish": "Fă-l privat",
     "remove": "Retrage din vizualizarea publică",
     "remove_reason": "Motiv, pentru evidență",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle nu poate verifica acest lucru acum. Încearcă din nou peste câteva minute.",
     "action_failed": "Nu a funcționat. Încearcă din nou.",
     "open": "Deschide răspunsul",
-    "kept_private": "Păstrat în răspunsurile tale, vizibil doar pentru tine. Îl poți publica de pe pagina lui.",
-    "kept_public": "Acest răspuns este public: oricine are linkul îl poate citi.",
-    "kept_pending": "Păstrat, dar reținut pentru verificare înainte de a fi listat.",
-    "declined": "Dargle nu va răspunde public la asta. {reason}",
-    "declined_unavailable": "Dargle nu poate verifica întrebările acum. Încearcă din nou peste câteva minute sau autentifică-te pentru un răspuns privat."
+    "declined": "Dargle nu va răspunde la asta. {reason}",
+    "anonymous_tab": "Puse fără cont",
+    "none_anonymous": "Nimeni nu a întrebat încă fără cont.",
+    "private_note_visitor": "Doar dumneavoastră, în acest browser, și administratorii Dargle puteți vedea acest lucru. Conectați-vă pentru a-l păstra în cont, vizibil doar pentru dumneavoastră.",
+    "public_note": "Oricine poate citi acest răspuns și este listat la „Răspunsuri publice”.",
+    "make_public": "Fă public",
+    "make_public_title": "Faceți public acest răspuns?",
+    "make_public_explain": "Oricine va putea citi această întrebare și răspunsul ei, va fi listat la „Răspunsuri publice”, iar motoarele de căutare îl vor putea găsi. Întrebarea este verificată mai întâi. Îl puteți face din nou privat oricând.",
+    "make_public_confirm": "Da, fă-l public",
+    "not_now": "Nu acum",
+    "copy_link": "Copiază linkul"
   },
   "ask_page": {
     "title": "Întreabă Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Elimină",
     "trimmed": "Se folosesc doar primele {n} de caractere.",
     "submit": "Întreabă",
-    "public_notice": "Nu ești autentificat(ă), așa că această întrebare și răspunsul ei vor fi publice, pe o pagină pe care o poate citi oricine, împreună cu pagina de pe care provine.",
     "sign_in_first": "Autentifică-te mai întâi",
-    "ask_publicly": "Întreabă public"
+    "visitor_notice": "Nu sunteți conectat. Întrebarea dumneavoastră rămâne privată pentru acest browser și administratorii Dargle, iar aveți câteva întrebări gratuite. Conectați-vă pentru a întreba fără limită și a păstra răspunsurile pentru dumneavoastră."
   }
 }

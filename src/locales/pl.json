@@ -2724,10 +2724,9 @@
     "figures_untraced": "Niepotwierdzone: {list}",
     "missing_data": "Dane, których Dargle jeszcze nie ma",
     "error": "Nie udało się dokończyć odpowiedzi. Spróbuj ponownie.",
-    "allowance_spent": "Wykorzystano dzisiejsze darmowe odpowiedzi.",
+    "allowance_spent": "Na razie wykorzystano bezpłatne pytania. Możesz zapytać ponownie {date}.",
     "sign_in": "Zaloguj się, aby pytać dalej",
-    "sign_in_for_more": "Zaloguj się, aby zachować swoje odpowiedzi jako prywatne i prosić o nowe wersje",
-    "allowance_left": "Pozostało {remaining} z {limit} darmowych odpowiedzi dzisiaj",
+    "sign_in_for_more": "Zaloguj się, aby nie mieć limitu",
     "verdict": {
       "supported": "Potwierdzone",
       "partly_supported": "Częściowo potwierdzone",
@@ -2735,7 +2734,10 @@
       "not_supported": "Niepotwierdzone",
       "cant_check": "Na razie nie do sprawdzenia",
       "not_a_claim": "To nie jest twierdzenie o faktach"
-    }
+    },
+    "allowance_left_day": "Dziś pozostało {remaining} z {limit} bezpłatnych pytań",
+    "allowance_left_week": "W tym tygodniu pozostało {remaining} z {limit} bezpłatnych pytań",
+    "allowance_left_month": "W tym miesiącu pozostało {remaining} z {limit} bezpłatnych pytań"
   },
   "answers": {
     "yours": "Twoje odpowiedzi",
@@ -2746,7 +2748,7 @@
     "none_public": "Nie ma jeszcze publicznych odpowiedzi.",
     "none_held": "Nic nie czeka na sprawdzenie.",
     "index_title": "Odpowiedzi",
-    "index_lede": "Pytania, na które asystent Dargle odpowiedział na podstawie danych Dargle. Odpowiedzi na pytania zadane bez konta są publiczne i nie należą do nikogo.",
+    "index_lede": "Pytania, na które asystent Dargle odpowiedział na podstawie danych Dargle. Każda odpowiedź pozostaje prywatna, dopóki pytający nie uczyni jej publiczną.",
     "load_more": "Pokaż więcej",
     "loading": "Wczytywanie…",
     "not_found": "Ta odpowiedź nie istnieje albo nie możesz jej zobaczyć.",
@@ -2764,8 +2766,8 @@
       "removed": "Usunięta"
     },
     "private_note": "Tylko ty widzisz tę odpowiedź.",
-    "anonymous_note": "Zadane bez konta: ta odpowiedź jest publiczna i nie należy do nikogo. Zmieniać ją mogą tylko administratorzy.",
-    "pending_note": "To pytanie czeka, aż sprawdzi je człowiek. Do tego czasu odpowiedź nie pojawia się na żadnej liście; każdy, kto ma do niej link, nadal może ją przeczytać.",
+    "anonymous_note": "Zadane bez konta.",
+    "pending_note": "Człowiek sprawdza to pytanie, zanim stanie się publiczne. Do tego czasu widzą je tylko Ty i administratorzy.",
     "removed_note": "Administrator usunął tę odpowiedź z widoku publicznego.",
     "cite": "Link do tej wersji",
     "copy": "Kopiuj",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Na przykład: dodaj dane za 2023 rok i porównaj je z 2022.",
     "revise_button": "Napisz nową wersję",
     "revising": "Pisanie nowej wersji…",
-    "publish": "Opublikuj",
-    "publish_hint": "Każdy będzie mógł ją przeczytać, a wyszukiwarki mogą ją indeksować. Najpierw sprawdzane jest pytanie.",
     "unpublish": "Ustaw jako prywatną",
     "remove": "Usuń z widoku publicznego",
     "remove_reason": "Powód (do rejestru)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle nie może teraz tego sprawdzić. Spróbuj ponownie za kilka minut.",
     "action_failed": "Nie udało się. Spróbuj ponownie.",
     "open": "Otwórz odpowiedź",
-    "kept_private": "Zapisana w twoich odpowiedziach, widoczna tylko dla ciebie. Możesz ją opublikować na jej stronie.",
-    "kept_public": "Ta odpowiedź jest publiczna: każdy, kto ma do niej link, może ją przeczytać.",
-    "kept_pending": "Zapisana, ale wstrzymana do sprawdzenia, zanim pojawi się na listach.",
-    "declined": "Dargle nie odpowie na to publicznie. {reason}",
-    "declined_unavailable": "Dargle nie może teraz sprawdzać pytań. Spróbuj ponownie za kilka minut albo zaloguj się, aby otrzymać prywatną odpowiedź."
+    "declined": "Dargle nie odpowie na to. {reason}",
+    "anonymous_tab": "Zadane bez konta",
+    "none_anonymous": "Nikt jeszcze nie zapytał bez konta.",
+    "private_note_visitor": "Widzą to tylko Ty, w tej przeglądarce, oraz administratorzy Dargle. Zaloguj się, aby zachować to na swoim koncie, widoczne tylko dla Ciebie.",
+    "public_note": "Każdy może przeczytać tę odpowiedź i jest ona na liście „Publiczne odpowiedzi”.",
+    "make_public": "Upublicznij",
+    "make_public_title": "Upublicznić tę odpowiedź?",
+    "make_public_explain": "Każdy będzie mógł przeczytać to pytanie i odpowiedź, znajdzie się ono na liście „Publiczne odpowiedzi”, a wyszukiwarki będą mogły je znaleźć. Najpierw sprawdzane jest pytanie. W każdej chwili możesz znów ustawić je jako prywatne.",
+    "make_public_confirm": "Tak, upublicznij",
+    "not_now": "Nie teraz",
+    "copy_link": "Kopiuj link"
   },
   "ask_page": {
     "title": "Zapytaj Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Usuń",
     "trimmed": "Używanych jest tylko pierwszych {n} znaków.",
     "submit": "Zapytaj",
-    "public_notice": "Nie jesteś zalogowany(-a), więc to pytanie i odpowiedź na nie będą publiczne, na stronie, którą każdy może przeczytać, wraz ze stroną, z której pochodzi.",
     "sign_in_first": "Najpierw się zaloguj",
-    "ask_publicly": "Zapytaj publicznie"
+    "visitor_notice": "Nie jesteś zalogowany. Twoje pytanie pozostaje prywatne dla tej przeglądarki i administratorów Dargle, a masz kilka bezpłatnych pytań. Zaloguj się, aby pytać bez limitu i zachować odpowiedzi dla siebie."
   }
 }

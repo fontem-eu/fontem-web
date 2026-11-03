@@ -348,7 +348,7 @@ describe('answerPage', () => {
     expect(p.robots).toBeUndefined()
     expect(p.description).toBe('Germany received the most.')
     expect(p.html).not.toContain('<script>alert')
-    expect(p.html).toContain('owned by no one')
+    expect(p.html).toContain('published by the person who asked')
     const qa = p.jsonLd.find((j) => j['@type'] === 'QAPage')
     expect(qa.mainEntity.acceptedAnswer.author.name).toBe('Dargle')
     expect(p.title.length).toBeLessThanOrEqual(60)
