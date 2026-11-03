@@ -115,6 +115,22 @@ async function loadAllowance() {
   try { allowance.value = await askAllowance() } catch { allowance.value = null }
 }
 
+function askBody(forcedRoute) {
+  return {
+    query: props.query,
+    ...(props.quote ? { quote: props.quote } : {}),
+    ...(props.sourceUrl ? { source_url: props.sourceUrl } : {}),
+    ...(forcedRoute ? { route: forcedRoute } : {}),
+  }
+}
+
+function noteFailure(e) {
+  const spent = e?.status === 429
+  state.value = spent ? 'refused' : 'error'
+  errorText.value = spent ? '' : (e?.message || '')
+  spentUntil.value = spent ? e?.detail?.reset_at : null
+}
+
 async function start(forcedRoute = null) {
   controller?.abort()
   controller = new AbortController()
@@ -123,19 +139,11 @@ async function start(forcedRoute = null) {
   // What makes the answer theirs, if they have no account.
   if (!isAuthed.value) ensureVisitorKey()
   try {
-    const body = {
-      query: props.query,
-      ...(props.quote ? { quote: props.quote } : {}),
-      ...(props.sourceUrl ? { source_url: props.sourceUrl } : {}),
-      ...(forcedRoute ? { route: forcedRoute } : {}),
-    }
-    await streamAsk(body, onEvent, { signal: controller.signal })
+    await streamAsk(askBody(forcedRoute), onEvent, { signal: controller.signal })
     if (state.value === 'routing' || state.value === 'answering') state.value = 'error'
   } catch (e) {
     if (e?.name === 'AbortError') return
-    state.value = e?.status === 429 ? 'refused' : 'error'
-    errorText.value = e?.status === 429 ? '' : (e?.message || '')
-    spentUntil.value = e?.status === 429 ? e?.detail?.reset_at : null
+    noteFailure(e)
   }
   if (state.value === 'done') myAnswers.refresh()
   if (state.value === 'done' || state.value === 'refused') loadAllowance()
