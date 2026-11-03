@@ -235,6 +235,18 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="ask-body"]').text()).toBe('The full answer: 25%.')
   })
 
+  it('starts the text again when a reply is sent back to be finished', async () => {
+    streamAsk.mockImplementation(scripted([
+      ['ask_route', { route: 'research', answers: true }],
+      ['ask_started', {}],
+      ['chunk', { text: "Now I'll add a chart." }],
+      ['status', { phase: 'sent_back' }],
+      ['chunk', { text: 'The answer.' }],
+    ]))
+    const w = await mountWith({ query: 'how many?', autoStart: true })
+    expect(w.find('[data-testid="ask-body"]').text()).toBe('The answer.')
+  })
+
   it('shows a plain line while it works, never the query it is running', async () => {
     streamAsk.mockImplementation(async (body, onEvent) => {
       onEvent('ask_route', { route: 'fact_check', answers: true })
