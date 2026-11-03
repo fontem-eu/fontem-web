@@ -144,8 +144,8 @@ function liveChart(data) {
 
 const LIVE = {
   status(data) {
-    if (data.detail) live.value.progress = data.detail
-    // Words before a tool call are the model working, not the new version.
+    // Words before a tool call are the model working, not the new version. The
+    // call itself can be a SQL query: the reader gets the one translated line.
     if (data.phase === 'tool_use') live.value.markdown = ''
   },
   chunk(data) { live.value.markdown += data.text || '' },
@@ -163,7 +163,7 @@ async function revise() {
   failure.value = ''
   notice.value = ''
   // The earlier charts, so a kept one is drawn while the new text streams.
-  live.value = { markdown: '', charts: [...(current.value?.charts || [])], verdicts: [], progress: '', done: null }
+  live.value = { markdown: '', charts: [...(current.value?.charts || [])], verdicts: [], done: null }
   try {
     await streamRevision(id.value, text, (name, data) => LIVE[name]?.(data), { signal: controller.signal })
     if (live.value?.done?.answered) {
@@ -229,7 +229,7 @@ onBeforeUnmount(() => controller?.abort())
       </p>
 
       <section v-if="live" class="ap-body" data-testid="answer-live">
-        <p class="ap-progress"><span class="ap-spinner" aria-hidden="true" />{{ live.progress || t('answers.revising') }}</p>
+        <p class="ap-progress"><span class="ap-spinner" aria-hidden="true" />{{ t('answers.revising') }}</p>
         <AnswerBody :markdown="live.markdown" :charts="live.charts" :verdicts="live.verdicts" :final="false" />
       </section>
       <section v-else-if="current" class="ap-body">

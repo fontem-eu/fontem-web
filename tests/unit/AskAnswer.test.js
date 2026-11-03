@@ -175,4 +175,18 @@ describe('AskAnswer', () => {
     expect(w.text()).toContain('Not supported: 14-35%.')
     expect(w.text()).not.toContain('Let me check')
   })
+
+  it('shows a plain line while it works, never the query it is running', async () => {
+    streamAsk.mockImplementation(async (body, onEvent) => {
+      onEvent('ask_route', { route: 'fact_check', answers: true })
+      onEvent('ask_started', {})
+      onEvent('status', { phase: 'tool_use', detail: 'Probing the data store: "SELECT 1"' })
+      await new Promise(() => {})
+    })
+    const w = await mountWith({ query: 'does the top 1% hold 90%?', autoStart: true })
+    const line = w.find('[data-testid="ask-progress"]')
+    expect(line.exists()).toBe(true)
+    expect(line.text()).not.toContain('SELECT')
+    expect(line.text()).not.toBe('')
+  })
 })
