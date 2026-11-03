@@ -2719,7 +2719,6 @@
     "lookup_hint": "Showing results for a name. Want an answer instead?",
     "out_of_scope": "Dargle answers questions about public data: contracts, grants, lobbying, trade, companies.",
     "thinking": "Looking at the data…",
-    "dismiss": "Just show results",
     "chart_pending": "Building the chart…",
     "figures_traced": "{traced} of {checked} figures traced to Dargle's data.",
     "figures_untraced": "Not traced: {list}",

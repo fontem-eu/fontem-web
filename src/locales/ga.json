@@ -2719,7 +2719,6 @@
     "lookup_hint": "Torthaí d'ainm. Arbh fhearr leat freagra?",
     "out_of_scope": "Freagraíonn Dargle ceisteanna faoi shonraí poiblí: conarthaí, deontais, brústocaireacht, trádáil, cuideachtaí.",
     "thinking": "Ag féachaint ar na sonraí…",
-    "dismiss": "Taispeáin na torthaí amháin",
     "chart_pending": "Ag tógáil na cairte…",
     "figures_traced": "{traced} as {checked} figiúr aimsithe i sonraí Dargle.",
     "figures_untraced": "Gan aimsiú: {list}",

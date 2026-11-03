@@ -2719,7 +2719,6 @@
     "lookup_hint": "Tulemused nime kohta. Kas eelistad vastust?",
     "out_of_scope": "Dargle vastab küsimustele avalike andmete kohta: hanked, toetused, lobitöö, kaubandus, ettevõtted.",
     "thinking": "Vaatan andmeid…",
-    "dismiss": "Näita ainult tulemusi",
     "chart_pending": "Loon diagrammi…",
     "figures_traced": "{checked} arvust {traced} leiti Dargle andmetest.",
     "figures_untraced": "Ei leitud: {list}",

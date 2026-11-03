@@ -2719,7 +2719,6 @@
     "lookup_hint": "Tulokset nimelle. Haluatko mieluummin vastauksen?",
     "out_of_scope": "Dargle vastaa kysymyksiin julkisesta datasta: hankinnat, avustukset, lobbaus, kauppa, yritykset.",
     "thinking": "Tutkin dataa…",
-    "dismiss": "Näytä vain tulokset",
     "chart_pending": "Luon kaaviota…",
     "figures_traced": "{traced}/{checked} lukua löytyi Darglen datasta.",
     "figures_untraced": "Ei löytynyt: {list}",

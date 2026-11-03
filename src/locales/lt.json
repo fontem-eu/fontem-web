@@ -2719,7 +2719,6 @@
     "lookup_hint": "Rezultatai pagal pavadinimą. Gal norite atsakymo?",
     "out_of_scope": "Dargle atsako į klausimus apie viešuosius duomenis: pirkimus, paramą, lobizmą, prekybą, įmones.",
     "thinking": "Peržiūrimi duomenys…",
-    "dismiss": "Rodyti tik rezultatus",
     "chart_pending": "Kuriama diagrama…",
     "figures_traced": "{traced} iš {checked} skaičių rasta Dargle duomenyse.",
     "figures_untraced": "Nerasta: {list}",

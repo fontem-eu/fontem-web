@@ -2719,7 +2719,6 @@
     "lookup_hint": "Výsledky pro název. Chcete raději odpověď?",
     "out_of_scope": "Dargle odpovídá na otázky o veřejných datech: zakázky, dotace, lobbing, obchod, firmy.",
     "thinking": "Procházím data…",
-    "dismiss": "Zobrazit jen výsledky",
     "chart_pending": "Vytvářím graf…",
     "figures_traced": "{traced} z {checked} čísel dohledáno v datech Dargle.",
     "figures_untraced": "Nedohledáno: {list}",

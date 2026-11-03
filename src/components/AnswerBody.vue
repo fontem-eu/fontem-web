@@ -38,7 +38,10 @@ const chartsByName = computed(() => {
   const out = {}
   for (const c of props.charts || []) {
     if (!c?.name || !c.spec?.chart) continue
-    out[chartKey(c.name)] = { name: c.name, config: specToPipelineConfig(c.spec) }
+    const chart = { id: c.id, name: c.name, config: specToPipelineConfig(c.spec) }
+    out[chartKey(c.name)] = chart
+    // While it streams, a text can place a chart by the id the model got back.
+    if (c.id) out[chartKey(c.id)] = chart
   }
   return out
 })
@@ -58,8 +61,9 @@ const segments = computed(() => {
   }
   out.push({ kind: 'md', text: text.slice(last) })
   if (props.final) {
-    for (const [key, chart] of Object.entries(chartsByName.value)) {
-      if (!used.has(key)) out.push({ kind: 'chart', name: chart.name, chart })
+    for (const chart of new Set(Object.values(chartsByName.value))) {
+      const placed = used.has(chartKey(chart.name)) || (chart.id && used.has(chartKey(chart.id)))
+      if (!placed) out.push({ kind: 'chart', name: chart.name, chart })
     }
   }
   return out

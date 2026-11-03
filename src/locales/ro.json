@@ -2719,7 +2719,6 @@
     "lookup_hint": "Rezultate pentru un nume. Preferi un răspuns?",
     "out_of_scope": "Dargle răspunde la întrebări despre date publice: contracte, granturi, lobby, comerț, companii.",
     "thinking": "Se analizează datele…",
-    "dismiss": "Arată doar rezultatele",
     "chart_pending": "Se creează graficul…",
     "figures_traced": "{traced} din {checked} cifre regăsite în datele Dargle.",
     "figures_untraced": "Neregăsite: {list}",

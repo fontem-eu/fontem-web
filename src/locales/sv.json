@@ -2719,7 +2719,6 @@
     "lookup_hint": "Resultat för ett namn. Vill du hellre ha ett svar?",
     "out_of_scope": "Dargle svarar på frågor om offentliga data: upphandlingar, bidrag, lobbying, handel, företag.",
     "thinking": "Tittar på data…",
-    "dismiss": "Visa bara resultat",
     "chart_pending": "Skapar diagrammet…",
     "figures_traced": "{traced} av {checked} siffror hittade i Dargles data.",
     "figures_untraced": "Inte hittade: {list}",

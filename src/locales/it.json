@@ -2719,7 +2719,6 @@
     "lookup_hint": "Risultati per un nome. Preferisci una risposta?",
     "out_of_scope": "Dargle risponde a domande sui dati pubblici: appalti, finanziamenti, lobbying, commercio, imprese.",
     "thinking": "Analisi dei dati…",
-    "dismiss": "Mostra solo i risultati",
     "chart_pending": "Creazione del grafico…",
     "figures_traced": "{traced} cifre su {checked} ritrovate nei dati di Dargle.",
     "figures_untraced": "Non ritrovate: {list}",
