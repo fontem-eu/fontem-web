@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nerasta: {list}",
     "missing_data": "Duomenys, kurių Dargle dar neturi",
     "error": "Atsakymo užbaigti nepavyko. Bandykite dar kartą.",
-    "allowance_spent": "Jau išnaudojote šiandienos nemokamus atsakymus.",
+    "allowance_spent": "Kol kas išnaudojote nemokamus klausimus. Vėl klausti galėsite {date}.",
     "sign_in": "Prisijunkite ir klauskite toliau",
-    "sign_in_for_more": "Prisijunkite, kad jūsų atsakymai liktų privatūs ir galėtumėte prašyti naujų versijų",
-    "allowance_left": "Šiandien liko {remaining} iš {limit} nemokamų atsakymų",
+    "sign_in_for_more": "Prisijunkite ir klauskite be apribojimų",
     "verdict": {
       "supported": "Patvirtinta",
       "partly_supported": "Iš dalies patvirtinta",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nepatvirtinta",
       "cant_check": "Kol kas nepatikrinama",
       "not_a_claim": "Ne faktinis teiginys"
-    }
+    },
+    "allowance_left_day": "Šiandien liko {remaining} iš {limit} nemokamų klausimų",
+    "allowance_left_week": "Šią savaitę liko {remaining} iš {limit} nemokamų klausimų",
+    "allowance_left_month": "Šį mėnesį liko {remaining} iš {limit} nemokamų klausimų"
   },
   "answers": {
     "yours": "Jūsų atsakymai",
@@ -2746,7 +2748,7 @@
     "none_public": "Viešų atsakymų dar nėra.",
     "none_held": "Niekas nelaukia peržiūros.",
     "index_title": "Atsakymai",
-    "index_lede": "Klausimai, į kuriuos Dargle asistentas atsakė remdamasis Dargle duomenimis. Atsakymai į klausimus, užduotus be paskyros, yra vieši ir niekam nepriklauso.",
+    "index_lede": "Klausimai, į kuriuos Dargle asistentas atsakė pagal Dargle duomenis. Kiekvienas atsakymas lieka privatus, kol klausęs asmuo jo nepaskelbia.",
     "load_more": "Rodyti daugiau",
     "loading": "Įkeliama…",
     "not_found": "Šio atsakymo nėra arba negalite jo matyti.",
@@ -2764,8 +2766,8 @@
       "removed": "Pašalintas"
     },
     "private_note": "Šį atsakymą matote tik jūs.",
-    "anonymous_note": "Užduota be paskyros: šis atsakymas yra viešas ir niekam nepriklauso. Jį keisti gali tik administratoriai.",
-    "pending_note": "Šis klausimas laukia, kol jį patikrins žmogus. Iki tol atsakymas niekur neįtrauktas į sąrašus, tačiau bet kas, turintis jo nuorodą, vis tiek gali jį perskaityti.",
+    "anonymous_note": "Užduota be paskyros.",
+    "pending_note": "Žmogus tikrina šį klausimą, kol jis dar neviešas. Iki tol jį matote tik jūs ir administratoriai.",
     "removed_note": "Administratorius pašalino šį atsakymą iš viešo rodinio.",
     "cite": "Nuoroda į šią versiją",
     "copy": "Kopijuoti",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Pavyzdžiui: pridėkite 2023 m. duomenis ir palyginkite juos su 2022 m.",
     "revise_button": "Parašyti naują versiją",
     "revising": "Rašoma nauja versija…",
-    "publish": "Paskelbti",
-    "publish_hint": "Jį galės skaityti bet kas, o paieškos sistemos galės jį įtraukti į rezultatus. Pirmiausia patikrinamas klausimas.",
     "unpublish": "Padaryti privatų",
     "remove": "Pašalinti iš viešo rodinio",
     "remove_reason": "Priežastis (įrašui)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle šiuo metu negali to patikrinti. Bandykite dar kartą po kelių minučių.",
     "action_failed": "Nepavyko. Bandykite dar kartą.",
     "open": "Atverti atsakymą",
-    "kept_private": "Išsaugota jūsų atsakymuose, matoma tik jums. Paskelbti galite atsakymo puslapyje.",
-    "kept_public": "Šis atsakymas viešas: jį gali perskaityti bet kas, turintis nuorodą.",
-    "kept_pending": "Išsaugota, bet prieš įtraukiant į sąrašus sulaikyta peržiūrai.",
-    "declined": "Dargle į tai viešai neatsakys. {reason}",
-    "declined_unavailable": "Dargle šiuo metu negali tikrinti klausimų. Bandykite dar kartą po kelių minučių arba prisijunkite ir gaukite privatų atsakymą."
+    "declined": "Dargle į tai neatsakys. {reason}",
+    "anonymous_tab": "Užduota be paskyros",
+    "none_anonymous": "Dar niekas neklausė be paskyros.",
+    "private_note_visitor": "Tai matote tik jūs šioje naršyklėje ir Dargle administratoriai. Prisijunkite, kad išsaugotumėte tai savo paskyroje, matoma tik jums.",
+    "public_note": "Šį atsakymą gali perskaityti bet kas, ir jis įtrauktas į „Vieši atsakymai“.",
+    "make_public": "Padaryti viešą",
+    "make_public_title": "Padaryti šį atsakymą viešą?",
+    "make_public_explain": "Šį klausimą ir atsakymą galės perskaityti bet kas, jis bus įtrauktas į „Vieši atsakymai“, o paieškos sistemos galės jį rasti. Pirmiausia tikrinamas klausimas. Bet kada galite vėl padaryti jį privatų.",
+    "make_public_confirm": "Taip, padaryti viešą",
+    "not_now": "Ne dabar",
+    "copy_link": "Kopijuoti nuorodą"
   },
   "ask_page": {
     "title": "Klausti Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Pašalinti",
     "trimmed": "Naudojami tik pirmieji {n} simbolių.",
     "submit": "Klausti",
-    "public_notice": "Neprisijungėte, todėl šis klausimas ir atsakymas į jį bus vieši, puslapyje, kurį gali skaityti bet kas, kartu su puslapiu, iš kurio jis paimtas.",
     "sign_in_first": "Pirmiausia prisijunkite",
-    "ask_publicly": "Klausti viešai"
+    "visitor_notice": "Nesate prisijungę. Jūsų klausimas lieka privatus šiai naršyklei ir Dargle administratoriams, ir turite kelis nemokamus klausimus. Prisijunkite, kad klaustumėte be apribojimų ir atsakymus pasiliktumėte sau."
   }
 }

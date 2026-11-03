@@ -2724,10 +2724,9 @@
     "figures_untraced": "Not traced: {list}",
     "missing_data": "Data Dargle doesn't hold yet",
     "error": "The answer could not be finished. Please try again.",
-    "allowance_spent": "You've used today's free answers.",
+    "allowance_spent": "You've used your free questions for now. You can ask again on {date}.",
     "sign_in": "Sign in to keep asking",
-    "sign_in_for_more": "Sign in to keep your answers private and ask for new versions",
-    "allowance_left": "{remaining} of {limit} free answers left today",
+    "sign_in_for_more": "Sign in for no limit",
     "verdict": {
       "supported": "Supported",
       "partly_supported": "Partly supported",
@@ -2735,7 +2734,10 @@
       "not_supported": "Not supported",
       "cant_check": "Can't check yet",
       "not_a_claim": "Not a factual claim"
-    }
+    },
+    "allowance_left_day": "{remaining} of {limit} free questions left today",
+    "allowance_left_week": "{remaining} of {limit} free questions left this week",
+    "allowance_left_month": "{remaining} of {limit} free questions left this month"
   },
   "answers": {
     "yours": "Your answers",
@@ -2746,7 +2748,7 @@
     "none_public": "No public answers yet.",
     "none_held": "Nothing is waiting for review.",
     "index_title": "Answers",
-    "index_lede": "Questions answered by the Dargle assistant from Dargle's data. Answers to questions asked without an account are public and belong to no one.",
+    "index_lede": "Questions answered by the Dargle assistant from Dargle's data. Every answer stays private until whoever asked makes it public.",
     "load_more": "Show more",
     "loading": "Loading…",
     "not_found": "This answer does not exist, or you can't see it.",
@@ -2764,8 +2766,8 @@
       "removed": "Removed"
     },
     "private_note": "Only you can see this answer.",
-    "anonymous_note": "Asked without an account: this answer is public and belongs to no one. Only administrators can change it.",
-    "pending_note": "This question is waiting for a person to check it. Until then the answer is not listed anywhere; anyone with its link can still read it.",
+    "anonymous_note": "Asked without an account.",
+    "pending_note": "A person is checking this question before it goes public. Until then, only you and the administrators can see it.",
     "removed_note": "An administrator removed this answer from public view.",
     "cite": "Link to this version",
     "copy": "Copy",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "For example: add the 2023 figures and compare them with 2022.",
     "revise_button": "Write a new version",
     "revising": "Writing a new version…",
-    "publish": "Publish",
-    "publish_hint": "Anyone will be able to read it, and search engines can list it. The question is checked first.",
     "unpublish": "Make private",
     "remove": "Remove from public view",
     "remove_reason": "Reason, for the record",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle can't check this right now. Try again in a few minutes.",
     "action_failed": "That did not work. Please try again.",
     "open": "Open the answer",
-    "kept_private": "Kept in your answers, visible only to you. You can publish it from its page.",
-    "kept_public": "This answer is public: anyone with its link can read it.",
-    "kept_pending": "Kept, but held for review before it is listed.",
-    "declined": "Dargle won't answer this publicly. {reason}",
-    "declined_unavailable": "Dargle can't check questions right now. Try again in a few minutes, or sign in for a private answer."
+    "declined": "Dargle won't answer this. {reason}",
+    "anonymous_tab": "Asked without an account",
+    "none_anonymous": "Nobody has asked anything without an account yet.",
+    "private_note_visitor": "Only you, in this browser, and Dargle's administrators can see this. Sign in to keep it in your account, visible only to you.",
+    "public_note": "Anyone can read this answer, and it is listed under Public answers.",
+    "make_public": "Make public",
+    "make_public_title": "Make this answer public?",
+    "make_public_explain": "Anyone will be able to read this question and its answer, it will be listed under Public answers, and search engines can find it. The question is checked first. You can make it private again at any time.",
+    "make_public_confirm": "Yes, make it public",
+    "not_now": "Not now",
+    "copy_link": "Copy link"
   },
   "ask_page": {
     "title": "Ask Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Remove",
     "trimmed": "Only the first {n} characters are used.",
     "submit": "Ask",
-    "public_notice": "You're not signed in, so this question and its answer will be public, on a page anyone can read, along with the page it came from.",
     "sign_in_first": "Sign in first",
-    "ask_publicly": "Ask publicly"
+    "visitor_notice": "You're not signed in. Your question stays private to this browser and Dargle's administrators, and you get a few free questions. Sign in to ask without a limit and keep your answers to yourself."
   }
 }

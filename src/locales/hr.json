@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nije pronađeno: {list}",
     "missing_data": "Podaci koje Dargle još nema",
     "error": "Odgovor nije dovršen. Pokušajte ponovno.",
-    "allowance_spent": "Iskoristili ste današnje besplatne odgovore.",
+    "allowance_spent": "Zasad ste iskoristili besplatna pitanja. Ponovno možete pitati {date}.",
     "sign_in": "Prijavite se za nastavak",
-    "sign_in_for_more": "Prijavite se kako bi vaši odgovori ostali privatni i kako biste mogli tražiti nove verzije",
-    "allowance_left": "Preostalo {remaining} od {limit} besplatnih odgovora danas",
+    "sign_in_for_more": "Prijavite se za rad bez ograničenja",
     "verdict": {
       "supported": "Potvrđeno",
       "partly_supported": "Djelomično potvrđeno",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nije potvrđeno",
       "cant_check": "Još se ne može provjeriti",
       "not_a_claim": "Nije činjenična tvrdnja"
-    }
+    },
+    "allowance_left_day": "Danas je preostalo {remaining} od {limit} besplatnih pitanja",
+    "allowance_left_week": "Ovaj tjedan preostalo je {remaining} od {limit} besplatnih pitanja",
+    "allowance_left_month": "Ovaj mjesec preostalo je {remaining} od {limit} besplatnih pitanja"
   },
   "answers": {
     "yours": "Vaši odgovori",
@@ -2746,7 +2748,7 @@
     "none_public": "Još nema javnih odgovora.",
     "none_held": "Ništa ne čeka provjeru.",
     "index_title": "Odgovori",
-    "index_lede": "Pitanja na koja je Dargleov asistent odgovorio iz Dargleovih podataka. Odgovori na pitanja postavljena bez računa javni su i ne pripadaju nikome.",
+    "index_lede": "Pitanja na koja je asistent Dargle odgovorio na temelju podataka Dargle. Svaki odgovor ostaje privatan dok ga onaj tko je pitao ne učini javnim.",
     "load_more": "Prikaži više",
     "loading": "Učitavanje…",
     "not_found": "Ovaj odgovor ne postoji ili ga ne možete vidjeti.",
@@ -2764,8 +2766,8 @@
       "removed": "Uklonjen"
     },
     "private_note": "Samo vi vidite ovaj odgovor.",
-    "anonymous_note": "Postavljeno bez računa: ovaj je odgovor javan i ne pripada nikome. Mogu ga mijenjati samo administratori.",
-    "pending_note": "Ovo pitanje čeka da ga provjeri čovjek. Do tada odgovor nije nigdje naveden; svatko s poveznicom ipak ga može pročitati.",
+    "anonymous_note": "Postavljeno bez računa.",
+    "pending_note": "Osoba provjerava ovo pitanje prije nego što postane javno. Do tada ga možete vidjeti samo vi i administratori.",
     "removed_note": "Administrator je uklonio ovaj odgovor iz javnog prikaza.",
     "cite": "Poveznica na ovu verziju",
     "copy": "Kopiraj",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Na primjer: dodajte podatke za 2023. i usporedite ih s 2022.",
     "revise_button": "Napiši novu verziju",
     "revising": "Pišem novu verziju…",
-    "publish": "Objavi",
-    "publish_hint": "Moći će ga čitati svatko, a tražilice ga mogu prikazivati u rezultatima. Pitanje se prvo provjerava.",
     "unpublish": "Učini privatnim",
     "remove": "Ukloni iz javnog prikaza",
     "remove_reason": "Razlog, za evidenciju",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle to trenutačno ne može provjeriti. Pokušajte ponovno za nekoliko minuta.",
     "action_failed": "To nije uspjelo. Pokušajte ponovno.",
     "open": "Otvori odgovor",
-    "kept_private": "Spremljeno u vaše odgovore, vidljivo samo vama. Možete ga objaviti s njegove stranice.",
-    "kept_public": "Ovaj je odgovor javan: svatko s poveznicom može ga pročitati.",
-    "kept_pending": "Spremljeno, ali zadržano radi provjere prije nego što bude navedeno.",
-    "declined": "Dargle neće javno odgovoriti na ovo. {reason}",
-    "declined_unavailable": "Dargle trenutačno ne može provjeravati pitanja. Pokušajte ponovno za nekoliko minuta ili se prijavite za privatni odgovor."
+    "declined": "Dargle neće odgovoriti na ovo. {reason}",
+    "anonymous_tab": "Postavljeno bez računa",
+    "none_anonymous": "Još nitko nije pitao bez računa.",
+    "private_note_visitor": "Ovo možete vidjeti samo vi, u ovom pregledniku, i administratori Dargle. Prijavite se kako biste to zadržali na svom računu, vidljivo samo vama.",
+    "public_note": "Svatko može pročitati ovaj odgovor i naveden je pod „Javni odgovori”.",
+    "make_public": "Učini javnim",
+    "make_public_title": "Učiniti ovaj odgovor javnim?",
+    "make_public_explain": "Svatko će moći pročitati ovo pitanje i njegov odgovor, bit će naveden pod „Javni odgovori”, a tražilice ga mogu pronaći. Pitanje se prvo provjerava. U bilo kojem trenutku možete ga ponovno učiniti privatnim.",
+    "make_public_confirm": "Da, učini javnim",
+    "not_now": "Ne sada",
+    "copy_link": "Kopiraj poveznicu"
   },
   "ask_page": {
     "title": "Pitaj Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Ukloni",
     "trimmed": "Koristi se samo prvih {n} znakova.",
     "submit": "Pitaj",
-    "public_notice": "Niste prijavljeni, pa će ovo pitanje i odgovor na njega biti javni, na stranici koju svatko može pročitati, zajedno sa stranicom s koje potječe.",
     "sign_in_first": "Prvo se prijavite",
-    "ask_publicly": "Pitaj javno"
+    "visitor_notice": "Niste prijavljeni. Vaše pitanje ostaje privatno za ovaj preglednik i administratore Dargle, a imate nekoliko besplatnih pitanja. Prijavite se kako biste pitali bez ograničenja i zadržali odgovore za sebe."
   }
 }

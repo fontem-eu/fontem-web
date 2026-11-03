@@ -9,16 +9,20 @@
  * other way (a shared link, a crawler rendering the page), it only asks the
  * cheap router and offers a button: no model runs for a page view.
  *
- * An answer is kept: it streams in here and lives on at /answers/<id>,
- * private to a signed-in asker, public (and nobody's) for a visitor. The
- * text and its charts are drawn by AnswerBody, as on the answer's page.
+ * An answer is kept: it streams in here and lives on at /answers/<id>, private
+ * until whoever asked makes it public, which they can do from right here
+ * (AnswerVisibility). The text and its charts are drawn by AnswerBody, as on the
+ * answer's page.
  */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isAuthed } from '../api/session.js'
 import { askAllowance, routeQuery, streamAsk } from '../api/ask.js'
 import { useMyAnswers } from '../composables/useMyAnswers.js'
+import { allowanceDate } from '../utils/answerRefusal.js'
+import { ensureVisitorKey } from '../utils/visitorKey.js'
 import AnswerBody from './AnswerBody.vue'
+import AnswerVisibility from './AnswerVisibility.vue'
 
 const props = defineProps({
   query: { type: String, default: '' },
@@ -29,7 +33,7 @@ const props = defineProps({
   sourceUrl: { type: String, default: '' },
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const myAnswers = useMyAnswers()
 
 const CHART_TOOL = 'mcp__gmr__ask_add_chart'
@@ -47,6 +51,7 @@ const kept = ref(null)
 const declinedText = ref('')
 const allowance = ref(null)
 const errorText = ref('')
+const spentUntil = ref(null)
 let controller = null
 
 function reset() {
@@ -77,9 +82,7 @@ const HANDLERS = {
   },
   ask_refused(data) {
     state.value = 'declined'
-    declinedText.value = data.reason === 'unavailable'
-      ? t('answers.declined_unavailable')
-      : t('answers.declined', { reason: data.message || '' })
+    declinedText.value = t('answers.declined', { reason: data.message || '' })
   },
   ask_answer(data) { kept.value = data },
   ask_started() { state.value = 'answering' },
@@ -112,26 +115,37 @@ async function loadAllowance() {
   try { allowance.value = await askAllowance() } catch { allowance.value = null }
 }
 
+function askBody(forcedRoute) {
+  return {
+    query: props.query,
+    ...(props.quote ? { quote: props.quote } : {}),
+    ...(props.sourceUrl ? { source_url: props.sourceUrl } : {}),
+    ...(forcedRoute ? { route: forcedRoute } : {}),
+  }
+}
+
+function noteFailure(e) {
+  const spent = e?.status === 429
+  state.value = spent ? 'refused' : 'error'
+  errorText.value = spent ? '' : (e?.message || '')
+  spentUntil.value = spent ? e?.detail?.reset_at : null
+}
+
 async function start(forcedRoute = null) {
   controller?.abort()
   controller = new AbortController()
   reset()
   state.value = 'routing'
+  // What makes the answer theirs, if they have no account.
+  if (!isAuthed.value) ensureVisitorKey()
   try {
-    const body = {
-      query: props.query,
-      ...(props.quote ? { quote: props.quote } : {}),
-      ...(props.sourceUrl ? { source_url: props.sourceUrl } : {}),
-      ...(forcedRoute ? { route: forcedRoute } : {}),
-    }
-    await streamAsk(body, onEvent, { signal: controller.signal })
+    await streamAsk(askBody(forcedRoute), onEvent, { signal: controller.signal })
     if (state.value === 'routing' || state.value === 'answering') state.value = 'error'
   } catch (e) {
     if (e?.name === 'AbortError') return
-    state.value = e?.status === 429 ? 'refused' : 'error'
-    errorText.value = e?.status === 429 ? '' : (e?.message || '')
+    noteFailure(e)
   }
-  if (state.value === 'done' && isAuthed.value) myAnswers.refresh()
+  if (state.value === 'done') myAnswers.refresh()
   if (state.value === 'done' || state.value === 'refused') loadAllowance()
 }
 
@@ -146,11 +160,10 @@ async function offer() {
 
 const working = computed(() => state.value === 'routing' || state.value === 'answering')
 const showAnswer = computed(() => ['answering', 'done', 'error', 'refused'].includes(state.value))
-const keptNote = computed(() => {
-  const v = kept.value?.visibility
-  if (v === 'public') return t('answers.kept_public')
-  if (v === 'pending') return t('answers.kept_pending')
-  return v === 'private' ? t('answers.kept_private') : ''
+const allowanceText = computed(() => {
+  const a = allowance.value
+  if (!a || a.unlimited) return ''
+  return t(`ask.allowance_left_${a.window}`, { remaining: a.remaining, limit: a.limit })
 })
 
 watch(() => props.query, (q) => {
@@ -218,20 +231,27 @@ onBeforeUnmount(() => controller?.abort())
 
       <p v-if="state === 'error'" class="ask-error" data-testid="ask-error">{{ errorText || t('ask.error') }}</p>
       <p v-if="state === 'refused'" class="ask-error" data-testid="ask-refused">
-        {{ t('ask.allowance_spent') }}
+        {{ t('ask.allowance_spent', { date: allowanceDate(spentUntil, locale) }) }}
         <RouterLink to="/login">{{ t('ask.sign_in') }}</RouterLink>
       </p>
 
+      <AnswerVisibility
+        v-if="state === 'done' && kept?.answer_id"
+        :answer-id="kept.answer_id"
+        :visibility="kept.visibility"
+        :anonymous="kept.anonymous"
+        @changed="(view) => { kept = { ...kept, visibility: view.visibility } }"
+      />
+
       <footer v-if="state === 'done'" class="ask-actions">
-        <RouterLink v-if="kept?.path" :to="kept.path" class="ask-btn ask-btn--primary" data-testid="ask-open-answer">
+        <RouterLink v-if="kept?.path" :to="kept.path" class="ask-btn" data-testid="ask-open-answer">
           {{ t('answers.open') }}
         </RouterLink>
-        <span v-if="keptNote" class="ask-kept" data-testid="ask-kept">{{ keptNote }}</span>
         <RouterLink v-if="!isAuthed" to="/login" class="ask-btn" data-testid="ask-sign-in">
           {{ t('ask.sign_in_for_more') }}
         </RouterLink>
-        <span v-if="allowance && !isAuthed" class="ask-allowance" data-testid="ask-allowance">
-          {{ t('ask.allowance_left', { remaining: allowance.remaining, limit: allowance.limit }) }}
+        <span v-if="allowanceText && !isAuthed" class="ask-allowance" data-testid="ask-allowance">
+          {{ allowanceText }}
         </span>
       </footer>
     </template>

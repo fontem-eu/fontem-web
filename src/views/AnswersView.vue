@@ -1,15 +1,17 @@
 <script setup>
 /**
  * Answers: the questions the Dargle assistant answered and kept
- * (community-api src/ask/answers.py). Yours (signed in), the public ones,
- * and, for administrators, the ones the question check held for review.
+ * (community-api src/ask/answers.py). Yours, the public ones, and, for
+ * administrators, the ones the question check held for review and what visitors
+ * have asked. A signed-in user's private answers are on no administrator's list.
  */
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { isAuthed, currentUser } from '../api/session.js'
-import { listHeldAnswers, listMyAnswers, listPublicAnswers } from '../api/answers.js'
+import { listAnonymousAnswers, listHeldAnswers, listMyAnswers, listPublicAnswers } from '../api/answers.js'
 import { isAdmin } from '../utils/privilege.js'
+import { hasVisitorKey } from '../utils/visitorKey.js'
 
 const PAGE = 30
 
@@ -19,9 +21,9 @@ const { t, locale } = useI18n()
 
 const admin = computed(() => isAdmin(currentUser.value))
 const tabs = computed(() => [
-  ...(isAuthed.value ? ['mine'] : []),
+  ...(isAuthed.value || hasVisitorKey() ? ['mine'] : []),
   'public',
-  ...(admin.value ? ['held'] : []),
+  ...(admin.value ? ['held', 'anonymous'] : []),
 ])
 const tab = computed(() => {
   const wanted = String(route.query.tab || '')
@@ -37,8 +39,11 @@ const LOADERS = {
   mine: (before) => listMyAnswers({ limit: PAGE, before }),
   public: (before) => listPublicAnswers({ limit: PAGE, before }),
   held: () => listHeldAnswers({ limit: PAGE }),
+  anonymous: (before) => listAnonymousAnswers({ limit: PAGE, before }),
 }
-const cursorOf = (a) => (tab.value === 'public' ? a.published_at : a.updated_at)
+const CURSOR = { public: 'published_at', anonymous: 'created_at' }
+const cursorOf = (a) => a[CURSOR[tab.value] || 'updated_at']
+const showsVisibility = computed(() => tab.value === 'mine' || tab.value === 'anonymous')
 
 async function load(append = false) {
   loading.value = true
@@ -65,8 +70,12 @@ function formatDate(iso) {
   } catch { return iso.slice(0, 10) }
 }
 
-const TAB_LABEL = { mine: 'answers.yours', public: 'answers.public', held: 'answers.held' }
-const EMPTY = { mine: 'answers.none_yet', public: 'answers.none_public', held: 'answers.none_held' }
+const TAB_LABEL = {
+  mine: 'answers.yours', public: 'answers.public', held: 'answers.held', anonymous: 'answers.anonymous_tab',
+}
+const EMPTY = {
+  mine: 'answers.none_yet', public: 'answers.none_public', held: 'answers.none_held', anonymous: 'answers.none_anonymous',
+}
 
 watch(tab, () => { items.value = []; load() }, { immediate: true })
 watch(isAuthed, () => load())
@@ -98,11 +107,11 @@ if (typeof document !== 'undefined') document.title = `${t('answers.index_title'
         <RouterLink :to="a.path" class="ai-question">{{ a.question }}</RouterLink>
         <p v-if="a.summary" class="ai-summary">{{ a.summary }}</p>
         <p class="ai-meta">
-          <span v-if="tab === 'mine'" class="ai-badge" :class="`ai-badge--${a.visibility}`">
+          <span v-if="showsVisibility" class="ai-badge" :class="`ai-badge--${a.visibility}`">
             {{ t(`answers.visibility.${a.visibility}`) }}
           </span>
           <span v-if="a.route === 'fact_check'">{{ t('ask.kind_fact_check') }} · </span>
-          {{ formatDate(tab === 'public' ? a.published_at : a.updated_at) }}
+          {{ formatDate(cursorOf(a)) }}
           <span v-if="a.revision > 1"> · {{ t('answers.revision_of', { n: a.revision, total: a.revision }) }}</span>
         </p>
       </li>

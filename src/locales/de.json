@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nicht belegt: {list}",
     "missing_data": "Daten, die Dargle noch nicht hat",
     "error": "Die Antwort konnte nicht fertiggestellt werden. Bitte erneut versuchen.",
-    "allowance_spent": "Du hast die kostenlosen Antworten für heute verbraucht.",
+    "allowance_spent": "Sie haben Ihre kostenlosen Fragen vorerst aufgebraucht. Sie können am {date} wieder fragen.",
     "sign_in": "Anmelden, um weiter zu fragen",
-    "sign_in_for_more": "Anmelden, um Ihre Antworten privat zu halten und neue Versionen anzufordern",
-    "allowance_left": "Noch {remaining} von {limit} kostenlosen Antworten heute",
+    "sign_in_for_more": "Anmelden für unbegrenzte Fragen",
     "verdict": {
       "supported": "Belegt",
       "partly_supported": "Teilweise belegt",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nicht belegt",
       "cant_check": "Noch nicht prüfbar",
       "not_a_claim": "Keine Tatsachenbehauptung"
-    }
+    },
+    "allowance_left_day": "Heute noch {remaining} von {limit} kostenlosen Fragen",
+    "allowance_left_week": "Diese Woche noch {remaining} von {limit} kostenlosen Fragen",
+    "allowance_left_month": "Diesen Monat noch {remaining} von {limit} kostenlosen Fragen"
   },
   "answers": {
     "yours": "Ihre Antworten",
@@ -2746,7 +2748,7 @@
     "none_public": "Noch keine öffentlichen Antworten.",
     "none_held": "Nichts wartet auf Prüfung.",
     "index_title": "Antworten",
-    "index_lede": "Fragen, die der Dargle-Assistent mit Dargles Daten beantwortet hat. Antworten auf Fragen, die ohne Konto gestellt wurden, sind öffentlich und gehören niemandem.",
+    "index_lede": "Fragen, die der Dargle-Assistent anhand der Daten von Dargle beantwortet hat. Jede Antwort bleibt privat, bis die fragende Person sie veröffentlicht.",
     "load_more": "Mehr anzeigen",
     "loading": "Wird geladen…",
     "not_found": "Diese Antwort gibt es nicht, oder Sie können sie nicht sehen.",
@@ -2764,8 +2766,8 @@
       "removed": "Entfernt"
     },
     "private_note": "Nur Sie können diese Antwort sehen.",
-    "anonymous_note": "Ohne Konto gestellt: Diese Antwort ist öffentlich und gehört niemandem. Nur Administratoren können sie ändern.",
-    "pending_note": "Diese Frage wartet darauf, dass ein Mensch sie prüft. Bis dahin ist die Antwort nirgends aufgeführt; wer den Link hat, kann sie trotzdem lesen.",
+    "anonymous_note": "Ohne Konto gefragt.",
+    "pending_note": "Eine Person prüft diese Frage, bevor sie öffentlich wird. Bis dahin können nur Sie und die Administratoren sie sehen.",
     "removed_note": "Ein Administrator hat diese Antwort aus der öffentlichen Ansicht entfernt.",
     "cite": "Link zu dieser Version",
     "copy": "Kopieren",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Zum Beispiel: Ergänzen Sie die Zahlen für 2023 und vergleichen Sie sie mit 2022.",
     "revise_button": "Neue Version schreiben",
     "revising": "Neue Version wird geschrieben…",
-    "publish": "Veröffentlichen",
-    "publish_hint": "Alle können sie dann lesen, und Suchmaschinen können sie aufnehmen. Die Frage wird vorher geprüft.",
     "unpublish": "Auf privat stellen",
     "remove": "Aus der öffentlichen Ansicht entfernen",
     "remove_reason": "Grund (für das Protokoll)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle kann das gerade nicht prüfen. Versuchen Sie es in ein paar Minuten erneut.",
     "action_failed": "Das hat nicht funktioniert. Bitte erneut versuchen.",
     "open": "Antwort öffnen",
-    "kept_private": "In Ihren Antworten gespeichert, nur für Sie sichtbar. Sie können sie auf ihrer Seite veröffentlichen.",
-    "kept_public": "Diese Antwort ist öffentlich: Wer den Link hat, kann sie lesen.",
-    "kept_pending": "Gespeichert, aber zur Prüfung zurückgehalten, bevor sie aufgeführt wird.",
-    "declined": "Dargle beantwortet das nicht öffentlich. {reason}",
-    "declined_unavailable": "Dargle kann Fragen gerade nicht prüfen. Versuchen Sie es in ein paar Minuten erneut, oder melden Sie sich für eine private Antwort an."
+    "declined": "Dargle beantwortet dies nicht. {reason}",
+    "anonymous_tab": "Ohne Konto gefragt",
+    "none_anonymous": "Bisher hat niemand ohne Konto gefragt.",
+    "private_note_visitor": "Nur Sie in diesem Browser und die Administratoren von Dargle können dies sehen. Melden Sie sich an, um es in Ihrem Konto zu behalten, nur für Sie sichtbar.",
+    "public_note": "Jeder kann diese Antwort lesen, und sie ist unter „Öffentliche Antworten“ aufgeführt.",
+    "make_public": "Veröffentlichen",
+    "make_public_title": "Diese Antwort veröffentlichen?",
+    "make_public_explain": "Jeder kann diese Frage und ihre Antwort lesen, sie wird unter „Öffentliche Antworten“ aufgeführt, und Suchmaschinen können sie finden. Die Frage wird zuerst geprüft. Sie können sie jederzeit wieder privat machen.",
+    "make_public_confirm": "Ja, veröffentlichen",
+    "not_now": "Nicht jetzt",
+    "copy_link": "Link kopieren"
   },
   "ask_page": {
     "title": "Dargle fragen",
@@ -2805,8 +2811,7 @@
     "remove_source": "Entfernen",
     "trimmed": "Nur die ersten {n} Zeichen werden verwendet.",
     "submit": "Frage stellen",
-    "public_notice": "Sie sind nicht angemeldet, daher werden diese Frage und ihre Antwort öffentlich, auf einer Seite, die alle lesen können, zusammen mit der Seite, von der die Frage stammt.",
     "sign_in_first": "Zuerst anmelden",
-    "ask_publicly": "Öffentlich fragen"
+    "visitor_notice": "Sie sind nicht angemeldet. Ihre Frage bleibt privat für diesen Browser und die Administratoren von Dargle, und Sie haben einige kostenlose Fragen. Melden Sie sich an, um unbegrenzt zu fragen und Ihre Antworten für sich zu behalten."
   }
 }

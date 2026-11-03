@@ -2724,10 +2724,9 @@
     "figures_untraced": "Ei löytynyt: {list}",
     "missing_data": "Data, jota Darglella ei vielä ole",
     "error": "Vastausta ei saatu valmiiksi. Yritä uudelleen.",
-    "allowance_spent": "Olet käyttänyt tämän päivän ilmaiset vastaukset.",
+    "allowance_spent": "Olet käyttänyt ilmaiset kysymyksesi toistaiseksi. Voit kysyä uudelleen {date}.",
     "sign_in": "Kirjaudu jatkaaksesi",
-    "sign_in_for_more": "Kirjaudu pitääksesi vastauksesi yksityisinä ja pyytääksesi uusia versioita",
-    "allowance_left": "{remaining}/{limit} ilmaista vastausta jäljellä tänään",
+    "sign_in_for_more": "Kirjaudu sisään, niin rajaa ei ole",
     "verdict": {
       "supported": "Vahvistettu",
       "partly_supported": "Osittain vahvistettu",
@@ -2735,7 +2734,10 @@
       "not_supported": "Ei vahvistettu",
       "cant_check": "Ei vielä tarkistettavissa",
       "not_a_claim": "Ei faktaväite"
-    }
+    },
+    "allowance_left_day": "Tänään jäljellä {remaining}/{limit} ilmaista kysymystä",
+    "allowance_left_week": "Tällä viikolla jäljellä {remaining}/{limit} ilmaista kysymystä",
+    "allowance_left_month": "Tässä kuussa jäljellä {remaining}/{limit} ilmaista kysymystä"
   },
   "answers": {
     "yours": "Omat vastaukset",
@@ -2746,7 +2748,7 @@
     "none_public": "Julkisia vastauksia ei vielä ole.",
     "none_held": "Mikään ei odota tarkistusta.",
     "index_title": "Vastaukset",
-    "index_lede": "Kysymyksiä, joihin Darglen avustaja on vastannut Darglen datan perusteella. Ilman tiliä esitettyjen kysymysten vastaukset ovat julkisia eivätkä kuulu kenellekään.",
+    "index_lede": "Kysymyksiä, joihin Dargle-assistentti on vastannut Darglen tietojen perusteella. Jokainen vastaus pysyy yksityisenä, kunnes kysyjä tekee siitä julkisen.",
     "load_more": "Näytä lisää",
     "loading": "Ladataan…",
     "not_found": "Tätä vastausta ei ole, tai et voi nähdä sitä.",
@@ -2764,8 +2766,8 @@
       "removed": "Poistettu"
     },
     "private_note": "Vain sinä näet tämän vastauksen.",
-    "anonymous_note": "Kysytty ilman tiliä: tämä vastaus on julkinen eikä kuulu kenellekään. Vain ylläpitäjät voivat muuttaa sitä.",
-    "pending_note": "Tämä kysymys odottaa, että ihminen tarkistaa sen. Siihen asti vastausta ei näytetä missään luettelossa, mutta kuka tahansa, jolla on sen linkki, voi silti lukea sen.",
+    "anonymous_note": "Kysytty ilman tiliä.",
+    "pending_note": "Ihminen tarkistaa tämän kysymyksen ennen sen julkaisemista. Siihen asti sen näkevät vain sinä ja ylläpitäjät.",
     "removed_note": "Ylläpitäjä poisti tämän vastauksen julkisesta näkymästä.",
     "cite": "Linkki tähän versioon",
     "copy": "Kopioi",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Esimerkiksi: lisää vuoden 2023 luvut ja vertaa niitä vuoteen 2022.",
     "revise_button": "Kirjoita uusi versio",
     "revising": "Kirjoitetaan uutta versiota…",
-    "publish": "Julkaise",
-    "publish_hint": "Kuka tahansa voi lukea sen, ja hakukoneet voivat listata sen. Kysymys tarkistetaan ensin.",
     "unpublish": "Muuta yksityiseksi",
     "remove": "Poista julkisesta näkymästä",
     "remove_reason": "Syy (kirjattavaksi)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle ei voi tarkistaa tätä juuri nyt. Yritä uudelleen muutaman minuutin kuluttua.",
     "action_failed": "Se ei onnistunut. Yritä uudelleen.",
     "open": "Avaa vastaus",
-    "kept_private": "Tallennettu vastauksiisi, näkyy vain sinulle. Voit julkaista sen vastauksen sivulta.",
-    "kept_public": "Tämä vastaus on julkinen: kuka tahansa, jolla on sen linkki, voi lukea sen.",
-    "kept_pending": "Tallennettu, mutta odottaa tarkistusta ennen kuin se näytetään luetteloissa.",
-    "declined": "Dargle ei vastaa tähän julkisesti. {reason}",
-    "declined_unavailable": "Dargle ei voi tarkistaa kysymyksiä juuri nyt. Yritä uudelleen muutaman minuutin kuluttua tai kirjaudu saadaksesi yksityisen vastauksen."
+    "declined": "Dargle ei vastaa tähän. {reason}",
+    "anonymous_tab": "Kysytty ilman tiliä",
+    "none_anonymous": "Kukaan ei ole vielä kysynyt ilman tiliä.",
+    "private_note_visitor": "Tämän näkevät vain sinä tässä selaimessa ja Darglen ylläpitäjät. Kirjaudu sisään, niin voit säilyttää sen tililläsi vain itsesi nähtävänä.",
+    "public_note": "Kuka tahansa voi lukea tämän vastauksen, ja se on luettelossa ”Julkiset vastaukset”.",
+    "make_public": "Tee julkiseksi",
+    "make_public_title": "Tehdäänkö tästä vastauksesta julkinen?",
+    "make_public_explain": "Kuka tahansa voi lukea tämän kysymyksen ja sen vastauksen, se näkyy luettelossa ”Julkiset vastaukset” ja hakukoneet voivat löytää sen. Kysymys tarkistetaan ensin. Voit tehdä siitä taas yksityisen milloin tahansa.",
+    "make_public_confirm": "Kyllä, tee julkiseksi",
+    "not_now": "Ei nyt",
+    "copy_link": "Kopioi linkki"
   },
   "ask_page": {
     "title": "Kysy Darglelta",
@@ -2805,8 +2811,7 @@
     "remove_source": "Poista",
     "trimmed": "Käytetään vain {n} ensimmäistä merkkiä.",
     "submit": "Kysy",
-    "public_notice": "Et ole kirjautunut sisään, joten tämä kysymys ja sen vastaus ovat julkisia: ne näkyvät sivulla, jota kuka tahansa voi lukea, yhdessä sen sivun kanssa, jolta kysymys on peräisin.",
     "sign_in_first": "Kirjaudu ensin",
-    "ask_publicly": "Kysy julkisesti"
+    "visitor_notice": "Et ole kirjautunut sisään. Kysymyksesi pysyy yksityisenä tälle selaimelle ja Darglen ylläpitäjille, ja sinulla on muutama ilmainen kysymys. Kirjaudu sisään, niin voit kysyä rajatta ja pitää vastaukset omana tietonasi."
   }
 }

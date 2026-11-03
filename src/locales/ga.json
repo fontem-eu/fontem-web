@@ -2724,10 +2724,9 @@
     "figures_untraced": "Gan aimsiú: {list}",
     "missing_data": "Sonraí nach bhfuil ag Dargle fós",
     "error": "Níorbh fhéidir an freagra a chríochnú. Bain triail eile as.",
-    "allowance_spent": "D'úsáid tú freagraí saor in aisce an lae inniu.",
+    "allowance_spent": "D'úsáid tú do cheisteanna saor in aisce faoi láthair. Is féidir leat ceist a chur arís ar {date}.",
     "sign_in": "Sínigh isteach chun leanúint ar aghaidh",
-    "sign_in_for_more": "Sínigh isteach chun do fhreagraí a choinneáil príobháideach agus leaganacha nua a iarraidh",
-    "allowance_left": "{remaining} as {limit} freagra saor in aisce fágtha inniu",
+    "sign_in_for_more": "Sínigh isteach chun gan teorainn a bheith ann",
     "verdict": {
       "supported": "Deimhnithe",
       "partly_supported": "Deimhnithe go páirteach",
@@ -2735,7 +2734,10 @@
       "not_supported": "Gan deimhniú",
       "cant_check": "Ní féidir é a sheiceáil fós",
       "not_a_claim": "Ní ráiteas fíorasach é"
-    }
+    },
+    "allowance_left_day": "{remaining} as {limit} ceist saor in aisce fágtha inniu",
+    "allowance_left_week": "{remaining} as {limit} ceist saor in aisce fágtha an tseachtain seo",
+    "allowance_left_month": "{remaining} as {limit} ceist saor in aisce fágtha an mhí seo"
   },
   "answers": {
     "yours": "Do fhreagraí",
@@ -2746,7 +2748,7 @@
     "none_public": "Níl aon fhreagraí poiblí ann fós.",
     "none_held": "Níl aon rud ag fanacht le hathbhreithniú.",
     "index_title": "Freagraí",
-    "index_lede": "Ceisteanna a d'fhreagair cúntóir Dargle ó shonraí Dargle. Tá freagraí ar cheisteanna a cuireadh gan chuntas poiblí, agus ní le haon duine iad.",
+    "index_lede": "Ceisteanna a d'fhreagair cúntóir Dargle ó shonraí Dargle. Fanann gach freagra príobháideach go dtí go ndéanann an té a d'fhiafraigh poiblí é.",
     "load_more": "Taispeáin tuilleadh",
     "loading": "Á luchtú…",
     "not_found": "Níl an freagra seo ann, nó ní féidir leat é a fheiceáil.",
@@ -2764,8 +2766,8 @@
       "removed": "Bainte"
     },
     "private_note": "Is tusa amháin a fheiceann an freagra seo.",
-    "anonymous_note": "Curtha gan chuntas: tá an freagra seo poiblí agus ní le haon duine é. Ní féidir ach le riarthóirí é a athrú.",
-    "pending_note": "Tá an cheist seo ag fanacht go seiceálfaidh duine í. Go dtí sin níl an freagra liostaithe áit ar bith; is féidir le duine ar bith a bhfuil a nasc aige é a léamh fós.",
+    "anonymous_note": "Curtha gan chuntas.",
+    "pending_note": "Tá duine ag seiceáil na ceiste seo sula dtéann sí poiblí. Go dtí sin, is tusa agus na riarthóirí amháin a fheiceann í.",
     "removed_note": "Bhain riarthóir an freagra seo ón amharc poiblí.",
     "cite": "Nasc chuig an leagan seo",
     "copy": "Cóipeáil",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Mar shampla: cuir figiúirí 2023 leis agus cuir i gcomparáid iad le 2022.",
     "revise_button": "Scríobh leagan nua",
     "revising": "Leagan nua á scríobh…",
-    "publish": "Foilsigh",
-    "publish_hint": "Beidh duine ar bith in ann é a léamh, agus is féidir le hinnill chuardaigh é a liostú. Seiceáiltear an cheist ar dtús.",
     "unpublish": "Déan príobháideach",
     "remove": "Bain ón amharc poiblí",
     "remove_reason": "Cúis, don taifead",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Ní féidir le Dargle é seo a sheiceáil faoi láthair. Bain triail eile as i gceann cúpla nóiméad.",
     "action_failed": "Níor oibrigh sé sin. Bain triail eile as.",
     "open": "Oscail an freagra",
-    "kept_private": "Coinnithe i do fhreagraí, le feiceáil agatsa amháin. Is féidir leat é a fhoilsiú óna leathanach féin.",
-    "kept_public": "Tá an freagra seo poiblí: is féidir le duine ar bith a bhfuil a nasc aige é a léamh.",
-    "kept_pending": "Coinnithe, ach ag fanacht le hathbhreithniú sula liostaítear é.",
-    "declined": "Ní fhreagróidh Dargle é seo go poiblí. {reason}",
-    "declined_unavailable": "Ní féidir le Dargle ceisteanna a sheiceáil faoi láthair. Bain triail eile as i gceann cúpla nóiméad, nó sínigh isteach chun freagra príobháideach a fháil."
+    "declined": "Ní fhreagróidh Dargle é seo. {reason}",
+    "anonymous_tab": "Curtha gan chuntas",
+    "none_anonymous": "Níor chuir aon duine ceist gan chuntas go fóill.",
+    "private_note_visitor": "Is tusa amháin, sa bhrabhsálaí seo, agus riarthóirí Dargle a fheiceann é seo. Sínigh isteach chun é a choinneáil i do chuntas, le feiceáil agatsa amháin.",
+    "public_note": "Is féidir le duine ar bith an freagra seo a léamh, agus tá sé liostaithe faoi “Freagraí poiblí”.",
+    "make_public": "Déan poiblí",
+    "make_public_title": "An ndéanfar an freagra seo poiblí?",
+    "make_public_explain": "Beidh duine ar bith in ann an cheist seo agus a freagra a léamh, beidh sí liostaithe faoi “Freagraí poiblí”, agus is féidir le hinnill chuardaigh í a aimsiú. Seiceáiltear an cheist ar dtús. Is féidir leat í a dhéanamh príobháideach arís am ar bith.",
+    "make_public_confirm": "Is ea, déan poiblí é",
+    "not_now": "Ní anois",
+    "copy_link": "Cóipeáil an nasc"
   },
   "ask_page": {
     "title": "Fiafraigh de Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Bain",
     "trimmed": "Ní úsáidtear ach na chéad {n} carachtar.",
     "submit": "Cuir ceist",
-    "public_notice": "Níl tú sínithe isteach, mar sin beidh an cheist seo agus a freagra poiblí, ar leathanach is féidir le duine ar bith a léamh, mar aon leis an leathanach ónar tháinig sí.",
     "sign_in_first": "Sínigh isteach ar dtús",
-    "ask_publicly": "Cuir ceist go poiblí"
+    "visitor_notice": "Níl tú sínithe isteach. Fanann do cheist príobháideach don bhrabhsálaí seo agus do riarthóirí Dargle, agus tá roinnt ceisteanna saor in aisce agat. Sínigh isteach chun ceisteanna a chur gan teorainn agus do fhreagraí a choinneáil duit féin."
   }
 }

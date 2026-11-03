@@ -2724,10 +2724,9 @@
     "figures_untraced": "Niet teruggevonden: {list}",
     "missing_data": "Data die Dargle nog niet heeft",
     "error": "Het antwoord kon niet worden afgerond. Probeer het opnieuw.",
-    "allowance_spent": "Je hebt de gratis antwoorden van vandaag gebruikt.",
+    "allowance_spent": "U hebt uw gratis vragen voorlopig gebruikt. U kunt op {date} weer iets vragen.",
     "sign_in": "Log in om verder te vragen",
-    "sign_in_for_more": "Log in om je antwoorden privé te houden en om nieuwe versies te vragen",
-    "allowance_left": "Nog {remaining} van {limit} gratis antwoorden vandaag",
+    "sign_in_for_more": "Meld u aan voor geen limiet",
     "verdict": {
       "supported": "Bevestigd",
       "partly_supported": "Deels bevestigd",
@@ -2735,7 +2734,10 @@
       "not_supported": "Niet bevestigd",
       "cant_check": "Nog niet te controleren",
       "not_a_claim": "Geen feitelijke bewering"
-    }
+    },
+    "allowance_left_day": "Vandaag nog {remaining} van {limit} gratis vragen",
+    "allowance_left_week": "Deze week nog {remaining} van {limit} gratis vragen",
+    "allowance_left_month": "Deze maand nog {remaining} van {limit} gratis vragen"
   },
   "answers": {
     "yours": "Jouw antwoorden",
@@ -2746,7 +2748,7 @@
     "none_public": "Nog geen openbare antwoorden.",
     "none_held": "Er wacht niets op controle.",
     "index_title": "Antwoorden",
-    "index_lede": "Vragen die de Dargle-assistent heeft beantwoord met de data van Dargle. Antwoorden op vragen die zonder account zijn gesteld, zijn openbaar en van niemand.",
+    "index_lede": "Vragen die de Dargle-assistent heeft beantwoord met gegevens van Dargle. Elk antwoord blijft privé totdat degene die het vroeg het openbaar maakt.",
     "load_more": "Meer tonen",
     "loading": "Laden…",
     "not_found": "Dit antwoord bestaat niet, of je kunt het niet zien.",
@@ -2764,8 +2766,8 @@
       "removed": "Verwijderd"
     },
     "private_note": "Alleen jij kunt dit antwoord zien.",
-    "anonymous_note": "Gesteld zonder account: dit antwoord is openbaar en van niemand. Alleen beheerders kunnen het wijzigen.",
-    "pending_note": "Deze vraag wacht tot een mens hem controleert. Tot dan staat het antwoord nergens in een lijst; iedereen met de link kan het wel lezen.",
+    "anonymous_note": "Gesteld zonder account.",
+    "pending_note": "Een persoon controleert deze vraag voordat hij openbaar wordt. Tot die tijd kunnen alleen u en de beheerders hem zien.",
     "removed_note": "Een beheerder heeft dit antwoord uit de openbare weergave gehaald.",
     "cite": "Link naar deze versie",
     "copy": "Kopiëren",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Bijvoorbeeld: voeg de cijfers van 2023 toe en vergelijk ze met 2022.",
     "revise_button": "Nieuwe versie schrijven",
     "revising": "Nieuwe versie wordt geschreven…",
-    "publish": "Publiceren",
-    "publish_hint": "Iedereen kan het dan lezen, en zoekmachines kunnen het opnemen. De vraag wordt eerst gecontroleerd.",
     "unpublish": "Privé maken",
     "remove": "Uit openbare weergave halen",
     "remove_reason": "Reden, voor het dossier",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle kan dit nu niet controleren. Probeer het over een paar minuten opnieuw.",
     "action_failed": "Dat lukte niet. Probeer het opnieuw.",
     "open": "Het antwoord openen",
-    "kept_private": "Bewaard bij je antwoorden, alleen zichtbaar voor jou. Je kunt het publiceren vanaf de pagina van het antwoord.",
-    "kept_public": "Dit antwoord is openbaar: iedereen met de link kan het lezen.",
-    "kept_pending": "Bewaard, maar vastgehouden voor controle voordat het in lijsten verschijnt.",
-    "declined": "Dargle beantwoordt dit niet openbaar. {reason}",
-    "declined_unavailable": "Dargle kan nu geen vragen controleren. Probeer het over een paar minuten opnieuw, of log in voor een privéantwoord."
+    "declined": "Dargle beantwoordt dit niet. {reason}",
+    "anonymous_tab": "Gesteld zonder account",
+    "none_anonymous": "Nog niemand heeft iets gevraagd zonder account.",
+    "private_note_visitor": "Alleen u, in deze browser, en de beheerders van Dargle kunnen dit zien. Meld u aan om het in uw account te bewaren, alleen zichtbaar voor u.",
+    "public_note": "Iedereen kan dit antwoord lezen, en het staat onder ‘Openbare antwoorden’.",
+    "make_public": "Openbaar maken",
+    "make_public_title": "Dit antwoord openbaar maken?",
+    "make_public_explain": "Iedereen kan deze vraag en het antwoord lezen, het komt onder ‘Openbare antwoorden’ te staan en zoekmachines kunnen het vinden. De vraag wordt eerst gecontroleerd. U kunt het op elk moment weer privé maken.",
+    "make_public_confirm": "Ja, openbaar maken",
+    "not_now": "Niet nu",
+    "copy_link": "Link kopiëren"
   },
   "ask_page": {
     "title": "Vraag het Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Verwijderen",
     "trimmed": "Alleen de eerste {n} tekens worden gebruikt.",
     "submit": "Vraag stellen",
-    "public_notice": "Je bent niet ingelogd, dus deze vraag en het antwoord worden openbaar, op een pagina die iedereen kan lezen, samen met de pagina waar de vraag vandaan komt.",
     "sign_in_first": "Log eerst in",
-    "ask_publicly": "Openbaar vragen"
+    "visitor_notice": "U bent niet aangemeld. Uw vraag blijft privé voor deze browser en de beheerders van Dargle, en u hebt een paar gratis vragen. Meld u aan om zonder limiet te vragen en uw antwoorden voor uzelf te houden."
   }
 }

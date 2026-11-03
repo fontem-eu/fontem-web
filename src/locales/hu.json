@@ -2724,10 +2724,9 @@
     "figures_untraced": "Nem visszakereshető: {list}",
     "missing_data": "Adatok, amelyek Dargle-nél még nincsenek",
     "error": "A választ nem sikerült befejezni. Próbáld újra.",
-    "allowance_spent": "A mai ingyenes válaszokat felhasználtad.",
+    "allowance_spent": "Egyelőre felhasználta az ingyenes kérdéseit. Ezen a napon kérdezhet újra: {date}.",
     "sign_in": "Jelentkezz be a további kérdésekhez",
-    "sign_in_for_more": "Jelentkezz be, hogy a válaszaid privátak maradjanak, és új változatokat kérhess",
-    "allowance_left": "Ma még {remaining} ingyenes válasz maradt a {limit}-ból",
+    "sign_in_for_more": "Jelentkezzen be a korlátlan használathoz",
     "verdict": {
       "supported": "Alátámasztva",
       "partly_supported": "Részben alátámasztva",
@@ -2735,7 +2734,10 @@
       "not_supported": "Nincs alátámasztva",
       "cant_check": "Még nem ellenőrizhető",
       "not_a_claim": "Nem ténybeli állítás"
-    }
+    },
+    "allowance_left_day": "Ma még {remaining} / {limit} ingyenes kérdés maradt",
+    "allowance_left_week": "Ezen a héten még {remaining} / {limit} ingyenes kérdés maradt",
+    "allowance_left_month": "Ebben a hónapban még {remaining} / {limit} ingyenes kérdés maradt"
   },
   "answers": {
     "yours": "A válaszaid",
@@ -2746,7 +2748,7 @@
     "none_public": "Még nincsenek nyilvános válaszok.",
     "none_held": "Semmi sem vár ellenőrzésre.",
     "index_title": "Válaszok",
-    "index_lede": "Kérdések, amelyekre Dargle asszisztense válaszolt Dargle adataiból. A fiók nélkül feltett kérdésekre adott válaszok nyilvánosak, és senkihez sem tartoznak.",
+    "index_lede": "A Dargle asszisztens által a Dargle adataiból megválaszolt kérdések. Minden válasz privát marad, amíg a kérdező nyilvánossá nem teszi.",
     "load_more": "Több megjelenítése",
     "loading": "Betöltés…",
     "not_found": "Ez a válasz nem létezik, vagy nem láthatod.",
@@ -2764,8 +2766,8 @@
       "removed": "Eltávolítva"
     },
     "private_note": "Ezt a választ csak te látod.",
-    "anonymous_note": "Fiók nélkül feltett kérdés: ez a válasz nyilvános, és senkihez sem tartozik. Csak az adminisztrátorok módosíthatják.",
-    "pending_note": "Ez a kérdés arra vár, hogy egy ember ellenőrizze. Addig a válasz sehol sem jelenik meg a listákban, de a hivatkozásával bárki elolvashatja.",
+    "anonymous_note": "Fiók nélkül feltett kérdés.",
+    "pending_note": "Egy ember ellenőrzi ezt a kérdést, mielőtt nyilvános lenne. Addig csak Ön és az adminisztrátorok láthatják.",
     "removed_note": "Egy adminisztrátor eltávolította ezt a választ a nyilvános nézetből.",
     "cite": "Hivatkozás erre a változatra",
     "copy": "Másolás",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Például: add hozzá a 2023-as adatokat, és hasonlítsd össze őket a 2022-esekkel.",
     "revise_button": "Új változat írása",
     "revising": "Új változat készül…",
-    "publish": "Közzététel",
-    "publish_hint": "Bárki elolvashatja, és a keresőmotorok is listázhatják. A kérdést előbb ellenőrizzük.",
     "unpublish": "Priváttá tétel",
     "remove": "Eltávolítás a nyilvános nézetből",
     "remove_reason": "Indoklás (a nyilvántartáshoz)",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle most nem tudja ezt ellenőrizni. Próbáld újra néhány perc múlva.",
     "action_failed": "Ez nem sikerült. Próbáld újra.",
     "open": "A válasz megnyitása",
-    "kept_private": "Elmentve a válaszaid közé, csak te látod. Az oldaláról közzéteheted.",
-    "kept_public": "Ez a válasz nyilvános: a hivatkozásával bárki elolvashatja.",
-    "kept_pending": "Elmentve, de a listázás előtt ellenőrzésre vár.",
-    "declined": "Dargle erre nem válaszol nyilvánosan. {reason}",
-    "declined_unavailable": "Dargle most nem tud kérdéseket ellenőrizni. Próbáld újra néhány perc múlva, vagy jelentkezz be egy privát válaszért."
+    "declined": "A Dargle erre nem válaszol. {reason}",
+    "anonymous_tab": "Fiók nélkül feltett",
+    "none_anonymous": "Még senki sem kérdezett fiók nélkül.",
+    "private_note_visitor": "Ezt csak Ön láthatja ebben a böngészőben, valamint a Dargle adminisztrátorai. Jelentkezzen be, hogy a fiókjában tartsa, és csak Ön lássa.",
+    "public_note": "Ezt a választ bárki elolvashatja, és a(z) „Nyilvános válaszok” alatt szerepel.",
+    "make_public": "Nyilvánossá tétel",
+    "make_public_title": "Nyilvánossá teszi ezt a választ?",
+    "make_public_explain": "Ezt a kérdést és a választ bárki elolvashatja, a(z) „Nyilvános válaszok” alatt fog szerepelni, és a keresők is megtalálhatják. A kérdést először ellenőrizzük. Bármikor újra priváttá teheti.",
+    "make_public_confirm": "Igen, legyen nyilvános",
+    "not_now": "Most nem",
+    "copy_link": "Hivatkozás másolása"
   },
   "ask_page": {
     "title": "Kérdezd Dargle-t",
@@ -2805,8 +2811,7 @@
     "remove_source": "Eltávolítás",
     "trimmed": "Csak az első {n} karaktert használjuk.",
     "submit": "Kérdezz",
-    "public_notice": "Nem vagy bejelentkezve, ezért ez a kérdés és a rá adott válasz nyilvános lesz, egy bárki által olvasható oldalon, azzal az oldallal együtt, ahonnan származik.",
     "sign_in_first": "Előbb jelentkezz be",
-    "ask_publicly": "Kérdezz nyilvánosan"
+    "visitor_notice": "Nincs bejelentkezve. Kérdése privát marad, csak ez a böngésző és a Dargle adminisztrátorai látják, és van néhány ingyenes kérdése. Jelentkezzen be, hogy korlátlanul kérdezhessen, és a válaszait megtarthassa magának."
   }
 }

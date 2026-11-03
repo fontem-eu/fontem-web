@@ -47,12 +47,27 @@ describe('AskView', () => {
     expect(globalThis.location.pathname + globalThis.location.search + globalThis.location.hash).toBe('/ask')
   })
 
-  it('a visitor is told it will be public and chooses, even from the extension', async () => {
+  it('a visitor from the extension is asked for straight away too: the answer is private', async () => {
     const { w } = await open(checking)
-    expect(w.find('[data-testid="answer"]').exists()).toBe(false)
-    expect(w.find('[data-testid="ask-public-notice"]').text()).toContain('public')
-    await w.find('[data-testid="ask-form"]').trigger('submit')
     expect(w.find('[data-testid="answer"]').text()).toContain('Spain got the most.')
+  })
+
+  it('a visitor who has yet to ask is told what it means, and can sign in first', async () => {
+    const { w } = await open(`/ask?${new URLSearchParams({ text: 'A claim.' })}`)
+    expect(w.find('[data-testid="answer"]').exists()).toBe(false)
+    const notice = w.find('[data-testid="ask-visitor-notice"]').text()
+    expect(notice).toContain('private')
+    expect(notice).toContain("Dargle's administrators")
+    expect(w.find('[data-testid="ask-sign-in-first"]').exists()).toBe(true)
+    await w.find('[data-testid="ask-form"]').trigger('submit')
+    expect(w.find('[data-testid="answer"]').text()).toContain('A claim.')
+  })
+
+  it('signed in, nothing to explain', async () => {
+    authed.value = true
+    const { w } = await open(`/ask?${new URLSearchParams({ text: 'A claim.' })}`)
+    expect(w.find('[data-testid="ask-visitor-notice"]').exists()).toBe(false)
+    expect(w.find('[data-testid="ask-sign-in-first"]').exists()).toBe(false)
   })
 
   it('the source can be taken off before asking', async () => {
@@ -64,7 +79,7 @@ describe('AskView', () => {
   })
 
   it('signing in first keeps the text for the way back', async () => {
-    const { w, router } = await open(checking)
+    const { w, router } = await open(`/ask#${new URLSearchParams({ quote: 'Spain got the most.', source: 'https://news.example/a' })}`)
     await w.find('[data-testid="ask-sign-in-first"]').trigger('click')
     await flushPromises()
     expect(router.currentRoute.value.path).toBe('/login')

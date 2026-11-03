@@ -2724,10 +2724,9 @@
     "figures_untraced": "Non ritrovate: {list}",
     "missing_data": "Dati che Dargle non ha ancora",
     "error": "Non è stato possibile completare la risposta. Riprova.",
-    "allowance_spent": "Hai usato le risposte gratuite di oggi.",
+    "allowance_spent": "Ha usato le sue domande gratuite per ora. Potrà chiedere di nuovo il {date}.",
     "sign_in": "Accedi per continuare a chiedere",
-    "sign_in_for_more": "Accedi per mantenere private le tue risposte e chiedere nuove versioni",
-    "allowance_left": "Restano {remaining} risposte gratuite su {limit} oggi",
+    "sign_in_for_more": "Acceda per non avere limiti",
     "verdict": {
       "supported": "Confermato",
       "partly_supported": "Parzialmente confermato",
@@ -2735,7 +2734,10 @@
       "not_supported": "Non confermato",
       "cant_check": "Non ancora verificabile",
       "not_a_claim": "Non è un'affermazione fattuale"
-    }
+    },
+    "allowance_left_day": "{remaining} domande gratuite su {limit} rimaste oggi",
+    "allowance_left_week": "{remaining} domande gratuite su {limit} rimaste questa settimana",
+    "allowance_left_month": "{remaining} domande gratuite su {limit} rimaste questo mese"
   },
   "answers": {
     "yours": "Le tue risposte",
@@ -2746,7 +2748,7 @@
     "none_public": "Ancora nessuna risposta pubblica.",
     "none_held": "Niente in attesa di revisione.",
     "index_title": "Risposte",
-    "index_lede": "Domande a cui l'assistente di Dargle ha risposto con i dati di Dargle. Le risposte alle domande fatte senza un account sono pubbliche e non appartengono a nessuno.",
+    "index_lede": "Domande a cui l'assistente di Dargle ha risposto con i dati di Dargle. Ogni risposta resta privata finché chi ha chiesto non la rende pubblica.",
     "load_more": "Mostra altre",
     "loading": "Caricamento…",
     "not_found": "Questa risposta non esiste, oppure non puoi vederla.",
@@ -2764,8 +2766,8 @@
       "removed": "Rimossa"
     },
     "private_note": "Solo tu puoi vedere questa risposta.",
-    "anonymous_note": "Fatta senza account: questa risposta è pubblica e non appartiene a nessuno. Solo gli amministratori possono modificarla.",
-    "pending_note": "Questa domanda aspetta che una persona la controlli. Fino ad allora la risposta non compare in nessun elenco; chiunque abbia il link può comunque leggerla.",
+    "anonymous_note": "Posta senza account.",
+    "pending_note": "Una persona sta controllando questa domanda prima che diventi pubblica. Fino ad allora possono vederla solo lei e gli amministratori.",
     "removed_note": "Un amministratore ha rimosso questa risposta dalla vista pubblica.",
     "cite": "Link a questa versione",
     "copy": "Copia",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Per esempio: aggiungi i dati del 2023 e confrontali con il 2022.",
     "revise_button": "Scrivi una nuova versione",
     "revising": "Scrittura della nuova versione…",
-    "publish": "Pubblica",
-    "publish_hint": "Chiunque potrà leggerla e i motori di ricerca potranno indicizzarla. Prima viene controllata la domanda.",
     "unpublish": "Rendi privata",
     "remove": "Rimuovi dalla vista pubblica",
     "remove_reason": "Motivo, per memoria",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle non può verificarlo in questo momento. Riprova tra qualche minuto.",
     "action_failed": "Non ha funzionato. Riprova.",
     "open": "Apri la risposta",
-    "kept_private": "Salvata tra le tue risposte, visibile solo a te. Puoi pubblicarla dalla sua pagina.",
-    "kept_public": "Questa risposta è pubblica: chiunque abbia il link può leggerla.",
-    "kept_pending": "Salvata, ma in attesa di revisione prima di comparire negli elenchi.",
-    "declined": "Dargle non risponderà pubblicamente a questa domanda. {reason}",
-    "declined_unavailable": "Dargle non può verificare le domande in questo momento. Riprova tra qualche minuto, oppure accedi per una risposta privata."
+    "declined": "Dargle non risponderà a questo. {reason}",
+    "anonymous_tab": "Poste senza account",
+    "none_anonymous": "Nessuno ha ancora chiesto senza account.",
+    "private_note_visitor": "Possono vederlo solo lei, in questo browser, e gli amministratori di Dargle. Acceda per conservarlo nel suo account, visibile solo a lei.",
+    "public_note": "Chiunque può leggere questa risposta, ed è elencata in «Risposte pubbliche».",
+    "make_public": "Rendi pubblica",
+    "make_public_title": "Rendere pubblica questa risposta?",
+    "make_public_explain": "Chiunque potrà leggere questa domanda e la sua risposta, sarà elencata in «Risposte pubbliche» e i motori di ricerca potranno trovarla. La domanda viene prima controllata. Può renderla di nuovo privata in qualsiasi momento.",
+    "make_public_confirm": "Sì, rendila pubblica",
+    "not_now": "Non ora",
+    "copy_link": "Copia il link"
   },
   "ask_page": {
     "title": "Chiedi a Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Rimuovi",
     "trimmed": "Vengono usati solo i primi {n} caratteri.",
     "submit": "Chiedi",
-    "public_notice": "Non hai effettuato l'accesso, quindi questa domanda e la sua risposta saranno pubbliche, su una pagina che chiunque può leggere, insieme alla pagina da cui proviene.",
     "sign_in_first": "Accedi prima",
-    "ask_publicly": "Chiedi pubblicamente"
+    "visitor_notice": "Non ha effettuato l'accesso. La sua domanda resta privata per questo browser e gli amministratori di Dargle, e ha alcune domande gratuite. Acceda per chiedere senza limiti e tenere le risposte per sé."
   }
 }

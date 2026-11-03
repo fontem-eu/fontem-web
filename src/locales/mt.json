@@ -2724,10 +2724,9 @@
     "figures_untraced": "Ma nstabux: {list}",
     "missing_data": "Dejta li Dargle għad m'għandux",
     "error": "It-tweġiba ma setgħetx titlesta. Erġa' pprova.",
-    "allowance_spent": "Użajt it-tweġibiet b'xejn tal-lum.",
+    "allowance_spent": "Użajt id-domandi b'xejn tiegħek għalissa. Tista' terġa' tistaqsi fi {date}.",
     "sign_in": "Idħol biex tkompli tistaqsi",
-    "sign_in_for_more": "Idħol biex iżżomm it-tweġibiet tiegħek privati u titlob verżjonijiet ġodda",
-    "allowance_left": "Fadal {remaining} minn {limit} tweġibiet b'xejn illum",
+    "sign_in_for_more": "Idħol biex ma jkunx hemm limitu",
     "verdict": {
       "supported": "Ikkonfermat",
       "partly_supported": "Ikkonfermat parzjalment",
@@ -2735,7 +2734,10 @@
       "not_supported": "Mhux ikkonfermat",
       "cant_check": "Għadu ma jistax jiġi vverifikat",
       "not_a_claim": "Mhix stqarrija fattwali"
-    }
+    },
+    "allowance_left_day": "Fadal {remaining} minn {limit} domandi b'xejn illum",
+    "allowance_left_week": "Fadal {remaining} minn {limit} domandi b'xejn din il-ġimgħa",
+    "allowance_left_month": "Fadal {remaining} minn {limit} domandi b'xejn dan ix-xahar"
   },
   "answers": {
     "yours": "It-tweġibiet tiegħek",
@@ -2746,7 +2748,7 @@
     "none_public": "Għad m'hemm l-ebda tweġiba pubblika.",
     "none_held": "M'hemm xejn jistenna r-reviżjoni.",
     "index_title": "Tweġibiet",
-    "index_lede": "Mistoqsijiet imwieġba mill-assistent ta' Dargle mid-dejta ta' Dargle. It-tweġibiet għal mistoqsijiet magħmula mingħajr kont huma pubbliċi u ma jappartjenu lil ħadd.",
+    "index_lede": "Domandi mwieġba mill-assistent ta' Dargle mid-dejta ta' Dargle. Kull tweġiba tibqa' privata sakemm min staqsa jagħmilha pubblika.",
     "load_more": "Uri aktar",
     "loading": "Qed jitgħabba…",
     "not_found": "Din it-tweġiba ma teżistix, jew ma tistax taraha.",
@@ -2764,8 +2766,8 @@
       "removed": "Imneħħija"
     },
     "private_note": "Int biss tista' tara din it-tweġiba.",
-    "anonymous_note": "Magħmula mingħajr kont: din it-tweġiba hija pubblika u ma tappartjeni lil ħadd. L-amministraturi biss jistgħu jibdluha.",
-    "pending_note": "Din il-mistoqsija qed tistenna li persuna tiċċekkjaha. Sa dakinhar it-tweġiba mhi elenkata mkien; kull min għandu l-link tagħha xorta jista' jaqraha.",
+    "anonymous_note": "Mistoqsija mingħajr kont.",
+    "pending_note": "Persuna qed tiċċekkja din id-domanda qabel ma ssir pubblika. Sa dakinhar, jistgħu jarawha biss int u l-amministraturi.",
     "removed_note": "Amministratur neħħa din it-tweġiba mill-wiri pubbliku.",
     "cite": "Link għal din il-verżjoni",
     "copy": "Ikkopja",
@@ -2775,8 +2777,6 @@
     "revise_placeholder": "Pereżempju: żid iċ-ċifri tal-2023 u qabbilhom mal-2022.",
     "revise_button": "Ikteb verżjoni ġdida",
     "revising": "Qed tinkiteb verżjoni ġdida…",
-    "publish": "Ippubblika",
-    "publish_hint": "Kulħadd ikun jista' jaqraha, u l-magni tat-tfittxija jistgħu jelenkawha. Il-mistoqsija tiġi ċċekkjata l-ewwel.",
     "unpublish": "Agħmilha privata",
     "remove": "Neħħiha mill-wiri pubbliku",
     "remove_reason": "Raġuni, għar-rekord",
@@ -2788,11 +2788,17 @@
     "check_unavailable": "Dargle ma jistax jiċċekkja dan bħalissa. Erġa' pprova fi ftit minuti.",
     "action_failed": "Dan ma ħadimx. Erġa' pprova.",
     "open": "Iftaħ it-tweġiba",
-    "kept_private": "Miżmuma fit-tweġibiet tiegħek, tidher għalik biss. Tista' tippubblikaha mill-paġna tagħha.",
-    "kept_public": "Din it-tweġiba hija pubblika: kull min għandu l-link tagħha jista' jaqraha.",
-    "kept_pending": "Miżmuma, iżda qed tistenna r-reviżjoni qabel ma tiġi elenkata.",
-    "declined": "Dargle mhux se jwieġeb dan pubblikament. {reason}",
-    "declined_unavailable": "Dargle ma jistax jiċċekkja mistoqsijiet bħalissa. Erġa' pprova fi ftit minuti, jew idħol għal tweġiba privata."
+    "declined": "Dargle mhux se jwieġeb dan. {reason}",
+    "anonymous_tab": "Mistoqsija mingħajr kont",
+    "none_anonymous": "Għadu ħadd ma staqsa mingħajr kont.",
+    "private_note_visitor": "Dan jistgħu jarawh biss int, f'dan il-browser, u l-amministraturi ta' Dargle. Idħol biex iżżommu fil-kont tiegħek, viżibbli għalik biss.",
+    "public_note": "Kulħadd jista' jaqra din it-tweġiba, u hija elenkata taħt “Tweġibiet pubbliċi”.",
+    "make_public": "Agħmel pubblika",
+    "make_public_title": "Tagħmel din it-tweġiba pubblika?",
+    "make_public_explain": "Kulħadd ikun jista' jaqra din id-domanda u t-tweġiba tagħha, tkun elenkata taħt “Tweġibiet pubbliċi”, u l-magni tat-tfittxija jistgħu jsibuha. Id-domanda tiġi ċċekkjata l-ewwel. Tista' terġa' tagħmilha privata f'kull ħin.",
+    "make_public_confirm": "Iva, agħmilha pubblika",
+    "not_now": "Mhux issa",
+    "copy_link": "Ikkopja l-link"
   },
   "ask_page": {
     "title": "Staqsi lil Dargle",
@@ -2805,8 +2811,7 @@
     "remove_source": "Neħħi",
     "trimmed": "Jintużaw biss l-ewwel {n} karattru.",
     "submit": "Staqsi",
-    "public_notice": "Ma dħaltx, għalhekk din il-mistoqsija u t-tweġiba tagħha se jkunu pubbliċi, f'paġna li kulħadd jista' jaqra, flimkien mal-paġna minn fejn ġiet.",
     "sign_in_first": "L-ewwel idħol",
-    "ask_publicly": "Staqsi pubblikament"
+    "visitor_notice": "Ma dħaltx fil-kont. Id-domanda tiegħek tibqa' privata għal dan il-browser u għall-amministraturi ta' Dargle, u għandek ftit domandi b'xejn. Idħol biex tistaqsi mingħajr limitu u żżomm it-tweġibi għalik."
   }
 }

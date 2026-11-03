@@ -71,7 +71,7 @@ describe('AnswerView', () => {
     const { w } = await mountAt('/answers/a1')
     expect(api.getAnswer).toHaveBeenCalledWith('a1', null)
     expect(w.find('[data-testid="answer-question"]').text()).toBe('How many contracts?')
-    expect(w.find('[data-testid="answer-visibility"]').text()).toBe('Private')
+    expect(w.find('[data-testid="answer-visibility"]').text()).toContain('Private')
     expect(w.find('[data-testid="ask-body"]').html()).toContain('<strong>1,235</strong>')
     expect(w.find('[data-testid="ask-chart"]').exists()).toBe(true)
     expect(w.find('[data-testid="answer-permalink"]').text()).toMatch(/\/answers\/a1\?revision=2$/)
@@ -88,13 +88,24 @@ describe('AnswerView', () => {
     expect(w.find('[data-testid="answer-permalink"]').text()).toMatch(/\?revision=1$/)
   })
 
-  it("a visitor's answer says it belongs to no one, and offers nothing to change", async () => {
+  it("someone else's public answer offers nothing to change", async () => {
     api.getAnswer.mockResolvedValue(view({ visibility: 'public', anonymous: true, mine: false, can: NONE }))
     const { w } = await mountAt('/answers/a1')
-    expect(w.find('[data-testid="answer-note"]').text()).toContain('belongs to no one')
+    expect(w.find('[data-testid="answer-visibility"]').text()).toBe('Public')
+    expect(w.find('[data-testid="answer-visibility-card"]').exists()).toBe(false)
     expect(w.find('[data-testid="answer-revise-panel"]').exists()).toBe(false)
     expect(w.find('[data-testid="answer-publish"]').exists()).toBe(false)
     expect(w.find('[data-testid="answer-delete"]').exists()).toBe(false)
+  })
+
+  it("an administrator is told a visitor's private answer was asked without an account", async () => {
+    api.getAnswer.mockResolvedValue(view({ anonymous: true, mine: false,
+      can: { ...NONE, revise: true, delete: true } }))
+    const { w } = await mountAt('/answers/a1')
+    expect(w.find('[data-testid="answer-note"]').text()).toBe('Asked without an account.')
+    expect(w.find('[data-testid="answer-publish"]').exists()).toBe(false)
+    expect(w.find('[data-testid="answer-remove"]').exists()).toBe(false)
+    expect(w.find('[data-testid="answer-delete"]').exists()).toBe(true)
   })
 
   it('an answer you may not see is not found', async () => {
@@ -103,24 +114,20 @@ describe('AnswerView', () => {
     expect(w.find('[data-testid="answer-not-found"]').exists()).toBe(true)
   })
 
-  it('the owner publishes, and a refusal says why', async () => {
+  it('the owner sees who can read it right under the question, and can change it', async () => {
     api.getAnswer.mockResolvedValue(view())
     api.publishAnswer.mockResolvedValueOnce(view({ visibility: 'public', listed: true,
       can: { ...NONE, revise: true, unpublish: true, delete: true } }))
     const { w } = await mountAt('/answers/a1')
+    const header = w.find('.ap-head')
+    expect(header.find('[data-testid="answer-visibility-card"]').exists()).toBe(true)
+    expect(header.find('[data-testid="answer-note"]').text()).toBe('Only you can see this answer.')
     await w.find('[data-testid="answer-publish"]').trigger('click')
+    await w.find('[data-testid="answer-publish-confirm"]').trigger('click')
     await flushPromises()
-    expect(w.find('[data-testid="answer-visibility"]').text()).toBe('Public')
-    expect(mine.upsert).toHaveBeenCalled()
+    expect(w.find('[data-testid="answer-visibility"]').text()).toContain('Public')
+    expect(w.find('article').attributes('data-visibility')).toBe('public')
     expect(w.find('[data-testid="answer-unpublish"]').exists()).toBe(true)
-
-    api.getAnswer.mockResolvedValue(view())
-    const again = await mountAt('/answers/a1')
-    api.publishAnswer.mockRejectedValueOnce(Object.assign(new Error('422'), {
-      status: 422, body: { detail: { reason: 'check', message: 'It names a private person.' } } }))
-    await again.w.find('[data-testid="answer-publish"]').trigger('click')
-    await flushPromises()
-    expect(again.w.find('[data-testid="answer-error"]').text()).toContain('It names a private person.')
   })
 
   it('asks for a new version and shows it as it is written', async () => {

@@ -4,20 +4,22 @@
  * (community-api src/ask/answers.py).
  *
  * The assistant wrote it and only the assistant changes it: the people who
- * may (its owner; for a visitor's answer, administrators only) ask for a new
- * version with feedback, and every version stays readable at
- * ?revision=<n>, so a link to one keeps showing what it showed. What each
- * viewer may do comes from the answer itself (`can`), decided server-side.
+ * may (its owner, an administrator) ask for a new version with feedback, and
+ * every version stays readable at ?revision=<n>, so a link to one keeps showing
+ * what it showed. What each viewer may do comes from the answer itself (`can`),
+ * decided server-side. Its owner sees who can read it, and changes that, right
+ * under the question (AnswerVisibility).
  */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  deleteAnswer, getAnswer, publishAnswer, removeAnswer, restoreAnswer, streamRevision,
-  unpublishAnswer,
+  deleteAnswer, getAnswer, removeAnswer, restoreAnswer, streamRevision,
 } from '../api/answers.js'
 import { useMyAnswers } from '../composables/useMyAnswers.js'
+import { answerRefusal } from '../utils/answerRefusal.js'
 import AnswerBody from '../components/AnswerBody.vue'
+import AnswerVisibility from '../components/AnswerVisibility.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -30,7 +32,6 @@ const answer = ref(null)
 const loading = ref(true)
 const notFound = ref(false)
 const busy = ref(false)
-const notice = ref('')
 const failure = ref('')
 const confirmDelete = ref(false)
 const removeReason = ref('')
@@ -56,13 +57,13 @@ const permalink = computed(() => {
   const origin = typeof location !== 'undefined' ? location.origin : 'https://dargle.eu'
   return `${origin}/answers/${id.value}${shown.value ? `?revision=${shown.value}` : ''}`
 })
+// For a viewer who can't change it; its owner has AnswerVisibility.
 const visibilityNote = computed(() => {
   const a = answer.value
-  if (!a) return ''
+  if (!a || a.mine) return ''
   if (a.visibility === 'removed') return t('answers.removed_note')
   if (a.visibility === 'pending') return t('answers.pending_note')
-  if (a.anonymous) return t('answers.anonymous_note')
-  return a.visibility === 'private' ? t('answers.private_note') : ''
+  return a.anonymous && a.visibility === 'private' ? t('answers.anonymous_note') : ''
 })
 const history = computed(() => [...(answer.value?.revisions || [])].reverse())
 
@@ -88,17 +89,9 @@ async function load() {
   }
 }
 
-function refusalText(e) {
-  const detail = e?.body?.detail
-  if (e?.status === 422 && detail?.message) return t('answers.refused', { reason: detail.message })
-  if (e?.status === 503) return t('answers.check_unavailable')
-  return typeof detail === 'string' ? detail : t('answers.action_failed')
-}
-
 async function act(fn, { after } = {}) {
   if (busy.value) return
   busy.value = true
-  notice.value = ''
   failure.value = ''
   try {
     const view = await fn()
@@ -108,16 +101,12 @@ async function act(fn, { after } = {}) {
     }
     after?.()
   } catch (e) {
-    failure.value = refusalText(e)
+    failure.value = answerRefusal(e, t, locale.value)
   } finally {
     busy.value = false
   }
 }
 
-const publish = () => act(() => publishAnswer(id.value), {
-  after: () => { if (answer.value?.visibility === 'pending') notice.value = t('answers.kept_pending') },
-})
-const unpublish = () => act(() => unpublishAnswer(id.value))
 const remove = () => act(() => removeAnswer(id.value, removeReason.value.trim()))
 const restore = () => act(() => restoreAnswer(id.value))
 
@@ -161,7 +150,6 @@ async function revise() {
   controller = new AbortController()
   revising.value = true
   failure.value = ''
-  notice.value = ''
   // The earlier charts, so a kept one is drawn while the new text streams.
   live.value = { markdown: '', charts: [...(current.value?.charts || [])], verdicts: [], done: null }
   try {
@@ -175,7 +163,7 @@ async function revise() {
       failure.value = t('ask.error')
     }
   } catch (e) {
-    if (e?.name !== 'AbortError') failure.value = refusalText(e)
+    if (e?.name !== 'AbortError') failure.value = answerRefusal(e, t, locale.value)
   } finally {
     revising.value = false
     live.value = null
@@ -205,7 +193,7 @@ onBeforeUnmount(() => controller?.abort())
 
     <article v-else-if="answer" :data-visibility="answer.visibility" :data-revision="shown">
       <header class="ap-head">
-        <span class="ap-badge" :class="`ap-badge--${answer.visibility}`" data-testid="answer-visibility">
+        <span v-if="!answer.mine" class="ap-badge" :class="`ap-badge--${answer.visibility}`" data-testid="answer-visibility">
           {{ t(`answers.visibility.${answer.visibility}`) }}
         </span>
         <span v-if="answer.route === 'fact_check'" class="ap-kind">{{ t('ask.kind_fact_check') }}</span>
@@ -214,7 +202,14 @@ onBeforeUnmount(() => controller?.abort())
         <p v-if="answer.source_url" class="ap-source">
           <a :href="answer.source_url" rel="nofollow noopener" target="_blank">{{ answer.source_url }}</a>
         </p>
-        <p v-if="visibilityNote" class="ap-note" data-testid="answer-note">{{ visibilityNote }}</p>
+        <AnswerVisibility
+          v-if="answer.mine"
+          :answer-id="answer.id"
+          :visibility="answer.visibility"
+          :anonymous="answer.anonymous"
+          @changed="(view) => { answer = view }"
+        />
+        <p v-else-if="visibilityNote" class="ap-note" data-testid="answer-note">{{ visibilityNote }}</p>
         <p v-if="answer.removed_reason" class="ap-note">{{ answer.removed_reason }}</p>
         <p class="ap-meta">
           {{ t('answers.by_assistant') }} ·
@@ -242,7 +237,6 @@ onBeforeUnmount(() => controller?.abort())
         />
       </section>
 
-      <p v-if="notice" class="ap-notice" data-testid="answer-notice">{{ notice }}</p>
       <p v-if="failure" class="ap-error" data-testid="answer-error">{{ failure }}</p>
 
       <section v-if="can.revise" class="ap-panel" data-testid="answer-revise-panel">
@@ -266,16 +260,7 @@ onBeforeUnmount(() => controller?.abort())
         >{{ revising ? t('answers.revising') : t('answers.revise_button') }}</button>
       </section>
 
-      <section v-if="can.publish || can.unpublish || can.remove || can.restore || can.delete" class="ap-actions">
-        <template v-if="can.publish">
-          <button type="button" class="ap-btn ap-btn--primary" :disabled="busy" data-testid="answer-publish" @click="publish">
-            {{ t('answers.publish') }}
-          </button>
-          <span class="ap-hint">{{ t('answers.publish_hint') }}</span>
-        </template>
-        <button v-if="can.unpublish" type="button" class="ap-btn" :disabled="busy" data-testid="answer-unpublish" @click="unpublish">
-          {{ t('answers.unpublish') }}
-        </button>
+      <section v-if="can.remove || can.restore || can.delete" class="ap-actions">
         <button v-if="can.restore" type="button" class="ap-btn" :disabled="busy" data-testid="answer-restore" @click="restore">
           {{ t('answers.restore') }}
         </button>
@@ -351,7 +336,6 @@ onBeforeUnmount(() => controller?.abort())
 .ap-spinner { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: ap-spin 0.8s linear infinite; }
 @keyframes ap-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ap-spinner { animation: none; } }
-.ap-notice { font-size: 0.9rem; }
 .ap-error { color: #c0392b; font-size: 0.9rem; }
 .ap-panel { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.25rem 0; }
 .ap-panel h2, .ap-history h2 { font-size: 1rem; margin: 0 0 0.4rem; }
