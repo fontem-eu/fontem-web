@@ -91,7 +91,8 @@ const HANDLERS = {
     // service keeps only what follows the last one. The call itself can be a
     // SQL query, which is not what a reader should watch go by: they get the
     // one translated line (ask.thinking) until the answer starts.
-    if (data.phase === 'tool_use') answer.value = ''
+    // A reply sent back to be finished is being written again.
+    if (data.phase === 'tool_use' || data.phase === 'sent_back') answer.value = ''
   },
   chunk(data) { answer.value += data.text || '' },
   tool_result: captureChart,

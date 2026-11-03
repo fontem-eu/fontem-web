@@ -135,7 +135,7 @@ const LIVE = {
   status(data) {
     // Words before a tool call are the model working, not the new version. The
     // call itself can be a SQL query: the reader gets the one translated line.
-    if (data.phase === 'tool_use') live.value.markdown = ''
+    if (data.phase === 'tool_use' || data.phase === 'sent_back') live.value.markdown = ''
   },
   chunk(data) { live.value.markdown += data.text || '' },
   tool_result: liveChart,
