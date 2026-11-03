@@ -98,6 +98,8 @@ const HANDLERS = {
   ask_verdicts(data) { verdicts.value = data.claims || [] },
   ask_grounding(data) { grounding.value = data },
   ask_done(data) {
+    // What was kept, which is not always the last thing the model wrote.
+    if (data.body) answer.value = data.body
     gaps.value = data.gaps || []
     for (const c of data.charts || []) captureChart({ tool: CHART_TOOL, result: c })
     if (data.answer_id) kept.value = { ...kept.value, ...data }

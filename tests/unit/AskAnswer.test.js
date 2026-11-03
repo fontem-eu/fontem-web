@@ -222,6 +222,19 @@ describe('AskAnswer', () => {
     expect(w.text()).not.toContain('Let me check')
   })
 
+  it('ends up showing what was kept, not the last thing the model said', async () => {
+    streamAsk.mockImplementation(scripted([
+      ['ask_route', { route: 'research', answers: true }],
+      ['ask_started', {}],
+      ['chunk', { text: 'The full answer: 25%.' }],
+      ['status', { phase: 'tool_use', tool: 'mcp__gmr__ask_log_gap', detail: 'x' }],
+      ['chunk', { text: 'The gap is logged.' }],
+      ['ask_done', { answered: true, body: 'The full answer: 25%.' }],
+    ]))
+    const w = await mountWith({ query: 'how many?', autoStart: true })
+    expect(w.find('[data-testid="ask-body"]').text()).toBe('The full answer: 25%.')
+  })
+
   it('shows a plain line while it works, never the query it is running', async () => {
     streamAsk.mockImplementation(async (body, onEvent) => {
       onEvent('ask_route', { route: 'fact_check', answers: true })
