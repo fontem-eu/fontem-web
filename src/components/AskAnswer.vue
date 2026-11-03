@@ -39,7 +39,6 @@ const CHART_TOOL = 'mcp__gmr__ask_add_chart'
 const state = ref('hidden')
 const routeName = ref('')
 const answer = ref('')
-const progress = ref('')
 const charts = ref([])
 const verdicts = ref([])
 const grounding = ref(null)
@@ -53,7 +52,6 @@ let controller = null
 function reset() {
   routeName.value = ''
   answer.value = ''
-  progress.value = ''
   charts.value = []
   verdicts.value = []
   grounding.value = null
@@ -86,9 +84,10 @@ const HANDLERS = {
   ask_answer(data) { kept.value = data },
   ask_started() { state.value = 'answering' },
   status(data) {
-    if (data.detail) progress.value = data.detail
     // Words before a tool call are the model working, not the answer; the
-    // service keeps only what follows the last one.
+    // service keeps only what follows the last one. The call itself can be a
+    // SQL query, which is not what a reader should watch go by: they get the
+    // one translated line (ask.thinking) until the answer starts.
     if (data.phase === 'tool_use') answer.value = ''
   },
   chunk(data) { answer.value += data.text || '' },
@@ -204,7 +203,7 @@ onBeforeUnmount(() => controller?.abort())
       </header>
 
       <p v-if="working" class="ask-progress" data-testid="ask-progress">
-        <span class="ask-spinner" aria-hidden="true" />{{ progress || t('ask.thinking') }}
+        <span class="ask-spinner" aria-hidden="true" />{{ t('ask.thinking') }}
       </p>
 
       <AnswerBody
