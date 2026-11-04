@@ -304,6 +304,7 @@
     "conversation_create_failed": "Could not start a new chat. Try again.",
     "conversation_rename_failed": "Could not rename this chat.",
     "conversation_delete_failed": "Could not delete this chat.",
+    "spend_cap_local": "The local model stays available in the model menu.",
     "loading_older": "Loading earlier messages…",
     "jump_to_latest": "Jump to latest",
     "accept_all": "Accept all",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data Dargle doesn't hold yet",
     "error": "The answer could not be finished. Please try again.",
     "allowance_spent": "You've used your free questions for now. You can ask again on {date}.",
+    "spend_cap": "You've reached today's limit for AI answers. You can ask again on {date}.",
     "sign_in": "Sign in to keep asking",
-    "sign_in_for_more": "Sign in for no limit",
+    "sign_in_for_more": "Sign in for more",
     "verdict": {
       "supported": "Supported",
       "partly_supported": "Partly supported",

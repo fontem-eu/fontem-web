@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nie udało się rozpocząć nowego czatu. Spróbuj ponownie.",
     "conversation_rename_failed": "Nie udało się zmienić nazwy czatu.",
     "conversation_delete_failed": "Nie udało się usunąć czatu.",
+    "spend_cap_local": "Model lokalny pozostaje dostępny w menu modeli.",
     "loading_older": "Wczytywanie wcześniejszych wiadomości…",
     "jump_to_latest": "Przejdź do najnowszego",
     "accept_all": "Akceptuj wszystko",
@@ -2728,8 +2729,9 @@
     "missing_data": "Dane, których Dargle jeszcze nie ma",
     "error": "Nie udało się dokończyć odpowiedzi. Spróbuj ponownie.",
     "allowance_spent": "Na razie wykorzystano bezpłatne pytania. Możesz zapytać ponownie {date}.",
+    "spend_cap": "Osiągnięto dzisiejszy limit odpowiedzi AI. Możesz zapytać ponownie {date}.",
     "sign_in": "Zaloguj się, aby pytać dalej",
-    "sign_in_for_more": "Zaloguj się, aby nie mieć limitu",
+    "sign_in_for_more": "Zaloguj się, aby pytać więcej",
     "verdict": {
       "supported": "Potwierdzone",
       "partly_supported": "Częściowo potwierdzone",

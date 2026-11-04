@@ -304,6 +304,7 @@
     "conversation_create_failed": "Impossible de démarrer une nouvelle conversation. Réessayez.",
     "conversation_rename_failed": "Impossible de renommer cette conversation.",
     "conversation_delete_failed": "Impossible de supprimer cette conversation.",
+    "spend_cap_local": "Le modèle local reste disponible dans le menu des modèles.",
     "loading_older": "Chargement des messages précédents…",
     "jump_to_latest": "Aller au plus récent",
     "accept_all": "Tout accepter",
@@ -2728,8 +2729,9 @@
     "missing_data": "Données que Dargle n'a pas encore",
     "error": "La réponse n'a pas pu être terminée. Veuillez réessayer.",
     "allowance_spent": "Vous avez utilisé vos questions gratuites pour le moment. Vous pourrez en poser de nouveau le {date}.",
+    "spend_cap": "Vous avez atteint la limite du jour pour les réponses d'IA. Vous pourrez reposer une question le {date}.",
     "sign_in": "Connectez-vous pour continuer",
-    "sign_in_for_more": "Connectez-vous pour ne plus avoir de limite",
+    "sign_in_for_more": "Connectez-vous pour en poser plus",
     "verdict": {
       "supported": "Confirmé",
       "partly_supported": "Partiellement confirmé",

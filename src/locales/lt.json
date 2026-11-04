@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nepavyko pradėti naujo pokalbio. Bandykite dar kartą.",
     "conversation_rename_failed": "Nepavyko pervadinti pokalbio.",
     "conversation_delete_failed": "Nepavyko ištrinti pokalbio.",
+    "spend_cap_local": "Vietinis modelis lieka pasiekiamas modelių meniu.",
     "loading_older": "Įkeliami ankstesni pranešimai…",
     "jump_to_latest": "Pereiti prie naujausio",
     "accept_all": "Priimti viską",
@@ -2728,8 +2729,9 @@
     "missing_data": "Duomenys, kurių Dargle dar neturi",
     "error": "Atsakymo užbaigti nepavyko. Bandykite dar kartą.",
     "allowance_spent": "Kol kas išnaudojote nemokamus klausimus. Vėl klausti galėsite {date}.",
+    "spend_cap": "Pasiekėte šiandienos DI atsakymų ribą. Vėl klausti galėsite {date}.",
     "sign_in": "Prisijunkite ir klauskite toliau",
-    "sign_in_for_more": "Prisijunkite ir klauskite be apribojimų",
+    "sign_in_for_more": "Prisijunkite, kad galėtumėte klausti daugiau",
     "verdict": {
       "supported": "Patvirtinta",
       "partly_supported": "Iš dalies patvirtinta",

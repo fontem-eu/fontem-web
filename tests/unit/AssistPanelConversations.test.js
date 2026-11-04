@@ -344,6 +344,24 @@ describe('AssistPanel conversations on a report page', () => {
     expect(keys).toContain('chat:aaa')
   })
 
+  it("today's spending cap says when it comes back, and that the local model still answers", async () => {
+    stream.mockImplementation(async () => ({
+      ok: false, status: 429,
+      json: async () => ({ detail: { reason: 'spend_cap', reset_at: 1893499200 } }),
+    }))
+    await open()
+    const box = q('[data-testid="assist-input"]')
+    box.value = 'How many contracts?'
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+    await flushPromises()
+    q('form.assist-input').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    await flushPromises()
+    const said = q('[data-testid="assist-error"]').textContent
+    expect(said).toContain("today's limit")
+    expect(said).toContain('January')
+    expect(said).toContain('local model')
+  })
+
   it('tells the server which article is on screen, not which chat is selected',
     async () => {
       // Production, 2026-08-31. The author was editing one story with an

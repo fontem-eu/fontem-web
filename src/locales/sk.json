@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nový chat sa nepodarilo začať. Skúste to znova.",
     "conversation_rename_failed": "Chat sa nepodarilo premenovať.",
     "conversation_delete_failed": "Chat sa nepodarilo odstrániť.",
+    "spend_cap_local": "Lokálny model zostáva dostupný v ponuke modelov.",
     "loading_older": "Načítavajú sa staršie správy…",
     "jump_to_latest": "Prejsť na najnovšie",
     "accept_all": "Prijať všetko",
@@ -2728,8 +2729,9 @@
     "missing_data": "Dáta, ktoré Dargle zatiaľ nemá",
     "error": "Odpoveď sa nepodarilo dokončiť. Skúste to znova.",
     "allowance_spent": "Zatiaľ ste využili bezplatné otázky. Znova sa môžete opýtať {date}.",
+    "spend_cap": "Dosiahli ste dnešný limit odpovedí AI. Znova sa môžete opýtať {date}.",
     "sign_in": "Prihláste sa a pýtajte sa ďalej",
-    "sign_in_for_more": "Prihláste sa a pýtajte sa bez obmedzenia",
+    "sign_in_for_more": "Prihláste sa a pýtajte sa viac",
     "verdict": {
       "supported": "Potvrdené",
       "partly_supported": "Čiastočne potvrdené",

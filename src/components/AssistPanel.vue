@@ -2,6 +2,7 @@
 import { getAccessToken } from '../api/session.js'
 import { ref, reactive, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { allowanceDate } from '../utils/answerRefusal.js'
 import { marked } from 'marked'
 import { validateProposal, executeProposal, PROPOSAL_TOOL_ACTIONS }
   from '../composables/useEditProposals.js'
@@ -83,7 +84,7 @@ function isNavigable(path) {
 
 // Script-scope translator. The template uses $t; the failure messages
 // below are set from script, so they need the composable form.
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const reportContext = computed(() => props.reportContext ?? ctx.reportContext.value)
 const reportId = computed(() => props.reportId ?? ctx.reportId.value)
@@ -926,7 +927,7 @@ async function send() {
           },
     })
 
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    if (!res.ok) throw new Error(await refusalText(res))
 
     const reader = res.body.getReader()
     const decoder = new TextDecoder()
@@ -1165,6 +1166,19 @@ async function send() {
     await nextTick()
     scrollToBottom()
   }
+}
+
+/** What to say when a turn is refused. A 429 explains itself, and a spending cap
+ *  has a way forward: it doesn't apply to the local model. */
+async function refusalText(res) {
+  if (res.status !== 429) return `HTTP ${res.status}`
+  let detail = null
+  try { detail = (await res.json()).detail } catch { detail = null }
+  if (detail?.reason === 'spend_cap') {
+    const date = allowanceDate(detail.reset_at, locale.value)
+    return `${t('ask.spend_cap', { date })} ${t('assist.spend_cap_local')}`
+  }
+  return typeof detail === 'string' ? detail : `HTTP ${res.status}`
 }
 
 function scrollToBottom() {

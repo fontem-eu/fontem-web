@@ -304,6 +304,7 @@
     "conversation_create_failed": "Det gick inte att starta en ny chatt. Försök igen.",
     "conversation_rename_failed": "Det gick inte att byta namn på chatten.",
     "conversation_delete_failed": "Det gick inte att ta bort chatten.",
+    "spend_cap_local": "Den lokala modellen är fortfarande tillgänglig i modellmenyn.",
     "loading_older": "Läser in tidigare meddelanden…",
     "jump_to_latest": "Gå till senaste",
     "accept_all": "Acceptera alla",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data som Dargle ännu inte har",
     "error": "Svaret kunde inte slutföras. Försök igen.",
     "allowance_spent": "Du har använt dina kostnadsfria frågor för tillfället. Du kan fråga igen den {date}.",
+    "spend_cap": "Du har nått dagens gräns för AI-svar. Du kan fråga igen den {date}.",
     "sign_in": "Logga in för att fortsätta fråga",
-    "sign_in_for_more": "Logga in för ingen gräns",
+    "sign_in_for_more": "Logga in för mer",
     "verdict": {
       "supported": "Bekräftat",
       "partly_supported": "Delvis bekräftat",

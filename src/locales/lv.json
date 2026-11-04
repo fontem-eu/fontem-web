@@ -304,6 +304,7 @@
     "conversation_create_failed": "Neizdevās sākt jaunu sarunu. Mēģiniet vēlreiz.",
     "conversation_rename_failed": "Neizdevās pārdēvēt sarunu.",
     "conversation_delete_failed": "Neizdevās dzēst sarunu.",
+    "spend_cap_local": "Lokālais modelis joprojām ir pieejams modeļu izvēlnē.",
     "loading_older": "Ielādē agrākos ziņojumus…",
     "jump_to_latest": "Pāriet uz jaunāko",
     "accept_all": "Pieņemt visus",
@@ -2728,8 +2729,9 @@
     "missing_data": "Dati, kuru Dargle vēl nav",
     "error": "Atbildi neizdevās pabeigt. Mēģiniet vēlreiz.",
     "allowance_spent": "Pagaidām esat izmantojis bezmaksas jautājumus. Varēsiet jautāt vēlreiz {date}.",
+    "spend_cap": "Esat sasniedzis šodienas MI atbilžu limitu. Atkal jautāt varēsiet {date}.",
     "sign_in": "Piesakieties, lai jautātu tālāk",
-    "sign_in_for_more": "Piesakieties, lai nebūtu ierobežojumu",
+    "sign_in_for_more": "Piesakieties, lai jautātu vairāk",
     "verdict": {
       "supported": "Apstiprināts",
       "partly_supported": "Daļēji apstiprināts",

@@ -304,6 +304,7 @@
     "conversation_create_failed": "Ma setax jinbeda chat ġdid. Erġa' ipprova.",
     "conversation_rename_failed": "Ma setax jinbidel l-isem ta' dan iċ-chat.",
     "conversation_delete_failed": "Ma setax jitħassar dan iċ-chat.",
+    "spend_cap_local": "Il-mudell lokali jibqa' disponibbli fil-menu tal-mudelli.",
     "loading_older": "Qed jitgħabbew messaġġi preċedenti…",
     "jump_to_latest": "Aqbeż għall-aktar reċenti",
     "accept_all": "Aċċetta kollox",
@@ -2728,8 +2729,9 @@
     "missing_data": "Dejta li Dargle għad m'għandux",
     "error": "It-tweġiba ma setgħetx titlesta. Erġa' pprova.",
     "allowance_spent": "Użajt id-domandi b'xejn tiegħek għalissa. Tista' terġa' tistaqsi fi {date}.",
+    "spend_cap": "Wasalt il-limitu tal-lum għat-tweġibiet tal-IA. Tista' terġa' tistaqsi fil-{date}.",
     "sign_in": "Idħol biex tkompli tistaqsi",
-    "sign_in_for_more": "Idħol biex ma jkunx hemm limitu",
+    "sign_in_for_more": "Idħol biex tistaqsi aktar",
     "verdict": {
       "supported": "Ikkonfermat",
       "partly_supported": "Ikkonfermat parzjalment",
