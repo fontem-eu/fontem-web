@@ -34,7 +34,7 @@ const TITLES = {
 const DESCRIPTIONS = {
   '/': "Public data stories from the Dargle community — investigations and cross-checks on EU companies, procurement and lobbying, grounded in primary sources.",
   '/about': 'The collaborative-argument platform. EU companies, procurement, lobbyists and cohesion funding in one graph, cross-checked against official registers.',
-  '/privacy': 'How Dargle handles personal data. We store only account basics, no tracking cookies, no third-party analytics.',
+  '/privacy': 'How Dargle handles personal data: what is kept, for how long, and your rights.',
   '/data-quality': 'Coverage, freshness, and source breakdowns for every dataset in the Dargle knowledge graph. Transparency about transparency.',
   '/sparql': 'Query the open datasets Dargle mirrors — EU law from EUR-Lex (CELLAR), EuroVoc and Wikidata — directly via SPARQL.',
   '/map': 'Interactive choropleth of curated Eurostat datasets at NUTS level — population, GDP, unemployment, R&D and more, mapped across Europe.',
