@@ -184,7 +184,7 @@ const redFlagDistBars = computed(() =>
             chart="bar_h"
             chart-key="contracts_red_flags"
             :chart-props="{ data: flagBars, color: '#d97706' }"
-            name="Red flags by type"
+            name="Risk indicators by type"
           />
         </section>
         <section v-if="redFlagDistBars.length" class="dq-subsection">

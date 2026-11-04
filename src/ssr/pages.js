@@ -167,6 +167,7 @@ const HEADER = el('header',
 
 const FOOTER = el('footer',
   el('p', esc(SOURCES_NOTE))
+  + el('p', esc('Independent citizen initiative. Not affiliated with the European Union.'))
   + el('p', [
     link('/about', 'About Dargle'), link('/data-quality', 'Data quality'),
     link('/llms.txt', 'Guide for AI assistants'), link('/privacy', 'Privacy'),
@@ -796,8 +797,9 @@ export function searchPage(q, graph, stories, ctx = {}) {
 
 const INTRO = 'Dargle is a public platform for checking claims about Europe '
   + 'against the numbers. It links public procurement, companies and their owners, lobbying, '
-  + 'EU cohesion funding, sanctions, trade and official statistics into one graph, and every '
-  + 'figure points back to its primary source.'
+  + 'EU cohesion funding, sanctions, trade and official statistics, and every figure points '
+  + 'back to its primary source. It is a citizen initiative, funded by the individuals who '
+  + 'develop it, and not affiliated with the European Union.'
 
 const LOOK_UP = [
   link('/search', 'Search') + ' millions of companies and public contracts, hundreds of thousands of public bodies '
@@ -816,13 +818,13 @@ function storyItem(s) {
 
 export function homePage(stories, countries) {
   const reporters = (countries || []).filter((c) => c.reporter)
-  const body = el('h1', 'Dargle — Discover. Argue. Learn. Enjoy.')
+  const body = el('h1', 'Dargle — Europe, on the record.')
     + lede(INTRO)
     + section('What you can look up', list(LOOK_UP))
     + section('Latest data stories', list((stories || []).slice(0, 20).map(storyItem)))
     + section('Countries', list(reporters.map(countryItem)))
   return page({
-    title: 'Dargle — Discover. Argue. Learn. Enjoy.',
+    title: 'Dargle — Europe, on the record.',
     description: 'Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.',
     canonicalPath: '/',
     body,

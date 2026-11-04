@@ -1,74 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <!-- Fontem OG card — 1200×630 per OpenGraph recommendation.
-       Warm cream background, two-tone wordmark, tagline + source attribution.
-       Pure SVG so the file stays small and re-renders crisply at any
-       resolution the consumer chooses. -->
-  <defs>
-    <style>
-      .bg     { fill: #faf3e6; }
-      .text   { fill: #3e2b1f; }
-      .muted  { fill: #8c6f58; }
-      .rose   { fill: #1d4e9e; }  /* lapis (class name kept for diff-noise) */
-      .plum   { fill: #7a4a28; }  /* umber drawing stone */
-      .border { fill: #e6d3b8; }
-    </style>
-  </defs>
-
-  <rect class="bg" width="1200" height="630"/>
-
-  <!-- Thin top accent line in rose, like a watermark. -->
-  <rect class="rose" y="0" width="1200" height="4"/>
-
-  <!-- Wordmark: "Fontem" — Fon in rose, tem in plum. Two-tone matches
-       the in-app Wordmark component. Centered, generous leading. -->
-  <g transform="translate(600, 280)">
-    <text
-      text-anchor="middle"
-      font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
-      font-weight="800"
-      font-size="180"
-      letter-spacing="-3"
-    >
-      <tspan class="rose">Fon</tspan><tspan class="plum">tem</tspan>
-    </text>
+  <!-- The Dargle link card, 1200x630. public/og-card.png is rendered from this file;
+       the page metadata points at the PNG, because most preview fetchers will not
+       take an SVG. The disclaimer is on the card because a .eu address and a lapis
+       mark together invite the assumption that this is an official EU site. -->
+  <style>
+    .mm-thread{stroke:#c9a227}
+    text{font-family:'Inter Variable','Inter','Helvetica Neue',Arial,sans-serif}
+  </style>
+  <rect width="1200" height="630" fill="#faf3e6"/>
+  <g transform="translate(80 150) scale(5.2)">
+    <polyline stroke="#1d4e9e" points="28.09,43.35 27.31,43.04 26.54,42.69 25.81,42.28 25.10,41.82 24.43,41.31 23.79,40.75 23.20,40.16 22.65,39.52 22.14,38.84 21.69,38.14 21.28,37.40 20.93,36.63 20.63,35.84 20.39,35.03 20.21,34.21 20.08,33.38 20.01,32.54 20.00,31.70 20.05,30.86 20.16,30.02 20.33,29.19 20.56,28.38 20.84,27.59 21.18,26.81 21.57,26.07 22.01,25.35 22.50,24.67 23.04,24.02 23.62,23.41 24.25,22.84 24.91,22.32 25.61,21.85 26.33,21.42 27.09,21.05 27.87,20.73 28.67,20.47 29.49,20.27 30.32,20.12 31.16,20.03 32.00,20.00 32.84,20.03 33.68,20.12 34.51,20.27 35.33,20.47 36.13,20.73 36.91,21.05 37.67,21.42 38.39,21.85 39.09,22.32 39.75,22.84 40.38,23.41 40.96,24.02 41.50,24.67 41.99,25.35 42.43,26.07 42.82,26.81 43.16,27.59 43.44,28.38 43.67,29.19 43.84,30.02 43.95,30.86 44.00,31.70 43.99,32.54 43.92,33.38 43.79,34.21 43.61,35.03 43.37,35.84 43.07,36.63 42.72,37.40 42.31,38.14 41.86,38.84 41.35,39.52 40.80,40.16 40.21,40.75 39.57,41.31 38.90,41.82 38.19,42.28 37.46,42.69 36.69,43.04 35.91,43.35" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline stroke="#1d4e9e" points="38.51,13.09 39.82,13.59 41.10,14.19 42.32,14.87 43.50,15.64 44.62,16.48 45.68,17.41 46.67,18.40 47.59,19.47 48.43,20.59 49.19,21.77 49.86,23.01 50.45,24.28 50.95,25.60 51.35,26.94 51.66,28.31 51.87,29.70 51.98,31.10 51.99,32.51 51.91,33.91 51.73,35.30 51.45,36.68 51.07,38.03 50.60,39.35 50.04,40.64 49.39,41.89 48.65,43.08 47.83,44.22 46.93,45.30 45.96,46.32 44.92,47.26 43.82,48.13 42.66,48.92 41.44,49.63 40.18,50.25 38.88,50.78 37.55,51.22 36.18,51.56 34.80,51.80 33.40,51.95 32.00,52.00 30.60,51.95 29.20,51.80 27.82,51.56 26.45,51.22 25.12,50.78 23.82,50.25 22.56,49.63 21.34,48.92 20.18,48.13 19.08,47.26 18.04,46.32 17.07,45.30 16.17,44.22 15.35,43.08 14.61,41.89 13.96,40.64 13.40,39.35 12.93,38.03 12.55,36.68 12.27,35.30 12.09,33.91 12.01,32.51 12.02,31.10 12.13,29.70 12.34,28.31 12.65,26.94 13.05,25.60 13.55,24.28 14.14,23.01 14.81,21.77 15.57,20.59 16.41,19.47 17.33,18.40 18.32,17.41 19.38,16.48 20.50,15.64 21.68,14.87 22.90,14.19 24.18,13.59 25.49,13.09" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline stroke="#1d4e9e" points="22.88,58.47 21.05,57.77 19.27,56.94 17.55,55.98 15.90,54.91 14.33,53.72 12.85,52.43 11.46,51.03 10.18,49.54 9.00,47.97 7.94,46.32 6.99,44.59 6.17,42.81 5.47,40.97 4.91,39.08 4.48,37.16 4.19,35.22 4.03,33.26 4.01,31.29 4.13,29.33 4.38,27.38 4.78,25.45 5.30,23.56 5.96,21.70 6.75,19.90 7.66,18.16 8.69,16.48 9.84,14.89 11.09,13.37 12.45,11.95 13.91,10.63 15.45,9.41 17.08,8.31 18.78,7.32 20.54,6.45 22.37,5.71 24.24,5.10 26.14,4.62 28.08,4.28 30.03,4.07 32.00,4.00 33.97,4.07 35.92,4.28 37.86,4.62 39.76,5.10 41.63,5.71 43.46,6.45 45.22,7.32 46.92,8.31 48.55,9.41 50.09,10.63 51.55,11.95 52.91,13.37 54.16,14.89 55.31,16.48 56.34,18.16 57.25,19.90 58.04,21.70 58.70,23.56 59.22,25.45 59.62,27.38 59.87,29.33 59.99,31.29 59.97,33.26 59.81,35.22 59.52,37.16 59.09,39.08 58.53,40.97 57.83,42.81 57.01,44.59 56.06,46.32 55.00,47.97 53.82,49.54 52.54,51.03 51.15,52.43 49.67,53.72 48.10,54.91 46.45,55.98 44.73,56.94 42.95,57.77 41.12,58.47" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline class="mm-thread" points="32.00,32.00 32.00,48.00 32.00,48.00 33.67,47.91 35.33,47.65 36.94,47.22 38.51,46.62 40.00,45.86 41.40,44.94 42.71,43.89 43.89,42.71 44.94,41.40 45.86,40.00 46.62,38.51 47.22,36.94 47.65,35.33 47.91,33.67 48.00,32.00 47.91,30.33 47.65,28.67 47.22,27.06 46.62,25.49 45.86,24.00 44.94,22.60 43.89,21.29 42.71,20.11 41.40,19.06 40.00,18.14 38.51,17.38 36.94,16.78 35.33,16.35 33.67,16.09 32.00,16.00 32.00,8.00 32.00,8.00 29.49,8.13 27.01,8.52 24.58,9.17 22.24,10.07 20.00,11.22 17.89,12.58 15.94,14.16 14.16,15.94 12.58,17.89 11.22,20.00 10.07,22.24 9.17,24.58 8.52,27.01 8.13,29.49 8.00,32.00 8.13,34.51 8.52,36.99 9.17,39.42 10.07,41.76 11.22,44.00 12.58,46.11 14.16,48.06 15.94,49.84 17.89,51.42 20.00,52.78 22.24,53.93 24.58,54.83 27.01,55.48 29.49,55.87 32.00,56.00 32.00,62.00" fill="none" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32.00" cy="48.00" r="2.7" fill="#2a78d6"/>
+  <circle cx="44.94" cy="41.40" r="2.7" fill="#008300"/>
+  <circle class="mm-draw" cx="47.22" cy="27.06" r="2.7" fill="#2e1d10"/>
+  <circle cx="36.94" cy="16.78" r="2.7" fill="#e87ba4"/>
+  <circle cx="29.49" cy="8.13" r="2.7" fill="#1baf7a"/>
+  <circle cx="15.94" cy="14.16" r="2.7" fill="#4a3aa7"/>
+  <circle class="mm-draw" cx="8.52" cy="27.01" r="2.7" fill="#7a4a28"/>
+  <circle cx="10.07" cy="41.76" r="2.7" fill="#eb6834"/>
+  <circle cx="20.00" cy="52.78" r="2.7" fill="#eda100"/>
+  <circle cx="32.00" cy="62.00" r="2.7" fill="#e34948"/>
+  <circle cx="32" cy="32" r="3.6" fill="#c9a227"/>
   </g>
-
-  <!-- Tagline -->
-  <text
-    x="600" y="390"
-    text-anchor="middle"
-    font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-weight="500"
-    font-size="40"
-    class="text"
-  >Follow the numbers, verify the claims.</text>
-
-  <!-- Subtitle / attribution -->
-  <text
-    x="600" y="450"
-    text-anchor="middle"
-    font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-weight="400"
-    font-size="24"
-    class="muted"
-  >EU companies · public procurement · lobbyists · sanctions</text>
-
-  <!-- Tiny droplet + pool mark — echoes the favicon -->
-  <g transform="translate(600, 530)">
-    <!-- Droplet -->
-    <path class="rose" d="M0,-20 C0,-20 -10,0 -10,10 A10,10 0 0,0 10,10 C10,0 0,-20 0,-20 Z"/>
-    <!-- Pool ripples -->
-    <rect class="plum" x="-26" y="18" width="18" height="3" rx="1.5"/>
-    <rect class="plum" x="8"   y="18" width="18" height="3" rx="1.5"/>
-  </g>
-
-  <!-- Domain badge, bottom-right -->
-  <text
-    x="1170" y="600"
-    text-anchor="end"
-    font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-weight="600"
-    font-size="22"
-    class="rose"
-  >www.fontem.eu</text>
+  <text x="470" y="238" font-size="112" font-weight="800" letter-spacing="-1.7"><tspan fill="#1d4e9e">D</tspan><tspan fill="#7a4a28">ARG</tspan><tspan fill="#1d4e9e">LE</tspan></text>
+  <text x="472" y="316" font-size="46" font-weight="600" fill="#3e2b1f">Europe, on the record.</text>
+  <text x="472" y="384" font-size="28" font-weight="400" fill="#3e2b1f">Check claims about Europe against the numbers.</text>
+  <text x="472" y="498" font-size="24" font-weight="600" fill="#1d4e9e">dargle.eu</text>
+  <text x="472" y="536" font-size="21" font-weight="400" fill="#6b5442">Independent. Not affiliated with the European Union.</text>
 </svg>

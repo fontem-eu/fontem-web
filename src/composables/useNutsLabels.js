@@ -88,6 +88,9 @@ export function nutsLabel(item) {
   for (const c of chainFor(code)) {
     const name = cache.get(c)
     if (!name) continue
+    // Some levels are named "NUTS2 Region Prague": a statistical label, not a
+    // place anyone would recognise, and the level around it says the same.
+    if (/^NUTS\s?\d/i.test(name)) continue
     if (parts.at(-1) !== name) parts.push(name)
   }
   // Names only, never a mix. An unresolved leaf beside a resolved

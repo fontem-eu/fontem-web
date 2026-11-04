@@ -4,6 +4,8 @@
 
 Every page listed here is server-rendered HTML: it can be read without running JavaScript. Entity ids come from search results or from links on other pages.
 
+Dargle is a citizen initiative, funded by the individuals who develop it. It is independent, and not affiliated with the European Union, any government or any political party.
+
 ## Look things up
 
 - [Search](https://dargle.eu/search?q=siemens): companies, public bodies, public contracts, lobbyists, EU cohesion grants and data stories. Put any words in `q`; every result links to its page.

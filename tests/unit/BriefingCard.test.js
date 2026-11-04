@@ -57,6 +57,11 @@ describe('BriefingCard — hierarchy', () => {
     expect(v).not.toContain('34769555')
   })
 
+  it('writes the date out, so nobody reads 11 September as 9 November', () => {
+    const date = card({ ...CONTRACT, facets: FACETS }).find('time').text()
+    expect(date).toMatch(/^11 Sept? 2026$/)
+  })
+
   it('the header carries date, source and place', () => {
     const w = card({ ...CONTRACT, facets: FACETS })
     expect(w.find('[data-testid="feed-briefing-source"]').text()).toBe('Public investment')
@@ -73,24 +78,24 @@ describe('BriefingCard — hierarchy', () => {
 describe('BriefingCard — integrity badge', () => {
   const badge = (facets) => card({ ...CONTRACT, facets }).find('[data-testid="feed-briefing-integrity-c1"]')
 
-  it('zero flags is a green finding, not silence', () => {
+  it('zero flags is said plainly, not left to silence', () => {
     const b = badge({ ...FACETS, red_flags: 0, single_bidder: false })
     expect(b.exists()).toBe(true)
     expect(b.classes()).toContain('bcard-badge--ok')
-    expect(b.text()).toContain('No red flags')
+    expect(b.text()).toContain('No risk indicators')
   })
 
-  it('one flag warns, and says why when it can', () => {
+  it('one flag is counted, and says why when it can', () => {
     const b = badge({ ...FACETS, red_flags: 1, single_bidder: true })
     expect(b.classes()).toContain('bcard-badge--warn')
-    expect(b.text()).toContain('1 red flag')
+    expect(b.text()).toContain('1 risk indicator')
     expect(b.text()).toContain('single bidder')
   })
 
-  it('two or more is bad, and pluralises', () => {
+  it('two or more pluralises', () => {
     const b = badge({ ...FACETS, red_flags: 3 })
     expect(b.classes()).toContain('bcard-badge--bad')
-    expect(b.text()).toContain('3 red flags')
+    expect(b.text()).toContain('3 risk indicators')
   })
 
   it('an unassessed award is not painted green by default', () => {

@@ -61,7 +61,7 @@ export const DQ_CHARTS = {
   contracts_red_flags: { source: 'contracts/integrity', chart: 'bar_h',
     build: (it) => ({ data: Object.entries(it?.flags || {}).map(([k, v]) => ({ label: FLAG_LABELS[k] || k, value: v })).sort((a, b) => b.value - a.value), color: '#d97706' }) },
   contracts_red_flag_dist: { source: 'contracts/integrity', chart: 'bar_h',
-    build: (it) => ({ data: (it?.red_flag_distribution || []).map((d) => ({ label: `${d.flags} flag${d.flags === 1 ? '' : 's'}`, value: d.contracts })), color: '#dc2626' }) },
+    build: (it) => ({ data: (it?.red_flag_distribution || []).map((d) => ({ label: `${d.flags} indicator${d.flags === 1 ? '' : 's'}`, value: d.contracts })), color: '#dc2626' }) },
   contracts_conversion_gauge: { source: 'contracts/currency-quality', chart: 'gauge',
     build: (cq) => ({ value: pctOf(cq?.converted_to_eur, cq?.total), label: 'EUR Conversion Success' }) },
   contracts_value_disclosed_gauge: { source: 'contracts/currency-quality', chart: 'gauge',

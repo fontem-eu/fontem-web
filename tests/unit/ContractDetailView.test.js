@@ -157,6 +157,47 @@ describe('ContractDetailView — a supplier the notice did not disclose', () => 
 })
 
 describe('ContractDetailView', () => {
+  describe("TED's codes, in words", () => {
+    const profile = async (integrity) => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ted_notice_id: '123-2024', title: 'Books supply',
+          authority: { name: 'City', country: 'HUN' },
+          contractor: { gmr_id: 'g1', name: 'Acme' },
+          integrity,
+        }),
+      })
+      const wrapper = await mountAt('123-2024')
+      const facts = {}
+      for (const dt of wrapper.findAll('.cd-facts dt')) {
+        facts[dt.text()] = dt.element.nextElementSibling.textContent.trim()
+      }
+      return { facts, count: wrapper.find('[data-testid="red-flag-count"]').text() }
+    }
+
+    it('never shows "meat", and spells out the procedure', async () => {
+      const { facts } = await profile({ award_criterion_type: 'meat', procedure_type: 'neg-wo-call', eu_funded: true })
+      expect(facts['Award criteria']).toBe('Best value for money (not price alone)')
+      expect(facts.Procedure).toBe('Negotiated without a call for competition')
+      expect(facts['EU-funded']).toBe('Yes')
+    })
+
+    it('tells "no" from "the notice does not say"', async () => {
+      expect((await profile({ eu_funded: false })).facts['EU-funded']).toBe('No')
+      expect((await profile({})).facts['EU-funded']).toBe('Not stated in the notice')
+    })
+
+    it('keeps an unknown code visible rather than hiding it', async () => {
+      expect((await profile({ procedure_type: 'some-new-code' })).facts.Procedure).toBe('some-new-code')
+    })
+
+    it('counts indicators without calling them red flags', async () => {
+      const { count } = await profile({ integrity_red_flags: 2 })
+      expect(count).toBe('2 risk indicators')
+    })
+  })
+
   it('renders the integrity red flags, bidder count and outward TED link', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
@@ -414,7 +455,7 @@ describe('ContractDetailView — part of a framework agreement', () => {
     // A framework is an instrument, not a risk: it must not join the
     // red-flag row, and it must not move the red-flag count.
     expect(wrapper.find('.cd-flags [data-testid="framework-badge"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="red-flag-count"]').text()).toContain('0')
+    expect(wrapper.find('[data-testid="red-flag-count"]').text()).toBe('No risk indicators')
   })
 
   it('does not badge a contract the flag says nothing about', async () => {

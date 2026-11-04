@@ -4,8 +4,8 @@
  *
  * Lifted out of the old HomeView when Feed became the landing.
  * Same content (Recently-Published carousel, "Try:" chips,
- * how-it-works grid, 45-second tour) — same component for the
- * carousel so any future polish there flows through.
+ * how-it-works grid) — same component for the carousel so any
+ * future polish there flows through.
  *
  * Reachable from the footer link, not the top nav. The IA reading
  * is now: Stories (landing) → Spending → Map are the platform; the
@@ -16,31 +16,14 @@ import Wordmark from '../components/Wordmark.vue'
 import RecentlyPublishedCarousel from '../components/RecentlyPublishedCarousel.vue'
 import { listReports } from '../api/community.js'
 
-// Each chip lands on a different platform feature, not just a
-// search result — so the very first click rewards the visitor with
-// rich data. If any of these IDs ever 404 after a re-ingest, swap
-// with another well-known entity from the same family.
+// Each chip lands on a different part of the platform. Routes and searches
+// only, never an entity id: all three ids this list used to hold had gone
+// dead after re-ingests, with nothing to say so.
 const EXAMPLE_CHIPS = [
-  {
-    key: 'company',
-    labelKey: 'about.chip_company',
-    to: '/c/a73f2b1c-2fca-5ad8-a0ad-8b86d24b5371/profile',
-  },
-  {
-    key: 'graph',
-    labelKey: 'about.chip_graph',
-    to: '/c/f4259a89-88f7-5796-a22a-1c8c1999cc69/graph',
-  },
-  {
-    key: 'story',
-    labelKey: 'about.chip_story',
-    to: '/stories/d13f6e62-da50-4d4f-a401-8ab409e69ae4',
-  },
-  {
-    key: 'map',
-    labelKey: 'about.chip_map',
-    to: '/map',
-  },
+  { key: 'company', labelKey: 'about.chip_company', to: '/search?q=Siemens' },
+  { key: 'country', labelKey: 'about.chip_country', to: '/countries' },
+  { key: 'story', labelKey: 'about.chip_story', to: '/?show=stories' },
+  { key: 'map', labelKey: 'about.chip_map', to: '/map' },
 ]
 
 // `gif` slot is reserved (CSS aspect-ratio 16/9). When the asset
@@ -73,17 +56,15 @@ const STEPS = [
   },
 ]
 
-// The three principles under the mission statement. Order is
-// deliberate: what we stand on (sourced) → how we operate (open) →
-// what it's all for (participation), so the block ends on the vision.
+// The three principles under the mission statement: what we stand on
+// (sourced), how we behave (neutral), and how far to trust it (gaps).
 const VALUES = [
   { key: 'sourced', titleKey: 'about.value_sourced_title', descKey: 'about.value_sourced_desc' },
-  { key: 'open', titleKey: 'about.value_open_title', descKey: 'about.value_open_desc' },
-  { key: 'participation', titleKey: 'about.value_participation_title', descKey: 'about.value_participation_desc' },
+  { key: 'neutral', titleKey: 'about.value_neutral_title', descKey: 'about.value_neutral_desc' },
+  { key: 'gaps', titleKey: 'about.value_gaps_title', descKey: 'about.value_gaps_desc' },
 ]
 
 const recentStories = ref([])
-const demoVideo = ref(null)
 
 onMounted(async () => {
   try {
@@ -95,12 +76,6 @@ onMounted(async () => {
       : (data?.stories ?? data?.reports ?? [])
   } catch {
     // Silent degrade — never a scary banner on the homepage.
-  }
-  if (typeof window !== 'undefined' && demoVideo.value) {
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')
-    if (prefersReduced?.matches) {
-      try { demoVideo.value.pause() } catch { /* noop */ }
-    }
   }
 })
 </script>
@@ -114,14 +89,12 @@ onMounted(async () => {
           <p class="landing-hint">{{ $t('about.hero_lead') }}</p>
         </div>
 
-        <!-- Order: Recently-published leads (page feels alive),
-             chips give next-click affordance, How-it-works frames
-             the workflow, 45-second tour rewards anyone scrolling. -->
+        <!-- Order: why it exists, what's new, where to go next, how it
+             works, who runs it and what the name means. -->
         <section class="landing-extra" data-testid="landing-extra">
           <!-- Mission / vision. Leads the page (above the living
                carousel) so a first-time visitor learns why Dargle
-               exists before what's newest. Vision-forward voice;
-               strictly the public, primary-source framing. -->
+               exists before what's newest. -->
           <section class="mission" data-testid="mission">
             <h2 class="mission-title">{{ $t('about.mission_title') }}</h2>
             <p class="mission-lead">{{ $t('about.mission_lead') }}</p>
@@ -187,25 +160,11 @@ onMounted(async () => {
             </div>
           </section>
 
-          <section class="demo-clip" data-testid="landing-demo">
-            <h2 class="demo-clip-title">{{ $t('about.a_45_second_tour') }}</h2>
-            <div class="demo-clip-frame">
-              <video
-                ref="demoVideo"
-                class="demo-clip-video"
-                src="/landing-demo.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                :aria-label="$t('about.walkthrough_searching_a_company_explorin')"
-              />
-            </div>
-            <p class="demo-clip-caption">
-              A signed-in researcher walks from a search to a published data story.
-              Recorded against the live platform — no animation, no edits.
-            </p>
+          <section class="about-who" data-testid="about-who">
+            <h2 class="about-who-title">{{ $t('about.who_title') }}</h2>
+            <p class="about-who-body">{{ $t('about.who_body') }}</p>
+            <h2 class="about-who-title">{{ $t('about.name_title') }}</h2>
+            <p class="about-who-body">{{ $t('about.name_body') }}</p>
           </section>
         </section>
       </div>
@@ -386,30 +345,6 @@ onMounted(async () => {
 }
 .howitworks-step.has-gif .howitworks-gif { display: block; }
 
-.demo-clip { display: flex; flex-direction: column; align-items: center; }
-.demo-clip-title {
-  font-size: 1rem; font-weight: 700; color: var(--text);
-  margin: 0 0 0.85rem; text-align: center;
-}
-.demo-clip-frame {
-  width: 100%;
-  max-width: 36rem;
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-.demo-clip-video { width: 100%; height: 100%; display: block; object-fit: cover; }
-.demo-clip-caption {
-  margin: 0.85rem 0 0;
-  font-size: 0.78rem;
-  color: var(--muted);
-  text-align: center;
-  max-width: 36rem;
-  line-height: 1.45;
-}
 
 .recent-reports { display: flex; flex-direction: column; }
 .recent-reports-more {
@@ -420,4 +355,7 @@ onMounted(async () => {
   text-decoration: none;
 }
 .recent-reports-more:hover { text-decoration: underline; }
+.about-who { margin-top: 2rem; max-width: 42rem; }
+.about-who-title { font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 0.4rem; }
+.about-who-body { margin: 0; color: var(--text); line-height: 1.6; }
 </style>
