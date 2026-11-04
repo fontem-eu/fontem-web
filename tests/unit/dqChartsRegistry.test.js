@@ -38,7 +38,7 @@ const CASES = {
       { label: 'mystery', value: 2 }], color: '#d97706' }],
   contracts_red_flag_dist: ['contracts/integrity', 'bar_h',
     { red_flag_distribution: [{ flags: 1, contracts: 4 }, { flags: 2, contracts: 6 }] }, null,
-    { data: [{ label: '1 flag', value: 4 }, { label: '2 flags', value: 6 }], color: '#dc2626' }],
+    { data: [{ label: '1 indicator', value: 4 }, { label: '2 indicators', value: 6 }], color: '#dc2626' }],
   contracts_conversion_gauge: ['contracts/currency-quality', 'gauge',
     { converted_to_eur: 80, total: 100 }, null, { value: 80, label: 'EUR Conversion Success' }],
   contracts_value_disclosed_gauge: ['contracts/currency-quality', 'gauge',

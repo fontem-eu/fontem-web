@@ -120,7 +120,7 @@ const ROUTES = [
   // About — the marketing/onboarding page that used to live at `/`.
   { path: '/about', component: AboutView },
 
-  // Development — open-source org + the how-we-build walkthrough video.
+  // Development — the how-we-build walkthrough video.
   { path: '/development', component: DevelopmentView },
 
   // Data sources — every source the platform uses, with its credit; from the

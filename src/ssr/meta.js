@@ -16,9 +16,9 @@
 
 const TITLES = {
   // Stories — public feed — is the new landing.
-  // The homepage title is the brand line, and the brand line is now the
-  // motto — matching index.html, which a crawler may reach first.
-  '/': 'Dargle — Discover. Argue. Learn. Enjoy.',
+  // The homepage title is the brand line, matching index.html, which a
+  // crawler may reach first. The motto lives on the About page.
+  '/': 'Dargle — Europe, on the record.',
   '/about': 'About — Dargle',
   '/privacy': 'Privacy policy — Dargle',
   '/data-quality': 'Data quality — Dargle',
@@ -32,22 +32,22 @@ const TITLES = {
 }
 
 const DESCRIPTIONS = {
-  '/': "Public data stories from the Dargle community — investigations and cross-checks on EU companies, procurement and lobbying, grounded in primary sources.",
-  '/about': 'The collaborative-argument platform. EU companies, procurement, lobbyists and cohesion funding in one graph, cross-checked against official registers.',
+  '/': 'Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.',
+  '/about': 'A citizen initiative for checking claims about Europe against the numbers. Contracts, companies, lobbying, EU funding and statistics, linked to their sources.',
   '/privacy': 'How Dargle handles personal data: what is kept, for how long, and your rights.',
   '/data-quality': 'Coverage, freshness, and source breakdowns for every dataset in the Dargle knowledge graph. Transparency about transparency.',
   '/sparql': 'Query the open datasets Dargle mirrors — EU law from EUR-Lex (CELLAR), EuroVoc and Wikidata — directly via SPARQL.',
   '/map': 'Interactive choropleth of curated Eurostat datasets at NUTS level — population, GDP, unemployment, R&D and more, mapped across Europe.',
   '/spending': 'Search EU companies, contracting authorities, lobbyists and EU-funded projects. Plus what is big in your country.',
   '/login': 'Sign in to Dargle to publish data stories, raise issues, and save your research.',
-  '/development': 'Dargle is open source. Explore our GitHub organisation and watch how we build the platform in a secure and sound way.',
+  '/development': 'A look at how the Dargle platform is built.',
   '/sources': 'Every data source Dargle uses, what we use it for and how, with its publisher, licence and the citation the publisher asks for.',
   '/answers': "Questions about public spending, EU funds, companies and lobbying, answered by Dargle's assistant from the data, with charts and the sources of every figure.",
 }
 
-const DEFAULT_TITLE = 'Dargle — Argue it. With data. Together.'
+const DEFAULT_TITLE = 'Dargle — check claims about Europe against the numbers'
 const DEFAULT_DESCRIPTION =
-  'The primary-source transparency platform for EU public procurement and corporate data.'
+  'Dargle links public records about Europe to their primary sources, so that a claim can be checked against the numbers. Independent, and free to use.'
 
 /** Trim to a whole word inside `max`, so a description never ends mid-word. */
 function clamp(text, max) {

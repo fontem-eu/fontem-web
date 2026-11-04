@@ -88,11 +88,11 @@ const value = computed(() => {
 /**
  * The integrity badge, or null when the query said nothing.
  *
- * `red_flags` is a count from the ETL's own integrity checks. Zero is a
- * finding in its own right — "this one followed the rules" — which is
- * why it gets a green mark rather than silence. One flag is worth a
- * look; two or more is worth a hard one. Null means not assessed, and an
- * unassessed award must not be painted green by default.
+ * `red_flags` is a count from the ETL's own integrity checks. It is shown
+ * as a plain fact in a neutral colour: an indicator next to a company's
+ * name is a prompt to look, not a finding, and "no indicators" is not a
+ * clean bill of health. The level classes stay for layout and tests. Null
+ * means not assessed, so nothing is shown.
  */
 const integrity = computed(() => {
   const n = facets.value.red_flags
@@ -122,8 +122,10 @@ const date = computed(() => {
   const iso = props.item.item_time
   if (!iso) return ''
   try {
-    return new Date(iso).toLocaleDateString(locale.value, {
-      day: '2-digit', month: '2-digit', year: 'numeric',
+    // 3 Nov 2026 in every language, never 11/03/2026, which most of Europe
+    // reads as the 11th of March. Plain "en" would format as American.
+    return new Date(iso).toLocaleDateString(locale.value === 'en' ? 'en-GB' : locale.value, {
+      day: 'numeric', month: 'short', year: 'numeric',
     })
   } catch {
     return iso
@@ -196,7 +198,6 @@ const link = computed(() => props.item._link || { kind: 'none' })
         :data-testid="`feed-briefing-integrity-${item.item_id}`"
         :title="[integrity.label, ...integrity.reasons].join(' · ')"
       >
-        <span class="bcard-badge-mark" aria-hidden="true">{{ integrity.level === 'ok' ? '✓' : '!' }}</span>
         <span class="bcard-badge-text">{{ integrity.label }}<template v-if="integrity.reasons.length"> · {{ integrity.reasons.join(' · ') }}</template></span>
       </span>
     </p>

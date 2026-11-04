@@ -40,6 +40,7 @@ import {
 } from '../src/ssr/pages.js'
 import { classify, looksAutomated } from '../src/ssr/routes.js'
 import { DEFAULT_DRAIN_MS, DEFAULT_GRACE_MS, installShutdown } from './shutdown.js'
+import { previewCard } from './previewCard.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -301,7 +302,8 @@ async function main() {
         'X-SSR-Cache': cached ? 'hit' : 'miss',
         ...(robots ? { 'X-Robots-Tag': robots } : {}),
       })
-      res.end(html)
+      // Set by the access gate, never by us: see previewCard.js.
+      res.end(req.headers['x-dargle-preview'] === '1' ? previewCard(html) : html)
     }
 
     const route = classify(url)

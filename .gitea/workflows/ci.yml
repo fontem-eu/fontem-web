@@ -207,7 +207,6 @@ jobs:
           }
           check /og-card.png       1000
           check /robots.txt         100
-          check /landing-demo.mp4  500000
       - name: Stop container
         if: always()
         run: docker rm -f fontem-web-smoke

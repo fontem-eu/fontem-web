@@ -11,7 +11,7 @@ import { isPrivileged as privilegedUser } from '../utils/privilege.js'
  *   - Privacy policy           (always)
  *   - SPARQL                   (always — public query surface)
  *   - About                    (always)
- *   - Development              (always — open-source shop window)
+ *   - Development              (always — how the platform is built)
  *   - Admin                    (moderators and admins)
  *
  * The privilege check is a UX hint only; the backend still enforces
@@ -36,6 +36,9 @@ const isPrivileged = computed(() => privilegedUser(user.value))
       <span aria-hidden="true">&middot;</span>
       <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
     </p>
+    <!-- The .eu address and the blue invite the assumption that this is an
+         official site, so every page says otherwise. -->
+    <p class="app-footer-independent" data-testid="footer-independent">{{ $t('app_footer.independent') }}</p>
     <!-- Kept intentionally minimal: the everyday surfaces (Dashboards, Help)
          live in the left rail now, so the footer carries only the three
          links people look for HERE. Admin stays but is privilege-gated, so
@@ -98,4 +101,5 @@ const isPrivileged = computed(() => privilegedUser(user.value))
 .app-footer-links a:hover {
   text-decoration: underline;
 }
+.app-footer-independent { margin: 0 0 0.35rem; font-size: 0.75rem; color: var(--muted); }
 </style>

@@ -21,6 +21,7 @@ const CATALOGUE = {
   IE061: 'Dublin', IE06: 'Eastern and Midland', IE0: 'Ireland',
   FRI12: 'Gironde', FRI1: 'Aquitaine', FRI: 'Nouvelle-Aquitaine',
   PT192: 'Região de Coimbra', PT19: 'Centro (PT)', PT1: 'Continente',
+  CZ020: 'Středočeský kraj', CZ02: 'NUTS2 Region Střední Čechy',
 }
 
 beforeEach(() => {
@@ -68,6 +69,12 @@ describe('nutsLabel', () => {
     const items = [{ nuts: ['IE061'] }]
     await loadNutsLabels(items)
     expect(nutsLabel(items[0])).toBe('Dublin › Eastern and Midland › Ireland')
+  })
+
+  it('leaves out a statistical label nobody would call a place', async () => {
+    const items = [{ nuts: ['CZ020'] }]
+    await loadNutsLabels(items)
+    expect(nutsLabel(items[0])).toBe('Středočeský kraj › Česko')
   })
 
   it('asks for every code on screen in ONE request', async () => {

@@ -92,6 +92,34 @@ const flags = computed(() => {
 })
 const redFlagCount = computed(() => integrity.value.integrity_red_flags ?? 0)
 
+// TED's codes are not words: "meat" is "most economically advantageous
+// tender", and it read as a joke on the page. An unknown code stays visible
+// rather than vanishing.
+const AWARD_LABELS = { meat: 'contract_detail.award_meat', price: 'contract_detail.award_price' }
+const PROCEDURE_LABELS = {
+  open: 'contract_detail.procedure_open',
+  restricted: 'contract_detail.procedure_restricted',
+  'neg-w-call': 'contract_detail.procedure_neg_w_call',
+  'neg-wo-call': 'contract_detail.procedure_neg_wo_call',
+  'comp-dial': 'contract_detail.procedure_comp_dial',
+  innovation: 'contract_detail.procedure_innovation',
+  'oth-single': 'contract_detail.procedure_oth_single',
+  'oth-mult': 'contract_detail.procedure_oth_mult',
+  unpublished: 'contract_detail.procedure_unpublished',
+}
+const codeLabel = (labels, code) => {
+  if (!code) return t('contract_detail.not_stated')
+  return labels[code] ? t(labels[code]) : code
+}
+const awardLabel = computed(() => codeLabel(AWARD_LABELS, integrity.value.award_criterion_type))
+const procedureLabel = computed(() => codeLabel(PROCEDURE_LABELS, integrity.value.procedure_type))
+const euFundedLabel = computed(() => {
+  const funded = integrity.value.eu_funded
+  if (funded === true) return t('contract_detail.yes')
+  if (funded === false) return t('contract_detail.no')
+  return t('contract_detail.not_stated')
+})
+
 // The suppliers the notice named that the cleaning stage refused to
 // mint a company for: the name field held a sentence, a web address, a
 // placeholder (data-backlog Part 5, C2). Such a contract has no
@@ -212,10 +240,8 @@ const tedHref = computed(() => contract.value && tedNoticeUrl(contract.value))
 
       <!-- Integrity profile — the investigative lede -->
       <section class="cd-integrity" data-testid="integrity-profile">
-        <div
-class="cd-flagcount" :class="{ alert: redFlagCount > 0 }"
-             data-testid="red-flag-count">
-          {{ redFlagCount }} {{ $t('contract_detail.red_flag') }}{{ redFlagCount === 1 ? '' : 's' }}
+        <div class="cd-flagcount" data-testid="red-flag-count">
+          {{ redFlagCount === 0 ? $t('feed.integrity_ok') : $t('feed.integrity_flags', redFlagCount, { n: redFlagCount }) }}
         </div>
         <ul class="cd-flags">
           <li
@@ -234,9 +260,9 @@ v-if="integrity.tenders_received != null"
 
       <dl class="cd-facts">
         <dt>{{ $t('contract_detail.value') }}</dt><dd>{{ fmtMoney(contract.value_eur) }}</dd>
-        <dt>{{ $t('contract_detail.procedure') }}</dt><dd>{{ integrity.procedure_type || '—' }}</dd>
-        <dt>{{ $t('contract_detail.award_criteria') }}</dt><dd>{{ integrity.award_criterion_type || '—' }}</dd>
-        <dt>{{ $t('contract_detail.eu_funded') }}</dt><dd>{{ integrity.eu_funded ? $t('contract_detail.yes') : '—' }}</dd>
+        <dt>{{ $t('contract_detail.procedure') }}</dt><dd>{{ procedureLabel }}</dd>
+        <dt>{{ $t('contract_detail.award_criteria') }}</dt><dd>{{ awardLabel }}</dd>
+        <dt>{{ $t('contract_detail.eu_funded') }}</dt><dd>{{ euFundedLabel }}</dd>
         <dt>{{ $t('contract_detail.buyer') }}</dt>
         <dd>
           <!-- Linked on the same terms as the supplier below: only when
@@ -361,7 +387,6 @@ v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
 .cd-fw-badge { border-radius: 999px; }
 .cd-integrity { border: 1px solid var(--border, #e5e7eb); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; }
 .cd-flagcount { font-weight: 700; }
-.cd-flagcount.alert { color: #b91c1c; }
 .cd-flags { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .cd-flags li { display: flex; align-items: center; gap: .4rem; color: var(--muted, #6b7280); }
 .cd-flags li.on { color: #b45309; font-weight: 600; }

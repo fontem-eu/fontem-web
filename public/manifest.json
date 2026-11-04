@@ -1,7 +1,7 @@
 {
-  "name": "Dargle — Discover. Argue. Learn. Enjoy.",
+  "name": "Dargle — Europe, on the record.",
   "short_name": "Dargle",
-  "description": "The primary-source transparency platform. EU companies, public procurement, lobbyists, and cohesion funding, cross-checked against the official registers.",
+  "description": "Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf3e6",

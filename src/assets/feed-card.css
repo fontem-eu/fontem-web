@@ -114,10 +114,10 @@
   font-size: 0.72rem; font-weight: 600; padding: 0.12rem 0.5rem 0.12rem 0.4rem;
   border-radius: 999px; border: 1px solid currentColor; line-height: 1.4;
 }
-.bcard-badge-mark { font-weight: 800; }
-.bcard-badge--ok { color: #1f8a4c; }
-.bcard-badge--warn { color: #b8741a; }
-.bcard-badge--bad { color: var(--negative, #c62828); }
+/* Neutral on purpose: an indicator is not a verdict, in either direction. */
+.bcard-badge--ok,
+.bcard-badge--warn,
+.bcard-badge--bad { color: var(--muted, #5b6472); }
 .bcard-badge--mod { color: var(--muted, #5b6472); border-style: dashed; }
 
 .bcard-relation {

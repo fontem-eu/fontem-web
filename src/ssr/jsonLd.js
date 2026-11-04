@@ -22,8 +22,8 @@ const ORGANIZATION = {
   url: CANONICAL,
   logo: `${CANONICAL}/favicon.svg`,
   description:
-    'Primary-source transparency platform linking EU companies, public procurement, ' +
-    'lobbyists, and cohesion funding into a single knowledge graph.',
+    'A citizen initiative for checking claims about Europe against the numbers: public ' +
+    'contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.',
   sameAs: [
     // Fill in as accounts are created (Mastodon, GitHub, Wikidata, etc.)
   ],

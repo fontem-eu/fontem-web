@@ -19,11 +19,11 @@
  *     before this one put its first segment through i18n, because
  *     "Font" is a common noun — and 23 locales duly rendered the brand
  *     as Шрифт, Písmo, Schriftart. A proper noun has no translation.
- *   * The motto IS translated, and the initials therefore stop lining up
- *     outside English — "Entdecken. Argumentieren. Lernen. Genießen."
- *     spells E-A-L-G. That was a deliberate call: the mapping is a nice
- *     touch in English, not a constraint worth making 23 locales read
- *     like a foreign slogan for. The split stays as drawn everywhere,
+ *   * The motto is explained on the About page, where the four English
+ *     words stay English in every language, each followed by its meaning:
+ *     translated, "Entdecken. Argumentieren. Lernen. Genießen." would
+ *     spell E-A-L-G and explain nothing. The line beside the wordmark is
+ *     "Europe, on the record.", and the split stays as drawn everywhere,
  *     because the mark is the mark whatever language surrounds it.
  *
  * Colours come from theme tokens (--brand-primary / --brand-secondary),

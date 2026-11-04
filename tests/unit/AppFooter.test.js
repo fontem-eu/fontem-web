@@ -22,6 +22,15 @@ async function mountFooter() {
   return w
 }
 
+describe('AppFooter', () => {
+  it('says on every page that this is not an official EU site', async () => {
+    const w = await mountFooter()
+    const line = w.find('[data-testid="footer-independent"]').text()
+    expect(line).toContain('Independent citizen initiative')
+    expect(line).toContain('Not affiliated with the European Union')
+  })
+})
+
 describe('AppFooter admin link', () => {
   beforeEach(() => { _internal.clearForTests(); localStorage.clear() })
   afterEach(() => { _internal.clearForTests(); localStorage.clear(); vi.restoreAllMocks() })

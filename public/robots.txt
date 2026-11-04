@@ -1,4 +1,4 @@
-# Dargle — the primary-source transparency platform.
+# Dargle — Europe, on the record.
 #
 # Search engines and AI crawlers are welcome. The platform exists so that
 # verifiable facts are easier to find and harder to hide; having its pages

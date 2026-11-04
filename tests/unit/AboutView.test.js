@@ -50,7 +50,7 @@ describe('AboutView', () => {
       expect(chip.attributes('href')).toMatch(/^\//)
     }
     expect(wrapper.find('[data-testid="example-chip-company"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="example-chip-graph"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="example-chip-country"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="example-chip-story"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="example-chip-map"]').exists()).toBe(true)
   })
@@ -59,12 +59,11 @@ describe('AboutView', () => {
     const { wrapper } = await mountAt()
     const mission = wrapper.find('[data-testid="mission"]')
     expect(mission.exists()).toBe(true)
-    // vision-forward lead line
-    expect(mission.find('.mission-lead').text()).toContain('civic layer')
-    // the three principles, ending on participation (the vision)
+    expect(mission.find('.mission-lead').text()).toContain('single cases')
+    // what we stand on, how we behave, and how far to trust it
     expect(wrapper.find('[data-testid="mission-value-sourced"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="mission-value-open"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="mission-value-participation"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="mission-value-neutral"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="mission-value-gaps"]').exists()).toBe(true)
     expect(mission.findAll('.mission-value')).toHaveLength(3)
   })
 
@@ -114,11 +113,24 @@ describe('AboutView', () => {
     expect(wrapper.text()).not.toMatch(/error|failed|sorry/i)
   })
 
-  it('embeds the demo video', async () => {
+  it('says who runs it and what the name means', async () => {
     const { wrapper } = await mountAt()
-    const section = wrapper.find('[data-testid="landing-demo"]')
-    expect(section.exists()).toBe(true)
-    const video = section.find('video')
-    expect(video.attributes('src')).toBe('/landing-demo.mp4')
+    const who = wrapper.find('[data-testid="about-who"]')
+    expect(who.text()).toContain('citizen initiative')
+    expect(who.text()).toContain('funded by the individuals who develop it')
+    expect(who.text()).toContain('not affiliated with the European Union')
+    for (const word of ['Discover', 'Argue', 'Learn', 'Enjoy']) expect(who.text()).toContain(word)
+  })
+
+  it('does not claim the code is public', async () => {
+    const { wrapper } = await mountAt()
+    expect(wrapper.text()).not.toMatch(/open source|open-source|the code behind it/i)
+  })
+
+  it('links to routes, never to an entity id that a re-ingest can kill', async () => {
+    const { wrapper } = await mountAt()
+    const hrefs = wrapper.findAll('[data-testid^="example-chip-"]').map((c) => c.attributes('href'))
+    expect(hrefs.length).toBeGreaterThan(0)
+    for (const href of hrefs) expect(href).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/)
   })
 })
