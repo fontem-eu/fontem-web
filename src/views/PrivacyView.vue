@@ -7,7 +7,7 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
 <template>
   <div class="privacy">
     <h1>{{ $t('privacy.privacy_policy') }}</h1>
-    <p class="privacy-updated">{{ $t('privacy.last_updated_april_2026') }}</p>
+    <p class="privacy-updated">{{ $t('privacy.last_updated') }}</p>
 
     <h2>{{ $t('privacy.what_dargle_is') }}</h2>
     <p>{{ $t('privacy.dargle_is_a_civic_transparency_platform') }}</p>
@@ -39,6 +39,9 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
       <li>{{ $t('privacy.conversation_processing_is_performed_by_') }}</li>
       <li>{{ $t('privacy.you_can_delete_your_entire_conversation') }}</li>
       <li>{{ $t('privacy.conversations_are_automatically_deleted_') }}</li>
+      <li>{{ $t('privacy.ask_keeps') }}</li>
+      <li>{{ $t('privacy.ask_visitors') }}</li>
+      <li>{{ $t('privacy.ask_allowance') }}</li>
     </ul>
 
     <h2>{{ $t('privacy.your_rights') }}</h2>
@@ -54,7 +57,7 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
     <p>{{ $t('privacy.you_also_have_the_right_to_lodge') }}</p>
 
     <h2>{{ $t('privacy.cookies') }}</h2>
-    <p>{{ $t('privacy.we_only_use_strictly_necessary_cookies') }}</p>
+    <p>{{ $t('privacy.cookies_in_use') }}</p>
 
     <h2>{{ $t('privacy.changes_to_this_policy') }}</h2>
     <p>{{ $t('privacy.we_may_update_this_policy') }}</p>
