@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nu s-a putut începe o conversație nouă. Încercați din nou.",
     "conversation_rename_failed": "Conversația nu a putut fi redenumită.",
     "conversation_delete_failed": "Conversația nu a putut fi ștearsă.",
+    "spend_cap_local": "Modelul local rămâne disponibil în meniul de modele.",
     "loading_older": "Se încarcă mesajele anterioare…",
     "jump_to_latest": "Salt la cel mai recent",
     "accept_all": "Acceptă tot",
@@ -2728,8 +2729,9 @@
     "missing_data": "Date pe care Dargle nu le are încă",
     "error": "Răspunsul nu a putut fi finalizat. Încearcă din nou.",
     "allowance_spent": "Ați folosit întrebările gratuite deocamdată. Puteți întreba din nou pe {date}.",
+    "spend_cap": "Ați atins limita de azi pentru răspunsurile IA. Puteți întreba din nou pe {date}.",
     "sign_in": "Autentifică-te pentru a continua",
-    "sign_in_for_more": "Conectați-vă pentru a nu avea limită",
+    "sign_in_for_more": "Conectați-vă pentru mai multe",
     "verdict": {
       "supported": "Confirmat",
       "partly_supported": "Parțial confirmat",

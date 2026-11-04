@@ -304,6 +304,7 @@
     "conversation_create_failed": "Novi razgovor nije pokrenut. Pokušajte ponovno.",
     "conversation_rename_failed": "Razgovor nije preimenovan.",
     "conversation_delete_failed": "Razgovor nije izbrisan.",
+    "spend_cap_local": "Lokalni model ostaje dostupan u izborniku modela.",
     "loading_older": "Učitavanje ranijih poruka…",
     "jump_to_latest": "Idi na najnovije",
     "accept_all": "Prihvati sve",
@@ -2728,8 +2729,9 @@
     "missing_data": "Podaci koje Dargle još nema",
     "error": "Odgovor nije dovršen. Pokušajte ponovno.",
     "allowance_spent": "Zasad ste iskoristili besplatna pitanja. Ponovno možete pitati {date}.",
+    "spend_cap": "Dosegnuli ste današnje ograničenje odgovora umjetne inteligencije. Ponovno možete pitati {date}.",
     "sign_in": "Prijavite se za nastavak",
-    "sign_in_for_more": "Prijavite se za rad bez ograničenja",
+    "sign_in_for_more": "Prijavite se za više",
     "verdict": {
       "supported": "Potvrđeno",
       "partly_supported": "Djelomično potvrđeno",

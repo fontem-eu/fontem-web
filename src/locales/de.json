@@ -304,6 +304,7 @@
     "conversation_create_failed": "Neuer Chat konnte nicht gestartet werden. Bitte erneut versuchen.",
     "conversation_rename_failed": "Chat konnte nicht umbenannt werden.",
     "conversation_delete_failed": "Chat konnte nicht gelöscht werden.",
+    "spend_cap_local": "Das lokale Modell bleibt im Modellmenü verfügbar.",
     "loading_older": "Frühere Nachrichten werden geladen…",
     "jump_to_latest": "Zum Neuesten",
     "accept_all": "Alle akzeptieren",
@@ -2728,8 +2729,9 @@
     "missing_data": "Daten, die Dargle noch nicht hat",
     "error": "Die Antwort konnte nicht fertiggestellt werden. Bitte erneut versuchen.",
     "allowance_spent": "Sie haben Ihre kostenlosen Fragen vorerst aufgebraucht. Sie können am {date} wieder fragen.",
+    "spend_cap": "Sie haben das heutige Limit für KI-Antworten erreicht. Sie können am {date} wieder fragen.",
     "sign_in": "Anmelden, um weiter zu fragen",
-    "sign_in_for_more": "Anmelden für unbegrenzte Fragen",
+    "sign_in_for_more": "Anmelden für mehr",
     "verdict": {
       "supported": "Belegt",
       "partly_supported": "Teilweise belegt",

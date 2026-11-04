@@ -304,6 +304,7 @@
     "conversation_create_failed": "Kunne ikke starte en ny chat. Prøv igen.",
     "conversation_rename_failed": "Kunne ikke omdøbe denne chat.",
     "conversation_delete_failed": "Kunne ikke slette denne chat.",
+    "spend_cap_local": "Den lokale model er stadig tilgængelig i modelmenuen.",
     "loading_older": "Indlæser tidligere beskeder…",
     "jump_to_latest": "Gå til nyeste",
     "accept_all": "Accepter alle",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data, Dargle ikke har endnu",
     "error": "Svaret kunne ikke gøres færdigt. Prøv igen.",
     "allowance_spent": "Du har brugt dine gratis spørgsmål for nu. Du kan spørge igen den {date}.",
+    "spend_cap": "Du har nået dagens grænse for AI-svar. Du kan spørge igen den {date}.",
     "sign_in": "Log ind for at spørge videre",
-    "sign_in_for_more": "Log ind for ingen grænse",
+    "sign_in_for_more": "Log ind for mere",
     "verdict": {
       "supported": "Bekræftet",
       "partly_supported": "Delvist bekræftet",

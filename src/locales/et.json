@@ -304,6 +304,7 @@
     "conversation_create_failed": "Uue vestluse alustamine ebaõnnestus. Proovi uuesti.",
     "conversation_rename_failed": "Vestluse ümbernimetamine ebaõnnestus.",
     "conversation_delete_failed": "Vestluse kustutamine ebaõnnestus.",
+    "spend_cap_local": "Kohalik mudel jääb mudelite menüüs kättesaadavaks.",
     "loading_older": "Varasemate sõnumite laadimine…",
     "jump_to_latest": "Mine uusima juurde",
     "accept_all": "Aktsepteeri kõik",
@@ -2728,8 +2729,9 @@
     "missing_data": "Andmed, mida Darglel veel pole",
     "error": "Vastust ei õnnestunud lõpetada. Proovi uuesti.",
     "allowance_spent": "Olete oma tasuta küsimused praeguseks ära kasutanud. Saate uuesti küsida {date}.",
+    "spend_cap": "Olete jõudnud tänase tehisaru vastuste piirini. Saate uuesti küsida {date}.",
     "sign_in": "Logi sisse, et edasi küsida",
-    "sign_in_for_more": "Logige sisse, et piirangut poleks",
+    "sign_in_for_more": "Logige sisse, et küsida rohkem",
     "verdict": {
       "supported": "Kinnitatud",
       "partly_supported": "Osaliselt kinnitatud",

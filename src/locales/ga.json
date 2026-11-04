@@ -304,6 +304,7 @@
     "conversation_create_failed": "Níorbh fhéidir comhrá nua a thosú. Bain triail eile as.",
     "conversation_rename_failed": "Níorbh fhéidir an comhrá a athainmniú.",
     "conversation_delete_failed": "Níorbh fhéidir an comhrá a scriosadh.",
+    "spend_cap_local": "Tá an tsamhail áitiúil fós ar fáil sa roghchlár samhlacha.",
     "loading_older": "Ag lódáil teachtaireachtaí níos luaithe…",
     "jump_to_latest": "Léim go dtí an ceann is déanaí",
     "accept_all": "Glac le gach",
@@ -2728,8 +2729,9 @@
     "missing_data": "Sonraí nach bhfuil ag Dargle fós",
     "error": "Níorbh fhéidir an freagra a chríochnú. Bain triail eile as.",
     "allowance_spent": "D'úsáid tú do cheisteanna saor in aisce faoi láthair. Is féidir leat ceist a chur arís ar {date}.",
+    "spend_cap": "Tá teorainn an lae inniu maidir le freagraí IS bainte amach agat. Is féidir leat ceist a chur arís ar {date}.",
     "sign_in": "Sínigh isteach chun leanúint ar aghaidh",
-    "sign_in_for_more": "Sínigh isteach chun gan teorainn a bheith ann",
+    "sign_in_for_more": "Sínigh isteach le tuilleadh a fháil",
     "verdict": {
       "supported": "Deimhnithe",
       "partly_supported": "Deimhnithe go páirteach",

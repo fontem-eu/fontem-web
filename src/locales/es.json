@@ -304,6 +304,7 @@
     "conversation_create_failed": "No se pudo iniciar un chat nuevo. Inténtalo de nuevo.",
     "conversation_rename_failed": "No se pudo renombrar este chat.",
     "conversation_delete_failed": "No se pudo eliminar este chat.",
+    "spend_cap_local": "El modelo local sigue disponible en el menú de modelos.",
     "loading_older": "Cargando mensajes anteriores…",
     "jump_to_latest": "Ir a lo más reciente",
     "accept_all": "Aceptar todo",
@@ -2728,8 +2729,9 @@
     "missing_data": "Datos que Dargle aún no tiene",
     "error": "No se pudo terminar la respuesta. Inténtalo de nuevo.",
     "allowance_spent": "Ha usado sus preguntas gratuitas por ahora. Puede volver a preguntar el {date}.",
+    "spend_cap": "Ha alcanzado el límite de hoy de respuestas de IA. Podrá volver a preguntar el {date}.",
     "sign_in": "Inicia sesión para seguir preguntando",
-    "sign_in_for_more": "Inicie sesión para no tener límite",
+    "sign_in_for_more": "Inicie sesión para más",
     "verdict": {
       "supported": "Confirmado",
       "partly_supported": "Parcialmente confirmado",

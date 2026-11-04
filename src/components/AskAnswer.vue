@@ -19,7 +19,7 @@ import { useI18n } from 'vue-i18n'
 import { isAuthed } from '../api/session.js'
 import { askAllowance, routeQuery, streamAsk } from '../api/ask.js'
 import { useMyAnswers } from '../composables/useMyAnswers.js'
-import { allowanceDate } from '../utils/answerRefusal.js'
+import { allowanceDate, isSpendCap } from '../utils/answerRefusal.js'
 import { ensureVisitorKey } from '../utils/visitorKey.js'
 import AnswerBody from './AnswerBody.vue'
 import AnswerVisibility from './AnswerVisibility.vue'
@@ -52,6 +52,7 @@ const declinedText = ref('')
 const allowance = ref(null)
 const errorText = ref('')
 const spentUntil = ref(null)
+const capped = ref(false)
 let controller = null
 
 function reset() {
@@ -132,6 +133,7 @@ function noteFailure(e) {
   state.value = spent ? 'refused' : 'error'
   errorText.value = spent ? '' : (e?.message || '')
   spentUntil.value = spent ? e?.detail?.reset_at : null
+  capped.value = isSpendCap(e)
 }
 
 async function start(forcedRoute = null) {
@@ -234,8 +236,11 @@ onBeforeUnmount(() => controller?.abort())
 
       <p v-if="state === 'error'" class="ask-error" data-testid="ask-error">{{ errorText || t('ask.error') }}</p>
       <p v-if="state === 'refused'" class="ask-error" data-testid="ask-refused">
-        {{ t('ask.allowance_spent', { date: allowanceDate(spentUntil, locale) }) }}
-        <RouterLink to="/login">{{ t('ask.sign_in') }}</RouterLink>
+        <template v-if="capped">{{ t('ask.spend_cap', { date: allowanceDate(spentUntil, locale) }) }}</template>
+        <template v-else>
+          {{ t('ask.allowance_spent', { date: allowanceDate(spentUntil, locale) }) }}
+          <RouterLink to="/login">{{ t('ask.sign_in') }}</RouterLink>
+        </template>
       </p>
 
       <AnswerVisibility

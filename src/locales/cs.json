@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nový chat se nepodařilo založit. Zkuste to znovu.",
     "conversation_rename_failed": "Chat se nepodařilo přejmenovat.",
     "conversation_delete_failed": "Chat se nepodařilo smazat.",
+    "spend_cap_local": "Místní model zůstává dostupný v nabídce modelů.",
     "loading_older": "Načítání starších zpráv…",
     "jump_to_latest": "Přejít na nejnovější",
     "accept_all": "Přijmout vše",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data, která Dargle zatím nemá",
     "error": "Odpověď se nepodařilo dokončit. Zkuste to znovu.",
     "allowance_spent": "Prozatím jste využili své bezplatné otázky. Znovu se můžete zeptat {date}.",
+    "spend_cap": "Dosáhli jste dnešního limitu odpovědí AI. Znovu se můžete zeptat {date}.",
     "sign_in": "Přihlaste se a ptejte se dál",
-    "sign_in_for_more": "Přihlaste se a ptejte se bez omezení",
+    "sign_in_for_more": "Přihlaste se pro více",
     "verdict": {
       "supported": "Potvrzeno",
       "partly_supported": "Částečně potvrzeno",

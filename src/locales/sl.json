@@ -304,6 +304,7 @@
     "conversation_create_failed": "Novega klepeta ni bilo mogoče začeti. Poskusite znova.",
     "conversation_rename_failed": "Klepeta ni bilo mogoče preimenovati.",
     "conversation_delete_failed": "Klepeta ni bilo mogoče izbrisati.",
+    "spend_cap_local": "Lokalni model ostaja na voljo v meniju modelov.",
     "loading_older": "Nalaganje starejših sporočil…",
     "jump_to_latest": "Skoči na najnovejše",
     "accept_all": "Sprejmi vse",
@@ -2728,8 +2729,9 @@
     "missing_data": "Podatki, ki jih Dargle še nima",
     "error": "Odgovora ni bilo mogoče dokončati. Poskusite znova.",
     "allowance_spent": "Zaenkrat ste porabili brezplačna vprašanja. Znova lahko vprašate {date}.",
+    "spend_cap": "Dosegli ste današnjo omejitev odgovorov UI. Znova lahko vprašate {date}.",
     "sign_in": "Prijavite se za nadaljevanje",
-    "sign_in_for_more": "Prijavite se, da ne bo omejitev",
+    "sign_in_for_more": "Prijavite se za več",
     "verdict": {
       "supported": "Potrjeno",
       "partly_supported": "Delno potrjeno",

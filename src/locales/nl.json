@@ -304,6 +304,7 @@
     "conversation_create_failed": "Kon geen nieuwe chat starten. Probeer het opnieuw.",
     "conversation_rename_failed": "Kon deze chat niet hernoemen.",
     "conversation_delete_failed": "Kon deze chat niet verwijderen.",
+    "spend_cap_local": "Het lokale model blijft beschikbaar in het modelmenu.",
     "loading_older": "Eerdere berichten laden…",
     "jump_to_latest": "Naar het nieuwste",
     "accept_all": "Alles accepteren",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data die Dargle nog niet heeft",
     "error": "Het antwoord kon niet worden afgerond. Probeer het opnieuw.",
     "allowance_spent": "U hebt uw gratis vragen voorlopig gebruikt. U kunt op {date} weer iets vragen.",
+    "spend_cap": "U hebt de limiet van vandaag voor AI-antwoorden bereikt. U kunt op {date} weer iets vragen.",
     "sign_in": "Log in om verder te vragen",
-    "sign_in_for_more": "Meld u aan voor geen limiet",
+    "sign_in_for_more": "Meld u aan voor meer",
     "verdict": {
       "supported": "Bevestigd",
       "partly_supported": "Deels bevestigd",

@@ -304,6 +304,7 @@
     "conversation_create_failed": "Nem sikerült új csevegést indítani. Próbálja újra.",
     "conversation_rename_failed": "A csevegés átnevezése nem sikerült.",
     "conversation_delete_failed": "A csevegés törlése nem sikerült.",
+    "spend_cap_local": "A helyi modell továbbra is elérhető a modellmenüben.",
     "loading_older": "Korábbi üzenetek betöltése…",
     "jump_to_latest": "Ugrás a legújabbra",
     "accept_all": "Mindet elfogadom",
@@ -2728,8 +2729,9 @@
     "missing_data": "Adatok, amelyek Dargle-nél még nincsenek",
     "error": "A választ nem sikerült befejezni. Próbáld újra.",
     "allowance_spent": "Egyelőre felhasználta az ingyenes kérdéseit. Ezen a napon kérdezhet újra: {date}.",
+    "spend_cap": "Elérte a mai korlátot az MI-válaszokhoz. Újra kérdezhet ekkor: {date}.",
     "sign_in": "Jelentkezz be a további kérdésekhez",
-    "sign_in_for_more": "Jelentkezzen be a korlátlan használathoz",
+    "sign_in_for_more": "Jelentkezzen be a további kérdésekhez",
     "verdict": {
       "supported": "Alátámasztva",
       "partly_supported": "Részben alátámasztva",

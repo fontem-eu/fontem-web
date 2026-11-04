@@ -304,6 +304,7 @@
     "conversation_create_failed": "Uuden keskustelun aloitus epäonnistui. Yritä uudelleen.",
     "conversation_rename_failed": "Keskustelun nimeäminen epäonnistui.",
     "conversation_delete_failed": "Keskustelun poisto epäonnistui.",
+    "spend_cap_local": "Paikallinen malli on edelleen käytettävissä mallivalikossa.",
     "loading_older": "Ladataan aiempia viestejä…",
     "jump_to_latest": "Siirry uusimpaan",
     "accept_all": "Hyväksy kaikki",
@@ -2728,8 +2729,9 @@
     "missing_data": "Data, jota Darglella ei vielä ole",
     "error": "Vastausta ei saatu valmiiksi. Yritä uudelleen.",
     "allowance_spent": "Olet käyttänyt ilmaiset kysymyksesi toistaiseksi. Voit kysyä uudelleen {date}.",
+    "spend_cap": "Olet saavuttanut tämän päivän tekoälyvastausten rajan. Voit kysyä uudelleen {date}.",
     "sign_in": "Kirjaudu jatkaaksesi",
-    "sign_in_for_more": "Kirjaudu sisään, niin rajaa ei ole",
+    "sign_in_for_more": "Kirjaudu sisään, niin voit kysyä lisää",
     "verdict": {
       "supported": "Vahvistettu",
       "partly_supported": "Osittain vahvistettu",

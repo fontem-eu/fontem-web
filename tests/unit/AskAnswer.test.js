@@ -100,7 +100,7 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="answer-visibility"]').text()).toContain('Private')
     expect(w.find('[data-testid="answer-note"]').text()).toContain("Dargle's administrators")
     expect(w.find('[data-testid="answer-publish"]').exists()).toBe(true)
-    expect(w.find('[data-testid="ask-sign-in"]').text()).toContain('no limit')
+    expect(w.find('[data-testid="ask-sign-in"]').text()).toContain('for more')
     expect(w.find('[data-testid="ask-allowance"]').text()).toBe('2 of 3 free questions left today')
     expect(refreshMine).toHaveBeenCalled()
   })
@@ -199,6 +199,17 @@ describe('AskAnswer', () => {
     const w = await mountWith({ query: 'how many?', autoStart: true })
     expect(w.attributes('data-state')).toBe('refused')
     expect(w.find('[data-testid="ask-refused"]').exists()).toBe(true)
+  })
+
+  it("today's spending cap says when it comes back, and doesn't offer signing in", async () => {
+    streamAsk.mockRejectedValue(Object.assign(new Error('capped'), {
+      status: 429, detail: { reason: 'spend_cap', reset_at: 1893499200 } }))
+    const w = await mountWith({ query: 'how many?', autoStart: true })
+    expect(w.attributes('data-state')).toBe('refused')
+    const refused = w.find('[data-testid="ask-refused"]')
+    expect(refused.text()).toContain("today's limit")
+    expect(refused.text()).toContain('January')
+    expect(refused.find('a').exists()).toBe(false)
   })
 
   it('offers no way to hide the answer: the results sit below it', async () => {
