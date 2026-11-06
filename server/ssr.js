@@ -41,6 +41,7 @@ import {
 import { classify, looksAutomated } from '../src/ssr/routes.js'
 import { DEFAULT_DRAIN_MS, DEFAULT_GRACE_MS, installShutdown } from './shutdown.js'
 import { previewCard } from './previewCard.js'
+import { shellFor } from './shellHead.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -331,7 +332,7 @@ async function main() {
         res.writeHead(301, { Location: resolved.redirect, 'Cache-Control': 'no-store' })
         res.end()
       } else if (resolved.known) {
-        send(shell)
+        send(shellFor(url, { template, shell, canonicalOrigin: CANONICAL }))
       } else {
         send(shell, { status: 404, robots: 'noindex' })
       }
