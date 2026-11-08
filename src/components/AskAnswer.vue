@@ -21,7 +21,9 @@ import { askAllowance, routeQuery, streamAsk } from '../api/ask.js'
 import { useMyAnswers } from '../composables/useMyAnswers.js'
 import { allowanceDate, isSpendCap } from '../utils/answerRefusal.js'
 import { ensureVisitorKey } from '../utils/visitorKey.js'
+import { useAnswerProgress } from '../composables/useAnswerProgress.js'
 import AnswerBody from './AnswerBody.vue'
+import AnswerProgress from './AnswerProgress.vue'
 import AnswerVisibility from './AnswerVisibility.vue'
 
 const props = defineProps({
@@ -35,6 +37,7 @@ const props = defineProps({
 
 const { t, locale } = useI18n()
 const myAnswers = useMyAnswers()
+const { current: stepNow, done: stepsDone, seconds: stepSeconds, ...progress } = useAnswerProgress()
 
 const CHART_TOOL = 'mcp__gmr__ask_add_chart'
 
@@ -112,6 +115,7 @@ const HANDLERS = {
 
 function onEvent(name, data) {
   HANDLERS[name]?.(data)
+  progress.onEvent(name, data)
 }
 
 async function loadAllowance() {
@@ -141,6 +145,7 @@ async function start(forcedRoute = null) {
   controller = new AbortController()
   reset()
   state.value = 'routing'
+  progress.start()
   // What makes the answer theirs, if they have no account.
   if (!isAuthed.value) ensureVisitorKey()
   try {
@@ -150,6 +155,7 @@ async function start(forcedRoute = null) {
     if (e?.name === 'AbortError') return
     noteFailure(e)
   }
+  progress.stop()
   if (state.value === 'done') myAnswers.refresh()
   if (state.value === 'done' || state.value === 'refused') loadAllowance()
 }
@@ -220,9 +226,7 @@ onBeforeUnmount(() => controller?.abort())
         <span v-if="routeName === 'fact_check'" class="ask-kind">{{ t('ask.kind_fact_check') }}</span>
       </header>
 
-      <p v-if="working" class="ask-progress" data-testid="ask-progress">
-        <span class="ask-spinner" aria-hidden="true" />{{ t('ask.thinking') }}
-      </p>
+      <AnswerProgress v-if="working" :current="stepNow" :done="stepsDone" :seconds="stepSeconds" />
 
       <AnswerBody
         v-if="showAnswer"
@@ -277,13 +281,6 @@ onBeforeUnmount(() => controller?.abort())
 .ask-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
 .ask-title { font-weight: 700; }
 .ask-kind { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.7; }
-.ask-progress { display: flex; align-items: center; gap: 0.5rem; opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
-.ask-spinner {
-  width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--border);
-  border-top-color: var(--accent); animation: ask-spin 0.8s linear infinite;
-}
-@keyframes ask-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ask-spinner { animation: none; } }
 .ask-error { color: #c0392b; font-size: 0.9rem; }
 .ask-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.85rem; }
 .ask-btn {

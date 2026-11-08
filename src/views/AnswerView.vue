@@ -19,6 +19,8 @@ import {
 import { useMyAnswers } from '../composables/useMyAnswers.js'
 import { answerRefusal } from '../utils/answerRefusal.js'
 import AnswerBody from '../components/AnswerBody.vue'
+import AnswerProgress from '../components/AnswerProgress.vue'
+import { useAnswerProgress } from '../composables/useAnswerProgress.js'
 import AnswerVisibility from '../components/AnswerVisibility.vue'
 
 const route = useRoute()
@@ -39,6 +41,7 @@ const copied = ref(false)
 
 const feedback = ref('')
 const revising = ref(false)
+const { current: stepNow, done: stepsDone, seconds: stepSeconds, ...progress } = useAnswerProgress()
 const live = ref(null)
 let controller = null
 
@@ -153,7 +156,11 @@ async function revise() {
   // The earlier charts, so a kept one is drawn while the new text streams.
   live.value = { markdown: '', charts: [...(current.value?.charts || [])], verdicts: [], done: null }
   try {
-    await streamRevision(id.value, text, (name, data) => LIVE[name]?.(data), { signal: controller.signal })
+    progress.start('starting')
+    await streamRevision(id.value, text, (name, data) => {
+      LIVE[name]?.(data)
+      progress.onEvent(name, data)
+    }, { signal: controller.signal })
     if (live.value?.done?.answered) {
       feedback.value = ''
       if (route.query.revision) await router.replace({ query: {} })
@@ -165,6 +172,7 @@ async function revise() {
   } catch (e) {
     if (e?.name !== 'AbortError') failure.value = answerRefusal(e, t, locale.value)
   } finally {
+    progress.stop()
     revising.value = false
     live.value = null
   }
@@ -224,7 +232,7 @@ onBeforeUnmount(() => controller?.abort())
       </p>
 
       <section v-if="live" class="ap-body" data-testid="answer-live">
-        <p class="ap-progress"><span class="ap-spinner" aria-hidden="true" />{{ t('answers.revising') }}</p>
+        <AnswerProgress :current="stepNow" :done="stepsDone" :seconds="stepSeconds" />
         <AnswerBody :markdown="live.markdown" :charts="live.charts" :verdicts="live.verdicts" :final="false" />
       </section>
       <section v-else-if="current" class="ap-body">
@@ -332,10 +340,6 @@ onBeforeUnmount(() => controller?.abort())
 .ap-old { font-size: 0.88rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--border); border-radius: 8px; }
 .ap-old a { color: var(--accent); margin-left: 0.4rem; }
 .ap-body { margin: 1rem 0; }
-.ap-progress { display: flex; align-items: center; gap: 0.5rem; opacity: 0.8; font-size: 0.9rem; }
-.ap-spinner { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: ap-spin 0.8s linear infinite; }
-@keyframes ap-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ap-spinner { animation: none; } }
 .ap-error { color: #c0392b; font-size: 0.9rem; }
 .ap-panel { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.25rem 0; }
 .ap-panel h2, .ap-history h2 { font-size: 1rem; margin: 0 0 0.4rem; }
