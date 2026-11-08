@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Kijelentkeztettük. A folytatáshoz jelentkezzen be újra.",
     "go_to_home": "Ugrás a kezdőlapra",
     "you_already_have_an_active_session": "Már van aktív munkameneted.",
     "youre_signed_in": "Be vagy jelentkezve",
@@ -2791,6 +2792,8 @@
     "load_more": "Több megjelenítése",
     "loading": "Betöltés…",
     "not_found": "Ez a válasz nem létezik, vagy nem láthatod.",
+    "sign_in_if_yours": "Ha az Öné, jelentkezzen be a megtekintéséhez.",
+    "signed_out": "Kijelentkeztettük, így a Dargle nem tudja, hogy ez a válasz az Öné. Jelentkezzen be, és próbálja újra.",
     "by_assistant": "Dargle asszisztense írta Dargle adataiból",
     "revision_of": "{n}. változat, összesen {total}",
     "revision_first": "Első válasz",

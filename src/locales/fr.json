@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Vous avez été déconnecté. Reconnectez-vous pour continuer.",
     "go_to_home": "Aller à l'accueil",
     "you_already_have_an_active_session": "Vous avez déjà une session active.",
     "youre_signed_in": "Vous êtes connecté(e)",
@@ -2791,6 +2792,8 @@
     "load_more": "Afficher plus",
     "loading": "Chargement…",
     "not_found": "Cette réponse n'existe pas, ou vous ne pouvez pas la voir.",
+    "sign_in_if_yours": "Si elle est à vous, connectez-vous pour la voir.",
+    "signed_out": "Vous avez été déconnecté : Dargle ne peut donc pas savoir que cette réponse est à vous. Connectez-vous et réessayez.",
     "by_assistant": "Rédigée par l'assistant de Dargle à partir des données de Dargle",
     "revision_of": "Version {n} sur {total}",
     "revision_first": "Première réponse",

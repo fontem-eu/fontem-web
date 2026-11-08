@@ -38,7 +38,14 @@ const state = reactive({
   // it in any DOM-observable state means a wider blast radius for an
   // XSS regression that walks the Vue tree.
   tick: 0,
+  // True once a session this browser held stops working: a refresh refused
+  // because the session expired or was revoked. Not on sign-out, which the
+  // user asked for, and not for a visitor who never had one.
+  ended: false,
 })
+
+/** The session this browser held has ended without the user signing out. */
+export const sessionEnded = computed(() => state.ended)
 
 
 export const isAuthed = computed(() => {
@@ -78,6 +85,7 @@ export const emailVerified = computed(() => {
 /** Internal: stash credentials returned from a successful auth call. */
 function _accept(data) {
   accessToken = data.access_token
+  state.ended = false
   if (data.user) {
     state.user = data.user
     try {
@@ -274,9 +282,14 @@ export function refresh() {
         credentials: 'include',
       })
       if (!res.ok) {
-        // Anonymous cold boot lands here on every page load.
+        // Anonymous cold boot lands here on every page load. A browser that
+        // was signed in lands here when its session ends, and has to be told:
+        // otherwise its next request goes out signed out, and a private page
+        // of its own answers "not found".
+        const held = Boolean(accessToken || state.user)
         _drain(res)
         _clear()
+        if (held) state.ended = true
         return false
       }
       _accept(await res.json())
@@ -395,5 +408,5 @@ export const _internal = {
     state.tick++
   },
   getRefreshInFlight() { return refreshInFlight },
-  clearForTests() { _clear(); refreshInFlight = null; initialRestore = null },
+  clearForTests() { _clear(); state.ended = false; refreshInFlight = null; initialRestore = null },
 }

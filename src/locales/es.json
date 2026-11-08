@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Se ha cerrado su sesión. Inicie sesión de nuevo para continuar.",
     "go_to_home": "Ir al inicio",
     "you_already_have_an_active_session": "Ya tienes una sesión activa.",
     "youre_signed_in": "Has iniciado sesión",
@@ -2791,6 +2792,8 @@
     "load_more": "Mostrar más",
     "loading": "Cargando…",
     "not_found": "Esta respuesta no existe o no puedes verla.",
+    "sign_in_if_yours": "Si es suya, inicie sesión para verla.",
+    "signed_out": "Se ha cerrado su sesión, así que Dargle no puede saber que esta respuesta es suya. Inicie sesión e inténtelo de nuevo.",
     "by_assistant": "Escrita por el asistente de Dargle con los datos de Dargle",
     "revision_of": "Versión {n} de {total}",
     "revision_first": "Primera respuesta",

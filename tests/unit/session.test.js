@@ -22,6 +22,7 @@ import {
   refresh,
   logout,
   signOutEverywhere,
+  sessionEnded,
   _internal,
 } from '../../src/api/session.js'
 
@@ -116,6 +117,45 @@ describe('session store', () => {
       expect(ok).toBe(false)
       expect(getAccessToken()).toBeNull()
       expect(isAuthed.value).toBe(false)
+    })
+  })
+
+  describe('sessionEnded', () => {
+    const refused = () => vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false, status: 401, json: async () => ({}),
+    }))
+
+    it('is said when a session this browser held is refused', async () => {
+      _internal.setUserForTests({ id: 'u1', email: 'a@b.com' })
+      _internal.setAccessToken('stale.jwt')
+      refused()
+      await refresh()
+      expect(sessionEnded.value).toBe(true)
+    })
+
+    it('is not said to a visitor who never had one', async () => {
+      refused()
+      await refresh()
+      expect(sessionEnded.value).toBe(false)
+    })
+
+    it('is cleared by signing in again', async () => {
+      _internal.setAccessToken('stale.jwt')
+      refused()
+      await refresh()
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true, status: 200,
+        json: async () => ({ access_token: 'new.jwt', user: { id: 'u1', email: 'a@b.com' } }),
+      }))
+      await login('a@b.com', 'pw')
+      expect(sessionEnded.value).toBe(false)
+    })
+
+    it('is not what signing out is', async () => {
+      _internal.setAccessToken('access.jwt.x')
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, body: null }))
+      await logout()
+      expect(sessionEnded.value).toBe(false)
     })
   })
 

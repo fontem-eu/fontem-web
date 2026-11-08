@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Jūs atjungti. Norėdami tęsti, prisijunkite iš naujo.",
     "go_to_home": "Eiti į pradžią",
     "you_already_have_an_active_session": "Jau turi aktyvų seansą.",
     "youre_signed_in": "Esi prisijungęs",
@@ -2791,6 +2792,8 @@
     "load_more": "Rodyti daugiau",
     "loading": "Įkeliama…",
     "not_found": "Šio atsakymo nėra arba negalite jo matyti.",
+    "sign_in_if_yours": "Jei jis jūsų, prisijunkite, kad jį pamatytumėte.",
+    "signed_out": "Jūs atjungti, todėl Dargle negali žinoti, kad šis atsakymas jūsų. Prisijunkite ir bandykite dar kartą.",
     "by_assistant": "Parašė Dargle asistentas, remdamasis Dargle duomenimis",
     "revision_of": "Versija {n} iš {total}",
     "revision_first": "Pirmasis atsakymas",

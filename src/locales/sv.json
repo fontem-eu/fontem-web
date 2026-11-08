@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Du har loggats ut. Logga in igen för att fortsätta.",
     "go_to_home": "Gå till startsidan",
     "you_already_have_an_active_session": "Du har redan en aktiv session.",
     "youre_signed_in": "Du är inloggad",
@@ -2791,6 +2792,8 @@
     "load_more": "Visa fler",
     "loading": "Laddar…",
     "not_found": "Det här svaret finns inte, eller så kan du inte se det.",
+    "sign_in_if_yours": "Om det är ditt, logga in för att se det.",
+    "signed_out": "Du har loggats ut, så Dargle kan inte se att svaret är ditt. Logga in och försök igen.",
     "by_assistant": "Skrivet av Dargles assistent med Dargles data",
     "revision_of": "Version {n} av {total}",
     "revision_first": "Första svaret",

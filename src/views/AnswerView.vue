@@ -11,6 +11,7 @@
  * under the question (AnswerVisibility).
  */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { isAuthed } from '../api/session.js'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
@@ -41,6 +42,12 @@ const copied = ref(false)
 
 const feedback = ref('')
 const revising = ref(false)
+
+// A private answer looks "not found" to someone signed out, which is what a
+// session that ended in the background makes of its owner.
+function refusalOf(e) {
+  return e?.status === 404 && !isAuthed.value ? t('answers.signed_out') : answerRefusal(e, t, locale.value)
+}
 const { current: stepNow, done: stepsDone, seconds: stepSeconds, ...progress } = useAnswerProgress()
 const live = ref(null)
 let controller = null
@@ -104,7 +111,7 @@ async function act(fn, { after } = {}) {
     }
     after?.()
   } catch (e) {
-    failure.value = answerRefusal(e, t, locale.value)
+    failure.value = refusalOf(e)
   } finally {
     busy.value = false
   }
@@ -170,7 +177,7 @@ async function revise() {
       failure.value = t('ask.error')
     }
   } catch (e) {
-    if (e?.name !== 'AbortError') failure.value = answerRefusal(e, t, locale.value)
+    if (e?.name !== 'AbortError') failure.value = refusalOf(e)
   } finally {
     progress.stop()
     revising.value = false
@@ -197,7 +204,10 @@ onBeforeUnmount(() => controller?.abort())
 <template>
   <div class="answer-page" data-testid="answer-page">
     <p v-if="loading && !answer" class="ap-muted">{{ t('answers.loading') }}</p>
-    <p v-else-if="notFound" class="ap-muted" data-testid="answer-not-found">{{ t('answers.not_found') }}</p>
+    <p v-else-if="notFound" class="ap-muted" data-testid="answer-not-found">
+      {{ t('answers.not_found') }}
+      <RouterLink v-if="!isAuthed" to="/login" data-testid="answer-sign-in">{{ t('answers.sign_in_if_yours') }}</RouterLink>
+    </p>
 
     <article v-else-if="answer" :data-visibility="answer.visibility" :data-revision="shown">
       <header class="ap-head">
