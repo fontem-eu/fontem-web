@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { searchAll } from '../api/tickers.js'
 import TickerCard from './TickerCard.vue'
 
@@ -12,6 +13,7 @@ const props = defineProps({
 const emit = defineEmits(['select'])
 
 const router = useRouter()
+const { t: translate } = useI18n()
 
 const searchContainer = ref(null)
 const anchorRef = ref(null)
@@ -33,6 +35,16 @@ function updateDropdownStyle() {
 }
 
 const query = ref('')
+
+// On a phone the box is a few words wide: the full placeholder would be cut off
+// mid-word, so it gets the short one.
+const NARROW = '(max-width: 640px)'
+const narrow = ref(false)
+let narrowQuery = null
+const onNarrow = (e) => { narrow.value = e.matches }
+const placeholder = computed(() => translate(narrow.value
+  ? 'ticker_search.placeholder_short'
+  : 'ticker_search.search_companies_public_entities_lobbyis'))
 const results = ref([])
 const totalAvailable = ref(0)
 // 'idle' | 'searching' | 'done' | 'error'
@@ -183,12 +195,16 @@ function scrollActiveIntoView() {
 }
 
 onMounted(() => {
+  narrowQuery = window.matchMedia?.(NARROW) || null
+  narrow.value = Boolean(narrowQuery?.matches)
+  narrowQuery?.addEventListener?.('change', onNarrow)
   document.addEventListener('click', onClickOutside)
   window.addEventListener('resize', updateDropdownStyle)
 })
 onUnmounted(() => {
   document.removeEventListener('click', onClickOutside)
   window.removeEventListener('resize', updateDropdownStyle)
+  narrowQuery?.removeEventListener?.('change', onNarrow)
 })
 </script>
 
@@ -215,7 +231,7 @@ onUnmounted(() => {
         v-model="query"
         type="search"
         class="gmr-input"
-        :placeholder="$t('ticker_search.search_companies_public_entities_lobbyis')"
+        :placeholder="placeholder"
         autocomplete="off"
         spellcheck="false"
         :aria-label="$t('ticker_search.search_the_knowledge_graph')"

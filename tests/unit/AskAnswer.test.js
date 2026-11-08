@@ -258,6 +258,46 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="ask-body"]').text()).toBe('The answer.')
   })
 
+  it('says what it is doing, step by step, in plain words', async () => {
+    streamAsk.mockImplementation(async (body, onEvent) => {
+      onEvent('ask_route', { route: 'research', answers: true })
+      onEvent('ask_started', {})
+      onEvent('status', { phase: 'tool_use', tool: 'mcp__gmr__search_entities',
+                          detail: 'Searching entities: "Siemens"' })
+      onEvent('status', { phase: 'tool_use', tool: 'mcp__gmr__query_graph',
+                          detail: 'Probing the data store: "SELECT * FROM observation"' })
+      await new Promise(() => {})
+    })
+    const w = await mountWith({ query: 'how much did Siemens win?', autoStart: true })
+    expect(w.find('[data-testid="ask-step"]').text()).toBe('Reading the statistics')
+    expect(w.find('[data-testid="ask-steps"]').text()).toContain('Looking up “Siemens”')
+    expect(w.find('[data-testid="ask-patience"]').exists()).toBe(false)
+  })
+
+  it('after a while, says how long these usually take', async () => {
+    vi.useFakeTimers()
+    try {
+      streamAsk.mockImplementation(async (body, onEvent) => {
+        onEvent('ask_route', { route: 'research', answers: true })
+        onEvent('ask_started', {})
+        await new Promise(() => {})
+      })
+      const w = await mountWith({ query: 'how many?', autoStart: true })
+      vi.advanceTimersByTime(16_000)
+      await flushPromises()
+      expect(w.find('[data-testid="ask-patience"]').exists()).toBe(true)
+      w.unmount()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('stops showing progress once the answer is done', async () => {
+    streamAsk.mockImplementation(scripted(ANSWERED))
+    const w = await mountWith({ query: 'how many contracts?', autoStart: true })
+    expect(w.find('[data-testid="ask-progress"]').exists()).toBe(false)
+  })
+
   it('shows a plain line while it works, never the query it is running', async () => {
     streamAsk.mockImplementation(async (body, onEvent) => {
       onEvent('ask_route', { route: 'fact_check', answers: true })
