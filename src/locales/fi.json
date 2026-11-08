@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Sinut on kirjattu ulos. Kirjaudu uudelleen sisään jatkaaksesi.",
     "go_to_home": "Siirry etusivulle",
     "you_already_have_an_active_session": "Sinulla on jo aktiivinen istunto.",
     "youre_signed_in": "Olet kirjautunut sisään",
@@ -2791,6 +2792,8 @@
     "load_more": "Näytä lisää",
     "loading": "Ladataan…",
     "not_found": "Tätä vastausta ei ole, tai et voi nähdä sitä.",
+    "sign_in_if_yours": "Jos se on sinun, kirjaudu sisään nähdäksesi sen.",
+    "signed_out": "Sinut on kirjattu ulos, joten Dargle ei tiedä, että vastaus on sinun. Kirjaudu sisään ja yritä uudelleen.",
     "by_assistant": "Darglen avustajan kirjoittama Darglen datan perusteella",
     "revision_of": "Versio {n}/{total}",
     "revision_first": "Ensimmäinen vastaus",

@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Odjavljeni ste. Ponovno se prijavite za nastavak.",
     "go_to_home": "Idi na početnu",
     "you_already_have_an_active_session": "Već imaš aktivnu sesiju.",
     "youre_signed_in": "Prijavljen/a si",
@@ -2791,6 +2792,8 @@
     "load_more": "Prikaži više",
     "loading": "Učitavanje…",
     "not_found": "Ovaj odgovor ne postoji ili ga ne možete vidjeti.",
+    "sign_in_if_yours": "Ako je vaš, prijavite se da ga vidite.",
+    "signed_out": "Odjavljeni ste pa Dargle ne može znati da je ovaj odgovor vaš. Prijavite se i pokušajte ponovno.",
     "by_assistant": "Napisao Dargleov asistent iz Dargleovih podataka",
     "revision_of": "Verzija {n} od {total}",
     "revision_first": "Prvi odgovor",

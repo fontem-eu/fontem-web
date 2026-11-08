@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Ġejt illoggjat barra. Idħol mill-ġdid biex tkompli.",
     "go_to_home": "Mur lejn id-dar",
     "you_already_have_an_active_session": "Diġà għandek sessjoni attiva.",
     "youre_signed_in": "Inti dħolt",
@@ -2791,6 +2792,8 @@
     "load_more": "Uri aktar",
     "loading": "Qed jitgħabba…",
     "not_found": "Din it-tweġiba ma teżistix, jew ma tistax taraha.",
+    "sign_in_if_yours": "Jekk hi tiegħek, idħol biex tarah.",
+    "signed_out": "Ġejt illoggjat barra, allura Dargle ma jistax ikun jaf li din it-tweġiba hi tiegħek. Idħol u erġa' pprova.",
     "by_assistant": "Miktuba mill-assistent ta' Dargle mid-dejta ta' Dargle",
     "revision_of": "Verżjoni {n} minn {total}",
     "revision_first": "L-ewwel tweġiba",

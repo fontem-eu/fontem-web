@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Logáladh amach thú. Sínigh isteach arís chun leanúint ar aghaidh.",
     "go_to_home": "Téigh abhaile",
     "you_already_have_an_active_session": "Tá seisiún gníomhach agat cheana féin.",
     "youre_signed_in": "Tá tú sínithe isteach",
@@ -2791,6 +2792,8 @@
     "load_more": "Taispeáin tuilleadh",
     "loading": "Á luchtú…",
     "not_found": "Níl an freagra seo ann, nó ní féidir leat é a fheiceáil.",
+    "sign_in_if_yours": "Más leatsa é, sínigh isteach chun é a fheiceáil.",
+    "signed_out": "Logáladh amach thú, mar sin ní féidir le Dargle a aithint gur leatsa an freagra seo. Sínigh isteach agus bain triail eile as.",
     "by_assistant": "Scríofa ag cúntóir Dargle ó shonraí Dargle",
     "revision_of": "Leagan {n} as {total}",
     "revision_first": "An chéad fhreagra",

@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Du er blevet logget ud. Log ind igen for at fortsætte.",
     "go_to_home": "Gå til forsiden",
     "you_already_have_an_active_session": "Du har allerede en aktiv session.",
     "youre_signed_in": "Du er logget ind",
@@ -2791,6 +2792,8 @@
     "load_more": "Vis flere",
     "loading": "Indlæser…",
     "not_found": "Dette svar findes ikke, eller du kan ikke se det.",
+    "sign_in_if_yours": "Hvis det er dit, så log ind for at se det.",
+    "signed_out": "Du er blevet logget ud, så Dargle kan ikke se, at svaret er dit. Log ind, og prøv igen.",
     "by_assistant": "Skrevet af Dargle-assistenten ud fra Dargles data",
     "revision_of": "Version {n} af {total}",
     "revision_first": "Første svar",

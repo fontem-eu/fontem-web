@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Teid logiti välja. Jätkamiseks logige uuesti sisse.",
     "go_to_home": "Mine avalehele",
     "you_already_have_an_active_session": "Sul on juba aktiivne sessioon.",
     "youre_signed_in": "Oled sisse logitud",
@@ -2791,6 +2792,8 @@
     "load_more": "Näita rohkem",
     "loading": "Laadimine…",
     "not_found": "Seda vastust pole olemas või sa ei saa seda näha.",
+    "sign_in_if_yours": "Kui see on teie oma, logige selle nägemiseks sisse.",
+    "signed_out": "Teid logiti välja, seega ei tea Dargle, et see vastus on teie oma. Logige sisse ja proovige uuesti.",
     "by_assistant": "Kirjutanud Dargle assistent Dargle andmete põhjal",
     "revision_of": "Versioon {n}/{total}",
     "revision_first": "Esimene vastus",

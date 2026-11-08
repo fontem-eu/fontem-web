@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "You've been signed out. Sign in again to continue.",
     "go_to_home": "Go to Home",
     "you_already_have_an_active_session": "You already have an active session.",
     "youre_signed_in": "You're signed in",
@@ -2791,6 +2792,8 @@
     "load_more": "Show more",
     "loading": "Loading…",
     "not_found": "This answer does not exist, or you can't see it.",
+    "sign_in_if_yours": "If it's yours, sign in to see it.",
+    "signed_out": "You've been signed out, so Dargle can't tell this answer is yours. Sign in and try again.",
     "by_assistant": "Written by the Dargle assistant from Dargle's data",
     "revision_of": "Version {n} of {total}",
     "revision_first": "First answer",

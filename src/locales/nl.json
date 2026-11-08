@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "U bent afgemeld. Meld u opnieuw aan om verder te gaan.",
     "go_to_home": "Naar startpagina",
     "you_already_have_an_active_session": "U hebt al een actieve sessie.",
     "youre_signed_in": "U bent ingelogd",
@@ -2791,6 +2792,8 @@
     "load_more": "Meer tonen",
     "loading": "Laden…",
     "not_found": "Dit antwoord bestaat niet, of je kunt het niet zien.",
+    "sign_in_if_yours": "Is het van u? Meld u aan om het te zien.",
+    "signed_out": "U bent afgemeld, dus Dargle kan niet zien dat dit antwoord van u is. Meld u aan en probeer het opnieuw.",
     "by_assistant": "Geschreven door de Dargle-assistent met de data van Dargle",
     "revision_of": "Versie {n} van {total}",
     "revision_first": "Eerste antwoord",

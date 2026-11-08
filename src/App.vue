@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CACHED_VIEWS, viewKey } from './router/cachedViews.js'
 import { useTheme } from './composables/useTheme.js'
@@ -17,6 +17,9 @@ import OnboardingHost from './components/OnboardingHost.vue'
 import { rateLimited } from './api/_retry.js'
 import I18nPluralProbe from './components/I18nPluralProbe.vue'
 import { startLive } from './composables/useLive.js'
+import { useI18n } from 'vue-i18n'
+import { sessionEnded } from './api/session.js'
+import { useToast } from './composables/useToast.js'
 const { init: initTheme } = useTheme()
 // The UI language is settled in main.js, before the app mounts — not
 // here: a parent's onMounted runs after its children's, so every page
@@ -30,6 +33,14 @@ onMounted(() => {
 
 // Per-route document.title + meta description, reactive to locale switch.
 useDocumentMeta()
+
+// A session that ends on its own (expired, or revoked) is said once, and stays
+// until dismissed: without it the next request just goes out signed out.
+const { t } = useI18n()
+const toast = useToast()
+watch(sessionEnded, (ended) => {
+  if (ended) toast.info(t('login.session_ended'), { durationMs: 0 })
+})
 
 const route = useRoute()
 // Footer is visible everywhere except the login page (where it would

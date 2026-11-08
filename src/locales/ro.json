@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Ați fost deconectat. Conectați-vă din nou pentru a continua.",
     "go_to_home": "Mergi la pagina principală",
     "you_already_have_an_active_session": "Ai deja o sesiune activă.",
     "youre_signed_in": "Ești autentificat(ă)",
@@ -2791,6 +2792,8 @@
     "load_more": "Afișează mai multe",
     "loading": "Se încarcă…",
     "not_found": "Acest răspuns nu există sau nu îl poți vedea.",
+    "sign_in_if_yours": "Dacă este a dvs., conectați-vă pentru a-l vedea.",
+    "signed_out": "Ați fost deconectat, așa că Dargle nu poate ști că acest răspuns este al dvs. Conectați-vă și încercați din nou.",
     "by_assistant": "Scris de asistentul Dargle pe baza datelor Dargle",
     "revision_of": "Versiunea {n} din {total}",
     "revision_first": "Primul răspuns",

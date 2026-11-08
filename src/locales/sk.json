@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Boli ste odhlásení. Prihláste sa znova a pokračujte.",
     "go_to_home": "Prejsť na domovskú stránku",
     "you_already_have_an_active_session": "Už máš aktívnu reláciu.",
     "youre_signed_in": "Si prihlásený/á",
@@ -2791,6 +2792,8 @@
     "load_more": "Zobraziť viac",
     "loading": "Načítava sa…",
     "not_found": "Táto odpoveď neexistuje alebo ju nemôžete zobraziť.",
+    "sign_in_if_yours": "Ak je vaša, prihláste sa a uvidíte ju.",
+    "signed_out": "Boli ste odhlásení, takže Dargle nevie, že je odpoveď vaša. Prihláste sa a skúste to znova.",
     "by_assistant": "Napísal asistent Dargle z dát Dargle",
     "revision_of": "Verzia {n} z {total}",
     "revision_first": "Prvá odpoveď",

@@ -5,6 +5,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { makeTestI18n } from './helpers/i18n.js'
+import { _internal as session } from '../../src/api/session.js'
 
 const { api, mine } = vi.hoisted(() => ({
   api: {
@@ -112,6 +113,38 @@ describe('AnswerView', () => {
     api.getAnswer.mockRejectedValue(Object.assign(new Error('nope'), { status: 404 }))
     const { w } = await mountAt('/answers/a1')
     expect(w.find('[data-testid="answer-not-found"]').exists()).toBe(true)
+  })
+
+  it('signed out, not found says how to see it if it is yours', async () => {
+    session.clearForTests()
+    api.getAnswer.mockRejectedValue(Object.assign(new Error('nope'), { status: 404 }))
+    const { w } = await mountAt('/answers/a1')
+    expect(w.find('[data-testid="answer-sign-in"]').exists()).toBe(true)
+  })
+
+  it('signed in, not found is just not found', async () => {
+    session.setAccessToken('access.jwt')
+    try {
+      api.getAnswer.mockRejectedValue(Object.assign(new Error('nope'), { status: 404 }))
+      const { w } = await mountAt('/answers/a1')
+      expect(w.find('[data-testid="answer-sign-in"]').exists()).toBe(false)
+    } finally {
+      session.clearForTests()
+    }
+  })
+
+  it('a new version refused because the session ended says so', async () => {
+    // What happened to the owner on 2026-11-08: signed out in the background,
+    // the request went out signed out, and their private answer was "not found".
+    session.clearForTests()
+    api.getAnswer.mockResolvedValue(view())
+    api.streamRevision.mockRejectedValue(Object.assign(new Error('gone'), {
+      status: 404, detail: 'This answer does not exist.' }))
+    const { w } = await mountAt('/answers/a1')
+    await w.find('[data-testid="answer-feedback"]').setValue('Shorter, please.')
+    await w.find('[data-testid="answer-revise"]').trigger('click')
+    await flushPromises()
+    expect(w.find('[data-testid="answer-error"]').text()).toContain("You've been signed out")
   })
 
   it('the owner sees who can read it right under the question, and can change it', async () => {

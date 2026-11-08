@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Jūs tikāt izrakstīts. Lai turpinātu, piesakieties vēlreiz.",
     "go_to_home": "Iet uz sākumu",
     "you_already_have_an_active_session": "Tev jau ir aktīva sesija.",
     "youre_signed_in": "Tu esi ielogojies",
@@ -2791,6 +2792,8 @@
     "load_more": "Rādīt vairāk",
     "loading": "Ielādē…",
     "not_found": "Šī atbilde neeksistē, vai jūs to nevarat redzēt.",
+    "sign_in_if_yours": "Ja tā ir jūsu, piesakieties, lai to redzētu.",
+    "signed_out": "Jūs tikāt izrakstīts, tāpēc Dargle nevar zināt, ka šī atbilde ir jūsu. Piesakieties un mēģiniet vēlreiz.",
     "by_assistant": "Uzrakstījis Dargle asistents, izmantojot Dargle datus",
     "revision_of": "{n}. versija no {total}",
     "revision_first": "Pirmā atbilde",

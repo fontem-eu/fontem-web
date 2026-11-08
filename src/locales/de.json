@@ -1584,6 +1584,7 @@
     }
   },
   "login": {
+    "session_ended": "Sie wurden abgemeldet. Melden Sie sich erneut an, um fortzufahren.",
     "go_to_home": "Zur Startseite",
     "you_already_have_an_active_session": "Sie haben bereits eine aktive Sitzung.",
     "youre_signed_in": "Sie sind angemeldet",
@@ -2791,6 +2792,8 @@
     "load_more": "Mehr anzeigen",
     "loading": "Wird geladen…",
     "not_found": "Diese Antwort gibt es nicht, oder Sie können sie nicht sehen.",
+    "sign_in_if_yours": "Wenn sie Ihnen gehört, melden Sie sich an, um sie zu sehen.",
+    "signed_out": "Sie wurden abgemeldet, daher erkennt Dargle nicht, dass die Antwort Ihnen gehört. Melden Sie sich an und versuchen Sie es erneut.",
     "by_assistant": "Vom Dargle-Assistenten mit Dargles Daten verfasst",
     "revision_of": "Version {n} von {total}",
     "revision_first": "Erste Antwort",
