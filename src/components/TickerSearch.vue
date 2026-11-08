@@ -195,7 +195,7 @@ function scrollActiveIntoView() {
 }
 
 onMounted(() => {
-  narrowQuery = window.matchMedia?.(NARROW) || null
+  narrowQuery = globalThis.matchMedia?.(NARROW) || null
   narrow.value = Boolean(narrowQuery?.matches)
   narrowQuery?.addEventListener?.('change', onNarrow)
   document.addEventListener('click', onClickOutside)
