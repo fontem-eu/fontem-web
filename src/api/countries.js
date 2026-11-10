@@ -71,3 +71,7 @@ export const getCountryWealth = (code) => getJson(`${path(code)}/wealth`)
 
 /** Every member state's newest wealth shares, for comparing them. */
 export const listCountryWealth = () => getJson(`${BASE}/wealth`)
+
+/** A member state's budget, taxes by kind, wealth taxes and tax-haven
+ * figures, each with its own year, and its rank among the members. */
+export const getCountryPublicFinance = (code) => getJson(`${path(code)}/public-finance`)

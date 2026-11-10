@@ -4,7 +4,9 @@
  * Comext customs statistics. Overview, Imports and Exports tabs at
  * `/country/:code/:view?`, code in alpha-3 like everywhere else in the graph.
  * A member state also has a Wealth tab: how its wealth is distributed
- * (CountryWealthTab, from the stats store rather than the trade graph).
+ * (CountryWealthTab), and a Taxes & budget tab: what its government spends
+ * and raises and how it taxes wealth (CountryFinanceTab). Both read the
+ * stats store rather than the trade graph.
  *
  * Member states are read from their own declarations. Any other country is
  * the mirror of what members declared about it — Russia's exports are what
@@ -18,6 +20,7 @@ import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../components/charts/MultiLineChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
+import CountryFinanceTab from '../components/country/CountryFinanceTab.vue'
 import GranularityToggle from '../components/country/GranularityToggle.vue'
 import CountryEvents from '../components/country/CountryEvents.vue'
 import { eventMarks } from '../components/country/countryEvents.js'
@@ -33,7 +36,8 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 const code = computed(() => String(route.params.code || '').toUpperCase())
-const view = computed(() => (['imports', 'exports', 'wealth'].includes(route.params.view)
+const STATS_VIEWS = { wealth: 'country.wealth', finance: 'country.finance' }
+const view = computed(() => (['imports', 'exports', 'wealth', 'finance'].includes(route.params.view)
   ? route.params.view : 'overview'))
 
 const country = ref(null)
@@ -56,7 +60,7 @@ const name = computed(() => (country.value
   : code.value))
 watch([name, view], ([n, v]) => {
   if (typeof document !== 'undefined') {
-    document.title = `${n} — ${t(v === 'wealth' ? 'country.wealth' : 'country.trade')} | Dargle`
+    document.title = `${n} — ${t(STATS_VIEWS[v] || 'country.trade')} | Dargle`
   }
 })
 
@@ -69,8 +73,11 @@ const tabs = computed(() => [
     label: t(mirror.value ? 'country.mirror_imports' : 'country.imports') },
   { key: 'exports', to: `/country/${code.value}/exports`,
     label: t(mirror.value ? 'country.mirror_exports' : 'country.exports') },
-  // Wealth statistics exist for the member states only.
-  ...(mirror.value ? [] : [{ key: 'wealth', to: `/country/${code.value}/wealth`, label: t('country.wealth') }]),
+  // Wealth and public-finance statistics exist for the member states only.
+  ...(mirror.value ? [] : [
+    { key: 'wealth', to: `/country/${code.value}/wealth`, label: t('country.wealth') },
+    { key: 'finance', to: `/country/${code.value}/finance`, label: t('country.finance') },
+  ]),
 ])
 
 // ── Overview ──────────────────────────────────────────────────────
@@ -203,7 +210,7 @@ const topLists = computed(() => [
         <span class="cv-chip" data-testid="country-perspective">
           {{ $t(mirror ? 'country.not_member' : 'country.member') }}
         </span>
-        <span v-if="latestLabel && view !== 'wealth'" class="cv-chip">
+        <span v-if="latestLabel && !STATS_VIEWS[view]" class="cv-chip">
           {{ $t('country.data_through', { period: latestLabel }) }}
         </span>
       </p>
@@ -219,6 +226,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
       <CountryTradeTab v-if="view === 'imports'" :country="country" flow="import" />
       <CountryTradeTab v-else-if="view === 'exports'" :country="country" flow="export" />
       <CountryWealthTab v-else-if="view === 'wealth'" :country="country" :name="name" />
+      <CountryFinanceTab v-else-if="view === 'finance'" :country="country" :name="name" />
 
       <section v-else class="cv-overview" data-testid="country-overview">
         <p v-if="mirror" class="cv-note" data-testid="country-mirror-overview">
@@ -274,7 +282,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
         </template>
       </section>
 
-      <p v-if="view !== 'wealth'" class="cv-source">{{ $t('country.source') }}</p>
+      <p v-if="!STATS_VIEWS[view]" class="cv-source">{{ $t('country.source') }}</p>
     </template>
   </div>
 </template>
