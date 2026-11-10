@@ -17,6 +17,7 @@ describe('requiresAuth — router gate predicate', () => {
       '/',
       '/login',
       '/privacy',
+      '/communications',
       '/development',
       '/sparql',
       '/geo',

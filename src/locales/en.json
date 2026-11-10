@@ -246,7 +246,7 @@
     "about": "About",
     "data_quality": "Data quality",
     "data_sources": "Data sources",
-    "development": "Development",
+    "communications": "Communications",
     "footer": "Footer",
     "help": "Help",
     "independent": "Independent citizen initiative. Not affiliated with the European Union.",
@@ -850,10 +850,14 @@
     "pending": "Pending",
     "tool_to_review_pending_duplicates": "tool to review pending duplicates."
   },
-  "development": {
+  "communications": {
+    "download": "Download (MP4)",
     "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+    "promo_desc": "A one-minute film about everyday claims and the data that can check them, in all 24 official EU languages.",
+    "promo_title": "So much noise",
+    "title": "Communications",
+    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner.",
+    "video_language": "Video language"
   },
   "discussions": {
     "active_title": "Active discussions",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "A citizen initiative for checking claims about Europe against the numbers. Contracts, companies, lobbying, EU funding and statistics, linked to their sources.",
+      "communications": "Dargle's films: a one-minute introduction in all 24 EU languages, and a look at how the platform is built.",
       "data_quality": "Coverage, freshness, and source breakdowns for every dataset in the Dargle knowledge graph. Transparency about transparency.",
-      "development": "A look at how the Dargle platform is built.",
       "home": "Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources.",
       "login": "Sign in to Dargle to publish data stories, raise issues, and save your research.",
       "map": "Interactive choropleth of curated Eurostat datasets at NUTS level — population, GDP, unemployment, R&D and more, mapped across Europe.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "About — Dargle",
+      "communications": "Communications — Dargle",
       "data_quality": "Data quality — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Sign in — Dargle",
       "map": "Map — European statistics on Dargle",

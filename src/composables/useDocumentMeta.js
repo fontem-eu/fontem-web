@@ -8,7 +8,7 @@ const ROUTE_TO_KEY = {
   '/privacy': 'privacy',
   '/data-quality': 'data_quality',
   '/sparql': 'sparql',
-  '/development': 'development',
+  '/communications': 'communications',
   '/sources': 'sources',
   '/map': 'map',
   '/spending': 'spending',

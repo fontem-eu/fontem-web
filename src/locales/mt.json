@@ -246,7 +246,7 @@
     "about": "Dwar",
     "data_quality": "Kwalità tad-data",
     "data_sources": "Sorsi tad-data",
-    "development": "Development",
+    "communications": "Komunikazzjoni",
     "footer": "Qiegħ tal-paġna",
     "help": "Għajnuna",
     "independent": "Inizjattiva indipendenti ta' ċittadini. Mhix affiljata mal-Unjoni Ewropea.",
@@ -850,10 +850,14 @@
     "pending": "Pendenti",
     "tool_to_review_pending_duplicates": "għodda biex tirrevedi duplikati pendenti."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Niżżel (MP4)",
+    "how_we_build": "Kif nibnu Dargle",
+    "promo_desc": "Film ta' minuta dwar l-istqarrijiet ta' kuljum u d-data li tista' tivverifikahom, fl-24 lingwa uffiċjali kollha tal-UE.",
+    "promo_title": "Tant storbju",
+    "title": "Komunikazzjoni",
+    "video_desc": "Sir af aktar dwar kif niżviluppaw Dargle b'mod sigur u solidu.",
+    "video_language": "Lingwa tal-filmat"
   },
   "discussions": {
     "active_title": "Diskussjonijiet attivi",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Inizjattiva ta' ċittadini biex id-dikjarazzjonijiet dwar l-Ewropa jitqabblu man-numri. Kuntratti, kumpaniji, lobbying, fondi tal-UE u statistika, bis-sorsi.",
+      "communications": "Il-films ta' Dargle: introduzzjoni ta' minuta fl-24 lingwa kollha tal-UE, u ħarsa lejn kif inbniet il-pjattaforma.",
       "data_quality": "Kopertura, friskezza u tqassim tas-sorsi għal kull sett tad-data fil-graf tal-għarfien Dargle. Trasparenza dwar it-trasparenza.",
-      "development": "Ħarsa lejn kif tinbena l-pjattaforma Dargle.",
       "home": "Qabbel id-dikjarazzjonijiet dwar l-Ewropa man-numri: kuntratti pubbliċi, kumpaniji, lobbying, fondi tal-UE u statistika, marbutin mas-sorsi primarji tagħhom.",
       "login": "Idħol f'Dargle biex tippubblika stejjer tad-data, tirrapporta problemi u tissejvja r-riċerka tiegħek.",
       "map": "Choropleth interattiva ta' settijiet tad-data Eurostat magħżula fuq livell NUTS — popolazzjoni, PDG, qgħad, R&Ż u aktar, immappjati madwar l-Ewropa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Dwar — Dargle",
+      "communications": "Komunikazzjoni — Dargle",
       "data_quality": "Kwalità tad-data — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Idħol — Dargle",
       "map": "Mappa — Statistika Ewropea fuq Dargle",

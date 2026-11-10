@@ -21,7 +21,7 @@ import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import AboutView from './views/AboutView.vue'
 import SourcesView from './views/SourcesView.vue'
-import DevelopmentView from './views/DevelopmentView.vue'
+import CommunicationsView from './views/CommunicationsView.vue'
 import HelpView from './views/HelpView.vue'
 import PetitionsView from './views/PetitionsView.vue'
 import PetitionDetailView from './views/PetitionDetailView.vue'
@@ -120,8 +120,10 @@ const ROUTES = [
   // About — the marketing/onboarding page that used to live at `/`.
   { path: '/about', component: AboutView },
 
-  // Development — the how-we-build walkthrough video.
-  { path: '/development', component: DevelopmentView },
+  // Communications — Dargle's films: the promo in 24 languages and the
+  // how-we-build walkthrough. It was /development, which still redirects.
+  { path: '/communications', component: CommunicationsView },
+  { path: '/development', redirect: '/communications' },
 
   // Data sources — every source the platform uses, with its credit; from the
   // footer.

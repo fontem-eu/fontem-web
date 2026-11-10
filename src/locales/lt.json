@@ -246,7 +246,7 @@
     "about": "Apie",
     "data_quality": "Duomenų kokybė",
     "data_sources": "Duomenų šaltiniai",
-    "development": "Development",
+    "communications": "Komunikacija",
     "footer": "Poraštė",
     "help": "Pagalba",
     "independent": "Nepriklausoma pilietinė iniciatyva. Nesusijusi su Europos Sąjunga.",
@@ -850,10 +850,14 @@
     "pending": "Laukiama",
     "tool_to_review_pending_duplicates": "įrankis laukiantiems dublikatams peržiūrėti."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Atsisiųsti (MP4)",
+    "how_we_build": "Kaip kuriame Dargle",
+    "promo_desc": "Minutės trukmės filmas apie kasdienius teiginius ir duomenis, kuriais juos galima patikrinti, visomis 24 oficialiosiomis ES kalbomis.",
+    "promo_title": "Tiek triukšmo",
+    "title": "Komunikacija",
+    "video_desc": "Sužinokite daugiau apie tai, kaip saugiai ir patikimai kuriame Dargle.",
+    "video_language": "Vaizdo įrašo kalba"
   },
   "discussions": {
     "active_title": "Aktyvios diskusijos",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Pilietinė iniciatyva teiginiams apie Europą tikrinti pagal skaičius. Sutartys, įmonės, lobizmas, ES finansavimas ir statistika, susieti su šaltiniais.",
+      "communications": "Dargle filmai: minutės pristatymas visomis 24 ES kalbomis ir žvilgsnis į tai, kaip sukurta platforma.",
       "data_quality": "Aprėptis, šviežumas ir šaltinių pasiskirstymas kiekvienam duomenų rinkiniui Dargle žinių grafe. Skaidrumas apie skaidrumą.",
-      "development": "Žvilgsnis į tai, kaip kuriama Dargle platforma.",
       "home": "Patikrink teiginius apie Europą pagal skaičius: viešųjų pirkimų sutartys, įmonės, lobizmas, ES finansavimas ir statistika, susieti su pirminiais šaltiniais.",
       "login": "Prisijunk prie Dargle, kad galėtum skelbti duomenų istorijas, pranešti apie problemas ir išsaugoti tyrimus.",
       "map": "Interaktyvus pasirinktų Eurostat duomenų rinkinių koroplėtas NUTS lygyje — gyventojai, BVP, nedarbas, MTEP ir kt., sužemėlapinta visoje Europoje.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Apie — Dargle",
+      "communications": "Komunikacija — Dargle",
       "data_quality": "Duomenų kokybė — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Prisijungti — Dargle",
       "map": "Žemėlapis — Europos statistika Dargle'e",

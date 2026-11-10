@@ -246,7 +246,7 @@
     "about": "Par",
     "data_quality": "Datu kvalitāte",
     "data_sources": "Datu avoti",
-    "development": "Development",
+    "communications": "Komunikācija",
     "footer": "Kājene",
     "help": "Palīdzība",
     "independent": "Neatkarīga pilsoniska iniciatīva. Nav saistīta ar Eiropas Savienību.",
@@ -850,10 +850,14 @@
     "pending": "Gaida",
     "tool_to_review_pending_duplicates": "rīks gaidošo dublikātu pārbaudei."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Lejupielādēt (MP4)",
+    "how_we_build": "Kā mēs veidojam Dargle",
+    "promo_desc": "Vienu minūti gara filma par ikdienas apgalvojumiem un datiem, ar kuriem tos var pārbaudīt, visās 24 ES oficiālajās valodās.",
+    "promo_title": "Daudz trokšņa",
+    "title": "Komunikācija",
+    "video_desc": "Uzziniet vairāk par to, kā mēs droši un pārdomāti izstrādājam Dargle.",
+    "video_language": "Video valoda"
   },
   "discussions": {
     "active_title": "Aktīvās diskusijas",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Pilsoniska iniciatīva, kas ļauj apgalvojumus par Eiropu salīdzināt ar skaitļiem. Līgumi, uzņēmumi, lobēšana, ES finansējums un statistika ar saitēm uz avotiem.",
+      "communications": "Dargle filmas: minūti gara iepazīstināšana visās 24 ES valodās un ieskats tajā, kā platforma ir veidota.",
       "data_quality": "Pārklājums, svaigums un avotu sadalījums katrai datu kopai Dargle zināšanu grafā. Caurspīdīgums par caurspīdīgumu.",
-      "development": "Ieskats tajā, kā tiek veidota Dargle platforma.",
       "home": "Salīdzini apgalvojumus par Eiropu ar skaitļiem: publiskā iepirkuma līgumi, uzņēmumi, lobēšana, ES finansējums un statistika ar saitēm uz primārajiem avotiem.",
       "login": "Piesakies Dargle, lai publicētu datu stāstus, ziņotu par problēmām un saglabātu pētījumus.",
       "map": "Interaktīvs horopletisks atlasītu Eurostat datu kopu attēlojums NUTS līmenī — iedzīvotāji, IKP, bezdarbs, P&A un vairāk, kartēti visā Eiropā.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Par — Dargle",
+      "communications": "Komunikācija — Dargle",
       "data_quality": "Datu kvalitāte — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Pieteikties — Dargle",
       "map": "Karte — Eiropas statistika Dargle",
