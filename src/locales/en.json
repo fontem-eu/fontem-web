@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "tool to review pending duplicates."
   },
   "communications": {
+    "copy_link": "Copy link",
     "download": "Download (MP4)",
     "how_we_build": "How we build Dargle",
+    "link_copied": "Link copied",
     "promo_desc": "A one-minute film about everyday claims and the data that can check them, in all 24 official EU languages.",
     "promo_title": "So much noise",
     "title": "Communications",

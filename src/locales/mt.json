@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "għodda biex tirrevedi duplikati pendenti."
   },
   "communications": {
+    "copy_link": "Ikkopja l-link",
     "download": "Niżżel (MP4)",
     "how_we_build": "Kif nibnu Dargle",
+    "link_copied": "Il-link ġie kkupjat",
     "promo_desc": "Film ta' minuta dwar l-istqarrijiet ta' kuljum u d-data li tista' tivverifikahom, fl-24 lingwa uffiċjali kollha tal-UE.",
     "promo_title": "Tant storbju",
     "title": "Komunikazzjoni",

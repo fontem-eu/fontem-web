@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "hulpmiddel om openstaande duplicaten te beoordelen."
   },
   "communications": {
+    "copy_link": "Link kopiëren",
     "download": "Downloaden (MP4)",
     "how_we_build": "Hoe we Dargle bouwen",
+    "link_copied": "Link gekopieerd",
     "promo_desc": "Een film van één minuut over alledaagse beweringen en de gegevens waarmee ze te controleren zijn, in alle 24 officiële talen van de EU.",
     "promo_title": "Zoveel lawaai",
     "title": "Communicatie",

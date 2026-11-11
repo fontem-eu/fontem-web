@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "rīks gaidošo dublikātu pārbaudei."
   },
   "communications": {
+    "copy_link": "Kopēt saiti",
     "download": "Lejupielādēt (MP4)",
     "how_we_build": "Kā mēs veidojam Dargle",
+    "link_copied": "Saite nokopēta",
     "promo_desc": "Vienu minūti gara filma par ikdienas apgalvojumiem un datiem, ar kuriem tos var pārbaudīt, visās 24 ES oficiālajās valodās.",
     "promo_title": "Daudz trokšņa",
     "title": "Komunikācija",

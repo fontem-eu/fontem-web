@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "įrankis laukiantiems dublikatams peržiūrėti."
   },
   "communications": {
+    "copy_link": "Kopijuoti nuorodą",
     "download": "Atsisiųsti (MP4)",
     "how_we_build": "Kaip kuriame Dargle",
+    "link_copied": "Nuoroda nukopijuota",
     "promo_desc": "Minutės trukmės filmas apie kasdienius teiginius ir duomenis, kuriais juos galima patikrinti, visomis 24 oficialiosiomis ES kalbomis.",
     "promo_title": "Tiek triukšmo",
     "title": "Komunikacija",

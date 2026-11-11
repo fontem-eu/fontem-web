@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url'
 import { renderHead } from '../src/ssr/head.js'
 import { buildJsonLd } from '../src/ssr/jsonLd.js'
 import {
-  answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage,
+  answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage, filmPage,
   grantPage, homePage, lobbyistPage, notFoundPage, searchPage,
 } from '../src/ssr/pages.js'
 import { classify, looksAutomated } from '../src/ssr/routes.js'
@@ -204,6 +204,8 @@ async function buildPage(route, searchParams) {
       return grantPage(await getJson(GRAPH, `/cohesion-grants/${enc(id)}?lang=en`), ctx)
     case 'countries':
       return countriesPage(list)
+    case 'film':
+      return filmPage(id, route.lang)
     case 'country': {
       const code = id.toUpperCase()
       if (list.length && !names.has(code)) return notFoundPage('country')
@@ -228,7 +230,8 @@ function assemble(template, built) {
     title: built.title,
     description: built.description,
     canonical: built.canonicalPath ? `${CANONICAL}${built.canonicalPath}` : null,
-    ogImage: `${CANONICAL}/og-card.png`,
+    ogImage: built.ogImage || { url: `${CANONICAL}/og-card.png` },
+    ogVideo: built.ogVideo,
     jsonLd: built.jsonLd,
     robots: built.robots,
   }

@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "uirlis chun dúblaigh atá ar feitheamh a athbhreithniú."
   },
   "communications": {
+    "copy_link": "Cóipeáil an nasc",
     "download": "Íoslódáil (MP4)",
     "how_we_build": "Conas a thógaimid Dargle",
+    "link_copied": "Cóipeáladh an nasc",
     "promo_desc": "Scannán nóiméid faoi éilimh an lae inniu agus na sonraí ar féidir iad a sheiceáil leo, sna 24 theanga oifigiúla de chuid an AE.",
     "promo_title": "Gleo gan stad",
     "title": "Cumarsáid",

@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "alat za pregled duplikata na čekanju."
   },
   "communications": {
+    "copy_link": "Kopiraj poveznicu",
     "download": "Preuzmi (MP4)",
     "how_we_build": "Kako gradimo Dargle",
+    "link_copied": "Poveznica kopirana",
     "promo_desc": "Jednominutni film o svakodnevnim tvrdnjama i podacima kojima ih se može provjeriti, na sva 24 službena jezika EU-a.",
     "promo_title": "Toliko buke",
     "title": "Komunikacija",

@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "instrument pentru evaluarea duplicatelor în așteptare."
   },
   "communications": {
+    "copy_link": "Copiază linkul",
     "download": "Descarcă (MP4)",
     "how_we_build": "Cum construim Dargle",
+    "link_copied": "Link copiat",
     "promo_desc": "Un film de un minut despre afirmațiile de zi cu zi și datele care le pot verifica, în toate cele 24 de limbi oficiale ale UE.",
     "promo_title": "Atâta zgomot",
     "title": "Comunicare",

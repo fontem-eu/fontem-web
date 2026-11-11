@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "orodje za pregled dvojnikov, ki čakajo na obravnavo."
   },
   "communications": {
+    "copy_link": "Kopiraj povezavo",
     "download": "Prenesi (MP4)",
     "how_we_build": "Kako gradimo Dargle",
+    "link_copied": "Povezava kopirana",
     "promo_desc": "Enominutni film o vsakdanjih trditvah in podatkih, s katerimi jih je mogoče preveriti, v vseh 24 uradnih jezikih EU.",
     "promo_title": "Toliko hrupa",
     "title": "Komuniciranje",

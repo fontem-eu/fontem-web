@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "outil pour examiner les doublons en attente."
   },
   "communications": {
+    "copy_link": "Copier le lien",
     "download": "Télécharger (MP4)",
     "how_we_build": "Comment nous construisons Dargle",
+    "link_copied": "Lien copié",
     "promo_desc": "Un film d'une minute sur les affirmations du quotidien et les données qui permettent de les vérifier, dans les 24 langues officielles de l'UE.",
     "promo_title": "Tant de bruit",
     "title": "Communication",

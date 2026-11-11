@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "herramienta para revisar los duplicados pendientes."
   },
   "communications": {
+    "copy_link": "Copiar enlace",
     "download": "Descargar (MP4)",
     "how_we_build": "Cómo construimos Dargle",
+    "link_copied": "Enlace copiado",
     "promo_desc": "Una película de un minuto sobre las afirmaciones de cada día y los datos que permiten comprobarlas, en las 24 lenguas oficiales de la UE.",
     "promo_title": "Tanto ruido",
     "title": "Comunicación",

@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "eszköz a függőben lévő duplikátumok áttekintéséhez."
   },
   "communications": {
+    "copy_link": "Hivatkozás másolása",
     "download": "Letöltés (MP4)",
     "how_we_build": "Így építjük a Dargle-t",
+    "link_copied": "Hivatkozás másolva",
     "promo_desc": "Egyperces film a mindennapi állításokról és az adatokról, amelyekkel ellenőrizhetők, az EU mind a 24 hivatalos nyelvén.",
     "promo_title": "Annyi zaj",
     "title": "Kommunikáció",

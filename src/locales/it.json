@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "strumento per esaminare i duplicati in sospeso."
   },
   "communications": {
+    "copy_link": "Copia il link",
     "download": "Scarica (MP4)",
     "how_we_build": "Come costruiamo Dargle",
+    "link_copied": "Link copiato",
     "promo_desc": "Un film di un minuto sulle affermazioni di tutti i giorni e sui dati che permettono di verificarle, in tutte le 24 lingue ufficiali dell'UE.",
     "promo_title": "Tanto rumore",
     "title": "Comunicazione",

@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "værktøj til at gennemgå afventende dubletter."
   },
   "communications": {
+    "copy_link": "Kopiér link",
     "download": "Download (MP4)",
     "how_we_build": "Sådan bygger vi Dargle",
+    "link_copied": "Link kopieret",
     "promo_desc": "En film på ét minut om hverdagens påstande og de data, der kan efterprøve dem, på alle 24 officielle EU-sprog.",
     "promo_title": "Så meget støj",
     "title": "Kommunikation",
