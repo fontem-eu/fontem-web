@@ -5,7 +5,7 @@
 #                  etc.) for the routes crawlers care about
 #   dist/server/ — SSR bundle used only by scripts/prerender.js at build
 #                  time; never ships in the runtime image
-FROM node:24-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9 AS build
+FROM node:24-slim@sha256:0998f9a7af5bba96fb32e2aeafde650a625012cb194a57e7f3939bf3e592721f AS build
 WORKDIR /app
 
 # Tailwind's oxide native binding needs glibc — Alpine/musl has a
