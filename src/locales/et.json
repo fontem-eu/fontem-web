@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "tööriist ootel duplikaatide läbivaatamiseks."
   },
   "communications": {
+    "copy_link": "Kopeeri link",
     "download": "Laadi alla (MP4)",
     "how_we_build": "Kuidas me Dargle'it ehitame",
+    "link_copied": "Link kopeeritud",
     "promo_desc": "Üheminutiline film igapäevastest väidetest ja andmetest, millega neid saab kontrollida, kõigis 24 ELi ametlikus keeles.",
     "promo_title": "Nii palju müra",
     "title": "Kommunikatsioon",

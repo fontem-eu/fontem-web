@@ -19,6 +19,7 @@
  */
 import { escapeHtml as esc } from './head.js'
 import { contractPath } from '../utils/contractPath.js'
+import { FILMS, filmMedia, filmPath, isFilm } from './films.js'
 
 const CANONICAL = (globalThis.process?.env?.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
 const SCHEMA = 'https://schema.org'
@@ -182,9 +183,11 @@ export function layout({ crumbs = [], body }) {
   return el('div', HEADER + trail(crumbs) + el('main', body, ' class="sp-main"') + FOOTER, ' class="sp"')
 }
 
-function page({ status = 200, title, description, canonicalPath, jsonLd = [], crumbs = [], body, robots }) {
+function page({ status = 200, title, description, canonicalPath, jsonLd = [], crumbs = [], body, robots, ogImage, ogVideo }) {
   return {
     status,
+    ogImage,
+    ogVideo,
     title: clamp(title, 60),
     description: clamp(description, 160),
     canonicalPath,
@@ -983,3 +986,33 @@ export function answerPage(a) {
       + section("Data Dargle doesn't hold yet", list(gaps)),
   })
 }
+
+// ── films ────────────────────────────────────────────────────────────
+
+/**
+ * One film in one language: what a shared link opens. The card carries the
+ * film's title, description and poster in that language, and the video for
+ * the fetchers that play one inline. The app then shows the same page with
+ * that language picked.
+ */
+export function filmPage(film, lang) {
+  if (!isFilm(film, lang)) return notFoundPage('film')
+  const f = FILMS[film]
+  const { title, description } = f.text[lang]
+  const { video, poster } = filmMedia(film, lang)
+  const path = filmPath(film, lang)
+  return page({
+    title: `${title} — Dargle`,
+    description,
+    canonicalPath: path,
+    ogImage: { url: CANONICAL + poster, width: f.posterWidth, height: f.posterHeight },
+    ogVideo: { url: CANONICAL + video, type: 'video/mp4', width: f.width, height: f.height },
+    crumbs: [['Dargle', '/'], ['Communications', '/communications'], [title, path]],
+    body: el('h1', esc(title))
+      + el('p', esc(description))
+      + el('video', '', attr('src', video) + attr('poster', poster) + ' controls preload="none" playsinline'
+        + attr('lang', lang) + ' width="100%"')
+      + el('p', link('/communications', 'All of Dargle\'s films')),
+  })
+}
+

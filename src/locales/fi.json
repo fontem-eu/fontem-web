@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "työkalu odottavien kaksoiskappaleiden tarkastamiseen."
   },
   "communications": {
+    "copy_link": "Kopioi linkki",
     "download": "Lataa (MP4)",
     "how_we_build": "Näin rakennamme Darglea",
+    "link_copied": "Linkki kopioitu",
     "promo_desc": "Minuutin elokuva arjen väitteistä ja tiedoista, joilla ne voi tarkistaa, kaikilla EU:n 24 virallisella kielellä.",
     "promo_title": "Paljon melua",
     "title": "Viestintä",

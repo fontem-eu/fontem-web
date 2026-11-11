@@ -52,7 +52,7 @@ function legacyContract(pathname) {
 
 /**
  * @returns {{kind: string, id?: string, location?: string}}
- *   kind: 'home' | 'search' | 'countries' | an ENTITY_ROUTES kind
+ *   kind: 'home' | 'search' | 'countries' | 'film' | an ENTITY_ROUTES kind
  *         | 'redirect' (to location) | 'private'
  *         | 'app' (anything else; the router decides 404)
  */
@@ -62,6 +62,8 @@ export function classify(pathname) {
   if (legacy) return { kind: 'redirect', location: legacy }
   if (/^\/search\/?$/.test(pathname)) return { kind: 'search' }
   if (/^\/countries\/?$/.test(pathname)) return { kind: 'countries' }
+  const film = /^\/communications\/([a-z0-9-]+)\/([a-z]{2})\/?$/.exec(pathname)
+  if (film) return { kind: 'film', id: film[1], lang: film[2] }
   if (PRIVATE.some((re) => re.test(pathname))) return { kind: 'private' }
   for (const [kind, re] of ENTITY_ROUTES) {
     const m = re.exec(pathname)

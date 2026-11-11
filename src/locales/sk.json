@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "nástroj na posúdenie čakajúcich duplikátov."
   },
   "communications": {
+    "copy_link": "Kopírovať odkaz",
     "download": "Stiahnuť (MP4)",
     "how_we_build": "Ako staviame Dargle",
+    "link_copied": "Odkaz skopírovaný",
     "promo_desc": "Minútový film o každodenných tvrdeniach a údajoch, ktorými ich možno overiť, vo všetkých 24 úradných jazykoch EÚ.",
     "promo_title": "Toľko hluku",
     "title": "Komunikácia",

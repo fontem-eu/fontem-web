@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "narzędzie do weryfikacji oczekujących duplikatów."
   },
   "communications": {
+    "copy_link": "Kopiuj link",
     "download": "Pobierz (MP4)",
     "how_we_build": "Jak budujemy Dargle",
+    "link_copied": "Skopiowano link",
     "promo_desc": "Minutowy film o codziennych twierdzeniach i danych, którymi można je sprawdzić, we wszystkich 24 językach urzędowych UE.",
     "promo_title": "Tyle szumu",
     "title": "Komunikacja",

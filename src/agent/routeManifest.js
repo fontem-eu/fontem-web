@@ -54,6 +54,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/login': 'Sign in or create an account.',
   '/account': 'Account settings: display preferences, profile, and LLM provider keys.',
   '/privacy': 'Privacy policy and data handling.',
+  '/communications/:film(so-much-noise)/:lang([a-z]{2})': "One of Dargle's films in one language, as a share link opens it: the Communications page with that language picked.",
   '/communications': "Dargle's films: the one-minute introduction, with a choice of the 24 EU languages, and a walkthrough of how the platform is built.",
   '/sources': 'Every data source the platform uses: what it is used for and how it is fetched, and its publisher, licence and the citation the publisher asks for.',
 

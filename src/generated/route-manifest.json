@@ -115,6 +115,14 @@
       "description": "Dargle's films: the one-minute introduction, with a choice of the 24 EU languages, and a walkthrough of how the platform is built."
     },
     {
+      "path": "/communications/:film(so-much-noise)/:lang([a-z]{2})",
+      "params": [
+        "film",
+        "lang"
+      ],
+      "description": "One of Dargle's films in one language, as a share link opens it: the Communications page with that language picked."
+    },
+    {
       "path": "/company/:gmr_id/:view?",
       "params": [
         "gmr_id",

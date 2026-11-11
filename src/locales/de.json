@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "Werkzeug zur Prüfung ausstehender Duplikate."
   },
   "communications": {
+    "copy_link": "Link kopieren",
     "download": "Herunterladen (MP4)",
     "how_we_build": "Wie wir Dargle bauen",
+    "link_copied": "Link kopiert",
     "promo_desc": "Ein einminütiger Film über alltägliche Behauptungen und die Daten, mit denen sie sich prüfen lassen, in allen 24 Amtssprachen der EU.",
     "promo_title": "So viel Lärm",
     "title": "Kommunikation",

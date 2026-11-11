@@ -851,8 +851,10 @@
     "tool_to_review_pending_duplicates": "verktyg för att granska väntande dubbletter."
   },
   "communications": {
+    "copy_link": "Kopiera länk",
     "download": "Ladda ned (MP4)",
     "how_we_build": "Så bygger vi Dargle",
+    "link_copied": "Länken kopierad",
     "promo_desc": "En film på en minut om vardagens påståenden och de data som kan pröva dem, på alla 24 officiella EU-språk.",
     "promo_title": "Så mycket brus",
     "title": "Kommunikation",

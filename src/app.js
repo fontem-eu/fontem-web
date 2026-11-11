@@ -123,6 +123,9 @@ const ROUTES = [
   // Communications — Dargle's films: the promo in 24 languages and the
   // how-we-build walkthrough. It was /development, which still redirects.
   { path: '/communications', component: CommunicationsView },
+  // A film in one language: what a share link opens (the renderer gives it
+  // that language's card, src/ssr/films.js).
+  { path: '/communications/:film(so-much-noise)/:lang([a-z]{2})', component: CommunicationsView, props: true },
   { path: '/development', redirect: '/communications' },
 
   // Data sources — every source the platform uses, with its credit; from the

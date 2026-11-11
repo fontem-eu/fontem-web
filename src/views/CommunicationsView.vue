@@ -11,14 +11,22 @@
  *   - The walkthrough of how Dargle is built. The code is not public, so
  *     this page must not say it is, and it has no repository to point to.
  *
+ * Each film and language also has a page of its own,
+ * /communications/so-much-noise/<lang>: what "Copy link" copies. The
+ * renderer gives it that language's card (src/ssr/films.js), and here it
+ * opens with that language picked.
+ *
  * The films are served same-origin at /media/… — nginx proxies that path
  * to the env's MinIO bucket (public-read "media/" prefix), so the files
  * stay out of the repo and the image while remaining CSP-compliant. Nothing
  * preloads until the visitor presses play.
  */
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { EU_CODES, EU_LANGUAGES, normaliseLang } from '../composables/eu-languages.js'
+
+// From a share link's path (/communications/so-much-noise/<lang>).
+const props = defineProps({ lang: { type: String, default: '' } })
 
 const { locale } = useI18n()
 
@@ -31,9 +39,9 @@ const { locale } = useI18n()
 const devVideoUrl = '/media/fontem-devenv.mp4'
 const devPosterUrl = '/media/fontem-devenv-poster.jpg'
 
-// The reader's pick, if they made one; until then the film follows the
-// site's language.
-const picked = ref('')
+// The reader's pick, or the share link's language; until then the film
+// follows the site's language.
+const picked = ref(EU_CODES.includes(props.lang) ? props.lang : '')
 const promoLang = computed(() => picked.value || normaliseLang(locale.value) || 'en')
 const promoBase = computed(() => `/media/promo/so-much-noise/${promoLang.value}`)
 const promoFile = computed(() => `dargle-so-much-noise-${promoLang.value}.mp4`)
@@ -42,6 +50,27 @@ function choose(event) {
   const code = event.target.value
   if (EU_CODES.includes(code)) picked.value = code
 }
+
+// The link to this film in the picked language, on whatever host serves
+// the page, so a link copied in staging stays in staging.
+const shareUrl = computed(() => {
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://dargle.eu'
+  return `${origin}/communications/so-much-noise/${promoLang.value}`
+})
+const copied = ref(false)
+let copiedTimer = null
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(shareUrl.value)
+    copied.value = true
+    clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => { copied.value = false }, 2000)
+  } catch {
+    // No clipboard (an insecure context, a refused permission): the link
+    // is the button's own href, so a right-click still copies it.
+  }
+}
+onBeforeUnmount(() => clearTimeout(copiedTimer))
 </script>
 
 <template>
@@ -58,7 +87,12 @@ function choose(event) {
         <select id="promo-lang" :value="promoLang" data-testid="promo-lang" @change="choose">
           <option v-for="l in EU_LANGUAGES" :key="l.code" :value="l.code" :lang="l.code">{{ l.label }}</option>
         </select>
-        <a :href="`${promoBase}.mp4`" :download="promoFile" data-testid="promo-download">{{ $t('communications.download') }}</a>
+        <span class="comms-actions">
+          <a :href="shareUrl" data-testid="promo-share" @click.prevent="copyLink">
+            <span aria-live="polite">{{ copied ? $t('communications.link_copied') : $t('communications.copy_link') }}</span>
+          </a>
+          <a :href="`${promoBase}.mp4`" :download="promoFile" data-testid="promo-download">{{ $t('communications.download') }}</a>
+        </span>
       </div>
       <!-- Keyed on the language, so a new pick loads the new file rather
            than carrying on with the old one. -->
@@ -105,7 +139,8 @@ function choose(event) {
 }
 .comms-controls label { color: var(--muted); }
 .comms-controls select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: inherit; }
-.comms-controls a { color: var(--accent); margin-left: auto; }
+.comms-actions { margin-left: auto; display: flex; gap: 1rem; }
+.comms-controls a { color: var(--accent); }
 .comms-video {
   width: 100%; max-width: 100%; border-radius: 10px; display: block;
   border: 1px solid var(--border); background: #000; aspect-ratio: 16 / 9;

@@ -31,7 +31,9 @@ export function jsonForScript(doc) {
 }
 
 /**
- * @param head  { title, description, canonical, ogImage, jsonLd, robots }
+ * @param head  { title, description, canonical, ogImage, ogVideo, jsonLd, robots }
+ *              ogImage and ogVideo are { url, width?, height? } (ogVideo
+ *              also takes a type); a bare string still works as an image URL.
  * @param opts  { canonical: boolean } — false for the SPA fallback shell.
  *
  * Omitting the canonical is deliberate and is the whole point of the
@@ -41,6 +43,12 @@ export function jsonForScript(doc) {
  * With no canonical, Google uses the request URL, which is right for
  * all of them.
  */
+function dimensions(prefix, { width, height }) {
+  return Number.isInteger(width) && Number.isInteger(height)
+    ? [`<meta property="${prefix}:width" content="${width}"/>`, `<meta property="${prefix}:height" content="${height}"/>`]
+    : []
+}
+
 export function renderHead(head, { canonical = true } = {}) {
   const parts = []
   if (head.title) {
@@ -66,11 +74,24 @@ export function renderHead(head, { canonical = true } = {}) {
       `<meta property="og:url" content="${c}"/>`,
     )
   }
-  if (head.ogImage) {
-    const img = escapeHtml(head.ogImage)
+  const image = typeof head.ogImage === 'string' ? { url: head.ogImage } : head.ogImage
+  if (image?.url) {
+    const img = escapeHtml(image.url)
     parts.push(
       `<meta property="og:image" content="${img}"/>`,
       `<meta name="twitter:image" content="${img}"/>`,
+      ...dimensions('og:image', image),
+    )
+  }
+  // A film's file, for the fetchers that play a shared link's video in
+  // place (Discord, Telegram). The others show the image.
+  if (head.ogVideo?.url) {
+    const v = escapeHtml(head.ogVideo.url)
+    parts.push(
+      `<meta property="og:video" content="${v}"/>`,
+      `<meta property="og:video:secure_url" content="${v}"/>`,
+      ...(head.ogVideo.type ? [`<meta property="og:video:type" content="${escapeHtml(head.ogVideo.type)}"/>`] : []),
+      ...dimensions('og:video', head.ogVideo),
     )
   }
   if (head.robots) {
