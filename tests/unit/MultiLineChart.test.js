@@ -24,6 +24,20 @@ describe('MultiLineChart', () => {
     expect(w.findAll('path.mlc-line').length).toBe(1)
   })
 
+  it('spreads direct labels of lines that end close together', () => {
+    const close = [
+      { name: 'On capital', points: [{ x: 2020, y: 0.3 }, { x: 2021, y: 0.5 }] },
+      { name: 'On labour', points: [{ x: 2020, y: 0.4 }, { x: 2021, y: 0.48 }] },
+      { name: 'On profits', points: [{ x: 2020, y: 0.2 }, { x: 2021, y: 0.27 }] },
+    ]
+    const w = mount(MultiLineChart, { props: { series: close, xIsNumeric: true } })
+    const ys = Object.fromEntries(w.findAll('text.mlc-endlbl').map((t) => [t.text(), Number(t.attributes('y'))]))
+    expect(Math.abs(ys['On capital'] - ys['On labour'])).toBeGreaterThanOrEqual(12)
+    // Order kept: the higher value's label stays above.
+    expect(ys['On capital']).toBeLessThan(ys['On labour'])
+    expect(ys['On profits']).toBeGreaterThan(ys['On labour'])
+  })
+
   it('empty series shows the empty state', () => {
     const w = mount(MultiLineChart, { props: { series: [] } })
     expect(w.text()).toContain('No series to plot')

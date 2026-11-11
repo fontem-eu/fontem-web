@@ -297,8 +297,13 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
 .cv-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 1rem; }
 .cv-chip { padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem;
   background: var(--surface-2, rgba(127, 127, 127, 0.15)); }
-.cv-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.3)); margin: 0 0 1.25rem; }
-.cv-tab { padding: 0.45rem 0.9rem; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+/* Five tabs no longer fit a phone: the row scrolls sideways instead of
+   wrapping a label onto three lines. */
+.cv-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.3)); margin: 0 0 1.25rem;
+  overflow-x: auto; scrollbar-width: none; }
+.cv-tabs::-webkit-scrollbar { display: none; }
+.cv-tab { padding: 0.45rem 0.9rem; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+  white-space: nowrap; flex-shrink: 0; }
 .cv-tab.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .cv-overview { display: flex; flex-direction: column; gap: 1rem; }
 .cv-overview h2 { font-size: 1rem; margin: 0; }

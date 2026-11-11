@@ -149,6 +149,30 @@ const xTicks = computed(() => {
 })
 
 const showEndLabels = computed(() => clean.value.length <= 4)
+
+// Direct labels of lines that end close together (France's effective tax
+// on capital, 50%, and on labour, 48%) would print over each other. Each
+// group of labels on the same side keeps its order but is spread to at
+// least one label height apart, and held inside the plot.
+const LABEL_GAP = 12
+const endLabels = computed(() => {
+  const placed = new Map()
+  for (const anchor of ['start', 'end']) {
+    const side = paths.value.filter((s) => s.label.anchor === anchor)
+      .map((s) => ({ name: s.name, y: s.label.y }))
+      .sort((a, b) => a.y - b.y)
+    for (let i = 1; i < side.length; i++) {
+      side[i].y = Math.max(side[i].y, side[i - 1].y + LABEL_GAP)
+    }
+    const bottom = topPad.value + IH.value
+    for (let i = side.length - 1; i >= 0; i--) {
+      const limit = i === side.length - 1 ? bottom : side[i + 1].y - LABEL_GAP
+      side[i].y = Math.min(side[i].y, limit)
+    }
+    for (const l of side) placed.set(l.name, l.y)
+  }
+  return paths.value.map((s) => ({ ...s, label: { ...s.label, y: placed.get(s.name) ?? s.label.y } }))
+})
 const compact = (v) => {
   const a = Math.abs(v)
   if (a >= 1e9) return `${(v / 1e9).toFixed(1)}B`
@@ -221,7 +245,7 @@ ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMi
           <circle v-for="r in hoverRows" :key="'h' + r.name" :cx="hover.px" :cy="yPos(r.value)" r="3.5" :fill="r.color" class="mlc-pt" />
         </template>
         <template v-if="showEndLabels">
-          <text v-for="s in paths" :key="'lbl' + s.name" :x="s.label.x" :y="s.label.y" :text-anchor="s.label.anchor" dominant-baseline="middle" :fill="s.color" class="mlc-endlbl">{{ s.name }}</text>
+          <text v-for="s in endLabels" :key="'lbl' + s.name" :x="s.label.x" :y="s.label.y" :text-anchor="s.label.anchor" dominant-baseline="middle" :fill="s.color" class="mlc-endlbl">{{ s.name }}</text>
         </template>
         <text :x="M.left + IW / 2" :y="H - 4" text-anchor="middle" class="mlc-axislabel">{{ xLabel }}</text>
         <text :x="14" :y="topPad + IH / 2" text-anchor="middle" class="mlc-axislabel" :transform="`rotate(-90 14 ${topPad + IH / 2})`">{{ yLabel }}</text>

@@ -163,6 +163,15 @@ describe('Taxes & budget tab', () => {
     expect(chart.props('series').map((s) => s.name)).toEqual(['Spending', 'Revenue'])
   })
 
+  it('leaves out a budget figure the source has not published', async () => {
+    api.getCountryPublicFinance.mockResolvedValueOnce({ ...FRANCE,
+      budget: { ...FRANCE.budget, revenue_eur: null, revenue_gdp: null, balance_eur: null, balance_gdp: null } })
+    const w = await mountAt('/country/FRA/finance')
+    expect(w.find('[data-testid="finance-kpi-spending"]').exists()).toBe(true)
+    expect(w.find('[data-testid="finance-kpi-revenue"]').exists()).toBe(false)
+    expect(w.find('[data-testid="finance-kpi-balance"]').exists()).toBe(false)
+  })
+
   it('shows where the money goes and where it comes from', async () => {
     const w = await mountAt('/country/FRA/finance')
     const spend = rows(w, 'finance-spending')

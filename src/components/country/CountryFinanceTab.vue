@@ -61,16 +61,20 @@ const dollarsBn = (v) => (v == null ? '—' : fmtMoney(v * 1e9, 'USD'))
 const amount = (v, currency) => (v == null || !currency ? '—' : fmtMoney(v, currency))
 
 // ── Budget ────────────────────────────────────────────────────────
-const budgetKpis = computed(() => (budget.value ? [
-  { key: 'spending', label: t('finance.kpi_spending'), value: euros(budget.value.expenditure_eur),
-    sub: t('finance.of_gdp', { share: pct(budget.value.expenditure_gdp) }) },
-  { key: 'revenue', label: t('finance.kpi_revenue'), value: euros(budget.value.revenue_eur),
-    sub: t('finance.of_gdp', { share: pct(budget.value.revenue_gdp) }) },
-  { key: 'balance',
-    label: t((budget.value.balance_gdp ?? 0) < 0 ? 'finance.kpi_deficit' : 'finance.kpi_surplus'),
-    value: euros(budget.value.balance_eur),
-    sub: t('finance.of_gdp', { share: pct(budget.value.balance_gdp) }) },
-] : []))
+// A figure the source has not published for the year is left out rather
+// than shown as a dash (and a missing balance is neither deficit nor surplus).
+const budgetKpis = computed(() => {
+  const b = budget.value
+  if (!b) return []
+  return [
+    { key: 'spending', label: t('finance.kpi_spending'), eur: b.expenditure_eur, gdp: b.expenditure_gdp },
+    { key: 'revenue', label: t('finance.kpi_revenue'), eur: b.revenue_eur, gdp: b.revenue_gdp },
+    { key: 'balance', label: t(b.balance_gdp < 0 ? 'finance.kpi_deficit' : 'finance.kpi_surplus'),
+      eur: b.balance_eur, gdp: b.balance_gdp },
+  ].filter((k) => k.gdp != null).map((k) => ({
+    key: k.key, label: k.label, value: euros(k.eur), sub: t('finance.of_gdp', { share: pct(k.gdp) }),
+  }))
+})
 
 const budgetSeries = computed(() => {
   const history = budget.value?.history || []
@@ -386,7 +390,7 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
 .cf-table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .cf-table th, .cf-table td { padding: 0.35rem 0.6rem; text-align: right; white-space: nowrap;
   border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.25)); font-variant-numeric: tabular-nums; }
-.cf-table th:first-child { text-align: left; white-space: normal; }
+.cf-table th:first-child { text-align: left; white-space: normal; min-width: 11rem; }
 .cf-table thead th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 .cf-sub th:first-child { padding-left: 1.4rem; font-weight: 400; }
 .cf-year { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
