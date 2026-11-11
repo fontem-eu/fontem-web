@@ -246,7 +246,7 @@
     "about": "Om",
     "data_quality": "Datakvalitet",
     "data_sources": "Datakilder",
-    "development": "Development",
+    "communications": "Kommunikation",
     "footer": "Sidefod",
     "help": "Hjælp",
     "independent": "Uafhængigt borgerinitiativ. Ikke tilknyttet Den Europæiske Union.",
@@ -850,10 +850,14 @@
     "pending": "Afventer",
     "tool_to_review_pending_duplicates": "værktøj til at gennemgå afventende dubletter."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Download (MP4)",
+    "how_we_build": "Sådan bygger vi Dargle",
+    "promo_desc": "En film på ét minut om hverdagens påstande og de data, der kan efterprøve dem, på alle 24 officielle EU-sprog.",
+    "promo_title": "Så meget støj",
+    "title": "Kommunikation",
+    "video_desc": "Læs mere om, hvordan vi udvikler Dargle sikkert og solidt.",
+    "video_language": "Videoens sprog"
   },
   "discussions": {
     "active_title": "Aktive diskussioner",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Et borgerinitiativ til at tjekke påstande om Europa mod tallene. Kontrakter, virksomheder, lobbyisme, EU-finansiering og statistik, med link til kilderne.",
+      "communications": "Dargles film: en introduktion på ét minut på alle 24 EU-sprog og et kig på, hvordan platformen er bygget.",
       "data_quality": "Dækning, friskhed og kildefordeling for hvert datasæt i Dargle-vidensgrafen. Gennemsigtighed om gennemsigtighed.",
-      "development": "Et indblik i, hvordan Dargle-platformen bygges.",
       "home": "Tjek påstande om Europa mod tallene: offentlige kontrakter, virksomheder, lobbyisme, EU-finansiering og statistik, med link til de primære kilder.",
       "login": "Log ind på Dargle for at udgive datahistorier, rejse problemer og gemme din forskning.",
       "map": "Interaktiv chloroplet af kuraterede Eurostat-datasæt på NUTS-niveau — befolkning, BNP, arbejdsløshed, R&D og mere, kortlagt på tværs af Europa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Om — Dargle",
+      "communications": "Kommunikation — Dargle",
       "data_quality": "Datakvalitet — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Log ind — Dargle",
       "map": "Kort — Europæiske statistikker på Dargle",

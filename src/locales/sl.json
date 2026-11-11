@@ -246,7 +246,7 @@
     "about": "O nas",
     "data_quality": "Kakovost podatkov",
     "data_sources": "Viri podatkov",
-    "development": "Development",
+    "communications": "Komuniciranje",
     "footer": "Noga",
     "help": "Pomoč",
     "independent": "Neodvisna državljanska pobuda. Ni povezana z Evropsko unijo.",
@@ -850,10 +850,14 @@
     "pending": "V teku",
     "tool_to_review_pending_duplicates": "orodje za pregled dvojnikov, ki čakajo na obravnavo."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Prenesi (MP4)",
+    "how_we_build": "Kako gradimo Dargle",
+    "promo_desc": "Enominutni film o vsakdanjih trditvah in podatkih, s katerimi jih je mogoče preveriti, v vseh 24 uradnih jezikih EU.",
+    "promo_title": "Toliko hrupa",
+    "title": "Komuniciranje",
+    "video_desc": "Preberite več o tem, kako Dargle razvijamo varno in premišljeno.",
+    "video_language": "Jezik videoposnetka"
   },
   "discussions": {
     "active_title": "Aktivne razprave",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Državljanska pobuda za preverjanje trditev o Evropi s številkami. Naročila, podjetja, lobiranje, sredstva EU in statistika, s povezavami na vire.",
+      "communications": "Filmi Dargle: enominutna predstavitev v vseh 24 jezikih EU in pogled na to, kako je platforma zgrajena.",
       "data_quality": "Pokritost, svežina in razčlenitev virov za vsak podatkovni niz v Dargle grafu znanja. Transparentnost o transparentnosti.",
-      "development": "Pogled na to, kako nastaja platforma Dargle.",
       "home": "Preverjajte trditve o Evropi s številkami: javna naročila, podjetja, lobiranje, sredstva EU in statistika, s povezavami na primarne vire.",
       "login": "Prijavi se v Dargle za objavo podatkovnih zgodb, prijavo težav in shranjevanje raziskav.",
       "map": "Interaktivni horopleti kuriranih podatkovnih nizov Eurostat na ravni NUTS — prebivalstvo, BDP, brezposelnost, R&R in več, kartirani po vsej Evropi.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "O — Dargle",
+      "communications": "Komuniciranje — Dargle",
       "data_quality": "Kakovost podatkov — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Prijava — Dargle",
       "map": "Zemljevid — Evropske statistike na Dargle",

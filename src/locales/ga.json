@@ -246,7 +246,7 @@
     "about": "Maidir le",
     "data_quality": "Cáilíocht sonraí",
     "data_sources": "Foinsí sonraí",
-    "development": "Development",
+    "communications": "Cumarsáid",
     "footer": "Buntásc",
     "help": "Cabhair",
     "independent": "Tionscnamh saoránach neamhspleách. Níl sé cleamhnaithe leis an Aontas Eorpach.",
@@ -850,10 +850,14 @@
     "pending": "Ar feitheamh",
     "tool_to_review_pending_duplicates": "uirlis chun dúblaigh atá ar feitheamh a athbhreithniú."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Íoslódáil (MP4)",
+    "how_we_build": "Conas a thógaimid Dargle",
+    "promo_desc": "Scannán nóiméid faoi éilimh an lae inniu agus na sonraí ar féidir iad a sheiceáil leo, sna 24 theanga oifigiúla de chuid an AE.",
+    "promo_title": "Gleo gan stad",
+    "title": "Cumarsáid",
+    "video_desc": "Foghlaim tuilleadh faoin gcaoi a bhforbraímid Dargle go slán agus go stuama.",
+    "video_language": "Teanga an fhíseáin"
   },
   "discussions": {
     "active_title": "Plé gníomhach",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Tionscnamh saoránach chun maímh faoin Eoraip a sheiceáil i gcoinne na n-uimhreacha. Conarthaí, comhlachtaí, brústocaireacht, maoiniú AE, staitisticí, le foinsí.",
+      "communications": "Scannáin Dargle: réamhrá nóiméid sna 24 theanga AE ar fad, agus súil ar an gcaoi a bhfuil an t-ardán tógtha.",
       "data_quality": "Clúdach, úire agus briseadh foinsí do gach tacar sonraí sa ghraf eolais Dargle. Trédhearcacht maidir le trédhearcacht.",
-      "development": "Súil ar an gcaoi a dtógtar ardán Dargle.",
       "home": "Seiceáil maímh faoin Eoraip i gcoinne na n-uimhreacha: conarthaí poiblí, comhlachtaí, brústocaireacht, maoiniú AE agus staitisticí, nasctha lena bpríomhfhoinsí.",
       "login": "Sínigh isteach Dargle chun scéalta sonraí a fhoilsiú, fadhbanna a thuairisciú agus do thaighde a shábháil.",
       "map": "Choropleth idirghníomhach de thacair sonraí Eurostat curtha ar leibhéal NUTS — daonra, OTI, dífhostaíocht, T&F agus níos mó, mapáilte ar fud na hEorpa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Maidir le — Dargle",
+      "communications": "Cumarsáid — Dargle",
       "data_quality": "Cáilíocht sonraí — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Sínigh isteach — Dargle",
       "map": "Léarscáil — Staitisticí Eorpacha ar Dargle",

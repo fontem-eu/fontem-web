@@ -26,7 +26,7 @@ const TITLES = {
   '/map': 'Map — European statistics on Dargle',
   '/spending': 'Spending — EU procurement on Dargle',
   '/login': 'Sign in — Dargle',
-  '/development': 'Development — Dargle',
+  '/communications': 'Communications — Dargle',
   '/sources': 'Data sources — Dargle',
   '/answers': 'Answers — questions checked against the data — Dargle',
 }
@@ -40,7 +40,7 @@ const DESCRIPTIONS = {
   '/map': 'Interactive choropleth of curated Eurostat datasets at NUTS level — population, GDP, unemployment, R&D and more, mapped across Europe.',
   '/spending': 'Search EU companies, contracting authorities, lobbyists and EU-funded projects. Plus what is big in your country.',
   '/login': 'Sign in to Dargle to publish data stories, raise issues, and save your research.',
-  '/development': 'A look at how the Dargle platform is built.',
+  '/communications': "Dargle's films: a one-minute introduction in all 24 EU languages, and a look at how the platform is built.",
   '/sources': 'Every data source Dargle uses, what we use it for and how, with its publisher, licence and the citation the publisher asks for.',
   '/answers': "Questions about public spending, EU funds, companies and lobbying, answered by Dargle's assistant from the data, with charts and the sources of every figure.",
 }

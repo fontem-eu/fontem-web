@@ -11,7 +11,7 @@ import { isPrivileged as privilegedUser } from '../utils/privilege.js'
  *   - Privacy policy           (always)
  *   - SPARQL                   (always — public query surface)
  *   - About                    (always)
- *   - Development              (always — how the platform is built)
+ *   - Communications           (always — Dargle's films)
  *   - Admin                    (moderators and admins)
  *
  * The privilege check is a UX hint only; the backend still enforces
@@ -50,7 +50,7 @@ const isPrivileged = computed(() => privilegedUser(user.value))
       <span aria-hidden="true">&middot;</span>
       <router-link to="/about" data-testid="footer-about">{{ $t('app_footer.about') }}</router-link>
       <span aria-hidden="true">&middot;</span>
-      <router-link to="/development" data-testid="footer-development">{{ $t('app_footer.development') }}</router-link>
+      <router-link to="/communications" data-testid="footer-communications">{{ $t('app_footer.communications') }}</router-link>
       <template v-if="isPrivileged">
         <span aria-hidden="true">&middot;</span>
         <router-link to="/admin" data-testid="footer-admin">{{ $t('app.admin') }}</router-link>

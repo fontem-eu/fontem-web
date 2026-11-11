@@ -246,7 +246,7 @@
     "about": "Tietoja",
     "data_quality": "Datan laatu",
     "data_sources": "Tietolähteet",
-    "development": "Development",
+    "communications": "Viestintä",
     "footer": "Alatunniste",
     "help": "Ohje",
     "independent": "Riippumaton kansalaislähtöinen hanke. Ei sidoksissa Euroopan unioniin.",
@@ -850,10 +850,14 @@
     "pending": "Odottaa",
     "tool_to_review_pending_duplicates": "työkalu odottavien kaksoiskappaleiden tarkastamiseen."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Lataa (MP4)",
+    "how_we_build": "Näin rakennamme Darglea",
+    "promo_desc": "Minuutin elokuva arjen väitteistä ja tiedoista, joilla ne voi tarkistaa, kaikilla EU:n 24 virallisella kielellä.",
+    "promo_title": "Paljon melua",
+    "title": "Viestintä",
+    "video_desc": "Lue lisää siitä, miten kehitämme Darglea turvallisesti ja huolellisesti.",
+    "video_language": "Videon kieli"
   },
   "discussions": {
     "active_title": "Aktiiviset keskustelut",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Kansalaislähtöinen hanke, jossa Eurooppaa koskevat väitteet voi tarkistaa luvuista. Sopimukset, yritykset, lobbaus, EU-rahoitus ja tilastot, linkit lähteisiin.",
+      "communications": "Darglen elokuvat: minuutin esittely kaikilla EU:n 24 kielellä ja katsaus siihen, miten alusta on rakennettu.",
       "data_quality": "Kattavuus, tuoreus ja lähdeerittelyt jokaiselle datajoukolle Dargle tietämysgraafissa. Avoimuutta avoimuudesta.",
-      "development": "Katsaus siihen, miten Dargle-alusta rakennetaan.",
       "home": "Tarkista Eurooppaa koskevat väitteet luvuista: julkiset sopimukset, yritykset, lobbaus, EU-rahoitus ja tilastot, linkitettyinä ensisijaisiin lähteisiin.",
       "login": "Kirjaudu Dargle julkaistaksesi datatarinoita, raportoidaksesi ongelmia ja tallentaaksesi tutkimuksesi.",
       "map": "Interaktiivinen koropleetti kuratoiduista Eurostat-datajoukoista NUTS-tasolla — väestö, BKT, työttömyys, T&K ja muut, kartoitettuina ympäri Eurooppaa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Tietoja — Dargle",
+      "communications": "Viestintä — Dargle",
       "data_quality": "Datan laatu — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Kirjaudu sisään — Dargle",
       "map": "Kartta — Euroopan tilastot Dargle",

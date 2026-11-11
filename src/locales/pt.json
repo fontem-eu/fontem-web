@@ -246,7 +246,7 @@
     "about": "Sobre",
     "data_quality": "Qualidade dos dados",
     "data_sources": "Fontes de dados",
-    "development": "Development",
+    "communications": "Comunicação",
     "footer": "Rodapé",
     "help": "Ajuda",
     "independent": "Iniciativa de cidadãos independente. Sem ligação à União Europeia.",
@@ -850,10 +850,14 @@
     "pending": "Pendente",
     "tool_to_review_pending_duplicates": "ferramenta para rever duplicados pendentes."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Descarregar (MP4)",
+    "how_we_build": "Como construímos o Dargle",
+    "promo_desc": "Um filme de um minuto sobre as afirmações do dia a dia e os dados que permitem verificá-las, nas 24 línguas oficiais da UE.",
+    "promo_title": "Tanto ruído",
+    "title": "Comunicação",
+    "video_desc": "Saiba mais sobre como desenvolvemos o Dargle de forma segura e rigorosa.",
+    "video_language": "Idioma do vídeo"
   },
   "discussions": {
     "active_title": "Discussões ativas",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Uma iniciativa de cidadãos para confrontar afirmações sobre a Europa com os números. Contratos, empresas, lobbying, fundos da UE e estatísticas, com as fontes.",
+      "communications": "Os filmes do Dargle: uma apresentação de um minuto nas 24 línguas da UE e um olhar sobre a forma como a plataforma é construída.",
       "data_quality": "Cobertura, frescura e repartição por fonte para cada conjunto de dados no grafo de conhecimento do Dargle. Transparência sobre a transparência.",
-      "development": "Um olhar sobre como a plataforma Dargle é construída.",
       "home": "Confronte as afirmações sobre a Europa com os números: contratos públicos, empresas, lobbying, fundos da UE e estatísticas, ligados às suas fontes primárias.",
       "login": "Inicia sessão no Dargle para publicar histórias com dados, levantar problemas e guardar a tua pesquisa.",
       "map": "Coroplético interativo de conjuntos Eurostat curados ao nível NUTS — população, PIB, desemprego, I&D e mais, mapeados por toda a Europa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Sobre — Dargle",
+      "communications": "Comunicação — Dargle",
       "data_quality": "Qualidade dos dados — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Iniciar sessão — Dargle",
       "map": "Mapa — Estatísticas europeias no Dargle",

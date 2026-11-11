@@ -22,7 +22,7 @@ function makeHarness(initialPath = '/') {
     routes: [
       { path: '/', component: { render: () => null } },
       { path: '/about', component: { render: () => null } },
-      { path: '/development', component: { render: () => null } },
+      { path: '/communications', component: { render: () => null } },
       { path: '/no-such', component: { render: () => null } },
     ],
   })
@@ -60,11 +60,11 @@ describe('useDocumentMeta', () => {
 
   it('sets meta name="description" from meta.description.<key>', async () => {
     const { router, i18n, Host } = makeHarness()
-    router.push('/development')
+    router.push('/communications')
     await router.isReady()
     mount(Host, { global: { plugins: [router, i18n] } })
     await nextTick()
-    expect(descriptionMeta()).toBe(en.meta.description.development)
+    expect(descriptionMeta()).toBe(en.meta.description.communications)
   })
 
   it('updates both title and description when locale changes', async () => {
@@ -89,10 +89,10 @@ describe('useDocumentMeta', () => {
     await nextTick()
     expect(document.title).toBe(en.meta.title.about)
 
-    router.push('/development')
+    router.push('/communications')
     await flushPromises()
     await nextTick()
-    expect(document.title).toBe(en.meta.title.development)
+    expect(document.title).toBe(en.meta.title.communications)
   })
 
   it('leaves the title alone on unknown routes', async () => {
@@ -111,7 +111,7 @@ describe('route-to-key map is exact', () => {
   const ROUTES = [
     ['/', 'home'], ['/about', 'about'], ['/privacy', 'privacy'],
     ['/data-quality', 'data_quality'], ['/sparql', 'sparql'],
-    ['/development', 'development'], ['/map', 'map'],
+    ['/communications', 'communications'], ['/map', 'map'],
     ['/spending', 'spending'], ['/login', 'login'],
   ]
 

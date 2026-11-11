@@ -246,7 +246,7 @@
     "about": "Info",
     "data_quality": "Andmekvaliteet",
     "data_sources": "Andmeallikad",
-    "development": "Development",
+    "communications": "Kommunikatsioon",
     "footer": "Jalus",
     "help": "Abi",
     "independent": "Sõltumatu kodanikualgatus. Ei ole seotud Euroopa Liiduga.",
@@ -850,10 +850,14 @@
     "pending": "Ootel",
     "tool_to_review_pending_duplicates": "tööriist ootel duplikaatide läbivaatamiseks."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Laadi alla (MP4)",
+    "how_we_build": "Kuidas me Dargle'it ehitame",
+    "promo_desc": "Üheminutiline film igapäevastest väidetest ja andmetest, millega neid saab kontrollida, kõigis 24 ELi ametlikus keeles.",
+    "promo_title": "Nii palju müra",
+    "title": "Kommunikatsioon",
+    "video_desc": "Lugege lähemalt, kuidas me Dargle'it turvaliselt ja põhjalikult arendame.",
+    "video_language": "Video keel"
   },
   "discussions": {
     "active_title": "Aktiivsed arutelud",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Kodanikualgatus Euroopa kohta käivate väidete kontrollimiseks arvude põhjal. Lepingud, ettevõtted, lobitöö, ELi rahastus ja statistika, seotud oma allikatega.",
+      "communications": "Dargle'i filmid: üheminutiline tutvustus kõigis 24 ELi keeles ja pilk sellele, kuidas platvorm on ehitatud.",
       "data_quality": "Kaetus, värskus ja allikate jaotus iga andmestiku jaoks Dargle teadmusgraafis. Läbipaistvus läbipaistvuse kohta.",
-      "development": "Ülevaade sellest, kuidas Dargle platvormi ehitatakse.",
       "home": "Kontrolli Euroopa kohta käivaid väiteid arvude põhjal: riigihankelepingud, ettevõtted, lobitöö, ELi rahastus ja statistika, seotud esmaste allikatega.",
       "login": "Logi Dargle sisse, et avaldada andmelugusid, esitada probleeme ja salvestada oma uuringuid.",
       "map": "Kureeritud Eurostati andmestike interaktiivne koroplett NUTS-i tasemel — rahvastik, SKP, tööpuudus, T&A ja muu, kaardistatud üle Euroopa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Teave — Dargle",
+      "communications": "Kommunikatsioon — Dargle",
       "data_quality": "Andmekvaliteet — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Logi sisse — Dargle",
       "map": "Kaart — Euroopa statistika Dargle",

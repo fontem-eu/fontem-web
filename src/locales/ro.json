@@ -246,7 +246,7 @@
     "about": "Despre",
     "data_quality": "Calitatea datelor",
     "data_sources": "Surse de date",
-    "development": "Development",
+    "communications": "Comunicare",
     "footer": "Subsol",
     "help": "Ajutor",
     "independent": "Inițiativă civică independentă. Nu este afiliată la Uniunea Europeană.",
@@ -850,10 +850,14 @@
     "pending": "În așteptare",
     "tool_to_review_pending_duplicates": "instrument pentru evaluarea duplicatelor în așteptare."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Descarcă (MP4)",
+    "how_we_build": "Cum construim Dargle",
+    "promo_desc": "Un film de un minut despre afirmațiile de zi cu zi și datele care le pot verifica, în toate cele 24 de limbi oficiale ale UE.",
+    "promo_title": "Atâta zgomot",
+    "title": "Comunicare",
+    "video_desc": "Aflați mai multe despre cum dezvoltăm Dargle în mod sigur și riguros.",
+    "video_language": "Limba videoclipului"
   },
   "discussions": {
     "active_title": "Discuții active",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "O inițiativă civică pentru confruntarea afirmațiilor despre Europa cu cifrele. Contracte, companii, lobby, finanțare UE și statistici, legate de sursele lor.",
+      "communications": "Filmele Dargle: o prezentare de un minut în toate cele 24 de limbi ale UE și o privire asupra felului în care e construită platforma.",
       "data_quality": "Acoperire, prospețime și defalcare pe surse pentru fiecare set de date din graful de cunoștințe Dargle. Transparență despre transparență.",
-      "development": "O privire asupra modului în care este construită platforma Dargle.",
       "home": "Confruntă afirmațiile despre Europa cu cifrele: contracte publice, companii, lobby, finanțare UE și statistici, legate de sursele lor primare.",
       "login": "Autentifică-te în Dargle pentru a publica povești de date, a ridica probleme și a-ți salva cercetarea.",
       "map": "Coroplet interactiv al seturilor de date Eurostat curate la nivel NUTS — populație, PIB, șomaj, C&D și altele, mapate în întreaga Europă.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Despre — Dargle",
+      "communications": "Comunicare — Dargle",
       "data_quality": "Calitatea datelor — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Autentificare — Dargle",
       "map": "Hartă — Statistici europene pe Dargle",

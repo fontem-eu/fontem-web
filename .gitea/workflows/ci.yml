@@ -167,7 +167,7 @@ jobs:
           probe /privacy       "Privacy"
           probe /data-quality  "Data quality"
           probe /sparql        "SPARQL"
-          probe /development   "Development"
+          probe /communications "Communications"
 
           # /about is the new home of the carousel + chips + how-it-
           # works strip. If `data-testid="example-chips"` disappears

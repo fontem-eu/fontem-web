@@ -246,7 +246,7 @@
     "about": "O projekte",
     "data_quality": "Kvalita údajov",
     "data_sources": "Zdroje údajov",
-    "development": "Development",
+    "communications": "Komunikácia",
     "footer": "Päta",
     "help": "Pomoc",
     "independent": "Nezávislá občianska iniciatíva. Nie je prepojená s Európskou úniou.",
@@ -850,10 +850,14 @@
     "pending": "Čaká sa",
     "tool_to_review_pending_duplicates": "nástroj na posúdenie čakajúcich duplikátov."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Stiahnuť (MP4)",
+    "how_we_build": "Ako staviame Dargle",
+    "promo_desc": "Minútový film o každodenných tvrdeniach a údajoch, ktorými ich možno overiť, vo všetkých 24 úradných jazykoch EÚ.",
+    "promo_title": "Toľko hluku",
+    "title": "Komunikácia",
+    "video_desc": "Zistite viac o tom, ako vyvíjame Dargle bezpečne a spoľahlivo.",
+    "video_language": "Jazyk videa"
   },
   "discussions": {
     "active_title": "Aktívne diskusie",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Občianska iniciatíva na overovanie tvrdení o Európe podľa čísel. Zákazky, firmy, lobing, financovanie z EÚ a štatistiky s odkazmi na zdroje.",
+      "communications": "Filmy Dargle: minútové predstavenie vo všetkých 24 jazykoch EÚ a pohľad na to, ako je platforma postavená.",
       "data_quality": "Pokrytie, čerstvosť a rozdelenie zdrojov pre každú dátovú sadu vo Dargle znalostnom grafe. Transparentnosť o transparentnosti.",
-      "development": "Pohľad na to, ako vzniká platforma Dargle.",
       "home": "Overujte tvrdenia o Európe podľa čísel: verejné zákazky, firmy, lobing, financovanie z EÚ a štatistiky s odkazmi na primárne zdroje.",
       "login": "Prihlás sa do Dargle na publikovanie dátových príbehov, hlásenie problémov a ukladanie výskumu.",
       "map": "Interaktívny choropleth kurátorovaných Eurostat dátových sád na úrovni NUTS — populácia, HDP, nezamestnanosť, V&V a viac, zmapované po celej Európe.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "O projekte — Dargle",
+      "communications": "Komunikácia — Dargle",
       "data_quality": "Kvalita údajov — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Prihlásiť sa — Dargle",
       "map": "Mapa — Európske štatistiky na Dargle",

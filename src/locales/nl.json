@@ -246,7 +246,7 @@
     "about": "Over",
     "data_quality": "Datakwaliteit",
     "data_sources": "Gegevensbronnen",
-    "development": "Development",
+    "communications": "Communicatie",
     "footer": "Voettekst",
     "help": "Help",
     "independent": "Onafhankelijk burgerinitiatief. Niet verbonden aan de Europese Unie.",
@@ -850,10 +850,14 @@
     "pending": "In behandeling",
     "tool_to_review_pending_duplicates": "hulpmiddel om openstaande duplicaten te beoordelen."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Downloaden (MP4)",
+    "how_we_build": "Hoe we Dargle bouwen",
+    "promo_desc": "Een film van één minuut over alledaagse beweringen en de gegevens waarmee ze te controleren zijn, in alle 24 officiële talen van de EU.",
+    "promo_title": "Zoveel lawaai",
+    "title": "Communicatie",
+    "video_desc": "Lees meer over hoe we Dargle veilig en zorgvuldig ontwikkelen.",
+    "video_language": "Taal van de video"
   },
   "discussions": {
     "active_title": "Actieve discussies",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Een burgerinitiatief om beweringen over Europa aan de cijfers te toetsen. Contracten, bedrijven, lobbying, EU-financiering en statistieken, met hun bronnen.",
+      "communications": "De films van Dargle: een introductie van één minuut in alle 24 EU-talen, en een blik op hoe het platform is gebouwd.",
       "data_quality": "Dekking, versheid en bron-uitsplitsingen voor elke dataset in de Dargle-kennisgraaf. Transparantie over transparantie.",
-      "development": "Een kijkje in hoe het Dargle-platform wordt gebouwd.",
       "home": "Toets beweringen over Europa aan de cijfers: overheidsopdrachten, bedrijven, lobbying, EU-financiering en statistieken, gekoppeld aan hun primaire bronnen.",
       "login": "Log in op Dargle om dataverhalen te publiceren, problemen te melden en je onderzoek op te slaan.",
       "map": "Interactieve choropleet van gecureerde Eurostat-datasets op NUTS-niveau — bevolking, BBP, werkloosheid, O&O en meer, in kaart gebracht in heel Europa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Over — Dargle",
+      "communications": "Communicatie — Dargle",
       "data_quality": "Datakwaliteit — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Inloggen — Dargle",
       "map": "Kaart — Europese statistieken op Dargle",

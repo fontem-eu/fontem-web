@@ -15,7 +15,7 @@ import { createDargleI18n, ensureLocale, activateLocale } from '../../src/i18n.j
 // to the catch-all.
 describe('ssr/meta', () => {
   const MAPPED = ['/', '/about', '/privacy', '/data-quality', '/sparql',
-    '/map', '/spending', '/login', '/development']
+    '/map', '/spending', '/login', '/communications']
   const defaultTitle = titleForPath({ path: '/no-such-route' })
   const defaultDescription = descriptionForPath({ path: '/no-such-route' })
 

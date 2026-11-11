@@ -246,7 +246,7 @@
     "about": "Informazioni",
     "data_quality": "Qualità dei dati",
     "data_sources": "Fonti dei dati",
-    "development": "Development",
+    "communications": "Comunicazione",
     "footer": "Piè di pagina",
     "help": "Aiuto",
     "independent": "Iniziativa indipendente di cittadini. Non affiliata all'Unione europea.",
@@ -850,10 +850,14 @@
     "pending": "In sospeso",
     "tool_to_review_pending_duplicates": "strumento per esaminare i duplicati in sospeso."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Scarica (MP4)",
+    "how_we_build": "Come costruiamo Dargle",
+    "promo_desc": "Un film di un minuto sulle affermazioni di tutti i giorni e sui dati che permettono di verificarle, in tutte le 24 lingue ufficiali dell'UE.",
+    "promo_title": "Tanto rumore",
+    "title": "Comunicazione",
+    "video_desc": "Scopri come sviluppiamo Dargle in modo sicuro e rigoroso.",
+    "video_language": "Lingua del video"
   },
   "discussions": {
     "active_title": "Discussioni attive",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Un'iniziativa di cittadini per verificare affermazioni sull'Europa con i numeri. Appalti, aziende, lobbying, finanziamenti UE e statistiche, con le loro fonti.",
+      "communications": "I film di Dargle: una presentazione di un minuto in tutte le 24 lingue dell'UE e uno sguardo a come è costruita la piattaforma.",
       "data_quality": "Copertura, freschezza e ripartizione per fonte per ogni dataset nel grafo di conoscenza Dargle. Trasparenza sulla trasparenza.",
-      "development": "Uno sguardo a come viene costruita la piattaforma Dargle.",
       "home": "Verifica le affermazioni sull'Europa con i numeri: appalti pubblici, aziende, lobbying, finanziamenti UE e statistiche, collegati alle loro fonti primarie.",
       "login": "Accedi a Dargle per pubblicare storie di dati, segnalare problemi e salvare la tua ricerca.",
       "map": "Coroplet interattivo di dataset Eurostat curati a livello NUTS — popolazione, PIL, disoccupazione, R&S e altro, mappati in tutta Europa.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Informazioni — Dargle",
+      "communications": "Comunicazione — Dargle",
       "data_quality": "Qualità dei dati — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Accedi — Dargle",
       "map": "Mappa — Statistiche europee su Dargle",

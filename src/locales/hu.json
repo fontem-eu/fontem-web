@@ -246,7 +246,7 @@
     "about": "Rólunk",
     "data_quality": "Adatminőség",
     "data_sources": "Adatforrások",
-    "development": "Development",
+    "communications": "Kommunikáció",
     "footer": "Lábléc",
     "help": "Súgó",
     "independent": "Független civil kezdeményezés. Nem kapcsolódik az Európai Unióhoz.",
@@ -850,10 +850,14 @@
     "pending": "Függőben",
     "tool_to_review_pending_duplicates": "eszköz a függőben lévő duplikátumok áttekintéséhez."
   },
-  "development": {
-    "how_we_build": "How we build Dargle",
-    "title": "Development",
-    "video_desc": "Learn more about how we develop Dargle in a secure and sound manner."
+  "communications": {
+    "download": "Letöltés (MP4)",
+    "how_we_build": "Így építjük a Dargle-t",
+    "promo_desc": "Egyperces film a mindennapi állításokról és az adatokról, amelyekkel ellenőrizhetők, az EU mind a 24 hivatalos nyelvén.",
+    "promo_title": "Annyi zaj",
+    "title": "Kommunikáció",
+    "video_desc": "Tudjon meg többet arról, hogyan fejlesztjük a Dargle-t biztonságosan és megbízhatóan.",
+    "video_language": "A videó nyelve"
   },
   "discussions": {
     "active_title": "Aktív beszélgetések",
@@ -1631,8 +1635,8 @@
   "meta": {
     "description": {
       "about": "Civil kezdeményezés az Európáról szóló állítások és a számok összevetésére. Szerződések, cégek, lobbitevékenység, uniós források, statisztikák, forrásokkal.",
+      "communications": "A Dargle filmjei: egyperces bemutató az EU mind a 24 nyelvén, és betekintés abba, hogyan épül fel a platform.",
       "data_quality": "Lefedettség, frissesség és forrásbontás minden adatkészlethez a Dargle tudásgráfjában. Átláthatóság az átláthatóságról.",
-      "development": "Betekintés abba, hogyan épül a Dargle platform.",
       "home": "Vesse össze az Európáról szóló állításokat a számokkal: közbeszerzések, cégek, lobbitevékenység, uniós források és statisztikák, elsődleges forrásokkal.",
       "login": "Jelentkezz be a Dargle adat-történetek közzétételéhez, problémák jelentéséhez és kutatásod mentéséhez.",
       "map": "Interaktív choropleth kurált Eurostat adatkészletekből NUTS szinten — népesség, GDP, munkanélküliség, K+F és több, Európa-szerte feltérképezve.",
@@ -1643,8 +1647,8 @@
     },
     "title": {
       "about": "Rólunk — Dargle",
+      "communications": "Kommunikáció — Dargle",
       "data_quality": "Adatminőség — Dargle",
-      "development": "Development — Dargle",
       "home": "Dargle — Europe, on the record.",
       "login": "Bejelentkezés — Dargle",
       "map": "Térkép — Európai statisztikák a Dargle",

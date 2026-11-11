@@ -111,6 +111,10 @@
       "description": "A specific view of a company (summary, balance, cashflow, profile)."
     },
     {
+      "path": "/communications",
+      "description": "Dargle's films: the one-minute introduction, with a choice of the 24 EU languages, and a walkthrough of how the platform is built."
+    },
+    {
       "path": "/company/:gmr_id/:view?",
       "params": [
         "gmr_id",
@@ -241,7 +245,7 @@
     },
     {
       "path": "/development",
-      "description": "A walkthrough video of how the platform is built."
+      "redirects_to": "/communications"
     },
     {
       "path": "/discussions",
