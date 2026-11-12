@@ -208,6 +208,22 @@ describe('CountryView', () => {
     expect(router.currentRoute.value.query.granularity).toBeUndefined()
   })
 
+  it('scrolls the tab bar so the open tab shows on a narrow screen', async () => {
+    // jsdom lays nothing out: the bar shows 16-396 px and the open tab sits
+    // at 420-540, past the right edge, as Taxes & budget does on a phone.
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function box() {
+      if (this.classList.contains('cv-tabs')) return { left: 16, right: 396 }
+      if (this.matches('.cv-tab.on')) return { left: 420, right: 540 }
+      return { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 }
+    })
+    try {
+      const { wrapper } = await mountAt('/country/DEU/exports')
+      expect(wrapper.find('.cv-tabs').element.scrollLeft).toBe(144)
+    } finally {
+      rect.mockRestore()
+    }
+  })
+
   it('says plainly when a country is not in the data', async () => {
     const { wrapper } = await mountAt('/country/ATL')
     expect(wrapper.find('[data-testid="country-not-found"]').exists()).toBe(true)

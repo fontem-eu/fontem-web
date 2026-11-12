@@ -64,6 +64,21 @@ watch([name, view], ([n, v]) => {
   }
 })
 
+// On a phone the tabs overflow sideways. Scroll the bar (never the page) so
+// the open tab shows: a link straight to Taxes & budget otherwise lands with
+// that tab past the right edge and nothing on screen says where you are.
+const tabBar = ref(null)
+function revealOpenTab() {
+  const bar = tabBar.value
+  const open = bar?.querySelector('.cv-tab.on')
+  if (!open) return
+  const visible = bar.getBoundingClientRect()
+  const tab = open.getBoundingClientRect()
+  if (tab.right > visible.right) bar.scrollLeft += tab.right - visible.right
+  else if (tab.left < visible.left) bar.scrollLeft -= visible.left - tab.left
+}
+watch([view, state], revealOpenTab, { flush: 'post' })
+
 const mirror = computed(() => country.value?.perspective === 'partner')
 const latestLabel = computed(() => monthLabel(country.value?.latest_period, locale.value))
 
@@ -215,7 +230,7 @@ const topLists = computed(() => [
         </span>
       </p>
 
-      <nav class="cv-tabs" :aria-label="$t('country.sections')">
+      <nav ref="tabBar" class="cv-tabs" :aria-label="$t('country.sections')">
         <router-link
 v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
                      :class="{ on: view === tab.key }" :data-testid="`country-tab-${tab.key}`">
