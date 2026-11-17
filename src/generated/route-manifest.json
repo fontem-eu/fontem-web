@@ -29,6 +29,10 @@
       "requires_auth": true
     },
     {
+      "path": "/admin/ai",
+      "requires_auth": true
+    },
+    {
       "path": "/admin/data-quality/:page*",
       "params": [
         "page"

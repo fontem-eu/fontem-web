@@ -1858,7 +1858,7 @@ defineExpose({ applyProposal, messages })
         <router-link to="/login">{{ $t('login.sign_in') }}</router-link>
       </p>
 
-      <p class="assist-disclosure">{{ $t('assist.conversations_are_processed_by_an_eu_bas') }}<router-link to="/privacy">{{ $t('assist.see_our_privacy_policy') }}</router-link>
+      <p class="assist-disclosure">{{ $t('assist.conversations_are_processed_by_an_eu_bas') }} <router-link to="/privacy">{{ $t('assist.see_our_privacy_policy') }}</router-link>
       </p>
 
       <!-- Input -->

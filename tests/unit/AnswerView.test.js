@@ -154,7 +154,7 @@ describe('AnswerView', () => {
     const { w } = await mountAt('/answers/a1')
     const header = w.find('.ap-head')
     expect(header.find('[data-testid="answer-visibility-card"]').exists()).toBe(true)
-    expect(header.find('[data-testid="answer-note"]').text()).toBe('Only you can see this answer.')
+    expect(header.find('[data-testid="answer-note"]').text()).toBe("Only you and Dargle's administrators can see this answer.")
     await w.find('[data-testid="answer-publish"]').trigger('click')
     await w.find('[data-testid="answer-publish-confirm"]').trigger('click')
     await flushPromises()

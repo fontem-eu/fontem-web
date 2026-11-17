@@ -33,7 +33,7 @@ describe('AnswerVisibility', () => {
   it('private: says who can see it and offers to make it public', () => {
     const w = render()
     expect(w.find(id('answer-visibility')).text()).toBe('Private')
-    expect(w.find(id('answer-note')).text()).toBe('Only you can see this answer.')
+    expect(w.find(id('answer-note')).text()).toBe("Only you and Dargle's administrators can see this answer.")
     expect(w.find(id('answer-publish')).text()).toBe('Make public')
     expect(w.find(id('answer-unpublish')).exists()).toBe(false)
   })

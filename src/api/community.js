@@ -135,6 +135,27 @@ export function listAdminUsers({ sort, limit, offset } = {}) {
   return request('GET', qs ? `/admin/users?${qs}` : '/admin/users')
 }
 
+/** The administrators' record of the assistant: totals over the last `days`. */
+export function getAiSummary({ days } = {}) {
+  return request('GET', days ? `/admin/ai/summary?days=${encodeURIComponent(days)}` : '/admin/ai/summary')
+}
+
+/** A page of what the assistant was asked, newest first; `before` is the
+ * previous page's `next`. */
+export function listAiInteractions({ surface, asker, status, q, before, limit } = {}) {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries({ surface, asker, status, q, before })) {
+    if (value) params.set(key, value)
+  }
+  if (limit !== undefined) params.set('limit', String(limit))
+  const qs = params.toString()
+  return request('GET', qs ? `/admin/ai/interactions?${qs}` : '/admin/ai/interactions')
+}
+
+export function getAiInteraction(id) {
+  return request('GET', `/admin/ai/interactions/${encodeURIComponent(id)}`)
+}
+
 export function getReport(id) {
   return request('GET', `/data-stories/${encodeURIComponent(id)}`)
 }

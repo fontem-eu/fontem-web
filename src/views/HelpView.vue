@@ -97,6 +97,7 @@ const mcpUrl = computed(() => {
       </ul>
       <p>{{ $t('help.privacy_body_1') }}</p>
       <p>{{ $t('help.privacy_body_2') }}</p>
+      <p>{{ $t('help.privacy_body_3') }}</p>
     </section>
   </div>
 </template>
