@@ -9,3 +9,15 @@
 # the ignore as unused, which is the signal to drop it — an ignore that
 # matches nothing is a standing exemption for a vulnerability nobody is
 # re-checking.
+
+[[IgnoredVulns]]
+id = "GHSA-fc5q-39xc-vjpf"
+ignoreUntil = 2026-12-17T00:00:00Z
+reason = """picomatch ReDoS through single-branch repeated extglobs. No patched
+release exists: 4.0.7 is both the latest version and the last affected one
+(OSV, 2026-11-17). picomatch is build and test tooling only here (vite,
+vitest, tinyglobby/fdir, vue-router's unplugin build plugins); the shipped
+bundle does not contain it (vue-router's runtime dist does not import it,
+only its type definitions name it), and the patterns it matches are this
+repository's own config globs, never user input. Revisit when picomatch
+publishes a fix, or at the date above, whichever is first."""

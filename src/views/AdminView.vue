@@ -10,6 +10,7 @@ onMounted(() => { document.title = 'Admin — Dargle' })
 // directory is not theirs to see; the server refuses them either way.
 const adminOnlyTools = [
   { path: '/admin/users', title: 'admin.users', desc: 'admin.users_desc' },
+  { path: '/admin/ai', title: 'admin.ai', desc: 'admin.ai_desc' },
 ]
 
 const tools = [

@@ -53,3 +53,17 @@ describe('AdminView — the user directory card', () => {
     expect(wrapper.findAll('a').some((a) => a.attributes('href') === '/admin/moderation')).toBe(true)
   })
 })
+
+describe('AdminView — the AI activity card', () => {
+  const offersAi = (wrapper) => wrapper.findAll('a').some((a) => a.attributes('href') === '/admin/ai')
+
+  it('is offered to an administrator', async () => {
+    currentUser.value = { trust_level: 'admin' }
+    expect(offersAi(await mountHub())).toBe(true)
+  })
+
+  it('is not offered to a moderator: it is everyone\'s questions to the assistant', async () => {
+    currentUser.value = { trust_level: 'moderator' }
+    expect(offersAi(await mountHub())).toBe(false)
+  })
+})

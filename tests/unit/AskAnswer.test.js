@@ -144,7 +144,7 @@ describe('AskAnswer', () => {
     streamAsk.mockImplementation(scripted(answered('private')))
     const w = await mountWith({ query: 'how many contracts?', autoStart: true })
     expect(w.find('[data-testid="ask-open-answer"]').attributes('href')).toBe('/answers/a1')
-    expect(w.find('[data-testid="answer-note"]').text()).toBe('Only you can see this answer.')
+    expect(w.find('[data-testid="answer-note"]').text()).toBe("Only you and Dargle's administrators can see this answer.")
     expect(hasVisitorKey()).toBe(false)
     expect(w.find('[data-testid="ask-sign-in"]').exists()).toBe(false)
     expect(refreshMine).toHaveBeenCalled()

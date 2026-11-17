@@ -37,6 +37,7 @@ import EntityResolutionView from './views/EntityResolutionView.vue'
 import ValueReviewView from './views/ValueReviewView.vue'
 import AdminView from './views/AdminView.vue'
 import AdminUsersView from './views/AdminUsersView.vue'
+import AdminAiView from './views/AdminAiView.vue'
 import BriefingsView from './views/BriefingsView.vue'
 import FeedQueriesView from './views/FeedQueriesView.vue'
 import QueryGroupsView from './views/QueryGroupsView.vue'
@@ -145,6 +146,7 @@ const ROUTES = [
   { path: '/my-briefings', redirect: '/?show=briefings' },
   { path: '/admin', component: AdminView },
   { path: '/admin/users', component: AdminUsersView },
+  { path: '/admin/ai', component: AdminAiView },
   { path: '/admin/entity-resolution', component: EntityResolutionView },
   { path: '/admin/value-review', component: ValueReviewView },
   { path: '/admin/moderation', component: ModerationView },
