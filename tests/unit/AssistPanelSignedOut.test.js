@@ -93,8 +93,8 @@ describe('AssistPanel without a session', () => {
 
   it('renders the reduced-tier notice when the server announces one', async () => {
     // The silent version of this state cost a morning: an expired session
-    // was answered by the signed-out assistant (smallest model, navigate
-    // only, no memory) while the panel looked like the full one.
+    // was answered by the signed-out assistant (navigate only, no memory)
+    // while the panel looked like the full one.
     fetchMock.mockImplementation(async () => {
       const enc = new TextEncoder().encode(
         'event: meta\ndata: {"anonymous": true, "detail": "Signed-out assistant: limited."}\n\n'
@@ -112,6 +112,32 @@ describe('AssistPanel without a session', () => {
     const notice = wrapper.find('[data-testid="assist-signedout"]')
     expect(notice.exists()).toBe(true)
     expect(notice.text()).toContain('Signed-out assistant')
+  })
+
+  it("at the visitors' daily cap, says when it lifts and that signing in is the way on", async () => {
+    // The cap shared by every signed-out visitor: the server answers 429
+    // with a reason, not a string, so the panel has to put it in words.
+    fetchMock.mockImplementation(async () => ({
+      ok: false, status: 429,
+      json: async () => ({ detail: {
+        reason: 'visitor_cap', message: 'Visitor limit reached.', reset_at: 1893499200 } }),
+    }))
+    const { wrapper } = await send()
+    const said = wrapper.find('[data-testid="assist-error"]').text()
+    expect(said).toContain("today's limit for signed-out visitors")
+    expect(said).toContain('Sign in')
+    expect(said).toContain('January')
+    expect(said).not.toContain('HTTP 429')
+  })
+
+  it('the per-address limit still says what the server said', async () => {
+    fetchMock.mockImplementation(async () => ({
+      ok: false, status: 429,
+      json: async () => ({ detail: 'Too many requests from this address.' }),
+    }))
+    const { wrapper } = await send()
+    expect(wrapper.find('[data-testid="assist-error"]').text())
+      .toContain('Too many requests from this address.')
   })
 
   it('does not offer a model picker', async () => {

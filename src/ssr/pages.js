@@ -928,11 +928,6 @@ export function answerHtml(md) {
   return blocks.map(answerBlock).join('')
 }
 
-const VERDICT_LABEL = {
-  supported: 'Supported', partly_supported: 'Partly supported', missing_context: 'Missing context',
-  not_supported: 'Not supported', cant_check: "Can't check yet", not_a_claim: 'Not a factual claim',
-}
-
 function answerJsonLd(a, rev, url) {
   return compact({
     '@context': SCHEMA,
@@ -965,8 +960,10 @@ export function answerPage(a) {
   if (!a?.id || !a.question) return notFoundPage('answer')
   const rev = a.current || {}
   const path = paths.answer(a.id)
-  const verdicts = (rev.verdicts || []).map((c) => `${esc(VERDICT_LABEL[c.verdict] || c.verdict)}: `
-    + el('strong', esc(c.claim)) + ` — ${esc(c.summary)}`)
+  // Each quoted claim and what the data shows about it. Never a verdict:
+  // revisions kept before 2026-11-17 still carry one, and it stays unshown.
+  const claims = (rev.verdicts || []).map((c) => el('strong', esc(c.claim))
+    + (c.summary ? ` — ${esc(c.summary)}` : ''))
   const gaps = (rev.gaps || []).map((g) => esc(g.missing) + (g.dataset ? ` (${esc(g.dataset)})` : ''))
   const by = a.anonymous
     ? 'Asked without an account, and published by the person who asked.'
@@ -981,7 +978,7 @@ export function answerPage(a) {
     body: el('h1', esc(a.question))
       + (a.quote ? el('blockquote', esc(a.quote)) : '')
       + sub(`Written by the Dargle assistant from Dargle's data. Version ${int(a.revision)}. ${by}`)
-      + section('Verdicts', list(verdicts))
+      + section('What the data shows', list(claims))
       + el('div', answerHtml(rev.body_md), ' class="sp-answer"')
       + section("Data Dargle doesn't hold yet", list(gaps)),
   })

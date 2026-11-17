@@ -1,8 +1,13 @@
 <script setup>
 /**
- * A structured answer's content (community-api src/ask): the verdicts of a
- * fact check, the text with its charts where the text placed them, how many
- * figures traced to the data, and the data it found missing.
+ * A structured answer's content (community-api src/ask): for a fact check,
+ * each quoted claim with what Dargle's data shows about it; the text with its
+ * charts where the text placed them; how many figures traced to the data; and
+ * the data it found missing.
+ *
+ * No verdict. Dargle shows the data and makes no judgement on a claim, so a
+ * claim's `verdict` — still on answers kept before 2026-11-17 — is never
+ * rendered, whether or not it is there.
  *
  * One renderer for both places an answer is read: streaming in above the
  * search results (AskAnswer) and kept on its own page (AnswerView). The
@@ -21,6 +26,7 @@ const props = defineProps({
   markdown: { type: String, default: '' },
   // [{ name, spec }] as kept by the answer, or as ask_add_chart returned it.
   charts: { type: Array, default: () => [] },
+  // [{ claim, summary }], under the stream's and the store's old name.
   verdicts: { type: Array, default: () => [] },
   grounding: { type: Object, default: null },
   gaps: { type: Array, default: () => [] },
@@ -74,15 +80,15 @@ const segments = computed(() => {
 
 <template>
   <div class="answer-body">
-    <ul v-if="verdicts.length" class="ab-verdicts" data-testid="ask-verdicts">
-      <li v-for="(c, i) in verdicts" :key="i" class="ab-verdict">
-        <span class="verdict-chip" :class="`verdict-chip--${c.verdict}`" :data-testid="`ask-verdict-${c.verdict}`">
-          {{ t(`ask.verdict.${c.verdict}`) }}
-        </span>
-        <span class="verdict-claim">{{ c.claim }}</span>
-        <span class="verdict-summary">{{ c.summary }}</span>
-      </li>
-    </ul>
+    <div v-if="verdicts.length" class="ab-claims">
+      <span class="ab-claims-title">{{ t('ask.what_the_data_shows') }}</span>
+      <ul class="ab-claim-list" data-testid="ask-verdicts">
+        <li v-for="(c, i) in verdicts" :key="i" class="ab-claim" data-testid="ask-claim">
+          <strong class="ab-claim-text">{{ c.claim }}</strong>
+          <span v-if="c.summary" class="ab-claim-summary">{{ c.summary }}</span>
+        </li>
+      </ul>
+    </div>
 
     <div v-if="segments.length" class="ab-text" data-testid="ask-body">
       <template v-for="(seg, i) in segments" :key="i">
@@ -114,14 +120,12 @@ const segments = computed(() => {
 </template>
 
 <style scoped>
-.ab-verdicts { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
-.ab-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
-.verdict-chip { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
-.verdict-chip--supported { border-color: #2e7d32; color: #2e7d32; }
-.verdict-chip--partly_supported, .verdict-chip--missing_context { border-color: #b26a00; color: #b26a00; }
-.verdict-chip--not_supported { border-color: #c0392b; color: #c0392b; }
-.verdict-claim { font-weight: 600; }
-.verdict-summary { opacity: 0.85; }
+.ab-claims { margin: 0 0 0.75rem; }
+.ab-claims-title { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+.ab-claim-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.ab-claim { display: flex; flex-direction: column; gap: 0.15rem; padding-left: 0.6rem; border-left: 2px solid var(--border); }
+.ab-claim-text { font-weight: 600; }
+.ab-claim-summary { opacity: 0.85; line-height: 1.5; }
 .ab-text :deep(p) { margin: 0.4rem 0; line-height: 1.55; }
 .ab-text :deep(h2), .ab-text :deep(h3) { font-size: 1rem; margin: 1rem 0 0.3rem; }
 .ab-text :deep(table) { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.88rem; display: block; overflow-x: auto; }

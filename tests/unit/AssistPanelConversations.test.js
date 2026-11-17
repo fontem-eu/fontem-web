@@ -344,7 +344,7 @@ describe('AssistPanel conversations on a report page', () => {
     expect(keys).toContain('chat:aaa')
   })
 
-  it("today's spending cap says when it comes back, and that the local model still answers", async () => {
+  it("today's spending cap says when it comes back, and points to no other model", async () => {
     stream.mockImplementation(async () => ({
       ok: false, status: 429,
       json: async () => ({ detail: { reason: 'spend_cap', reset_at: 1893499200 } }),
@@ -359,7 +359,9 @@ describe('AssistPanel conversations on a report page', () => {
     const said = q('[data-testid="assist-error"]').textContent
     expect(said).toContain("today's limit")
     expect(said).toContain('January')
-    expect(said).toContain('local model')
+    // There was a free local model to fall back on; there no longer is.
+    expect(said).not.toContain('local model')
+    expect(said).not.toContain('model menu')
   })
 
   it('tells the server which article is on screen, not which chat is selected',

@@ -8,7 +8,7 @@ import { executeProposal } from '../../src/composables/useEditProposals.js'
  * sends.
  *
  * This flow had exactly one test: ASSIST-20, an end-to-end that needs a
- * logged-in browser, a story, and a local model willing to call the tool.
+ * logged-in browser, a story, and a model willing to call the tool.
  * It takes five minutes, and when it fails it cannot say whether the model
  * declined, the stream broke, or the card failed to render. It has been
  * blocking promotion while pointing at all three in turn.

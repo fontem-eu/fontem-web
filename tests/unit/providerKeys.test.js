@@ -78,3 +78,39 @@ describe('ProviderKeysCard', () => {
     expect(api.deleteProviderCredential).toHaveBeenCalledWith('anthropic')
   })
 })
+
+// The built-in model is hosted (Nebius) and the same for everyone. It used to
+// be a small model on Dargle's own hardware, and the card said so.
+describe('ProviderKeysCard built-in model', () => {
+  const HOSTED = { id: 'deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash', tokens_per_second: 60, context_tokens: 131072 }
+  const builtin = (models) => {
+    vi.spyOn(api, 'listProviderCredentials').mockResolvedValue({
+      supported: ['anthropic'], credentials: [], builtin: { model: HOSTED.label } })
+    vi.spyOn(api, 'listAssistantModels').mockResolvedValue({ models, selected: models[0].id })
+  }
+
+  it('says where it runs, truthfully', async () => {
+    builtin([HOSTED])
+    const w = mount(ProviderKeysCard)
+    await flushPromises()
+    expect(w.get('[data-testid="provider-builtin"]').text()).toContain('DeepSeek V4.1 Flash')
+    const text = w.text()
+    expect(text).toContain('Hosted for Dargle by Nebius')
+    expect(text).toContain("leave Dargle's servers")
+    expect(text).not.toMatch(/own hardware|small model|larger model|larger, faster/i)
+  })
+
+  it('offers no choice when there is one model to choose', async () => {
+    builtin([HOSTED])
+    const w = mount(ProviderKeysCard)
+    await flushPromises()
+    expect(w.find('[data-testid="builtin-model-choice"]').exists()).toBe(false)
+  })
+
+  it('still offers the choice if the server ever offers two', async () => {
+    builtin([HOSTED, { ...HOSTED, id: 'other', label: 'Other' }])
+    const w = mount(ProviderKeysCard)
+    await flushPromises()
+    expect(w.find('[data-testid="builtin-model-choice"]').exists()).toBe(true)
+  })
+})
