@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Ændringer af denne politik",
     "we_may_update_this_policy": "Vi kan opdatere denne politik fra tid til anden. Når vi gør det, ændrer vi datoen for \"senest opdateret\" øverst på denne side. Fortsat brug af Dargle efter ændringer udgør en accept af den opdaterede politik.",
     "ai_review": "Dargles administratorer kan læse alt, hvad der stilles til assistenten, og alt, hvad den svarer: chatbeskeder, spørgsmål og svar, med eller uden konto, også private svar. Dargle er ansvarlig for, hvad dens assistent siger, og ved at gennemgå det kontrollerer vi, at dens svar er korrekte, og at den ikke misbruges. Retsgrundlag: legitim interesse i at føre tilsyn med assistenten og forhindre misbrug (art. 6, stk. 1, litra f), i GDPR).",
-    "ai_record": "Til denne gennemgang gemmer vi en registrering af hver udveksling: spørgsmålet, svaret, de værktøjer, assistenten brugte, hvad det kostede, og den konto, der spurgte, hvis der er en. Registreringen opbevares i 12 måneder, også efter at du har slettet samtalen, svaret eller din konto (forbindelsen til din konto fjernes så), og slettes derefter. Spørgsmål stillet af indloggede brugere før den 17. november 2026 er ikke med."
+    "ai_record": "Til denne gennemgang gemmer vi en registrering af hver udveksling: spørgsmålet, svaret, de værktøjer, assistenten brugte, hvad det kostede, og den konto, der spurgte, hvis der er en. Registreringen opbevares i 12 måneder, også efter at du har slettet samtalen, svaret eller din konto (forbindelsen til din konto fjernes så), og slettes derefter. Spørgsmål stillet af indloggede brugere før den 17. november 2026 er ikke med.",
+    "account_deletion_ai_record": "Den eneste undtagelse er registreringen af udvekslinger med assistenten, der er beskrevet i afsnit 4: den opbevares i 12 måneder uden forbindelsen til din konto."
   },
   "procurement_theme": {
     "public_procurement": "Offentlige udbud",

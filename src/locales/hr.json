@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Izmjene ovih pravila",
     "we_may_update_this_policy": "Ova pravila možemo povremeno ažurirati. Kada to učinimo, izmijenit ćemo datum „posljednjeg ažuriranja” na vrhu ove stranice. Nastavak korištenja platforme Dargle nakon izmjena predstavlja prihvaćanje ažuriranih pravila.",
     "ai_review": "Administratori Dargle mogu čitati sve što se uputi asistentu i sve što on odgovori: poruke u razgovoru, pitanja i odgovore, s računom ili bez njega, uključujući privatne odgovore. Dargle je odgovoran za ono što njegov asistent govori, a tim pregledom provjeravamo da su njegovi odgovori točni i da se ne zlorabi. Pravna osnova: legitimni interes nadzora nad asistentom i sprječavanja zlouporabe (čl. 6. st. 1. t. (f) GDPR-a).",
-    "ai_record": "Za taj pregled čuvamo zapis svake razmjene: pitanje, odgovor, alate koje je asistent upotrijebio, trošak i račun s kojeg je pitanje postavljeno, ako postoji. Zapis se čuva 12 mjeseci, i nakon što izbrišete razgovor, odgovor ili svoj račun (poveznica s vašim računom tada se uklanja), a nakon toga se briše. Pitanja postavljena uz prijavu prije 17. studenoga 2026. nisu u njemu."
+    "ai_record": "Za taj pregled čuvamo zapis svake razmjene: pitanje, odgovor, alate koje je asistent upotrijebio, trošak i račun s kojeg je pitanje postavljeno, ako postoji. Zapis se čuva 12 mjeseci, i nakon što izbrišete razgovor, odgovor ili svoj račun (poveznica s vašim računom tada se uklanja), a nakon toga se briše. Pitanja postavljena uz prijavu prije 17. studenoga 2026. nisu u njemu.",
+    "account_deletion_ai_record": "Jedina je iznimka zapis razmjena s asistentom opisan u odjeljku 4: čuva se 12 mjeseci, bez poveznice s vašim računom."
   },
   "procurement_theme": {
     "public_procurement": "Javna nabava",

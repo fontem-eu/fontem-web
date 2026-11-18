@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Zmeny týchto zásad",
     "we_may_update_this_policy": "Tieto zásady môžeme z času na čas aktualizovať. Keď tak urobíme, upravíme dátum „naposledy aktualizované“ v hornej časti tejto stránky. Pokračovaním v používaní platformy Dargle po vykonaní zmien vyjadrujete súhlas s aktualizovanými zásadami.",
     "ai_review": "Správcovia Dargle si môžu prečítať všetko, čo sa asistentovi predloží, a všetko, čo odpovie: správy v chate, otázky a odpovede, s účtom aj bez neho, vrátane súkromných odpovedí. Dargle zodpovedá za to, čo jeho asistent hovorí, a touto kontrolou overujeme, že jeho odpovede sú správne a že nie je zneužívaný. Právny základ: oprávnený záujem na dohľade nad asistentom a predchádzaní zneužitiu (čl. 6 ods. 1 písm. f) GDPR).",
-    "ai_record": "Na účely tejto kontroly uchovávame záznam každej výmeny: otázku, odpoveď, nástroje, ktoré asistent použil, náklady a prípadne účet, z ktorého bola otázka položená. Záznam sa uchováva 12 mesiacov, a to aj po tom, ako odstránite konverzáciu, odpoveď alebo svoj účet (prepojenie s vaším účtom sa potom odstráni), a potom sa vymaže. Otázky položené po prihlásení pred 17. novembrom 2026 v ňom nie sú."
+    "ai_record": "Na účely tejto kontroly uchovávame záznam každej výmeny: otázku, odpoveď, nástroje, ktoré asistent použil, náklady a prípadne účet, z ktorého bola otázka položená. Záznam sa uchováva 12 mesiacov, a to aj po tom, ako odstránite konverzáciu, odpoveď alebo svoj účet (prepojenie s vaším účtom sa potom odstráni), a potom sa vymaže. Otázky položené po prihlásení pred 17. novembrom 2026 v ňom nie sú.",
+    "account_deletion_ai_record": "Jedinou výnimkou je záznam výmen s asistentom opísaný v časti 4: uchováva sa 12 mesiacov, bez prepojenia s vaším účtom."
   },
   "procurement_theme": {
     "public_procurement": "Verejné obstarávanie",

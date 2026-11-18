@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Šios politikos pakeitimai",
     "we_may_update_this_policy": "Kartais galime atnaujinti šią politiką. Tai padarę, atnaujinsime „paskutinį kartą atnaujinta“ datą šio puslapio viršuje. Toliau naudodamiesi Dargle po pakeitimų, sutinkate su atnaujinta politika.",
     "ai_review": "Dargle administratoriai gali skaityti viską, kas pateikiama asistentui, ir viską, ką jis atsako: pokalbių žinutes, klausimus ir atsakymus, su paskyra arba be jos, įskaitant privačius atsakymus. Dargle atsako už tai, ką sako jo asistentas, ir šia peržiūra tikriname, ar jo atsakymai teisingi ir ar juo nepiktnaudžiaujama. Teisinis pagrindas: teisėtas interesas prižiūrėti asistentą ir užkirsti kelią piktnaudžiavimui (BDAR 6 straipsnio 1 dalies f punktas).",
-    "ai_record": "Šiai peržiūrai saugome kiekvienos sąveikos įrašą: klausimą, atsakymą, asistento naudotus įrankius, kainą ir paskyrą, iš kurios klausta, jei tokia yra. Įrašas saugomas 12 mėnesių, taip pat ir po to, kai ištrinate pokalbį, atsakymą ar savo paskyrą (tuomet ryšys su jūsų paskyra pašalinamas), o po to ištrinamas. Į jį neįtraukti klausimai, užduoti prisijungus iki 2026 m. lapkričio 17 d."
+    "ai_record": "Šiai peržiūrai saugome kiekvienos sąveikos įrašą: klausimą, atsakymą, asistento naudotus įrankius, kainą ir paskyrą, iš kurios klausta, jei tokia yra. Įrašas saugomas 12 mėnesių, taip pat ir po to, kai ištrinate pokalbį, atsakymą ar savo paskyrą (tuomet ryšys su jūsų paskyra pašalinamas), o po to ištrinamas. Į jį neįtraukti klausimai, užduoti prisijungus iki 2026 m. lapkričio 17 d.",
+    "account_deletion_ai_record": "Vienintelė išimtis yra 4 skyriuje aprašytas sąveikos su asistentu įrašas: jis saugomas 12 mėnesių, be ryšio su jūsų paskyra."
   },
   "procurement_theme": {
     "public_procurement": "Viešieji pirkimai",

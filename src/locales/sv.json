@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Ändringar av denna policy",
     "we_may_update_this_policy": "Vi kan komma att uppdatera denna policy då och då. När vi gör det uppdaterar vi datumet för ”senast uppdaterad” högst upp på denna sida. Fortsatt användning av Dargle efter ändringar utgör godkännande av den uppdaterade policyn.",
     "ai_review": "Dargles administratörer kan läsa allt som ställs till assistenten och allt den svarar: chattmeddelanden, frågor och svar, med eller utan konto, även privata svar. Dargle ansvarar för vad dess assistent säger, och genom att granska det kontrollerar vi att svaren är korrekta och att assistenten inte missbrukas. Rättslig grund: berättigat intresse av att övervaka assistenten och förhindra missbruk (art. 6.1 f i GDPR).",
-    "ai_record": "För den här granskningen sparar vi en logg över varje utbyte: frågan, svaret, verktygen assistenten använde, vad det kostade och kontot som frågade, om det finns ett. Loggen sparas i 12 månader, även efter att du har raderat konversationen, svaret eller ditt konto (kopplingen till ditt konto tas då bort), och raderas därefter. Frågor som ställts av inloggade användare före den 17 november 2026 finns inte med."
+    "ai_record": "För den här granskningen sparar vi en logg över varje utbyte: frågan, svaret, verktygen assistenten använde, vad det kostade och kontot som frågade, om det finns ett. Loggen sparas i 12 månader, även efter att du har raderat konversationen, svaret eller ditt konto (kopplingen till ditt konto tas då bort), och raderas därefter. Frågor som ställts av inloggade användare före den 17 november 2026 finns inte med.",
+    "account_deletion_ai_record": "Det enda undantaget är loggen över utbyten med assistenten som beskrivs i avsnitt 4: den sparas i 12 månader, utan kopplingen till ditt konto."
   },
   "procurement_theme": {
     "public_procurement": "Offentlig upphandling",

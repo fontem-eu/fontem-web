@@ -31,7 +31,7 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
     <p>{{ $t('privacy.this_data_is_used_solely_for_authenticat') }}</p>
     <p>
       <strong>{{ $t('privacy.legal_basis') }}</strong> {{ $t('privacy.performance_of_a_contract') }}</p>
-    <p>{{ $t('privacy.you_can_delete_your_account') }}</p>
+    <p>{{ $t('privacy.you_can_delete_your_account') }} {{ $t('privacy.account_deletion_ai_record') }}</p>
 
     <h2>{{ $t('privacy.ai_assistant') }}</h2>
     <p>{{ $t('privacy.when_you_use_the_ai_assistant') }}</p>
