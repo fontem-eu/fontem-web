@@ -388,7 +388,7 @@
     "navigate_went": "Öppnad",
     "navigate_stayed": "Stannade här",
     "tool_result_not_kept": "Resultatet sparas inte — endast anropet och dess argument registreras.",
-    "signed_out_notice": "Du är inte inloggad, så assistenten kan bara svara på frågor om Dargle och ta dig till en sida. Att söka i data, skriva och spara kräver ett konto.",
+    "signed_out_notice": "Du är inte inloggad. Assistenten kan söka i Dargles öppna data och ta dig till en sida, men den minns inte tidigare meddelanden och sparar ingenting. För att spara ditt arbete behöver du ett konto.",
     "characters_used": "Använda tecken",
     "locked_notice": "En föreslagen fråga väntar på din granskning. Acceptera eller avvisa den för att fortsätta.",
     "locked_open": "Öppna frågan",

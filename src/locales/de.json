@@ -388,7 +388,7 @@
     "navigate_went": "Geöffnet",
     "navigate_stayed": "Hier geblieben",
     "tool_result_not_kept": "Ergebnis nicht gespeichert – nur der Aufruf und seine Argumente werden protokolliert.",
-    "signed_out_notice": "Sie sind nicht angemeldet, daher kann der Assistent nur Fragen zu Dargle beantworten und Sie zu einer Seite führen. Für die Suche in den Daten sowie zum Schreiben und Speichern ist ein Konto erforderlich.",
+    "signed_out_notice": "Sie sind nicht angemeldet. Der Assistent kann in den öffentlichen Daten von Dargle nachschlagen und Sie zu einer Seite führen, merkt sich aber keine früheren Nachrichten und speichert nichts. Zum Speichern Ihrer Arbeit benötigen Sie ein Konto.",
     "characters_used": "Verwendete Zeichen",
     "locked_notice": "Eine vorgeschlagene Abfrage wartet auf Ihre Prüfung. Nehmen Sie sie an oder lehnen Sie sie ab, um fortzufahren.",
     "locked_open": "Abfrage öffnen",

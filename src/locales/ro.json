@@ -388,7 +388,7 @@
     "navigate_went": "Deschis",
     "navigate_stayed": "A rămas aici",
     "tool_result_not_kept": "Rezultatul nu este păstrat — se înregistrează doar apelul și argumentele sale.",
-    "signed_out_notice": "Nu v-ați autentificat, așa că asistentul poate doar să răspundă la întrebări despre Dargle și să vă ducă la o pagină. Căutarea în date, scrierea și salvarea necesită un cont.",
+    "signed_out_notice": "Nu sunteți autentificat. Asistentul poate căuta în datele publice Dargle și vă poate duce la o pagină, dar nu își amintește mesajele anterioare și nu salvează nimic. Pentru a vă salva munca aveți nevoie de un cont.",
     "characters_used": "Caractere utilizate",
     "locked_notice": "O interogare propusă așteaptă verificarea dvs. Acceptați-o sau respingeți-o pentru a continua.",
     "locked_open": "Deschide interogarea",

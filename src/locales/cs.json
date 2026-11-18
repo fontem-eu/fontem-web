@@ -388,7 +388,7 @@
     "navigate_went": "Otevřeno",
     "navigate_stayed": "Zůstalo zde",
     "tool_result_not_kept": "Výsledek se neukládá — zaznamenává se pouze volání a jeho argumenty.",
-    "signed_out_notice": "Nejste přihlášeni, takže asistent může pouze odpovídat na otázky o Dargle a přejít s vámi na stránku. Vyhledávání v datech, psaní a ukládání vyžadují účet.",
+    "signed_out_notice": "Nejste přihlášeni. Asistent může vyhledávat ve veřejných datech Dargle a přejít na stránku, ale nepamatuje si předchozí zprávy a nic neukládá. K ukládání práce potřebujete účet.",
     "characters_used": "Použité znaky",
     "locked_notice": "Navržený dotaz čeká na vaši kontrolu. Přijměte ho nebo odmítněte, abyste mohli pokračovat.",
     "locked_open": "Otevřít dotaz",

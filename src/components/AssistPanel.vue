@@ -1051,7 +1051,7 @@ async function send() {
             const meta = JSON.parse(eventData)
             if (meta.anonymous) {
               signedOutNotice.value = meta.detail ||
-                'Signed-out assistant: limited tools, no memory.'
+                'Signed-out assistant: read-only, no memory.'
             }
           } catch { /* skip malformed */ }
         } else if (eventType === 'navigate' && eventData) {
@@ -1653,7 +1653,7 @@ defineExpose({ applyProposal, messages })
       </div>
 
       <!-- Reduced-tier notice: the server's `meta` event says this turn
-           ran as the signed-out assistant (limited tools, no memory).
+           ran as the signed-out assistant (read-only tools, no memory).
            Persistent, not dismissable into silence — the silent version
            of this state cost a morning of "the bot does nothing"
            (2026-08-28). -->
@@ -1853,10 +1853,10 @@ defineExpose({ applyProposal, messages })
         </div>
       </div>
 
-      <!-- What a signed-out visitor is actually getting. Without this the
-           panel looks identical either way, and the assistant appears to
-           have simply declined to search rather than to have been asked
-           for directions only. -->
+      <!-- What a signed-out visitor is actually getting: it can read the data,
+           but it saves nothing and each message stands alone. Without this
+           the panel looks identical either way, and a follow-up it cannot
+           see reads as the assistant having forgotten. -->
       <p v-if="!signedIn" class="assist-signed-out" data-testid="assist-signed-out-notice">
         {{ $t('assist.signed_out_notice') }}
         <router-link to="/login">{{ $t('login.sign_in') }}</router-link>
