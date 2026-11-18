@@ -388,7 +388,7 @@
     "navigate_went": "Abierto",
     "navigate_stayed": "Se quedó aquí",
     "tool_result_not_kept": "Resultado no conservado: solo se registran la llamada y sus argumentos.",
-    "signed_out_notice": "No has iniciado sesión, así que el asistente solo puede responder preguntas sobre Dargle y llevarte a una página. Buscar en los datos, escribir y guardar requieren una cuenta.",
+    "signed_out_notice": "No ha iniciado sesión. El asistente puede consultar los datos públicos de Dargle y llevarle a una página, pero no recuerda los mensajes anteriores ni guarda nada. Para guardar su trabajo necesita una cuenta.",
     "characters_used": "Caracteres usados",
     "locked_notice": "Una consulta propuesta espera tu revisión. Acéptala o recházala para continuar.",
     "locked_open": "Abrir la consulta",

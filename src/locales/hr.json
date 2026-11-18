@@ -388,7 +388,7 @@
     "navigate_went": "Otvoreno",
     "navigate_stayed": "Ostalo ovdje",
     "tool_result_not_kept": "Rezultat nije pohranjen — bilježe se samo poziv i njegovi argumenti.",
-    "signed_out_notice": "Niste prijavljeni pa asistent može samo odgovarati na pitanja o Dargle i odvesti vas na stranicu. Pretraživanje podataka, pisanje i spremanje zahtijevaju račun.",
+    "signed_out_notice": "Niste prijavljeni. Asistent može pretraživati javne podatke Dargle i odvesti vas na stranicu, ali ne pamti prethodne poruke i ništa ne sprema. Za spremanje rada potreban je račun.",
     "characters_used": "Upotrijebljeni znakovi",
     "locked_notice": "Predloženi upit čeka vaš pregled. Prihvatite ga ili odbijte da biste nastavili.",
     "locked_open": "Otvori upit",

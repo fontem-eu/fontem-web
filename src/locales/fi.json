@@ -388,7 +388,7 @@
     "navigate_went": "Avattu",
     "navigate_stayed": "Pysyi tässä",
     "tool_result_not_kept": "Tulosta ei säilytetä — vain kutsu ja sen argumentit tallennetaan.",
-    "signed_out_notice": "Et ole kirjautunut sisään, joten avustaja voi vain vastata Dargle koskeviin kysymyksiin ja viedä sinut sivulle. Tietojen haku, kirjoittaminen ja tallentaminen vaativat tilin.",
+    "signed_out_notice": "Et ole kirjautunut sisään. Avustaja voi hakea tietoja Darglen julkisista aineistoista ja viedä sinut sivulle, mutta se ei muista aiempia viestejä eikä tallenna mitään. Työn tallentaminen vaatii tilin.",
     "characters_used": "Käytetyt merkit",
     "locked_notice": "Ehdotettu kysely odottaa tarkistustasi. Hyväksy tai hylkää se jatkaaksesi.",
     "locked_open": "Avaa kysely",

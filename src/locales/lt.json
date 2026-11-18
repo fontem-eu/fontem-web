@@ -388,7 +388,7 @@
     "navigate_went": "Atidaryta",
     "navigate_stayed": "Liko čia",
     "tool_result_not_kept": "Rezultatas nesaugomas — įrašomas tik iškvietimas ir jo argumentai.",
-    "signed_out_notice": "Nesate prisijungę, todėl asistentas gali tik atsakyti į klausimus apie „Dargle“ ir nuvesti jus į puslapį. Duomenų paieškai, rašymui ir darbo išsaugojimui reikia paskyros.",
+    "signed_out_notice": "Neprisijungėte. Asistentas gali ieškoti viešuose Dargle duomenyse ir nukreipti jus į puslapį, tačiau neprisimena ankstesnių žinučių ir nieko neišsaugo. Darbui išsaugoti reikia paskyros.",
     "characters_used": "Panaudoti simboliai",
     "locked_notice": "Siūloma užklausa laukia jūsų peržiūros. Norėdami tęsti, priimkite arba atmeskite ją.",
     "locked_open": "Atidaryti užklausą",

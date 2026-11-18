@@ -388,7 +388,7 @@
     "navigate_went": "Atvērts",
     "navigate_stayed": "Palika šeit",
     "tool_result_not_kept": "Rezultāts netiek saglabāts — tiek reģistrēts tikai izsaukums un tā argumenti.",
-    "signed_out_notice": "Jūs neesat pieteicies, tāpēc asistents var tikai atbildēt uz jautājumiem par Dargle un aizvest jūs uz lapu. Datu meklēšanai, rakstīšanai un saglabāšanai ir nepieciešams konts.",
+    "signed_out_notice": "Jūs neesat pierakstījies. Asistents var meklēt Dargle publiskajos datos un aizvest jūs uz lapu, taču neatceras iepriekšējos ziņojumus un neko nesaglabā. Lai saglabātu darbu, nepieciešams konts.",
     "characters_used": "Izmantotās rakstzīmes",
     "locked_notice": "Ierosinātais vaicājums gaida jūsu pārskatīšanu. Lai turpinātu, pieņemiet vai noraidiet to.",
     "locked_open": "Atvērt vaicājumu",

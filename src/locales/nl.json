@@ -388,7 +388,7 @@
     "navigate_went": "Geopend",
     "navigate_stayed": "Hier gebleven",
     "tool_result_not_kept": "Resultaat niet bewaard — alleen de aanroep en de argumenten worden vastgelegd.",
-    "signed_out_notice": "Je bent niet ingelogd, dus de assistent kan alleen vragen over Dargle beantwoorden en je naar een pagina brengen. Zoeken in de data, schrijven en opslaan vereisen een account.",
+    "signed_out_notice": "U bent niet aangemeld. De assistent kan de openbare gegevens van Dargle raadplegen en u naar een pagina brengen, maar onthoudt geen eerdere berichten en slaat niets op. Om uw werk op te slaan hebt u een account nodig.",
     "characters_used": "Gebruikte tekens",
     "locked_notice": "Een voorgestelde query wacht op uw beoordeling. Accepteer of wijs hem af om verder te gaan.",
     "locked_open": "Query openen",

@@ -388,7 +388,7 @@
     "navigate_went": "Aperto",
     "navigate_stayed": "Rimasto qui",
     "tool_result_not_kept": "Risultato non conservato — vengono registrati solo la chiamata e i suoi argomenti.",
-    "signed_out_notice": "Non hai effettuato l'accesso, quindi l'assistente può solo rispondere a domande su Dargle e portarti a una pagina. La ricerca nei dati, la scrittura e il salvataggio richiedono un account.",
+    "signed_out_notice": "Non ha effettuato l'accesso. L'assistente può consultare i dati pubblici di Dargle e portarLa a una pagina, ma non ricorda i messaggi precedenti e non salva nulla. Per salvare il Suo lavoro serve un account.",
     "characters_used": "Caratteri utilizzati",
     "locked_notice": "Una query proposta attende la tua revisione. Accettala o rifiutala per continuare.",
     "locked_open": "Apri la query",

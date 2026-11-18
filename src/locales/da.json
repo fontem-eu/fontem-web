@@ -388,7 +388,7 @@
     "navigate_went": "Åbnet",
     "navigate_stayed": "Blev her",
     "tool_result_not_kept": "Resultatet gemmes ikke — kun kaldet og dets argumenter registreres.",
-    "signed_out_notice": "Du er ikke logget ind, så assistenten kan kun besvare spørgsmål om Dargle og føre dig til en side. Søgning i data, skrivning og lagring kræver en konto.",
+    "signed_out_notice": "Du er ikke logget ind. Assistenten kan slå op i Dargles offentlige data og føre dig til en side, men den husker ikke tidligere beskeder og gemmer ikke noget. Du skal have en konto for at gemme dit arbejde.",
     "characters_used": "Anvendte tegn",
     "locked_notice": "En foreslået forespørgsel venter på din gennemgang. Acceptér eller afvis den for at fortsætte.",
     "locked_open": "Åbn forespørgslen",

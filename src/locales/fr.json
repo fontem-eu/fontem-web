@@ -388,7 +388,7 @@
     "navigate_went": "Ouvert",
     "navigate_stayed": "Resté ici",
     "tool_result_not_kept": "Résultat non conservé — seuls l'appel et ses arguments sont enregistrés.",
-    "signed_out_notice": "Vous n'êtes pas connecté : l'assistant peut seulement répondre à des questions sur Dargle et vous amener à une page. La recherche dans les données, la rédaction et l'enregistrement nécessitent un compte.",
+    "signed_out_notice": "Vous n'êtes pas connecté. L'assistant peut consulter les données publiques de Dargle et vous amener à une page, mais il ne se souvient pas des messages précédents et n'enregistre rien. Pour enregistrer votre travail, il vous faut un compte.",
     "characters_used": "Caractères utilisés",
     "locked_notice": "Une requête proposée attend votre relecture. Acceptez-la ou refusez-la pour continuer.",
     "locked_open": "Ouvrir la requête",

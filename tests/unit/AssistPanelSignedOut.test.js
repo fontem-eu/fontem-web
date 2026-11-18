@@ -1,3 +1,4 @@
+import en from '../../src/locales/en.json'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import AssistPanel from '../../src/components/AssistPanel.vue'
@@ -172,6 +173,13 @@ describe('AssistPanel limits shown to a signed-out visitor', () => {
   it('shows the notice when signed out', async () => {
     const wrapper = await open()
     expect(wrapper.find('[data-testid="assist-signed-out-notice"]').exists()).toBe(true)
+  })
+
+  it('says what a visitor gets: the data, read-only, with no memory', () => {
+    const { signed_out_notice: notice } = en.assist
+    expect(notice).toContain("look up Dargle's public data")
+    expect(notice).toContain("doesn't remember earlier messages")
+    expect(notice).not.toContain('only answer questions about Dargle')
   })
 
   it('hides the notice once there is a session', async () => {

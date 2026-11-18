@@ -388,7 +388,7 @@
     "navigate_went": "Megnyitva",
     "navigate_stayed": "Itt maradt",
     "tool_result_not_kept": "Az eredmény nincs eltárolva – csak a hívás és annak argumentumai kerülnek naplózásra.",
-    "signed_out_notice": "Nincs bejelentkezve, ezért az asszisztens csak a Dargle kapcsolatos kérdésekre tud válaszolni, és egy oldalra tudja vinni. Az adatokban való kereséshez, az íráshoz és a mentéshez fiók szükséges.",
+    "signed_out_notice": "Nincs bejelentkezve. Az asszisztens kereshet a Dargle nyilvános adataiban, és egy oldalra is elviheti, de nem emlékszik a korábbi üzenetekre, és semmit sem ment el. A munka mentéséhez fiók szükséges.",
     "characters_used": "Felhasznált karakterek",
     "locked_notice": "Egy javasolt lekérdezés várja az áttekintését. A folytatáshoz fogadja el vagy utasítsa el.",
     "locked_open": "Lekérdezés megnyitása",

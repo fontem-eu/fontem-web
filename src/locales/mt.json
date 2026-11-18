@@ -388,7 +388,7 @@
     "navigate_went": "Miftuħ",
     "navigate_stayed": "Baqa' hawn",
     "tool_result_not_kept": "Ir-riżultat ma jinżammx — jiġu rreġistrati biss is-sejħa u l-argumenti tagħha.",
-    "signed_out_notice": "M'intix illoggjat, għalhekk l-assistent jista' biss iwieġeb mistoqsijiet dwar Dargle u jeħodok f'paġna. It-tfittxija fid-data, il-kitba u l-issejvjar jeħtieġu kont.",
+    "signed_out_notice": "M'intix illoggjat. L-assistent jista' jfittex fid-data pubblika ta' Dargle u jeħdok f'paġna, iżda ma jiftakarx il-messaġġi preċedenti u ma jsalva xejn. Biex issalva x-xogħol tiegħek għandek bżonn kont.",
     "characters_used": "Karattri użati",
     "locked_notice": "Mistoqsija proposta qed tistenna r-reviżjoni tiegħek. Aċċettaha jew irrifjutaha biex tkompli.",
     "locked_open": "Iftaħ il-mistoqsija",

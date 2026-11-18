@@ -388,7 +388,7 @@
     "navigate_went": "Avatud",
     "navigate_stayed": "Jäi siia",
     "tool_result_not_kept": "Tulemust ei säilitata — salvestatakse ainult kutse ja selle argumendid.",
-    "signed_out_notice": "Te ei ole sisse loginud, seega saab assistent üksnes vastata Dargle kohta käivatele küsimustele ja viia teid lehele. Andmete otsimine, kirjutamine ja salvestamine eeldavad kontot.",
+    "signed_out_notice": "Te pole sisse logitud. Assistent saab otsida Dargle'i avalikest andmetest ja viia teid soovitud lehele, kuid ei mäleta varasemaid sõnumeid ega salvesta midagi. Töö salvestamiseks on vaja kontot.",
     "characters_used": "Kasutatud märgid",
     "locked_notice": "Pakutud päring ootab sinu ülevaatust. Jätkamiseks võta see vastu või lükka tagasi.",
     "locked_open": "Ava päring",

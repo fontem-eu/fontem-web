@@ -388,7 +388,7 @@
     "navigate_went": "Odprto",
     "navigate_stayed": "Ostalo tukaj",
     "tool_result_not_kept": "Rezultat ni shranjen — zabeležen je samo klic in njegovi argumenti.",
-    "signed_out_notice": "Niste prijavljeni, zato lahko pomočnik samo odgovarja na vprašanja o Dargle in vas popelje na stran. Iskanje po podatkih, pisanje in shranjevanje zahtevajo račun.",
+    "signed_out_notice": "Niste prijavljeni. Pomočnik lahko išče po javnih podatkih Dargle in vas odpelje na stran, vendar si ne zapomni prejšnjih sporočil in ničesar ne shrani. Za shranjevanje dela potrebujete račun.",
     "characters_used": "Uporabljeni znaki",
     "locked_notice": "Predlagana poizvedba čaka na vaš pregled. Za nadaljevanje jo sprejmite ali zavrnite.",
     "locked_open": "Odpri poizvedbo",
