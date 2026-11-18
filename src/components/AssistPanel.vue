@@ -884,9 +884,9 @@ async function send() {
     // does on every other API call. Before this, the panel's token went
     // stale independently and the server (which used to treat a bad
     // token as "no token") answered with the signed-out assistant —
-    // smallest model, navigate-only, no memory — while the panel looked
-    // like the full one. That session "investigated" nothing and could
-    // not understand "continue".
+    // navigate-only, no memory — while the panel looked like the full
+    // one. That session "investigated" nothing and could not understand
+    // "continue".
     const res = await streamRequest('/assist/chat/stream', {
         message: text,
         conversation_key: conversationKey(),
@@ -1051,7 +1051,7 @@ async function send() {
             const meta = JSON.parse(eventData)
             if (meta.anonymous) {
               signedOutNotice.value = meta.detail ||
-                'Signed-out assistant: limited model and tools, no memory.'
+                'Signed-out assistant: limited tools, no memory.'
             }
           } catch { /* skip malformed */ }
         } else if (eventType === 'navigate' && eventData) {
@@ -1168,15 +1168,19 @@ async function send() {
   }
 }
 
-/** What to say when a turn is refused. A 429 explains itself, and a spending cap
- *  has a way forward: it doesn't apply to the local model. */
+/** What to say when a turn is refused. A 429 explains itself: a spending cap
+ *  says when it lifts; the daily cap shared by all signed-out visitors says
+ *  that too, and that signing in is the other way on. The per-address limit
+ *  sends its own words as a plain string. */
 async function refusalText(res) {
   if (res.status !== 429) return `HTTP ${res.status}`
   let detail = null
   try { detail = (await res.json()).detail } catch { detail = null }
   if (detail?.reason === 'spend_cap') {
-    const date = allowanceDate(detail.reset_at, locale.value)
-    return `${t('ask.spend_cap', { date })} ${t('assist.spend_cap_local')}`
+    return t('ask.spend_cap', { date: allowanceDate(detail.reset_at, locale.value) })
+  }
+  if (detail?.reason === 'visitor_cap') {
+    return t('assist.visitor_cap', { date: allowanceDate(detail.reset_at, locale.value) })
   }
   return typeof detail === 'string' ? detail : `HTTP ${res.status}`
 }
@@ -1649,9 +1653,9 @@ defineExpose({ applyProposal, messages })
       </div>
 
       <!-- Reduced-tier notice: the server's `meta` event says this turn
-           ran as the signed-out assistant (limited model and tools, no
-           memory). Persistent, not dismissable into silence — the silent
-           version of this state cost a morning of "the bot does nothing"
+           ran as the signed-out assistant (limited tools, no memory).
+           Persistent, not dismissable into silence — the silent version
+           of this state cost a morning of "the bot does nothing"
            (2026-08-28). -->
       <div
         v-if="signedOutNotice"
@@ -1858,7 +1862,7 @@ defineExpose({ applyProposal, messages })
         <router-link to="/login">{{ $t('login.sign_in') }}</router-link>
       </p>
 
-      <p class="assist-disclosure">{{ $t('assist.conversations_are_processed_by_an_eu_bas') }} <router-link to="/privacy">{{ $t('assist.see_our_privacy_policy') }}</router-link>
+      <p class="assist-disclosure">{{ $t('assist.processing_notice') }} <router-link to="/privacy">{{ $t('assist.see_our_privacy_policy') }}</router-link>
       </p>
 
       <!-- Input -->

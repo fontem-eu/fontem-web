@@ -17,6 +17,9 @@ export const TOOLS = {
   query: `${P}query_graph`,
   calculate: `${P}calculate`,
   chart: `${P}ask_add_chart`,
+  claims: `${P}ask_record_claims`,
+  // The same tool under its name before 2026-11-17, while servers still
+  // running it roll over. Shown as the same neutral step.
   verdicts: `${P}ask_record_verdicts`,
   gap: `${P}ask_log_gap`,
 }
@@ -58,7 +61,8 @@ export function stepOf(tool, detail = '') {
     case TOOLS.query: return { key: queryKind(what || detail) }
     case TOOLS.calculate: return { key: 'calculating' }
     case TOOLS.chart: return { key: 'chart' }
-    case TOOLS.verdicts: return { key: 'verdicts' }
+    case TOOLS.claims:
+    case TOOLS.verdicts: return { key: 'claims' }
     case TOOLS.gap: return { key: 'gap' }
     default: return { key: DOCS.has(tool) ? 'docs' : 'data' }
   }

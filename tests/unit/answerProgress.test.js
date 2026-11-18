@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { createProgress, quoted, queryKind, stepOf, finishedStep, TOOLS } from '../../src/utils/answerProgress.js'
+import en from '../../src/locales/en.json'
 
 const status = (tool, detail = '') => ['status', { phase: 'tool_use', tool, detail }]
 
@@ -35,6 +36,15 @@ describe('answer progress', () => {
     const step = stepOf(TOOLS.search, `Searching entities: "${'x'.repeat(200)}"`)
     expect(step.params.what.length).toBeLessThanOrEqual(60)
     expect(step.params.what.endsWith('…')).toBe(true)
+  })
+
+  it('notes the claims under the tool\'s new name and its old one, in neutral words', () => {
+    expect(TOOLS.claims).toBe('mcp__gmr__ask_record_claims')
+    expect(stepOf('mcp__gmr__ask_record_claims')).toEqual({ key: 'claims' })
+    // Still sent by servers from before 2026-11-17 while they roll over.
+    expect(stepOf('mcp__gmr__ask_record_verdicts')).toEqual({ key: 'claims' })
+    expect(en.ask.progress.claims).toBe('Noting what the data shows for each claim')
+    expect(en.ask.progress.verdicts).toBeUndefined()
   })
 
   it('gives a finished chart its name', () => {

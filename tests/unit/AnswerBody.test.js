@@ -41,3 +41,44 @@ describe('AnswerBody', () => {
     expect(w.find('[data-testid="pipeline"]').exists()).toBe(false)
   })
 })
+
+describe('AnswerBody claims', () => {
+  const LABELS = ['Supported', 'Partly supported', 'Missing context', 'Not supported',
+    "Can't check yet", 'Not a factual claim']
+  const VERDICTS = ['supported', 'partly_supported', 'missing_context', 'not_supported',
+    'cant_check', 'not_a_claim']
+  const claims = (verdicts) => mount(AnswerBody, {
+    props: { markdown: '', charts: [], verdicts }, global: { plugins: [makeTestI18n()] },
+  })
+
+  it('shows each claim and what the data shows, under its heading', () => {
+    const w = claims([
+      { claim: 'Germany got the most.', summary: 'Germany: 1,234 contracts; France: 987.' },
+      { claim: 'Spending doubled.', summary: 'From 2.1 to 3.0 billion euros, 2019 to 2024.' },
+    ])
+    const list = w.find('[data-testid="ask-verdicts"]')
+    expect(list.exists()).toBe(true)
+    const items = w.findAll('[data-testid="ask-claim"]')
+    expect(items).toHaveLength(2)
+    expect(items[0].find('strong').text()).toBe('Germany got the most.')
+    expect(items[0].text()).toContain('Germany: 1,234 contracts; France: 987.')
+    expect(items[1].text()).toContain('From 2.1 to 3.0 billion euros')
+    expect(w.text()).toContain('What the data shows')
+  })
+
+  it.each(VERDICTS)('never shows a verdict, even when a kept claim carries %s', (verdict) => {
+    const w = claims([{ claim: 'A claim.', verdict, summary: 'What the data holds.' }])
+    expect(w.find('[data-testid="ask-claim"]').text()).toContain('A claim.')
+    expect(w.find('[data-testid="ask-claim"]').text()).toContain('What the data holds.')
+    expect(w.find(`[data-testid="ask-verdict-${verdict}"]`).exists()).toBe(false)
+    expect(w.find('.verdict-chip').exists()).toBe(false)
+    expect(w.html()).not.toContain(verdict)
+    for (const label of LABELS) expect(w.text()).not.toContain(label)
+  })
+
+  it('shows nothing for a text with no claims', () => {
+    const w = claims([])
+    expect(w.find('[data-testid="ask-verdicts"]').exists()).toBe(false)
+    expect(w.text()).not.toContain('What the data shows')
+  })
+})

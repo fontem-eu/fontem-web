@@ -52,7 +52,7 @@ async function load() {
     const data = await listProviderCredentials()
     supported.value = data.supported || []
     credentials.value = data.credentials || []
-    // Null when the deployment has no local server wired up — then the
+    // Null when the deployment offers no built-in model — then the
     // built-in row hides itself and a key really is required again.
     builtinModel.value = data.builtin?.model || ''
     // Only meaningful when the built-in is in use; a stored key overrides

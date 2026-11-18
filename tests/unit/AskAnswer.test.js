@@ -162,17 +162,22 @@ describe('AskAnswer', () => {
     expect(w.find('[data-testid="ask-body"]').exists()).toBe(false)
   })
 
-  it('a fact check shows its verdicts', async () => {
+  it('a fact check shows each claim and what the data shows, and no verdict', async () => {
     streamAsk.mockImplementation(scripted([
       ['ask_route', { route: 'fact_check', answers: true, ask_id: 'a2' }],
       ['ask_started', { ask_id: 'a2' }],
+      // The event keeps its name; a server from before 2026-11-17 still
+      // sends a verdict with each claim.
       ['ask_verdicts', { claims: [{ claim: 'X', verdict: 'not_supported', summary: 'The data says Y.' }] }],
-      ['chunk', { text: 'Not supported.' }],
+      ['chunk', { text: 'The data says Y.' }],
       ['ask_done', { ask_id: 'a2', answered: true }],
     ]))
     const w = await mountWith({ query: 'Is this correct?', autoStart: true })
-    expect(w.find('[data-testid="ask-verdict-not_supported"]').exists()).toBe(true)
-    expect(w.find('[data-testid="ask-verdicts"]').text()).toContain('The data says Y.')
+    const claims = w.find('[data-testid="ask-verdicts"]')
+    expect(claims.text()).toContain('X')
+    expect(claims.text()).toContain('The data says Y.')
+    expect(claims.text()).not.toContain('Not supported')
+    expect(w.find('[data-testid="ask-verdict-not_supported"]').exists()).toBe(false)
   })
 
   it('a lookup offers an answer instead, and asking forces the research route', async () => {

@@ -317,6 +317,7 @@ describe('answerPage', () => {
       n: 2, created_at: '2026-11-01T10:00:00Z',
       body_md: '## Evidence\n\n- **1,234** contracts\n- 2 [sources](https://x)\n\n[[chart: By year]]\n\n'
         + `| a | b |\n|---|---|\n| ${EVIL} | 2 |\n\nPlain ${EVIL} text.`,
+      // As kept before 2026-11-17: with a verdict, which is never shown.
       verdicts: [{ claim: 'Most', verdict: 'supported', summary: 'Yes.' }],
       gaps: [{ missing: 'plant progress', dataset: '' }],
     },
@@ -352,6 +353,31 @@ describe('answerPage', () => {
     const qa = p.jsonLd.find((j) => j['@type'] === 'QAPage')
     expect(qa.mainEntity.acceptedAnswer.author.name).toBe('Dargle')
     expect(p.title.length).toBeLessThanOrEqual(60)
+  })
+
+  it('shows each claim with what the data shows, and never a verdict', () => {
+    const p = answerPage(ANSWER)
+    expect(p.html).toContain('<h2>What the data shows</h2>')
+    expect(p.html).toContain('<li><strong>Most</strong> — Yes.</li>')
+    expect(p.html).not.toContain('Verdicts')
+    expect(p.html).not.toContain('Supported')
+    expect(p.html).not.toContain('supported')
+    // Not in the structured data either, which is what a search engine keeps.
+    expect(JSON.stringify(p.jsonLd)).not.toMatch(/verdict|supported/i)
+  })
+
+  it.each(['supported', 'partly_supported', 'missing_context', 'not_supported', 'cant_check', 'not_a_claim'])(
+    'a kept claim marked %s shows no label', (verdict) => {
+      const p = answerPage({ ...ANSWER, current: { ...ANSWER.current,
+        verdicts: [{ claim: 'A claim', verdict, summary: 'The data.' }] } })
+      expect(p.html).toContain('<li><strong>A claim</strong> — The data.</li>')
+      expect(p.html).not.toContain(verdict)
+      expect(p.html).not.toMatch(/Supported|Missing context|Can't check|Can&#39;t check|Not a factual claim/)
+    })
+
+  it('a claim without a summary shows the claim alone', () => {
+    const p = answerPage({ ...ANSWER, current: { ...ANSWER.current, verdicts: [{ claim: 'Alone' }] } })
+    expect(p.html).toContain('<li><strong>Alone</strong></li>')
   })
 
   it('an answer not listed is not indexed and carries no QAPage', () => {

@@ -855,8 +855,7 @@ export function unwatch(watchId) {
  * assistant panel used a bare fetch() before this, so an expired access
  * token never hit the refresh path — and until the server started
  * 401-ing bad tokens it was silently answered by the signed-out
- * assistant (smallest model, navigate-only, no memory) with nothing in
- * the UI saying so.
+ * assistant (navigate-only, no memory) with nothing in the UI saying so.
  */
 export async function streamRequest(path, body, { refreshed = false, signal } = {}) {
   await whenSessionReady()

@@ -36,7 +36,7 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
     <h2>{{ $t('privacy.ai_assistant') }}</h2>
     <p>{{ $t('privacy.when_you_use_the_ai_assistant') }}</p>
     <ul>
-      <li>{{ $t('privacy.conversation_processing_is_performed_by_') }}</li>
+      <li>{{ $t('privacy.ai_provider') }}</li>
       <li>{{ $t('privacy.you_can_delete_your_entire_conversation') }}</li>
       <li>{{ $t('privacy.conversations_are_automatically_deleted_') }}</li>
       <li>{{ $t('privacy.ask_keeps') }}</li>
