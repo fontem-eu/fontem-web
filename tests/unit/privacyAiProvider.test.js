@@ -21,7 +21,8 @@ describe('where the assistant sends what you write', () => {
   it.each(locales.map((l) => [l.lang, l.messages]))('%s names the provider, in both places', (_lang, m) => {
     expect(m.privacy.ai_provider).toContain('Nebius Token Factory')
     expect(m.privacy.ai_provider).toContain('Nebius B.V')
-    expect(m.assist.processing_notice).toContain('Nebius')
+    // Not the literal name: Finnish inflects it ("Nebiukselle").
+    expect(m.assist.processing_notice).toMatch(/Nebi/)
   })
 
   it('says in English that the region is not ours to choose, and what is kept', () => {
