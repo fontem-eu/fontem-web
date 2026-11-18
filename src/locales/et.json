@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Selle poliitika muudatused",
     "we_may_update_this_policy": "Võime seda poliitikat aeg-ajalt ajakohastada. Seda tehes uuendame selle lehe ülaosas olevat kuupäeva \"viimati uuendatud\". Dargle jätkuv kasutamine pärast muudatusi tähendab ajakohastatud poliitikaga nõustumist.",
     "ai_review": "Dargle'i administraatorid saavad lugeda kõike, mis assistendile esitatakse, ja kõike, mida see vastab: vestlussõnumeid, küsimusi ja vastuseid, kontoga või ilma, sealhulgas privaatseid vastuseid. Dargle vastutab selle eest, mida tema assistent ütleb, ning selle ülevaatamise kaudu kontrollime, et assistendi vastused on õiged ja et seda ei kuritarvitata. Õiguslik alus: õigustatud huvi teostada assistendi üle järelevalvet ja ennetada kuritarvitamist (IKÜM artikli 6 lõike 1 punkt f).",
-    "ai_record": "Selle ülevaatamise jaoks säilitame iga suhtluse kohta kirje: küsimuse, vastuse, assistendi kasutatud tööriistad, kulu ja küsinud konto, kui see on olemas. Kirjet säilitatakse 12 kuud, ka pärast seda, kui olete vestluse, vastuse või oma konto kustutanud (seos teie kontoga eemaldatakse siis), ning seejärel see kustutatakse. Sisselogitult enne 17. novembrit 2026 esitatud küsimusi see ei sisalda."
+    "ai_record": "Selle ülevaatamise jaoks säilitame iga suhtluse kohta kirje: küsimuse, vastuse, assistendi kasutatud tööriistad, kulu ja küsinud konto, kui see on olemas. Kirjet säilitatakse 12 kuud, ka pärast seda, kui olete vestluse, vastuse või oma konto kustutanud (seos teie kontoga eemaldatakse siis), ning seejärel see kustutatakse. Sisselogitult enne 17. novembrit 2026 esitatud küsimusi see ei sisalda.",
+    "account_deletion_ai_record": "Ainus erand on 4. jaotises kirjeldatud kirje suhtlusest assistendiga: seda säilitatakse 12 kuud ilma seoseta teie kontoga."
   },
   "procurement_theme": {
     "public_procurement": "Riigihanked",

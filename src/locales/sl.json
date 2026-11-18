@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Spremembe te politike",
     "we_may_update_this_policy": "To politiko lahko občasno posodobimo. Ko to storimo, bomo posodobili datum \"zadnje posodobitve\" na vrhu te strani. Nadaljnja uporaba platforme Dargle po spremembah pomeni sprejemanje posodobljene politike.",
     "ai_review": "Skrbniki Dargle lahko berejo vse, kar je posredovano pomočniku, in vse, kar ta odgovori: sporočila v klepetu, vprašanja in odgovore, z računom ali brez njega, vključno z zasebnimi odgovori. Dargle je odgovoren za to, kar govori njegov pomočnik, in s tem pregledom preverjamo, da so njegovi odgovori pravilni in da se ga ne zlorablja. Pravna podlaga: zakoniti interes za nadzor nad pomočnikom in preprečevanje zlorab (člen 6(1)(f) GDPR).",
-    "ai_record": "Za ta pregled hranimo zapis vsake izmenjave: vprašanje, odgovor, orodja, ki jih je uporabil pomočnik, stroške in račun, iz katerega je bilo vprašanje postavljeno, če obstaja. Zapis se hrani 12 mesecev, tudi potem, ko izbrišete pogovor, odgovor ali svoj račun (povezava z vašim računom se takrat odstrani), nato pa se izbriše. Vprašanja, postavljena s prijavo pred 17. novembrom 2026, v njem niso zajeta."
+    "ai_record": "Za ta pregled hranimo zapis vsake izmenjave: vprašanje, odgovor, orodja, ki jih je uporabil pomočnik, stroške in račun, iz katerega je bilo vprašanje postavljeno, če obstaja. Zapis se hrani 12 mesecev, tudi potem, ko izbrišete pogovor, odgovor ali svoj račun (povezava z vašim računom se takrat odstrani), nato pa se izbriše. Vprašanja, postavljena s prijavo pred 17. novembrom 2026, v njem niso zajeta.",
+    "account_deletion_ai_record": "Edina izjema je zapis izmenjav s pomočnikom, opisan v razdelku 4: hrani se 12 mesecev, brez povezave z vašim računom."
   },
   "procurement_theme": {
     "public_procurement": "Javna naročila",

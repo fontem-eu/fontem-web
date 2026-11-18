@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Changes to this policy",
     "we_may_update_this_policy": "We may update this policy from time to time. When we do, we will revise the \"last updated\" date at the top of this page. Continued use of Dargle after changes constitutes acceptance of the updated policy.",
     "ai_review": "Dargle's administrators can read everything put to the assistant and everything it answers: chat messages, questions and answers, with or without an account, private answers included. Dargle is responsible for what its assistant says, and reviewing it is how we check that its answers are correct and that it is not misused. Legal basis: legitimate interest in supervising the assistant and preventing abuse (Art. 6(1)(f) GDPR).",
-    "ai_record": "For this review we keep a record of each exchange: the question, the answer, the tools the assistant used, what it cost and the account that asked, if any. The record is kept for 12 months, also after you delete the conversation, the answer or your account (the link to your account is then removed), and is deleted after that. Questions asked while signed in before 17 November 2026 are not in it."
+    "ai_record": "For this review we keep a record of each exchange: the question, the answer, the tools the assistant used, what it cost and the account that asked, if any. The record is kept for 12 months, also after you delete the conversation, the answer or your account (the link to your account is then removed), and is deleted after that. Questions asked while signed in before 17 November 2026 are not in it.",
+    "account_deletion_ai_record": "The only exception is the record of exchanges with the assistant described in section 4: it is kept for 12 months, without the link to your account."
   },
   "procurement_theme": {
     "public_procurement": "Public Procurement",

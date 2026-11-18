@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Bidliet f'din il-politika",
     "we_may_update_this_policy": "Nistgħu naġġornaw din il-politika minn żmien għal żmien. Meta nagħmlu dan, nirrevedu d-data tal-\"aħħar aġġornament\" fil-quċċata ta' din il-paġna. L-użu kontinwu ta' Dargle wara l-bidliet jikkostitwixxi aċċettazzjoni tal-politika aġġornata.",
     "ai_review": "L-amministraturi ta' Dargle jistgħu jaqraw dak kollu li jitressaq quddiem l-assistent u dak kollu li jwieġeb: messaġġi taċ-chat, domandi u tweġibiet, b'kont jew mingħajru, inklużi t-tweġibiet privati. Dargle huwa responsabbli għal dak li jgħid l-assistent tiegħu, u permezz ta' dan ir-rieżami niċċekkjaw li t-tweġibiet tiegħu huma korretti u li ma jkunx qed jintuża ħażin. Bażi legali: interess leġittimu li nissorveljaw l-assistent u nipprevjenu l-abbuż (Art. 6(1)(f) GDPR).",
-    "ai_record": "Għal dan ir-rieżami nżommu rekord ta' kull skambju: id-domanda, it-tweġiba, l-għodod li uża l-assistent, kemm swiet u l-kont li staqsa, jekk hemm. Ir-rekord jinżamm għal 12-il xahar, anki wara li tħassar il-konversazzjoni, it-tweġiba jew il-kont tiegħek (ir-rabta mal-kont tiegħek imbagħad titneħħa), u wara jitħassar. Id-domandi li saru minn utenti fil-kont qabel is-17 ta' Novembru 2026 mhumiex inklużi fih."
+    "ai_record": "Għal dan ir-rieżami nżommu rekord ta' kull skambju: id-domanda, it-tweġiba, l-għodod li uża l-assistent, kemm swiet u l-kont li staqsa, jekk hemm. Ir-rekord jinżamm għal 12-il xahar, anki wara li tħassar il-konversazzjoni, it-tweġiba jew il-kont tiegħek (ir-rabta mal-kont tiegħek imbagħad titneħħa), u wara jitħassar. Id-domandi li saru minn utenti fil-kont qabel is-17 ta' Novembru 2026 mhumiex inklużi fih.",
+    "account_deletion_ai_record": "L-unika eċċezzjoni hija r-rekord tal-iskambji mal-assistent deskritt fit-taqsima 4: jinżamm għal 12-il xahar, mingħajr ir-rabta mal-kont tiegħek."
   },
   "procurement_theme": {
     "public_procurement": "Akkwist Pubbliku",

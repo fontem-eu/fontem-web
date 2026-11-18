@@ -1953,7 +1953,8 @@
     "changes_to_this_policy": "7. Izmaiņas šajā politikā",
     "we_may_update_this_policy": "Mēs laiku pa laikam varam atjaunināt šo politiku. Kad to darīsim, mēs pārskatīsim \"pēdējo reizi atjaunināts\" datumu šīs lapas augšpusē. Dargle turpmāka lietošana pēc izmaiņām nozīmē atjauninātās politikas pieņemšanu.",
     "ai_review": "Dargle administratori var lasīt visu, kas tiek iesniegts asistentam, un visu, ko tas atbild: sarunu ziņas, jautājumus un atbildes, ar kontu vai bez tā, ieskaitot privātās atbildes. Dargle ir atbildīgs par to, ko saka tā asistents, un ar šo pārskatīšanu mēs pārbaudām, vai tā atbildes ir pareizas un vai tas netiek izmantots ļaunprātīgi. Juridiskais pamats: leģitīmas intereses uzraudzīt asistentu un novērst ļaunprātīgu izmantošanu (VDAR 6. panta 1. punkta f) apakšpunkts).",
-    "ai_record": "Šai pārskatīšanai mēs glabājam katras apmaiņas ierakstu: jautājumu, atbildi, asistenta izmantotos rīkus, izmaksas un kontu, no kura jautāja, ja tāds ir. Ieraksts tiek glabāts 12 mēnešus, arī pēc tam, kad esat dzēsis sarunu, atbildi vai savu kontu (saikne ar jūsu kontu tad tiek noņemta), un pēc tam tiek dzēsts. Tajā nav iekļauti jautājumi, ko pieteikušies lietotāji uzdevuši pirms 2026. gada 17. novembra."
+    "ai_record": "Šai pārskatīšanai mēs glabājam katras apmaiņas ierakstu: jautājumu, atbildi, asistenta izmantotos rīkus, izmaksas un kontu, no kura jautāja, ja tāds ir. Ieraksts tiek glabāts 12 mēnešus, arī pēc tam, kad esat dzēsis sarunu, atbildi vai savu kontu (saikne ar jūsu kontu tad tiek noņemta), un pēc tam tiek dzēsts. Tajā nav iekļauti jautājumi, ko pieteikušies lietotāji uzdevuši pirms 2026. gada 17. novembra.",
+    "account_deletion_ai_record": "Vienīgais izņēmums ir 4. sadaļā aprakstītais apmaiņas ar asistentu ieraksts: tas tiek glabāts 12 mēnešus bez saiknes ar jūsu kontu."
   },
   "procurement_theme": {
     "public_procurement": "Publiskais iepirkums",
