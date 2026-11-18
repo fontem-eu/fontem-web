@@ -370,7 +370,7 @@
     "apply": "Lietot",
     "ask_about_the_data": "Jautā par datiem...",
     "clear_chat": "Notīrīt sarunu",
-    "conversations_are_processed_by_an_eu_bas": "Sarunas apstrādā ES bāzēts MI pakalpojumu sniedzējs, un Dargle administratori var tās lasīt.",
+    "processing_notice": "Sarunas tiek nosūtītas Nebius atbildes saņemšanai, un tās var apstrādāt ārpus ES. Dargle administratori var tās lasīt.",
     "embed": "Iegult",
     "insert_into_story": "Ievietot stāstā",
     "see_our_privacy_policy": "Skatīt mūsu privātuma politiku.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Piekļuve",
     "all_data_in_the_dargle_knowledge_graph_r": "Visi dati Dargle zināšanu grafā attiecas uz",
-    "conversation_processing_is_performed_by_": "Sarunu apstrādi veic ES bāzēti MI pakalpojumu sniedzēji.",
+    "ai_provider": "Jūsu ziņojumi un jautājumi kopā ar to, kas asistentam nepieciešams atbildei (piemēram, lapu, kurā atrodaties, un iepriekšējiem ziņojumiem), tiek nosūtīti uz Nebius Token Factory, kas ir uzņēmuma Nebius B.V. (Nīderlande) pakalpojums un darbina MI modeli. Modeļa izstrādātājs tos nesaņem. Nebius izlemj, kur apstrādāt katru pieprasījumu, un mēs nevaram izvēlēties reģionu, tāpēc to var apstrādāt ārpus ES, piemēram, Amerikas Savienotajās Valstīs, Apvienotajā Karalistē, Kanādā, Islandē vai Izraēlā, ievērojot Nebius datu apstrādes līguma garantijas, tostarp ES līguma standartklauzulas. Nebius norāda, ka šo saturu neizmanto MI modeļu apmācībai; tas var to glabāt Somijā, lai paātrinātu savu pakalpojumu. Ja pievienojat savu pakalpojumu sniedzēja atslēgu, jūsu ziņojumi tiek sūtīti šim sniedzējam.",
     "conversations_are_automatically_deleted_": "Sarunas tiek automātiski dzēstas pēc 90 dienām.",
     "ask_keeps": "Kad uzdodat Dargle jautājumu, mēs saglabājam jūsu jautājumu, atlasīto tekstu, lapu, no kuras tas nāk, un atbildi, lai jūs varētu pie tiem atgriezties. Atbilde paliek privāta, līdz jūs to publicējat: neviens cits lietotājs to neredz. Jūs varat to jebkurā laikā dzēst. Jautājumi tiek apstrādāti tāpat kā sarunas.",
     "ask_visitors": "Bez konta jūsu atbildes ir saistītas ar nejaušu atslēgu, kas glabājas jūsu pārlūkprogrammā, un mēs saglabājam tikai tās jaucējvērtību. Piesakoties tās tiek pārvietotas uz jūsu kontu.",

@@ -370,7 +370,7 @@
     "apply": "Použiť",
     "ask_about_the_data": "Opýtaj sa na údaje...",
     "clear_chat": "Vymazať rozhovor",
-    "conversations_are_processed_by_an_eu_bas": "Rozhovory spracováva poskytovateľ AI so sídlom v EÚ a správcovia Dargle si ich môžu prečítať.",
+    "processing_notice": "Rozhovory sa na zodpovedanie odosielajú službe Nebius a môžu sa spracúvať mimo EÚ. Správcovia Dargle si ich môžu prečítať.",
     "embed": "Vložiť",
     "insert_into_story": "Vložiť do príbehu",
     "see_our_privacy_policy": "Pozri naše zásady ochrany súkromia.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Prístup",
     "all_data_in_the_dargle_knowledge_graph_r": "Všetky údaje v znalostnom grafe Dargle sa týkajú",
-    "conversation_processing_is_performed_by_": "Spracovanie rozhovorov vykonávajú poskytovatelia AI so sídlom v EÚ.",
+    "ai_provider": "Vaše správy a otázky sa spolu s tým, čo asistent potrebuje na odpoveď (napríklad stránka, na ktorej sa nachádzate, a predchádzajúce správy), odosielajú do Nebius Token Factory, služby spoločnosti Nebius B.V. (Holandsko), ktorá prevádzkuje model AI. Vývojár modelu ich nedostáva. O mieste spracovania každej požiadavky rozhoduje Nebius a my región zvoliť nemôžeme, takže môže byť spracovaná mimo EÚ, napríklad v Spojených štátoch, Spojenom kráľovstve, Kanade, na Islande alebo v Izraeli, so zárukami podľa zmluvy o spracúvaní údajov spoločnosti Nebius vrátane štandardných zmluvných doložiek EÚ. Nebius uvádza, že tento obsah nepoužíva na trénovanie modelov AI; môže ho uchovávať vo Fínsku, aby zrýchlil svoju službu. Ak pripojíte vlastný kľúč poskytovateľa, vaše správy sa namiesto toho odosielajú tomuto poskytovateľovi.",
     "conversations_are_automatically_deleted_": "Rozhovory sa automaticky vymažú po 90 dňoch.",
     "ask_keeps": "Keď sa Dargle na niečo opýtate, uchovávame vašu otázku, vybraný text, stránku, z ktorej pochádza, a odpoveď, aby ste sa k nim mohli vrátiť. Odpoveď zostáva súkromná, kým ju nezverejníte: žiadny iný používateľ ju nevidí. Kedykoľvek ju môžete odstrániť. Otázky sa spracúvajú rovnako ako konverzácie.",
     "ask_visitors": "Bez účtu sú vaše odpovede viazané na náhodný kľúč uložený vo vašom prehliadači a my uchovávame iba jeho hash. Po prihlásení sa presunú do vášho účtu.",

@@ -370,7 +370,7 @@
     "apply": "Applika",
     "ask_about_the_data": "Staqsi dwar id-data...",
     "clear_chat": "Naddaf il-chat",
-    "conversations_are_processed_by_an_eu_bas": "Il-konversazzjonijiet huma proċessati minn fornitur IA bbażat fl-UE, u l-amministraturi ta' Dargle jistgħu jaqrawhom.",
+    "processing_notice": "Il-konversazzjonijiet jintbagħtu lil Nebius biex tingħata tweġiba u jistgħu jiġu pproċessati barra mill-UE. L-amministraturi ta' Dargle jistgħu jaqrawhom.",
     "embed": "Daħħal",
     "insert_into_story": "Daħħal fl-istorja",
     "see_our_privacy_policy": "Ara l-politika tal-privatezza tagħna.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Aċċess",
     "all_data_in_the_dargle_knowledge_graph_r": "Id-data kollha fil-graf tal-għarfien Dargle tirreferi għal",
-    "conversation_processing_is_performed_by_": "L-ipproċessar tal-konversazzjonijiet isir minn fornituri IA bbażati fl-UE.",
+    "ai_provider": "Il-messaġġi u d-domandi tiegħek, flimkien ma' dak li għandu bżonn l-assistent biex iwieġeb (bħall-paġna li qiegħed fuqha u messaġġi preċedenti), jintbagħtu lil Nebius Token Factory, servizz ta' Nebius B.V. (in-Netherlands) li jħaddem il-mudell tal-IA. L-iżviluppatur tal-mudell ma jirċevihomx. Nebius tiddeċiedi fejn tiġi pproċessata kull talba u aħna ma nistgħux nagħżlu r-reġjun, għalhekk tista' tiġi pproċessata barra mill-UE, pereżempju fl-Istati Uniti, fir-Renju Unit, fil-Kanada, fl-Iżlanda jew fl-Iżrael, bis-salvagwardji tal-ftehim dwar l-ipproċessar tad-data ta' Nebius, inklużi l-klawsoli kuntrattwali standard tal-UE. Nebius tiddikjara li ma tużax dan il-kontenut biex tħarreġ mudelli tal-IA; tista' żżommu, maħżun fil-Finlandja, biex tħaffef is-servizz tagħha. Jekk tqabbad iċ-ċavetta tiegħek ta' fornitur, il-messaġġi tiegħek jintbagħtu lil dak il-fornitur minflok.",
     "conversations_are_automatically_deleted_": "Il-konversazzjonijiet jiġu mħassra awtomatikament wara 90 jum.",
     "ask_keeps": "Meta tistaqsi domanda lil Dargle, inżommu d-domanda tiegħek, kull test li għażilt, il-paġna li ġie minnha u t-tweġiba, sabiex tkun tista' terġa' lura għalihom. Tweġiba tibqa' privata sakemm tippubblikaha: l-ebda utent ieħor ma jista' jaraha. Tista' tħassarha f'kull ħin. Id-domandi jiġu pproċessati bl-istess mod bħall-konversazzjonijiet.",
     "ask_visitors": "Mingħajr kont, it-tweġibiet tiegħek huma marbuta ma' ċavetta każwali maħżuna fil-browser tiegħek, u aħna nżommu biss hash taċ-ċavetta. Meta tidħol fil-kont, jgħaddu għall-kont tiegħek.",

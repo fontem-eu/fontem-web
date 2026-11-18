@@ -370,7 +370,7 @@
     "apply": "Rakenda",
     "ask_about_the_data": "Küsi andmete kohta...",
     "clear_chat": "Kustuta vestlus",
-    "conversations_are_processed_by_an_eu_bas": "Vestlusi töötleb ELis asuv AI-teenusepakkuja ja Dargle'i administraatorid saavad neid lugeda.",
+    "processing_notice": "Vestlused saadetakse vastamiseks Nebiusele ja neid võidakse töödelda väljaspool ELi. Dargle'i administraatorid saavad neid lugeda.",
     "embed": "Manusta",
     "insert_into_story": "Lisa loosse",
     "see_our_privacy_policy": "Vaata meie privaatsuspoliitikat.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Juurdepääs",
     "all_data_in_the_dargle_knowledge_graph_r": "Kõik andmed Dargle teadmusgraafis puudutavad",
-    "conversation_processing_is_performed_by_": "Vestluste töötlemist teevad ELis asuvad AI-teenusepakkujad.",
+    "ai_provider": "Teie sõnumid ja küsimused saadetakse koos sellega, mida assistent vastamiseks vajab (näiteks leht, millel olete, ja varasemad sõnumid), teenusesse Nebius Token Factory, mida pakub Nebius B.V. (Madalmaad) ja mis käitab tehisintellekti mudelit. Mudeli arendaja neid ei saa. Nebius otsustab, kus iga päringut töödeldakse, ja meie ei saa piirkonda valida, seega võidakse seda töödelda väljaspool ELi, näiteks Ameerika Ühendriikides, Ühendkuningriigis, Kanadas, Islandil või Iisraelis, Nebiuse andmetöötluslepingu kaitsemeetmete alusel, sealhulgas ELi lepingu tüüptingimuste kohaselt. Nebius teatab, et ei kasuta seda sisu tehisintellekti mudelite treenimiseks; ta võib seda teenuse kiirendamiseks Soomes säilitada. Kui ühendate oma teenusepakkuja võtme, saadetakse teie sõnumid selle asemel sellele teenusepakkujale.",
     "conversations_are_automatically_deleted_": "Vestlused kustutatakse automaatselt 90 päeva pärast.",
     "ask_keeps": "Kui esitate Dargle'ile küsimuse, säilitame teie küsimuse, valitud teksti, lehe, kust see pärineb, ja vastuse, et saaksite nende juurde tagasi tulla. Vastus jääb privaatseks, kuni selle avaldate: ükski teine kasutaja ei näe seda. Võite selle igal ajal kustutada. Küsimusi töödeldakse samamoodi nagu vestlusi.",
     "ask_visitors": "Ilma kontota on teie vastused seotud teie brauseris salvestatud juhusliku võtmega, millest säilitame ainult räsi. Sisselogimisel liiguvad need teie kontole.",

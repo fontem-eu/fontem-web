@@ -370,7 +370,7 @@
     "apply": "Zastosuj",
     "ask_about_the_data": "Zapytaj o dane...",
     "clear_chat": "Wyczyść czat",
-    "conversations_are_processed_by_an_eu_bas": "Rozmowy są przetwarzane przez dostawcę SI mającego siedzibę w UE, a administratorzy Dargle mogą je czytać.",
+    "processing_notice": "Rozmowy są wysyłane do Nebius w celu uzyskania odpowiedzi i mogą być przetwarzane poza UE. Administratorzy Dargle mogą je czytać.",
     "embed": "Osadź",
     "insert_into_story": "Wstaw do historii",
     "see_our_privacy_policy": "Zobacz naszą politykę prywatności.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Dostęp",
     "all_data_in_the_dargle_knowledge_graph_r": "Wszystkie dane w grafie wiedzy Dargle dotyczą",
-    "conversation_processing_is_performed_by_": "Przetwarzanie rozmów odbywa się przez dostawców SI mających siedzibę w UE.",
+    "ai_provider": "Twoje wiadomości i pytania, wraz z tym, czego asystent potrzebuje do odpowiedzi (na przykład stroną, na której jesteś, i wcześniejszymi wiadomościami), są wysyłane do Nebius Token Factory, usługi Nebius B.V. (Holandia), która uruchamia model SI. Twórca modelu ich nie otrzymuje. Nebius decyduje, gdzie przetwarzane jest każde żądanie, a my nie możemy wybrać regionu, więc może ono być przetwarzane poza UE, na przykład w Stanach Zjednoczonych, Wielkiej Brytanii, Kanadzie, Islandii lub Izraelu, z zabezpieczeniami wynikającymi z umowy powierzenia przetwarzania danych Nebius, w tym ze standardowymi klauzulami umownymi UE. Nebius oświadcza, że nie wykorzystuje tych treści do trenowania modeli SI; może je przechowywać w Finlandii, aby przyspieszyć swoją usługę. Jeśli podłączysz własny klucz dostawcy, Twoje wiadomości trafią zamiast tego do tego dostawcy.",
     "conversations_are_automatically_deleted_": "Rozmowy są automatycznie usuwane po 90 dniach.",
     "ask_keeps": "Gdy zadajesz pytanie Dargle, przechowujemy Twoje pytanie, zaznaczony tekst, stronę, z której pochodzi, oraz odpowiedź, aby można było do nich wrócić. Odpowiedź pozostaje prywatna, dopóki jej nie opublikujesz: żaden inny użytkownik jej nie widzi. Możesz ją w każdej chwili usunąć. Pytania są przetwarzane tak samo jak rozmowy.",
     "ask_visitors": "Bez konta Twoje odpowiedzi są powiązane z losowym kluczem przechowywanym w Twojej przeglądarce, a my przechowujemy tylko jego skrót (hash). Po zalogowaniu przechodzą na Twoje konto.",

@@ -370,7 +370,7 @@
     "apply": "Käytä",
     "ask_about_the_data": "Kysy datasta...",
     "clear_chat": "Tyhjennä keskustelu",
-    "conversations_are_processed_by_an_eu_bas": "Keskusteluja käsittelee EU:ssa toimiva tekoälypalveluntarjoaja, ja Darglen ylläpitäjät voivat lukea niitä.",
+    "processing_notice": "Keskustelut lähetetään vastattaviksi Nebiukselle, ja niitä voidaan käsitellä EU:n ulkopuolella. Darglen ylläpitäjät voivat lukea niitä.",
     "embed": "Upota",
     "insert_into_story": "Lisää tarinaan",
     "see_our_privacy_policy": "Katso tietosuojakäytäntömme.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Pääsy",
     "all_data_in_the_dargle_knowledge_graph_r": "Kaikki Dargle tietämysgraafin tiedot koskevat",
-    "conversation_processing_is_performed_by_": "Keskustelujen käsittelyn tekevät EU:ssa toimivat tekoälypalveluntarjoajat.",
+    "ai_provider": "Viestisi ja kysymyksesi lähetetään yhdessä sen kanssa, mitä avustaja tarvitsee vastatakseen (kuten sivu, jolla olet, ja aiemmat viestit), Nebius Token Factoryyn, joka on Nebius B.V:n (Alankomaat) palvelu ja ajaa tekoälymallia. Mallin kehittäjä ei saa niitä. Nebius päättää, missä kukin pyyntö käsitellään, emmekä voi valita aluetta, joten sitä voidaan käsitellä EU:n ulkopuolella, esimerkiksi Yhdysvalloissa, Yhdistyneessä kuningaskunnassa, Kanadassa, Islannissa tai Israelissa, Nebiuksen tietojenkäsittelysopimuksen suojatoimin, EU:n vakiosopimuslausekkeet mukaan lukien. Nebius ilmoittaa, ettei se käytä tätä sisältöä tekoälymallien kouluttamiseen; se voi säilyttää sitä Suomessa nopeuttaakseen palveluaan. Jos yhdistät oman palveluntarjoajasi avaimen, viestisi lähetetään sen sijaan kyseiselle palveluntarjoajalle.",
     "conversations_are_automatically_deleted_": "Keskustelut poistetaan automaattisesti 90 päivän kuluttua.",
     "ask_keeps": "Kun esität Darglelle kysymyksen, säilytämme kysymyksesi, valitsemasi tekstin, sivun, jolta se on peräisin, ja vastauksen, jotta voit palata niihin. Vastaus pysyy yksityisenä, kunnes julkaiset sen: kukaan muu käyttäjä ei näe sitä. Voit poistaa sen milloin tahansa. Kysymyksiä käsitellään samalla tavalla kuin keskusteluja.",
     "ask_visitors": "Ilman tiliä vastauksesi on liitetty selaimeesi tallennettuun satunnaiseen avaimeen, josta säilytämme vain tiivisteen. Kun kirjaudut sisään, ne siirtyvät tilillesi.",

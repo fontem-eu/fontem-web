@@ -370,7 +370,7 @@
     "apply": "Toepassen",
     "ask_about_the_data": "Stel een vraag over de gegevens...",
     "clear_chat": "Chat wissen",
-    "conversations_are_processed_by_an_eu_bas": "Gesprekken worden verwerkt door een in de EU gevestigde AI-aanbieder, en de beheerders van Dargle kunnen ze lezen.",
+    "processing_notice": "Gesprekken worden voor een antwoord naar Nebius gestuurd en kunnen buiten de EU worden verwerkt. De beheerders van Dargle kunnen ze lezen.",
     "embed": "Insluiten",
     "insert_into_story": "Invoegen in verhaal",
     "see_our_privacy_policy": "Zie ons privacybeleid.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Toegang",
     "all_data_in_the_dargle_knowledge_graph_r": "Alle gegevens in de Dargle-kennisgraf hebben betrekking op",
-    "conversation_processing_is_performed_by_": "Gespreksverwerking wordt uitgevoerd door in de EU gevestigde AI-aanbieders.",
+    "ai_provider": "Uw berichten en vragen worden, samen met wat de assistent nodig heeft om te antwoorden (zoals de pagina waarop u zich bevindt en eerdere berichten), verzonden naar Nebius Token Factory, een dienst van Nebius B.V. (Nederland) die het AI-model uitvoert. De ontwikkelaar van het model ontvangt ze niet. Nebius bepaalt waar elk verzoek wordt verwerkt en wij kunnen de regio niet kiezen, dus het kan buiten de EU worden verwerkt, bijvoorbeeld in de Verenigde Staten, het Verenigd Koninkrijk, Canada, IJsland of Israël, met de waarborgen van de verwerkersovereenkomst van Nebius, waaronder de modelcontractbepalingen van de EU. Nebius verklaart deze inhoud niet te gebruiken om AI-modellen te trainen; het kan deze, opgeslagen in Finland, bewaren om zijn dienst te versnellen. Als u uw eigen aanbiederssleutel koppelt, gaan uw berichten in plaats daarvan naar die aanbieder.",
     "conversations_are_automatically_deleted_": "Gesprekken worden na 90 dagen automatisch verwijderd.",
     "ask_keeps": "Als je Dargle een vraag stelt, bewaren we je vraag, de tekst die je hebt geselecteerd, de pagina waar die vandaan komt en het antwoord, zodat je erop terug kunt komen. Een antwoord blijft privé totdat je het publiceert: geen andere gebruiker kan het zien. Je kunt het op elk moment verwijderen. Vragen worden op dezelfde manier verwerkt als gesprekken.",
     "ask_visitors": "Zonder account zijn je antwoorden gekoppeld aan een willekeurige sleutel die in je browser wordt opgeslagen, waarvan wij alleen een hash bewaren. Wanneer je inlogt, gaan ze over naar je account.",

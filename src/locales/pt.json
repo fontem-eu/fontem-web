@@ -370,7 +370,7 @@
     "apply": "Aplicar",
     "ask_about_the_data": "Pergunte sobre os dados...",
     "clear_chat": "Limpar conversa",
-    "conversations_are_processed_by_an_eu_bas": "As conversas são processadas por um fornecedor de IA sediado na UE, e os administradores do Dargle podem lê-las.",
+    "processing_notice": "As conversas são enviadas à Nebius para obter resposta e podem ser processadas fora da UE. Os administradores do Dargle podem lê-las.",
     "embed": "Incorporar",
     "insert_into_story": "Inserir na história",
     "see_our_privacy_policy": "Consulte a nossa política de privacidade.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Acesso",
     "all_data_in_the_dargle_knowledge_graph_r": "Todos os dados no grafo de conhecimento Dargle dizem respeito a",
-    "conversation_processing_is_performed_by_": "O processamento de conversas é efetuado por fornecedores de IA sediados na UE.",
+    "ai_provider": "As suas mensagens e perguntas, juntamente com o que o assistente precisa para responder (como a página em que se encontra e mensagens anteriores), são enviadas para o Nebius Token Factory, um serviço da Nebius B.V. (Países Baixos) que executa o modelo de IA. O criador do modelo não as recebe. A Nebius decide onde cada pedido é processado e nós não podemos escolher a região, pelo que pode ser processado fora da UE, por exemplo nos Estados Unidos, no Reino Unido, no Canadá, na Islândia ou em Israel, com as garantias do acordo de tratamento de dados da Nebius, incluindo as cláusulas contratuais-tipo da UE. A Nebius declara que não utiliza este conteúdo para treinar modelos de IA; pode conservá-lo, armazenado na Finlândia, para acelerar o seu serviço. Se associar a sua própria chave de fornecedor, as suas mensagens são enviadas para esse fornecedor.",
     "conversations_are_automatically_deleted_": "As conversas são automaticamente eliminadas após 90 dias.",
     "ask_keeps": "Quando faz uma pergunta ao Dargle, guardamos a sua pergunta, o texto que selecionou, a página de onde veio e a resposta, para que possa voltar a eles. Uma resposta permanece privada até a publicar: nenhum outro utilizador a pode ver. Pode eliminá-la a qualquer momento. As perguntas são tratadas da mesma forma que as conversas.",
     "ask_visitors": "Sem conta, as suas respostas ficam ligadas a uma chave aleatória guardada no seu navegador, da qual conservamos apenas um hash. Ao iniciar sessão, passam para a sua conta.",

@@ -370,7 +370,7 @@
     "apply": "Apply",
     "ask_about_the_data": "Ask about the data...",
     "clear_chat": "Clear chat",
-    "conversations_are_processed_by_an_eu_bas": "Conversations are processed by an EU-based AI provider, and Dargle's administrators can read them.",
+    "processing_notice": "Conversations are sent to Nebius to be answered and may be processed outside the EU. Dargle's administrators can read them.",
     "embed": "Embed",
     "insert_into_story": "Insert into story",
     "see_our_privacy_policy": "See our privacy policy.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Access",
     "all_data_in_the_dargle_knowledge_graph_r": "All data in the Dargle knowledge graph relates to",
-    "conversation_processing_is_performed_by_": "Conversation processing is performed by EU-based AI providers.",
+    "ai_provider": "Your messages and questions, with what the assistant needs to answer them (such as the page you are on and earlier messages), are sent to Nebius Token Factory, a service of Nebius B.V. (Netherlands) that runs the AI model. The model's developer does not receive them. Nebius decides where each request is processed and we cannot choose the region, so it may be processed outside the EU, for example in the United States, the United Kingdom, Canada, Iceland or Israel, under the safeguards of Nebius's data processing agreement, including the EU standard contractual clauses. Nebius states that it does not use this content to train AI models; it may keep it, stored in Finland, to speed up its service. If you connect your own provider key, your messages go to that provider instead.",
     "conversations_are_automatically_deleted_": "Conversations are automatically deleted after 90 days.",
     "ask_keeps": "When you ask Dargle a question, we keep your question, any text you selected, the page it came from and the answer, so you can come back to them. An answer stays private until you publish it: no other user can see it. You can delete it at any time. Questions are processed in the same way as conversations.",
     "ask_visitors": "Without an account, your answers are tied to a random key stored in your browser, and we keep only a hash of that key. Signing in moves them to your account.",

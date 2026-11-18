@@ -370,7 +370,7 @@
     "apply": "Cuir i bhfeidhm",
     "ask_about_the_data": "Cuir ceist faoi na sonraí...",
     "clear_chat": "Glan an comhrá",
-    "conversations_are_processed_by_an_eu_bas": "Próiseálann soláthraí IS lonnaithe san AE na comhráite, agus is féidir le riarthóirí Dargle iad a léamh.",
+    "processing_notice": "Seoltar comhráite chuig Nebius le freagra a fháil agus féadfar iad a phróiseáil lasmuigh den AE. Is féidir le riarthóirí Dargle iad a léamh.",
     "embed": "Leabaigh",
     "insert_into_story": "Cuir isteach sa scéal",
     "see_our_privacy_policy": "Féach ár mbeartas príobháideachta.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Rochtain",
     "all_data_in_the_dargle_knowledge_graph_r": "Baineann gach sonra i ngraf eolais Dargle le",
-    "conversation_processing_is_performed_by_": "Déanann soláthraithe IS lonnaithe san AE próiseáil na gcomhráite.",
+    "ai_provider": "Seoltar do theachtaireachtaí agus do cheisteanna, mar aon leis an méid a theastaíonn ón gcúntóir chun freagra a thabhairt (amhail an leathanach ina bhfuil tú agus teachtaireachtaí roimhe seo), chuig Nebius Token Factory, seirbhís de chuid Nebius B.V. (an Ísiltír) a ritheann an tsamhail IS. Ní fhaigheann forbróir na samhla iad. Is é Nebius a shocraíonn cá bpróiseáiltear gach iarratas agus ní féidir linne an réigiún a roghnú, mar sin féadfar é a phróiseáil lasmuigh den AE, mar shampla sna Stáit Aontaithe, sa Ríocht Aontaithe, i gCeanada, san Íoslainn nó in Iosrael, faoi choimircí chomhaontú próiseála sonraí Nebius, lena n-áirítear clásail chonarthacha chaighdeánacha an AE. Deir Nebius nach n-úsáideann sé an t-ábhar seo chun samhlacha IS a oiliúint; féadfaidh sé é a choinneáil, stóráilte san Fhionlainn, chun a sheirbhís a bhrostú. Má cheanglaíonn tú d'eochair soláthraí féin, seoltar do theachtaireachtaí chuig an soláthraí sin ina ionad.",
     "conversations_are_automatically_deleted_": "Scriostar comhráite go huathoibríoch tar éis 90 lá.",
     "ask_keeps": "Nuair a chuireann tú ceist ar Dargle, coinnímid do cheist, aon téacs a roghnaigh tú, an leathanach ar tháinig sé uaidh agus an freagra, ionas gur féidir leat filleadh orthu. Fanann freagra príobháideach go dtí go bhfoilsíonn tú é: ní féidir le haon úsáideoir eile é a fheiceáil. Is féidir leat é a scriosadh am ar bith. Próiseáiltear ceisteanna ar an mbealach céanna le comhráite.",
     "ask_visitors": "Gan chuntas, tá do fhreagraí ceangailte le heochair randamach atá stóráilte i do bhrabhsálaí, agus ní choinnímid ach haisc den eochair sin. Nuair a shíníonn tú isteach, aistrítear iad chuig do chuntas.",

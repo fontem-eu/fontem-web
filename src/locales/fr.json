@@ -370,7 +370,7 @@
     "apply": "Appliquer",
     "ask_about_the_data": "Posez une question sur les données...",
     "clear_chat": "Effacer le chat",
-    "conversations_are_processed_by_an_eu_bas": "Les conversations sont traitées par un fournisseur d'IA basé dans l'UE, et les administrateurs de Dargle peuvent les lire.",
+    "processing_notice": "Les conversations sont envoyées à Nebius pour obtenir une réponse et peuvent être traitées hors de l'UE. Les administrateurs de Dargle peuvent les lire.",
     "embed": "Intégrer",
     "insert_into_story": "Insérer dans l'histoire",
     "see_our_privacy_policy": "Voir notre politique de confidentialité.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Accès",
     "all_data_in_the_dargle_knowledge_graph_r": "Toutes les données du graphe de connaissances Dargle concernent",
-    "conversation_processing_is_performed_by_": "Le traitement des conversations est effectué par des fournisseurs d'IA basés dans l'UE.",
+    "ai_provider": "Vos messages et questions, avec ce dont l'assistant a besoin pour répondre (comme la page sur laquelle vous vous trouvez et les messages précédents), sont envoyés à Nebius Token Factory, un service de Nebius B.V. (Pays-Bas) qui exécute le modèle d'IA. Le développeur du modèle ne les reçoit pas. Nebius décide où chaque requête est traitée et nous ne pouvons pas choisir la région : elle peut donc être traitée hors de l'UE, par exemple aux États-Unis, au Royaume-Uni, au Canada, en Islande ou en Israël, avec les garanties de l'accord de traitement des données de Nebius, y compris les clauses contractuelles types de l'UE. Nebius indique ne pas utiliser ce contenu pour entraîner des modèles d'IA ; il peut le conserver, stocké en Finlande, pour accélérer son service. Si vous connectez votre propre clé de fournisseur, vos messages sont envoyés à ce fournisseur.",
     "conversations_are_automatically_deleted_": "Les conversations sont automatiquement supprimées après 90 jours.",
     "ask_keeps": "Lorsque vous posez une question à Dargle, nous conservons votre question, le texte que vous avez sélectionné, la page dont il provient et la réponse, afin que vous puissiez y revenir. Une réponse reste privée jusqu'à ce que vous la publiiez : aucun autre utilisateur ne peut la voir. Vous pouvez la supprimer à tout moment. Les questions sont traitées de la même manière que les conversations.",
     "ask_visitors": "Sans compte, vos réponses sont liées à une clé aléatoire stockée dans votre navigateur, dont nous ne conservons qu'une empreinte (hash). En vous connectant, elles passent dans votre compte.",

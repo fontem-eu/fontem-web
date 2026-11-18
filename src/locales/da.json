@@ -370,7 +370,7 @@
     "apply": "Anvend",
     "ask_about_the_data": "Spørg om data...",
     "clear_chat": "Ryd chat",
-    "conversations_are_processed_by_an_eu_bas": "Samtaler behandles af en EU-baseret AI-leverandør, og Dargles administratorer kan læse dem.",
+    "processing_notice": "Samtaler sendes til Nebius for at blive besvaret og kan blive behandlet uden for EU. Dargles administratorer kan læse dem.",
     "embed": "Indlejr",
     "insert_into_story": "Indsæt i fortælling",
     "see_our_privacy_policy": "Se vores privatlivspolitik.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Adgang",
     "all_data_in_the_dargle_knowledge_graph_r": "Alle data i Dargle-vidensgrafen vedrører",
-    "conversation_processing_is_performed_by_": "Samtalebehandling udføres af EU-baserede AI-leverandører.",
+    "ai_provider": "Dine beskeder og spørgsmål sendes, sammen med det assistenten skal bruge for at svare (f.eks. den side, du er på, og tidligere beskeder), til Nebius Token Factory, en tjeneste fra Nebius B.V. (Nederlandene), som kører AI-modellen. Modellens udvikler modtager dem ikke. Nebius bestemmer, hvor hver forespørgsel behandles, og vi kan ikke vælge regionen, så den kan blive behandlet uden for EU, for eksempel i USA, Storbritannien, Canada, Island eller Israel, med de garantier, der følger af Nebius' databehandleraftale, herunder EU's standardkontraktbestemmelser. Nebius oplyser, at dette indhold ikke bruges til at træne AI-modeller; det kan blive opbevaret i Finland for at gøre tjenesten hurtigere. Hvis du tilknytter din egen udbydernøgle, sendes dine beskeder i stedet til den udbyder.",
     "conversations_are_automatically_deleted_": "Samtaler slettes automatisk efter 90 dage.",
     "ask_keeps": "Når du stiller Dargle et spørgsmål, gemmer vi dit spørgsmål, den tekst du har markeret, den side den kommer fra, og svaret, så du kan vende tilbage til dem. Et svar forbliver privat, indtil du offentliggør det: ingen anden bruger kan se det. Du kan slette det når som helst. Spørgsmål behandles på samme måde som samtaler.",
     "ask_visitors": "Uden en konto er dine svar knyttet til en tilfældig nøgle, der gemmes i din browser, og vi gemmer kun en hash af nøglen. Når du logger ind, flyttes de til din konto.",

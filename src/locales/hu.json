@@ -370,7 +370,7 @@
     "apply": "Alkalmaz",
     "ask_about_the_data": "Kérdezz az adatokról...",
     "clear_chat": "Beszélgetés törlése",
-    "conversations_are_processed_by_an_eu_bas": "A beszélgetéseket EU-ban székelő MI-szolgáltató dolgozza fel, és a Dargle adminisztrátorai elolvashatják őket.",
+    "processing_notice": "A beszélgetéseket a válaszadáshoz elküldjük a Nebiusnak, és az EU-n kívül is feldolgozhatók. A Dargle adminisztrátorai elolvashatják őket.",
     "embed": "Beágyazás",
     "insert_into_story": "Beszúrás a történetbe",
     "see_our_privacy_policy": "Lásd az adatvédelmi szabályzatunkat.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Hozzáférés",
     "all_data_in_the_dargle_knowledge_graph_r": "A Dargle tudásgráfjának minden adata erre vonatkozik:",
-    "conversation_processing_is_performed_by_": "A beszélgetések feldolgozását EU-ban székelő MI-szolgáltatók végzik.",
+    "ai_provider": "Üzeneteit és kérdéseit, valamint azt, amire az asszisztensnek a válaszhoz szüksége van (például az oldalt, amelyen tartózkodik, és a korábbi üzeneteket), elküldjük a Nebius Token Factorynak, a Nebius B.V. (Hollandia) szolgáltatásának, amely az MI-modellt futtatja. A modell fejlesztője nem kapja meg őket. A Nebius dönti el, hol dolgozza fel az egyes kéréseket, a régiót mi nem választhatjuk meg, így a feldolgozás az EU-n kívül is történhet, például az Egyesült Államokban, az Egyesült Királyságban, Kanadában, Izlandon vagy Izraelben, a Nebius adatfeldolgozási megállapodásának garanciái mellett, ideértve az EU általános szerződési feltételeit. A Nebius közlése szerint ezt a tartalmat nem használja MI-modellek tanítására; szolgáltatása gyorsítása érdekében Finnországban tárolva megőrizheti. Ha saját szolgáltatói kulcsot kapcsol be, üzenetei ehelyett ahhoz a szolgáltatóhoz kerülnek.",
     "conversations_are_automatically_deleted_": "A beszélgetések 90 nap után automatikusan törlődnek.",
     "ask_keeps": "Amikor kérdést tesz fel a Darglenek, megőrizzük a kérdését, a kijelölt szöveget, az oldalt, ahonnan az származik, és a választ, hogy visszatérhessen hozzájuk. A válasz privát marad, amíg közzé nem teszi: más felhasználó nem láthatja. Bármikor törölheti. A kérdéseket ugyanúgy kezeljük, mint a beszélgetéseket.",
     "ask_visitors": "Fiók nélkül a válaszai egy, a böngészőjében tárolt véletlenszerű kulcshoz kötődnek, amelynek csak a hash-értékét őrizzük meg. Bejelentkezéskor átkerülnek a fiókjába.",

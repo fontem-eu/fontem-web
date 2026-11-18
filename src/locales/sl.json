@@ -370,7 +370,7 @@
     "apply": "Uporabi",
     "ask_about_the_data": "Vprašaj o podatkih...",
     "clear_chat": "Počisti pogovor",
-    "conversations_are_processed_by_an_eu_bas": "Pogovore obdeluje ponudnik UI s sedežem v EU, skrbniki Dargle pa jih lahko berejo.",
+    "processing_notice": "Pogovori se za odgovor pošljejo podjetju Nebius in se lahko obdelujejo zunaj EU. Skrbniki Dargle jih lahko berejo.",
     "embed": "Vstavi",
     "insert_into_story": "Vstavi v zgodbo",
     "see_our_privacy_policy": "Oglej si našo politiko zasebnosti.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Dostop",
     "all_data_in_the_dargle_knowledge_graph_r": "Vsi podatki v grafu znanja Dargle se nanašajo na",
-    "conversation_processing_is_performed_by_": "Obdelavo pogovorov izvajajo ponudniki UI s sedežem v EU.",
+    "ai_provider": "Vaša sporočila in vprašanja se skupaj s tem, kar pomočnik potrebuje za odgovor (na primer stran, na kateri ste, in prejšnja sporočila), pošljejo v Nebius Token Factory, storitev podjetja Nebius B.V. (Nizozemska), ki poganja model UI. Razvijalec modela jih ne prejme. Nebius odloča, kje se obdela posamezna zahteva, mi pa regije ne moremo izbrati, zato se lahko obdela zunaj EU, na primer v Združenih državah, Združenem kraljestvu, Kanadi, na Islandiji ali v Izraelu, z zaščitnimi ukrepi Nebiusove pogodbe o obdelavi podatkov, vključno s standardnimi pogodbenimi klavzulami EU. Nebius navaja, da te vsebine ne uporablja za učenje modelov UI; lahko jo hrani na Finskem, da pospeši svojo storitev. Če povežete lastni ključ ponudnika, se vaša sporočila namesto tega pošljejo temu ponudniku.",
     "conversations_are_automatically_deleted_": "Pogovori se samodejno izbrišejo po 90 dneh.",
     "ask_keeps": "Ko Darglu zastavite vprašanje, shranimo vaše vprašanje, izbrano besedilo, stran, s katere izvira, in odgovor, da se lahko vrnete k njim. Odgovor ostane zaseben, dokler ga ne objavite: noben drug uporabnik ga ne vidi. Kadar koli ga lahko izbrišete. Vprašanja se obdelujejo enako kot pogovori.",
     "ask_visitors": "Brez računa so vaši odgovori povezani z naključnim ključem, shranjenim v vašem brskalniku, mi pa hranimo le njegov zgoščeni zapis. Ob prijavi se prenesejo v vaš račun.",

@@ -370,7 +370,7 @@
     "apply": "Anwenden",
     "ask_about_the_data": "Fragen Sie zu den Daten...",
     "clear_chat": "Chat löschen",
-    "conversations_are_processed_by_an_eu_bas": "Unterhaltungen werden von einem in der EU ansässigen KI-Anbieter verarbeitet, und die Administratoren von Dargle können sie lesen.",
+    "processing_notice": "Unterhaltungen werden zur Beantwortung an Nebius gesendet und können außerhalb der EU verarbeitet werden. Die Administratoren von Dargle können sie lesen.",
     "embed": "Einbetten",
     "insert_into_story": "In Geschichte einfügen",
     "see_our_privacy_policy": "Siehe unsere Datenschutzerklärung.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Zugriff",
     "all_data_in_the_dargle_knowledge_graph_r": "Alle Daten im Dargle-Wissensgraphen beziehen sich auf",
-    "conversation_processing_is_performed_by_": "Die Verarbeitung der Unterhaltungen erfolgt durch in der EU ansässige KI-Anbieter.",
+    "ai_provider": "Ihre Nachrichten und Fragen werden zusammen mit dem, was der Assistent für die Antwort braucht (etwa die Seite, auf der Sie sich befinden, und frühere Nachrichten), an Nebius Token Factory gesendet, einen Dienst der Nebius B.V. (Niederlande), der das KI-Modell betreibt. Der Entwickler des Modells erhält sie nicht. Nebius entscheidet, wo jede Anfrage verarbeitet wird, und wir können die Region nicht wählen; sie kann daher außerhalb der EU verarbeitet werden, zum Beispiel in den Vereinigten Staaten, im Vereinigten Königreich, in Kanada, Island oder Israel, mit den Garantien des Auftragsverarbeitungsvertrags von Nebius, einschließlich der EU-Standardvertragsklauseln. Nebius gibt an, diese Inhalte nicht zum Training von KI-Modellen zu verwenden; sie können in Finnland gespeichert werden, um den Dienst zu beschleunigen. Wenn Sie einen eigenen Anbieterschlüssel verbinden, gehen Ihre Nachrichten stattdessen an diesen Anbieter.",
     "conversations_are_automatically_deleted_": "Unterhaltungen werden nach 90 Tagen automatisch gelöscht.",
     "ask_keeps": "Wenn Sie Dargle eine Frage stellen, speichern wir Ihre Frage, den von Ihnen markierten Text, die Seite, von der er stammt, und die Antwort, damit Sie darauf zurückkommen können. Eine Antwort bleibt privat, bis Sie sie veröffentlichen: Kein anderer Benutzer kann sie sehen. Sie können sie jederzeit löschen. Fragen werden genauso verarbeitet wie Unterhaltungen.",
     "ask_visitors": "Ohne Konto sind Ihre Antworten mit einem zufälligen Schlüssel verknüpft, der in Ihrem Browser gespeichert wird; wir speichern nur einen Hash dieses Schlüssels. Wenn Sie sich anmelden, werden sie in Ihr Konto übertragen.",

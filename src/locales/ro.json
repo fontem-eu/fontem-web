@@ -370,7 +370,7 @@
     "apply": "Aplică",
     "ask_about_the_data": "Întreabă despre date...",
     "clear_chat": "Șterge conversația",
-    "conversations_are_processed_by_an_eu_bas": "Conversațiile sunt procesate de un furnizor de IA cu sediul în UE, iar administratorii Dargle le pot citi.",
+    "processing_notice": "Conversațiile sunt trimise către Nebius pentru a primi un răspuns și pot fi prelucrate în afara UE. Administratorii Dargle le pot citi.",
     "embed": "Încorporează",
     "insert_into_story": "Inserează în poveste",
     "see_our_privacy_policy": "Vezi politica noastră de confidențialitate.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Acces",
     "all_data_in_the_dargle_knowledge_graph_r": "Toate datele din graful de cunoștințe Dargle se referă la",
-    "conversation_processing_is_performed_by_": "Procesarea conversațiilor este efectuată de furnizori de IA cu sediul în UE.",
+    "ai_provider": "Mesajele și întrebările dumneavoastră, împreună cu ceea ce îi trebuie asistentului pentru a răspunde (cum ar fi pagina pe care vă aflați și mesajele anterioare), sunt trimise către Nebius Token Factory, un serviciu al Nebius B.V. (Țările de Jos) care rulează modelul de IA. Dezvoltatorul modelului nu le primește. Nebius decide unde este prelucrată fiecare solicitare, iar noi nu putem alege regiunea, așadar poate fi prelucrată în afara UE, de exemplu în Statele Unite, Regatul Unit, Canada, Islanda sau Israel, cu garanțiile acordului de prelucrare a datelor al Nebius, inclusiv clauzele contractuale standard ale UE. Nebius declară că nu folosește acest conținut pentru a antrena modele de IA; îl poate păstra, stocat în Finlanda, pentru a-și accelera serviciul. Dacă vă conectați propria cheie de furnizor, mesajele dumneavoastră sunt trimise în schimb către acel furnizor.",
     "conversations_are_automatically_deleted_": "Conversațiile sunt șterse automat după 90 de zile.",
     "ask_keeps": "Când îi puneți o întrebare lui Dargle, păstrăm întrebarea dvs., textul selectat, pagina din care provine și răspunsul, ca să puteți reveni la ele. Un răspuns rămâne privat până îl publicați: niciun alt utilizator nu îl poate vedea. Îl puteți șterge oricând. Întrebările sunt prelucrate la fel ca și conversațiile.",
     "ask_visitors": "Fără cont, răspunsurile dvs. sunt legate de o cheie aleatorie stocată în browserul dvs., din care păstrăm doar un hash. La autentificare, ele trec în contul dvs.",

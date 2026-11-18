@@ -370,7 +370,7 @@
     "apply": "Taikyti",
     "ask_about_the_data": "Klausk apie duomenis...",
     "clear_chat": "Išvalyti pokalbį",
-    "conversations_are_processed_by_an_eu_bas": "Pokalbius apdoroja ES įsikūręs DI paslaugų teikėjas, o Dargle administratoriai gali juos skaityti.",
+    "processing_notice": "Pokalbiai siunčiami „Nebius“, kad būtų atsakyta, ir gali būti tvarkomi už ES ribų. Dargle administratoriai gali juos skaityti.",
     "embed": "Įterpti",
     "insert_into_story": "Įterpti į istoriją",
     "see_our_privacy_policy": "Žiūrėk mūsų privatumo politiką.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Prieiga",
     "all_data_in_the_dargle_knowledge_graph_r": "Visi Dargle žinių grafo duomenys yra susiję su",
-    "conversation_processing_is_performed_by_": "Pokalbius apdoroja ES įsikūrę DI paslaugų teikėjai.",
+    "ai_provider": "Jūsų žinutės ir klausimai kartu su tuo, ko asistentui reikia atsakymui (pavyzdžiui, puslapiu, kuriame esate, ir ankstesnėmis žinutėmis), siunčiami į „Nebius Token Factory“ – bendrovės „Nebius B.V.“ (Nyderlandai) paslaugą, kuri vykdo DI modelį. Modelio kūrėjas jų negauna. „Nebius“ sprendžia, kur apdorojama kiekviena užklausa, o mes negalime pasirinkti regiono, todėl ji gali būti apdorojama už ES ribų, pavyzdžiui, Jungtinėse Valstijose, Jungtinėje Karalystėje, Kanadoje, Islandijoje ar Izraelyje, taikant „Nebius“ duomenų tvarkymo sutarties apsaugos priemones, įskaitant ES standartines sutarčių sąlygas. „Nebius“ teigia šio turinio nenaudojanti DI modeliams mokyti; siekdama paspartinti paslaugą, ji gali jį saugoti Suomijoje. Jei prijungsite savo paslaugų teikėjo raktą, žinutės bus siunčiamos tam teikėjui.",
     "conversations_are_automatically_deleted_": "Pokalbiai automatiškai ištrinami po 90 dienų.",
     "ask_keeps": "Kai užduodate Dargle klausimą, saugome jūsų klausimą, pasirinktą tekstą, puslapį, iš kurio jis paimtas, ir atsakymą, kad galėtumėte prie jų grįžti. Atsakymas lieka privatus, kol jo nepaskelbiate: joks kitas naudotojas jo nemato. Galite jį bet kada ištrinti. Klausimai tvarkomi taip pat kaip ir pokalbiai.",
     "ask_visitors": "Neturint paskyros, jūsų atsakymai susiejami su atsitiktiniu raktu, saugomu jūsų naršyklėje, o mes saugome tik jo maišos reikšmę. Prisijungus jie perkeliami į jūsų paskyrą.",

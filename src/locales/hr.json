@@ -370,7 +370,7 @@
     "apply": "Primijeni",
     "ask_about_the_data": "Pitaj o podacima...",
     "clear_chat": "Očisti razgovor",
-    "conversations_are_processed_by_an_eu_bas": "Razgovore obrađuje UI pružatelj usluga sa sjedištem u EU, a administratori Dargle mogu ih čitati.",
+    "processing_notice": "Razgovori se radi odgovora šalju tvrtki Nebius i mogu se obrađivati izvan EU-a. Administratori Dargle mogu ih čitati.",
     "embed": "Ugradi",
     "insert_into_story": "Umetni u priču",
     "see_our_privacy_policy": "Pogledaj naša pravila privatnosti.",
@@ -1901,7 +1901,7 @@
   "privacy": {
     "access": "Pristup",
     "all_data_in_the_dargle_knowledge_graph_r": "Svi podaci u grafu znanja Dargle odnose se na",
-    "conversation_processing_is_performed_by_": "Obradu razgovora obavljaju UI pružatelji usluga sa sjedištem u EU.",
+    "ai_provider": "Vaše poruke i pitanja, zajedno s onim što je asistentu potrebno za odgovor (primjerice stranica na kojoj se nalazite i prethodne poruke), šalju se u Nebius Token Factory, uslugu tvrtke Nebius B.V. (Nizozemska) koja pokreće UI model. Razvijatelj modela ih ne prima. Nebius odlučuje gdje se obrađuje svaki zahtjev, a mi ne možemo odabrati regiju, pa se može obrađivati izvan EU-a, primjerice u Sjedinjenim Državama, Ujedinjenoj Kraljevini, Kanadi, na Islandu ili u Izraelu, uz zaštitne mjere Nebiusova ugovora o obradi podataka, uključujući standardne ugovorne klauzule EU-a. Nebius navodi da taj sadržaj ne upotrebljava za treniranje UI modela; može ga čuvati u Finskoj kako bi ubrzao svoju uslugu. Ako povežete vlastiti ključ pružatelja usluga, vaše se poruke umjesto toga šalju tom pružatelju.",
     "conversations_are_automatically_deleted_": "Razgovori se automatski brišu nakon 90 dana.",
     "ask_keeps": "Kada Darglu postavite pitanje, čuvamo vaše pitanje, tekst koji ste odabrali, stranicu s koje potječe i odgovor, kako biste im se mogli vratiti. Odgovor ostaje privatan dok ga ne objavite: nijedan ga drugi korisnik ne može vidjeti. Možete ga izbrisati u bilo kojem trenutku. Pitanja se obrađuju na isti način kao i razgovori.",
     "ask_visitors": "Bez računa vaši su odgovori povezani s nasumičnim ključem pohranjenim u vašem pregledniku, a mi čuvamo samo njegov sažetak (hash). Kada se prijavite, oni prelaze na vaš račun.",
