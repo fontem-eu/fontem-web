@@ -423,6 +423,44 @@ describe('SearchView — results near the reader', () => {
     expect(localStorage.getItem(NEAR_KEY)).toBeNull()
   })
 
+  it('a region picked while the estimate is still on its way is not replaced by it', async () => {
+    let arrive
+    fetchClientRegion.mockReturnValue(new Promise((res) => { arrive = res }))
+    const router = makeRouter()
+    router.push({ path: '/search', query: { q: 'hospital' } })
+    await router.isReady()
+    const w = mount(SearchView, { global: { plugins: [router, makeTestI18n()] } })
+    await flushPromises()
+    await w.find('[data-testid="near-choose"]').trigger('click')
+    await flushPromises()
+    await w.find('[data-testid="near-picker"] [data-testid="nuts-l0"]').setValue('DE')
+    await flushPromises()
+    arrive({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    await flushPromises()
+    expect(w.find('[data-testid="near-region"]').text()).toBe(t('search.near.ranked', { region: 'Germany' }))
+    expect(lastNear()).toBe('DE')
+  })
+
+  it('turned off while the estimate is still on its way, it stays off', async () => {
+    let arrive
+    fetchClientRegion.mockReturnValue(new Promise((res) => { arrive = res }))
+    const router = makeRouter()
+    router.push({ path: '/search', query: { q: 'hospital' } })
+    await router.isReady()
+    const w = mount(SearchView, { global: { plugins: [router, makeTestI18n()] } })
+    await flushPromises()
+    await w.find('[data-testid="near-choose"]').trigger('click')
+    await flushPromises()
+    await w.find('[data-testid="near-picker"] [data-testid="nuts-l0"]').setValue('DE')
+    await flushPromises()
+    await w.find('[data-testid="near-off"]').trigger('click')
+    await flushPromises()
+    arrive({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    await flushPromises()
+    expect(w.find('[data-testid="near-region"]').exists()).toBe(false)
+    expect(lastNear()).toBeUndefined()
+  })
+
   it('explains itself on the privacy page', async () => {
     fetchClientRegion.mockResolvedValue({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
     const { w } = await mountAt({ q: 'hospital' })

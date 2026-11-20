@@ -53,9 +53,14 @@ export function useSearchNear() {
   // { code, name, estimated } or null; `off` when the reader turned it off.
   const near = ref(null)
   const off = ref(false)
+  // Moves on every choice the reader makes. An estimate that arrives after
+  // one is too late: the reader's choice stands (a region picked, or the
+  // ranking turned off, while the estimate was still on its way).
+  let decided = 0
 
   /** Settle the region before a search: the reader's choice, else the estimate. */
   async function resolve() {
+    const asked = decided
     const choice = readChoice()
     if (choice?.off) {
       off.value = true
@@ -71,23 +76,26 @@ export function useSearchNear() {
     const late = new Promise((res) => { timer = setTimeout(() => res(undefined), ESTIMATE_WAIT_MS) })
     const found = await Promise.race([estimateOnce(), late])
     clearTimeout(timer)
+    if (asked !== decided) return
     if (found !== undefined) {
       near.value = found ? { ...found, estimated: true } : null
       return
     }
     // Too slow for this search; the next one uses it if it arrives.
     estimateOnce().then((r) => {
-      if (r && !near.value && !readChoice()) near.value = { ...r, estimated: true }
+      if (r && asked === decided && !near.value && !readChoice()) near.value = { ...r, estimated: true }
     })
   }
 
   function choose(code, name) {
+    decided += 1
     writeChoice({ code, name })
     off.value = false
     near.value = { code, name, estimated: false }
   }
 
   function turnOff() {
+    decided += 1
     writeChoice({ off: true })
     off.value = true
     near.value = null
@@ -95,6 +103,7 @@ export function useSearchNear() {
 
   /** Forget the reader's choice and go back to the estimate. */
   function useEstimate() {
+    decided += 1
     writeChoice(null)
     return resolve()
   }
