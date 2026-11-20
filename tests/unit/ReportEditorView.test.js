@@ -367,6 +367,71 @@ describe('ReportEditorView — the assistant is a visible committer', () => {
   })
 })
 
+describe('ReportEditorView — the assistant saving this story', () => {
+  /**
+   * Accept-all applies the assistant's cards one after another, and each
+   * one's save must name the revision the previous one made. Five saves
+   * that started together all named the same revision, and four were
+   * refused (2026-11-19: five charts accepted, one saved).
+   */
+  it('saves applied edits one after another, each on the last one', async () => {
+    await mountEditor()
+    let n = 0
+    communityApi.saveDocument.mockImplementation(async () => {
+      n += 1
+      const revision = `rev-${n}`
+      await new Promise((r) => setTimeout(r, 5))
+      return { ok: true, revision }
+    })
+    const { handlers } = useAssistantContext()
+    const edit = { action: 'insert_studio_plot', category: 'content', params: {} }
+    await Promise.all([handlers.value.applied(edit), handlers.value.applied(edit),
+      handlers.value.applied(edit)])
+    const bases = communityApi.saveDocument.mock.calls.map((c) => c[2])
+    expect(bases).toEqual(['rev-loaded', 'rev-1', 'rev-2'])
+  })
+
+  // With accept-all on, the server saves the assistant's edits to this story
+  // on top of the SAVED draft (2026-11-20).
+  it('saves unsaved typing before an accept-all turn, and nothing when there is none', async () => {
+    const { wrapper } = await mountEditor()
+    const { handlers } = useAssistantContext()
+    await handlers.value.beforeTurn()
+    expect(communityApi.saveDocument).not.toHaveBeenCalled()
+
+    await wrapper.find('.title-input').setValue('Typed but not saved')
+    await handlers.value.beforeTurn()
+    await flushPromises()
+    expect(communityApi.saveDocument).toHaveBeenCalledTimes(1)
+    expect(communityApi.updateReport).toHaveBeenCalledWith(
+      'r1', expect.objectContaining({ title: 'Typed but not saved' }))
+  })
+
+  it('reloads what the assistant saved, once for a burst of saves', async () => {
+    await mountEditor()
+    const { handlers } = useAssistantContext()
+    const loads = communityApi.getReport.mock.calls.length
+    handlers.value.storyWritten({ storyId: 'r1' })
+    handlers.value.storyWritten({ storyId: 'r1' })
+    await new Promise((r) => setTimeout(r, 450))
+    await flushPromises()
+    expect(communityApi.getReport.mock.calls.length).toBe(loads + 1)
+  })
+
+  it('never replaces text typed during the turn: it says so instead', async () => {
+    const { wrapper } = await mountEditor()
+    const { handlers } = useAssistantContext()
+    const loads = communityApi.getReport.mock.calls.length
+    await wrapper.find('.title-input').setValue('Typed during the turn')
+    handlers.value.storyWritten({ storyId: 'r1' })
+    await new Promise((r) => setTimeout(r, 450))
+    await flushPromises()
+    expect(communityApi.getReport.mock.calls.length).toBe(loads)
+    expect(wrapper.find('[data-testid="editor-stale"]').exists()).toBe(true)
+    expect(wrapper.find('.title-input').element.value).toBe('Typed during the turn')
+  })
+})
+
 describe('ReportEditorView — the draft is what you edit', () => {
   /**
    * Saves go to the draft branch, so the baseline a save names has to be

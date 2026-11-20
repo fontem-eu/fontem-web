@@ -306,7 +306,7 @@ async function removeConversation(key) {
 // `refresh` is kept for legacy callers but is no longer emitted by
 // applyProposal — the old behaviour blew away unsaved local edits
 // because the parent re-fetched the entire report from the server.
-const rawEmit = defineEmits(['insert', 'refresh', 'applied'])
+const rawEmit = defineEmits(['insert', 'refresh', 'applied', 'storyWritten', 'beforeTurn'])
 
 /*
  * Mounted globally there is no parent listening, so an emit alone would
@@ -316,7 +316,11 @@ const rawEmit = defineEmits(['insert', 'refresh', 'applied'])
 function emit(event, payload) {
   rawEmit(event, payload)
   const handler = ctx.handlers.value?.[event]
-  if (typeof handler === 'function') handler(payload)
+  // Returned so a caller can wait for it: accept-all applies cards one after
+  // another, and each one's save must land before the next is applied, or
+  // they save on top of the same revision and bury each other (2026-11-19:
+  // five chart cards, one chart left).
+  return typeof handler === 'function' ? handler(payload) : undefined
 }
 
 const open = ref(false)
@@ -441,6 +445,20 @@ function enrichProposalFromResult(r) {
       return
     }
   }
+}
+
+/**
+ * An edit the server saved itself (any story but the one under review in
+ * the editor). There is no card for it; the bubble says where it went, and
+ * when the story is the one open here, the editor is told to reload it.
+ */
+function noteSavedStory(r, bubble) {
+  let parsed
+  try { parsed = JSON.parse(r?.result || '{}') } catch { return }
+  if (!parsed?.saved || !parsed.story_id) return
+  const open = parsed.story_id === reportId.value
+  if (bubble) bubble.saved = { storyId: parsed.story_id, open }
+  if (open) emit('storyWritten', { storyId: parsed.story_id, revision: parsed.revision || null })
 }
 
 function markRefusedProposal(r) {
@@ -879,6 +897,10 @@ async function send() {
   let toolMsg = null
 
   try {
+    // Accept-all: the server will save its edits to the open story on top
+    // of the SAVED draft, so whatever the author typed since must be saved
+    // first, or the reload that follows the assistant's edit replaces it.
+    if (bypassPermissions.value) await emit('beforeTurn')
     // Through the session-aware client, not a bare fetch: an expired
     // access token must hit the silent-refresh path here exactly as it
     // does on every other API call. Before this, the panel's token went
@@ -896,6 +918,9 @@ async function send() {
         // pointed the assistant's document tools at a deleted story
         // while the author sat in a perfectly readable article.
         report_id: reportId.value || null,
+        // Accept-all: the server saves its edits to the open story instead
+        // of proposing them as cards, and the editor reloads them.
+        auto_apply: Boolean(bypassPermissions.value),
         // Whether there is an editor to propose into. The server scopes
         // propose_edit out of the tool array unless this is true, so
         // omitting it did not merely lose a hint — it removed the tool.
@@ -1101,6 +1126,7 @@ async function send() {
             markRefusedProposal(r)
             enrichProposalFromResult(r)
             settleProposedQuery(r)
+            noteSavedStory(r, target)
             await nextTick()
             scrollToBottom()
           } catch { /* skip */ }
@@ -1293,7 +1319,7 @@ async function applyProposal(proposal, msgIndex, auto = false) {
     // Hand the parent enough context to persist the change correctly:
     // 'content' edits live only in the local editor until the parent
     // saves; 'metadata' edits already round-tripped through the API.
-    emit('applied', {
+    await emit('applied', {
       action: result.action,
       category: result.category,
       params: result.params,
@@ -1819,6 +1845,14 @@ defineExpose({ applyProposal, messages })
               <span v-if="msg.running" class="tool-meta">{{ $t('assist.tool_running') }}</span>
               <span v-else class="tool-meta">{{ formatBytes(msg.bytes) }}</span>
             </button>
+            <div v-if="msg.saved" class="tool-saved" data-testid="tool-saved">
+              {{ $t('assist.saved_to_draft') }}
+              <router-link
+                v-if="!msg.saved.open"
+                :to="`/stories/${msg.saved.storyId}/edit`"
+                data-testid="tool-saved-open"
+              >{{ $t('assist.open_story') }}</router-link>
+            </div>
             <div v-if="msg.expanded" class="tool-body" data-testid="tool-call-body">
               <template v-if="msg.args">
                 <div class="tool-label">{{ $t('assist.tool_arguments') }}</div>
@@ -2558,6 +2592,8 @@ defineExpose({ applyProposal, messages })
 .tool-chevron { flex: 0 0 auto; }
 .tool-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tool-meta { flex: 0 0 auto; font-size: 0.72rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.tool-saved { font-size: 0.72rem; opacity: 0.85; padding: 0.15rem 0.5rem 0.25rem 1.4rem; }
+.tool-saved a { margin-left: 0.35rem; }
 .tool-body {
   margin-top: 0.3rem;
   padding: 0.5rem;

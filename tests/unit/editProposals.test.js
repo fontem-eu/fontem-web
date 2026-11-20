@@ -683,10 +683,25 @@ describe('a chart marker names its chart', () => {
     expect(final.content).toEqual([named])
   })
 
-  it('still removes a marker when the document has no charts at all', async () => {
-    // Same defect as capi #269: skipping the walk prints the brackets into
-    // a published article.
-    const final = await rewrite([], { type: 'doc', content: [p('[[chart 1: gone]]'), p('Tail.')] })
-    expect(JSON.stringify(final)).not.toContain('[[chart')
+  it('keeps a marker for a chart the article has not got as a placeholder', async () => {
+    // Skipping the walk when the article had no charts left the marker as
+    // text with its stale number (capi #269; and the World Children's Day
+    // story, 2026-11-19). It now becomes the unnumbered placeholder the
+    // next chart called "gone" fills; a reader never sees it.
+    const editor = editorWith([], { type: 'doc', content: [p('[[chart 1: gone]]'), p('Tail.')] })
+    await executeProposal('r1', {
+      action: 'replace_body', params: { content: '<p>[[chart 1: gone]]</p><p>Tail.</p>' },
+    }, { editor })
+    const final = editor.calls[editor.calls.length - 1]
+    expect(final.content).toEqual([p('[[chart: gone]]'), p('Tail.')])
+  })
+
+  it('drops a marker with no label: there is nothing to fill it by', async () => {
+    const editor = editorWith([], { type: 'doc', content: [p('[[chart 3]]'), p('Tail.')] })
+    await executeProposal('r1', {
+      action: 'replace_body', params: { content: '<p>[[chart 3]]</p><p>Tail.</p>' },
+    }, { editor })
+    const final = editor.calls[editor.calls.length - 1]
+    expect(final.content).toEqual([p('Tail.')])
   })
 })

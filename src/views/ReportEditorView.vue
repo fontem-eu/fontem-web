@@ -432,6 +432,9 @@ const liveChangeMessage = computed(() => {
   return c.by === 'agent' ? t('live.story_meta_changed_by_assistant') : t('live.story_meta_changed_by_someone')
 })
 
+// The assistant's saves, chained: see onProposalApplied.
+let assistantSaves = Promise.resolve()
+
 async function onProposalApplied({ action, category, params }) {
   if (category === 'metadata') {
     if (action === 'update_title' && params?.title !== undefined) {
@@ -439,28 +442,75 @@ async function onProposalApplied({ action, category, params }) {
     } else if (action === 'update_abstract' && params?.abstract !== undefined) {
       abstract.value = params.abstract
     }
-    return
+    return undefined
   }
-  if (category === 'content' && editor) {
-    saving.value = true
-    try {
-      // The assistant's work is committed as the assistant's: it lands
-      // in the history under its own name, where it can be seen, diffed
-      // and dropped rather than discovered later.
-      const saved = await saveDocument(reportId, editor.getJSON(),
-                                       headRevision.value, 'assistant')
-      headRevision.value = saved?.revision || headRevision.value
-    } catch (err) {
-      if (err.status === 409) { onStaleSave(err); return }
-      // Don't unwind the editor change — the user can hit Save manually
-      // to retry. Surface the error so they see why the persistence
-      // didn't happen.
-      error.value = `Apply succeeded locally but save failed: ${err.message}`
-    } finally {
-      saving.value = false
-    }
+  if (category !== 'content' || !editor) return undefined
+  // One after another. Each save names the revision the last one made; five
+  // started together all named the same one, and all but the first were
+  // refused (2026-11-19: five chart cards accepted, one chart saved).
+  const run = assistantSaves.then(persistAssistantEdit)
+  assistantSaves = run.catch(() => {})
+  return run
+}
+
+async function persistAssistantEdit() {
+  if (!editor) return
+  saving.value = true
+  try {
+    // The assistant's work is committed as the assistant's: it lands
+    // in the history under its own name, where it can be seen, diffed
+    // and dropped rather than discovered later.
+    const saved = await saveDocument(reportId, editor.getJSON(),
+                                     headRevision.value, 'assistant')
+    headRevision.value = saved?.revision || headRevision.value
+    markSaved()
+  } catch (err) {
+    if (err.status === 409) { onStaleSave(err); return }
+    // Don't unwind the editor change — the user can hit Save manually
+    // to retry. Surface the error so they see why the persistence
+    // didn't happen.
+    error.value = `Apply succeeded locally but save failed: ${err.message}`
+  } finally {
+    saving.value = false
   }
 }
+
+// ── The assistant saving this story itself ──────────────────
+// With accept-all on, the assistant's edits to this story are saved by the
+// server, not applied here as cards (2026-11-20). The editor has to be up
+// to date before the turn, and catch up after each edit.
+//
+// What the editor held when it last matched the server, loaded or saved.
+let savedState = ''
+function currentState() {
+  return JSON.stringify([title.value, abstract.value, editor ? editor.getJSON() : null])
+}
+function markSaved() { savedState = currentState() }
+function isDirty() { return Boolean(editor) && currentState() !== savedState }
+
+/** Before an accept-all turn: save what the author typed, quietly. */
+async function flushBeforeTurn() {
+  if (transLang.value || !isDirty()) return
+  await save({ quiet: true })
+}
+
+let reloadTimer = null
+/** The assistant saved this story: show what it wrote. */
+function onStoryWritten() {
+  if (transLang.value || isDirty()) {
+    // Typed during the turn: the buffer is theirs, never replaced unasked.
+    staleWarning.value = { revision: null, message: t('report_editor.assistant_saved_meanwhile') }
+    return
+  }
+  // A turn that inserts five charts saves five times in a few seconds:
+  // one reload for the burst, not five.
+  clearTimeout(reloadTimer)
+  reloadTimer = setTimeout(() => {
+    reloadTimer = null
+    loadReport().catch(() => { /* loadReport reports its own errors */ })
+  }, 400)
+}
+onBeforeUnmount(() => clearTimeout(reloadTimer))
 
 const reportContext = computed(() => {
   if (!editor) return ''
@@ -514,6 +564,7 @@ async function loadReport() {
       editor = createEditor(html || '')
       editorReady.value++
     }
+    markSaved()
   } catch (err) {
     error.value = err.message
     if (!editor) { editor = createEditor(); editorReady.value++ }
@@ -539,6 +590,8 @@ watchEffect(() => {
     state: { editor, title: title.value, abstract: abstract.value },
     onInsert: onAssistInsert,
     onApplied: onProposalApplied,
+    onBeforeTurn: flushBeforeTurn,
+    onStoryWritten,
   })
 })
 onBeforeUnmount(() => {
@@ -577,7 +630,10 @@ onBeforeUnmount(() => {
 })
 
 // ── Save ────────────────────────────────────────────────────
-async function save() {
+// `quiet`: the save before an accept-all turn, which the author did not ask
+// for in so many words and needs no toast. A click passes its event here,
+// which has no `quiet`.
+async function save({ quiet = false } = {}) {
   saving.value = true
   error.value = null
   // Translation mode: persist only the active language's text. Saving
@@ -625,7 +681,8 @@ async function save() {
     // now potentially outdated until reviewed. Keep the local list honest.
     translations.value = translations.value.map((t) => ({ ...t, outdated: true }))
     draftCache.set('', { title: title.value, abstract: abstract.value, doc: editor.getJSON() })
-    toast.success('Story saved')
+    markSaved()
+    if (!quiet) toast.success('Story saved')
   } catch (err) {
     // A stale baseline is not a failure to report as an error — it is a
     // state to resolve, and the buffer must survive it untouched.

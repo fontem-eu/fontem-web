@@ -16,6 +16,7 @@
  * aliases for `insert_content` so old chat history still applies; the
  * assistant tool no longer advertises them.
  */
+import { placeholderIndexFor, placeholderLabel, placeholderNode } from '../utils/chartPlaceholders.js'
 import { updateReport } from '../api/community.js'
 import { sanitizeHtml } from '../utils/sanitize.js'
 
@@ -233,9 +234,14 @@ function _restoreCharts(json, widgets) {
       const before = text.slice(cursor, m.index).trim()
       if (before) out.push({ type: 'paragraph', content: [{ type: 'text', text: before }] })
       const widget = _widgetNamed(m, widgets)
-      // A marker naming a chart the document has not got is dropped, not
-      // printed: brackets in a published article help nobody.
+      // A marker naming a chart the document has not got stays as a
+      // placeholder, which the chart inserted next fills (see
+      // _fillPlaceholder): the model writes the prose first and the charts
+      // after, and dropping the marker sent every chart to the end. A
+      // reader never sees an unfilled one (utils/chartPlaceholders).
+      const label = (m[2] || '').trim()
       if (widget) out.push(widget)
+      else if (label) out.push(placeholderNode(label))
       cursor = m.index + m[0].length
       m = CHART_MARKER.exec(text)
     }
@@ -275,7 +281,10 @@ function _applyReplaceBody(action, params, editor) {
   // The whole body, replaced as one unit — setContent, not insert.
   // One card, one review; rejecting it leaves the document untouched.
   editor.chain().focus().setContent(clean).run()
-  if (widgets.length) {
+  // With charts to restore OR markers to resolve. Gating on charts alone
+  // left every marker in an article that had none yet as literal text:
+  // the World Children's Day story (2026-11-19) got five of them.
+  if (widgets.length || /\[\[chart/.test(clean)) {
     // Round-trip through JSON to swap the markers for the real nodes: the
     // HTML that just went in can only carry them as text.
     editor.chain().focus()
@@ -398,7 +407,7 @@ async function _applyInsertStudioPlot(action, params, editor) {
   }
   // `pipeline` — the same widget the Studio's Pocket button produces, so
   // the article has one renderer for an embedded chart, not two.
-  _insertBlockAt(editor, {
+  const node = {
     type: 'widget',
     attrs: {
       widget_type: 'pipeline',
@@ -411,8 +420,31 @@ async function _applyInsertStudioPlot(action, params, editor) {
       data_params: config.data_params,
       ui_params: config.ui_params,
     },
-  }, params.at_block, params.after_text)
+  }
+  // Where the text said it goes, when it did; else the anchor or the end.
+  if (!_fillPlaceholder(editor, node, plotName)) {
+    _insertBlockAt(editor, node, params.at_block, params.after_text)
+  }
   return { ok: true, action, category: 'content', params }
+}
+
+/** Put `node` in place of the placeholder for a chart called `name`.
+ * False when there is none, and the caller places it as before. */
+function _fillPlaceholder(editor, node, name) {
+  const doc = editor.state?.doc
+  if (!doc?.childCount) return false
+  const labels = []
+  for (let i = 0; i < doc.childCount; i += 1) {
+    const child = doc.child(i)
+    labels.push(placeholderLabel(typeof child.toJSON === 'function' ? child.toJSON() : null))
+  }
+  const index = placeholderIndexFor(labels, name)
+  if (index === null) return false
+  let from = 0
+  for (let i = 0; i < index; i += 1) from += doc.child(i).nodeSize
+  const to = from + doc.child(index).nodeSize
+  editor.chain().focus().insertContentAt({ from, to }, node).run()
+  return true
 }
 
 function _applyEntityMention(action, params, editor) {

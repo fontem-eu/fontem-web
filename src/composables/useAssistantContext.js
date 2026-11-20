@@ -27,8 +27,11 @@ import { ref, shallowRef, computed } from 'vue'
 const reportContext = ref('')
 const reportId = ref('')
 const editorState = ref({})
-/** Set by whoever can act on a proposal (today: the report editor). */
-const handlers = ref({ insert: null, applied: null })
+/** Set by whoever can act on a proposal (today: the report editor).
+ * `beforeTurn` runs before an accept-all turn is sent, `storyWritten` when
+ * the assistant has saved a story itself; see registerEditorContext. */
+const NO_HANDLERS = { insert: null, applied: null, beforeTurn: null, storyWritten: null }
+const handlers = ref({ ...NO_HANDLERS })
 
 /**
  * The Studio view on screen: { projectId, projectName, getQuery } or null.
@@ -59,16 +62,26 @@ const MAX_COLUMNS = 50
  * unmount so a stale editor cannot linger in the assistant's context
  * after the user has navigated away.
  */
-export function registerEditorContext({ context, id, state, onInsert, onApplied }) {
+export function registerEditorContext({
+  context, id, state, onInsert, onApplied, onBeforeTurn, onStoryWritten,
+}) {
   reportContext.value = context ?? ''
   reportId.value = id ?? ''
   editorState.value = state ?? {}
-  handlers.value = { insert: onInsert ?? null, applied: onApplied ?? null }
+  handlers.value = {
+    insert: onInsert ?? null,
+    applied: onApplied ?? null,
+    // With accept-all on, the server saves its edits to this story on top
+    // of the SAVED draft: unsaved typing must be saved before the turn, and
+    // the editor must reload what the assistant wrote.
+    beforeTurn: onBeforeTurn ?? null,
+    storyWritten: onStoryWritten ?? null,
+  }
   return function dispose() {
     reportContext.value = ''
     reportId.value = ''
     editorState.value = {}
-    handlers.value = { insert: null, applied: null }
+    handlers.value = { ...NO_HANDLERS }
   }
 }
 

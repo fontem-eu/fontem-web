@@ -30,6 +30,13 @@ export const WidgetNode = Node.create({
       // new viz abstraction: the recipe is params, never data.
       data_params: { default: undefined },
       ui_params: { default: undefined },
+      // The Studio plot's name, which is how the assistant tells one chart
+      // from another (`[[chart N: <title>]]`) and how a placeholder finds
+      // its chart. Undeclared, ProseMirror dropped it on the way in, so
+      // every applied chart lost its name and every save stripped it from
+      // charts the server had written (2026-11-20). Not rendered: it is a
+      // label for the text, not a tooltip over the chart.
+      title: { default: undefined, rendered: false },
     }
   },
 

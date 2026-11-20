@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
+import { withoutPlaceholders } from '../utils/chartPlaceholders.js'
 import { Image } from '@tiptap/extension-image'
 import { Link } from '@tiptap/extension-link'
 import { Underline } from '@tiptap/extension-underline'
@@ -116,7 +117,7 @@ async function switchLanguage(lang) {
       activeTranslation.value = null
       activeLang.value = ''
       if (readOnlyEditor && report.value.content_doc?.version === 2) {
-        readOnlyEditor.commands.setContent(report.value.content_doc.tiptap)
+        readOnlyEditor.commands.setContent(withoutPlaceholders(report.value.content_doc.tiptap))
       }
     } else {
       const t = await getTranslation(reportId, lang)
@@ -125,7 +126,7 @@ async function switchLanguage(lang) {
       // Stale translation -> show the ORIGINAL document, never the drifted one.
       const doc = t.outdated ? report.value.content_doc : t.content_doc
       if (readOnlyEditor && doc?.version === 2) {
-        readOnlyEditor.commands.setContent(doc.tiptap)
+        readOnlyEditor.commands.setContent(withoutPlaceholders(doc.tiptap))
       }
     }
     requestAnimationFrame(() => { bodyVersion.value += 1 })
@@ -208,7 +209,9 @@ onMounted(async () => {
           // (see EntityMentionView).
           EntityMention,
         ],
-        content: report.value.content_doc.tiptap,
+        // A chart the author has not inserted yet is their business, not
+        // the reader's: unfilled placeholders are not shown.
+        content: withoutPlaceholders(report.value.content_doc.tiptap),
       })
     }
     // Open in the reader's UI language when that translation exists;
@@ -252,7 +255,7 @@ async function reread(event) {
     activeLang.value = ''
     await switchLanguage(lang)
   } else if (readOnlyEditor && fresh.content_doc?.version === 2) {
-    readOnlyEditor.commands.setContent(fresh.content_doc.tiptap)
+    readOnlyEditor.commands.setContent(withoutPlaceholders(fresh.content_doc.tiptap))
   }
   requestAnimationFrame(() => { bodyVersion.value += 1 })
   liveNote.value = event.actor_kind === 'agent' ? 'agent' : 'someone'

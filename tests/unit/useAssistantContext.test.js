@@ -19,14 +19,17 @@ describe('useAssistantContext', () => {
     expect(ctx.conversationKey.value).toBe('global')
     expect(ctx.reportContext.value).toBe('')
     expect(ctx.editorState.value).toEqual({})
-    expect(ctx.handlers.value).toEqual({ insert: null, applied: null })
+    expect(ctx.handlers.value).toEqual({ insert: null, applied: null, beforeTurn: null, storyWritten: null })
   })
 
   it('an editor registration publishes context, id, state and handlers', () => {
     const onInsert = () => {}
     const onApplied = () => {}
+    const onBeforeTurn = () => {}
+    const onStoryWritten = () => {}
     dispose = registerEditorContext({
       context: '# Doc', id: 'r-9', state: { doc: 1 }, onInsert, onApplied,
+      onBeforeTurn, onStoryWritten,
     })
     const ctx = useAssistantContext()
     expect(ctx.reportContext.value).toBe('# Doc')
@@ -34,6 +37,8 @@ describe('useAssistantContext', () => {
     expect(ctx.editorState.value).toEqual({ doc: 1 })
     expect(ctx.handlers.value.insert).toBe(onInsert)
     expect(ctx.handlers.value.applied).toBe(onApplied)
+    expect(ctx.handlers.value.beforeTurn).toBe(onBeforeTurn)
+    expect(ctx.handlers.value.storyWritten).toBe(onStoryWritten)
     expect(ctx.hasEditor.value).toBe(true)
     expect(ctx.conversationKey.value).toBe('report:r-9')
   })
@@ -46,7 +51,7 @@ describe('useAssistantContext', () => {
     expect(ctx.conversationKey.value).toBe('global')
     expect(ctx.reportContext.value).toBe('')
     expect(ctx.editorState.value).toEqual({})
-    expect(ctx.handlers.value).toEqual({ insert: null, applied: null })
+    expect(ctx.handlers.value).toEqual({ insert: null, applied: null, beforeTurn: null, storyWritten: null })
   })
 
   it('nullish registration fields default to empty', () => {
