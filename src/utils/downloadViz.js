@@ -124,9 +124,16 @@ function legendOf(el) {
   }))
 }
 
-function sourceLine() {
+// The credit a map shows for its basemap (© OpenStreetMap) goes with the
+// picture, as on screen.
+function creditOf(el) {
+  const attrib = el.querySelector('.maplibregl-ctrl-attrib-inner')
+  return attrib ? attrib.textContent.trim() : ''
+}
+
+function sourceLine(credit) {
   const host = (typeof location !== 'undefined' && location.hostname) || ''
-  return host.startsWith('www.') ? host.slice(4) : host
+  return [host.startsWith('www.') ? host.slice(4) : host, credit].filter(Boolean).join(' · ')
 }
 
 /**
@@ -134,7 +141,7 @@ function sourceLine() {
  * legend, source line) and the spot for the chart itself, so the svg and
  * the canvas renderers draw the same figure.
  */
-function layout({ title, legend, body, look }) {
+function layout({ title, legend, body, look, credit }) {
   const W = Math.max(Math.round(body.w) + PAD * 2, 360)
   const inner = W - PAD * 2
   const ops = []
@@ -161,7 +168,7 @@ function layout({ title, legend, body, look }) {
   }
   const at = { x: PAD + Math.max(0, (inner - body.w) / 2), y }
   y += body.h
-  const source = sourceLine()
+  const source = sourceLine(credit)
   if (source) {
     y += 18
     ops.push({ kind: 'text', x: W - PAD, y, text: source, px: 11, weight: 400, color: look.muted, anchor: 'end' })
@@ -194,9 +201,9 @@ function svgSize(svg) {
   return { w: Math.round(w), h: Math.round(h) }
 }
 
-function svgFigure(svg, { title, legend, look }) {
+function svgFigure(svg, { title, legend, look, credit }) {
   const body = svgSize(svg)
-  const fig = layout({ title, legend, body, look })
+  const fig = layout({ title, legend, body, look, credit })
   const chart = svg.cloneNode(true)
   inlineSvgStyles(svg, chart)
   chart.setAttribute('x', fig.at.x)
@@ -254,7 +261,7 @@ function drawOps(ctx, ops, font) {
   }
 }
 
-function downloadCanvases(canvases, name, { title, legend, look }) {
+function downloadCanvases(canvases, name, { title, legend, look, credit }) {
   // Composite every canvas layer (a single chart/map canvas, or sigma's
   // stacked WebGL + label layers) into the figure, then export PNG.
   let w = 0
@@ -263,7 +270,7 @@ function downloadCanvases(canvases, name, { title, legend, look }) {
   if (!w || !h) return
   const shown = canvases[0].getBoundingClientRect()
   const body = { w: Math.round(shown.width) || w, h: Math.round(shown.height) || h }
-  const fig = layout({ title, legend, body, look })
+  const fig = layout({ title, legend, body, look, credit })
   const out = document.createElement('canvas')
   out.width = fig.W * PNG_SCALE
   out.height = fig.H * PNG_SCALE
@@ -357,7 +364,7 @@ export function exportFormats(el) {
 export function downloadElementAsImage(el, name, { format, title = '' } = {}) {
   if (!el || typeof el.querySelectorAll !== 'function') return
   const base = sanitize(name)
-  const frame = { title, legend: legendOf(el), look: lookOf(el) }
+  const frame = { title, legend: legendOf(el), look: lookOf(el), credit: creditOf(el) }
   const canvases = Array.from(el.querySelectorAll('canvas'))
   if (canvases.length) return downloadCanvases(canvases, base, frame)
   const svg = el.querySelector('svg')

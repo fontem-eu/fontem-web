@@ -26,9 +26,22 @@ if (globalThis.window) maplibregl.setWorkerUrl(workerUrl)
 // `style.load` fires once and a late listener would wait forever.
 const styleReady = new WeakSet()
 
-/** `new maplibregl.Map(options)`, tracked so whenStyleReady can answer later. */
+/**
+ * `new maplibregl.Map(options)`, tracked so whenStyleReady can answer later.
+ *
+ * Every map keeps its last frame (`preserveDrawingBuffer`), so the actions
+ * menu can save it as a picture. WebGL otherwise clears the canvas once a
+ * frame is on screen, and a download read it empty: the figure came out as
+ * a title over blank page, black on the dark theme. The maps used to ask for
+ * this with a top-level `preserveDrawingBuffer: true`; maplibre 5 moved the
+ * option into `canvasContextAttributes` and has ignored that spelling since.
+ * tests/browser/answer-chart-export.spec.js reads the downloaded pixels.
+ */
 export function createMap(options) {
-  const map = new maplibregl.Map(options)
+  const map = new maplibregl.Map({
+    ...options,
+    canvasContextAttributes: { preserveDrawingBuffer: true, ...options.canvasContextAttributes },
+  })
   map.once('style.load', () => styleReady.add(map))
   return map
 }

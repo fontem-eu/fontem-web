@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 
 // maplibre needs a real GL context — fake the map; call the load handler so render() runs.
 const layerHandlers = {}
+const paints = [] // every paint property the map was given: [layer, property, value]
 vi.mock('maplibre-gl', () => {
   const makeMap = () => ({
     addControl() {},
@@ -11,7 +12,8 @@ vi.mock('maplibre-gl', () => {
       if (typeof cb === 'function') layerHandlers[`${evt}:${layerOrCb}`] = cb
     },
     once(evt, cb) { if (evt === 'load') cb() },
-    isStyleLoaded: () => true, getSource: () => null, addSource() {}, addLayer() {}, setPaintProperty() {}, remove() {},
+    isStyleLoaded: () => true, getSource: () => null, addSource() {}, addLayer() {}, remove() {},
+    setPaintProperty: (...a) => { paints.push(a) },
     getCanvas: () => ({ style: {} }),
   })
   // maplibre-gl 6 has no default export — these are named.
@@ -23,9 +25,42 @@ const fetchBoundaries = vi.fn()
 vi.mock('../../src/api/geo.js', () => ({ fetchBoundaries: (...a) => fetchBoundaries(...a) }))
 
 import StudioMap from '../../src/components/StudioMap.vue'
+import { useAtlasPalette } from '../../src/composables/useAtlasPalette.js'
+import { PALETTE_CATALOG, NULL_COLOR } from '../../src/widgets/atlas/colorScale.js'
+
+const { setPalette } = useAtlasPalette()
+
+// The colour maplibre would fill a region with, given the region's
+// properties: the subset of its expression language the map uses.
+function paintOf(expr, props) {
+  if (!Array.isArray(expr)) return expr
+  const [op, ...args] = expr
+  if (op === 'get') return props[args[0]]
+  if (op === '==') return paintOf(args[0], props) === paintOf(args[1], props)
+  if (op === 'case') {
+    for (let i = 0; i + 1 < args.length; i += 2) if (paintOf(args[i], props)) return paintOf(args[i + 1], props)
+    return paintOf(args[args.length - 1], props)
+  }
+  if (op === 'step') {
+    let out = args[1]
+    for (let i = 2; i < args.length; i += 2) if (paintOf(args[0], props) >= args[i]) out = args[i + 1]
+    return out
+  }
+  throw new Error(`paintOf: ${op}`)
+}
+const lastFill = () => paints.filter(([layer, prop]) => layer === 'nuts-fill' && prop === 'fill-color').at(-1)[2]
+const fillOf = (value) => paintOf(lastFill(), value == null ? { hasData: 0, value: 0 } : { hasData: 1, value })
+
+// Five regions with a row each and one without.
+const SIX = { type: 'FeatureCollection', features: ['AA', 'BB', 'CC', 'DD', 'EE', 'NV'].map((c) => ({ properties: { nuts_code: c } })) }
+const mapOf = (values) => mount(StudioMap, { props: {
+  rows: values.map((v, i) => [['AA', 'BB', 'CC', 'DD', 'EE'][i], v]),
+  columns: ['region', 'value'], geoCol: 'region', valueCol: 'value', level: 0,
+} })
 
 describe('StudioMap (studio choropleth)', () => {
-  beforeEach(() => { fetchBoundaries.mockReset() })
+  beforeEach(() => { fetchBoundaries.mockReset(); paints.length = 0 })
+  afterEach(() => { setPalette('auto') })
 
   it('joins rows to boundaries by NUTS code and reports coverage', async () => {
     fetchBoundaries.mockResolvedValue({ type: 'FeatureCollection', features: [
@@ -117,5 +152,42 @@ describe('StudioMap (studio choropleth)', () => {
     expect(ro.text()).toContain('rape_100k: 65.9')
     expect(ro.text()).toContain('foreign_pct: 8.8')
     w.unmount()
+  })
+
+  // The owner, 2026-11-20: maps in answers ignored the palette picked for Atlas.
+  it('paints the palette the reader picked for Atlas, and regions without a row grey', async () => {
+    setPalette('ylorrd')
+    fetchBoundaries.mockResolvedValue(SIX)
+    const w = mapOf([10, 20, 30, 40, 50])
+    await flushPromises()
+    expect([10, 20, 30, 40, 50].map(fillOf)).toEqual(PALETTE_CATALOG.ylorrd.stops)
+    expect(fillOf(null)).toBe(NULL_COLOR)
+    const swatches = w.findAll('[data-testid="map-legend-single"] [data-legend-color]')
+    expect(swatches.map((n) => n.attributes('data-legend-color'))).toEqual([...PALETTE_CATALOG.ylorrd.stops, NULL_COLOR])
+  })
+
+  it('repaints when the reader picks another palette', async () => {
+    fetchBoundaries.mockResolvedValue(SIX)
+    mapOf([10, 20, 30, 40, 50])
+    await flushPromises()
+    expect(fillOf(10)).toBe(PALETTE_CATALOG.viridis.stops[0]) // 'auto' on positive values
+    setPalette('greens')
+    await flushPromises()
+    expect([10, 50].map(fillOf)).toEqual([PALETTE_CATALOG.greens.stops[0], PALETTE_CATALOG.greens.stops[4]])
+  })
+
+  it('names each class in the legend a downloaded image carries', async () => {
+    fetchBoundaries.mockResolvedValue(SIX)
+    const w = mapOf([10, 20, 30, 40, 50])
+    await flushPromises()
+    const labels = w.findAll('[data-testid="map-legend-single"] [data-legend-label]').map((n) => n.attributes('data-legend-label'))
+    expect(labels).toEqual(['10–20', '20–30', '30–40', '40–50', '50', 'no data'])
+  })
+
+  it('takes the diverging palette for values on both sides of zero, centred on it', async () => {
+    fetchBoundaries.mockResolvedValue(SIX)
+    mapOf([-40, -20, 0, 20, 40])
+    await flushPromises()
+    expect([-40, -20, 0, 20, 40].map(fillOf)).toEqual(PALETTE_CATALOG.puor.stops)
   })
 })

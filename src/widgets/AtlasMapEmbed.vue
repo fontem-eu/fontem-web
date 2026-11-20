@@ -243,7 +243,6 @@ onMounted(() => {
   if (!container.value) return
   map = createMap({
     container: container.value,
-    preserveDrawingBuffer: true,
     // Inline OSM raster style — CSP allows tile.openstreetmap.org but NOT the
     // external openfreemap.org style URL, so fetching that style silently never
     // fires maplibre's 'load' event and the choropleth layer is never added

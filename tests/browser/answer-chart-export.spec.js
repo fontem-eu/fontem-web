@@ -7,15 +7,16 @@
  * the page's stylesheet, so in the file every line was filled black, the text
  * fell back to 16px serif, the grid vanished, and the legend and the title —
  * HTML around the svg — were not there at all. jsdom cannot see any of that:
- * it neither lays out nor paints. So this opens an answer with a line and a
- * bar chart (network stubbed; the pipeline and DuckDB run for real), downloads
- * each as SVG and as PNG, and looks at the pixels.
+ * it neither lays out nor paints. So this opens an answer with a line, a bar
+ * chart and a map (network stubbed; the pipeline, DuckDB and maplibre run for
+ * real), downloads them, and looks at the pixels.
  */
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
 const LINE = 'Average house price per m², Portugal and Spain'
 const BARS = 'Procurement spend by country, 2023'
+const MAP = 'Contracts per country, 2023'
 const YEARS = Array.from({ length: 14 }, (_, i) => 2010 + i)
 const ANSWER = {
   id: 'a1', question: 'How did house prices move?', visibility: 'public', status: 'ready',
@@ -24,12 +25,14 @@ const ANSWER = {
   revisions: [{ n: 1, instruction: null, requested_as: 'owner', created_at: '2026-11-20T10:00:00Z' }],
   current: {
     n: 1, verdicts: [], gaps: [], grounding: {},
-    body_md: `Prices rose in both.\n\n[[chart: ${LINE}]]\n\nSpend:\n\n[[chart: ${BARS}]]`,
+    body_md: `Prices rose in both.\n\n[[chart: ${LINE}]]\n\nSpend:\n\n[[chart: ${BARS}]]\n\nWhere:\n\n[[chart: ${MAP}]]`,
     charts: [
       { id: 'c1', name: LINE, spec: { chart: 'line', x: 'year', y: '', series: ['Portugal', 'Spain'],
         sources: [{ name: 'prices', lang: 'sql', query: 'select prices' }], transform: '' } },
       { id: 'c2', name: BARS, spec: { chart: 'bar_h', x: 'country', y: 'spend',
         sources: [{ name: 'spend', lang: 'sql', query: 'select spend' }], transform: '' } },
+      { id: 'c3', name: MAP, spec: { chart: 'atlas_map', x: 'country', y: 'contracts', level: 0,
+        sources: [{ name: 'contracts', lang: 'sql', query: 'select contracts' }], transform: '' } },
     ],
   },
 }
@@ -39,9 +42,30 @@ const ROWS = {
   'select spend': { columns: ['country', 'spend'], rows: [
     ['Germany', 182340000], ['France', 151200000], ['Italy', 98760000],
     ['Spain', 76540000], ['Portugal', 23450000], ['Netherlands', 19870000]] },
+  'select contracts': { columns: ['country', 'contracts'],
+    rows: [['AA', 10], ['BB', 20], ['CC', 30], ['DD', 40], ['EE', 50]] },
 }
 
+// Five square "countries" in a row under the map's opening view ([10, 51],
+// zoom 3), one per class of the five-colour ramp, and a sixth with no data.
+const square = (w, s, e, n) => [[[w, s], [e, s], [e, n], [w, n], [w, s]]]
+const BOUNDARIES = {
+  type: 'FeatureCollection',
+  features: ['AA', 'BB', 'CC', 'DD', 'EE', 'NV'].map((code, i) => ({
+    type: 'Feature',
+    properties: { nuts_code: code, name: `Land ${code}`, country_a3: null },
+    geometry: { type: 'Polygon', coordinates: square(-26 + i * 11, 42, -17 + i * 11, 58) },
+  })),
+}
+
+// The palettes, as Atlas offers them (src/widgets/atlas/colorScale.js).
+const YLORRD = ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026']
+const VIRIDIS = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725']
+const NO_DATA = '#cccccc'
+
 async function stubNetwork(page) {
+  // No basemap: the map's own colours are what is measured.
+  await page.route(/tile\.openstreetmap\.org/, (route) => route.abort())
   await page.route(/\/(api|capi)\//, (route) => {
     const req = route.request()
     const path = new URL(req.url()).pathname
@@ -49,6 +73,7 @@ async function stubNetwork(page) {
       route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
     if (path === '/capi/answers/a1') return json(ANSWER)
     if (path === '/api/query/sql') return json(ROWS[JSON.parse(req.postData()).query])
+    if (path === '/api/geo/nuts-boundaries') return json(BOUNDARIES)
     return json({ detail: 'stubbed' }, 401)
   })
 }
@@ -95,6 +120,33 @@ async function look(page, mime, bytes) {
   }, src)
 }
 
+/**
+ * The share of an image's pixels painted in each of `fills`: a colour laid
+ * at `alpha` over the figure's background, read from its top-left corner.
+ */
+async function shares(page, bytes, fills) {
+  const src = `data:image/png;base64,${bytes.toString('base64')}`
+  return page.evaluate(async ({ url, fills }) => {
+    const img = new Image()
+    await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url })
+    const c = document.createElement('canvas')
+    c.width = img.naturalWidth; c.height = img.naturalHeight
+    const ctx = c.getContext('2d')
+    ctx.drawImage(img, 0, 0)
+    const px = ctx.getImageData(0, 0, c.width, c.height).data
+    const bg = [px[0], px[1], px[2]]
+    const rgb = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+    const want = fills.map(({ hex, alpha }) => rgb(hex).map((v, k) => alpha * v + (1 - alpha) * bg[k]))
+    const hits = fills.map(() => 0)
+    for (let i = 0; i < px.length; i += 4) {
+      want.forEach((w, j) => {
+        if (Math.abs(px[i] - w[0]) <= 6 && Math.abs(px[i + 1] - w[1]) <= 6 && Math.abs(px[i + 2] - w[2]) <= 6) hits[j]++
+      })
+    }
+    return hits.map((h) => h / (px.length / 4))
+  }, { url: src, fills })
+}
+
 test.describe('an answer chart, downloaded', () => {
   test('as SVG: the chart with its title, legend and look', async ({ page }) => {
     const charts = await openAnswer(page)
@@ -130,5 +182,34 @@ test.describe('an answer chart, downloaded', () => {
     expect(value.x + value.width).toBeLessThanOrEqual(box.x + box.width)
     const { bytes } = await download(page, charts.nth(1), 'pocket-download-svg-btn')
     expect(bytes.toString('utf8')).toContain(`>${BARS}</text>`)
+  })
+
+  // The owner, 2026-11-20: a map exported as an image came out black, and
+  // answer maps ignored the palette chosen for Atlas.
+  test('a map: the regions as drawn, in the palette the reader chose', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('gmr-atlas-palette', 'ylorrd'))
+    const charts = await openAnswer(page)
+    const map = charts.nth(2)
+    // Drawn: a region answers the pointer only once its fill is on screen.
+    const canvas = map.locator('[data-testid="studio-map"] canvas')
+    await canvas.scrollIntoViewIfNeeded()
+    const box = await canvas.boundingBox()
+    await expect(async () => {
+      await page.mouse.move(box.x + box.width / 2 + 3, box.y + box.height / 2 + 3)
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await expect(map.getByTestId('map-hover-readout')).toBeVisible({ timeout: 500 })
+    }).toPass({ timeout: 30_000 })
+    const { name, bytes } = await download(page, map, 'pocket-download-btn')
+    await test.info().attach('map.png', { body: bytes, contentType: 'image/png' })
+    expect(name).toMatch(/\.png$/)
+    const [ylorrd, noData, viridis] = [
+      YLORRD.map((hex) => ({ hex, alpha: 0.75 })),
+      [{ hex: NO_DATA, alpha: 0.55 }],
+      VIRIDIS.map((hex) => ({ hex, alpha: 0.75 })),
+    ]
+    const seen = await shares(page, bytes, [...ylorrd, ...noData, ...viridis])
+    // Each region is about 2% of the figure: every class, and the no-data one.
+    for (const share of seen.slice(0, 6)) expect(share).toBeGreaterThan(0.005)
+    for (const share of seen.slice(6)) expect(share).toBeLessThan(0.0005)
   })
 })

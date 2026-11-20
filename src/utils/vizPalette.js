@@ -22,12 +22,12 @@ export const CATEGORICAL = [
 
 export const categorical = (i) => CATEGORICAL[((i % CATEGORICAL.length) + CATEGORICAL.length) % CATEGORICAL.length]
 
-// Sequential (magnitude) — one hue, light→dark. Matches the choropleth ramp.
+// Sequential (magnitude) — one hue, light→dark. Maps do not use it: they paint
+// in the reader's Atlas palette (widgets/atlas/colorScale.js).
 export const SEQUENTIAL_BLUE = ['#f1f5f9', '#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a']
 
 // Diverging (polarity) — two hues + a neutral grey midpoint. Low = blue,
-// mid = grey (reads as "nothing"), high = red. Used for correlation (−1..+1)
-// and the value-by-alpha map's colour scale.
+// mid = grey (reads as "nothing"), high = red. Used for correlation (−1..+1).
 export const DIVERGING = { low: '#2a78d6', mid: '#e9e7e2', high: '#e34948' }
 
 // Bivariate 3×3 choropleth (Stevens / Brewer). Index [i1][i2], i∈{0,1,2},

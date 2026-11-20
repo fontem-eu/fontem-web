@@ -127,6 +127,24 @@ describe('downloadElementAsImage — format dispatch', () => {
   })
 })
 
+describe('downloadElementAsImage — a map', () => {
+  it('carries the credit the map shows for its basemap', () => {
+    const texts = []
+    HTMLCanvasElement.prototype.getContext.mockImplementation(() => ({
+      fillRect() {}, drawImage() {}, scale() {}, beginPath() {}, arc() {}, fill() {},
+      fillText: (text) => { texts.push(text) }, fillStyle: '', font: '', textAlign: '',
+    }))
+    const el = elWith('<canvas></canvas><div class="maplibregl-ctrl-attrib-inner"> © OpenStreetMap </div>')
+    const canvas = el.querySelector('canvas')
+    canvas.width = 300
+    canvas.height = 200
+    downloadElementAsImage(el, 'map', { title: 'Contracts per country' })
+    expect(downloads[0].filename).toBe('map.png')
+    expect(texts).toContain('Contracts per country')
+    expect(texts).toContain(`${location.hostname} · © OpenStreetMap`)
+  })
+})
+
 describe('downloadElementAsImage — text snapshot escaping', () => {
   // The HTML path falls back to a hand-built SVG when rasterising fails,
   // and that SVG interpolates page text directly. Unescaped markup there

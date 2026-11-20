@@ -182,7 +182,6 @@ watch(atlasPalette, () => { if (map) refresh() })
 onMounted(() => {
   map = createMap({
     container: container.value,
-    preserveDrawingBuffer: true,
     style: {
       version: 8,
       sources: {

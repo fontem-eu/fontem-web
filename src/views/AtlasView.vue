@@ -692,7 +692,6 @@ function _createMap() {
   if (!container.value || map) return
   map = createMap({
     container: container.value,
-    preserveDrawingBuffer: true,
     style: {
       version: 8,
       sources: {

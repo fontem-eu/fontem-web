@@ -5,9 +5,15 @@
  * CSP-safe inline OSM basemap (tile.openstreetmap.org is allowed by img-src).
  * A coverage readout ("matched N of M") makes a wrong column/level obvious.
  *
+ * Colours are the palette the reader picked for Atlas (preferences), as on
+ * every other map here, from the same catalogue (widgets/atlas/colorScale.js);
+ * a region the result has no row for is painted Atlas's no-data grey. Until
+ * 2026-11-20 this map had a fixed blue ramp of its own, so answer maps
+ * ignored the preference.
+ *
  * Bivariate modes (a 2nd value column):
- *   - 'alpha'      value-by-alpha (Roth 2010): colour = var1 on a blue↔red
- *                  diverging scale, opacity = var2 (magnitude).
+ *   - 'alpha'      value-by-alpha (Roth 2010): colour = var1 on the reader's
+ *                  diverging palette, opacity = var2 (magnitude).
  *   - 'choropleth' classic 3×3 bivariate choropleth (Stevens/Brewer): both
  *                  vars split into terciles → a 2D colour grid + a 3×3 legend.
  */
@@ -15,7 +21,9 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 // Always through the wrapper: it wires the web worker the region layers need.
 import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
 import { fetchBoundaries } from '../api/geo.js'
-import { SEQUENTIAL_BLUE, DIVERGING, BIVARIATE_3X3, tercileBreaks, tercileClass } from '../utils/vizPalette.js'
+import { BIVARIATE_3X3, tercileBreaks, tercileClass } from '../utils/vizPalette.js'
+import { paletteColors, buildColorExpression, legendStops, NULL_COLOR } from '../widgets/atlas/colorScale.js'
+import { useAtlasPalette } from '../composables/useAtlasPalette.js'
 
 const props = defineProps({
   rows: { type: Array, default: () => [] },
@@ -35,7 +43,7 @@ const bounds = ref({ lo: 0, hi: 0 })
 const bounds2 = ref({ lo: 0, hi: 0 })
 let map = null
 const _geoCache = {}
-const COLOR_STOPS = SEQUENTIAL_BLUE
+const { palette } = useAtlasPalette()
 const BIV_FLAT = BIVARIATE_3X3.flat() // index i1*3 + i2
 const NO_DATA = ['==', ['get', 'hasData'], 0] // maplibre predicate: unmatched region
 
@@ -62,33 +70,57 @@ async function boundariesFor(level) {
   return JSON.parse(JSON.stringify(_geoCache[level]))
 }
 
-// Single-var blue step expression (strictly-ascending inputs; ties dropped).
-function stepPaint(values) {
-  const vs = values.filter((v) => v > 0).sort((a, b) => a - b)
-  bounds.value = { lo: vs[0] || 0, hi: vs[vs.length - 1] || 0 }
-  if (vs.length < 2 || vs[0] === vs[vs.length - 1]) return COLOR_STOPS[COLOR_STOPS.length - 1]
-  const stops = []
-  let prev = -Infinity
-  COLOR_STOPS.slice(1).forEach((color, i) => {
-    const idx = Math.floor(((i + 1) / COLOR_STOPS.length) * vs.length)
-    const t = vs[Math.max(0, idx - 1)] || 0
-    if (t > prev) { stops.push(t, color); prev = t }
+// var1 in the reader's palette: { color: the fill expression, classes: one
+// { color, from, to } per colour in use, for the legend }.
+//
+// Values on both sides of zero are diverging: Atlas's classes, on a window
+// symmetric about zero so a colour's strength means the same distance from
+// it either way. Anything else is sequential, in quantile classes: query
+// results are often skewed, and equal-width classes would put nearly every
+// region in the bottom one.
+function singlePaint(values) {
+  const vs = values.filter(Number.isFinite).sort((a, b) => a - b)
+  const lo = vs[0] ?? 0
+  const hi = vs[vs.length - 1] ?? 0
+  bounds.value = { lo, hi }
+  if (lo < 0 && hi > 0) {
+    const m = Math.max(-lo, hi)
+    const opts = { bounds: [-m, m], kind: 'diverging', palette: palette.value }
+    const stops = legendStops(opts)
+    const classes = stops.slice(0, -1).map((st, i) => ({ color: st.color, from: st.value, to: stops[i + 1].value }))
+    return { color: buildColorExpression(opts), classes }
+  }
+  const colours = paletteColors('sequential', palette.value)
+  const top = colours[colours.length - 1]
+  if (!vs.length) return { color: top, classes: [] }
+  if (lo === hi) return { color: top, classes: [{ color: top, from: lo, to: hi }] }
+  // Class k starts at the value ranked k/K of the way up. Tied values cannot
+  // be split, so a class that would start where the one below does is
+  // dropped (MapLibre needs strictly ascending steps).
+  const steps = []
+  colours.forEach((color, k) => {
+    const from = vs[Math.floor((k * vs.length) / colours.length)]
+    if (k > 0 && from > (steps.length ? steps[steps.length - 1].from : lo)) steps.push({ color, from })
   })
-  if (!stops.length) return COLOR_STOPS[COLOR_STOPS.length - 1]
-  return ['step', ['get', 'value'], COLOR_STOPS[0], ...stops]
+  if (!steps.length) steps.push({ color: top, from: hi })
+  const classes = [{ color: colours[0], from: lo }, ...steps]
+    .map((c, i, all) => ({ ...c, to: i + 1 < all.length ? all[i + 1].from : hi }))
+  return { color: ['step', ['get', 'value'], colours[0], ...steps.flatMap((st) => [st.from, st.color])], classes }
 }
 
-// Diverging blue↔grey↔red interpolate on var1, centred at the median.
+// var1 on the reader's diverging palette, centred at the median.
 function divergingPaint(values) {
   const vs = values.filter(Number.isFinite).sort((a, b) => a - b)
   const lo = vs[0]; const hi = vs[vs.length - 1]
   bounds.value = { lo: lo || 0, hi: hi || 0 }
-  if (vs.length < 2 || lo === hi) return DIVERGING.mid
+  const [c0, c1, c2, c3, c4] = paletteColors('diverging', palette.value)
+  if (vs.length < 2 || lo === hi) return c2
   let mid = vs[Math.floor(vs.length / 2)]
   const eps = (hi - lo) * 1e-6
   if (mid <= lo) mid = lo + eps
   if (mid >= hi) mid = hi - eps
-  return ['interpolate', ['linear'], ['get', 'value'], lo, DIVERGING.low, mid, DIVERGING.mid, hi, DIVERGING.high]
+  return ['interpolate', ['linear'], ['get', 'value'],
+    lo, c0, (lo + mid) / 2, c1, mid, c2, (mid + hi) / 2, c3, hi, c4]
 }
 
 // Opacity from var2 (magnitude). No-data regions fade right out.
@@ -101,7 +133,8 @@ function alphaOpacity(values2) {
     ['interpolate', ['linear'], ['get', 'value2'], lo, 0.2, hi, 0.92]]
 }
 
-const legend = ref({ mode: 'none', breaksA: [0, 0], breaksB: [0, 0] })
+const legend = ref({ mode: 'none', classes: [], breaksA: [0, 0], breaksB: [0, 0] })
+const noData = ref(false) // some region is shown without a value
 
 // Region readout — populated on hover (desktop) or tap (touch devices).
 const hovered = ref(null)
@@ -125,6 +158,7 @@ async function render() {
       if (key) { codes.add(key); vals.push(v); if (lookup2.has(key)) vals2.push(v2) }
     }
     coverage.value = { matched: codes.size, total: lookup.size }
+    noData.value = geojson.features.some((f) => !f.properties.hasData)
 
     let fillColor; let fillOpacity
     if (mode.value === 'choropleth') {
@@ -138,15 +172,16 @@ async function render() {
       match.push('#e0e0e0')
       fillColor = match
       fillOpacity = ['case', NO_DATA, 0.12, 0.82]
-      legend.value = { mode: 'choropleth', breaksA: ba, breaksB: bb }
+      legend.value = { mode: 'choropleth', classes: [], breaksA: ba, breaksB: bb }
     } else if (mode.value === 'alpha') {
       fillColor = divergingPaint(vals)
       fillOpacity = alphaOpacity(vals2)
-      legend.value = { mode: 'alpha', breaksA: [0, 0], breaksB: [0, 0] }
+      legend.value = { mode: 'alpha', classes: [], breaksA: [0, 0], breaksB: [0, 0] }
     } else {
-      fillColor = stepPaint(vals)
-      fillOpacity = 0.75
-      legend.value = { mode: 'none', breaksA: [0, 0], breaksB: [0, 0] }
+      const paint = singlePaint(vals)
+      fillColor = ['case', NO_DATA, NULL_COLOR, paint.color]
+      fillOpacity = ['case', NO_DATA, 0.55, 0.75]
+      legend.value = { mode: 'none', classes: paint.classes, breaksA: [0, 0], breaksB: [0, 0] }
     }
 
     const apply = () => {
@@ -190,10 +225,18 @@ onMounted(() => {
   render()
 })
 onBeforeUnmount(() => { if (map) { map.remove(); map = null } })
-watch(() => [props.rows, props.geoCol, props.valueCol, props.value2Col, props.bivariate, props.level], render, { deep: true })
+// Re-paint when the reader picks another palette in preferences.
+watch(() => [props.rows, props.geoCol, props.valueCol, props.value2Col, props.bivariate, props.level, palette.value], render, { deep: true })
 
-const fmt = (v) => (v >= 1e9 ? `${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : `${Math.round(v)}`)
-const DIVERGING_STOPS = [DIVERGING.low, DIVERGING.mid, DIVERGING.high]
+function fmt(v) {
+  const a = Math.abs(v)
+  if (a >= 1e9) return `${(v / 1e9).toFixed(1)}B`
+  if (a >= 1e6) return `${(v / 1e6).toFixed(1)}M`
+  if (a >= 1e3) return `${(v / 1e3).toFixed(1)}K`
+  return a >= 100 || a === 0 ? `${Math.round(v)}` : `${Number(v.toPrecision(2))}`
+}
+const range = (c) => (c.from === c.to ? fmt(c.from) : `${fmt(c.from)}–${fmt(c.to)}`)
+const divergingColours = computed(() => paletteColors('diverging', palette.value))
 </script>
 
 <template>
@@ -217,17 +260,27 @@ const DIVERGING_STOPS = [DIVERGING.low, DIVERGING.mid, DIVERGING.high]
         <span v-else class="muted">—</span>
       </span>
 
-      <!-- single-variable legend -->
-      <span v-if="!loading && !error && legend.mode === 'none' && bounds.hi" class="legend" data-testid="map-legend-single">
+      <!-- single-variable legend; data-legend-* puts it in a downloaded image -->
+      <span v-if="!loading && !error && legend.mode === 'none' && legend.classes.length" class="legend" data-testid="map-legend-single">
         <span class="muted">{{ valueCol }}:</span>
-        <i v-for="c in COLOR_STOPS" :key="c" class="sw" :style="{ background: c }" />
+        <i
+          v-for="c in legend.classes" :key="c.from" class="sw" :style="{ background: c.color }"
+          :title="range(c)" :data-legend-label="range(c)" :data-legend-color="c.color"
+        />
         <span class="muted">{{ fmt(bounds.lo) }}–{{ fmt(bounds.hi) }}</span>
+        <template v-if="noData">
+          <i
+            class="sw nodata" :style="{ background: NULL_COLOR }"
+            :data-legend-label="$t('atlas_legend.no_data')" :data-legend-color="NULL_COLOR"
+          />
+          <span class="muted">{{ $t('atlas_legend.no_data') }}</span>
+        </template>
       </span>
 
       <!-- value-by-alpha legend: diverging colour + opacity note -->
       <span v-else-if="!loading && !error && legend.mode === 'alpha'" class="legend" data-testid="map-legend-alpha">
         <span class="muted">{{ valueCol }}:</span>
-        <i v-for="c in DIVERGING_STOPS" :key="c" class="sw" :style="{ background: c }" />
+        <i v-for="c in divergingColours" :key="c" class="sw" :style="{ background: c }" />
         <span class="muted">{{ fmt(bounds.lo) }}–{{ fmt(bounds.hi) }}</span>
         <span class="muted biv-sep">· {{ $t('studio_map.opacity') }} = {{ value2Col }}</span>
       </span>
@@ -259,6 +312,7 @@ const DIVERGING_STOPS = [DIVERGING.low, DIVERGING.mid, DIVERGING.high]
 .hovbox { display: flex; align-items: center; gap: 0.4rem; }
 .legend { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
 .sw { width: 0.9rem; height: 0.7rem; border-radius: 2px; display: inline-block; }
+.sw.nodata { margin-left: 0.5rem; }
 .biv-sep { margin-left: 0.4rem; }
 .biv-key { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.5rem; font-size: 0.66rem; color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 .biv-grid-wrap { display: flex; align-items: center; gap: 0.25rem; }

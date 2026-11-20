@@ -1,7 +1,8 @@
 /**
  * Atlas colour scale — single source of truth for choropleth painting.
  *
- * Used by AtlasView, AtlasMapEmbed, and EntityNutsMap. The three
+ * Used by AtlasView, AtlasMapEmbed, and EntityNutsMap, and for its
+ * palettes by StudioMap (the maps in answers and Data Studio). The three
  * components used to each carry their own copy of a hardcoded
  * blue→red ramp (red is bad for red/green CVD; the same colour
  * meant different values across years). This module replaces that
@@ -147,7 +148,8 @@ export const NULL_COLOR = '#cccccc'
 
 /**
  * Resolve the user's palette preference + the dataset's data shape
- * to a concrete colour array.
+ * to a concrete colour array. Also used by StudioMap (answer and
+ * Data Studio maps), which classes its values its own way.
  *
  *   palette === 'auto' (default) → viridis for sequential, PuOr for diverging
  *   palette === 'viridis'        → viridis (regardless of kind)
@@ -157,7 +159,7 @@ export const NULL_COLOR = '#cccccc'
  *                                  on diverging data still gets PuOr
  *                                  rather than a broken-looking ramp
  */
-function _palette(kind, palette = 'auto') {
+export function paletteColors(kind, palette = 'auto') {
   const choice = PALETTES[palette]
   if (!choice || choice.family === 'auto') {
     // Default: pick by data kind.
@@ -242,7 +244,7 @@ export function deriveBounds(sliceStats, { useFullRange = false } = {}) {
 export function buildColorExpression({ bounds, kind = 'sequential', log = false, palette = 'auto' }) {
   if (!bounds) return NULL_COLOR
   const [lo, hi] = bounds
-  const colours = _palette(kind, palette)
+  const colours = paletteColors(kind, palette)
   // Degenerate bounds — every data point shares the same value (e.g.
   // a company with contracts in exactly one country, or many countries
   // but all of count 1). _linearStops would otherwise produce 4 stops
@@ -281,7 +283,7 @@ export function buildColorExpression({ bounds, kind = 'sequential', log = false,
 export function legendStops({ bounds, kind = 'sequential', log = false, palette = 'auto' }) {
   if (!bounds) return []
   const [lo, hi] = bounds
-  const colours = _palette(kind, palette)
+  const colours = paletteColors(kind, palette)
   // Degenerate: same min/max → a single solid swatch matching the
   // single-colour map expression. Returning multi-stops here would
   // render duplicate breakpoints on the legend and disagree with
