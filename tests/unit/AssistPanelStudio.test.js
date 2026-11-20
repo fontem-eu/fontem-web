@@ -224,7 +224,10 @@ async function submit(w, text = 'count the companies') {
 
 /** Mount, open, send: the stream is consumed to the end before returning. */
 async function sendAndStream(chunks, props = {}) {
-  stubFetch(() => streamOf(chunks))
+  // The scripted turn once. A decision on its card resumes the agent with a
+  // turn of its own (AssistPanel handOver), which here simply ends.
+  let turns = 0
+  stubFetch(() => streamOf(turns++ === 0 ? chunks : ['event: done\ndata: {}\n\n']))
   const w = mountPanel(props)
   await openPanel(w)
   await submit(w)

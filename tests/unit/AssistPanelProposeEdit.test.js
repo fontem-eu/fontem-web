@@ -89,8 +89,11 @@ function streamOf(chunks) {
 }
 
 async function sendAndStream(chunks, props = {}) {
+  // The scripted turn once. A decision on its card resumes the agent with a
+  // turn of its own (AssistPanel handOver), which here simply ends.
+  let turns = 0
   const fetchMock = vi.fn(async (url) => (String(url).includes('/assist/chat/stream')
-    ? streamOf(chunks)
+    ? streamOf(turns++ === 0 ? chunks : ['event: done\ndata: {}\n\n'])
     : { ok: true, json: async () => ({}) }))
   vi.stubGlobal('fetch', fetchMock)
 

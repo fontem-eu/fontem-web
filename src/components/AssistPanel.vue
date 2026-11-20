@@ -438,6 +438,8 @@ function enrichProposalFromResult(r) {
   const carried = {}
   if (parsed.content_json !== undefined) carried.content_json = parsed.content_json
   if (parsed.at_block !== undefined) carried.at_block = parsed.at_block
+  // The chart's name, for the line that tells the agent what was decided.
+  if (parsed.plot_name !== undefined) carried.plot_name = parsed.plot_name
   if (!Object.keys(carried).length) return
   const key = argsKey(r.args)
   for (const msg of messages.value) {
@@ -887,15 +889,23 @@ onUnmounted(() => {
 
 // ── Send message ─────────────────────────────────────────────
 
-async function send() {
-  const text = input.value.trim()
+// `decisions`: the line that hands a turn back to the agent once the user
+// has decided everything it asked (see handOver). A form submit passes its
+// event here, which is not a string.
+async function send(decisions) {
+  const resuming = typeof decisions === 'string'
+  const text = (resuming ? decisions : input.value).trim()
   // Locked while a proposed query awaits the user's decision. The next
   // turn would show the model the editor's text, which is not the text it
   // just proposed and not yet the text the user has kept either.
   if (!text || loading.value || studioLocked.value) return
 
-  messages.value.push({ role: 'user', text })
-  input.value = ''
+  messages.value.push({ role: 'user', text, decisions: resuming })
+  if (!resuming) {
+    input.value = ''
+    // Typing something else is moving on: the cards stay, the resume goes.
+    handOver = null
+  }
   loading.value = true
   error.value = null
   streamPhase.value = 'connecting'
@@ -1030,6 +1040,8 @@ function newTurn(key) {
     // longer one bubble, and the end-of-stream work -- parsing, accept-all
     // -- is about the TURN, not about whichever bubble happened to be last.
     turnBubbles: [],
+    // Pages the agent asked to open this turn: decisions, like its cards.
+    turnNavs: [],
     toolMsg: null,
     done: false,
     stopped: null,
@@ -1304,12 +1316,14 @@ async function handleEvent(turn, eventType, eventData) {
     try {
       const target = JSON.parse(eventData).path
       if (isNavigable(target)) {
-        messages.value.push(reactive({
+        const nav = reactive({
           role: 'nav',
           path: target,
           label: describeRoute(target, routeManifest) || target,
           state: 'pending',
-        }))
+        })
+        messages.value.push(nav)
+        turn.turnNavs.push(nav)
         await nextTick()
         scrollToBottom()
       }
@@ -1393,6 +1407,7 @@ async function finishTurn(turn) {
       }
     }
   }
+  await handOverTo(awaitingIn(turn.turnBubbles, turn.turnNavs))
 }
 
 /** A turn found running when a conversation opens: the page was reloaded or
@@ -1562,6 +1577,57 @@ function parseProposals(text) {
   return proposals
 }
 
+// ── Handing over ────────────────────────────────────────────
+// The server ends a turn once it has put a decision to the user: a card to
+// apply, a query diff, a page to open (fontem-community-api turn_steps,
+// HAND_OVER, 2026-11-20). Before, the agent kept writing and the cards the
+// user had to act on scrolled away under its output. Now they wait at the
+// end of the turn, the first one in view; once the last is decided, the
+// agent is told what was decided and carries on.
+let handOver = null   // { waiting: Set of cards and page asks, decided: [] }
+
+/** The turn's cards and page asks that still need the user. */
+function awaitingIn(bubbles, navs) {
+  const waiting = []
+  for (const bubble of bubbles) {
+    for (const p of bubble.proposals || []) {
+      if (!p.applied && !p.refused && !p.superseded) waiting.push(p)
+    }
+  }
+  for (const nav of navs) if (nav.state === 'pending') waiting.push(nav)
+  return waiting
+}
+
+async function handOverTo(waiting) {
+  handOver = waiting.length ? { waiting: new Set(waiting), decided: [] } : null
+  if (!handOver) return
+  for (const item of waiting) item.awaiting = true
+  await nextTick()
+  // The first decision, not the end of the stream: with several cards the
+  // earliest is the one that would otherwise be scrolled past.
+  messagesEl.value?.querySelector('[data-awaiting="true"]')
+    ?.scrollIntoView?.({ block: 'center' })
+}
+
+/** What one decision was about, in the user's words for the agent. */
+function describeDecision(item) {
+  if (item.role === 'nav') return item.label || item.path
+  const what = item.params?.title || item.params?.plot_name || item.plot_name || ''
+  return what ? `${item.action.replace(/_/g, ' ')} "${what}"` : item.action.replace(/_/g, ' ')
+}
+
+/** Record a decision; with the turn's last one made, hand the turn back. */
+function decided(item, verb) {
+  item.awaiting = false
+  if (!handOver?.waiting.has(item)) return
+  handOver.waiting.delete(item)
+  handOver.decided.push(t(`assist.decision_${verb}`, { what: describeDecision(item) }))
+  if (handOver.waiting.size) return
+  const line = t('assist.decisions_made', { list: handOver.decided.join('; ') })
+  handOver = null
+  send(line)
+}
+
 async function applyProposal(proposal, msgIndex, auto = false) {
   // Belt and braces: the button is hidden for both states, but accept-all
   // walks the array directly.
@@ -1572,7 +1638,7 @@ async function applyProposal(proposal, msgIndex, auto = false) {
     const msg = messages.value[msgIndex]
     if (msg?.proposals) {
       const idx = msg.proposals.indexOf(proposal)
-      if (idx >= 0) msg.proposals[idx] = { ...proposal, applied: true, autoApplied: auto }
+      if (idx >= 0) msg.proposals[idx] = { ...proposal, applied: true, autoApplied: auto, awaiting: false }
     }
     // Hand the parent enough context to persist the change correctly:
     // 'content' edits live only in the local editor until the parent
@@ -1582,6 +1648,7 @@ async function applyProposal(proposal, msgIndex, auto = false) {
       category: result.category,
       params: result.params,
     })
+    decided(proposal, 'applied')
   } else {
     error.value = `Edit failed: ${result.error}`
   }
@@ -1593,6 +1660,8 @@ function dismissProposal(proposal, msgIndex) {
   if (msg?.proposals) {
     msg.proposals = msg.proposals.filter(p => p !== proposal)
   }
+  decided(proposal, 'rejected')
+  return undefined
 }
 
 /*
@@ -1652,8 +1721,9 @@ async function acceptProposedQuery(proposal) {
     error.value = t('studio_query.proposal_error', { error: studioProposal.error.value || '' })
     return
   }
-  replaceCard(proposal, { applied: true })
+  replaceCard(proposal, { applied: true, awaiting: false })
   studioCard = null
+  decided(proposal, 'applied')
 }
 
 /** Reject it: the lock lifts, the editor drops the diff, the card goes. */
@@ -1663,6 +1733,7 @@ function rejectProposedQuery(proposal) {
     studioCard = null
   }
   removeCard(proposal)
+  decided(proposal, 'rejected')
 }
 
 /* The notice above the composer: same decisions, aimed at the card that
@@ -1718,12 +1789,14 @@ function acceptNavigation(msg) {
   if (!msg || msg.state !== 'pending') return
   msg.state = 'accepted'
   if (isNavigable(msg.path)) router?.push(msg.path)
+  decided(msg, 'opened')
 }
 
 /** The user said no. The bubble stays, as a record of what was offered. */
 function declineNavigation(msg) {
   if (!msg || msg.state !== 'pending') return
   msg.state = 'declined'
+  decided(msg, 'stayed')
 }
 
 function insertSuggestion(suggestion) {
@@ -1983,7 +2056,12 @@ defineExpose({ applyProposal, messages })
           class="assist-msg"
           :class="'assist-msg--' + msg.role"
         >
-          <div v-if="msg.role === 'user'" class="msg-user">{{ msg.text }}</div>
+          <div
+            v-if="msg.role === 'user'"
+            class="msg-user"
+            :class="{ 'msg-user--decisions': msg.decisions }"
+            :data-testid="msg.decisions ? 'assist-decisions' : null"
+          >{{ msg.text }}</div>
           <!-- The model's working-out, one block per stretch of it, beside the
                action it led to. Open while it is the thing being written, so a
                long turn is never a blank wait; folded once anything follows, so
@@ -2013,6 +2091,7 @@ defineExpose({ applyProposal, messages })
                 class="msg-proposal"
                 :class="{ 'proposal-applied': p.applied, 'proposal-refused-card': p.refused }"
                 :data-testid="`assist-proposal-${pi}`"
+                :data-awaiting="p.awaiting ? 'true' : null"
               >
                 <div class="proposal-header">
                   <span class="proposal-action" data-testid="proposal-action">{{ p.action.replace(/_/g, ' ') }}</span>
@@ -2075,7 +2154,12 @@ defineExpose({ applyProposal, messages })
                including when accept-all is on: that toggle is about edits
                to an article the user is looking at, not about being moved
                to another page. -->
-          <div v-else-if="msg.role === 'nav'" class="msg-nav" data-testid="assist-nav">
+          <div
+            v-else-if="msg.role === 'nav'"
+            class="msg-nav"
+            data-testid="assist-nav"
+            :data-awaiting="msg.awaiting ? 'true' : null"
+          >
             <div class="nav-ask">{{ $t('assist.navigate_ask', { page: msg.label }) }}</div>
             <div class="nav-path">{{ msg.path }}</div>
             <div v-if="msg.state === 'pending'" class="nav-buttons">
@@ -2757,6 +2841,15 @@ defineExpose({ applyProposal, messages })
   font-size: 0.8rem;
   max-width: 90%;
   margin-left: auto;
+}
+
+/* What the user decided on the agent's cards, sent back for it to carry on:
+   the user's message, but not one they typed. */
+.msg-user--decisions {
+  background: transparent;
+  color: var(--text-muted, inherit);
+  border: 1px dashed var(--border, currentColor);
+  font-size: 0.72rem;
 }
 
 .msg-assistant {
