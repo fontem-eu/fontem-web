@@ -11,8 +11,9 @@
  *   xLabel, yLabel: axis captions
  *   xIsNumeric: boolean — linear x when true, evenly-spaced ordinal otherwise
  *   formatValue: (n) => string
- *   formatX, formatY: tick labels (default: compact numbers; a year axis
- *     wants formatX = String, a share axis formatY = percent)
+ *   formatX, formatY: tick labels (default: compact numbers, except whole
+ *     x values under 10 000 — years — which print as they are; a share
+ *     axis wants formatY = percent)
  */
 import { ref, computed } from 'vue'
 import { categorical } from '../../utils/vizPalette.js'
@@ -127,9 +128,13 @@ const paths = computed(() => clean.value.map((s) => {
   return { ...s, d, endX, endY,
     label: fits ? { x: endX + 6, y: endY, anchor: 'start' } : { x: endX - 2, y: endY - 8, anchor: 'end' } }
 }))
+// A numeric x is most often a year, and compact(2015) is "2.0K": whole
+// numbers under 10 000 print as they are, only larger ones are compacted.
 function xTick(k) {
   if (props.formatX) return props.formatX(k)
-  return props.xIsNumeric ? compact(Number(k)) : String(k).slice(0, 10)
+  if (!props.xIsNumeric) return String(k).slice(0, 10)
+  const n = Number(k)
+  return Number.isInteger(n) && Math.abs(n) < 1e4 ? String(n) : compact(n)
 }
 function hoverX(k) {
   if (props.formatX) return props.formatX(k)

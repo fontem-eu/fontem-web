@@ -6,10 +6,12 @@ import { mount } from '@vue/test-utils'
 import { makeTestI18n } from './helpers/i18n.js'
 
 vi.mock('../../src/widgets/PipelineEmbed.vue', () => ({
-  default: { name: 'PipelineEmbed', props: ['config'], template: '<div data-testid="pipeline" />' },
+  default: { name: 'PipelineEmbed', props: ['config'], template: '<div data-testid="pipeline">{{ config.ui_params.y }}</div>' },
 }))
+vi.mock('../../src/utils/downloadViz.js', () => ({ downloadElementAsImage: vi.fn() }))
 
 import AnswerBody from '../../src/components/AnswerBody.vue'
+import { downloadElementAsImage } from '../../src/utils/downloadViz.js'
 
 const CHART = { id: 'chart-1', name: 'Top 1% by country', spec: { chart: 'bar_h', sources: [] } }
 const render = (markdown, charts = [CHART], final = true) => mount(AnswerBody, {
@@ -39,6 +41,44 @@ describe('AnswerBody', () => {
     const w = render('[[chart: Later]]', [], false)
     expect(figures(w)).toHaveLength(1)
     expect(w.find('[data-testid="pipeline"]').exists()).toBe(false)
+  })
+})
+
+// The owner, 2026-11-20: answer charts need the menu every other chart has
+// ("export as png/svg", "save to pocket").
+describe('AnswerBody chart menu', () => {
+  const TWO = [
+    { id: 'c1', name: 'Spend by year', spec: { chart: 'line', x: 'year', y: 'spend', sources: [] } },
+    { id: 'c2', name: 'Contracts by year', spec: { chart: 'line', x: 'year', y: 'contracts', sources: [] } },
+  ]
+  const both = '[[chart: Spend by year]]\n\nBetween\n\n[[chart: Contracts by year]]'
+
+  it('saves the chart\'s recipe to the pocket under its name', async () => {
+    localStorage.clear()
+    const w = render('[[chart: Top 1% by country]]')
+    await w.find('[data-testid="pocket-menu-btn"]').trigger('click')
+    await w.find('[data-testid="pocket-save-btn"]').trigger('click')
+    await w.find('[data-testid="pocket-confirm"]').trigger('click')
+    const [item] = JSON.parse(localStorage.getItem('gmr-pocket'))
+    expect(item.widget_type).toBe('pipeline')
+    expect(item.name).toBe('Top 1% by country')
+    expect(item.config.ui_params.chart).toBe('bar_h')
+    expect(item.config.data_params).toEqual({ sources: [], transform: '' })
+  })
+
+  it('downloads the chart whose menu was used, not another', async () => {
+    downloadElementAsImage.mockClear()
+    const w = render(both, TWO)
+    await w.findAll('[data-testid="pocket-menu-btn"]')[1].trigger('click')
+    await w.find('[data-testid="pocket-download-btn"]').trigger('click')
+    const [el, name] = downloadElementAsImage.mock.calls[0]
+    expect(name).toBe('Contracts by year')
+    expect(el.textContent).toBe('contracts')
+  })
+
+  it('has no menu where a chart has not arrived', () => {
+    const w = render('[[chart: Later]]', [], false)
+    expect(w.find('[data-testid="pocket-menu-btn"]').exists()).toBe(false)
   })
 })
 

@@ -13,7 +13,9 @@
  * search results (AskAnswer) and kept on its own page (AnswerView). The
  * text is markdown; a line `[[chart: name]]` places the chart of that name,
  * drawn by the same PipelineEmbed a data story uses. A marker whose chart
- * does not exist yet holds its place.
+ * does not exist yet holds its place. A drawn chart carries the same ⋮ menu
+ * as every other chart (save to pocket, download as image, add to an
+ * investigation); what it saves is the chart's recipe, as Studio's does.
  */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -21,6 +23,7 @@ import { marked } from 'marked'
 import { sanitizeMarkdown } from '../utils/sanitize.js'
 import { specToPipelineConfig } from '../composables/studioPlot.js'
 import PipelineEmbed from '../widgets/PipelineEmbed.vue'
+import PocketButton from './PocketButton.vue'
 
 const props = defineProps({
   markdown: { type: String, default: '' },
@@ -35,6 +38,11 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
+
+// Each drawn chart's element, by segment index, for "Download as image".
+const chartEls = {}
+const setChartEl = (i, el) => { chartEls[i] = el }
+const captureOf = (i) => () => chartEls[i]
 
 const MARKER = /\[\[chart ?\d*(?::([^\]]*))?\]\]/g
 
@@ -96,7 +104,19 @@ const segments = computed(() => {
         <!-- eslint-disable-next-line vue/no-v-html -->
         <div v-if="seg.kind === 'md'" class="ab-md" v-html="seg.html" />
         <figure v-else class="ab-chart" data-testid="ask-chart">
-          <PipelineEmbed v-if="seg.chart" :config="seg.chart.config" />
+          <template v-if="seg.chart">
+            <div class="ab-chart-toolbar">
+              <PocketButton
+                widget-type="pipeline"
+                :config="seg.chart.config"
+                :default-name="seg.chart.name"
+                :capture-target="captureOf(i)"
+              />
+            </div>
+            <div :ref="(el) => setChartEl(i, el)" class="ab-chart-body">
+              <PipelineEmbed :config="seg.chart.config" />
+            </div>
+          </template>
           <p v-else class="ab-chart-pending">{{ t('ask.chart_pending') }}</p>
           <figcaption>{{ seg.chart?.name || seg.name }}</figcaption>
         </figure>
@@ -132,6 +152,7 @@ const segments = computed(() => {
 .ab-text :deep(th), .ab-text :deep(td) { border: 1px solid var(--border); padding: 0.25rem 0.5rem; text-align: left; }
 .ab-text :deep(a) { color: var(--accent); }
 .ab-chart { margin: 0.75rem 0; }
+.ab-chart-toolbar { display: flex; justify-content: flex-end; min-height: 20px; margin-bottom: 2px; }
 .ab-chart figcaption { font-size: 0.82rem; opacity: 0.7; margin-top: 0.25rem; }
 .ab-chart-pending { opacity: 0.6; font-size: 0.85rem; }
 .ab-grounding { font-size: 0.82rem; opacity: 0.75; margin: 0.6rem 0 0; }

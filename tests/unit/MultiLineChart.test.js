@@ -18,6 +18,21 @@ describe('MultiLineChart', () => {
     expect(paths[0].attributes('stroke')).not.toBe(paths[1].attributes('stroke'))
   })
 
+  // The owner, 2026-11-20: a year axis read "2.0K, 2.0K, 2.0K".
+  it('prints a year axis as years', () => {
+    const w = mount(MultiLineChart, { props: { series: twoSeries, xIsNumeric: true } })
+    const ticks = w.findAll('text.mlc-tick').map((t) => t.text())
+    expect(ticks).toEqual(expect.arrayContaining(['2018', '2019', '2020']))
+    expect(ticks.some((t) => /K$/.test(t) && t.startsWith('2.0'))).toBe(false)
+  })
+
+  it('still compacts a large numeric x', () => {
+    const big = [{ name: 'a', points: [{ x: 25000, y: 1 }, { x: 1500000, y: 2 }] }]
+    const w = mount(MultiLineChart, { props: { series: big, xIsNumeric: true } })
+    const ticks = w.findAll('text.mlc-tick').map((t) => t.text())
+    expect(ticks).toEqual(expect.arrayContaining(['25.0K', '1.5M']))
+  })
+
   it('single series has a path but no legend box', () => {
     const w = mount(MultiLineChart, { props: { series: [twoSeries[0]], xIsNumeric: true } })
     expect(w.find('[data-testid="mlc-legend"]').exists()).toBe(false)
