@@ -397,7 +397,13 @@
     "proposal_checking": "Verifica della query…",
     "proposal_superseded": "Sostituita da una proposta più recente.",
     "proposal_unconfirmed": "La proposta non è stata confermata dal server.",
-    "studio_chat": "Studio dati · {name}"
+    "studio_chat": "Studio dati · {name}",
+    "stop": "Interrompi",
+    "stopped": "Interrotto. Quanto l'assistente aveva già fatto viene conservato.",
+    "still_working": "Sta ancora lavorando al Suo ultimo messaggio…",
+    "reconnecting": "Riconnessione in corso…",
+    "connection_lost": "Connessione persa. L'assistente potrebbe essere ancora al lavoro: riapra questa conversazione più tardi per vedere la risposta.",
+    "turn_running": "L'assistente sta ancora rispondendo a un messaggio precedente in questa conversazione. Attenda che finisca oppure lo interrompa."
   },
   "assist_panel": {
     "no_response": "Nessuna risposta ricevuta dall'assistente."

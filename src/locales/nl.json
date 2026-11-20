@@ -397,7 +397,13 @@
     "proposal_checking": "Query wordt gecontroleerd…",
     "proposal_superseded": "Vervangen door een nieuwer voorstel.",
     "proposal_unconfirmed": "Het voorstel is niet bevestigd door de server.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Stoppen",
+    "stopped": "Gestopt. Wat de assistent tot nu toe had gedaan, blijft bewaard.",
+    "still_working": "Nog bezig met uw laatste bericht…",
+    "reconnecting": "Opnieuw verbinden…",
+    "connection_lost": "De verbinding is verbroken. De assistent werkt mogelijk nog: open dit gesprek later opnieuw om het antwoord te zien.",
+    "turn_running": "De assistent beantwoordt in dit gesprek nog een eerder bericht. Wacht tot hij klaar is, of stop hem."
   },
   "assist_panel": {
     "no_response": "Geen reactie ontvangen van de assistent."

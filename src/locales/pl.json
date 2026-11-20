@@ -397,7 +397,13 @@
     "proposal_checking": "Sprawdzanie zapytania…",
     "proposal_superseded": "Zastąpione nowszą propozycją.",
     "proposal_unconfirmed": "Serwer nie potwierdził propozycji.",
-    "studio_chat": "Studio danych · {name}"
+    "studio_chat": "Studio danych · {name}",
+    "stop": "Zatrzymaj",
+    "stopped": "Zatrzymano. To, co asystent zdążył zrobić, zostaje zachowane.",
+    "still_working": "Nadal pracuje nad Twoją ostatnią wiadomością…",
+    "reconnecting": "Ponowne łączenie…",
+    "connection_lost": "Utracono połączenie. Asystent może nadal pracować: otwórz tę rozmowę ponownie później, aby zobaczyć odpowiedź.",
+    "turn_running": "Asystent wciąż odpowiada na wcześniejszą wiadomość w tej rozmowie. Poczekaj, aż skończy, albo go zatrzymaj."
   },
   "assist_panel": {
     "no_response": "Nie otrzymano odpowiedzi od asystenta."

@@ -397,7 +397,13 @@
     "proposal_checking": "Preverjanje poizvedbe…",
     "proposal_superseded": "Nadomeščeno z novejšim predlogom.",
     "proposal_unconfirmed": "Strežnik predloga ni potrdil.",
-    "studio_chat": "Podatkovni studio · {name}"
+    "studio_chat": "Podatkovni studio · {name}",
+    "stop": "Ustavi",
+    "stopped": "Ustavljeno. Kar je pomočnik doslej naredil, ostane shranjeno.",
+    "still_working": "Še vedno dela na vašem zadnjem sporočilu…",
+    "reconnecting": "Ponovno povezovanje…",
+    "connection_lost": "Povezava je bila prekinjena. Pomočnik morda še dela: ta pogovor kasneje znova odprite, da vidite njegov odgovor.",
+    "turn_running": "Pomočnik v tem pogovoru še odgovarja na prejšnje sporočilo. Počakajte, da konča, ali ga ustavite."
   },
   "assist_panel": {
     "no_response": "Od pomočnika ni bilo prejetega odgovora."

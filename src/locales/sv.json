@@ -397,7 +397,13 @@
     "proposal_checking": "Kontrollerar frågan…",
     "proposal_superseded": "Ersatt av ett nyare förslag.",
     "proposal_unconfirmed": "Förslaget bekräftades inte av servern.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Stoppa",
+    "stopped": "Stoppad. Det assistenten hade hunnit göra sparas.",
+    "still_working": "Arbetar fortfarande med ditt senaste meddelande…",
+    "reconnecting": "Återansluter…",
+    "connection_lost": "Anslutningen bröts. Assistenten kanske fortfarande arbetar: öppna samtalet igen senare för att se svaret.",
+    "turn_running": "Assistenten svarar fortfarande på ett tidigare meddelande i det här samtalet. Vänta tills den är klar, eller stoppa den."
   },
   "assist_panel": {
     "no_response": "Inget svar mottogs från assistenten."

@@ -397,7 +397,13 @@
     "proposal_checking": "Pārbauda vaicājumu…",
     "proposal_superseded": "Aizstāts ar jaunāku priekšlikumu.",
     "proposal_unconfirmed": "Serveris neapstiprināja priekšlikumu.",
-    "studio_chat": "Datu studija · {name}"
+    "studio_chat": "Datu studija · {name}",
+    "stop": "Apturēt",
+    "stopped": "Apturēts. Tas, ko asistents līdz šim paveica, ir saglabāts.",
+    "still_working": "Joprojām strādā pie jūsu pēdējā ziņojuma…",
+    "reconnecting": "Atjauno savienojumu…",
+    "connection_lost": "Savienojums tika zaudēts. Asistents, iespējams, joprojām strādā: vēlāk atkārtoti atveriet šo sarunu, lai redzētu tā atbildi.",
+    "turn_running": "Asistents šajā sarunā vēl atbild uz iepriekšēju ziņojumu. Uzgaidiet, līdz tas beidz, vai apturiet to."
   },
   "assist_panel": {
     "no_response": "No asistenta netika saņemta atbilde."

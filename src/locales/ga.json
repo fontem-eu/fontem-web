@@ -397,7 +397,13 @@
     "proposal_checking": "Ag seiceáil an iarratais…",
     "proposal_superseded": "Curtha in ionad ag moladh níos nuaí.",
     "proposal_unconfirmed": "Níor dheimhnigh an freastalaí an moladh.",
-    "studio_chat": "Stiúideo Sonraí · {name}"
+    "studio_chat": "Stiúideo Sonraí · {name}",
+    "stop": "Stad",
+    "stopped": "Stadtha. Coinnítear a raibh déanta ag an gcúntóir go dtí seo.",
+    "still_working": "Fós ag obair ar do theachtaireacht dheireanach…",
+    "reconnecting": "Ag athcheangal…",
+    "connection_lost": "Cailleadh an ceangal. B'fhéidir go bhfuil an cúntóir fós ag obair: oscail an comhrá seo arís níos déanaí chun a fhreagra a fheiceáil.",
+    "turn_running": "Tá an cúntóir fós ag freagairt teachtaireachta níos luaithe sa chomhrá seo. Fan go gcríochnóidh sé, nó stad é."
   },
   "assist_panel": {
     "no_response": "Ní bhfuarthas freagra ar bith ón gcúntóir."
