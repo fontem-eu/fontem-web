@@ -3,10 +3,16 @@
  * Unified search results page.
  *
  * Reached by submitting the header search bar. Fans out to the graph API
- * (companies, public bodies, people, lobbyists, contracts, cohesion projects,
- * sanctioned entities) and the community API (public data stories) in
- * parallel, and renders one faceted result list. All filter state lives in
- * the URL query so a search is shareable and survives back/forward.
+ * (companies, public bodies, lobbyists, petitions, contracts, cohesion
+ * projects, sanctioned entities, legal acts, Wikidata items) and the
+ * community API (public data stories) in parallel, and renders one faceted
+ * result list. All filter state lives in the URL query so a search is
+ * shareable and survives back/forward.
+ *
+ * Results near the reader rank higher (useSearchNear): their region,
+ * estimated from the connection unless they picked one, is said above the
+ * results and can be changed or turned off there. It is not in the URL — a
+ * shared link ranks for whoever opens it.
  *
  * Advanced search (tucked behind a toggle): entity-type facets, a cascading
  * NUTS region picker (one selector per level, each gated on the level above),
@@ -21,12 +27,16 @@ import { searchGraph, searchStories } from '../api/search.js'
 import NutsRegionPicker from '../components/NutsRegionPicker.vue'
 import AskAnswer from '../components/AskAnswer.vue'
 import { noteMilestone } from '../composables/useOnboarding.js'
+import { useSearchNear } from '../composables/useSearchNear.js'
+import { fetchNutsRegions } from '../api/nuts.js'
 
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 
-const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation']
+// No `person`: the index has no people in it (directors are not indexed),
+// so the facet only ever said 0.
+const GRAPH_TYPES = ['company', 'authority', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -73,6 +83,34 @@ function onRegionPicked(code) {
   applyToUrl()
 }
 
+// The reader's region, for ranking (not filtering) — see useSearchNear.
+const { near, off: nearOff, resolve: resolveNear, choose: chooseNear,
+  turnOff: turnNearOff, useEstimate: useNearEstimate } = useSearchNear()
+const pickingNear = ref(false)
+
+async function onNearPicked(code) {
+  if (!code) return
+  let name = code
+  try {
+    const found = await fetchNutsRegions({ codes: [code] })
+    name = found?.regions?.find((r) => r.code === code)?.name || code
+  } catch { /* the code stands in for its name */ }
+  chooseNear(code, name)
+  runSearch(true)
+}
+
+function onNearOff() {
+  pickingNear.value = false
+  turnNearOff()
+  runSearch(true)
+}
+
+async function onNearEstimate() {
+  pickingNear.value = false
+  await useNearEstimate()
+  runSearch(true)
+}
+
 const merged = computed(() => {
   const stories = storyResults.value.map((s) => ({
     type: 'story',
@@ -98,9 +136,22 @@ function cardContext(r) {
   return ''
 }
 
+// The pages a Wikidata item's card can open: the entity it describes.
+const WIKIDATA_LINKED_ROUTES = { company: 'company', authority: 'authority', eu_lobbying: 'lobbyist' }
+
+// A Wikidata item opens on the page of the entity it describes; one that
+// describes nothing with a page here opens on Wikidata.
+function wikidataLink(r) {
+  for (const l of r.meta?.links || []) {
+    const route = WIKIDATA_LINKED_ROUTES[l.type]
+    if (route && l.id) return { to: `/${route}/${encodeURIComponent(l.id)}` }
+  }
+  return r.meta?.url ? { href: r.meta.url, external: true } : null
+}
+
 // Where a result card links to. Internal detail pages return { to }; external
 // sources (a legal act on EUR-Lex) return { href, external }.
-// Types with no destination (person, sanction) return null → non-clickable.
+// Types with no destination (sanction) return null → non-clickable.
 function cardLink(r) {
   // Both land on the full entity page — profile, graph, financials,
   // procurement, business map. Companies used to go to a thinner
@@ -125,6 +176,7 @@ function cardLink(r) {
   // website).
   if (r.type === 'lobbyist') return { to: `/lobbyist/${encodeURIComponent(r.id)}` }
   if (r.type === 'petition') return { to: `/petitions/${encodeURIComponent(r.id)}` }
+  if (r.type === 'wikidata') return wikidataLink(r)
   return null
 }
 
@@ -168,7 +220,7 @@ async function runSearch(reset = true) {
     const [g, s] = await Promise.all([
       graphTypes.length
         ? searchGraph({
-          q, types: graphTypes, nuts: region || undefined,
+          q, types: graphTypes, nuts: region || undefined, near: near.value?.code,
           dateFrom: dateFrom.value || undefined, dateTo: dateTo.value || undefined,
           limit: LIMIT, offset: offset.value,
         })
@@ -244,7 +296,8 @@ watch(() => route.query, () => {
 const { lang: uiLang } = useLang()
 watch(uiLang, () => runSearch(true))
 
-onMounted(() => {
+onMounted(async () => {
+  await resolveNear()
   runSearch(true)
 })
 </script>
@@ -270,6 +323,36 @@ onMounted(() => {
     </p>
 
     <AskAnswer v-if="submittedQuery" :query="submittedQuery" :auto-start="askAuto" />
+
+    <div v-if="submittedQuery" class="search-near" data-testid="search-near">
+      <p class="search-near-line">
+        <template v-if="near">
+          <span data-testid="near-region">{{ t('search.near.ranked', { region: near.name }) }}</span>
+          <span v-if="near.estimated" class="search-near-note">{{ t('search.near.estimated') }}</span>
+          <button type="button" class="link-btn" data-testid="near-change" @click="pickingNear = !pickingNear">
+            {{ t('search.near.change') }}
+          </button>
+          <button type="button" class="link-btn" data-testid="near-off" @click="onNearOff">
+            {{ t('search.near.off') }}
+          </button>
+        </template>
+        <template v-else>
+          <button type="button" class="link-btn" data-testid="near-choose" @click="pickingNear = !pickingNear">
+            {{ t('search.near.choose') }}
+          </button>
+          <button v-if="nearOff" type="button" class="link-btn" data-testid="near-estimate" @click="onNearEstimate">
+            {{ t('search.near.use_estimate') }}
+          </button>
+        </template>
+        <RouterLink to="/privacy#location" class="search-near-note">{{ t('search.near.how') }}</RouterLink>
+      </p>
+      <div v-if="pickingNear" class="search-near-picker" data-testid="near-picker">
+        <NutsRegionPicker :model-value="near?.code || ''" @update:model-value="onNearPicked" />
+        <button type="button" class="link-btn" data-testid="near-done" @click="pickingNear = false">
+          {{ t('search.near.done') }}
+        </button>
+      </div>
+    </div>
 
     <div class="search-body">
       <aside class="search-facets" data-testid="search-facets">
@@ -388,6 +471,14 @@ onMounted(() => {
   background: var(--accent); color: #fff; font-weight: 600;
 }
 .search-summary { color: var(--text); font-size: 0.95rem; margin: 0 0 1rem; }
+.search-near { margin: 0 0 1rem; font-size: 0.85rem; color: var(--text); }
+.search-near-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.search-near-note { opacity: 0.65; font-size: 0.8rem; color: var(--text); }
+.search-near-picker { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.link-btn {
+  background: none; border: none; padding: 0; cursor: pointer; font-size: inherit;
+  color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+}
 /* Filters sit above the results, not beside them. As a 240px side column
    they held the results off to the right on every search — even closed,
    when the column carried nothing but its toggle. Open, they lay out

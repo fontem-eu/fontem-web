@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Assistent AI",
     "when_you_use_the_ai_assistant": "Meta tuża l-assistent AI, il-konversazzjonijiet tiegħek jinħażnu biex jipprovdu l-istorja taċ-chat u biex jiġu kkalkulati l-metriċi tal-użu.",
     "you_can_delete_your_entire_conversation": "Tista' tħassar l-istorja kollha tal-konversazzjoni tiegħek mill-menu tal-profil fi kwalunkwe ħin.",
-    "your_rights": "5. Id-drittijiet tiegħek",
+    "your_rights": "6. Id-drittijiet tiegħek",
     "the_personal_data_we_hold_about_you": "id-data personali li nżommu dwarek",
     "inaccurate_data": "data mhux eżatta",
     "your_data_right_to_be_forgotten": "id-data tiegħek (\"id-dritt li tintesa\")",
     "your_data_to_another_service": "id-data tiegħek lil servizz ieħor",
     "you_also_have_the_right_to_lodge": "Għandek ukoll id-dritt li tressaq ilment ma' awtorità superviżorja fil-pajjiż ta' residenza tiegħek.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Nużaw cookie tas-sessjoni strettament meħtieġa għall-awtentikazzjoni u, biss jekk taċċettaha, cookie analitika ospitata minna stess. Ma nużawx cookies tar-reklamar jew analitika ta' partijiet terzi. Jekk tistaqsi domanda mingħajr kont, il-browser tiegħek jaħżen ukoll iċ-ċavetta każwali deskritta fit-taqsima 4.",
-    "changes_to_this_policy": "7. Bidliet f'din il-politika",
+    "changes_to_this_policy": "8. Bidliet f'din il-politika",
     "we_may_update_this_policy": "Nistgħu naġġornaw din il-politika minn żmien għal żmien. Meta nagħmlu dan, nirrevedu d-data tal-\"aħħar aġġornament\" fil-quċċata ta' din il-paġna. L-użu kontinwu ta' Dargle wara l-bidliet jikkostitwixxi aċċettazzjoni tal-politika aġġornata.",
     "ai_review": "L-amministraturi ta' Dargle jistgħu jaqraw dak kollu li jitressaq quddiem l-assistent u dak kollu li jwieġeb: messaġġi taċ-chat, domandi u tweġibiet, b'kont jew mingħajru, inklużi t-tweġibiet privati. Dargle huwa responsabbli għal dak li jgħid l-assistent tiegħu, u permezz ta' dan ir-rieżami niċċekkjaw li t-tweġibiet tiegħu huma korretti u li ma jkunx qed jintuża ħażin. Bażi legali: interess leġittimu li nissorveljaw l-assistent u nipprevjenu l-abbuż (Art. 6(1)(f) GDPR).",
     "ai_record": "Għal dan ir-rieżami nżommu rekord ta' kull skambju: id-domanda, it-tweġiba, l-għodod li uża l-assistent, kemm swiet u l-kont li staqsa, jekk hemm. Ir-rekord jinżamm għal 12-il xahar, anki wara li tħassar il-konversazzjoni, it-tweġiba jew il-kont tiegħek (ir-rabta mal-kont tiegħek imbagħad titneħħa), u wara jitħassar. Id-domandi li saru minn utenti fil-kont qabel is-17 ta' Novembru 2026 mhumiex inklużi fih.",
-    "account_deletion_ai_record": "L-unika eċċezzjoni hija r-rekord tal-iskambji mal-assistent deskritt fit-taqsima 4: jinżamm għal 12-il xahar, mingħajr ir-rabta mal-kont tiegħek."
+    "account_deletion_ai_record": "L-unika eċċezzjoni hija r-rekord tal-iskambji mal-assistent deskritt fit-taqsima 4: jinżamm għal 12-il xahar, mingħajr ir-rabta mal-kont tiegħek.",
+    "location": "5. Il-lokazzjoni approssimattiva tiegħek",
+    "location_estimate": "Biex ir-riżultati tat-tfittxija qribek jidhru l-ewwel, il-paġna tat-tfittxija tistaqsi lis-server tagħna f'liema reġjun x'aktarx tinsab. Is-server ifittex l-indirizz IP tiegħek f'database miżmuma fuq is-servers tagħna stess (IP to City Lite ta' DB-IP, taħt CC BY 4.0), għalhekk l-ebda servizz estern ma jirċevih, u jwieġeb b'reġjun. Din it-tfittxija ma tinħażinx.",
+    "location_use": "Imbagħad il-browser tiegħek jibgħat ir-reġjun ma' kull tfittxija: ir-riżultati minn hemm jitpoġġew ogħla, u xejn ma jitħalla barra. Ir-reġjun ma jidħolx fil-logs tas-server tagħna. Fil-paġna tat-tfittxija tista' tagħżel reġjun ieħor jew titfi din il-funzjoni; dik l-għażla tibqa' fil-browser tiegħek.",
+    "location_basis": "interess leġittimu li nuruk riżultati rilevanti (Art. 6(1)(f) GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Akkwist Pubbliku",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanzjonijiet",
       "story": "Stejjer tad-data",
       "legislation": "Leġiżlazzjoni",
-      "petition": "Petizzjonijiet"
+      "petition": "Petizzjonijiet",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Pajjiż…",
@@ -2203,7 +2208,17 @@
       "2": "Reġjun (NUTS 2)…",
       "3": "Reġjun (NUTS 3)…"
     },
-    "machine_summary": "Sommarju miktub minn magna"
+    "machine_summary": "Sommarju miktub minn magna",
+    "near": {
+      "ranked": "Ir-riżultati qrib {region} jidhru l-ewwel.",
+      "estimated": "(stmat mill-konnessjoni tiegħek)",
+      "change": "Ibdel",
+      "off": "Itfi",
+      "choose": "Uri l-ewwel ir-riżultati qrib post",
+      "use_estimate": "Uża r-reġjun stmat tiegħi",
+      "done": "Lest",
+      "how": "Kif jaħdem dan"
+    }
   },
   "share": {
     "add": "Żid",

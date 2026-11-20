@@ -41,9 +41,12 @@ export const clearBoundariesCache = () => _boundaries.clear()
  */
 
 /**
- * Coarse home-region guess (NUTS-0 country) from the caller's IP — used to
- * seed the profile "where you're from" default when the user hasn't set one.
- * @returns {Promise<{country_alpha3: string|null, nuts0: string|null}>}
+ * Home-region guess from the caller's IP: the country (seeds the profile
+ * "where you're from" default) and the NUTS 3 region with its name in the
+ * reader's language (ranks search results near the reader, see
+ * composables/useSearchNear.js). Any field is null where unknown.
+ * @returns {Promise<{country_alpha3: string|null, nuts0: string|null,
+ *   nuts3: string|null, nuts3_name: string|null}>}
  */
 export async function fetchClientRegion() {
   return _json('/api/geo/client-region')

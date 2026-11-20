@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Asistentul AI",
     "when_you_use_the_ai_assistant": "Atunci când utilizați asistentul AI, conversațiile dumneavoastră sunt stocate pentru a furniza istoricul conversațiilor și pentru a calcula indicatorii de utilizare.",
     "you_can_delete_your_entire_conversation": "Vă puteți șterge întregul istoric al conversațiilor din meniul de profil în orice moment.",
-    "your_rights": "5. Drepturile dumneavoastră",
+    "your_rights": "6. Drepturile dumneavoastră",
     "the_personal_data_we_hold_about_you": "datele cu caracter personal pe care le deținem despre dumneavoastră",
     "inaccurate_data": "date inexacte",
     "your_data_right_to_be_forgotten": "datele dumneavoastră („dreptul de a fi uitat”)",
     "your_data_to_another_service": "datele dumneavoastră către un alt serviciu",
     "you_also_have_the_right_to_lodge": "De asemenea, aveți dreptul de a depune o plângere la o autoritate de supraveghere din țara dumneavoastră de reședință.",
-    "cookies": "6. Module cookie",
+    "cookies": "7. Module cookie",
     "cookies_in_use": "Folosim un cookie de sesiune strict necesar pentru autentificare și, doar dacă îl acceptați, un cookie de analiză găzduit de noi. Nu folosim cookie-uri de publicitate sau analize ale unor terți. Dacă puneți o întrebare fără cont, browserul dvs. stochează și cheia aleatorie descrisă în secțiunea 4.",
-    "changes_to_this_policy": "7. Modificări ale acestei politici",
+    "changes_to_this_policy": "8. Modificări ale acestei politici",
     "we_may_update_this_policy": "Este posibil să actualizăm periodic această politică. Atunci când o facem, vom revizui data „ultimei actualizări” din partea de sus a acestei pagini. Utilizarea în continuare a Dargle după modificări constituie acceptarea politicii actualizate.",
     "ai_review": "Administratorii Dargle pot citi tot ce i se adresează asistentului și tot ce răspunde acesta: mesaje din conversații, întrebări și răspunsuri, cu sau fără cont, inclusiv răspunsurile private. Dargle răspunde pentru ceea ce spune asistentul său, iar prin această examinare verificăm că răspunsurile lui sunt corecte și că nu este folosit în mod abuziv. Temei juridic: interesul legitim de a supraveghea asistentul și de a preveni abuzurile (art. 6 alin. (1) lit. (f) din RGPD).",
     "ai_record": "Pentru această examinare păstrăm o înregistrare a fiecărui schimb: întrebarea, răspunsul, instrumentele folosite de asistent, costul și contul care a întrebat, dacă există. Înregistrarea este păstrată 12 luni, inclusiv după ce ștergeți conversația, răspunsul sau contul dvs. (legătura cu contul dvs. este atunci eliminată), iar apoi este ștearsă. Întrebările puse de utilizatori autentificați înainte de 17 noiembrie 2026 nu sunt incluse.",
-    "account_deletion_ai_record": "Singura excepție este înregistrarea schimburilor cu asistentul descrisă în secțiunea 4: este păstrată 12 luni, fără legătura cu contul dvs."
+    "account_deletion_ai_record": "Singura excepție este înregistrarea schimburilor cu asistentul descrisă în secțiunea 4: este păstrată 12 luni, fără legătura cu contul dvs.",
+    "location": "5. Locația dvs. aproximativă",
+    "location_estimate": "Pentru a afișa mai întâi rezultatele căutării din apropierea dvs., pagina de căutare întreabă serverul nostru în ce regiune vă aflați probabil. Serverul caută adresa dvs. IP într-o bază de date păstrată pe propriile noastre servere (IP to City Lite de la DB-IP, sub licența CC BY 4.0), astfel încât niciun serviciu extern nu o primește, și răspunde cu o regiune. Această interogare nu este salvată.",
+    "location_use": "Apoi browserul dvs. trimite regiunea odată cu fiecare căutare: rezultatele din acea regiune sunt clasate mai sus și nu este omis nimic. Regiunea nu este înregistrată în jurnalele serverului nostru. Pe pagina de căutare puteți alege o altă regiune sau puteți dezactiva această funcție; alegerea rămâne în browserul dvs.",
+    "location_basis": "interesul legitim de a vă afișa rezultate relevante (art. 6 alin. (1) lit. (f) din RGPD)."
   },
   "procurement_theme": {
     "public_procurement": "Achiziții publice",
@@ -2195,7 +2199,8 @@
       "sanction": "Sancțiuni",
       "story": "Reportaje de date",
       "legislation": "Legislație",
-      "petition": "Petiții"
+      "petition": "Petiții",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Țară…",
@@ -2203,7 +2208,17 @@
       "2": "Regiune (NUTS 2)…",
       "3": "Regiune (NUTS 3)…"
     },
-    "machine_summary": "Rezumat scris de o mașină"
+    "machine_summary": "Rezumat scris de o mașină",
+    "near": {
+      "ranked": "Rezultatele din apropierea regiunii {region} apar primele.",
+      "estimated": "(estimată pe baza conexiunii dvs.)",
+      "change": "Schimbă",
+      "off": "Dezactivează",
+      "choose": "Afișează mai întâi rezultatele din apropierea unui loc",
+      "use_estimate": "Folosește regiunea mea estimată",
+      "done": "Gata",
+      "how": "Cum funcționează"
+    }
   },
   "share": {
     "add": "Adaugă",

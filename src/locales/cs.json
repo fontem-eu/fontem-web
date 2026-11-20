@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Asistent s umělou inteligencí",
     "when_you_use_the_ai_assistant": "Když používáte asistenta s umělou inteligencí, vaše konverzace se ukládají, aby bylo možné poskytovat historii chatu a počítat metriky využití.",
     "you_can_delete_your_entire_conversation": "Celou historii konverzací můžete kdykoli smazat z nabídky profilu.",
-    "your_rights": "5. Vaše práva",
+    "your_rights": "6. Vaše práva",
     "the_personal_data_we_hold_about_you": "osobní údaje, které o vás uchováváme",
     "inaccurate_data": "nepřesné údaje",
     "your_data_right_to_be_forgotten": "vašich údajů („právo být zapomenut“)",
     "your_data_to_another_service": "vašich údajů k jiné službě",
     "you_also_have_the_right_to_lodge": "Máte také právo podat stížnost u dozorového úřadu v zemi svého bydliště.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Používáme nezbytně nutný relační soubor cookie pro přihlášení a, pouze pokud jej přijmete, analytický soubor cookie provozovaný na vlastním serveru. Nepoužíváme reklamní soubory cookie ani analytiku třetích stran. Pokud se zeptáte bez účtu, váš prohlížeč uloží také náhodný klíč popsaný v oddílu 4.",
-    "changes_to_this_policy": "7. Změny těchto zásad",
+    "changes_to_this_policy": "8. Změny těchto zásad",
     "we_may_update_this_policy": "Tyto zásady můžeme čas od času aktualizovat. Když tak učiníme, upravíme datum „naposledy aktualizováno“ v horní části této stránky. Pokračování v používání Dargle po provedení změn představuje souhlas s aktualizovanými zásadami.",
     "ai_review": "Správci Dargle si mohou přečíst vše, co je asistentovi předloženo, a vše, co odpoví: zprávy v chatu, otázky a odpovědi, s účtem i bez něj, včetně soukromých odpovědí. Dargle odpovídá za to, co jeho asistent říká, a touto kontrolou ověřujeme, že jeho odpovědi jsou správné a že není zneužíván. Právní základ: oprávněný zájem na dohledu nad asistentem a předcházení zneužití (čl. 6 odst. 1 písm. f) GDPR).",
     "ai_record": "Pro tuto kontrolu uchováváme záznam každé výměny: otázku, odpověď, nástroje, které asistent použil, náklady a případně účet, ze kterého byla otázka položena. Záznam se uchovává 12 měsíců, a to i poté, co smažete konverzaci, odpověď nebo svůj účet (propojení s vaším účtem se pak odstraní), a poté se smaže. Otázky položené po přihlášení před 17. listopadem 2026 v něm nejsou.",
-    "account_deletion_ai_record": "Jedinou výjimkou je záznam výměn s asistentem popsaný v oddílu 4: uchovává se 12 měsíců, bez propojení s vaším účtem."
+    "account_deletion_ai_record": "Jedinou výjimkou je záznam výměn s asistentem popsaný v oddílu 4: uchovává se 12 měsíců, bez propojení s vaším účtem.",
+    "location": "5. Vaše přibližná poloha",
+    "location_estimate": "Aby se výsledky vyhledávání z vašeho okolí zobrazovaly jako první, stránka vyhledávání se našeho serveru zeptá, ve kterém regionu se pravděpodobně nacházíte. Server vyhledá vaši IP adresu v databázi uložené na našich vlastních serverech (IP to City Lite od DB-IP, pod licencí CC BY 4.0), takže ji žádná externí služba neobdrží, a odpoví regionem. Toto vyhledání se neukládá.",
+    "location_use": "Váš prohlížeč pak region odesílá s každým vyhledáváním: výsledky z tohoto regionu se řadí výše a nic se nevynechává. Region se nezaznamenává do protokolů našeho serveru. Na stránce vyhledávání si můžete zvolit jiný region nebo tuto funkci vypnout; tato volba zůstává ve vašem prohlížeči.",
+    "location_basis": "oprávněný zájem na zobrazování relevantních výsledků (čl. 6 odst. 1 písm. f) GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Veřejné zakázky",
@@ -2195,7 +2199,8 @@
       "sanction": "Sankce",
       "story": "Datové příběhy",
       "legislation": "Legislativa",
-      "petition": "Petice"
+      "petition": "Petice",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Země…",
@@ -2203,7 +2208,17 @@
       "2": "Region (NUTS 2)…",
       "3": "Region (NUTS 3)…"
     },
-    "machine_summary": "Shrnutí napsané strojem"
+    "machine_summary": "Shrnutí napsané strojem",
+    "near": {
+      "ranked": "Výsledky v okolí regionu {region} se zobrazují jako první.",
+      "estimated": "(odhadnuto podle vašeho připojení)",
+      "change": "Změnit",
+      "off": "Vypnout",
+      "choose": "Zobrazit nejprve výsledky poblíž určitého místa",
+      "use_estimate": "Použít můj odhadnutý region",
+      "done": "Hotovo",
+      "how": "Jak to funguje"
+    }
   },
   "share": {
     "add": "Přidat",

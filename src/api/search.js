@@ -3,7 +3,8 @@
  *
  * Fans out to the two backends the platform exposes:
  *   - the graph API (`/api/search/results`) for companies, public bodies,
- *     people, lobbyists, contracts, cohesion projects and sanctioned entities;
+ *     lobbyists, petitions, contracts, cohesion projects, sanctioned
+ *     entities, legal acts and Wikidata items;
  *   - the community API (`/capi/data-stories/search`) for public data stories,
  *     which is visibility-aware for the signed-in viewer.
  *
@@ -51,14 +52,17 @@ function fromApi(body) {
 
 /**
  * Faceted keyword search over graph entities.
+ *
+ * `near` is the reader's region (a NUTS code of any level): results there
+ * rank higher, nothing is filtered out. `nuts` is the region filter.
  * @returns {Promise<{query,types,counts,results,has_more,total_shown}>}
  */
 export async function searchGraph({
-  q, types, country, nuts, dateFrom, dateTo, limit = 20, offset = 0,
+  q, types, country, nuts, near, dateFrom, dateTo, limit = 20, offset = 0,
 }) {
   if (!q?.trim()) return { query: '', types: [], counts: {}, results: [], has_more: false }
   const query = qs({
-    q: q.trim(), types: types?.map((t) => TO_API_TYPE[t] || t), country, nuts,
+    q: q.trim(), types: types?.map((t) => TO_API_TYPE[t] || t), country, nuts, near,
     date_from: dateFrom, date_to: dateTo, limit, offset,
   })
   const res = await fetchRetrying(withLang(`/api/search/results?${query}`))

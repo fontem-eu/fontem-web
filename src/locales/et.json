@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Tehisintellekti abiline",
     "when_you_use_the_ai_assistant": "Kui kasutate tehisintellekti abilist, salvestatakse teie vestlused vestlusajaloo pakkumiseks ja kasutusmõõdikute arvutamiseks.",
     "you_can_delete_your_entire_conversation": "Võite oma kogu vestlusajaloo igal ajal profiilimenüüst kustutada.",
-    "your_rights": "5. Teie õigused",
+    "your_rights": "6. Teie õigused",
     "the_personal_data_we_hold_about_you": "teie kohta säilitatavad isikuandmed",
     "inaccurate_data": "ebatäpsed andmed",
     "your_data_right_to_be_forgotten": "oma andmed (\"õigus olla unustatud\")",
     "your_data_to_another_service": "oma andmed teisele teenusele",
     "you_also_have_the_right_to_lodge": "Teil on samuti õigus esitada kaebus oma elukohariigi järelevalveasutusele.",
-    "cookies": "6. Küpsised",
+    "cookies": "7. Küpsised",
     "cookies_in_use": "Kasutame autentimiseks hädavajalikku seansiküpsist ja ainult teie nõusolekul meie enda majutatud analüütikaküpsist. Me ei kasuta reklaamiküpsiseid ega kolmandate osapoolte analüütikat. Kui esitate küsimuse ilma kontota, salvestab teie brauser ka 4. jaotises kirjeldatud juhusliku võtme.",
-    "changes_to_this_policy": "7. Selle poliitika muudatused",
+    "changes_to_this_policy": "8. Selle poliitika muudatused",
     "we_may_update_this_policy": "Võime seda poliitikat aeg-ajalt ajakohastada. Seda tehes uuendame selle lehe ülaosas olevat kuupäeva \"viimati uuendatud\". Dargle jätkuv kasutamine pärast muudatusi tähendab ajakohastatud poliitikaga nõustumist.",
     "ai_review": "Dargle'i administraatorid saavad lugeda kõike, mis assistendile esitatakse, ja kõike, mida see vastab: vestlussõnumeid, küsimusi ja vastuseid, kontoga või ilma, sealhulgas privaatseid vastuseid. Dargle vastutab selle eest, mida tema assistent ütleb, ning selle ülevaatamise kaudu kontrollime, et assistendi vastused on õiged ja et seda ei kuritarvitata. Õiguslik alus: õigustatud huvi teostada assistendi üle järelevalvet ja ennetada kuritarvitamist (IKÜM artikli 6 lõike 1 punkt f).",
     "ai_record": "Selle ülevaatamise jaoks säilitame iga suhtluse kohta kirje: küsimuse, vastuse, assistendi kasutatud tööriistad, kulu ja küsinud konto, kui see on olemas. Kirjet säilitatakse 12 kuud, ka pärast seda, kui olete vestluse, vastuse või oma konto kustutanud (seos teie kontoga eemaldatakse siis), ning seejärel see kustutatakse. Sisselogitult enne 17. novembrit 2026 esitatud küsimusi see ei sisalda.",
-    "account_deletion_ai_record": "Ainus erand on 4. jaotises kirjeldatud kirje suhtlusest assistendiga: seda säilitatakse 12 kuud ilma seoseta teie kontoga."
+    "account_deletion_ai_record": "Ainus erand on 4. jaotises kirjeldatud kirje suhtlusest assistendiga: seda säilitatakse 12 kuud ilma seoseta teie kontoga.",
+    "location": "5. Teie ligikaudne asukoht",
+    "location_estimate": "Et kuvada esmalt teie lähedal olevad otsingutulemused, küsib otsinguleht meie serverilt, millises piirkonnas te tõenäoliselt asute. Server otsib teie IP-aadressi andmebaasist, mida hoitakse meie enda serverites (DB-IP andmebaas IP to City Lite, litsentsiga CC BY 4.0), nii et ükski väline teenus seda ei saa, ja vastab piirkonnaga. Seda päringut ei salvestata.",
+    "location_use": "Seejärel saadab teie brauser piirkonna iga otsinguga kaasa: sealsed tulemused on järjestuses eespool ja midagi ei jäeta välja. Piirkonda meie serveri logidesse ei salvestata. Otsingulehel saate valida teise piirkonna või selle funktsiooni välja lülitada; see valik jääb teie brauserisse.",
+    "location_basis": "õigustatud huvi näidata teile asjakohaseid tulemusi (IKÜM artikli 6 lõike 1 punkt f)."
   },
   "procurement_theme": {
     "public_procurement": "Riigihanked",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanktsioonid",
       "story": "Andmelood",
       "legislation": "Õigusaktid",
-      "petition": "Petitsioonid"
+      "petition": "Petitsioonid",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Riik…",
@@ -2203,7 +2208,17 @@
       "2": "Piirkond (NUTS 2)…",
       "3": "Piirkond (NUTS 3)…"
     },
-    "machine_summary": "Masina kirjutatud kokkuvõte"
+    "machine_summary": "Masina kirjutatud kokkuvõte",
+    "near": {
+      "ranked": "Esmalt kuvatakse tulemused selle piirkonna lähedalt: {region}.",
+      "estimated": "(hinnatud teie ühenduse põhjal)",
+      "change": "Muuda",
+      "off": "Lülita välja",
+      "choose": "Kuva esmalt tulemused mõne koha lähedalt",
+      "use_estimate": "Kasuta minu hinnangulist piirkonda",
+      "done": "Valmis",
+      "how": "Kuidas see töötab"
+    }
   },
   "share": {
     "add": "Lisa",

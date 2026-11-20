@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. DI asistentas",
     "when_you_use_the_ai_assistant": "Kai naudojatės DI asistentu, jūsų pokalbiai saugomi, kad būtų teikiama pokalbių istorija ir apskaičiuojami naudojimo rodikliai.",
     "you_can_delete_your_entire_conversation": "Visą savo pokalbių istoriją galite bet kada ištrinti iš profilio meniu.",
-    "your_rights": "5. Jūsų teisės",
+    "your_rights": "6. Jūsų teisės",
     "the_personal_data_we_hold_about_you": "asmens duomenis, kuriuos apie jus turime",
     "inaccurate_data": "netikslius duomenis",
     "your_data_right_to_be_forgotten": "jūsų duomenis („teisė būti pamirštam“)",
     "your_data_to_another_service": "jūsų duomenis į kitą paslaugą",
     "you_also_have_the_right_to_lodge": "Taip pat turite teisę pateikti skundą priežiūros institucijai savo gyvenamosios vietos šalyje.",
-    "cookies": "6. Slapukai",
+    "cookies": "7. Slapukai",
     "cookies_in_use": "Prisijungimui naudojame būtinąjį seanso slapuką ir, tik jei sutinkate, mūsų pačių talpinamą analitikos slapuką. Nenaudojame reklaminių slapukų ar trečiųjų šalių analitikos. Jei klausimą užduodate be paskyros, jūsų naršyklė taip pat saugo 4 skyriuje aprašytą atsitiktinį raktą.",
-    "changes_to_this_policy": "7. Šios politikos pakeitimai",
+    "changes_to_this_policy": "8. Šios politikos pakeitimai",
     "we_may_update_this_policy": "Kartais galime atnaujinti šią politiką. Tai padarę, atnaujinsime „paskutinį kartą atnaujinta“ datą šio puslapio viršuje. Toliau naudodamiesi Dargle po pakeitimų, sutinkate su atnaujinta politika.",
     "ai_review": "Dargle administratoriai gali skaityti viską, kas pateikiama asistentui, ir viską, ką jis atsako: pokalbių žinutes, klausimus ir atsakymus, su paskyra arba be jos, įskaitant privačius atsakymus. Dargle atsako už tai, ką sako jo asistentas, ir šia peržiūra tikriname, ar jo atsakymai teisingi ir ar juo nepiktnaudžiaujama. Teisinis pagrindas: teisėtas interesas prižiūrėti asistentą ir užkirsti kelią piktnaudžiavimui (BDAR 6 straipsnio 1 dalies f punktas).",
     "ai_record": "Šiai peržiūrai saugome kiekvienos sąveikos įrašą: klausimą, atsakymą, asistento naudotus įrankius, kainą ir paskyrą, iš kurios klausta, jei tokia yra. Įrašas saugomas 12 mėnesių, taip pat ir po to, kai ištrinate pokalbį, atsakymą ar savo paskyrą (tuomet ryšys su jūsų paskyra pašalinamas), o po to ištrinamas. Į jį neįtraukti klausimai, užduoti prisijungus iki 2026 m. lapkričio 17 d.",
-    "account_deletion_ai_record": "Vienintelė išimtis yra 4 skyriuje aprašytas sąveikos su asistentu įrašas: jis saugomas 12 mėnesių, be ryšio su jūsų paskyra."
+    "account_deletion_ai_record": "Vienintelė išimtis yra 4 skyriuje aprašytas sąveikos su asistentu įrašas: jis saugomas 12 mėnesių, be ryšio su jūsų paskyra.",
+    "location": "5. Jūsų apytikslė buvimo vieta",
+    "location_estimate": "Kad pirmiausia būtų rodomi netoli jūsų esantys paieškos rezultatai, paieškos puslapis paklausia mūsų serverio, kuriame regione greičiausiai esate. Serveris suranda jūsų IP adresą duomenų bazėje, laikomoje mūsų pačių serveriuose (DB-IP duomenų bazė IP to City Lite, licencija CC BY 4.0), todėl jo negauna jokia išorinė paslauga, ir atsako nurodydamas regioną. Ši užklausa neišsaugoma.",
+    "location_use": "Tada jūsų naršyklė su kiekviena paieška siunčia regioną: to regiono rezultatai reitinguojami aukščiau, ir nieko neatmetama. Regionas neįrašomas į mūsų serverio žurnalus. Paieškos puslapyje galite pasirinkti kitą regioną arba išjungti šią funkciją; šis pasirinkimas lieka jūsų naršyklėje.",
+    "location_basis": "teisėtas interesas rodyti jums aktualius rezultatus (BDAR 6 straipsnio 1 dalies f punktas)."
   },
   "procurement_theme": {
     "public_procurement": "Viešieji pirkimai",
@@ -2195,7 +2199,8 @@
       "sanction": "Sankcijos",
       "story": "Duomenų istorijos",
       "legislation": "Teisės aktai",
-      "petition": "Peticijos"
+      "petition": "Peticijos",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Šalis…",
@@ -2203,7 +2208,17 @@
       "2": "Regionas (NUTS 2)…",
       "3": "Regionas (NUTS 3)…"
     },
-    "machine_summary": "Mašinos parašyta santrauka"
+    "machine_summary": "Mašinos parašyta santrauka",
+    "near": {
+      "ranked": "Pirmiausia rodomi rezultatai netoli regiono {region}.",
+      "estimated": "(nustatyta apytiksliai pagal jūsų ryšį)",
+      "change": "Keisti",
+      "off": "Išjungti",
+      "choose": "Pirmiausia rodyti rezultatus netoli tam tikros vietos",
+      "use_estimate": "Naudoti mano apytikslį regioną",
+      "done": "Atlikta",
+      "how": "Kaip tai veikia"
+    }
   },
   "share": {
     "add": "Pridėti",

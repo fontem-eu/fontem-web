@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Pomočnik z umetno inteligenco",
     "when_you_use_the_ai_assistant": "Ko uporabljate pomočnika z umetno inteligenco, se vaši pogovori shranjujejo za zagotavljanje zgodovine klepeta in izračun metrik uporabe.",
     "you_can_delete_your_entire_conversation": "Celotno zgodovino pogovorov lahko kadar koli izbrišete iz menija profila.",
-    "your_rights": "5. Vaše pravice",
+    "your_rights": "6. Vaše pravice",
     "the_personal_data_we_hold_about_you": "osebne podatke, ki jih hranimo o vas",
     "inaccurate_data": "netočne podatke",
     "your_data_right_to_be_forgotten": "svoje podatke (\"pravica do pozabe\")",
     "your_data_to_another_service": "svoje podatke k drugi storitvi",
     "you_also_have_the_right_to_lodge": "Prav tako imate pravico vložiti pritožbo pri nadzornem organu v državi svojega prebivališča.",
-    "cookies": "6. Piškotki",
+    "cookies": "7. Piškotki",
     "cookies_in_use": "Uporabljamo nujno potreben sejni piškotek za prijavo in, samo če ga sprejmete, analitični piškotek, ki ga gostimo sami. Ne uporabljamo oglaševalskih piškotkov ali analitike tretjih oseb. Če vprašanje zastavite brez računa, vaš brskalnik shrani tudi naključni ključ, opisan v razdelku 4.",
-    "changes_to_this_policy": "7. Spremembe te politike",
+    "changes_to_this_policy": "8. Spremembe te politike",
     "we_may_update_this_policy": "To politiko lahko občasno posodobimo. Ko to storimo, bomo posodobili datum \"zadnje posodobitve\" na vrhu te strani. Nadaljnja uporaba platforme Dargle po spremembah pomeni sprejemanje posodobljene politike.",
     "ai_review": "Skrbniki Dargle lahko berejo vse, kar je posredovano pomočniku, in vse, kar ta odgovori: sporočila v klepetu, vprašanja in odgovore, z računom ali brez njega, vključno z zasebnimi odgovori. Dargle je odgovoren za to, kar govori njegov pomočnik, in s tem pregledom preverjamo, da so njegovi odgovori pravilni in da se ga ne zlorablja. Pravna podlaga: zakoniti interes za nadzor nad pomočnikom in preprečevanje zlorab (člen 6(1)(f) GDPR).",
     "ai_record": "Za ta pregled hranimo zapis vsake izmenjave: vprašanje, odgovor, orodja, ki jih je uporabil pomočnik, stroške in račun, iz katerega je bilo vprašanje postavljeno, če obstaja. Zapis se hrani 12 mesecev, tudi potem, ko izbrišete pogovor, odgovor ali svoj račun (povezava z vašim računom se takrat odstrani), nato pa se izbriše. Vprašanja, postavljena s prijavo pred 17. novembrom 2026, v njem niso zajeta.",
-    "account_deletion_ai_record": "Edina izjema je zapis izmenjav s pomočnikom, opisan v razdelku 4: hrani se 12 mesecev, brez povezave z vašim računom."
+    "account_deletion_ai_record": "Edina izjema je zapis izmenjav s pomočnikom, opisan v razdelku 4: hrani se 12 mesecev, brez povezave z vašim računom.",
+    "location": "5. Vaša približna lokacija",
+    "location_estimate": "Da bi bili rezultati iskanja v vaši bližini prikazani najprej, iskalna stran vpraša naš strežnik, v kateri regiji ste verjetno. Strežnik poišče vaš naslov IP v podatkovni zbirki, shranjeni na naših lastnih strežnikih (IP to City Lite podjetja DB-IP, z licenco CC BY 4.0), zato ga ne prejme nobena zunanja storitev, in odgovori z regijo. Poizvedba se ne shrani.",
+    "location_use": "Vaš brskalnik nato z vsakim iskanjem pošlje regijo: rezultati iz te regije se uvrstijo višje, nič pa ni izpuščeno. Regija se ne beleži v dnevnikih našega strežnika. Na iskalni strani lahko izberete drugo regijo ali to funkcijo izklopite; ta izbira ostane v vašem brskalniku.",
+    "location_basis": "zakoniti interes za prikazovanje ustreznih rezultatov (člen 6(1)(f) GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Javna naročila",
@@ -2195,7 +2199,8 @@
       "sanction": "Sankcije",
       "story": "Podatkovne zgodbe",
       "legislation": "Zakonodaja",
-      "petition": "Peticije"
+      "petition": "Peticije",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Država…",
@@ -2203,7 +2208,17 @@
       "2": "Regija (NUTS 2)…",
       "3": "Regija (NUTS 3)…"
     },
-    "machine_summary": "Povzetek, ki ga je napisal stroj"
+    "machine_summary": "Povzetek, ki ga je napisal stroj",
+    "near": {
+      "ranked": "Rezultati v bližini regije {region} so prikazani najprej.",
+      "estimated": "(ocenjeno glede na vašo povezavo)",
+      "change": "Spremeni",
+      "off": "Izklopi",
+      "choose": "Najprej prikaži rezultate v bližini določenega kraja",
+      "use_estimate": "Uporabi mojo ocenjeno regijo",
+      "done": "Končano",
+      "how": "Kako to deluje"
+    }
   },
   "share": {
     "add": "Dodaj",

@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. KI-Assistent",
     "when_you_use_the_ai_assistant": "Wenn Sie den KI-Assistenten nutzen, werden Ihre Konversationen gespeichert, um den Chatverlauf bereitzustellen und Nutzungskennzahlen zu berechnen.",
     "you_can_delete_your_entire_conversation": "Sie können Ihren gesamten Konversationsverlauf jederzeit über das Profilmenü löschen.",
-    "your_rights": "5. Ihre Rechte",
+    "your_rights": "6. Ihre Rechte",
     "the_personal_data_we_hold_about_you": "die personenbezogenen Daten, die wir über Sie speichern",
     "inaccurate_data": "unrichtige Daten",
     "your_data_right_to_be_forgotten": "Ihrer Daten (\"Recht auf Vergessenwerden\")",
     "your_data_to_another_service": "Ihrer Daten an einen anderen Dienst",
     "you_also_have_the_right_to_lodge": "Sie haben zudem das Recht, bei einer Aufsichtsbehörde in Ihrem Wohnsitzland Beschwerde einzulegen.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Wir verwenden ein unbedingt erforderliches Sitzungscookie für die Anmeldung und, nur wenn Sie zustimmen, ein selbst gehostetes Analyse-Cookie. Wir verwenden keine Werbe-Cookies und keine Analysedienste Dritter. Wenn Sie ohne Konto eine Frage stellen, speichert Ihr Browser außerdem den in Abschnitt 4 beschriebenen zufälligen Schlüssel.",
-    "changes_to_this_policy": "7. Änderungen dieser Richtlinie",
+    "changes_to_this_policy": "8. Änderungen dieser Richtlinie",
     "we_may_update_this_policy": "Wir können diese Richtlinie von Zeit zu Zeit aktualisieren. In diesem Fall überarbeiten wir das Datum der \"letzten Aktualisierung\" oben auf dieser Seite. Die fortgesetzte Nutzung von Dargle nach Änderungen gilt als Annahme der aktualisierten Richtlinie.",
     "ai_review": "Die Administratoren von Dargle können alles lesen, was dem Assistenten vorgelegt wird, und alles, was er antwortet: Chatnachrichten, Fragen und Antworten, mit oder ohne Konto, einschließlich privater Antworten. Dargle ist für das verantwortlich, was sein Assistent sagt, und durch diese Überprüfung kontrollieren wir, dass seine Antworten korrekt sind und er nicht missbraucht wird. Rechtsgrundlage: berechtigtes Interesse an der Beaufsichtigung des Assistenten und an der Verhinderung von Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).",
     "ai_record": "Für diese Überprüfung speichern wir eine Aufzeichnung jedes Austauschs: die Frage, die Antwort, die vom Assistenten verwendeten Werkzeuge, die Kosten und gegebenenfalls das Konto, das gefragt hat. Die Aufzeichnung wird 12 Monate lang aufbewahrt, auch nachdem Sie die Unterhaltung, die Antwort oder Ihr Konto gelöscht haben (die Verknüpfung mit Ihrem Konto wird dann entfernt), und danach gelöscht. Fragen, die vor dem 17. November 2026 im angemeldeten Zustand gestellt wurden, sind darin nicht enthalten.",
-    "account_deletion_ai_record": "Die einzige Ausnahme ist die in Abschnitt 4 beschriebene Aufzeichnung des Austauschs mit dem Assistenten: Sie wird 12 Monate lang aufbewahrt, ohne die Verknüpfung mit Ihrem Konto."
+    "account_deletion_ai_record": "Die einzige Ausnahme ist die in Abschnitt 4 beschriebene Aufzeichnung des Austauschs mit dem Assistenten: Sie wird 12 Monate lang aufbewahrt, ohne die Verknüpfung mit Ihrem Konto.",
+    "location": "5. Ihr ungefährer Standort",
+    "location_estimate": "Damit Suchergebnisse in Ihrer Nähe zuerst angezeigt werden, fragt die Suchseite unseren Server, in welcher Region Sie sich wahrscheinlich befinden. Der Server schlägt Ihre IP-Adresse in einer Datenbank nach, die auf unseren eigenen Servern liegt (IP to City Lite von DB-IP, unter CC BY 4.0), sodass kein externer Dienst sie erhält, und antwortet mit einer Region. Die Abfrage wird nicht gespeichert.",
+    "location_use": "Ihr Browser sendet die Region dann bei jeder Suche mit: Ergebnisse aus dieser Region werden höher eingestuft, und nichts wird ausgelassen. Die Region wird nicht in unseren Serverprotokollen erfasst. Auf der Suchseite können Sie eine andere Region wählen oder diese Funktion ausschalten; diese Auswahl bleibt in Ihrem Browser.",
+    "location_basis": "berechtigtes Interesse daran, Ihnen relevante Ergebnisse anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO)."
   },
   "procurement_theme": {
     "public_procurement": "Öffentliche Auftragsvergabe",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanktionen",
       "story": "Datengeschichten",
       "legislation": "Rechtsvorschriften",
-      "petition": "Petitionen"
+      "petition": "Petitionen",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Land…",
@@ -2203,7 +2208,17 @@
       "2": "Region (NUTS 2)…",
       "3": "Region (NUTS 3)…"
     },
-    "machine_summary": "Maschinell erstellte Zusammenfassung"
+    "machine_summary": "Maschinell erstellte Zusammenfassung",
+    "near": {
+      "ranked": "Ergebnisse in der Nähe von {region} werden zuerst angezeigt.",
+      "estimated": "(anhand Ihrer Verbindung geschätzt)",
+      "change": "Ändern",
+      "off": "Ausschalten",
+      "choose": "Ergebnisse in der Nähe eines Ortes zuerst anzeigen",
+      "use_estimate": "Meine geschätzte Region verwenden",
+      "done": "Fertig",
+      "how": "So funktioniert das"
+    }
   },
   "share": {
     "add": "Hinzufügen",

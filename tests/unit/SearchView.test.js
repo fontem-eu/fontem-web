@@ -17,6 +17,10 @@ vi.mock('../../src/api/search.js', () => ({
 vi.mock('../../src/api/nuts.js', () => ({
   fetchNutsRegions: (...a) => fetchNutsRegions(...a),
 }))
+const fetchClientRegion = vi.fn()
+vi.mock('../../src/api/geo.js', () => ({
+  fetchClientRegion: (...a) => fetchClientRegion(...a),
+}))
 const routeQuery = vi.fn(async () => ({ route: 'lookup', answers: false }))
 const streamAsk = vi.fn(async () => {})
 vi.mock('../../src/api/ask.js', () => ({
@@ -27,6 +31,7 @@ vi.mock('../../src/api/ask.js', () => ({
 }))
 
 import SearchView from '../../src/views/SearchView.vue'
+import { NEAR_KEY, resetNearEstimate } from '../../src/composables/useSearchNear.js'
 
 const t = (key, args) => makeTestI18n().global.t(key, args)
 
@@ -43,6 +48,7 @@ function makeRouter() {
       { path: '/stories/:id', component: { template: '<div/>' } },
       { path: '/lobbyist/:disclosureId', component: { template: '<div/>' } },
       { path: '/petitions/:id', component: { template: '<div/>' } },
+      { path: '/privacy', component: { template: '<div/>' } },
     ],
   })
 }
@@ -60,6 +66,10 @@ beforeEach(() => {
   searchGraph.mockReset()
   searchStories.mockReset()
   fetchNutsRegions.mockReset()
+  fetchClientRegion.mockReset()
+  fetchClientRegion.mockResolvedValue({ country_alpha3: null, nuts0: null, nuts3: null, nuts3_name: null })
+  resetNearEstimate()
+  localStorage.clear()
   fetchNutsRegions.mockResolvedValue({
     regions: [
       { code: 'PT', name: 'Portugal', level: 0 },
@@ -357,3 +367,96 @@ describe('Ask Dargle on the results page', () => {
   })
 })
 
+
+describe('SearchView — results near the reader', () => {
+  const lastNear = () => searchGraph.mock.calls.at(-1)[0].near
+
+  it('ranks near the estimated region and says which, and that it is an estimate', async () => {
+    fetchClientRegion.mockResolvedValue({ country_alpha3: 'PRT', nuts0: 'PT', nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    const { w } = await mountAt({ q: 'hospital' })
+    expect(searchGraph).toHaveBeenCalledTimes(1)
+    expect(lastNear()).toBe('PT1A0')
+    expect(w.find('[data-testid="near-region"]').text()).toBe(t('search.near.ranked', { region: 'Grande Lisboa' }))
+    expect(w.text()).toContain(t('search.near.estimated'))
+    // Not in the URL: a shared link ranks for whoever opens it.
+    expect(w.vm.$route.query.near).toBeUndefined()
+  })
+
+  it('without an estimate it searches with no region and offers to pick one', async () => {
+    const { w } = await mountAt({ q: 'hospital' })
+    expect(lastNear()).toBeUndefined()
+    expect(w.find('[data-testid="near-choose"]').exists()).toBe(true)
+    expect(w.find('[data-testid="near-region"]').exists()).toBe(false)
+  })
+
+  it('a region the reader picks replaces the estimate and is remembered in the browser', async () => {
+    fetchClientRegion.mockResolvedValue({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    const { w } = await mountAt({ q: 'hospital' })
+    await w.find('[data-testid="near-change"]').trigger('click')
+    await flushPromises()
+    await w.find('[data-testid="near-picker"] [data-testid="nuts-l0"]').setValue('DE')
+    await flushPromises()
+    expect(lastNear()).toBe('DE')
+    expect(w.find('[data-testid="near-region"]').text()).toBe(t('search.near.ranked', { region: 'Germany' }))
+    expect(w.text()).not.toContain(t('search.near.estimated'))
+    expect(JSON.parse(localStorage.getItem(NEAR_KEY))).toEqual({ code: 'DE', name: 'Germany' })
+    // The next visit uses it without asking for an estimate.
+    resetNearEstimate()
+    fetchClientRegion.mockClear()
+    await mountAt({ q: 'hospital' })
+    expect(lastNear()).toBe('DE')
+    expect(fetchClientRegion).not.toHaveBeenCalled()
+  })
+
+  it('turned off, it searches with no region, also on the next visit, until turned back on', async () => {
+    fetchClientRegion.mockResolvedValue({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    const { w } = await mountAt({ q: 'hospital' })
+    await w.find('[data-testid="near-off"]').trigger('click')
+    await flushPromises()
+    expect(lastNear()).toBeUndefined()
+    resetNearEstimate()
+    const again = (await mountAt({ q: 'hospital' })).w
+    expect(lastNear()).toBeUndefined()
+    await again.find('[data-testid="near-estimate"]').trigger('click')
+    await flushPromises()
+    expect(lastNear()).toBe('PT1A0')
+    expect(localStorage.getItem(NEAR_KEY)).toBeNull()
+  })
+
+  it('explains itself on the privacy page', async () => {
+    fetchClientRegion.mockResolvedValue({ nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+    const { w } = await mountAt({ q: 'hospital' })
+    expect(w.find('[data-testid="search-near"] a').attributes('href')).toBe('/privacy#location')
+  })
+})
+
+describe('SearchView — Wikidata items', () => {
+  it('opens an item on the page of the entity it describes, else on Wikidata', async () => {
+    searchGraph.mockResolvedValue({
+      results: [
+        { type: 'wikidata', id: 'Q9322', title: 'Deutsche Bahn', subtitle: 'German railway company', context: 'DB Fernverkehr AG', country: 'DEU', date: null, score: 0,
+          meta: { url: 'https://www.wikidata.org/wiki/Q9322', links: [{ type: 'company', id: 'gmr-db', name: 'DB Fernverkehr AG' }] } },
+        { type: 'wikidata', id: 'Q1', title: 'Some fund', subtitle: '', context: '', country: null, date: null, score: 0,
+          meta: { url: 'https://www.wikidata.org/wiki/Q1', links: [{ type: 'fund', id: 'f1', name: 'Some fund' }] } },
+      ],
+      counts: { wikidata: 2 },
+      has_more: false,
+    })
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'deutsche bahn' })
+    const [db, fund] = w.findAll('[data-testid="result-wikidata"] .result-card')
+    expect(db.attributes('href')).toBe('/company/gmr-db')
+    expect(fund.attributes('href')).toBe('https://www.wikidata.org/wiki/Q1')
+    expect(fund.attributes('target')).toBe('_blank')
+    expect(db.find('.result-type').text()).toBe(t('search.type.wikidata'))
+  })
+
+  it('is asked for and offered as a facet; people, of whom the index has none, are not', async () => {
+    const { w } = await mountAt({ q: 'x' })
+    expect(searchGraph.mock.calls[0][0].types).toContain('wikidata')
+    expect(searchGraph.mock.calls[0][0].types).not.toContain('person')
+    await w.find('[data-testid="advanced-toggle"]').trigger('click')
+    expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(true)
+    expect(w.find('[data-testid="facet-person"]').exists()).toBe(false)
+  })
+})

@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Cúntóir intleachta saorga",
     "when_you_use_the_ai_assistant": "Nuair a úsáideann tú an cúntóir intleachta saorga, stóráiltear do chomhráite chun stair chomhrá a sholáthar agus chun méadraigh úsáide a ríomh.",
     "you_can_delete_your_entire_conversation": "Is féidir leat do stair chomhrá iomlán a scriosadh ón roghchlár próifíle am ar bith.",
-    "your_rights": "5. Do chearta",
+    "your_rights": "6. Do chearta",
     "the_personal_data_we_hold_about_you": "na sonraí pearsanta atá i seilbh againn fút",
     "inaccurate_data": "sonraí míchruinne",
     "your_data_right_to_be_forgotten": "do chuid sonraí (\"an ceart chun go ndéanfaí dearmad ort\")",
     "your_data_to_another_service": "do chuid sonraí chuig seirbhís eile",
     "you_also_have_the_right_to_lodge": "Tá sé de cheart agat freisin gearán a dhéanamh le húdarás maoirseachta i do thír chónaithe.",
-    "cookies": "6. Fianáin",
+    "cookies": "7. Fianáin",
     "cookies_in_use": "Úsáidimid fianán seisiúin atá fíor-riachtanach le haghaidh fíordheimhnithe agus, ach amháin má ghlacann tú leis, fianán anailíse féin-óstáilte. Ní úsáidimid fianáin fógraíochta ná anailísíocht tríú páirtí. Má chuireann tú ceist gan chuntas, stórálann do bhrabhsálaí an eochair randamach a bhfuil cur síos uirthi i gcuid 4 freisin.",
-    "changes_to_this_policy": "7. Athruithe ar an mbeartas seo",
+    "changes_to_this_policy": "8. Athruithe ar an mbeartas seo",
     "we_may_update_this_policy": "Féadfaimid an beartas seo a nuashonrú ó am go ham. Nuair a dhéanaimid, athróimid an dáta \"nuashonraithe go deireanach\" ag barr an leathanaigh seo. Is ionann leanúint d'úsáid Dargle tar éis athruithe agus glacadh leis an mbeartas nuashonraithe.",
     "ai_review": "Is féidir le riarthóirí Dargle gach rud a chuirtear faoi bhráid an chúntóra agus gach rud a fhreagraíonn sé a léamh: teachtaireachtaí comhrá, ceisteanna agus freagraí, le cuntas nó gan chuntas, freagraí príobháideacha san áireamh. Tá Dargle freagrach as a ndeir a chúntóir, agus is tríd an athbhreithniú seo a sheiceálaimid go bhfuil a chuid freagraí ceart agus nach mbaintear mí-úsáid as. Bunús dlí: leas dlisteanach maoirseacht a dhéanamh ar an gcúntóir agus mí-úsáid a chosc (Airt. 6(1)(f) RGCS).",
     "ai_record": "Don athbhreithniú seo coinnímid taifead ar gach malartú: an cheist, an freagra, na huirlisí a d'úsáid an cúntóir, an costas agus an cuntas a chuir an cheist, más ann dó. Coinnítear an taifead ar feadh 12 mhí, fiú tar éis duit an comhrá, an freagra nó do chuntas a scriosadh (baintear an nasc le do chuntas ansin), agus scriostar é ina dhiaidh sin. Níl ceisteanna a cuireadh agus an t-úsáideoir sínithe isteach roimh 17 Samhain 2026 ann.",
-    "account_deletion_ai_record": "Is é an t-aon eisceacht ná an taifead ar mhalartuithe leis an gcúntóir a bhfuil cur síos air i gcuid 4: coinnítear é ar feadh 12 mhí, gan an nasc le do chuntas."
+    "account_deletion_ai_record": "Is é an t-aon eisceacht ná an taifead ar mhalartuithe leis an gcúntóir a bhfuil cur síos air i gcuid 4: coinnítear é ar feadh 12 mhí, gan an nasc le do chuntas.",
+    "location": "5. Do shuíomh neasach",
+    "location_estimate": "Chun torthaí cuardaigh in aice leat a chur ar dtús, fiafraíonn an leathanach cuardaigh dár bhfreastalaí cén réigiún ina bhfuil tú, is dócha. Lorgaíonn an freastalaí do sheoladh IP i mbunachar sonraí a choinnítear ar ár bhfreastalaithe féin (IP to City Lite le DB-IP, faoi CC BY 4.0), ionas nach bhfaigheann aon seirbhís sheachtrach é, agus freagraíonn sé le réigiún. Ní shábháiltear an cuardach sin.",
+    "location_use": "Ansin seolann do bhrabhsálaí an réigiún le gach cuardach: rangaítear torthaí ón réigiún sin níos airde, agus ní fhágtar aon rud ar lár. Ní choinnítear an réigiún i logaí ár bhfreastalaí. Ar an leathanach cuardaigh is féidir leat réigiún eile a roghnú nó an ghné seo a mhúchadh; fanann an rogha sin i do bhrabhsálaí.",
+    "location_basis": "leas dlisteanach torthaí ábhartha a thaispeáint duit (Airt. 6(1)(f) RGCS)."
   },
   "procurement_theme": {
     "public_procurement": "Soláthar Poiblí",
@@ -2195,7 +2199,8 @@
       "sanction": "Smachtbhannaí",
       "story": "Scéalta sonraí",
       "legislation": "Reachtaíocht",
-      "petition": "Achainíocha"
+      "petition": "Achainíocha",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Tír…",
@@ -2203,7 +2208,17 @@
       "2": "Réigiún (NUTS 2)…",
       "3": "Réigiún (NUTS 3)…"
     },
-    "machine_summary": "Achoimre scríofa ag meaisín"
+    "machine_summary": "Achoimre scríofa ag meaisín",
+    "near": {
+      "ranked": "Taispeántar torthaí in aice leis an réigiún {region} ar dtús.",
+      "estimated": "(measta ó do nasc idirlín)",
+      "change": "Athraigh",
+      "off": "Múch",
+      "choose": "Cuir torthaí in aice le háit ar dtús",
+      "use_estimate": "Úsáid mo réigiún measta",
+      "done": "Déanta",
+      "how": "Conas a oibríonn sé seo"
+    }
   },
   "share": {
     "add": "Cuir leis",

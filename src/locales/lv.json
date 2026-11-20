@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. MI asistents",
     "when_you_use_the_ai_assistant": "Kad izmantojat MI asistentu, jūsu sarunas tiek saglabātas, lai nodrošinātu sarunu vēsturi un aprēķinātu izmantošanas rādītājus.",
     "you_can_delete_your_entire_conversation": "Jūs jebkurā laikā varat dzēst visu savu sarunu vēsturi no profila izvēlnes.",
-    "your_rights": "5. Jūsu tiesības",
+    "your_rights": "6. Jūsu tiesības",
     "the_personal_data_we_hold_about_you": "personas datus, kas mums ir par jums",
     "inaccurate_data": "neprecīzus datus",
     "your_data_right_to_be_forgotten": "savus datus (\"tiesības tikt aizmirstam\")",
     "your_data_to_another_service": "savus datus uz citu pakalpojumu",
     "you_also_have_the_right_to_lodge": "Jums ir arī tiesības iesniegt sūdzību uzraudzības iestādei jūsu dzīvesvietas valstī.",
-    "cookies": "6. Sīkdatnes",
+    "cookies": "7. Sīkdatnes",
     "cookies_in_use": "Autentifikācijai izmantojam absolūti nepieciešamu sesijas sīkdatni un, tikai ja jūs to pieņemat, pašu mitinātu analītikas sīkdatni. Mēs neizmantojam reklāmas sīkdatnes vai trešo pušu analītiku. Ja uzdodat jautājumu bez konta, jūsu pārlūkprogramma saglabā arī 4. sadaļā aprakstīto nejaušo atslēgu.",
-    "changes_to_this_policy": "7. Izmaiņas šajā politikā",
+    "changes_to_this_policy": "8. Izmaiņas šajā politikā",
     "we_may_update_this_policy": "Mēs laiku pa laikam varam atjaunināt šo politiku. Kad to darīsim, mēs pārskatīsim \"pēdējo reizi atjaunināts\" datumu šīs lapas augšpusē. Dargle turpmāka lietošana pēc izmaiņām nozīmē atjauninātās politikas pieņemšanu.",
     "ai_review": "Dargle administratori var lasīt visu, kas tiek iesniegts asistentam, un visu, ko tas atbild: sarunu ziņas, jautājumus un atbildes, ar kontu vai bez tā, ieskaitot privātās atbildes. Dargle ir atbildīgs par to, ko saka tā asistents, un ar šo pārskatīšanu mēs pārbaudām, vai tā atbildes ir pareizas un vai tas netiek izmantots ļaunprātīgi. Juridiskais pamats: leģitīmas intereses uzraudzīt asistentu un novērst ļaunprātīgu izmantošanu (VDAR 6. panta 1. punkta f) apakšpunkts).",
     "ai_record": "Šai pārskatīšanai mēs glabājam katras apmaiņas ierakstu: jautājumu, atbildi, asistenta izmantotos rīkus, izmaksas un kontu, no kura jautāja, ja tāds ir. Ieraksts tiek glabāts 12 mēnešus, arī pēc tam, kad esat dzēsis sarunu, atbildi vai savu kontu (saikne ar jūsu kontu tad tiek noņemta), un pēc tam tiek dzēsts. Tajā nav iekļauti jautājumi, ko pieteikušies lietotāji uzdevuši pirms 2026. gada 17. novembra.",
-    "account_deletion_ai_record": "Vienīgais izņēmums ir 4. sadaļā aprakstītais apmaiņas ar asistentu ieraksts: tas tiek glabāts 12 mēnešus bez saiknes ar jūsu kontu."
+    "account_deletion_ai_record": "Vienīgais izņēmums ir 4. sadaļā aprakstītais apmaiņas ar asistentu ieraksts: tas tiek glabāts 12 mēnešus bez saiknes ar jūsu kontu.",
+    "location": "5. Jūsu aptuvenā atrašanās vieta",
+    "location_estimate": "Lai meklēšanas rezultāti jūsu tuvumā tiktu rādīti vispirms, meklēšanas lapa jautā mūsu serverim, kurā reģionā jūs, visticamāk, atrodaties. Serveris meklē jūsu IP adresi datubāzē, kas tiek glabāta mūsu pašu serveros (DB-IP datubāze IP to City Lite, licence CC BY 4.0), tāpēc neviens ārējs pakalpojums to nesaņem, un atbild ar reģionu. Šis vaicājums netiek saglabāts.",
+    "location_use": "Pēc tam jūsu pārlūkprogramma ar katru meklējumu nosūta reģionu: šī reģiona rezultāti tiek ierindoti augstāk, un nekas netiek izlaists. Reģions netiek ierakstīts mūsu servera žurnālos. Meklēšanas lapā varat izvēlēties citu reģionu vai izslēgt šo funkciju; šī izvēle paliek jūsu pārlūkprogrammā.",
+    "location_basis": "leģitīmas intereses rādīt jums atbilstošus rezultātus (VDAR 6. panta 1. punkta f) apakšpunkts)."
   },
   "procurement_theme": {
     "public_procurement": "Publiskais iepirkums",
@@ -2195,7 +2199,8 @@
       "sanction": "Sankcijas",
       "story": "Datu stāsti",
       "legislation": "Tiesību akti",
-      "petition": "Petīcijas"
+      "petition": "Petīcijas",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Valsts…",
@@ -2203,7 +2208,17 @@
       "2": "Reģions (NUTS 2)…",
       "3": "Reģions (NUTS 3)…"
     },
-    "machine_summary": "Mašīnas rakstīts kopsavilkums"
+    "machine_summary": "Mašīnas rakstīts kopsavilkums",
+    "near": {
+      "ranked": "Vispirms tiek rādīti rezultāti reģiona {region} tuvumā.",
+      "estimated": "(aptuveni noteikts pēc jūsu savienojuma)",
+      "change": "Mainīt",
+      "off": "Izslēgt",
+      "choose": "Vispirms rādīt rezultātus kādas vietas tuvumā",
+      "use_estimate": "Izmantot manu aptuveno reģionu",
+      "done": "Gatavs",
+      "how": "Kā tas darbojas"
+    }
   },
   "share": {
     "add": "Pievienot",

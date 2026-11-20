@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Tekoälyavustaja",
     "when_you_use_the_ai_assistant": "Kun käytät tekoälyavustajaa, keskustelusi tallennetaan keskusteluhistorian tarjoamiseksi ja käyttömittareiden laskemiseksi.",
     "you_can_delete_your_entire_conversation": "Voit poistaa koko keskusteluhistoriasi profiilivalikosta milloin tahansa.",
-    "your_rights": "5. Oikeutesi",
+    "your_rights": "6. Oikeutesi",
     "the_personal_data_we_hold_about_you": "sinusta säilyttämämme henkilötiedot",
     "inaccurate_data": "virheelliset tiedot",
     "your_data_right_to_be_forgotten": "tietosi (\"oikeus tulla unohdetuksi\")",
     "your_data_to_another_service": "tietosi toiseen palveluun",
     "you_also_have_the_right_to_lodge": "Sinulla on myös oikeus tehdä valitus asuinmaasi valvontaviranomaiselle.",
-    "cookies": "6. Evästeet",
+    "cookies": "7. Evästeet",
     "cookies_in_use": "Käytämme kirjautumiseen ehdottoman välttämätöntä istuntoevästettä ja, vain jos hyväksyt sen, itse ylläpitämäämme analytiikkaevästettä. Emme käytä mainosevästeitä tai kolmansien osapuolten analytiikkaa. Jos esität kysymyksen ilman tiliä, selaimesi tallentaa myös osiossa 4 kuvatun satunnaisen avaimen.",
-    "changes_to_this_policy": "7. Muutokset tähän käytäntöön",
+    "changes_to_this_policy": "8. Muutokset tähän käytäntöön",
     "we_may_update_this_policy": "Saatamme päivittää tätä käytäntöä ajoittain. Kun teemme niin, päivitämme tämän sivun yläreunassa olevan \"viimeksi päivitetty\" -päivämäärän. Dargle jatkuva käyttö muutosten jälkeen merkitsee päivitetyn käytännön hyväksymistä.",
     "ai_review": "Darglen ylläpitäjät voivat lukea kaiken, mitä avustajalle esitetään, ja kaiken, mitä se vastaa: keskusteluviestit, kysymykset ja vastaukset, tilin kanssa tai ilman, myös yksityiset vastaukset. Dargle vastaa siitä, mitä sen avustaja sanoo, ja tarkastamalla sitä varmistamme, että sen vastaukset ovat oikeita eikä sitä käytetä väärin. Oikeusperuste: oikeutettu etu valvoa avustajaa ja estää väärinkäyttö (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).",
     "ai_record": "Tätä tarkastusta varten säilytämme jokaisesta viestinvaihdosta tallenteen: kysymyksen, vastauksen, avustajan käyttämät työkalut, kustannukset ja kysyneen tilin, jos sellainen on. Tallennetta säilytetään 12 kuukautta myös sen jälkeen, kun olet poistanut keskustelun, vastauksen tai tilisi (yhteys tiliisi poistetaan tällöin), ja sen jälkeen se poistetaan. Siihen eivät sisälly kysymykset, jotka on esitetty kirjautuneena ennen 17. marraskuuta 2026.",
-    "account_deletion_ai_record": "Ainoa poikkeus on osiossa 4 kuvattu tallenne viestinvaihdosta avustajan kanssa: sitä säilytetään 12 kuukautta ilman yhteyttä tiliisi."
+    "account_deletion_ai_record": "Ainoa poikkeus on osiossa 4 kuvattu tallenne viestinvaihdosta avustajan kanssa: sitä säilytetään 12 kuukautta ilman yhteyttä tiliisi.",
+    "location": "5. Likimääräinen sijaintisi",
+    "location_estimate": "Jotta lähelläsi olevat hakutulokset näytettäisiin ensin, hakusivu kysyy palvelimeltamme, millä alueella todennäköisesti olet. Palvelin hakee IP-osoitteesi omilla palvelimillamme säilytettävästä tietokannasta (DB-IP:n IP to City Lite, lisenssi CC BY 4.0), joten mikään ulkopuolinen palvelu ei saa sitä, ja palauttaa alueen. Tätä hakua ei tallenneta.",
+    "location_use": "Selaimesi lähettää sitten alueen jokaisen haun mukana: sen alueen tulokset sijoittuvat korkeammalle, eikä mitään jätetä pois. Aluetta ei kirjata palvelimemme lokeihin. Hakusivulla voit valita toisen alueen tai poistaa tämän toiminnon käytöstä; valinta säilyy selaimessasi.",
+    "location_basis": "oikeutettu etu näyttää sinulle olennaisia tuloksia (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta)."
   },
   "procurement_theme": {
     "public_procurement": "Julkiset hankinnat",
@@ -2195,7 +2199,8 @@
       "sanction": "Pakotteet",
       "story": "Datatarinat",
       "legislation": "Lainsäädäntö",
-      "petition": "Vetoomukset"
+      "petition": "Vetoomukset",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Maa…",
@@ -2203,7 +2208,17 @@
       "2": "Alue (NUTS 2)…",
       "3": "Alue (NUTS 3)…"
     },
-    "machine_summary": "Koneen kirjoittama tiivistelmä"
+    "machine_summary": "Koneen kirjoittama tiivistelmä",
+    "near": {
+      "ranked": "Ensin näytetään tulokset tämän alueen läheltä: {region}.",
+      "estimated": "(arvioitu yhteytesi perusteella)",
+      "change": "Vaihda",
+      "off": "Poista käytöstä",
+      "choose": "Näytä ensin tulokset tietyn paikan läheltä",
+      "use_estimate": "Käytä arvioitua aluettani",
+      "done": "Valmis",
+      "how": "Miten tämä toimii"
+    }
   },
   "share": {
     "add": "Lisää",

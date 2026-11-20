@@ -87,6 +87,16 @@ describe('searchGraph', () => {
     expect(out.counts).toEqual({ lobbyist: 1, petition: 1 })
   })
 
+  it('sends the reader\'s region as near, apart from the region filter', async () => {
+    globalThis.fetch.mockResolvedValue({ ok: true, json: async () => ({ results: [] }) })
+    await searchGraph({ q: 'hospital', near: 'PT1A0' })
+    const url = globalThis.fetch.mock.calls[0][0]
+    expect(url).toContain('near=PT1A0')
+    expect(url).not.toContain('nuts=')
+    await searchGraph({ q: 'hospital', near: undefined })
+    expect(globalThis.fetch.mock.calls[1][0]).not.toContain('near=')
+  })
+
   it('drops empty facets and empty type arrays from the query string', async () => {
     globalThis.fetch.mockResolvedValue({ ok: true, json: async () => ({}) })
     await searchGraph({ q: 'x', types: [], country: '', nuts: null })

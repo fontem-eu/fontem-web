@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI-assistent",
     "when_you_use_the_ai_assistant": "Wanneer u de AI-assistent gebruikt, worden uw gesprekken opgeslagen om de chatgeschiedenis te bieden en gebruiksstatistieken te berekenen.",
     "you_can_delete_your_entire_conversation": "U kunt uw volledige gespreksgeschiedenis op elk moment verwijderen via het profielmenu.",
-    "your_rights": "5. Uw rechten",
+    "your_rights": "6. Uw rechten",
     "the_personal_data_we_hold_about_you": "de persoonsgegevens die wij over u bewaren",
     "inaccurate_data": "onjuiste gegevens",
     "your_data_right_to_be_forgotten": "uw gegevens (\"recht om vergeten te worden\")",
     "your_data_to_another_service": "uw gegevens naar een andere dienst",
     "you_also_have_the_right_to_lodge": "U hebt ook het recht om een klacht in te dienen bij een toezichthoudende autoriteit in uw land van verblijf.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "We gebruiken een strikt noodzakelijke sessiecookie voor het inloggen en, alleen als je die accepteert, een analysecookie die we zelf hosten. We gebruiken geen advertentiecookies of analyses van derden. Als je zonder account een vraag stelt, bewaart je browser ook de willekeurige sleutel die in sectie 4 is beschreven.",
-    "changes_to_this_policy": "7. Wijzigingen in dit beleid",
+    "changes_to_this_policy": "8. Wijzigingen in dit beleid",
     "we_may_update_this_policy": "Wij kunnen dit beleid van tijd tot tijd bijwerken. Wanneer wij dat doen, passen wij de datum \"laatst bijgewerkt\" boven aan deze pagina aan. Voortgezet gebruik van Dargle na wijzigingen geldt als aanvaarding van het bijgewerkte beleid.",
     "ai_review": "De beheerders van Dargle kunnen alles lezen wat aan de assistent wordt voorgelegd en alles wat hij antwoordt: chatberichten, vragen en antwoorden, met of zonder account, inclusief privé-antwoorden. Dargle is verantwoordelijk voor wat zijn assistent zegt, en door dit te controleren gaan we na of zijn antwoorden juist zijn en of er geen misbruik van wordt gemaakt. Rechtsgrond: gerechtvaardigd belang bij het toezicht op de assistent en het voorkomen van misbruik (art. 6, lid 1, onder f, AVG).",
     "ai_record": "Voor deze controle bewaren we een registratie van elke uitwisseling: de vraag, het antwoord, de tools die de assistent gebruikte, wat het kostte en, indien van toepassing, het account dat de vraag stelde. De registratie wordt 12 maanden bewaard, ook nadat je het gesprek, het antwoord of je account hebt verwijderd (de koppeling met je account wordt dan verwijderd), en daarna gewist. Vragen die vóór 17 november 2026 door aangemelde gebruikers zijn gesteld, zijn er niet in opgenomen.",
-    "account_deletion_ai_record": "De enige uitzondering is de in sectie 4 beschreven registratie van uitwisselingen met de assistent: die wordt 12 maanden bewaard, zonder de koppeling met uw account."
+    "account_deletion_ai_record": "De enige uitzondering is de in sectie 4 beschreven registratie van uitwisselingen met de assistent: die wordt 12 maanden bewaard, zonder de koppeling met uw account.",
+    "location": "5. Uw globale locatie",
+    "location_estimate": "Om zoekresultaten bij u in de buurt eerst te tonen, vraagt de zoekpagina onze server in welke regio u zich waarschijnlijk bevindt. De server zoekt uw IP-adres op in een database die op onze eigen servers staat (IP to City Lite van DB-IP, onder CC BY 4.0), zodat geen externe dienst het ontvangt, en antwoordt met een regio. Het opzoeken wordt niet opgeslagen.",
+    "location_use": "Uw browser stuurt de regio vervolgens mee met elke zoekopdracht: resultaten uit die regio komen hoger te staan en er wordt niets weggelaten. De regio komt niet in onze serverlogs terecht. Op de zoekpagina kunt u een andere regio kiezen of dit uitzetten; die keuze blijft in uw browser.",
+    "location_basis": "gerechtvaardigd belang om u relevante resultaten te tonen (art. 6, lid 1, onder f, AVG)."
   },
   "procurement_theme": {
     "public_procurement": "Overheidsopdrachten",
@@ -2195,7 +2199,8 @@
       "sanction": "Sancties",
       "story": "Dataverhalen",
       "legislation": "Wetgeving",
-      "petition": "Petities"
+      "petition": "Petities",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Land…",
@@ -2203,7 +2208,17 @@
       "2": "Regio (NUTS 2)…",
       "3": "Regio (NUTS 3)…"
     },
-    "machine_summary": "Door een machine geschreven samenvatting"
+    "machine_summary": "Door een machine geschreven samenvatting",
+    "near": {
+      "ranked": "Resultaten in de buurt van {region} staan bovenaan.",
+      "estimated": "(geschat op basis van uw verbinding)",
+      "change": "Wijzigen",
+      "off": "Uitzetten",
+      "choose": "Resultaten in de buurt van een plaats eerst tonen",
+      "use_estimate": "Mijn geschatte regio gebruiken",
+      "done": "Klaar",
+      "how": "Hoe dit werkt"
+    }
   },
   "share": {
     "add": "Toevoegen",

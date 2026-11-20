@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI asistent",
     "when_you_use_the_ai_assistant": "Kada koristite AI asistenta, vaši se razgovori pohranjuju kako bi se omogućila povijest razgovora i izračunali pokazatelji korištenja.",
     "you_can_delete_your_entire_conversation": "Cjelokupnu povijest razgovora možete u bilo kojem trenutku izbrisati iz izbornika profila.",
-    "your_rights": "5. Vaša prava",
+    "your_rights": "6. Vaša prava",
     "the_personal_data_we_hold_about_you": "osobne podatke koje pohranjujemo o vama",
     "inaccurate_data": "netočne podatke",
     "your_data_right_to_be_forgotten": "vaše podatke („pravo na zaborav”)",
     "your_data_to_another_service": "vaše podatke drugoj usluzi",
     "you_also_have_the_right_to_lodge": "Također imate pravo podnijeti pritužbu nadzornom tijelu u vašoj državi prebivališta.",
-    "cookies": "6. Kolačići",
+    "cookies": "7. Kolačići",
     "cookies_in_use": "Koristimo strogo nužan sesijski kolačić za prijavu i, samo ako ga prihvatite, analitički kolačić koji sami hostiramo. Ne koristimo oglašivačke kolačiće ni analitiku trećih strana. Ako postavite pitanje bez računa, vaš preglednik pohranjuje i nasumični ključ opisan u odjeljku 4.",
-    "changes_to_this_policy": "7. Izmjene ovih pravila",
+    "changes_to_this_policy": "8. Izmjene ovih pravila",
     "we_may_update_this_policy": "Ova pravila možemo povremeno ažurirati. Kada to učinimo, izmijenit ćemo datum „posljednjeg ažuriranja” na vrhu ove stranice. Nastavak korištenja platforme Dargle nakon izmjena predstavlja prihvaćanje ažuriranih pravila.",
     "ai_review": "Administratori Dargle mogu čitati sve što se uputi asistentu i sve što on odgovori: poruke u razgovoru, pitanja i odgovore, s računom ili bez njega, uključujući privatne odgovore. Dargle je odgovoran za ono što njegov asistent govori, a tim pregledom provjeravamo da su njegovi odgovori točni i da se ne zlorabi. Pravna osnova: legitimni interes nadzora nad asistentom i sprječavanja zlouporabe (čl. 6. st. 1. t. (f) GDPR-a).",
     "ai_record": "Za taj pregled čuvamo zapis svake razmjene: pitanje, odgovor, alate koje je asistent upotrijebio, trošak i račun s kojeg je pitanje postavljeno, ako postoji. Zapis se čuva 12 mjeseci, i nakon što izbrišete razgovor, odgovor ili svoj račun (poveznica s vašim računom tada se uklanja), a nakon toga se briše. Pitanja postavljena uz prijavu prije 17. studenoga 2026. nisu u njemu.",
-    "account_deletion_ai_record": "Jedina je iznimka zapis razmjena s asistentom opisan u odjeljku 4: čuva se 12 mjeseci, bez poveznice s vašim računom."
+    "account_deletion_ai_record": "Jedina je iznimka zapis razmjena s asistentom opisan u odjeljku 4: čuva se 12 mjeseci, bez poveznice s vašim računom.",
+    "location": "5. Vaša približna lokacija",
+    "location_estimate": "Kako bi se rezultati pretraživanja u vašoj blizini prikazivali prvi, stranica za pretraživanje pita naš poslužitelj u kojoj se regiji vjerojatno nalazite. Poslužitelj traži vašu IP adresu u bazi podataka koja se čuva na našim vlastitim poslužiteljima (IP to City Lite tvrtke DB-IP, pod licencijom CC BY 4.0), tako da je nijedna vanjska usluga ne prima, i odgovara regijom. Taj se upit ne sprema.",
+    "location_use": "Vaš preglednik zatim šalje regiju uz svako pretraživanje: rezultati iz te regije rangiraju se više, a ništa se ne izostavlja. Regija se ne bilježi u zapisnicima našeg poslužitelja. Na stranici za pretraživanje možete odabrati drugu regiju ili isključiti ovu značajku; taj izbor ostaje u vašem pregledniku.",
+    "location_basis": "legitimni interes prikazivanja relevantnih rezultata (čl. 6. st. 1. t. (f) GDPR-a)."
   },
   "procurement_theme": {
     "public_procurement": "Javna nabava",
@@ -2195,7 +2199,8 @@
       "sanction": "Sankcije",
       "story": "Podatkovne priče",
       "legislation": "Zakonodavstvo",
-      "petition": "Peticije"
+      "petition": "Peticije",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Država…",
@@ -2203,7 +2208,17 @@
       "2": "Regija (NUTS 2)…",
       "3": "Regija (NUTS 3)…"
     },
-    "machine_summary": "Sažetak koji je napisao stroj"
+    "machine_summary": "Sažetak koji je napisao stroj",
+    "near": {
+      "ranked": "Rezultati u blizini regije {region} prikazuju se prvi.",
+      "estimated": "(procjena na temelju vaše veze)",
+      "change": "Promijeni",
+      "off": "Isključi",
+      "choose": "Prikaži najprije rezultate u blizini nekog mjesta",
+      "use_estimate": "Koristi moju procijenjenu regiju",
+      "done": "Gotovo",
+      "how": "Kako ovo radi"
+    }
   },
   "share": {
     "add": "Dodaj",

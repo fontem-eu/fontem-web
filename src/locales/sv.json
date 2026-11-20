@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI-assistent",
     "when_you_use_the_ai_assistant": "När du använder AI-assistenten lagras dina konversationer för att tillhandahålla chatthistorik och för att beräkna användningsstatistik.",
     "you_can_delete_your_entire_conversation": "Du kan när som helst radera hela din konversationshistorik från profilmenyn.",
-    "your_rights": "5. Dina rättigheter",
+    "your_rights": "6. Dina rättigheter",
     "the_personal_data_we_hold_about_you": "de personuppgifter vi har om dig",
     "inaccurate_data": "felaktiga uppgifter",
     "your_data_right_to_be_forgotten": "dina uppgifter (”rätten att bli bortglömd”)",
     "your_data_to_another_service": "dina uppgifter till en annan tjänst",
     "you_also_have_the_right_to_lodge": "Du har även rätt att lämna in ett klagomål till en tillsynsmyndighet i det land där du är bosatt.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Vi använder en strikt nödvändig sessionscookie för inloggning och, bara om du godkänner den, en analyscookie som vi själva driftar. Vi använder inte annonscookies eller analys från tredje part. Om du ställer en fråga utan konto lagrar din webbläsare också den slumpmässiga nyckel som beskrivs i avsnitt 4.",
-    "changes_to_this_policy": "7. Ändringar av denna policy",
+    "changes_to_this_policy": "8. Ändringar av denna policy",
     "we_may_update_this_policy": "Vi kan komma att uppdatera denna policy då och då. När vi gör det uppdaterar vi datumet för ”senast uppdaterad” högst upp på denna sida. Fortsatt användning av Dargle efter ändringar utgör godkännande av den uppdaterade policyn.",
     "ai_review": "Dargles administratörer kan läsa allt som ställs till assistenten och allt den svarar: chattmeddelanden, frågor och svar, med eller utan konto, även privata svar. Dargle ansvarar för vad dess assistent säger, och genom att granska det kontrollerar vi att svaren är korrekta och att assistenten inte missbrukas. Rättslig grund: berättigat intresse av att övervaka assistenten och förhindra missbruk (art. 6.1 f i GDPR).",
     "ai_record": "För den här granskningen sparar vi en logg över varje utbyte: frågan, svaret, verktygen assistenten använde, vad det kostade och kontot som frågade, om det finns ett. Loggen sparas i 12 månader, även efter att du har raderat konversationen, svaret eller ditt konto (kopplingen till ditt konto tas då bort), och raderas därefter. Frågor som ställts av inloggade användare före den 17 november 2026 finns inte med.",
-    "account_deletion_ai_record": "Det enda undantaget är loggen över utbyten med assistenten som beskrivs i avsnitt 4: den sparas i 12 månader, utan kopplingen till ditt konto."
+    "account_deletion_ai_record": "Det enda undantaget är loggen över utbyten med assistenten som beskrivs i avsnitt 4: den sparas i 12 månader, utan kopplingen till ditt konto.",
+    "location": "5. Din ungefärliga plats",
+    "location_estimate": "För att visa sökresultat nära dig först frågar söksidan vår server vilken region du troligen befinner dig i. Servern slår upp din IP-adress i en databas som finns på våra egna servrar (DB-IP:s IP to City Lite, under CC BY 4.0), så att ingen extern tjänst tar emot den, och svarar med en region. Uppslaget sparas inte.",
+    "location_use": "Din webbläsare skickar sedan med regionen vid varje sökning: resultat där rankas högre, och inget utelämnas. Regionen hålls utanför våra serverloggar. På söksidan kan du välja en annan region eller stänga av detta; det valet stannar i din webbläsare.",
+    "location_basis": "berättigat intresse av att visa dig relevanta resultat (art. 6.1 f i GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Offentlig upphandling",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanktioner",
       "story": "Databerättelser",
       "legislation": "Lagstiftning",
-      "petition": "Petitioner"
+      "petition": "Petitioner",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Land…",
@@ -2203,7 +2208,17 @@
       "2": "Region (NUTS 2)…",
       "3": "Region (NUTS 3)…"
     },
-    "machine_summary": "Maskinskriven sammanfattning"
+    "machine_summary": "Maskinskriven sammanfattning",
+    "near": {
+      "ranked": "Resultat nära {region} visas först.",
+      "estimated": "(uppskattad utifrån din anslutning)",
+      "change": "Ändra",
+      "off": "Stäng av",
+      "choose": "Visa resultat nära en plats först",
+      "use_estimate": "Använd min uppskattade region",
+      "done": "Klar",
+      "how": "Så fungerar det"
+    }
   },
   "share": {
     "add": "Lägg till",

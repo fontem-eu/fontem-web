@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Assistant IA",
     "when_you_use_the_ai_assistant": "Lorsque vous utilisez l'assistant IA, vos conversations sont conservées pour fournir un historique de discussion et calculer des indicateurs d'utilisation.",
     "you_can_delete_your_entire_conversation": "Vous pouvez supprimer l'intégralité de votre historique de conversation depuis le menu de profil à tout moment.",
-    "your_rights": "5. Vos droits",
+    "your_rights": "6. Vos droits",
     "the_personal_data_we_hold_about_you": "les données personnelles que nous détenons à votre sujet",
     "inaccurate_data": "les données inexactes",
     "your_data_right_to_be_forgotten": "vos données (« droit à l'oubli »)",
     "your_data_to_another_service": "vos données vers un autre service",
     "you_also_have_the_right_to_lodge": "Vous avez également le droit d'introduire une réclamation auprès d'une autorité de contrôle de votre pays de résidence.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Nous utilisons un cookie de session strictement nécessaire à l'authentification et, uniquement si vous l'acceptez, un cookie d'analyse auto-hébergé. Nous n'utilisons ni cookies publicitaires ni analyses de tiers. Si vous posez une question sans compte, votre navigateur stocke également la clé aléatoire décrite à la section 4.",
-    "changes_to_this_policy": "7. Modifications de la présente politique",
+    "changes_to_this_policy": "8. Modifications de la présente politique",
     "we_may_update_this_policy": "Nous pouvons mettre à jour la présente politique de temps à autre. Le cas échéant, nous modifierons la date de « dernière mise à jour » en haut de cette page. La poursuite de l'utilisation de Dargle après ces modifications vaut acceptation de la politique mise à jour.",
     "ai_review": "Les administrateurs de Dargle peuvent lire tout ce qui est soumis à l'assistant et tout ce qu'il répond : messages de chat, questions et réponses, avec ou sans compte, y compris les réponses privées. Dargle est responsable de ce que dit son assistant, et c'est par cet examen que nous vérifions que ses réponses sont correctes et qu'il n'est pas utilisé de manière abusive. Base juridique : intérêt légitime à superviser l'assistant et à prévenir les abus (art. 6, par. 1, point f), du RGPD).",
     "ai_record": "Pour cet examen, nous conservons un enregistrement de chaque échange : la question, la réponse, les outils utilisés par l'assistant, son coût et, le cas échéant, le compte qui a posé la question. L'enregistrement est conservé 12 mois, y compris après la suppression de la conversation, de la réponse ou de votre compte (le lien avec votre compte est alors supprimé), puis il est effacé. Les questions posées en étant connecté avant le 17 novembre 2026 n'y figurent pas.",
-    "account_deletion_ai_record": "La seule exception est l'enregistrement des échanges avec l'assistant décrit à la section 4 : il est conservé 12 mois, sans le lien avec votre compte."
+    "account_deletion_ai_record": "La seule exception est l'enregistrement des échanges avec l'assistant décrit à la section 4 : il est conservé 12 mois, sans le lien avec votre compte.",
+    "location": "5. Votre localisation approximative",
+    "location_estimate": "Pour afficher en premier les résultats de recherche proches de vous, la page de recherche demande à notre serveur dans quelle région vous vous trouvez probablement. Le serveur recherche votre adresse IP dans une base de données hébergée sur nos propres serveurs (IP to City Lite de DB-IP, sous licence CC BY 4.0), de sorte qu'aucun service extérieur ne la reçoit, et répond par une région. Cette consultation n'est pas enregistrée.",
+    "location_use": "Votre navigateur envoie ensuite la région avec chaque recherche : les résultats de cette région sont mieux classés, et rien n'est exclu. La région n'apparaît pas dans les journaux de notre serveur. Sur la page de recherche, vous pouvez choisir une autre région ou désactiver cette fonction ; ce choix reste dans votre navigateur.",
+    "location_basis": "intérêt légitime à vous montrer des résultats pertinents (art. 6, par. 1, point f), du RGPD)."
   },
   "procurement_theme": {
     "public_procurement": "Marchés publics",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanctions",
       "story": "Récits de données",
       "legislation": "Législation",
-      "petition": "Pétitions"
+      "petition": "Pétitions",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Pays…",
@@ -2203,7 +2208,17 @@
       "2": "Région (NUTS 2)…",
       "3": "Région (NUTS 3)…"
     },
-    "machine_summary": "Résumé rédigé par une machine"
+    "machine_summary": "Résumé rédigé par une machine",
+    "near": {
+      "ranked": "Les résultats proches de la région {region} s'affichent en premier.",
+      "estimated": "(estimée d'après votre connexion)",
+      "change": "Modifier",
+      "off": "Désactiver",
+      "choose": "Afficher d'abord les résultats proches d'un lieu",
+      "use_estimate": "Utiliser ma région estimée",
+      "done": "Terminé",
+      "how": "Comment ça marche"
+    }
   },
   "share": {
     "add": "Ajouter",

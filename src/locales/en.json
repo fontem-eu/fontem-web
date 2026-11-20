@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI assistant",
     "when_you_use_the_ai_assistant": "When you use the AI assistant, your conversations are stored to provide chat history and to compute usage metrics.",
     "you_can_delete_your_entire_conversation": "You can delete your entire conversation history from the profile menu at any time.",
-    "your_rights": "5. Your rights",
+    "your_rights": "6. Your rights",
     "the_personal_data_we_hold_about_you": "the personal data we hold about you",
     "inaccurate_data": "inaccurate data",
     "your_data_right_to_be_forgotten": "your data (\"right to be forgotten\")",
     "your_data_to_another_service": "your data to another service",
     "you_also_have_the_right_to_lodge": "You also have the right to lodge a complaint with a supervisory authority in your country of residence.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "We use a strictly necessary session cookie for authentication and, only if you accept it, a self-hosted analytics cookie. We do not use advertising cookies or third-party analytics. If you ask a question without an account, your browser also stores the random key described in section 4.",
-    "changes_to_this_policy": "7. Changes to this policy",
+    "changes_to_this_policy": "8. Changes to this policy",
     "we_may_update_this_policy": "We may update this policy from time to time. When we do, we will revise the \"last updated\" date at the top of this page. Continued use of Dargle after changes constitutes acceptance of the updated policy.",
     "ai_review": "Dargle's administrators can read everything put to the assistant and everything it answers: chat messages, questions and answers, with or without an account, private answers included. Dargle is responsible for what its assistant says, and reviewing it is how we check that its answers are correct and that it is not misused. Legal basis: legitimate interest in supervising the assistant and preventing abuse (Art. 6(1)(f) GDPR).",
     "ai_record": "For this review we keep a record of each exchange: the question, the answer, the tools the assistant used, what it cost and the account that asked, if any. The record is kept for 12 months, also after you delete the conversation, the answer or your account (the link to your account is then removed), and is deleted after that. Questions asked while signed in before 17 November 2026 are not in it.",
-    "account_deletion_ai_record": "The only exception is the record of exchanges with the assistant described in section 4: it is kept for 12 months, without the link to your account."
+    "account_deletion_ai_record": "The only exception is the record of exchanges with the assistant described in section 4: it is kept for 12 months, without the link to your account.",
+    "location": "5. Your approximate location",
+    "location_estimate": "To put search results near you first, the search page asks our server which region you are probably in. The server looks up your IP address in a database kept on our own servers (DB-IP's IP to City Lite, under CC BY 4.0), so no outside service receives it, and answers with a region. The lookup is not saved.",
+    "location_use": "Your browser then sends the region with each search: results there rank higher, and nothing is left out. The region is kept out of our server logs. On the search page you can pick another region or turn this off; that choice stays in your browser.",
+    "location_basis": "legitimate interest in showing you relevant results (Art. 6(1)(f) GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Public Procurement",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanctions",
       "story": "Data stories",
       "legislation": "Legislation",
-      "petition": "Petitions"
+      "petition": "Petitions",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Country…",
@@ -2203,7 +2208,17 @@
       "2": "Region (NUTS 2)…",
       "3": "Region (NUTS 3)…"
     },
-    "machine_summary": "Summary written by machine"
+    "machine_summary": "Summary written by machine",
+    "near": {
+      "ranked": "Results near {region} come first.",
+      "estimated": "(estimated from your connection)",
+      "change": "Change",
+      "off": "Turn off",
+      "choose": "Put results near a place first",
+      "use_estimate": "Use my estimated region",
+      "done": "Done",
+      "how": "How this works"
+    }
   },
   "share": {
     "add": "Add",

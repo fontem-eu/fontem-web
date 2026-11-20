@@ -46,6 +46,12 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
       <li>{{ $t('privacy.ai_record') }}</li>
     </ul>
 
+    <h2 id="location">{{ $t('privacy.location') }}</h2>
+    <p>{{ $t('privacy.location_estimate') }}</p>
+    <p>{{ $t('privacy.location_use') }}</p>
+    <p>
+      <strong>{{ $t('privacy.legal_basis') }}</strong> {{ $t('privacy.location_basis') }}</p>
+
     <h2>{{ $t('privacy.your_rights') }}</h2>
     <p>{{ $t('privacy.under_the_gdpr_you_have_the_right_to') }}</p>
     <ul>

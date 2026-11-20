@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI-asszisztens",
     "when_you_use_the_ai_assistant": "Amikor az AI-asszisztenst használja, beszélgetéseit eltároljuk a csevegési előzmények biztosítása és a használati mutatók kiszámítása céljából.",
     "you_can_delete_your_entire_conversation": "A teljes beszélgetési előzményét bármikor törölheti a profilmenüből.",
-    "your_rights": "5. Az Ön jogai",
+    "your_rights": "6. Az Ön jogai",
     "the_personal_data_we_hold_about_you": "az Önről tárolt személyes adatokat",
     "inaccurate_data": "pontatlan adatok",
     "your_data_right_to_be_forgotten": "adatait („elfeledtetéshez való jog”)",
     "your_data_to_another_service": "adatait egy másik szolgáltatásba",
     "you_also_have_the_right_to_lodge": "Önnek joga van továbbá panaszt tenni a lakóhelye szerinti ország felügyeleti hatóságánál.",
-    "cookies": "6. Sütik",
+    "cookies": "7. Sütik",
     "cookies_in_use": "A hitelesítéshez feltétlenül szükséges munkamenet-sütit használunk, és kizárólag az Ön elfogadása esetén egy saját üzemeltetésű analitikai sütit. Nem használunk hirdetési sütiket vagy harmadik féltől származó analitikát. Ha fiók nélkül tesz fel kérdést, a böngészője a 4. szakaszban leírt véletlenszerű kulcsot is tárolja.",
-    "changes_to_this_policy": "7. A jelen szabályzat módosításai",
+    "changes_to_this_policy": "8. A jelen szabályzat módosításai",
     "we_may_update_this_policy": "Időről időre módosíthatjuk a jelen szabályzatot. Ha ezt megtesszük, frissítjük az oldal tetején szereplő „utolsó frissítés” dátumát. A Dargle módosítások utáni további használata az aktualizált szabályzat elfogadásának minősül.",
     "ai_review": "A Dargle adminisztrátorai mindent elolvashatnak, amit az asszisztensnek feltesznek, és mindent, amit az válaszol: csevegőüzeneteket, kérdéseket és válaszokat, fiókkal vagy fiók nélkül, beleértve a privát válaszokat is. A Dargle felel azért, amit az asszisztense mond, és ezzel az áttekintéssel ellenőrizzük, hogy a válaszai helyesek-e, és hogy nem élnek-e vissza vele. Jogalap: az asszisztens felügyeletéhez és a visszaélések megelőzéséhez fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont).",
     "ai_record": "Ehhez az áttekintéshez minden interakcióról nyilvántartást vezetünk: a kérdésről, a válaszról, az asszisztens által használt eszközökről, a költségről és a kérdező fiókjáról, ha van ilyen. A nyilvántartást 12 hónapig őrizzük meg, akkor is, ha Ön törli a beszélgetést, a választ vagy a fiókját (a fiókjával való kapcsolatot ilyenkor eltávolítjuk), ezt követően pedig töröljük. A 2026. november 17. előtt bejelentkezve feltett kérdések nem szerepelnek benne.",
-    "account_deletion_ai_record": "Az egyetlen kivétel az asszisztenssel folytatott interakciók 4. szakaszban leírt nyilvántartása: ezt 12 hónapig őrizzük meg, a fiókjával való kapcsolat nélkül."
+    "account_deletion_ai_record": "Az egyetlen kivétel az asszisztenssel folytatott interakciók 4. szakaszban leírt nyilvántartása: ezt 12 hónapig őrizzük meg, a fiókjával való kapcsolat nélkül.",
+    "location": "5. Az Ön hozzávetőleges tartózkodási helye",
+    "location_estimate": "Annak érdekében, hogy az Önhöz közeli keresési találatok jelenjenek meg először, a keresőoldal megkérdezi a szerverünket, hogy Ön valószínűleg melyik régióban tartózkodik. A szerver az Ön IP-címét egy saját szervereinken tárolt adatbázisban keresi ki (a DB-IP IP to City Lite adatbázisa, CC BY 4.0 licenc alatt), így azt semmilyen külső szolgáltatás nem kapja meg, majd egy régióval válaszol. A lekérdezést nem mentjük el.",
+    "location_use": "Ezt követően a böngészője minden kereséshez elküldi a régiót: az ottani találatok előrébb kerülnek a rangsorban, és semmi sem marad ki. A régió nem kerül be a szerverünk naplóiba. A keresőoldalon másik régiót választhat, vagy kikapcsolhatja ezt a funkciót; ez a választás a böngészőjében marad.",
+    "location_basis": "a releváns találatok megjelenítéséhez fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont)."
   },
   "procurement_theme": {
     "public_procurement": "Közbeszerzés",
@@ -2195,7 +2199,8 @@
       "sanction": "Szankciók",
       "story": "Adattörténetek",
       "legislation": "Jogszabályok",
-      "petition": "Petíciók"
+      "petition": "Petíciók",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Ország…",
@@ -2203,7 +2208,17 @@
       "2": "Régió (NUTS 2)…",
       "3": "Régió (NUTS 3)…"
     },
-    "machine_summary": "Gép által írt összefoglaló"
+    "machine_summary": "Gép által írt összefoglaló",
+    "near": {
+      "ranked": "Először a következő régióhoz közeli találatok jelennek meg: {region}.",
+      "estimated": "(becslés az internetkapcsolata alapján)",
+      "change": "Módosítás",
+      "off": "Kikapcsolás",
+      "choose": "Egy adott helyhez közeli találatok előre sorolása",
+      "use_estimate": "A becsült régióm használata",
+      "done": "Kész",
+      "how": "Hogyan működik"
+    }
   },
   "share": {
     "add": "Hozzáadás",

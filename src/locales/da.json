@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. AI-assistent",
     "when_you_use_the_ai_assistant": "Når du bruger AI-assistenten, gemmes dine samtaler for at levere chathistorik og for at beregne forbrugsmålinger.",
     "you_can_delete_your_entire_conversation": "Du kan til enhver tid slette hele din samtalehistorik fra profilmenuen.",
-    "your_rights": "5. Dine rettigheder",
+    "your_rights": "6. Dine rettigheder",
     "the_personal_data_we_hold_about_you": "de personoplysninger, vi opbevarer om dig",
     "inaccurate_data": "unøjagtige data",
     "your_data_right_to_be_forgotten": "dine data (\"retten til at blive glemt\")",
     "your_data_to_another_service": "dine data til en anden tjeneste",
     "you_also_have_the_right_to_lodge": "Du har også ret til at indgive en klage til en tilsynsmyndighed i dit bopælsland.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Vi bruger en strengt nødvendig sessionscookie til login og, kun hvis du accepterer den, en analysecookie, som vi selv hoster. Vi bruger ikke reklamecookies eller analyse fra tredjeparter. Hvis du stiller et spørgsmål uden konto, gemmer din browser også den tilfældige nøgle, der er beskrevet i afsnit 4.",
-    "changes_to_this_policy": "7. Ændringer af denne politik",
+    "changes_to_this_policy": "8. Ændringer af denne politik",
     "we_may_update_this_policy": "Vi kan opdatere denne politik fra tid til anden. Når vi gør det, ændrer vi datoen for \"senest opdateret\" øverst på denne side. Fortsat brug af Dargle efter ændringer udgør en accept af den opdaterede politik.",
     "ai_review": "Dargles administratorer kan læse alt, hvad der stilles til assistenten, og alt, hvad den svarer: chatbeskeder, spørgsmål og svar, med eller uden konto, også private svar. Dargle er ansvarlig for, hvad dens assistent siger, og ved at gennemgå det kontrollerer vi, at dens svar er korrekte, og at den ikke misbruges. Retsgrundlag: legitim interesse i at føre tilsyn med assistenten og forhindre misbrug (art. 6, stk. 1, litra f), i GDPR).",
     "ai_record": "Til denne gennemgang gemmer vi en registrering af hver udveksling: spørgsmålet, svaret, de værktøjer, assistenten brugte, hvad det kostede, og den konto, der spurgte, hvis der er en. Registreringen opbevares i 12 måneder, også efter at du har slettet samtalen, svaret eller din konto (forbindelsen til din konto fjernes så), og slettes derefter. Spørgsmål stillet af indloggede brugere før den 17. november 2026 er ikke med.",
-    "account_deletion_ai_record": "Den eneste undtagelse er registreringen af udvekslinger med assistenten, der er beskrevet i afsnit 4: den opbevares i 12 måneder uden forbindelsen til din konto."
+    "account_deletion_ai_record": "Den eneste undtagelse er registreringen af udvekslinger med assistenten, der er beskrevet i afsnit 4: den opbevares i 12 måneder uden forbindelsen til din konto.",
+    "location": "5. Din omtrentlige placering",
+    "location_estimate": "For at vise søgeresultater nær dig først spørger søgesiden vores server, hvilken region du sandsynligvis befinder dig i. Serveren slår din IP-adresse op i en database, der ligger på vores egne servere (DB-IP's IP to City Lite, under CC BY 4.0), så ingen ekstern tjeneste modtager den, og svarer med en region. Opslaget gemmes ikke.",
+    "location_use": "Din browser sender derefter regionen med ved hver søgning: resultater dér rangeres højere, og intet udelades. Regionen holdes ude af vores serverlogfiler. På søgesiden kan du vælge en anden region eller slå dette fra; det valg forbliver i din browser.",
+    "location_basis": "legitim interesse i at vise dig relevante resultater (art. 6, stk. 1, litra f), i GDPR)."
   },
   "procurement_theme": {
     "public_procurement": "Offentlige udbud",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanktioner",
       "story": "Datafortællinger",
       "legislation": "Lovgivning",
-      "petition": "Underskriftindsamlinger"
+      "petition": "Underskriftindsamlinger",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "Land…",
@@ -2203,7 +2208,17 @@
       "2": "Region (NUTS 2)…",
       "3": "Region (NUTS 3)…"
     },
-    "machine_summary": "Maskinskrevet resumé"
+    "machine_summary": "Maskinskrevet resumé",
+    "near": {
+      "ranked": "Resultater nær {region} vises først.",
+      "estimated": "(anslået ud fra din forbindelse)",
+      "change": "Skift",
+      "off": "Slå fra",
+      "choose": "Vis resultater nær et sted først",
+      "use_estimate": "Brug min anslåede region",
+      "done": "Færdig",
+      "how": "Sådan virker det"
+    }
   },
   "share": {
     "add": "Tilføj",

@@ -1942,19 +1942,23 @@
     "ai_assistant": "4. Assistente de IA",
     "when_you_use_the_ai_assistant": "Quando utiliza o assistente de IA, as suas conversas são armazenadas para disponibilizar o histórico de conversação e para calcular métricas de utilização.",
     "you_can_delete_your_entire_conversation": "Pode eliminar todo o seu histórico de conversação a partir do menu de perfil a qualquer momento.",
-    "your_rights": "5. Os seus direitos",
+    "your_rights": "6. Os seus direitos",
     "the_personal_data_we_hold_about_you": "os dados pessoais que detemos sobre si",
     "inaccurate_data": "dados inexatos",
     "your_data_right_to_be_forgotten": "os seus dados (\"direito a ser esquecido\")",
     "your_data_to_another_service": "os seus dados para outro serviço",
     "you_also_have_the_right_to_lodge": "Tem também o direito de apresentar uma reclamação junto de uma autoridade de controlo no seu país de residência.",
-    "cookies": "6. Cookies",
+    "cookies": "7. Cookies",
     "cookies_in_use": "Usamos um cookie de sessão estritamente necessário para a autenticação e, apenas se o aceitar, um cookie de análise alojado por nós. Não usamos cookies de publicidade nem análises de terceiros. Se fizer uma pergunta sem conta, o seu navegador guarda também a chave aleatória descrita na secção 4.",
-    "changes_to_this_policy": "7. Alterações a esta política",
+    "changes_to_this_policy": "8. Alterações a esta política",
     "we_may_update_this_policy": "Poderemos atualizar esta política periodicamente. Quando o fizermos, iremos rever a data de \"última atualização\" no topo desta página. A utilização continuada da Dargle após as alterações constitui a aceitação da política atualizada.",
     "ai_review": "Os administradores do Dargle podem ler tudo o que é colocado ao assistente e tudo o que ele responde: mensagens de conversa, perguntas e respostas, com ou sem conta, incluindo respostas privadas. O Dargle é responsável pelo que o seu assistente diz, e é através desta revisão que verificamos que as suas respostas estão corretas e que não é utilizado de forma abusiva. Fundamento jurídico: interesse legítimo em supervisionar o assistente e prevenir abusos (art. 6.º, n.º 1, alínea f), do RGPD).",
     "ai_record": "Para esta revisão, guardamos um registo de cada troca: a pergunta, a resposta, as ferramentas que o assistente usou, quanto custou e a conta que perguntou, se existir. O registo é conservado durante 12 meses, mesmo depois de eliminar a conversa, a resposta ou a sua conta (a ligação à sua conta é então removida), e é eliminado depois disso. As perguntas feitas com sessão iniciada antes de 17 de novembro de 2026 não estão incluídas.",
-    "account_deletion_ai_record": "A única exceção é o registo das trocas com o assistente descrito na secção 4: é conservado durante 12 meses, sem a ligação à sua conta."
+    "account_deletion_ai_record": "A única exceção é o registo das trocas com o assistente descrito na secção 4: é conservado durante 12 meses, sem a ligação à sua conta.",
+    "location": "5. A sua localização aproximada",
+    "location_estimate": "Para mostrar primeiro os resultados de pesquisa perto de si, a página de pesquisa pergunta ao nosso servidor em que região é provável que se encontre. O servidor procura o seu endereço IP numa base de dados guardada nos nossos próprios servidores (IP to City Lite da DB-IP, sob a licença CC BY 4.0), pelo que nenhum serviço externo o recebe, e responde com uma região. A consulta não é guardada.",
+    "location_use": "O seu navegador envia depois a região com cada pesquisa: os resultados dessa região ficam mais bem posicionados e nada é excluído. A região é mantida fora dos registos do nosso servidor. Na página de pesquisa, pode escolher outra região ou desativar esta funcionalidade; essa escolha fica no seu navegador.",
+    "location_basis": "interesse legítimo em mostrar-lhe resultados relevantes (art. 6.º, n.º 1, alínea f), do RGPD)."
   },
   "procurement_theme": {
     "public_procurement": "Contratação pública",
@@ -2195,7 +2199,8 @@
       "sanction": "Sanções",
       "story": "Histórias de dados",
       "legislation": "Legislação",
-      "petition": "Petições"
+      "petition": "Petições",
+      "wikidata": "Wikidata"
     },
     "region_level": {
       "0": "País…",
@@ -2203,7 +2208,17 @@
       "2": "Região (NUTS 2)…",
       "3": "Região (NUTS 3)…"
     },
-    "machine_summary": "Resumo escrito por uma máquina"
+    "machine_summary": "Resumo escrito por uma máquina",
+    "near": {
+      "ranked": "Os resultados perto da região {region} aparecem primeiro.",
+      "estimated": "(estimada a partir da sua ligação)",
+      "change": "Alterar",
+      "off": "Desativar",
+      "choose": "Mostrar primeiro resultados perto de um local",
+      "use_estimate": "Usar a minha região estimada",
+      "done": "Concluído",
+      "how": "Como funciona"
+    }
   },
   "share": {
     "add": "Adicionar",
