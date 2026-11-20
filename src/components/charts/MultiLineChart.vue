@@ -98,16 +98,40 @@ const eventLayout = computed(() => {
 const topPad = computed(() => M.top + eventLayout.value.laneCount * LANE_H)
 const IH = computed(() => H - topPad.value - M.bottom)
 
-const yMax = computed(() => {
-  let m = 0
-  for (const s of clean.value) for (const p of s.points) if (Number.isFinite(+p.y)) m = Math.max(m, +p.y)
-  return m > 0 ? m * 1.08 : 1
+// The y axis runs over round numbers: steps of 1, 2, 2.5 or 5 times a power
+// of ten, the one giving closest to five intervals, from zero (or below it)
+// to just past the highest value. Dividing the raw range by five gave ticks
+// like "513".
+function niceScale(min, max) {
+  const top = max > 0 ? max * 1.02 : max
+  const bottom = min < 0 ? min * 1.02 : min
+  const span = top - bottom || 1
+  const mag = 10 ** Math.floor(Math.log10(span / 5))
+  let best = null
+  for (const m of [mag / 10, mag, mag * 10]) {
+    for (const f of [1, 2, 2.5, 5]) {
+      const step = m * f
+      const lo = Math.floor(bottom / step) * step
+      const hi = Math.max(Math.ceil(top / step) * step, lo + step)
+      const n = Math.round((hi - lo) / step)
+      const off = Math.abs(n - 5)
+      if (n >= 3 && n <= 8 && (!best || off < best.off)) best = { lo, hi, step, off }
+    }
+  }
+  return best || { lo: bottom, hi: top, step: span / 5 }
+}
+const yScale = computed(() => {
+  let lo = 0; let hi = 0
+  for (const s of clean.value) {
+    for (const p of s.points) {
+      const v = +p.y
+      if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v) }
+    }
+  }
+  return niceScale(lo, hi === lo ? lo + 1 : hi)
 })
-const yMin = computed(() => {
-  let m = 0
-  for (const s of clean.value) for (const p of s.points) if (Number.isFinite(+p.y)) m = Math.min(m, +p.y)
-  return m < 0 ? m * 1.08 : 0
-})
+const yMax = computed(() => yScale.value.hi)
+const yMin = computed(() => yScale.value.lo)
 const yPos = (v) => {
   const lo = yMin.value; const hi = yMax.value; const span = hi - lo || 1
   return topPad.value + IH.value - ((v - lo) / span) * IH.value
@@ -143,8 +167,11 @@ function hoverX(k) {
 const yTick = (v) => (props.formatY ? props.formatY(v) : compact(v))
 
 const yTicks = computed(() => {
-  const lo = yMin.value; const hi = yMax.value; const n = 5
-  return Array.from({ length: n + 1 }, (_, i) => lo + ((hi - lo) * i) / n)
+  const { lo, hi, step } = yScale.value
+  const n = Math.round((hi - lo) / step)
+  // lo + i * step, rounded to the step's decimals so 0.1 * 3 is not 0.30000000000000004
+  const digits = Math.max(0, -Math.floor(Math.log10(step)) + 1)
+  return Array.from({ length: n + 1 }, (_, i) => Number((lo + i * step).toFixed(digits)))
 })
 const xTicks = computed(() => {
   const keys = xKeys.value
@@ -215,7 +242,7 @@ const tooltipLeftPct = computed(() => (hover.value ? (hover.value.px / W) * 100 
 <template>
   <div class="mlc" data-testid="multi-line-chart">
     <div v-if="clean.length >= 2" class="mlc-legend" data-testid="mlc-legend">
-      <span v-for="s in clean" :key="s.name" class="mlc-leg">
+      <span v-for="s in clean" :key="s.name" class="mlc-leg" :data-legend-label="s.name" :data-legend-color="s.color">
         <i class="mlc-dot" :style="{ background: s.color }" /> {{ s.name }}
       </span>
     </div>

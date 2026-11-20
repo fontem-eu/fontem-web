@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Cuir leis an imscrúdú",
     "chart_actions": "Gníomhartha cairte",
-    "download_image": "Íoslódáil mar íomhá",
+    "download_png": "Íoslódáil mar PNG",
+    "download_svg": "Íoslódáil mar SVG",
     "name_this_snapshot": "Ainmnigh an seat seo",
     "pocket": "Pocket",
     "save": "Sábháil",

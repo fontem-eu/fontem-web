@@ -26,6 +26,14 @@ describe('MultiLineChart', () => {
     expect(ticks.some((t) => /K$/.test(t) && t.startsWith('2.0'))).toBe(false)
   })
 
+  // Seen in an exported answer chart, 2026-11-20: 0, 513, 1.0K, 1.5K...
+  it('puts the y axis on round numbers', () => {
+    const prices = [{ name: 'PT', points: [{ x: 2010, y: 1100 }, { x: 2023, y: 2440 }] }]
+    const w = mount(MultiLineChart, { props: { series: prices, xIsNumeric: true } })
+    const y = w.findAll('text.mlc-tick').map((t) => t.text()).filter((t) => !/^20\d\d$/.test(t))
+    expect(y).toEqual(['0', '500', '1.0K', '1.5K', '2.0K', '2.5K'])
+  })
+
   it('still compacts a large numeric x', () => {
     const big = [{ name: 'a', points: [{ x: 25000, y: 1 }, { x: 1500000, y: 2 }] }]
     const w = mount(MultiLineChart, { props: { series: big, xIsNumeric: true } })

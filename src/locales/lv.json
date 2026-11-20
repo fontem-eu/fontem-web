@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Pievienot izmeklēšanai",
     "chart_actions": "Diagrammas darbības",
-    "download_image": "Lejupielādēt kā attēlu",
+    "download_png": "Lejupielādēt kā PNG",
+    "download_svg": "Lejupielādēt kā SVG",
     "name_this_snapshot": "Nosauc šo momentuzņēmumu",
     "pocket": "Kabata",
     "save": "Saglabāt",

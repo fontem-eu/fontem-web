@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Ajouter à l'enquête",
     "chart_actions": "Actions du graphique",
-    "download_image": "Télécharger en image",
+    "download_png": "Télécharger en PNG",
+    "download_svg": "Télécharger en SVG",
     "name_this_snapshot": "Nommer cet instantané",
     "pocket": "Pocket",
     "save": "Enregistrer",

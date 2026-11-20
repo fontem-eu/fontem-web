@@ -11,7 +11,7 @@
  */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { usePocket } from '../composables/usePocket.js'
-import { downloadElementAsImage } from '../utils/downloadViz.js'
+import { downloadElementAsImage, exportFormats } from '../utils/downloadViz.js'
 import { listAllInvestigations, createVisualization } from '../api/community.js'
 import { canContribute } from '../utils/investigationRole.js'
 
@@ -28,6 +28,9 @@ const { save } = usePocket()
 const menuMode = computed(() => props.captureTarget != null)
 
 const menuOpen = ref(false)
+// What the target can be downloaded as, read when the menu opens: a chart
+// drawn in svg offers PNG and SVG, anything else PNG.
+const formats = ref(['png'])
 const showPrompt = ref(false)
 const nameInput = ref('')
 const saved = ref(false)
@@ -35,7 +38,10 @@ const showInvPicker = ref(false)
 const invOptions = ref([])
 const invStatus = ref(null)
 
-function toggleMenu() { menuOpen.value = !menuOpen.value }
+function toggleMenu() {
+  if (!menuOpen.value) formats.value = exportFormats(resolveTarget())
+  menuOpen.value = !menuOpen.value
+}
 function closeMenu() { menuOpen.value = false }
 function onDocClick(e) { if (!e.target.closest?.('.pocket-menu-wrap')) closeMenu() }
 function onKey(e) { if (e.key === 'Escape') closeMenu() }
@@ -69,9 +75,10 @@ function resolveTarget() {
   if (typeof t === 'string') return document.querySelector(t)
   return t
 }
-function downloadImage() {
+function downloadImage(format) {
   closeMenu()
-  downloadElementAsImage(resolveTarget(), props.defaultName || props.widgetType)
+  downloadElementAsImage(resolveTarget(), props.defaultName || props.widgetType,
+    { format, title: props.defaultName })
 }
 
 async function openInvPicker() {
@@ -129,8 +136,16 @@ async function saveToInvestigation(investigationId) {
           class="pocket-menu-item"
           data-testid="pocket-download-btn"
           role="menuitem"
-          @click="downloadImage"
-        >{{ $t('pocket_button.download_image') }}</button>
+          @click="downloadImage('png')"
+        >{{ $t('pocket_button.download_png') }}</button>
+        <button
+          v-if="formats.includes('svg')"
+          type="button"
+          class="pocket-menu-item"
+          data-testid="pocket-download-svg-btn"
+          role="menuitem"
+          @click="downloadImage('svg')"
+        >{{ $t('pocket_button.download_svg') }}</button>
         <button
           type="button"
           class="pocket-menu-item"

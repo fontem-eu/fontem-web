@@ -65,7 +65,10 @@ describe('PocketableChart — recipe-only pocket', () => {
       props: { chart: 'gauge', chartProps: { value: 75, label: 'Coverage' }, name: 'Coverage gauge', chartKey: KEY },
     })
     await w.find('[data-testid="pocket-menu-btn"]').trigger('click')
-    await w.find('[data-testid="pocket-download-btn"]').trigger('click')
+    // A chart drawn in svg offers both; the svg is written straight away
+    // (the png is drawn from it, which jsdom cannot load).
+    expect(w.find('[data-testid="pocket-download-btn"]').exists()).toBe(true)
+    await w.find('[data-testid="pocket-download-svg-btn"]').trigger('click')
     expect(createSpy).toHaveBeenCalled()
     expect(clickSpy).toHaveBeenCalled()
     createSpy.mockRestore(); clickSpy.mockRestore()

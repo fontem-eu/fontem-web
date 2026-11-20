@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Føj til undersøgelse",
     "chart_actions": "Diagramhandlinger",
-    "download_image": "Download som billede",
+    "download_png": "Download som PNG",
+    "download_svg": "Download som SVG",
     "name_this_snapshot": "Navngiv dette snapshot",
     "pocket": "Pocket",
     "save": "Gem",

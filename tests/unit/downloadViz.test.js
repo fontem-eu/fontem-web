@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { downloadElementAsImage } from '../../src/utils/downloadViz.js'
+import { downloadElementAsImage, exportFormats } from '../../src/utils/downloadViz.js'
 
 // The module reaches straight for DOM download plumbing, so capture what it
 // hands the browser rather than mocking the module's own internals: the
@@ -26,7 +26,8 @@ beforeEach(() => {
   // jsdom ships no 2D context; the module composites onto a canvas it
   // creates itself, so the stub has to live on the prototype.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => ({
-    fillRect() {}, drawImage() {}, fillStyle: '',
+    fillRect() {}, drawImage() {}, scale() {}, fillText() {}, beginPath() {}, arc() {}, fill() {},
+    fillStyle: '', font: '', textAlign: '',
   }))
   vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL')
     .mockImplementation(() => 'data:image/png;base64,AAA')
@@ -150,5 +151,101 @@ describe('downloadElementAsImage — text snapshot escaping', () => {
     expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true)
     expect(svg.endsWith('</svg>')).toBe(true)
     expect(downloads[0].filename).toBe('snap.svg')
+  })
+})
+
+// The owner, 2026-11-20, on the exports: "looking terrible". The bare <svg>
+// went out: lines filled black (their `fill: none` lives in the page's
+// stylesheet), text in 16px serif, no grid, no legend, no title, no
+// background. A file has to carry its own look.
+describe('downloadElementAsImage — a chart is exported as a figure', () => {
+  const LINE_CSS = '.ln { fill: none; stroke: #123456; stroke-width: 2px } .tick { font-size: 10px; fill: #806753 }'
+  function chart({ bg = 'rgb(246, 236, 220)' } = {}) {
+    const style = document.createElement('style')
+    style.textContent = LINE_CSS
+    document.head.appendChild(style)
+    const page = elWith(`<div style="background-color: ${bg}">
+      <div class="target">
+        <div><span data-legend-label="Portugal" data-legend-color="#1f5bc6">Portugal</span>
+             <span data-legend-label="Spain" data-legend-color="#0b8a4b">Spain</span></div>
+        <svg viewBox="0 0 760 340" class="mlc-svg" data-v-1a2b3c="">
+          <path class="ln" d="M0 0 L10 10"/><text class="tick">2015</text>
+        </svg>
+      </div></div>`)
+    return page.querySelector('.target')
+  }
+
+  it('writes the styles the page gave each element into the file', () => {
+    downloadElementAsImage(chart(), 'c', { format: 'svg' })
+    const path = lastBlobText().match(/<path[^>]*>/)[0]
+    expect(path).toMatch(/fill:\s*none/)
+    expect(path).toMatch(/stroke:\s*#123456/)
+    expect(lastBlobText().match(/<text[^>]*>2015/)[0]).toMatch(/font-size:\s*10px/)
+    // Page-only attributes go: a file has no stylesheet for them to match.
+    expect(lastBlobText()).not.toContain('class="ln"')
+    expect(lastBlobText()).not.toContain('data-v-1a2b3c')
+  })
+
+  it('heads it with its title and draws its legend', () => {
+    downloadElementAsImage(chart(), 'c', { format: 'svg', title: 'House prices <2024> & rents' })
+    const svg = lastBlobText()
+    expect(svg).toContain('>House prices &lt;2024&gt; &amp; rents</text>')
+    expect(svg).toMatch(/<circle[^>]*fill="#1f5bc6"/)
+    expect(svg).toContain('>Portugal</text>')
+    expect(svg).toContain('>Spain</text>')
+  })
+
+  it('puts it on the background it is shown on, at a size of its own', () => {
+    downloadElementAsImage(chart({ bg: 'rgb(42, 34, 53)' }), 'c', { format: 'svg' })
+    const svg = lastBlobText()
+    expect(svg).toContain('<rect width="100%" height="100%" fill="rgb(42, 34, 53)"/>')
+    expect(svg).toMatch(/^<\?xml[^>]*>\n<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+"/)
+    // The chart itself is placed with a size: viewers otherwise stretch a viewBox-only svg.
+    expect(svg).toMatch(/<svg[^>]*viewBox="0 0 760 340"[^>]*width="760"[^>]*height="340"|<svg[^>]*width="760"[^>]*height="340"[^>]*viewBox="0 0 760 340"/)
+  })
+
+  it('wraps a long title to three lines at most, ending in an ellipsis', () => {
+    const title = Array.from({ length: 80 }, (_, i) => `word${i}`).join(' ')
+    downloadElementAsImage(chart(), 'c', { format: 'svg', title })
+    const lines = [...lastBlobText().matchAll(/<text[^>]*font-size="16"[^>]*>([^<]*)<\/text>/g)].map((m) => m[1])
+    expect(lines).toHaveLength(3)
+    expect(lines[2].endsWith('…')).toBe(true)
+    expect(lines.join(' ')).toContain('word0 word1')
+  })
+
+  it('looks through a see-through parent for the background', () => {
+    const outer = elWith('<div style="background-color: rgba(0, 0, 0, 0)"><svg viewBox="0 0 10 10"></svg></div>')
+    outer.style.backgroundColor = 'rgba(0, 0, 0, 0)'
+    outer.parentElement.style.backgroundColor = 'rgb(1, 2, 3)'
+    downloadElementAsImage(outer.firstElementChild, 'c', { format: 'svg' })
+    expect(lastBlobText()).toContain('fill="rgb(1, 2, 3)"/>')
+    outer.parentElement.style.backgroundColor = ''
+  })
+
+  it('draws a png from that figure', async () => {
+    let drawn = null
+    vi.stubGlobal('Image', class {
+      set src(v) { drawn = decodeURIComponent(v.split(',')[1]); queueMicrotask(() => this.onload()) }
+    })
+    downloadElementAsImage(chart(), 'House prices', { format: 'png', title: 'House prices' })
+    await Promise.resolve()
+    expect(downloads.map((d) => d.filename)).toEqual(['House_prices.png'])
+    expect(drawn).toContain('>House prices</text>')
+    vi.unstubAllGlobals()
+  })
+
+  it('hands over the svg when the browser will not draw the png', async () => {
+    vi.stubGlobal('Image', class { set src(_v) { queueMicrotask(() => this.onerror()) } })
+    downloadElementAsImage(chart(), 'c', { format: 'png' })
+    await Promise.resolve()
+    expect(downloads.map((d) => d.filename)).toEqual(['c.svg'])
+    vi.unstubAllGlobals()
+  })
+
+  it('offers svg only for a chart drawn in svg', () => {
+    expect(exportFormats(elWith('<svg></svg>'))).toEqual(['png', 'svg'])
+    expect(exportFormats(elWith('<svg></svg><canvas></canvas>'))).toEqual(['png'])
+    expect(exportFormats(elWith('<table></table>'))).toEqual(['png'])
+    expect(exportFormats(null)).toEqual([])
   })
 })

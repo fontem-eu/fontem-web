@@ -8,7 +8,9 @@ import { makeTestI18n } from './helpers/i18n.js'
 vi.mock('../../src/widgets/PipelineEmbed.vue', () => ({
   default: { name: 'PipelineEmbed', props: ['config'], template: '<div data-testid="pipeline">{{ config.ui_params.y }}</div>' },
 }))
-vi.mock('../../src/utils/downloadViz.js', () => ({ downloadElementAsImage: vi.fn() }))
+vi.mock('../../src/utils/downloadViz.js', async (importOriginal) => ({
+  ...(await importOriginal()), downloadElementAsImage: vi.fn(),
+}))
 
 import AnswerBody from '../../src/components/AnswerBody.vue'
 import { downloadElementAsImage } from '../../src/utils/downloadViz.js'
@@ -71,8 +73,9 @@ describe('AnswerBody chart menu', () => {
     const w = render(both, TWO)
     await w.findAll('[data-testid="pocket-menu-btn"]')[1].trigger('click')
     await w.find('[data-testid="pocket-download-btn"]').trigger('click')
-    const [el, name] = downloadElementAsImage.mock.calls[0]
+    const [el, name, opts] = downloadElementAsImage.mock.calls[0]
     expect(name).toBe('Contracts by year')
+    expect(opts).toEqual({ format: 'png', title: 'Contracts by year' })
     expect(el.textContent).toBe('contracts')
   })
 

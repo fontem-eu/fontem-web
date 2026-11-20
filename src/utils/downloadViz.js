@@ -3,13 +3,36 @@
  *
  * One generic helper used by the shared actions menu (PocketButton) so every
  * viz exports the same way:
- *   - inline <svg> (d3 bar charts, gauges)      -> .svg  (vector)
- *   - one or more <canvas> (time-series charts, -> .png  (raster, layers
- *     maplibre maps, sigma graph layers)               composited in order)
- *   - anything else (HTML cards/tables/tiles)   -> .png  via an SVG
+ *   - inline <svg> (d3 bar charts, line charts, gauges) -> a figure, as .svg
+ *     or as a .png drawn from it
+ *   - one or more <canvas> (time-series charts,        -> a figure, as .png
+ *     maplibre maps, sigma graph layers)                  (layers composited
+ *                                                          in order)
+ *   - anything else (HTML cards/tables/tiles)          -> .png via an SVG
  *     <foreignObject> raster, falling back to a text snapshot if the
  *     browser blocks/taints the image.
+ *
+ * A figure is what a reader would want to paste somewhere: the chart on the
+ * page's own background, with its title above, its legend, and the site it
+ * came from in small print below. A chart's look lives in the page's
+ * stylesheet (scoped classes, theme variables), which a file opened on its
+ * own does not have, so each element's computed style is written into it.
+ * Until 2026-11-20 the bare <svg> was exported: a line's path, no longer told
+ * `fill: none`, filled black, text fell back to 16px serif, the grid vanished,
+ * and the legend and title (HTML around the svg) were not in the file.
  */
+
+const PNG_SCALE = 2
+const PAD = 20
+
+// The presentation properties charts set from CSS. Copied, resolved, onto
+// every element of the exported svg.
+const SVG_STYLE_PROPS = [
+  'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray',
+  'stroke-linecap', 'stroke-linejoin', 'opacity', 'visibility', 'display',
+  'font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing',
+  'text-anchor', 'dominant-baseline',
+]
 
 function sanitize(name) {
   return String(name || 'chart').replace(/[^a-z0-9_-]+/gi, '_').slice(0, 60) || 'chart'
@@ -33,31 +56,224 @@ function escapeXml(s) {
   ))
 }
 
-function downloadSvg(svg, name) {
-  const clone = svg.cloneNode(true)
-  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-  const data = new XMLSerializer().serializeToString(clone)
-  const url = URL.createObjectURL(
-    new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${data}`], { type: 'image/svg+xml' }),
-  )
-  triggerDownload(url, `${name}.svg`, true)
+function blobUrl(text, type) {
+  return URL.createObjectURL(new Blob([text], { type }))
 }
 
-function downloadCanvases(canvases, name) {
+function isTransparent(color) {
+  if (!color || color === 'transparent') return true
+  // rgba(r, g, b, a): see-through when its alpha is zero.
+  return color.startsWith('rgba(') && Number(color.slice(color.lastIndexOf(',') + 1, -1)) === 0
+}
+
+// The colours and type the element is shown in: its first opaque background
+// up the tree, its text colour, the theme's muted ink, its font.
+function lookOf(el) {
+  let bg = '#ffffff'
+  for (let n = el; n?.nodeType === 1; n = n.parentElement) {
+    const c = getComputedStyle(n).backgroundColor
+    if (!isTransparent(c)) { bg = c; break }
+  }
+  const cs = getComputedStyle(el)
+  return {
+    bg,
+    ink: cs.color || '#222222',
+    muted: cs.getPropertyValue('--muted').trim() || cs.color || '#666666',
+    font: cs.fontFamily || 'system-ui, sans-serif',
+  }
+}
+
+let measurer
+function textWidth(text, px, weight, font) {
+  if (measurer === undefined) {
+    try { measurer = document.createElement('canvas').getContext('2d') || null } catch { measurer = null }
+  }
+  if (measurer && typeof measurer.measureText === 'function') {
+    measurer.font = `${weight} ${px}px ${font}`
+    const w = measurer.measureText(text).width
+    if (w) return w
+  }
+  return text.length * px * 0.56
+}
+
+// Greedy word wrap, at most three lines; the last one ends in an ellipsis
+// when the text runs on.
+function wrap(text, maxW, px, weight, font) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean)
+  const lines = []
+  let line = ''
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word
+    if (line && textWidth(next, px, weight, font) > maxW) { lines.push(line); line = word } else line = next
+  }
+  if (line) lines.push(line)
+  if (lines.length > 3) {
+    lines.length = 3
+    const words = lines[2].split(' ')
+    if (words.length > 1) words.pop()
+    lines[2] = `${words.join(' ')}…`
+  }
+  return lines
+}
+
+// Legend entries a chart marks with data-legend-label (+ data-legend-color).
+function legendOf(el) {
+  return Array.from(el.querySelectorAll('[data-legend-label]')).map((n) => ({
+    label: n.dataset.legendLabel,
+    color: n.dataset.legendColor || 'currentColor',
+  }))
+}
+
+function sourceLine() {
+  const host = (typeof location !== 'undefined' && location.hostname) || ''
+  return host.startsWith('www.') ? host.slice(4) : host
+}
+
+/**
+ * Where everything around the chart goes: a list of drawing ops (title,
+ * legend, source line) and the spot for the chart itself, so the svg and
+ * the canvas renderers draw the same figure.
+ */
+function layout({ title, legend, body, look }) {
+  const W = Math.max(Math.round(body.w) + PAD * 2, 360)
+  const inner = W - PAD * 2
+  const ops = []
+  let y = PAD
+  for (const line of wrap(title, inner, 16, 600, look.font)) {
+    y += 16
+    ops.push({ kind: 'text', x: PAD, y, text: line, px: 16, weight: 600, color: look.ink })
+    y += 5
+  }
+  if (ops.length) y += 8
+  if (legend.length) {
+    let x = PAD
+    y += 12
+    for (const item of legend) {
+      const w = 14 + textWidth(item.label, 12, 400, look.font)
+      if (x > PAD && x + w > W - PAD) { x = PAD; y += 18 }
+      ops.push(
+        { kind: 'dot', x: x + 5, y: y - 4, r: 5, color: item.color },
+        { kind: 'text', x: x + 14, y, text: item.label, px: 12, weight: 400, color: look.ink },
+      )
+      x += w + 16
+    }
+    y += 10
+  }
+  const at = { x: PAD + Math.max(0, (inner - body.w) / 2), y }
+  y += body.h
+  const source = sourceLine()
+  if (source) {
+    y += 18
+    ops.push({ kind: 'text', x: W - PAD, y, text: source, px: 11, weight: 400, color: look.muted, anchor: 'end' })
+  }
+  return { W, H: Math.ceil(y + PAD - 4), ops, at }
+}
+
+function inlineSvgStyles(src, dst) {
+  const cs = getComputedStyle(src)
+  const style = SVG_STYLE_PROPS
+    .map((prop) => [prop, cs.getPropertyValue(prop)])
+    .filter(([, value]) => value)
+    .map(([prop, value]) => `${prop}:${value}`)
+    .join(';')
+  if (style) dst.setAttribute('style', style)
+  for (const attr of Array.from(dst.attributes)) {
+    if (attr.name === 'class' || attr.name.startsWith('data-')) dst.removeAttribute(attr.name)
+  }
+  const sc = src.children
+  const dc = dst.children
+  for (let i = 0; i < sc.length && i < dc.length; i++) inlineSvgStyles(sc[i], dc[i])
+}
+
+function svgSize(svg) {
+  const rect = svg.getBoundingClientRect()
+  let vb = null
+  try { vb = svg.viewBox?.baseVal || null } catch { vb = null }
+  const w = rect.width || Number(svg.getAttribute('width')) || vb?.width || 600
+  const h = rect.height || Number(svg.getAttribute('height')) || vb?.height || 300
+  return { w: Math.round(w), h: Math.round(h) }
+}
+
+function svgFigure(svg, { title, legend, look }) {
+  const body = svgSize(svg)
+  const fig = layout({ title, legend, body, look })
+  const chart = svg.cloneNode(true)
+  inlineSvgStyles(svg, chart)
+  chart.setAttribute('x', fig.at.x)
+  chart.setAttribute('y', fig.at.y)
+  chart.setAttribute('width', body.w)
+  chart.setAttribute('height', body.h)
+  const parts = [`<rect width="100%" height="100%" fill="${escapeXml(look.bg)}"/>`]
+  for (const op of fig.ops) {
+    if (op.kind === 'dot') {
+      parts.push(`<circle cx="${op.x}" cy="${op.y}" r="${op.r}" fill="${escapeXml(op.color)}"/>`)
+    } else {
+      const anchor = op.anchor ? ` text-anchor="${op.anchor}"` : ''
+      parts.push(`<text x="${op.x}" y="${op.y}" font-size="${op.px}" font-weight="${op.weight}" `
+        + `fill="${escapeXml(op.color)}"${anchor}>${escapeXml(op.text)}</text>`)
+    }
+  }
+  parts.push(new XMLSerializer().serializeToString(chart))
+  const markup = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + `<svg xmlns="http://www.w3.org/2000/svg" width="${fig.W}" height="${fig.H}" `
+    + `viewBox="0 0 ${fig.W} ${fig.H}" font-family="${escapeXml(look.font)}">${parts.join('')}</svg>`
+  return { markup, W: fig.W, H: fig.H }
+}
+
+// Draws a figure's svg at PNG_SCALE. A browser that will not rasterise it
+// (or taints the canvas) gets the svg instead: a file in another format
+// beats no file.
+function downloadSvgAsPng(fig, name) {
+  const asSvg = () => triggerDownload(blobUrl(fig.markup, 'image/svg+xml'), `${name}.svg`, true)
+  const img = new Image()
+  img.onload = () => {
+    const out = document.createElement('canvas')
+    out.width = fig.W * PNG_SCALE
+    out.height = fig.H * PNG_SCALE
+    const ctx = out.getContext('2d')
+    ctx.scale(PNG_SCALE, PNG_SCALE)
+    ctx.drawImage(img, 0, 0, fig.W, fig.H)
+    try { triggerDownload(out.toDataURL('image/png'), `${name}.png`) } catch { asSvg() }
+  }
+  img.onerror = asSvg
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fig.markup)
+}
+
+function drawOps(ctx, ops, font) {
+  for (const op of ops) {
+    ctx.fillStyle = op.color
+    if (op.kind === 'dot') {
+      ctx.beginPath()
+      ctx.arc(op.x, op.y, op.r, 0, Math.PI * 2)
+      ctx.fill()
+    } else {
+      ctx.font = `${op.weight} ${op.px}px ${font}`
+      ctx.textAlign = op.anchor === 'end' ? 'right' : 'left'
+      ctx.fillText(op.text, op.x, op.y)
+    }
+  }
+}
+
+function downloadCanvases(canvases, name, { title, legend, look }) {
   // Composite every canvas layer (a single chart/map canvas, or sigma's
-  // stacked WebGL + label layers) onto one 2D canvas, then export PNG.
+  // stacked WebGL + label layers) into the figure, then export PNG.
   let w = 0
   let h = 0
   for (const c of canvases) { w = Math.max(w, c.width); h = Math.max(h, c.height) }
   if (!w || !h) return
+  const shown = canvases[0].getBoundingClientRect()
+  const body = { w: Math.round(shown.width) || w, h: Math.round(shown.height) || h }
+  const fig = layout({ title, legend, body, look })
   const out = document.createElement('canvas')
-  out.width = w
-  out.height = h
+  out.width = fig.W * PNG_SCALE
+  out.height = fig.H * PNG_SCALE
   const ctx = out.getContext('2d')
-  ctx.fillStyle = '#ffffff'
-  ctx.fillRect(0, 0, w, h)
+  ctx.scale(PNG_SCALE, PNG_SCALE)
+  ctx.fillStyle = look.bg
+  ctx.fillRect(0, 0, fig.W, fig.H)
+  drawOps(ctx, fig.ops, look.font)
   for (const c of canvases) {
-    try { ctx.drawImage(c, 0, 0) } catch { /* a tainted/empty layer — skip */ }
+    try { ctx.drawImage(c, fig.at.x, fig.at.y, body.w, body.h) } catch { /* a tainted/empty layer — skip */ }
   }
   try {
     triggerDownload(out.toDataURL('image/png'), `${name}.png`)
@@ -125,12 +341,30 @@ function rasterizeHtml(el, name) {
   }
 }
 
-export function downloadElementAsImage(el, name) {
+/** The formats an element can be downloaded in: a chart drawn in svg as
+ * either, anything else as a png. */
+export function exportFormats(el) {
+  if (!el || typeof el.querySelector !== 'function') return []
+  if (!el.querySelector('canvas') && el.querySelector('svg')) return ['png', 'svg']
+  return ['png']
+}
+
+/**
+ * Download `el` as an image named after `name`. `title` heads the figure;
+ * `format` ('png' | 'svg') applies to svg charts, which otherwise download
+ * as .svg (canvases are always .png).
+ */
+export function downloadElementAsImage(el, name, { format, title = '' } = {}) {
   if (!el || typeof el.querySelectorAll !== 'function') return
   const base = sanitize(name)
+  const frame = { title, legend: legendOf(el), look: lookOf(el) }
   const canvases = Array.from(el.querySelectorAll('canvas'))
-  if (canvases.length) return downloadCanvases(canvases, base)
+  if (canvases.length) return downloadCanvases(canvases, base, frame)
   const svg = el.querySelector('svg')
-  if (svg) return downloadSvg(svg, base)
+  if (svg) {
+    const fig = svgFigure(svg, frame)
+    if (format === 'png') return downloadSvgAsPng(fig, base)
+    return triggerDownload(blobUrl(fig.markup, 'image/svg+xml'), `${base}.svg`, true)
+  }
   return rasterizeHtml(el, base)
 }

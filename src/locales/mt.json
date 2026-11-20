@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Żid mal-investigazzjoni",
     "chart_actions": "Azzjonijiet tal-graff",
-    "download_image": "Niżżel bħala immaġni",
+    "download_png": "Niżżel bħala PNG",
+    "download_svg": "Niżżel bħala SVG",
     "name_this_snapshot": "Semmi din l-istampa",
     "pocket": "Pocket",
     "save": "Issejvja",

@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Aan onderzoek toevoegen",
     "chart_actions": "Grafiekacties",
-    "download_image": "Downloaden als afbeelding",
+    "download_png": "Downloaden als PNG",
+    "download_svg": "Downloaden als SVG",
     "name_this_snapshot": "Geef deze snapshot een naam",
     "pocket": "Pocket",
     "save": "Opslaan",

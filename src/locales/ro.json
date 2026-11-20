@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Adaugă la investigație",
     "chart_actions": "Acțiuni grafic",
-    "download_image": "Descarcă ca imagine",
+    "download_png": "Descarcă ca PNG",
+    "download_svg": "Descarcă ca SVG",
     "name_this_snapshot": "Denumește acest instantaneu",
     "pocket": "Pocket",
     "save": "Salvează",

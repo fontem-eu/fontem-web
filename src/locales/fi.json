@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Lisää tutkintaan",
     "chart_actions": "Kaavion toiminnot",
-    "download_image": "Lataa kuvana",
+    "download_png": "Lataa PNG-kuvana",
+    "download_svg": "Lataa SVG-kuvana",
     "name_this_snapshot": "Nimeä tämä tilannekuva",
     "pocket": "Pocket",
     "save": "Tallenna",

@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Hozzáadás a vizsgálathoz",
     "chart_actions": "Diagramműveletek",
-    "download_image": "Letöltés képként",
+    "download_png": "Letöltés PNG-ként",
+    "download_svg": "Letöltés SVG-ként",
     "name_this_snapshot": "Nevezd el ezt a pillanatképet",
     "pocket": "Pocket",
     "save": "Mentés",

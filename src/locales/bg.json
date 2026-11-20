@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Добави към разследване",
     "chart_actions": "Действия с диаграмата",
-    "download_image": "Изтегли като изображение",
+    "download_png": "Изтегляне като PNG",
+    "download_svg": "Изтегляне като SVG",
     "name_this_snapshot": "Назови тази снимка",
     "pocket": "Pocket",
     "save": "Запази",

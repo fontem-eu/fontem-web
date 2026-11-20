@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Pridėti į tyrimą",
     "chart_actions": "Diagramos veiksmai",
-    "download_image": "Atsisiųsti kaip paveikslėlį",
+    "download_png": "Atsisiųsti kaip PNG",
+    "download_svg": "Atsisiųsti kaip SVG",
     "name_this_snapshot": "Įvardink šį momentą",
     "pocket": "Kišenė",
     "save": "Įrašyti",

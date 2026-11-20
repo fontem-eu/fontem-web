@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Dodaj u istragu",
     "chart_actions": "Radnje grafikona",
-    "download_image": "Preuzmi kao sliku",
+    "download_png": "Preuzmi kao PNG",
+    "download_svg": "Preuzmi kao SVG",
     "name_this_snapshot": "Imenuj ovaj snimak",
     "pocket": "Pocket",
     "save": "Spremi",

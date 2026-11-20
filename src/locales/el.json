@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Προσθήκη στην έρευνα",
     "chart_actions": "Ενέργειες γραφήματος",
-    "download_image": "Λήψη ως εικόνα",
+    "download_png": "Λήψη ως PNG",
+    "download_svg": "Λήψη ως SVG",
     "name_this_snapshot": "Ονόμασε αυτό το στιγμιότυπο",
     "pocket": "Pocket",
     "save": "Αποθήκευση",

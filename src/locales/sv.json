@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Lägg till i granskning",
     "chart_actions": "Diagramåtgärder",
-    "download_image": "Ladda ner som bild",
+    "download_png": "Ladda ner som PNG",
+    "download_svg": "Ladda ner som SVG",
     "name_this_snapshot": "Namnge denna ögonblicksbild",
     "pocket": "Ficka",
     "save": "Spara",

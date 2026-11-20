@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Přidat do vyšetřování",
     "chart_actions": "Akce grafu",
-    "download_image": "Stáhnout jako obrázek",
+    "download_png": "Stáhnout jako PNG",
+    "download_svg": "Stáhnout jako SVG",
     "name_this_snapshot": "Pojmenuj tento snímek",
     "pocket": "Pocket",
     "save": "Uložit",

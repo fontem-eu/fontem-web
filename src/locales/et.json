@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Lisa uurimisse",
     "chart_actions": "Diagrammi toimingud",
-    "download_image": "Laadi alla pildina",
+    "download_png": "Laadi alla PNG-na",
+    "download_svg": "Laadi alla SVG-na",
     "name_this_snapshot": "Nimeta see hetktõmmis",
     "pocket": "Pocket",
     "save": "Salvesta",

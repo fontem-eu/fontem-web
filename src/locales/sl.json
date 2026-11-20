@@ -1883,7 +1883,8 @@
   "pocket_button": {
     "add_to_investigation": "Dodaj v preiskavo",
     "chart_actions": "Dejanja grafikona",
-    "download_image": "Prenesi kot sliko",
+    "download_png": "Prenesi kot PNG",
+    "download_svg": "Prenesi kot SVG",
     "name_this_snapshot": "Poimenuj ta posnetek",
     "pocket": "Žep",
     "save": "Shrani",

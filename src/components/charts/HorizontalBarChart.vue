@@ -23,10 +23,16 @@ function draw() {
   const items = props.data.slice(0, props.maxBars)
   const barH = 24
   const gap = 4
-  const M = { top: 5, right: 50, bottom: 5, left: 120 }
+  // Room on the right for the longest value label (10px text, ~6px a
+  // character): a fixed 50px cut "182,340,000" to "182,340,0".
+  const longest = Math.max(...items.map((d) => String(props.formatValue(d.value)).length))
+  const M = { top: 5, right: Math.max(50, longest * 6 + 10), bottom: 5, left: 120 }
   const width = el.clientWidth
   const height = props.height || items.length * (barH + gap) + M.top + M.bottom
   const innerW = width - M.left - M.right
+  // Not laid out yet (or too narrow to draw in): the ResizeObserver draws
+  // once there is room, instead of bars with negative widths now.
+  if (innerW <= 0) return
   const barColor = props.color || getComputedStyle(el).getPropertyValue('--accent')?.trim() || '#2563eb'
 
   d3.select(el).selectAll('*').remove()
