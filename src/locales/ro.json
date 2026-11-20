@@ -397,7 +397,13 @@
     "proposal_checking": "Se verifică interogarea…",
     "proposal_superseded": "Înlocuită de o propunere mai recentă.",
     "proposal_unconfirmed": "Propunerea nu a fost confirmată de server.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Oprește",
+    "stopped": "Oprit. Ce făcuse asistentul până acum se păstrează.",
+    "still_working": "Încă lucrează la ultimul dumneavoastră mesaj…",
+    "reconnecting": "Se reconectează…",
+    "connection_lost": "Conexiunea s-a pierdut. Este posibil ca asistentul să lucreze în continuare: redeschideți această conversație mai târziu pentru a vedea răspunsul.",
+    "turn_running": "Asistentul încă răspunde la un mesaj anterior din această conversație. Așteptați să termine sau opriți-l."
   },
   "assist_panel": {
     "no_response": "Niciun răspuns primit de la asistent."

@@ -397,7 +397,13 @@
     "proposal_checking": "Provjera upita…",
     "proposal_superseded": "Zamijenjeno novijim prijedlogom.",
     "proposal_unconfirmed": "Poslužitelj nije potvrdio prijedlog.",
-    "studio_chat": "Podatkovni studio · {name}"
+    "studio_chat": "Podatkovni studio · {name}",
+    "stop": "Zaustavi",
+    "stopped": "Zaustavljeno. Ono što je asistent dosad napravio ostaje sačuvano.",
+    "still_working": "Još radi na vašoj posljednjoj poruci…",
+    "reconnecting": "Ponovno povezivanje…",
+    "connection_lost": "Veza je prekinuta. Asistent možda još radi: kasnije ponovno otvorite ovaj razgovor da biste vidjeli njegov odgovor.",
+    "turn_running": "Asistent još odgovara na raniju poruku u ovom razgovoru. Pričekajte da završi ili ga zaustavite."
   },
   "assist_panel": {
     "no_response": "Nije zaprimljen odgovor od asistenta."

@@ -397,7 +397,13 @@
     "proposal_checking": "A verificar a consulta…",
     "proposal_superseded": "Substituída por uma proposta mais recente.",
     "proposal_unconfirmed": "A proposta não foi confirmada pelo servidor.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Parar",
+    "stopped": "Parado. O que o assistente já tinha feito fica guardado.",
+    "still_working": "Ainda a trabalhar na sua última mensagem…",
+    "reconnecting": "A restabelecer a ligação…",
+    "connection_lost": "A ligação perdeu-se. O assistente pode continuar a trabalhar: volte a abrir esta conversa mais tarde para ver a resposta.",
+    "turn_running": "O assistente ainda está a responder a uma mensagem anterior desta conversa. Aguarde que termine ou pare-o."
   },
   "assist_panel": {
     "no_response": "Não foi recebida qualquer resposta do assistente."

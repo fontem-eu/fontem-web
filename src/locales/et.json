@@ -397,7 +397,13 @@
     "proposal_checking": "Päringu kontrollimine…",
     "proposal_superseded": "Asendatud uuema ettepanekuga.",
     "proposal_unconfirmed": "Server ei kinnitanud ettepanekut.",
-    "studio_chat": "Andmestuudio · {name}"
+    "studio_chat": "Andmestuudio · {name}",
+    "stop": "Peata",
+    "stopped": "Peatatud. Assistendi seni tehtu on alles.",
+    "still_working": "Töötab endiselt teie viimase sõnumi kallal…",
+    "reconnecting": "Ühendan uuesti…",
+    "connection_lost": "Ühendus katkes. Assistent võib veel töötada: avage see vestlus hiljem uuesti, et tema vastust näha.",
+    "turn_running": "Assistent vastab selles vestluses veel varasemale sõnumile. Oodake, kuni ta lõpetab, või peatage ta."
   },
   "assist_panel": {
     "no_response": "Assistendilt ei saadud vastust."

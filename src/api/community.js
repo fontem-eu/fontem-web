@@ -857,18 +857,39 @@ export function unwatch(watchId) {
  * 401-ing bad tokens it was silently answered by the signed-out
  * assistant (navigate-only, no memory) with nothing in the UI saying so.
  */
-export async function streamRequest(path, body, { refreshed = false, signal } = {}) {
+export function streamRequest(path, body, { signal } = {}) {
+  return openStream('POST', path, body, { signal })
+}
+
+async function openStream(method, path, body, { refreshed = false, signal } = {}) {
   await whenSessionReady()
-  const { opts, sentAuth } = buildRequestInit('POST', body, path)
+  const { opts, sentAuth } = buildRequestInit(method, body, path)
   if (signal) opts.signal = signal
   const res = await fetch(`/capi${withLang(path)}`, opts)
   if (res.status === 401 && sentAuth && !refreshed) {
     const ok = await refresh()
-    if (ok) return streamRequest(path, body, { refreshed: true, signal })
+    if (ok) return openStream(method, path, body, { refreshed: true, signal })
     if (typeof globalThis !== 'undefined' && globalThis.location) {
       globalThis.location.href = '/login'
     }
     throw new Error('Session expired')
   }
   return res
+}
+
+/**
+ * Read a signed-in assistant turn from the event after `after`, as a raw
+ * streaming Response. The turn runs on the server whether or not anyone is
+ * connected (community-api src/assistant/turns.py), so this is how the panel
+ * picks a turn up again after its connection dropped — a phone switching
+ * apps — or after a reload. Closing it does nothing to the turn.
+ */
+export function followAssistTurn(turnId, after = 0, { signal } = {}) {
+  const path = `/assist/turns/${encodeURIComponent(turnId)}/events?after=${Number(after) || 0}`
+  return openStream('GET', path, undefined, { signal })
+}
+
+/** Ask a running turn to stop; it ends with a `stopped` event, keeping what it did. */
+export function stopAssistTurn(turnId) {
+  return request('POST', `/assist/turns/${encodeURIComponent(turnId)}/stop`)
 }

@@ -397,7 +397,13 @@
     "proposal_checking": "A lekérdezés ellenőrzése…",
     "proposal_superseded": "Újabb javaslat váltotta fel.",
     "proposal_unconfirmed": "A szerver nem erősítette meg a javaslatot.",
-    "studio_chat": "Adatstúdió · {name}"
+    "studio_chat": "Adatstúdió · {name}",
+    "stop": "Leállítás",
+    "stopped": "Leállítva. Amit az asszisztens eddig elvégzett, megmarad.",
+    "still_working": "Még dolgozik az utolsó üzenetén…",
+    "reconnecting": "Újracsatlakozás…",
+    "connection_lost": "Megszakadt a kapcsolat. Lehet, hogy az asszisztens még dolgozik: később nyissa meg újra ezt a beszélgetést a válasz megtekintéséhez.",
+    "turn_running": "Az asszisztens még egy korábbi üzenetre válaszol ebben a beszélgetésben. Várja meg, amíg végez, vagy állítsa le."
   },
   "assist_panel": {
     "no_response": "Nem érkezett válasz az asszisztenstől."

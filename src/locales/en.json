@@ -397,7 +397,13 @@
     "proposal_checking": "Checking the query…",
     "proposal_superseded": "Replaced by a newer proposal.",
     "proposal_unconfirmed": "The proposal was not confirmed by the server.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Stop",
+    "stopped": "Stopped. What the assistant had done so far is kept.",
+    "still_working": "Still working on your last message…",
+    "reconnecting": "Reconnecting…",
+    "connection_lost": "Lost the connection. The assistant may still be working: open this conversation again later to see its answer.",
+    "turn_running": "The assistant is still answering an earlier message in this conversation. Wait for it to finish, or stop it."
   },
   "assist_panel": {
     "no_response": "No response received from assistant."

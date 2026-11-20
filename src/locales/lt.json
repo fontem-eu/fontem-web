@@ -397,7 +397,13 @@
     "proposal_checking": "Tikrinama užklausa…",
     "proposal_superseded": "Pakeista naujesniu pasiūlymu.",
     "proposal_unconfirmed": "Serveris nepatvirtino pasiūlymo.",
-    "studio_chat": "Duomenų studija · {name}"
+    "studio_chat": "Duomenų studija · {name}",
+    "stop": "Sustabdyti",
+    "stopped": "Sustabdyta. Tai, ką asistentas jau atliko, išsaugota.",
+    "still_working": "Vis dar dirba su jūsų paskutine žinute…",
+    "reconnecting": "Jungiamasi iš naujo…",
+    "connection_lost": "Ryšys nutrūko. Asistentas gali vis dar dirbti: vėliau vėl atidarykite šį pokalbį ir pamatysite jo atsakymą.",
+    "turn_running": "Asistentas šiame pokalbyje dar atsakinėja į ankstesnę žinutę. Palaukite, kol baigs, arba jį sustabdykite."
   },
   "assist_panel": {
     "no_response": "Iš asistento negautas joks atsakymas."

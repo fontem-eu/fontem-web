@@ -397,7 +397,13 @@
     "proposal_checking": "Tarkistetaan kyselyä…",
     "proposal_superseded": "Korvattu uudemmalla ehdotuksella.",
     "proposal_unconfirmed": "Palvelin ei vahvistanut ehdotusta.",
-    "studio_chat": "Datastudio · {name}"
+    "studio_chat": "Datastudio · {name}",
+    "stop": "Pysäytä",
+    "stopped": "Pysäytetty. Avustajan tähän mennessä tekemä työ säilyy.",
+    "still_working": "Työstää yhä viimeisintä viestiäsi…",
+    "reconnecting": "Yhdistetään uudelleen…",
+    "connection_lost": "Yhteys katkesi. Avustaja saattaa yhä työskennellä: avaa tämä keskustelu myöhemmin uudelleen nähdäksesi vastauksen.",
+    "turn_running": "Avustaja vastaa vielä aiempaan viestiin tässä keskustelussa. Odota, kunnes se on valmis, tai pysäytä se."
   },
   "assist_panel": {
     "no_response": "Avustajalta ei saatu vastausta."

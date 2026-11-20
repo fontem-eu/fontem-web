@@ -15,6 +15,8 @@ import {
   listAssistantModels,
   chooseAssistantModel,
   streamRequest,
+  followAssistTurn,
+  stopAssistTurn,
 } from '../api/community.js'
 import { useAssistantContext } from '../composables/useAssistantContext.js'
 import { useStudioProposal } from '../composables/useStudioProposal.js'
@@ -224,6 +226,8 @@ async function switchConversation(key, { fromList = false } = {}) {
     if (fromList) switcherOpen.value = false
     return
   }
+  // The turn running here keeps running; switching back picks it up again.
+  detachTurn()
   activeKey.value = key
   if (fromList) switcherOpen.value = false
   // Each chat is its own topic: nothing carries over, so drop what is on
@@ -797,7 +801,7 @@ function toBubble(m) {
     : { role: m.role, text: m.content }
 }
 
-async function loadConversation() {
+async function loadConversation({ resume = true } = {}) {
   const key = conversationKey()
   if (!key) return
   try {
@@ -814,6 +818,9 @@ async function loadConversation() {
     } else {
       hasOlder.value = false
     }
+    // Still working on the last message: opened, or reloaded, mid-turn.
+    // Not awaited: the history is already on screen.
+    if (resume && page?.active_turn && key === conversationKey()) resumeTurn(page.active_turn)
   } catch {
     // Silent fail — conversation just won't be restored
   }
@@ -865,7 +872,17 @@ onMounted(() => {
   // Gate the Teleport: <body> is not a mountable target during SSR, and
   // the panel is closed then anyway.
   mounted.value = true
+  document.addEventListener('visibilitychange', onVisibility)
   loadConversation()
+})
+
+onUnmounted(() => {
+  document.removeEventListener('visibilitychange', onVisibility)
+  // The turn runs on without us; only the connection goes.
+  if (following) {
+    following.detached = true
+    following.abort?.abort()
+  }
 })
 
 // ── Send message ─────────────────────────────────────────────
@@ -888,13 +905,8 @@ async function send() {
   await nextTick()
   scrollToBottom()
 
-  let assistMsg = null
-  let turnText = ''
-  // Every answer bubble this turn, in order. The turn's prose is no
-  // longer one bubble, and the end-of-stream work -- parsing, accept-all
-  // -- is about the TURN, not about whichever bubble happened to be last.
-  const turnBubbles = []
-  let toolMsg = null
+  const turn = newTurn(conversationKey())
+  following = turn
 
   try {
     // Accept-all: the server will save its edits to the open story on top
@@ -909,6 +921,7 @@ async function send() {
     // navigate-only, no memory — while the panel looked like the full
     // one. That session "investigated" nothing and could not understand
     // "continue".
+    turn.abort = new AbortController()
     const res = await streamRequest('/assist/chat/stream', {
         message: text,
         conversation_key: conversationKey(),
@@ -950,17 +963,128 @@ async function send() {
             title: typeof document !== 'undefined' ? document.title : undefined,
             routes: navigableRoutes(routeManifest),
           },
-    })
+    }, { signal: turn.abort.signal })
 
     if (!res.ok) throw new Error(await refusalText(res))
+    await follow(res, turn)
+    if (!turn.detached) await finishTurn(turn)
+  } catch (err) {
+    if (!turn.detached) {
+      error.value = err.message
+      if (!turn.assistMsg) {
+        messages.value.push({ role: 'error', text: err.message })
+      }
+    }
+  } finally {
+    if (following === turn) following = null
+    if (!turn.detached) {
+      activeTurnId.value = null
+      settleUnconfirmedQueries(turn.turnBubbles)
+      loading.value = false
+      stopElapsedTimer()
+      sealOpenBlocks()
+      // The throttled renderer skips intermediate states; the turn's last
+      // state must always be exact.
+      await nextTick()
+      scrollToBottom()
+    }
+  }
+}
 
-    const reader = res.body.getReader()
-    const decoder = new TextDecoder()
-    let buffer = ''
+// ── Turns that outlive the connection ────────────────────────
+// A signed-in turn runs on the server whether or not this panel is connected
+// (community-api src/assistant/turns.py). On a phone, switching to another app
+// drops the connection; the turn used to die with it (2026-11-20). Now the
+// stream names its turn and numbers its events, and the panel reads on from
+// the last number it saw when the connection comes back. A signed-out
+// visitor's turn still runs inside its request and has no id: when its
+// stream ends, it has ended.
 
+/** The turn this panel is following, if any. Plain, not reactive: the
+ *  template only needs `activeTurnId`. */
+let following = null
+/** The running turn's id, for the Stop button. */
+const activeTurnId = ref(null)
+const stopping = ref(false)
+
+/** No bytes for this long means the connection is dead even if the browser
+ *  has not noticed: the server sends a keepalive every 15 seconds. */
+const SILENCE_MS = 40_000
+/** How long to wait before each reconnect, by how many have failed in a row. */
+const RECONNECT_DELAYS_MS = [250, 1000, 2000, 5000, 10_000]
+/** Failed reconnects in a row before giving up. The turn carries on anyway,
+ *  and reopening the conversation shows how it ended. */
+const MAX_RECONNECTS = 30
+/** What a turn followed only to learn when it ends still acts on: the steps
+ *  it already took are in the history, the rest arrives with the reload. */
+const QUIET_EVENTS = new Set(['turn', 'status', 'error', 'stopped', 'done'])
+
+function newTurn(key) {
+  return {
+    key,
+    id: null,
+    lastSeq: 0,
+    assistMsg: null,
+    turnText: '',
+    // Every answer bubble this turn, in order. The turn's prose is no
+    // longer one bubble, and the end-of-stream work -- parsing, accept-all
+    // -- is about the TURN, not about whichever bubble happened to be last.
+    turnBubbles: [],
+    toolMsg: null,
+    done: false,
+    stopped: null,
+    lost: false,
+    reconnected: false,
+    detached: false,
+    quiet: false,
+    abort: null,
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+function pageHidden() {
+  return typeof document !== 'undefined' && document.visibilityState === 'hidden'
+}
+
+/** Resolves once the page is visible: a hidden page's requests are the ones
+ *  a phone suspends, so reconnecting then only fails again. */
+function untilVisible() {
+  if (!pageHidden()) return Promise.resolve()
+  return new Promise((resolve) => {
+    const onChange = () => {
+      if (pageHidden()) return
+      document.removeEventListener('visibilitychange', onChange)
+      resolve()
+    }
+    document.addEventListener('visibilitychange', onChange)
+  })
+}
+
+/** Back on screen: drop the connection we have, which a phone may have killed
+ *  without telling us, and read on from the last event at once. */
+function onVisibility() {
+  if (!pageHidden() && following?.id && !following.done) following.abort?.abort()
+}
+
+/** Read one connection's events into the turn, until it ends or goes silent. */
+async function readStream(res, turn) {
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let watchdog = null
+  // Only for a turn with an id: those streams send keepalives. A visitor's
+  // stream does not, and a long tool call is silence there, not a dead line.
+  const arm = () => {
+    clearTimeout(watchdog)
+    if (turn.id) watchdog = setTimeout(() => turn.abort?.abort(), SILENCE_MS)
+  }
+  arm()
+  try {
     while (true) {
       const { done, value } = await reader.read()
       if (done) break
+      arm()
       buffer += decoder.decode(value, { stream: true })
 
       while (buffer.includes('\n\n')) {
@@ -970,227 +1094,359 @@ async function send() {
 
         let eventType = 'chunk'
         let eventData = ''
+        let seq = null
         for (const line of block.split('\n')) {
           if (line.startsWith('event: ')) eventType = line.slice(7)
           else if (line.startsWith('data: ')) eventData = line.slice(6)
+          else if (line.startsWith('id: ')) seq = Number(line.slice(4))
         }
-
-        if (eventType === 'status' && eventData) {
-          try {
-            const status = JSON.parse(eventData)
-            streamPhase.value = status.phase
-            streamDetail.value = status.detail || ''
-            // Capture propose_edit proposals from tool_use events — and
-            // surface them immediately. The card used to exist only after
-            // the final merge at stream end, so nothing clickable appeared
-            // until the model finished its prose tail: tens of seconds at
-            // local-model speed, and the reason ASSIST-20 kept timing out
-            // ten seconds after the first chunk. The proposal is complete
-            // the moment this event arrives; there is nothing to wait for.
-            // One bubble per tool call, pushed as it happens so the
-            // chat reads as the model's working: what it reached for, in
-            // what order, and what came back. The result arrives later on
-            // a `tool_result` event and fills this in.
-            if (status.phase === 'tool_use' && status.tool) {
-              toolMsg = reactive({
-                role: 'tool',
-                name: status.tool,
-                detail: status.detail || status.tool,
-                elapsed: status.elapsed,
-                running: true,
-                expanded: false,
-                args: null,
-                result: '',
-                bytes: 0,
-                truncated: false,
-              })
-              sealOpenBlocks()
-              messages.value.push(toolMsg)
-            }
-            if (status.proposal && status.proposal.action) {
-              assistMsg = currentAssistBubble()
-              if (!turnBubbles.includes(assistMsg)) turnBubbles.push(assistMsg)
-              if (!assistMsg._toolProposals) assistMsg._toolProposals = []
-              assistMsg._toolProposals.push(status.proposal)
-              // APPEND. Rebuilding the array from _toolProposals threw away
-              // the state the user had already put on the earlier cards:
-              // apply one widget, let the next tool call land, and its
-              // "Applied" badge reverted to a live Apply button — which is
-              // how one story ended up with every widget inserted twice.
-              // (The same bug was fixed at stream end; this is the
-              // mid-stream half of it.)
-              const card = mapToolProposal(status.proposal)
-              // A proposed query is not offered until the server has run
-              // it against the engine. The card is drawn now so the user
-              // sees the model at work; its buttons wait for the verdict.
-              if (card.action === 'propose_query') {
-                card.checking = true
-                card.description = status.proposal.explanation || card.description
-              }
-              assistMsg.proposals = [...(assistMsg.proposals || []), card]
-            }
-            await nextTick()
-            scrollToBottom()
-          } catch { /* skip */ }
-        } else if (eventType === 'thinking' && eventData) {
-          // Working-out, not the answer — and its own block each time it
-          // resumes. A turn reads reasoning, tool, reasoning, tool, answer,
-          // so one block per stretch keeps each piece of thinking beside
-          // the action it led to. It used to be a single field on the
-          // answer, which nothing filled: the server sent reasoning as
-          // answer text, so it was never separate at all.
-          try {
-            const text = JSON.parse(eventData).text || ''
-            if (text) {
-              const last = messages.value[messages.value.length - 1]
-              if (last?.role === 'reasoning' && !last.done) {
-                last.text += text
-              } else {
-                messages.value.push(reactive({ role: 'reasoning', text, done: false }))
-              }
-              await nextTick()
-              scrollToBottom()
-            }
-          } catch { /* skip malformed */ }
-        } else if (eventType === 'chunk' && eventData) {
-          try {
-            const chunkText = JSON.parse(eventData).text || ''
-            assistMsg = currentAssistBubble()
-            if (!turnBubbles.includes(assistMsg)) turnBubbles.push(assistMsg)
-            assistMsg.text += chunkText
-            // The turn's prose, whole, for the end-of-stream proposal parse.
-            // That parse reads inline `{"proposed": ...}` JSON out of the
-            // answer, and the answer is no longer one string: a proposal
-            // written before a tool call lives in an earlier bubble.
-            turnText += chunkText
-            streamPhase.value = 'streaming'
-            streamDetail.value = 'Writing response...'
-            await nextTick()
-            scrollToBottom()
-          } catch { /* skip malformed */ }
-        } else if (eventType === 'meta' && eventData) {
-          // The server announcing a reduced turn — today that means the
-          // signed-out assistant. Rendered as a persistent notice so a
-          // degraded tier can never impersonate the full one again.
-          try {
-            const meta = JSON.parse(eventData)
-            if (meta.anonymous) {
-              signedOutNotice.value = meta.detail ||
-                'Signed-out assistant: read-only, no memory.'
-            }
-          } catch { /* skip malformed */ }
-        } else if (eventType === 'navigate' && eventData) {
-          // The one tool that cannot run on the server. The backend already
-          // validated the path against the manifest we sent, but validate
-          // again here: this is the process that actually moves the user,
-          // and it should not take a path on trust from anywhere.
-          //
-          // Validated, it is still only a REQUEST. Navigation is the one
-          // action that takes the page out from under the user — mid-read,
-          // mid-edit, mid-scroll — so it asks, every time.
-          //
-          // Deliberately NOT gated on `bypassPermissions`: accept-all is a
-          // statement about proposed edits to an article, which the user is
-          // looking at and can undo. It is not consent to be moved somewhere
-          // else, and reading it as such would make the one irreversible-
-          // feeling action the one nobody agreed to.
-          try {
-            const target = JSON.parse(eventData).path
-            if (isNavigable(target)) {
-              messages.value.push(reactive({
-                role: 'nav',
-                path: target,
-                label: describeRoute(target, routeManifest) || target,
-                state: 'pending',
-              }))
-              await nextTick()
-              scrollToBottom()
-            }
-          } catch { /* malformed event: stay put */ }
-        } else if (eventType === 'tool_result' && eventData) {
-          // Matched by name to the newest still-running bubble rather than
-          // by position: a turn can run several tools, and the executors do
-          // not all resolve them in the order they were announced.
-          try {
-            const r = JSON.parse(eventData)
-            const target = [...messages.value].reverse().find(
-              (m) => m.role === 'tool' && m.running && m.name === r.tool)
-            if (target) {
-              target.running = false
-              target.result = r.result || ''
-              target.bytes = r.bytes || 0
-              target.truncated = Boolean(r.truncated)
-              if (r.args && Object.keys(r.args).length) target.args = r.args
-              if (typeof r.elapsed === 'number') target.elapsed = r.elapsed
-            }
-            markRefusedProposal(r)
-            enrichProposalFromResult(r)
-            settleProposedQuery(r)
-            noteSavedStory(r, target)
-            await nextTick()
-            scrollToBottom()
-          } catch { /* skip */ }
-        } else if (eventType === 'error') {
-          try { error.value = JSON.parse(eventData).error } catch { /* skip */ }
+        if (Number.isFinite(seq)) {
+          // Already shown: a reconnect asks from the last one, but never twice.
+          if (seq <= turn.lastSeq) continue
+          turn.lastSeq = seq
         }
+        await handleEvent(turn, eventType, eventData)
       }
-    }
-
-    if (!assistMsg) {
-      messages.value.push({ role: 'error', text: 'assist_panel.no_response' })
-    } else {
-      // Add the proposals parsed out of the prose. The tool_use ones are
-      // already in `proposals` — rendered the moment their event arrived —
-      // and must NOT be rebuilt from `_toolProposals` here.
-      //
-      // Rebuilding produced fresh objects and threw away the state the user
-      // had already put on them. A proposal applied while the model was
-      // still writing lost its `applied` flag when the turn ended: the
-      // "Applied" badge disappeared and the Apply button came back, so a
-      // second click re-inserted the same paragraph. A dismissed proposal
-      // reappeared the same way. Both are invisible until the turn settles,
-      // which is why they survived the end-to-end test — it asserts after
-      // `done`, when the damage looks like the normal initial state.
-      const textProposals = parseProposals(turnText)
-      assistMsg.proposals = [...(assistMsg.proposals || []), ...textProposals]
-      for (const b of turnBubbles) delete b._toolProposals
-      // Accept-all mode: fire each proposal serially through the same
-      // applyProposal path users would click, so the "Applied" badge
-      // and the parent's `applied` emit fire the same way. Awaiting
-      // here keeps the order deterministic if the same prompt
-      // produces multiple edits (e.g. set_title + insert_content).
-      // Every card the turn produced, in the order it produced them —
-      // across bubbles. Cards live on the bubble that follows the tool call
-      // that made them, so a turn with two tool calls has two bubbles with
-      // one card each; iterating only the last one applied half of them.
-      if (bypassPermissions.value) {
-        for (const bubble of turnBubbles) {
-          const msgIndex = messages.value.indexOf(bubble)
-          for (const proposal of [...(bubble.proposals || [])]) {
-            // Never a proposed query. The review IS the feature: a diff
-            // nobody looked at is a change nobody approved, and accept-all
-            // was agreed to for edits to an article, not for rewriting the
-            // query under the user's cursor.
-            if (proposal.action === 'propose_query') continue
-            await applyProposal(proposal, msgIndex, true)
-          }
-        }
-      }
-    }
-  } catch (err) {
-    error.value = err.message
-    if (!assistMsg) {
-      messages.value.push({ role: 'error', text: err.message })
     }
   } finally {
-    settleUnconfirmedQueries(turnBubbles)
-    loading.value = false
-    stopElapsedTimer()
-    sealOpenBlocks()
-    // The throttled renderer skips intermediate states; the turn's last
-    // state must always be exact.
-    await nextTick()
-    scrollToBottom()
+    clearTimeout(watchdog)
+  }
+}
+
+/** The id of the turn running in this conversation, for a stream that dropped
+ *  before it said which turn it was. */
+async function runningTurnId(key) {
+  try {
+    const page = await getAssistConversationPage(key, { limit: 1 })
+    return page?.active_turn?.turn_id || null
+  } catch {
+    return null
+  }
+}
+
+/** Follow a turn to its end, reconnecting whenever the connection drops. */
+async function follow(res, turn) {
+  let response = res
+  let failures = 0
+  while (!turn.done && !turn.detached) {
+    if (response) {
+      const before = turn.lastSeq
+      try {
+        await readStream(response, turn)
+      } catch { /* the connection dropped */ }
+      response = null
+      failures = turn.lastSeq > before ? 0 : failures + 1
+    }
+    if (turn.done || turn.detached) return
+    if (!turn.id && signedIn.value) turn.id = await runningTurnId(turn.key)
+    // A visitor's turn, or one that never started: nothing to reconnect to.
+    if (!turn.id) return
+    activeTurnId.value = turn.id
+    if (failures >= MAX_RECONNECTS) {
+      turn.lost = true
+      return
+    }
+    await untilVisible()
+    await sleep(RECONNECT_DELAYS_MS[Math.min(failures, RECONNECT_DELAYS_MS.length - 1)])
+    if (turn.detached) return
+    turn.reconnected = true
+    streamDetail.value = t('assist.reconnecting')
+    try {
+      turn.abort = new AbortController()
+      const next = await followAssistTurn(turn.id, turn.lastSeq, { signal: turn.abort.signal })
+      if (next.status === 404) {
+        turn.lost = true
+        return
+      }
+      if (next.ok) response = next
+      else failures += 1
+    } catch {
+      failures += 1
+    }
+  }
+}
+
+async function handleEvent(turn, eventType, eventData) {
+  if (turn.quiet && !QUIET_EVENTS.has(eventType)) return
+  if (eventType === 'turn') {
+    try { turn.id = JSON.parse(eventData).turn_id || null } catch { /* no id: no reconnect */ }
+    activeTurnId.value = turn.id
+    return
+  }
+  if (eventType === 'done') {
+    turn.done = true
+    return
+  }
+  if (eventType === 'stopped') {
+    try { turn.stopped = JSON.parse(eventData) || {} } catch { turn.stopped = {} }
+    if (turn.stopped.reason === 'time' && turn.stopped.detail) error.value = turn.stopped.detail
+    return
+  }
+  if (eventType === 'status' && eventData) {
+    try {
+      const status = JSON.parse(eventData)
+      streamPhase.value = status.phase
+      streamDetail.value = status.detail || ''
+      // Capture propose_edit proposals from tool_use events — and
+      // surface them immediately. The card used to exist only after
+      // the final merge at stream end, so nothing clickable appeared
+      // until the model finished its prose tail: tens of seconds at
+      // local-model speed, and the reason ASSIST-20 kept timing out
+      // ten seconds after the first chunk. The proposal is complete
+      // the moment this event arrives; there is nothing to wait for.
+      // One bubble per tool call, pushed as it happens so the
+      // chat reads as the model's working: what it reached for, in
+      // what order, and what came back. The result arrives later on
+      // a `tool_result` event and fills this in.
+      if (!turn.quiet && status.phase === 'tool_use' && status.tool) {
+        turn.toolMsg = reactive({
+          role: 'tool',
+          name: status.tool,
+          detail: status.detail || status.tool,
+          elapsed: status.elapsed,
+          running: true,
+          expanded: false,
+          args: null,
+          result: '',
+          bytes: 0,
+          truncated: false,
+        })
+        sealOpenBlocks()
+        messages.value.push(turn.toolMsg)
+      }
+      if (!turn.quiet && status.proposal && status.proposal.action) {
+        turn.assistMsg = currentAssistBubble()
+        if (!turn.turnBubbles.includes(turn.assistMsg)) turn.turnBubbles.push(turn.assistMsg)
+        if (!turn.assistMsg._toolProposals) turn.assistMsg._toolProposals = []
+        turn.assistMsg._toolProposals.push(status.proposal)
+        // APPEND. Rebuilding the array from _toolProposals threw away
+        // the state the user had already put on the earlier cards:
+        // apply one widget, let the next tool call land, and its
+        // "Applied" badge reverted to a live Apply button — which is
+        // how one story ended up with every widget inserted twice.
+        // (The same bug was fixed at stream end; this is the
+        // mid-stream half of it.)
+        const card = mapToolProposal(status.proposal)
+        // A proposed query is not offered until the server has run
+        // it against the engine. The card is drawn now so the user
+        // sees the model at work; its buttons wait for the verdict.
+        if (card.action === 'propose_query') {
+          card.checking = true
+          card.description = status.proposal.explanation || card.description
+        }
+        turn.assistMsg.proposals = [...(turn.assistMsg.proposals || []), card]
+      }
+      await nextTick()
+      scrollToBottom()
+    } catch { /* skip */ }
+  } else if (eventType === 'thinking' && eventData) {
+    // Working-out, not the answer — and its own block each time it
+    // resumes. A turn reads reasoning, tool, reasoning, tool, answer,
+    // so one block per stretch keeps each piece of thinking beside
+    // the action it led to. It used to be a single field on the
+    // answer, which nothing filled: the server sent reasoning as
+    // answer text, so it was never separate at all.
+    try {
+      const text = JSON.parse(eventData).text || ''
+      if (text) {
+        const last = messages.value[messages.value.length - 1]
+        if (last?.role === 'reasoning' && !last.done) {
+          last.text += text
+        } else {
+          messages.value.push(reactive({ role: 'reasoning', text, done: false }))
+        }
+        await nextTick()
+        scrollToBottom()
+      }
+    } catch { /* skip malformed */ }
+  } else if (eventType === 'chunk' && eventData) {
+    try {
+      const chunkText = JSON.parse(eventData).text || ''
+      turn.assistMsg = currentAssistBubble()
+      if (!turn.turnBubbles.includes(turn.assistMsg)) turn.turnBubbles.push(turn.assistMsg)
+      turn.assistMsg.text += chunkText
+      // The turn's prose, whole, for the end-of-stream proposal parse.
+      // That parse reads inline `{"proposed": ...}` JSON out of the
+      // answer, and the answer is no longer one string: a proposal
+      // written before a tool call lives in an earlier bubble.
+      turn.turnText += chunkText
+      streamPhase.value = 'streaming'
+      streamDetail.value = 'Writing response...'
+      await nextTick()
+      scrollToBottom()
+    } catch { /* skip malformed */ }
+  } else if (eventType === 'meta' && eventData) {
+    // The server announcing a reduced turn — today that means the
+    // signed-out assistant. Rendered as a persistent notice so a
+    // degraded tier can never impersonate the full one again.
+    try {
+      const meta = JSON.parse(eventData)
+      if (meta.anonymous) {
+        signedOutNotice.value = meta.detail ||
+          'Signed-out assistant: read-only, no memory.'
+      }
+    } catch { /* skip malformed */ }
+  } else if (eventType === 'navigate' && eventData) {
+    // The one tool that cannot run on the server. The backend already
+    // validated the path against the manifest we sent, but validate
+    // again here: this is the process that actually moves the user,
+    // and it should not take a path on trust from anywhere.
+    //
+    // Validated, it is still only a REQUEST. Navigation is the one
+    // action that takes the page out from under the user — mid-read,
+    // mid-edit, mid-scroll — so it asks, every time.
+    //
+    // Deliberately NOT gated on `bypassPermissions`: accept-all is a
+    // statement about proposed edits to an article, which the user is
+    // looking at and can undo. It is not consent to be moved somewhere
+    // else, and reading it as such would make the one irreversible-
+    // feeling action the one nobody agreed to.
+    try {
+      const target = JSON.parse(eventData).path
+      if (isNavigable(target)) {
+        messages.value.push(reactive({
+          role: 'nav',
+          path: target,
+          label: describeRoute(target, routeManifest) || target,
+          state: 'pending',
+        }))
+        await nextTick()
+        scrollToBottom()
+      }
+    } catch { /* malformed event: stay put */ }
+  } else if (eventType === 'tool_result' && eventData) {
+    // Matched by name to the newest still-running bubble rather than
+    // by position: a turn can run several tools, and the executors do
+    // not all resolve them in the order they were announced.
+    try {
+      const r = JSON.parse(eventData)
+      const target = [...messages.value].reverse().find(
+        (m) => m.role === 'tool' && m.running && m.name === r.tool)
+      if (target) {
+        target.running = false
+        target.result = r.result || ''
+        target.bytes = r.bytes || 0
+        target.truncated = Boolean(r.truncated)
+        if (r.args && Object.keys(r.args).length) target.args = r.args
+        if (typeof r.elapsed === 'number') target.elapsed = r.elapsed
+      }
+      markRefusedProposal(r)
+      enrichProposalFromResult(r)
+      settleProposedQuery(r)
+      noteSavedStory(r, target)
+      await nextTick()
+      scrollToBottom()
+    } catch { /* skip */ }
+  } else if (eventType === 'error') {
+    try { error.value = JSON.parse(eventData).error } catch { /* skip */ }
+  }
+}
+
+/** The end-of-turn work, once a turn has ended in front of the user. */
+async function finishTurn(turn) {
+  if (turn.lost) {
+    messages.value.push({ role: 'error', text: 'assist.connection_lost' })
+    return
+  }
+  if (turn.stopped) {
+    if (turn.stopped.reason !== 'time') messages.value.push({ role: 'error', text: 'assist.stopped' })
+  } else if (!turn.assistMsg) {
+    messages.value.push({ role: 'error', text: 'assist_panel.no_response' })
+  }
+  if (!turn.assistMsg) return
+  // Add the proposals parsed out of the prose. The tool_use ones are
+  // already in `proposals` — rendered the moment their event arrived —
+  // and must NOT be rebuilt from `_toolProposals` here.
+  //
+  // Rebuilding produced fresh objects and threw away the state the user
+  // had already put on them. A proposal applied while the model was
+  // still writing lost its `applied` flag when the turn ended: the
+  // "Applied" badge disappeared and the Apply button came back, so a
+  // second click re-inserted the same paragraph. A dismissed proposal
+  // reappeared the same way. Both are invisible until the turn settles,
+  // which is why they survived the end-to-end test — it asserts after
+  // `done`, when the damage looks like the normal initial state.
+  const textProposals = parseProposals(turn.turnText)
+  turn.assistMsg.proposals = [...(turn.assistMsg.proposals || []), ...textProposals]
+  for (const b of turn.turnBubbles) delete b._toolProposals
+  // Accept-all mode: fire each proposal serially through the same
+  // applyProposal path users would click, so the "Applied" badge
+  // and the parent's `applied` emit fire the same way. Awaiting
+  // here keeps the order deterministic if the same prompt
+  // produces multiple edits (e.g. set_title + insert_content).
+  // Every card the turn produced, in the order it produced them —
+  // across bubbles. Cards live on the bubble that follows the tool call
+  // that made them, so a turn with two tool calls has two bubbles with
+  // one card each; iterating only the last one applied half of them.
+  // Not after a reconnect: cards that arrived while this panel was away were
+  // made with nobody looking, and stay cards for the user to review.
+  if (bypassPermissions.value && !turn.reconnected) {
+    for (const bubble of turn.turnBubbles) {
+      const msgIndex = messages.value.indexOf(bubble)
+      for (const proposal of [...(bubble.proposals || [])]) {
+        // Never a proposed query. The review IS the feature: a diff
+        // nobody looked at is a change nobody approved, and accept-all
+        // was agreed to for edits to an article, not for rewriting the
+        // query under the user's cursor.
+        if (proposal.action === 'propose_query') continue
+        await applyProposal(proposal, msgIndex, true)
+      }
+    }
+  }
+}
+
+/** A turn found running when a conversation opens: the page was reloaded or
+ *  reopened while it worked. Its steps so far are in the history; follow it
+ *  only to learn when it ends, then load the history again for the rest. */
+async function resumeTurn(active) {
+  if (following || !active?.turn_id) return
+  const turn = newTurn(conversationKey())
+  turn.id = active.turn_id
+  turn.lastSeq = Number(active.last_seq) || 0
+  turn.quiet = true
+  following = turn
+  activeTurnId.value = turn.id
+  loading.value = true
+  streamPhase.value = 'connecting'
+  streamDetail.value = t('assist.still_working')
+  startElapsedTimer()
+  try {
+    await follow(null, turn)
+  } finally {
+    if (following === turn) following = null
+    if (!turn.detached) {
+      activeTurnId.value = null
+      loading.value = false
+      stopElapsedTimer()
+      if (turn.lost) messages.value.push({ role: 'error', text: 'assist.connection_lost' })
+      else await loadConversation({ resume: false })
+    }
+  }
+}
+
+/** Stop following without stopping the turn: another conversation was opened,
+ *  or the panel went away. Coming back to it picks the turn up again. */
+function detachTurn() {
+  const turn = following
+  if (!turn) return
+  turn.detached = true
+  turn.abort?.abort()
+  following = null
+  activeTurnId.value = null
+  loading.value = false
+  stopElapsedTimer()
+}
+
+async function stopTurn() {
+  const id = activeTurnId.value
+  if (!id || stopping.value) return
+  stopping.value = true
+  try {
+    await stopAssistTurn(id)
+  } catch {
+    // Nothing to undo: the turn ends on its own, and the Stop button stays.
+  } finally {
+    stopping.value = false
   }
 }
 
@@ -1199,6 +1455,8 @@ async function send() {
  *  that too, and that signing in is the other way on. The per-address limit
  *  sends its own words as a plain string. */
 async function refusalText(res) {
+  // Another tab or device is waiting on a turn in this conversation.
+  if (res.status === 409) return t('assist.turn_running')
   if (res.status !== 429) return `HTTP ${res.status}`
   let detail = null
   try { detail = (await res.json()).detail } catch { detail = null }
@@ -1884,6 +2142,15 @@ defineExpose({ applyProposal, messages })
             <span class="status-detail">{{ streamDetail || $t('app.working') }}</span>
             <span v-if="streamElapsed > 0" class="status-elapsed">{{ streamElapsed }}s</span>
           </div>
+          <!-- Closing the tab no longer stops a turn, so this does. -->
+          <button
+            v-if="activeTurnId"
+            type="button"
+            class="status-stop"
+            :disabled="stopping"
+            data-testid="assist-stop"
+            @click="stopTurn"
+          >{{ $t('assist.stop') }}</button>
         </div>
       </div>
 
@@ -2785,6 +3052,24 @@ defineExpose({ applyProposal, messages })
   font-size: 1.1rem;
   cursor: pointer;
   padding: 0 0.25rem;
+}
+
+/* Stops the running turn; sits at the end of the status line. */
+.status-stop {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.status-stop:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Animated streaming status with detail text */

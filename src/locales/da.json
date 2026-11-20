@@ -397,7 +397,13 @@
     "proposal_checking": "Kontrollerer forespørgslen…",
     "proposal_superseded": "Erstattet af et nyere forslag.",
     "proposal_unconfirmed": "Forslaget blev ikke bekræftet af serveren.",
-    "studio_chat": "Datastudie · {name}"
+    "studio_chat": "Datastudie · {name}",
+    "stop": "Stop",
+    "stopped": "Stoppet. Det, assistenten nåede at gøre, er gemt.",
+    "still_working": "Arbejder stadig på din seneste besked…",
+    "reconnecting": "Genopretter forbindelsen…",
+    "connection_lost": "Forbindelsen blev afbrudt. Assistenten arbejder måske stadig: åbn samtalen igen senere for at se svaret.",
+    "turn_running": "Assistenten svarer stadig på en tidligere besked i denne samtale. Vent, til den er færdig, eller stop den."
   },
   "assist_panel": {
     "no_response": "Intet svar modtaget fra assistenten."

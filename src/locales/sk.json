@@ -397,7 +397,13 @@
     "proposal_checking": "Kontrola dopytu…",
     "proposal_superseded": "Nahradené novším návrhom.",
     "proposal_unconfirmed": "Server návrh nepotvrdil.",
-    "studio_chat": "Dátové štúdio · {name}"
+    "studio_chat": "Dátové štúdio · {name}",
+    "stop": "Zastaviť",
+    "stopped": "Zastavené. To, čo asistent doteraz urobil, zostáva zachované.",
+    "still_working": "Stále pracuje na vašej poslednej správe…",
+    "reconnecting": "Obnovuje sa pripojenie…",
+    "connection_lost": "Pripojenie sa stratilo. Asistent možno stále pracuje: otvorte túto konverzáciu neskôr znova a uvidíte jeho odpoveď.",
+    "turn_running": "Asistent v tejto konverzácii ešte odpovedá na skoršiu správu. Počkajte, kým skončí, alebo ho zastavte."
   },
   "assist_panel": {
     "no_response": "Od asistenta neprišla žiadna odpoveď."

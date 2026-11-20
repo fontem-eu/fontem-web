@@ -397,7 +397,13 @@
     "proposal_checking": "Qed tiġi ċċekkjata l-mistoqsija…",
     "proposal_superseded": "Sostitwita bi proposta aktar reċenti.",
     "proposal_unconfirmed": "Il-proposta ma ġietx ikkonfermata mis-server.",
-    "studio_chat": "Data Studio · {name}"
+    "studio_chat": "Data Studio · {name}",
+    "stop": "Waqqaf",
+    "stopped": "Twaqqaf. Dak li kien għamel l-assistent s'issa jinżamm.",
+    "still_working": "Għadu qed jaħdem fuq l-aħħar messaġġ tiegħek…",
+    "reconnecting": "Qed jerġa' jaqbad…",
+    "connection_lost": "Il-konnessjoni intilfet. L-assistent jista' jkun għadu qed jaħdem: erġa' iftaħ din il-konversazzjoni aktar tard biex tara t-tweġiba tiegħu.",
+    "turn_running": "L-assistent għadu qed iwieġeb messaġġ preċedenti f'din il-konversazzjoni. Stenna sakemm jispiċċa, jew waqqfu."
   },
   "assist_panel": {
     "no_response": "Ma waslet l-ebda tweġiba mill-assistent."
