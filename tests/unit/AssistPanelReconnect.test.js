@@ -255,6 +255,7 @@ describe('AssistPanel: a turn outlives its connection', () => {
     plan({ post: () => ({ ok: false, status: 409, json: async () => ({ detail: { reason: 'turn_running' } }) }) })
     await open()
     await ask()
-    await until(() => shown().includes('still answering an earlier message'))
+    await until(() => !wrapper.find('[data-testid="assist-status"]').exists())
+    expect(shown()).toContain('The assistant is still answering an earlier message')
   })
 })
