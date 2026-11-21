@@ -11,7 +11,7 @@
 # apt, no system OpenSSL (Node carries its own). node:24-slim shipped all
 # of those (Debian 12, 91 packages) and with them the only critical CVE
 # left on the site (DEBIAN-CVE-2026-75803, system OpenSSL, 2026-09-29).
-FROM dhi.void42.internal/node:24-dev@sha256:dee4bb11f4cb32ad31000287af8795f772ac801338a166a0e9fbbadd9674a2f8 AS build
+FROM dhi.void42.internal/node:24-dev@sha256:810c2c99b5a81edea5a402abd0afc693ccd51712e22cee6824d910c3e564c182 AS build
 WORKDIR /app
 COPY void42-ca.crt /usr/local/share/ca-certificates/void42-ca.crt
 ENV NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/void42-ca.crt
@@ -27,7 +27,7 @@ RUN npm run build
 # The render path needs vue/server-renderer and whatever the app bundle
 # pulls in at runtime, so production deps ship with it. Installed here,
 # where npm is; the runtime has none.
-FROM dhi.void42.internal/node:24-dev@sha256:dee4bb11f4cb32ad31000287af8795f772ac801338a166a0e9fbbadd9674a2f8 AS deps
+FROM dhi.void42.internal/node:24-dev@sha256:810c2c99b5a81edea5a402abd0afc693ccd51712e22cee6824d910c3e564c182 AS deps
 WORKDIR /app
 COPY void42-ca.crt /usr/local/share/ca-certificates/void42-ca.crt
 ENV NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/void42-ca.crt
