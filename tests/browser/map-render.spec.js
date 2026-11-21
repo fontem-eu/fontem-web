@@ -16,6 +16,9 @@
  * has been drawn.
  */
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { painted } from './pixels.js'
+import { legendStops, NULL_COLOR } from '../../src/widgets/atlas/colorScale.js'
 
 // One square "country" under the map's initial centre ([10, 51], zoom 3),
 // plus one with no value so Atlas's no-data layer is exercised too.
@@ -136,5 +139,22 @@ test.describe('region maps render their regions', () => {
     await hoverMapCentre(page, page.locator('[data-testid="atlas-map"] canvas'), tooltip)
     await expect(tooltip).toContainText('Testland')
     await expect(tooltip).toContainText('42')
+  })
+
+  // The owner, 2026-11-21: a map's scale was not in its downloaded picture.
+  test('Atlas: a downloaded map carries its colour classes and no data', async ({ page }) => {
+    await stubNetwork(page)
+    const slice = encodeURIComponent(JSON.stringify(DIMS))
+    await page.goto(`/map?dataset=test_ds&level=0&year=2020&slice=${slice}`)
+    await hoverMapCentre(page, page.locator('[data-testid="atlas-map"] canvas'), page.getByTestId('atlas-hover'))
+    await page.getByTestId('pocket-menu-btn').click()
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByTestId('pocket-download-btn').click()])
+    const bytes = await readFile(await file.path())
+    await test.info().attach('atlas.png', { body: bytes, contentType: 'image/png' })
+    // The slice's p02..p98 is 0..100: five classes, as Atlas paints them.
+    const classes = legendStops({ bounds: [0, 100] }).slice(0, -1).map((st) => st.color)
+    const { counts } = await painted(page, bytes, [...classes, NULL_COLOR].map((hex) => ({ hex })))
+    // A legend dot is 10 px across, drawn at twice the size: some 300 pixels.
+    for (const n of counts) expect(n).toBeGreaterThan(150)
   })
 })

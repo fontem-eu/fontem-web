@@ -51,7 +51,7 @@
 
 const PALETTES = {
   // Auto: caller's `kind` decides between viridis/PuOr. The default.
-  auto: { label: 'Auto (CVD-safe)', family: 'auto', cvd: true },
+  auto: { label: 'Auto (CVD-safe)', family: 'auto', cvd: true, pair: ['#e08214', '#8073ac'] },
 
   // ── Sequential (single-direction) ─────────────────────────────
   // matplotlib defaults — perceptually uniform, CVD-safe.
@@ -60,24 +60,28 @@ const PALETTES = {
     family: 'sequential',
     cvd: true,
     stops: ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'],
+    pair: ['#5ec962', '#3182bd'],
   },
   cividis: {
     label: 'Cividis',
     family: 'sequential',
     cvd: true,
     stops: ['#00224e', '#3b496c', '#707173', '#a1a06a', '#fde737'],
+    pair: ['#a1a06a', '#2c7fb8'],
   },
   magma: {
     label: 'Magma',
     family: 'sequential',
     cvd: true,
     stops: ['#000004', '#51127c', '#b73779', '#fc8961', '#fcfdbf'],
+    pair: ['#fc8961', '#3182bd'],
   },
   plasma: {
     label: 'Plasma',
     family: 'sequential',
     cvd: true,
     stops: ['#0d0887', '#7e03a8', '#cc4778', '#f89540', '#f0f921'],
+    pair: ['#f89540', '#3182bd'],
   },
   // Single-hue ColorBrewer schemes — CVD-safe by construction
   // (no red/green dichotomy).
@@ -86,18 +90,21 @@ const PALETTES = {
     family: 'sequential',
     cvd: true,
     stops: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],
+    pair: ['#3182bd', '#f89540'],
   },
   greens: {
     label: 'Greens',
     family: 'sequential',
     cvd: true,
     stops: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'],
+    pair: ['#31a354', '#3182bd'],
   },
   ylgnbu: {
     label: 'Yellow-Green-Blue',
     family: 'sequential',
     cvd: true,
     stops: ['#ffffcc', '#a1dab4', '#41b6c4', '#2c7fb8', '#253494'],
+    pair: ['#2c7fb8', '#f89540'],
   },
   // The classic warm ramp — includes red. Provided because users
   // who can see red expect it, but flagged as not CVD-safe.
@@ -106,6 +113,7 @@ const PALETTES = {
     family: 'sequential',
     cvd: false,
     stops: ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'],
+    pair: ['#fd8d3c', '#67a9cf'],
   },
 
   // ── Diverging (around a midpoint, usually 0) ───────────────────
@@ -116,28 +124,66 @@ const PALETTES = {
     family: 'diverging',
     cvd: true,
     stops: ['#7f3b08', '#e08214', '#f7f7f7', '#8073ac', '#2d004b'],
+    pair: ['#e08214', '#8073ac'],
   },
   brbg: {
     label: 'Brown-Blue-Green',
     family: 'diverging',
     cvd: true,
     stops: ['#8c510a', '#dfc27d', '#f5f5f5', '#80cdc1', '#01665e'],
+    pair: ['#80cdc1', '#fd8d3c'],
   },
   prgn: {
     label: 'Purple-Green',
     family: 'diverging',
     cvd: true,
     stops: ['#762a83', '#c2a5cf', '#f7f7f7', '#a6dba0', '#1b7837'],
+    pair: ['#c2a5cf', '#5ec962'],
   },
   rdbu: {
     label: 'Red-Blue',
     family: 'diverging',
     cvd: false,
     stops: ['#b2182b', '#ef8a62', '#f7f7f7', '#67a9cf', '#2166ac'],
+    pair: ['#ef8a62', '#67a9cf'],
   },
 }
 
 export const PALETTE_CATALOG = PALETTES
+
+// ── Bivariate (two variables, a 3×3 key) ──────────────────────────────
+//
+// Each variable is a ramp from light grey to a hue, and a cell multiplies
+// the two, grey being the identity: how Joshua Stevens made the classic
+// keys. The hues are the palette's `pair` (var1, var2), so a two-variable
+// map follows the reader's palette as the others do. Until 2026-11-21 it
+// had one fixed pink/teal key, which deuteranopes can barely read.
+//
+// Every pair was chosen by one rule, measured over all 36 pairs of cells in
+// OKLab (ΔE ×100, CVD by the Machado 2009 simulation): two of the palette's
+// own colours if they separate the cells at least as well as that old key
+// (worst pair 7.6 in normal vision, 2.2 for deuteranopes) and keep the
+// both-high corner a mid-tone (OKLab L ≥ 0.40, the old key's was 0.43);
+// otherwise the palette's colour with the catalogue colour that does, the
+// pair best for colour-blind readers. All of them: 7.6–11.4 normal,
+// 5.1–9.6 colour-blind. 'auto' takes PuOr's, the CVD-safe diverging default.
+const BIV_GREY = [0xe8, 0xe8, 0xe8]
+const rgbOf = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+const hexOf = (rgb) => `#${rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`
+
+/**
+ * The 3×3 bivariate key in `palette`: grid[i1][i2] is the colour for var1 in
+ * class i1 and var2 in class i2 (0 = low).
+ */
+export function bivariateGrid(palette = 'auto') {
+  const pair = (PALETTES[palette] || PALETTES.auto).pair
+  const ramp = (hex) => {
+    const c = rgbOf(hex)
+    return [BIV_GREY, BIV_GREY.map((g, k) => (g + c[k]) / 2), c]
+  }
+  const [a, b] = pair.map(ramp)
+  return a.map((x) => b.map((y) => hexOf(x.map((v, k) => (v * y[k]) / BIV_GREY[k]))))
+}
 
 // Distinct null colour — sits outside every palette intentionally so
 // "no data" can never be confused for a data value. Light-medium gray

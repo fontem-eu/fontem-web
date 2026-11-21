@@ -12,17 +12,21 @@
  * ignored the preference.
  *
  * Bivariate modes (a 2nd value column):
- *   - 'alpha'      value-by-alpha (Roth 2010): colour = var1 on the reader's
- *                  diverging palette, opacity = var2 (magnitude).
+ *   - 'alpha'      value-by-alpha (Roth 2010): colour = var1, classed and
+ *                  coloured as on the one-variable map; opacity = var2.
  *   - 'choropleth' classic 3×3 bivariate choropleth (Stevens/Brewer): both
- *                  vars split into terciles → a 2D colour grid + a 3×3 legend.
+ *                  vars split into terciles → a 2D colour grid + a 3×3 legend,
+ *                  the grid built from the reader's palette (bivariateGrid).
+ *
+ * Every legend carries data-legend-* attributes, which is how it gets into a
+ * downloaded picture of the map (utils/downloadViz.js).
  */
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 // Always through the wrapper: it wires the web worker the region layers need.
 import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
 import { fetchBoundaries } from '../api/geo.js'
-import { BIVARIATE_3X3, tercileBreaks, tercileClass } from '../utils/vizPalette.js'
-import { paletteColors, buildColorExpression, legendStops, NULL_COLOR } from '../widgets/atlas/colorScale.js'
+import { tercileBreaks, tercileClass } from '../utils/vizPalette.js'
+import { paletteColors, buildColorExpression, legendStops, bivariateGrid, NULL_COLOR } from '../widgets/atlas/colorScale.js'
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
 
 const props = defineProps({
@@ -44,7 +48,6 @@ const bounds2 = ref({ lo: 0, hi: 0 })
 let map = null
 const _geoCache = {}
 const { palette } = useAtlasPalette()
-const BIV_FLAT = BIVARIATE_3X3.flat() // index i1*3 + i2
 const NO_DATA = ['==', ['get', 'hasData'], 0] // maplibre predicate: unmatched region
 
 // active bivariate mode (only when a 2nd column is chosen)
@@ -108,21 +111,6 @@ function singlePaint(values) {
   return { color: ['step', ['get', 'value'], colours[0], ...steps.flatMap((st) => [st.from, st.color])], classes }
 }
 
-// var1 on the reader's diverging palette, centred at the median.
-function divergingPaint(values) {
-  const vs = values.filter(Number.isFinite).sort((a, b) => a - b)
-  const lo = vs[0]; const hi = vs[vs.length - 1]
-  bounds.value = { lo: lo || 0, hi: hi || 0 }
-  const [c0, c1, c2, c3, c4] = paletteColors('diverging', palette.value)
-  if (vs.length < 2 || lo === hi) return c2
-  let mid = vs[Math.floor(vs.length / 2)]
-  const eps = (hi - lo) * 1e-6
-  if (mid <= lo) mid = lo + eps
-  if (mid >= hi) mid = hi - eps
-  return ['interpolate', ['linear'], ['get', 'value'],
-    lo, c0, (lo + mid) / 2, c1, mid, c2, (mid + hi) / 2, c3, hi, c4]
-}
-
 // Opacity from var2 (magnitude). No-data regions fade right out.
 function alphaOpacity(values2) {
   const vs = values2.filter(Number.isFinite).sort((a, b) => a - b)
@@ -133,7 +121,7 @@ function alphaOpacity(values2) {
     ['interpolate', ['linear'], ['get', 'value2'], lo, 0.2, hi, 0.92]]
 }
 
-const legend = ref({ mode: 'none', classes: [], breaksA: [0, 0], breaksB: [0, 0] })
+const legend = ref({ mode: 'none', classes: [], grid: [], breaksA: [0, 0], breaksB: [0, 0] })
 const noData = ref(false) // some region is shown without a value
 
 // Region readout — populated on hover (desktop) or tap (touch devices).
@@ -167,21 +155,23 @@ async function render() {
         f.properties.biv = f.properties.hasData
           ? tercileClass(f.properties.value, ba) * 3 + tercileClass(f.properties.value2, bb) : -1
       }
+      const grid = bivariateGrid(palette.value)
       const match = ['match', ['get', 'biv']]
-      BIV_FLAT.forEach((c, idx) => { match.push(idx, c) })
+      grid.flat().forEach((c, idx) => { match.push(idx, c) }) // index i1*3 + i2
       match.push('#e0e0e0')
       fillColor = match
       fillOpacity = ['case', NO_DATA, 0.12, 0.82]
-      legend.value = { mode: 'choropleth', classes: [], breaksA: ba, breaksB: bb }
+      legend.value = { mode: 'choropleth', classes: [], grid, breaksA: ba, breaksB: bb }
     } else if (mode.value === 'alpha') {
-      fillColor = divergingPaint(vals)
+      const paint = singlePaint(vals)
+      fillColor = paint.color
       fillOpacity = alphaOpacity(vals2)
-      legend.value = { mode: 'alpha', classes: [], breaksA: [0, 0], breaksB: [0, 0] }
+      legend.value = { mode: 'alpha', classes: paint.classes, grid: [], breaksA: [0, 0], breaksB: [0, 0] }
     } else {
       const paint = singlePaint(vals)
       fillColor = ['case', NO_DATA, NULL_COLOR, paint.color]
       fillOpacity = ['case', NO_DATA, 0.55, 0.75]
-      legend.value = { mode: 'none', classes: paint.classes, breaksA: [0, 0], breaksB: [0, 0] }
+      legend.value = { mode: 'none', classes: paint.classes, grid: [], breaksA: [0, 0], breaksB: [0, 0] }
     }
 
     const apply = () => {
@@ -236,7 +226,8 @@ function fmt(v) {
   return a >= 100 || a === 0 ? `${Math.round(v)}` : `${Number(v.toPrecision(2))}`
 }
 const range = (c) => (c.from === c.to ? fmt(c.from) : `${fmt(c.from)}–${fmt(c.to)}`)
-const divergingColours = computed(() => paletteColors('diverging', palette.value))
+// The 3×3 key as a downloaded picture draws it: rows var1 low → high.
+const gridLegend = computed(() => JSON.stringify({ cells: legend.value.grid, y: props.valueCol, x: props.value2Col }))
 </script>
 
 <template>
@@ -280,19 +271,22 @@ const divergingColours = computed(() => paletteColors('diverging', palette.value
       <!-- value-by-alpha legend: diverging colour + opacity note -->
       <span v-else-if="!loading && !error && legend.mode === 'alpha'" class="legend" data-testid="map-legend-alpha">
         <span class="muted">{{ valueCol }}:</span>
-        <i v-for="c in divergingColours" :key="c" class="sw" :style="{ background: c }" />
+        <i
+          v-for="c in legend.classes" :key="c.from" class="sw" :style="{ background: c.color }"
+          :title="range(c)" :data-legend-label="range(c)" :data-legend-color="c.color"
+        />
         <span class="muted">{{ fmt(bounds.lo) }}–{{ fmt(bounds.hi) }}</span>
-        <span class="muted biv-sep">· {{ $t('studio_map.opacity') }} = {{ value2Col }}</span>
+        <span class="muted biv-sep" :data-legend-label="`${$t('studio_map.opacity')} = ${value2Col}`">· {{ $t('studio_map.opacity') }} = {{ value2Col }}</span>
       </span>
     </div>
 
     <!-- 3×3 bivariate choropleth key -->
-    <div v-if="!loading && !error && legend.mode === 'choropleth'" class="biv-key" data-testid="map-legend-biv">
+    <div v-if="!loading && !error && legend.mode === 'choropleth'" class="biv-key" data-testid="map-legend-biv" :data-legend-grid="gridLegend">
       <div class="biv-grid-wrap">
         <div class="biv-yl">{{ valueCol }} →</div>
         <div class="biv-grid">
           <template v-for="i1 in [2, 1, 0]" :key="'r' + i1">
-            <i v-for="i2 in [0, 1, 2]" :key="i1 + '-' + i2" class="biv-cell" :style="{ background: BIVARIATE_3X3[i1][i2] }" />
+            <i v-for="i2 in [0, 1, 2]" :key="i1 + '-' + i2" class="biv-cell" :style="{ background: legend.grid[i1][i2] }" />
           </template>
         </div>
       </div>

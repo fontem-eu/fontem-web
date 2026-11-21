@@ -19,7 +19,9 @@ const props = defineProps({
 })
 
 const container = ref(null)
-const captureTarget = () => container.value
+// A download is the map with its legend: the stack holds both.
+const mapStack = ref(null)
+const captureTarget = () => mapStack.value
 let map = null
 
 const level     = ref(0)
@@ -259,7 +261,7 @@ onBeforeUnmount(() => {
       {{ $t('entity_nuts_map.select_a') }} {{ SCOPE_LABELS[level] }} {{ $t('entity_nuts_map.above_to_load_the_map') }}
     </div>
 
-    <div class="enu-map-stack">
+    <div ref="mapStack" class="enu-map-stack">
       <div ref="container" class="enu-map" data-testid="enu-map" />
       <MapLoadingOverlay :loading="loading" :message="$t('entity_nuts_map.loading_map')" />
       <!-- Compat shim: the smoke + unit tests target `enu-loading`

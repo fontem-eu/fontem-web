@@ -431,7 +431,9 @@ function _formatValue(v, dataset) {
 
 // ── Map setup ────────────────────────────────────────────────────────
 const container = ref(null)
-const captureTarget = () => container.value
+// A download is the map with its legend: the stack holds both.
+const mapStack = ref(null)
+const captureTarget = () => mapStack.value
 let map = null
 
 // Painting is split into two MapLibre layers:
@@ -991,7 +993,7 @@ onBeforeUnmount(() => {
           {{ seriesError }}
         </div>
 
-        <div class="atlas-map-stack">
+        <div ref="mapStack" class="atlas-map-stack">
           <div ref="container" class="atlas-map" data-testid="atlas-map" />
 
           <!-- Loading overlay — sits over the map with a translucent

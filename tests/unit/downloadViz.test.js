@@ -143,6 +143,51 @@ describe('downloadElementAsImage — a map', () => {
     expect(texts).toContain('Contracts per country')
     expect(texts).toContain(`${location.hostname} · © OpenStreetMap`)
   })
+
+  // The owner, 2026-11-21: a two-variable map's scale was not in the picture.
+  function drawn() {
+    const ops = { texts: [], rects: [], dots: [] }
+    HTMLCanvasElement.prototype.getContext.mockImplementation(() => {
+      const ctx = {
+        drawImage() {}, scale() {}, beginPath() {}, fill() {}, font: '', textAlign: '', fillStyle: '',
+        arc: () => { ops.dots.push(ctx.fillStyle) },
+        fillText: (text) => { ops.texts.push(text) },
+        fillRect: (x, y, w, h) => { ops.rects.push({ x, y, w, h, color: ctx.fillStyle }) },
+      }
+      return ctx
+    })
+    return ops
+  }
+  function mapWith(html) {
+    const el = elWith(`<canvas></canvas>${html}`)
+    const canvas = el.querySelector('canvas')
+    canvas.width = 300
+    canvas.height = 200
+    return el
+  }
+  const GRID = [['#e8e8e8', '#a8c9dc', '#67a9cf'], ['#f3bb92', '#afa18a', '#6c8882'], ['#fd8d3c', '#b77a39', '#706736']]
+
+  it("draws a two-variable map's 3×3 key, high at the top right, and names both variables", () => {
+    const ops = drawn()
+    const key = JSON.stringify({ cells: GRID, y: 'rate', x: 'volume' }).replaceAll('"', '&quot;')
+    downloadElementAsImage(mapWith(`<div data-legend-grid="${key}"></div>`), 'map')
+    const cells = ops.rects.filter((r) => r.w === r.h && r.w < 30)
+    expect(cells.map((r) => r.color).sort()).toEqual(GRID.flat().sort())
+    const at = (color) => cells.find((r) => r.color === color)
+    // var1 rises upward, var2 to the right.
+    expect(at(GRID[2][0]).y).toBeLessThan(at(GRID[0][0]).y)
+    expect(at(GRID[0][2]).x).toBeGreaterThan(at(GRID[0][0]).x)
+    expect(ops.texts).toContain('rate ↑')
+    expect(ops.texts).toContain('volume →')
+  })
+
+  it('writes a legend note as text, without a swatch', () => {
+    const ops = drawn()
+    downloadElementAsImage(mapWith('<i data-legend-label="10–20" data-legend-color="#fecc5c"></i><i data-legend-label="opacity = volume"></i>'), 'map')
+    expect(ops.texts).toContain('10–20')
+    expect(ops.texts).toContain('opacity = volume')
+    expect(ops.dots).toEqual(['#fecc5c'])
+  })
 })
 
 describe('downloadElementAsImage — text snapshot escaping', () => {

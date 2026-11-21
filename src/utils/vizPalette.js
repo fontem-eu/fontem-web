@@ -3,9 +3,9 @@
  *
  * Colours are drawn from a validated design-viz reference instance (see the
  * dataviz method): a fixed-order categorical set, a single-hue blue sequential
- * ramp, a blue↔red diverging pair with a neutral grey midpoint, and Joshua
- * Stevens' classic 3×3 bivariate-choropleth scheme (magenta × teal → dark
- * blue). Assign categorical hues in fixed order — never cycle a 9th.
+ * ramp and a blue↔red diverging pair with a neutral grey midpoint. Assign
+ * categorical hues in fixed order — never cycle a 9th. Maps (bivariate ones
+ * too) paint in the reader's Atlas palette: widgets/atlas/colorScale.js.
  */
 
 // Categorical — identity of a series. Fixed order = the CVD-safety mechanism.
@@ -29,15 +29,6 @@ export const SEQUENTIAL_BLUE = ['#f1f5f9', '#dbeafe', '#93c5fd', '#3b82f6', '#1d
 // Diverging (polarity) — two hues + a neutral grey midpoint. Low = blue,
 // mid = grey (reads as "nothing"), high = red. Used for correlation (−1..+1).
 export const DIVERGING = { low: '#2a78d6', mid: '#e9e7e2', high: '#e34948' }
-
-// Bivariate 3×3 choropleth (Stevens / Brewer). Index [i1][i2], i∈{0,1,2},
-// 0 = low. Corner reads: both-low = neutral grey, high var1 = magenta arm,
-// high var2 = teal arm, both-high = dark blue.
-export const BIVARIATE_3X3 = [
-  ['#e8e8e8', '#ace4e4', '#5ac8c8'], // var1 low
-  ['#dfb0d6', '#a5add3', '#5698b9'], // var1 mid
-  ['#be64ac', '#8c62aa', '#3b4994'], // var1 high
-]
 
 // ── colour interpolation ────────────────────────────────────────
 function hexToRgb(h) {

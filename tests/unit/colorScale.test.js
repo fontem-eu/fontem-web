@@ -4,6 +4,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import {
+  bivariateGrid,
   buildColorExpression,
   deriveBounds,
   findSliceStats,
@@ -267,35 +268,48 @@ describe('buildColorExpression — palette routing', () => {
 })
 
 // ── Mutation-hardening: pin the palettes (they are accessibility
-// decisions — CVD-safe ramps + the distinct null colour) and the
+// decisions — CVD-safe ramps, the bivariate pairs (chosen by measured
+// separation, see colorScale.js) + the distinct null colour) and the
 // breakpoint math the map/legend pair depends on. ─────────────────
 describe('palette catalogue is exact', () => {
   const EXPECTED = {
-    auto: { label: 'Auto (CVD-safe)', family: 'auto', cvd: true },
+    auto: { label: 'Auto (CVD-safe)', family: 'auto', cvd: true, pair: ['#e08214', '#8073ac'] },
     viridis: { label: 'Viridis', family: 'sequential', cvd: true,
-      stops: ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'] },
+      stops: ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'],
+      pair: ['#5ec962', '#3182bd'] },
     cividis: { label: 'Cividis', family: 'sequential', cvd: true,
-      stops: ['#00224e', '#3b496c', '#707173', '#a1a06a', '#fde737'] },
+      stops: ['#00224e', '#3b496c', '#707173', '#a1a06a', '#fde737'],
+      pair: ['#a1a06a', '#2c7fb8'] },
     magma: { label: 'Magma', family: 'sequential', cvd: true,
-      stops: ['#000004', '#51127c', '#b73779', '#fc8961', '#fcfdbf'] },
+      stops: ['#000004', '#51127c', '#b73779', '#fc8961', '#fcfdbf'],
+      pair: ['#fc8961', '#3182bd'] },
     plasma: { label: 'Plasma', family: 'sequential', cvd: true,
-      stops: ['#0d0887', '#7e03a8', '#cc4778', '#f89540', '#f0f921'] },
+      stops: ['#0d0887', '#7e03a8', '#cc4778', '#f89540', '#f0f921'],
+      pair: ['#f89540', '#3182bd'] },
     blues: { label: 'Blues', family: 'sequential', cvd: true,
-      stops: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'] },
+      stops: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],
+      pair: ['#3182bd', '#f89540'] },
     greens: { label: 'Greens', family: 'sequential', cvd: true,
-      stops: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'] },
+      stops: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'],
+      pair: ['#31a354', '#3182bd'] },
     ylgnbu: { label: 'Yellow-Green-Blue', family: 'sequential', cvd: true,
-      stops: ['#ffffcc', '#a1dab4', '#41b6c4', '#2c7fb8', '#253494'] },
+      stops: ['#ffffcc', '#a1dab4', '#41b6c4', '#2c7fb8', '#253494'],
+      pair: ['#2c7fb8', '#f89540'] },
     ylorrd: { label: 'Yellow-Orange-Red', family: 'sequential', cvd: false,
-      stops: ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'] },
+      stops: ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'],
+      pair: ['#fd8d3c', '#67a9cf'] },
     puor: { label: 'Purple-Orange', family: 'diverging', cvd: true,
-      stops: ['#7f3b08', '#e08214', '#f7f7f7', '#8073ac', '#2d004b'] },
+      stops: ['#7f3b08', '#e08214', '#f7f7f7', '#8073ac', '#2d004b'],
+      pair: ['#e08214', '#8073ac'] },
     brbg: { label: 'Brown-Blue-Green', family: 'diverging', cvd: true,
-      stops: ['#8c510a', '#dfc27d', '#f5f5f5', '#80cdc1', '#01665e'] },
+      stops: ['#8c510a', '#dfc27d', '#f5f5f5', '#80cdc1', '#01665e'],
+      pair: ['#80cdc1', '#fd8d3c'] },
     prgn: { label: 'Purple-Green', family: 'diverging', cvd: true,
-      stops: ['#762a83', '#c2a5cf', '#f7f7f7', '#a6dba0', '#1b7837'] },
+      stops: ['#762a83', '#c2a5cf', '#f7f7f7', '#a6dba0', '#1b7837'],
+      pair: ['#c2a5cf', '#5ec962'] },
     rdbu: { label: 'Red-Blue', family: 'diverging', cvd: false,
-      stops: ['#b2182b', '#ef8a62', '#f7f7f7', '#67a9cf', '#2166ac'] },
+      stops: ['#b2182b', '#ef8a62', '#f7f7f7', '#67a9cf', '#2166ac'],
+      pair: ['#ef8a62', '#67a9cf'] },
   }
   it('matches the pinned catalogue exactly', () => {
     expect(PALETTE_CATALOG).toEqual(EXPECTED)
@@ -366,5 +380,50 @@ describe('findSliceStats', () => {
     expect(findSliceStats(rows, JSON.stringify({ unit: 'XX' }))).toBeNull()
     expect(findSliceStats(null, 'k')).toBeNull()
     expect(findSliceStats(rows, '')).toBeNull()
+  })
+})
+
+// ── bivariateGrid ──────────────────────────────────────────────────
+//
+// The owner, 2026-11-21: "bivariate always uses the same two colors despite
+// what the user selected". The 3×3 key now comes from the reader's palette.
+
+describe('bivariateGrid', () => {
+  const ids = Object.keys(PALETTE_CATALOG)
+
+  it('is a 3×3 key of nine distinct colours for every palette, light where both are low', () => {
+    for (const id of ids) {
+      const grid = bivariateGrid(id)
+      expect(grid.map((row) => row.length)).toEqual([3, 3, 3])
+      expect(new Set(grid.flat()).size).toBe(9)
+      for (const c of grid.flat()) expect(c).toMatch(/^#[0-9a-f]{6}$/)
+      expect(grid[0][0]).toBe('#e8e8e8')
+    }
+  })
+
+  it('differs with the palette the reader picked', () => {
+    const keys = new Set(ids.filter((id) => id !== 'auto').map((id) => bivariateGrid(id).flat().join()))
+    expect(keys.size).toBe(ids.length - 1)
+  })
+
+  it("draws a diverging palette's key from its own two arms", () => {
+    const grid = bivariateGrid('puor')
+    expect(PALETTE_CATALOG.puor.stops).toContain(grid[2][0])
+    expect(PALETTE_CATALOG.puor.stops).toContain(grid[0][2])
+  })
+
+  it('darkens toward the both-high corner, along each variable', () => {
+    const lum = (hex) => [1, 3, 5].reduce((a, i) => a + Number.parseInt(hex.slice(i, i + 2), 16), 0)
+    for (const id of ids) {
+      const g = bivariateGrid(id)
+      for (let i = 0; i < 3; i++) {
+        for (let j = 1; j < 3; j++) expect(lum(g[i][j])).toBeLessThan(lum(g[i][j - 1]))
+        if (i) for (let j = 0; j < 3; j++) expect(lum(g[i][j])).toBeLessThan(lum(g[i - 1][j]))
+      }
+    }
+  })
+
+  it("falls back to auto's key for an unknown palette", () => {
+    expect(bivariateGrid('no-such-palette')).toEqual(bivariateGrid('auto'))
   })
 })

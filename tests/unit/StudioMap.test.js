@@ -26,7 +26,7 @@ vi.mock('../../src/api/geo.js', () => ({ fetchBoundaries: (...a) => fetchBoundar
 
 import StudioMap from '../../src/components/StudioMap.vue'
 import { useAtlasPalette } from '../../src/composables/useAtlasPalette.js'
-import { PALETTE_CATALOG, NULL_COLOR } from '../../src/widgets/atlas/colorScale.js'
+import { PALETTE_CATALOG, NULL_COLOR, bivariateGrid } from '../../src/widgets/atlas/colorScale.js'
 
 const { setPalette } = useAtlasPalette()
 
@@ -40,6 +40,11 @@ function paintOf(expr, props) {
   if (op === 'case') {
     for (let i = 0; i + 1 < args.length; i += 2) if (paintOf(args[i], props)) return paintOf(args[i + 1], props)
     return paintOf(args[args.length - 1], props)
+  }
+  if (op === 'match') {
+    const v = paintOf(args[0], props)
+    for (let i = 1; i + 1 < args.length; i += 2) if (args[i] === v) return args[i + 1]
+    return args[args.length - 1]
   }
   if (op === 'step') {
     let out = args[1]
@@ -115,7 +120,7 @@ describe('StudioMap (studio choropleth)', () => {
     expect(w.find('[data-testid="map-coverage"]').text()).toContain('matched 4 of 4')
   })
 
-  it('value-by-alpha mode shows the diverging colour + opacity legend', async () => {
+  it('value-by-alpha mode shows the colour classes + opacity legend', async () => {
     fetchBoundaries.mockResolvedValue({ type: 'FeatureCollection', features: [
       { properties: { nuts_code: 'DE' } }, { properties: { nuts_code: 'FR' } }, { properties: { nuts_code: 'ES' } },
     ] })
@@ -189,5 +194,61 @@ describe('StudioMap (studio choropleth)', () => {
     mapOf([-40, -20, 0, 20, 40])
     await flushPromises()
     expect([-40, -20, 0, 20, 40].map(fillOf)).toEqual(PALETTE_CATALOG.puor.stops)
+  })
+
+  // The owner, 2026-11-21: "bivariate always uses the same two colors
+  // despite what the user selected", and its scale was not in a download.
+  describe('with a second variable', () => {
+    // Nine regions, one per pair of terciles: var1 by thirds down the rows,
+    // var2 by thirds across.
+    const NINE = { type: 'FeatureCollection', features: [...'ABCDEFGHI'].map((c) => ({ properties: { nuts_code: c } })) }
+    const mapOf2 = (bivariate) => mount(StudioMap, { props: {
+      rows: [...'ABCDEFGHI'].map((c, k) => [c, 10 + 10 * Math.floor(k / 3), 1 + (k % 3)]),
+      columns: ['region', 'rate', 'volume'], geoCol: 'region', valueCol: 'rate', value2Col: 'volume', bivariate, level: 0,
+    } })
+    const fills = () => [...'ABCDEFGHI'].map((_, k) => paintOf(lastFill(), {
+      hasData: 1, value: 10 + 10 * Math.floor(k / 3), value2: 1 + (k % 3),
+      biv: Math.floor(k / 3) * 3 + (k % 3),
+    }))
+
+    it('the 3×3 map and its key are in the palette the reader picked', async () => {
+      setPalette('brbg')
+      fetchBoundaries.mockResolvedValue(NINE)
+      const w = mapOf2('choropleth')
+      await flushPromises()
+      expect(fills()).toEqual(bivariateGrid('brbg').flat())
+      const cells = w.findAll('[data-testid="map-legend-biv"] .biv-cell').map((c) => c.element.style.background)
+      expect(cells).toHaveLength(9)
+      setPalette('greens')
+      await flushPromises()
+      expect(fills()).toEqual(bivariateGrid('greens').flat())
+    })
+
+    it('the 3×3 key goes into a downloaded picture, with both variables named', async () => {
+      fetchBoundaries.mockResolvedValue(NINE)
+      const w = mapOf2('choropleth')
+      await flushPromises()
+      const key = JSON.parse(w.find('[data-legend-grid]').attributes('data-legend-grid'))
+      expect(key).toEqual({ cells: bivariateGrid('auto'), y: 'rate', x: 'volume' })
+    })
+
+    it('value-by-alpha colours the first variable as the one-variable map does', async () => {
+      setPalette('ylorrd')
+      fetchBoundaries.mockResolvedValue(NINE)
+      const single = mapOf2('none')
+      await flushPromises()
+      const asSingle = fills()
+      const singleLegend = single.findAll('[data-testid="map-legend-single"] [data-legend-color]')
+        .map((n) => n.attributes('data-legend-color')).filter((c) => c !== NULL_COLOR)
+      const w = mapOf2('alpha')
+      await flushPromises()
+      expect(fills()).toEqual(asSingle)
+      expect(new Set(asSingle).size).toBe(3)
+      for (const c of asSingle) expect(PALETTE_CATALOG.ylorrd.stops).toContain(c)
+      const legend = w.findAll('[data-testid="map-legend-alpha"] [data-legend-label]')
+        .map((n) => [n.attributes('data-legend-label'), n.attributes('data-legend-color')])
+      expect(legend.slice(0, -1).map(([, color]) => color)).toEqual(singleLegend)
+      expect(legend.at(-1)).toEqual(['opacity = volume', undefined])
+    })
   })
 })

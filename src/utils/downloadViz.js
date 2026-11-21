@@ -116,12 +116,24 @@ function wrap(text, maxW, px, weight, font) {
   return lines
 }
 
-// Legend entries a chart marks with data-legend-label (+ data-legend-color).
+// Legend entries a chart marks with data-legend-label (+ data-legend-color;
+// an entry without one is a note, drawn as text alone).
 function legendOf(el) {
   return Array.from(el.querySelectorAll('[data-legend-label]')).map((n) => ({
     label: n.dataset.legendLabel,
-    color: n.dataset.legendColor || 'currentColor',
+    color: n.dataset.legendColor || null,
   }))
+}
+
+// A two-variable map's 3×3 key, from data-legend-grid: { cells, y, x },
+// cells[i1][i2] for var1 (y) class i1 and var2 (x) class i2, 0 = low.
+function gridOf(el) {
+  const node = el.querySelector('[data-legend-grid]')
+  if (!node) return null
+  try {
+    const grid = JSON.parse(node.dataset.legendGrid)
+    return grid.cells?.length === 3 ? grid : null
+  } catch { return null }
 }
 
 // The credit a map shows for its basemap (© OpenStreetMap) goes with the
@@ -141,7 +153,40 @@ function sourceLine(credit) {
  * legend, source line) and the spot for the chart itself, so the svg and
  * the canvas renderers draw the same figure.
  */
-function layout({ title, legend, body, look, credit }) {
+const CELL = 14
+const CELL_GAP = 2
+
+// The legend row(s) from `y`, wrapping at W; returns where they end. An entry
+// with a colour gets a dot, one without is a note in muted ink.
+function legendOps(ops, legend, { y, W, look }) {
+  let x = PAD
+  y += 12
+  for (const item of legend) {
+    const dot = item.color ? 14 : 0
+    const w = dot + textWidth(item.label, 12, 400, look.font)
+    if (x > PAD && x + w > W - PAD) { x = PAD; y += 18 }
+    if (dot) ops.push({ kind: 'dot', x: x + 5, y: y - 4, r: 5, color: item.color })
+    ops.push({ kind: 'text', x: x + dot, y, text: item.label, px: 12, weight: 400, color: dot ? look.ink : look.muted })
+    x += w + 16
+  }
+  return y + 10
+}
+
+// A 3×3 key from `y`: var1 up the side (high at the top), var2 along the
+// bottom. Returns where it ends.
+function gridOps(ops, grid, { y, look }) {
+  y += 14
+  ops.push({ kind: 'text', x: PAD, y, text: `${grid.y} ↑`, px: 11, weight: 600, color: look.muted })
+  const top = y + 6
+  const step = CELL + CELL_GAP
+  grid.cells.forEach((row, i1) => row.forEach((color, i2) => {
+    ops.push({ kind: 'rect', x: PAD + i2 * step, y: top + (2 - i1) * step, w: CELL, h: CELL, color })
+  }))
+  ops.push({ kind: 'text', x: PAD + 3 * step + 6, y: top + 3 * step - 5, text: `${grid.x} →`, px: 11, weight: 600, color: look.muted })
+  return top + 3 * step + 10
+}
+
+function layout({ title, legend, grid, body, look, credit }) {
   const W = Math.max(Math.round(body.w) + PAD * 2, 360)
   const inner = W - PAD * 2
   const ops = []
@@ -152,20 +197,8 @@ function layout({ title, legend, body, look, credit }) {
     y += 5
   }
   if (ops.length) y += 8
-  if (legend.length) {
-    let x = PAD
-    y += 12
-    for (const item of legend) {
-      const w = 14 + textWidth(item.label, 12, 400, look.font)
-      if (x > PAD && x + w > W - PAD) { x = PAD; y += 18 }
-      ops.push(
-        { kind: 'dot', x: x + 5, y: y - 4, r: 5, color: item.color },
-        { kind: 'text', x: x + 14, y, text: item.label, px: 12, weight: 400, color: look.ink },
-      )
-      x += w + 16
-    }
-    y += 10
-  }
+  if (legend.length) y = legendOps(ops, legend, { y, W, look })
+  if (grid) y = gridOps(ops, grid, { y, look })
   const at = { x: PAD + Math.max(0, (inner - body.w) / 2), y }
   y += body.h
   const source = sourceLine(credit)
@@ -201,9 +234,9 @@ function svgSize(svg) {
   return { w: Math.round(w), h: Math.round(h) }
 }
 
-function svgFigure(svg, { title, legend, look, credit }) {
+function svgFigure(svg, { title, legend, grid, look, credit }) {
   const body = svgSize(svg)
-  const fig = layout({ title, legend, body, look, credit })
+  const fig = layout({ title, legend, grid, body, look, credit })
   const chart = svg.cloneNode(true)
   inlineSvgStyles(svg, chart)
   chart.setAttribute('x', fig.at.x)
@@ -214,6 +247,8 @@ function svgFigure(svg, { title, legend, look, credit }) {
   for (const op of fig.ops) {
     if (op.kind === 'dot') {
       parts.push(`<circle cx="${op.x}" cy="${op.y}" r="${op.r}" fill="${escapeXml(op.color)}"/>`)
+    } else if (op.kind === 'rect') {
+      parts.push(`<rect x="${op.x}" y="${op.y}" width="${op.w}" height="${op.h}" fill="${escapeXml(op.color)}"/>`)
     } else {
       const anchor = op.anchor ? ` text-anchor="${op.anchor}"` : ''
       parts.push(`<text x="${op.x}" y="${op.y}" font-size="${op.px}" font-weight="${op.weight}" `
@@ -253,6 +288,8 @@ function drawOps(ctx, ops, font) {
       ctx.beginPath()
       ctx.arc(op.x, op.y, op.r, 0, Math.PI * 2)
       ctx.fill()
+    } else if (op.kind === 'rect') {
+      ctx.fillRect(op.x, op.y, op.w, op.h)
     } else {
       ctx.font = `${op.weight} ${op.px}px ${font}`
       ctx.textAlign = op.anchor === 'end' ? 'right' : 'left'
@@ -261,7 +298,7 @@ function drawOps(ctx, ops, font) {
   }
 }
 
-function downloadCanvases(canvases, name, { title, legend, look, credit }) {
+function downloadCanvases(canvases, name, { title, legend, grid, look, credit }) {
   // Composite every canvas layer (a single chart/map canvas, or sigma's
   // stacked WebGL + label layers) into the figure, then export PNG.
   let w = 0
@@ -270,7 +307,7 @@ function downloadCanvases(canvases, name, { title, legend, look, credit }) {
   if (!w || !h) return
   const shown = canvases[0].getBoundingClientRect()
   const body = { w: Math.round(shown.width) || w, h: Math.round(shown.height) || h }
-  const fig = layout({ title, legend, body, look, credit })
+  const fig = layout({ title, legend, grid, body, look, credit })
   const out = document.createElement('canvas')
   out.width = fig.W * PNG_SCALE
   out.height = fig.H * PNG_SCALE
@@ -364,7 +401,7 @@ export function exportFormats(el) {
 export function downloadElementAsImage(el, name, { format, title = '' } = {}) {
   if (!el || typeof el.querySelectorAll !== 'function') return
   const base = sanitize(name)
-  const frame = { title, legend: legendOf(el), look: lookOf(el), credit: creditOf(el) }
+  const frame = { title, legend: legendOf(el), grid: gridOf(el), look: lookOf(el), credit: creditOf(el) }
   const canvases = Array.from(el.querySelectorAll('canvas'))
   if (canvases.length) return downloadCanvases(canvases, base, frame)
   const svg = el.querySelector('svg')

@@ -54,7 +54,17 @@ const gradientCss = computed(() => {
   return `linear-gradient(to right, ${stops.value.map(fmt).join(', ')})`
 })
 
-function fmtTick(v) {
+// The classes the map is painted in (it steps; the bar above blends), as a
+// downloaded picture of the map lists them: utils/downloadViz.js reads the
+// data-legend-* entries below.
+const classes = computed(() => {
+  const s = stops.value
+  if (s.length === 1) return [{ color: s[0].color, from: s[0].value, to: s[0].value }]
+  return s.slice(0, -1).map((st, i) => ({ color: st.color, from: st.value, to: s[i + 1].value }))
+})
+const fmtRange = (c) => (c.from === c.to ? fmtTick(c.from) : `${fmtTick(c.from, false)}–${fmtTick(c.to)}`)
+
+function fmtTick(v, withUnit = true) {
   if (v == null || !Number.isFinite(v)) return ''
   const abs = Math.abs(v)
   // Compact human-readable: 1.2M, 350k, 12.4 — keeps the legend short
@@ -63,9 +73,9 @@ function fmtTick(v) {
   if (abs >= 1e9) formatted = `${(v / 1e9).toFixed(1)}B`
   else if (abs >= 1e6) formatted = `${(v / 1e6).toFixed(1)}M`
   else if (abs >= 1e3) formatted = `${(v / 1e3).toFixed(1)}k`
-  else if (abs >= 10)  formatted = v.toFixed(0)
+  else if (abs >= 10 || v === 0) formatted = v.toFixed(0)
   else                 formatted = v.toFixed(2)
-  return props.unit ? `${formatted} ${props.unit}` : formatted
+  return props.unit && withUnit ? `${formatted} ${props.unit}` : formatted
 }
 </script>
 
@@ -85,6 +95,10 @@ function fmtTick(v) {
         <span v-if="log" class="tick log-pill" :aria-label="$t('atlas_legend.logarithmic_scale')">{{ $t('atlas_legend.log') }}</span>
         <span class="tick hi">{{ fmtTick(bounds[1]) }}</span>
       </div>
+      <span hidden data-testid="atlas-legend-figure">
+        <i v-for="c in classes" :key="c.from" :data-legend-label="fmtRange(c)" :data-legend-color="c.color" />
+        <i v-if="showNull" :data-legend-label="$t('atlas_legend.no_data')" :data-legend-color="NULL_COLOR" />
+      </span>
       <span v-if="showNull" class="null-swatch" data-testid="atlas-legend-null">
         <span class="null-dot" :style="{ background: NULL_COLOR }" />
         {{ $t('atlas_legend.no_data') }}
