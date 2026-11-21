@@ -8,13 +8,15 @@
  * planned next step and reuses the same controls.
  *
  * Dim slices: most Eurostat datasets carry a multi-dim cube (e.g.
- * sex × age). We don't bake per-dataset defaults into the catalog;
- * instead we discover the dim combinations from the data and let the
- * user pick. The default is the combo with the most rows — usually the
- * "headline" slice (sex=T, age=TOTAL, etc.).
+ * sex × age). Each dimension gets its own control, built from the slices
+ * the sidecar lists, and the map opens on the dataset's `headline` where
+ * the catalog names one, else on totals and rates (widgets/atlas/slices.js).
+ * The richest slice used to be the default: for children's poverty that
+ * was everyone over 16 in thousands.
  */
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 // Always through the wrapper: it wires the web worker the region layers need.
 import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
 import {
@@ -33,6 +35,12 @@ import {
   findSliceStats,
   NULL_COLOR,
 } from '../widgets/atlas/colorScale.js'
+import {
+  closestSlice,
+  defaultSlice,
+  dimensionControls,
+  slicesFrom,
+} from '../widgets/atlas/slices.js'
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
 import { noteMilestone } from '../composables/useOnboarding.js'
 
@@ -40,11 +48,13 @@ const { palette: atlasPalette } = useAtlasPalette()
 
 const route = useRoute()
 const router = useRouter()
+const { t, te } = useI18n()
 
 // ── State ────────────────────────────────────────────────────────────
 const datasets = ref([])              // catalog rows from /stats/datasets
 const datasetsLoading = ref(true)
 const datasetsError = ref(null)
+const datasetQuery = ref('')          // the picker's search box
 
 const selected = ref('')              // dataset code
 const level = ref(2)                  // NUTS level
@@ -145,10 +155,37 @@ function _isLowCoverageDataset(d) {
   return m != null && m < MIN_AVAILABILITY
 }
 
+// A theme's name in the reader's language; a theme without a translation
+// yet reads as its id, capitalised.
+function themeName(theme) {
+  const key = `atlas.theme_${theme}`
+  return te(key) ? t(key) : String(theme || '').replace(/^./, (c) => c.toUpperCase())
+}
+
+function levelName(lvl) {
+  const key = `atlas.level_${lvl}`
+  return te(key) ? t(key) : `NUTS ${lvl}`
+}
+
+// Accents and case don't matter: "economia" finds "Economía".
+function _fold(text) {
+  return String(text || '').normalize('NFD').replaceAll(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
+// Every word of the search has to appear in the dataset's label, code,
+// theme or notes.
+function _matchesQuery(d) {
+  const words = _fold(datasetQuery.value).split(/\s+/).filter(Boolean)
+  if (words.length === 0) return true
+  const hay = _fold(`${d.label} ${d.code} ${themeName(d.theme)} ${d.theme} ${d.notes || ''}`)
+  return words.every((w) => hay.includes(w))
+}
+
 const groupedDatasets = computed(() => {
   const by = new Map()
   for (const d of datasets.value) {
     if (!d.enabled) continue
+    if (d.code !== selected.value && !_matchesQuery(d)) continue
     // Never hide the currently-selected dataset, even if the toggle
     // would normally exclude it — the user explicitly picked it (or
     // deep-linked to it), so removing it from the picker mid-render
@@ -162,12 +199,19 @@ const groupedDatasets = computed(() => {
     by.get(d.theme).push(d)
   }
   return [...by.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([theme, items]) => ({
       theme,
+      name: themeName(theme),
       items: items.sort((a, b) => a.label.localeCompare(b.label)),
     }))
+    .sort((a, b) => a.name.localeCompare(b.name))
 })
+
+// How many datasets the search leaves in the picker, of how many.
+const datasetCounts = computed(() => ({
+  shown: groupedDatasets.value.reduce((n, g) => n + g.items.length, 0),
+  total: datasets.value.filter((d) => d.enabled).length,
+}))
 
 // Number of datasets the toggle is currently hiding — surfaced in
 // the toggle's hint text so the user knows whether flipping it
@@ -212,35 +256,45 @@ const allowedLevels = computed(() => {
   return [...d.nuts_levels].sort()
 })
 
-// Every slice (dim combo) on offer, ranked by row count. Each option's
-// label resolves codes against the dataset's `dim_labels` so the picker
-// shows "Intentional homicide × Number" instead of "iccs=ICCS0101,
-// unit=NR".
-//
-// Read from the slice-stats sidecar, narrowed to the slices the
-// availability sidecar has at this level, so the map can ask for one
-// slice's rows instead of the whole dataset. Clusters without the
-// sidecars fall back to counting the rows of a full series, as before.
-const sliceOptions = computed(() => {
-  const labels = selectedDataset.value?.dim_labels || {}
+// Every slice (dim combo) on offer at this level, richest first, from the
+// slice-stats sidecar, narrowed to the slices the availability sidecar
+// has at this level, so the map can ask for one slice's rows instead of
+// the whole dataset. Clusters without the sidecars fall back to the
+// slices of a full series, counted.
+const slices = computed(() => {
   const stats = sliceStatsByDataset.value.get(`${selected.value}|${level.value}`) || []
-  let counted
-  if (stats.length > 0) {
-    counted = stats.map((st) => [JSON.stringify(st.dimensions || {}), st.observation_count || 0])
-  } else {
-    const counts = new Map()
-    for (const o of observations.value) {
-      const k = JSON.stringify(o.dimensions || {})
-      counts.set(k, (counts.get(k) || 0) + 1)
-    }
-    counted = [...counts.entries()].sort((a, b) => b[1] - a[1])
+  if (stats.length > 0) return slicesFrom(stats)
+  const counts = new Map()
+  for (const o of observations.value) {
+    const k = JSON.stringify(o.dimensions || {})
+    counts.set(k, (counts.get(k) || 0) + 1)
   }
-  return counted.map(([key, count]) => ({
-    key,
-    label: _formatSlice(key, labels),
-    count,
-  }))
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, count]) => ({ key, dims: _sliceDims(key) || {}, count }))
 })
+
+// One control per dimension: a select where the slices differ, plain text
+// where they all agree (so the reader still sees what the map holds).
+const dimControls = computed(() => dimensionControls(slices.value, selectedDataset.value?.dim_labels || {}))
+const currentDims = computed(() => _sliceDims(sliceKey.value) || {})
+
+// The reader changed one dimension: the slice with that value that keeps
+// the most of the other choices.
+function chooseDimension(dim, code) {
+  const next = closestSlice(slices.value, { ...currentDims.value, [dim]: code }, {
+    fixed: dim, headline: selectedDataset.value?.headline,
+  })
+  if (next) sliceKey.value = next
+}
+
+// The slice a dataset opens on, or the nearest to the reader's last
+// choices when only the level changed.
+function _openingSlice() {
+  const headline = selectedDataset.value?.headline || null
+  if (_keepDims) return closestSlice(slices.value, _keepDims, { headline })
+  return defaultSlice(slices.value, headline)
+}
 
 
 // Years whose (level, slice) coverage is below the threshold —
@@ -365,27 +419,6 @@ function _readUrl() {
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────
-function _formatSlice(jsonKey, dimLabels = {}) {
-  try {
-    const obj = JSON.parse(jsonKey)
-    const keys = Object.keys(obj)
-    if (keys.length === 0) return 'All data'
-    return keys
-      .map((k) => {
-        const code = obj[k]
-        // Eurostat ships category labels as code → label maps per dim.
-        // Fall back to the raw code when a label isn't available
-        // (catalog hasn't been re-synced since the migration, or the
-        // dim is something Eurostat doesn't label).
-        const label = dimLabels?.[k]?.[code] || code
-        return label
-      })
-      .join(' × ')
-  } catch {
-    return jsonKey
-  }
-}
-
 function _formatValue(v, dataset) {
   if (v == null) return '—'
   const n = Number(v)
@@ -566,10 +599,10 @@ async function _refreshSeries() {
     const lvl = level.value
     await _refreshSliceStats(code, lvl)
     if (token !== _seriesToken) return
-    const keys = sliceOptions.value.map((o) => o.key)
+    const keys = slices.value.map((o) => o.key)
     const perSlice = (sliceStatsByDataset.value.get(`${code}|${lvl}`) || []).length > 0
     if (perSlice && (!sliceKey.value || !keys.includes(sliceKey.value)) && keys.length > 0) {
-      sliceKey.value = keys[0]
+      sliceKey.value = _openingSlice()
     }
     const dims = perSlice ? _sliceDims(sliceKey.value) : null
     _inflightSlice = dims ? sliceKey.value : '*'
@@ -584,9 +617,10 @@ async function _refreshSeries() {
     if (token !== _seriesToken) return
     observations.value = resp.data || []
     _loadedSlice = _inflightSlice
-    if (!sliceKey.value && sliceOptions.value.length > 0) {
-      sliceKey.value = sliceOptions.value[0].key
+    if (!sliceKey.value && slices.value.length > 0) {
+      sliceKey.value = _openingSlice()
     }
+    _keepDims = null
     if ((year.value == null || !availableYears.value.includes(year.value))
         && availableYears.value.length > 0) {
       year.value = availableYears.value[availableYears.value.length - 1]
@@ -605,6 +639,11 @@ async function _refreshSeries() {
   }
 }
 
+// The reader's dimension choices, carried to the slices of another level
+// when only the level changed (null: open on the dataset's default).
+let _keepDims = null
+let _lastDataset = ''
+
 // Whether the loaded observations can draw the current slice.
 function _seriesHoldsSlice() {
   return _loadedSlice === '*' || _loadedSlice === sliceKey.value
@@ -621,7 +660,10 @@ watch([selected, level], () => {
     level.value = allowedLevels.value[0] ?? 2
     return
   }
-  // Reset slice + year so they're re-derived from the new dataset's data.
+  // Reset slice + year so they're re-derived from the new dataset's data;
+  // a level change keeps the reader's dimension choices where it can.
+  _keepDims = selected.value === _lastDataset && sliceKey.value ? _sliceDims(sliceKey.value) : null
+  _lastDataset = selected.value
   sliceKey.value = ''
   year.value = null
   _loadedSlice = null
@@ -714,6 +756,7 @@ onMounted(async () => {
   document.title = 'Atlas — Map European statistics on Dargle'
   noteMilestone('explored_map')
   _readUrl()
+  _lastDataset = selected.value
 
   try {
     datasets.value = await fetchDatasets()
@@ -780,14 +823,28 @@ onBeforeUnmount(() => {
 
     <div v-else class="atlas-body">
       <aside class="atlas-controls">
-        <label class="atlas-control">
-          <span class="atlas-label">{{ $t('atlas.dataset') }}</span>
-          <select v-model="selected" data-testid="atlas-dataset">
+        <div class="atlas-control">
+          <label class="atlas-label" for="atlas-dataset-search">{{ $t('atlas.dataset') }}</label>
+          <input
+            id="atlas-dataset-search"
+            v-model="datasetQuery"
+            type="search"
+            class="atlas-search"
+            :placeholder="$t('atlas.search_datasets')"
+            autocomplete="off"
+            data-testid="atlas-dataset-search"
+          />
+          <p v-if="datasetQuery" class="atlas-hint" data-testid="atlas-dataset-count" aria-live="polite">
+            {{ datasetCounts.shown > 0
+              ? $t('atlas.datasets_shown', { shown: datasetCounts.shown, total: datasetCounts.total })
+              : $t('atlas.no_dataset_matches') }}
+          </p>
+          <select v-model="selected" :aria-label="$t('atlas.dataset')" data-testid="atlas-dataset">
             <option value="">{{ $t('atlas.pick_a_dataset') }}</option>
             <optgroup
               v-for="grp in groupedDatasets"
               :key="grp.theme"
-              :label="grp.theme"
+              :label="grp.name"
             >
               <option
                 v-for="d in grp.items"
@@ -798,35 +855,37 @@ onBeforeUnmount(() => {
               </option>
             </optgroup>
           </select>
-        </label>
+        </div>
 
         <label v-if="selectedDataset" class="atlas-control">
           <span class="atlas-label">{{ $t('app.nuts_level') }}</span>
           <select v-model.number="level" data-testid="atlas-level">
             <option v-for="l in allowedLevels" :key="l" :value="l">
-              NUTS {{ l }}
+              {{ levelName(l) }}
             </option>
           </select>
         </label>
 
-        <label
-          v-if="selectedDataset && sliceOptions.length > 1"
-          class="atlas-control"
+        <fieldset
+          v-if="selectedDataset && (dimControls.varying.length || dimControls.fixed.length)"
+          class="atlas-control atlas-dims"
+          data-testid="atlas-dims"
         >
-          <span class="atlas-label">{{ $t('atlas.data_slice') }}</span>
-          <select v-model="sliceKey" data-testid="atlas-slice">
-            <option
-              v-for="s in sliceOptions"
-              :key="s.key"
-              :value="s.key"
+          <legend class="atlas-label">{{ $t('atlas.data_slice') }}</legend>
+          <label v-for="d in dimControls.varying" :key="d.id" class="atlas-dim">
+            <span class="atlas-dim-name">{{ d.name }}</span>
+            <select
+              :value="currentDims[d.id]"
+              :data-testid="`atlas-dim-${d.id}`"
+              @change="chooseDimension(d.id, $event.target.value)"
             >
-              {{ s.label }}
-            </option>
-          </select>
-          <p class="atlas-hint">
-            {{ $t('atlas.the_dataset_has') }} {{ sliceOptions.length }} {{ $t('atlas.dimension_combinations_largest_slice_is_shown_by_default') }}
+              <option v-for="o in d.options" :key="o.code" :value="o.code">{{ o.label }}</option>
+            </select>
+          </label>
+          <p v-if="dimControls.fixed.length" class="atlas-hint" data-testid="atlas-dims-fixed">
+            <span v-for="(d, i) in dimControls.fixed" :key="d.id">{{ i ? ' · ' : '' }}{{ d.name }}: {{ d.value }}</span>
           </p>
-        </label>
+        </fieldset>
 
         <fieldset
           v-if="selectedDataset && colorScaleProps.bounds"
@@ -901,11 +960,13 @@ onBeforeUnmount(() => {
           <p class="atlas-meta-label">{{ $t('atlas.dataset_metadata') }}</p>
           <ul>
             <li><strong>{{ $t('atlas.code') }}</strong> {{ selectedDataset.code }}</li>
-            <li><strong>{{ $t('app.theme') }}</strong> {{ selectedDataset.theme }}</li>
+            <li><strong>{{ $t('app.theme') }}</strong> {{ themeName(selectedDataset.theme) }}</li>
             <li><strong>{{ $t('atlas.time_unit') }}</strong> {{ selectedDataset.time_unit }}</li>
             <li>
               <strong>{{ $t('atlas.updated') }}</strong>
-              {{ selectedDataset.last_upstream_modified || '—' }}
+              {{ selectedDataset.last_upstream_modified
+                ? new Date(selectedDataset.last_upstream_modified).toLocaleDateString()
+                : '—' }}
             </li>
             <li v-if="selectedDataset.notes">
               <strong>{{ $t('atlas.notes') }}</strong> {{ selectedDataset.notes }}
@@ -1093,6 +1154,7 @@ onBeforeUnmount(() => {
 }
 
 .atlas-control select,
+.atlas-control .atlas-search,
 .atlas-control input[type='range'] {
   width: 100%;
   padding: 0.4rem 0.5rem;
@@ -1232,7 +1294,8 @@ onBeforeUnmount(() => {
    the dataset metadata block. Visually a fieldset for the screen-
    reader contract; styled flat to match the surrounding controls. */
 .atlas-scale-controls,
-.atlas-coverage-controls {
+.atlas-coverage-controls,
+.atlas-dims {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.5rem 0.7rem 0.6rem;
@@ -1242,8 +1305,24 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 .atlas-scale-controls .atlas-label,
-.atlas-coverage-controls .atlas-label {
+.atlas-coverage-controls .atlas-label,
+.atlas-dims .atlas-label {
   margin-bottom: 0.2rem;
+}
+.atlas-dims {
+  gap: 0.5rem;
+}
+.atlas-dim {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.atlas-dim-name {
+  font-size: 0.75rem;
+  color: var(--text);
+}
+.atlas-control .atlas-search {
+  box-sizing: border-box;
 }
 .atlas-toggle {
   display: flex;

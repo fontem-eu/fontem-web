@@ -175,10 +175,36 @@ describe('AtlasView — dataset picker', () => {
     expect(sel.exists()).toBe(true)
     const groups = sel.findAll('optgroup')
     const labels = groups.map((g) => g.attributes('label'))
-    expect(labels).toContain('economy')
-    expect(labels).toContain('population')
+    // Themes by name, not by id, in alphabetical order of the name.
+    expect(labels).toEqual(['Economy', 'Population'])
     // Disabled dataset is excluded
     expect(sel.text()).not.toContain('Disabled')
+    w.unmount()
+  })
+
+  it('narrows the list to the datasets the search finds', async () => {
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset-search"]').setValue('popul')
+    const sel = w.find('[data-testid="atlas-dataset"]')
+    const values = sel.findAll('option').map((o) => o.element.value).filter(Boolean)
+    expect(values).toEqual(['demo_r_pjangrp3'])
+    expect(w.find('[data-testid="atlas-dataset-count"]').text()).toBe('1 of 2 datasets')
+    // Every word must match, accents and case aside; codes count too.
+    await w.find('[data-testid="atlas-dataset-search"]').setValue('NAMA gdp')
+    expect(sel.findAll('option').map((o) => o.element.value).filter(Boolean)).toEqual(['nama_10r_2gdp'])
+    await w.find('[data-testid="atlas-dataset-search"]').setValue('nothing like this')
+    expect(w.find('[data-testid="atlas-dataset-count"]').text()).toBe('No dataset matches.')
+    w.unmount()
+  })
+
+  it('keeps the dataset on the map in the list whatever the search', async () => {
+    const w = await mountAtlas('/atlas?dataset=nama_10r_2gdp&level=2')
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset-search"]').setValue('popul')
+    const values = w.find('[data-testid="atlas-dataset"]').findAll('option')
+      .map((o) => o.element.value).filter(Boolean)
+    expect(values).toEqual(expect.arrayContaining(['nama_10r_2gdp', 'demo_r_pjangrp3']))
     w.unmount()
   })
 
@@ -224,6 +250,8 @@ describe('AtlasView — series fetching', () => {
     const sel = w.find('[data-testid="atlas-level"]')
     const values = sel.findAll('option').map((o) => o.element.value)
     expect(values).toEqual(['2', '3'])
+    // Named for what they are, with the NUTS level beside.
+    expect(sel.findAll('option').map((o) => o.text())).toEqual(['Regions (NUTS 2)', 'Small regions (NUTS 3)'])
     w.unmount()
   })
 })
@@ -245,25 +273,27 @@ describe('AtlasView — year slider', () => {
 })
 
 describe('AtlasView — slice picker', () => {
-  it('hides the slice picker when there is only one dim combo', async () => {
+  it('shows a dimension with one value as text, without a select', async () => {
     const w = await mountAtlas()
     await flushPromises()
     await w.find('[data-testid="atlas-dataset"]').setValue('nama_10r_2gdp')
     await flushPromises()
-    expect(w.find('[data-testid="atlas-slice"]').exists()).toBe(false)
+    expect(w.find('[data-testid="atlas-dims"] select').exists()).toBe(false)
+    expect(w.find('[data-testid="atlas-dims-fixed"]').text()).toBe('Unit of measure: MIO_EUR')
     w.unmount()
   })
 
-  it('shows the slice picker when multiple dim combos exist', async () => {
+  it('gives each dimension that varies its own select, totals first', async () => {
     globalThis.fetch = makeFetch({ series: SERIES_POP })
     const w = await mountAtlas()
     await flushPromises()
     await w.find('[data-testid="atlas-dataset"]').setValue('demo_r_pjangrp3')
     await flushPromises()
-    const slicePicker = w.find('[data-testid="atlas-slice"]')
-    expect(slicePicker.exists()).toBe(true)
-    const opts = slicePicker.findAll('option')
-    expect(opts.length).toBe(3) // sex=T, sex=M, sex=F
+    const sex = w.find('[data-testid="atlas-dim-sex"]')
+    expect(sex.findAll('option').map((o) => o.element.value)).toEqual(['T', 'F', 'M'])
+    // The map opens on the total, not on whichever slice is listed first.
+    expect(sex.element.value).toBe('T')
+    expect(w.find('[data-testid="atlas-dim-age"]').exists()).toBe(false)
     w.unmount()
   })
 })
@@ -302,7 +332,7 @@ describe('AtlasView — one slice at a time', () => {
     expect(url.searchParams.get('nuts_level')).toBe('0')
     expect(JSON.parse(url.searchParams.get('dimensions'))).toEqual({ iccs: 'ICCS0401', unit: 'NR' })
     // The picker lists every slice from the sidecar, not only the loaded one.
-    expect(w.find('[data-testid="atlas-slice"]').findAll('option')).toHaveLength(3)
+    expect(w.find('[data-testid="atlas-dim-iccs"]').findAll('option')).toHaveLength(3)
     w.unmount()
   })
 
@@ -331,8 +361,7 @@ describe('AtlasView — one slice at a time', () => {
     await flushPromises()
     await w.find('[data-testid="atlas-dataset"]').setValue('crim_off_cat')
     await flushPromises()
-    const homicide = JSON.stringify({ iccs: 'ICCS0101', unit: 'NR' })
-    await w.find('[data-testid="atlas-slice"]').setValue(homicide)
+    await w.find('[data-testid="atlas-dim-iccs"]').setValue('ICCS0101')
     await flushPromises()
     const calls = seriesCalls()
     expect(calls).toHaveLength(2)
@@ -518,3 +547,48 @@ describe('AtlasView — mount order (regression for stuck-loading bug)', () => {
     w.unmount()
   })
 })
+
+describe('AtlasView — the slice a dataset opens on', () => {
+  // ilc_peps01n as served: the richest slice is 16+ males in thousands.
+  const POVERTY = {
+    code: 'ilc_peps01n', label: 'Children at risk of poverty or social exclusion', theme: 'children',
+    nuts_levels: [0], time_unit: 'year', enabled: true,
+    headline: { age: 'Y_LT18', sex: 'T', unit: 'PC' },
+    dim_labels: { _dims: { age: 'Age class' }, age: { Y_LT18: 'Less than 18 years', Y_GE16: '16 years or over' } },
+  }
+  const SLICES = [
+    { dimensions: { age: 'Y_GE16', sex: 'M', unit: 'THS_PER' }, observation_count: 500 },
+    { dimensions: { age: 'Y_LT18', sex: 'T', unit: 'PC' }, observation_count: 460 },
+    { dimensions: { age: 'Y_LT18', sex: 'T', unit: 'THS_PER' }, observation_count: 440 },
+  ]
+  const lastSeriesDims = () => {
+    const calls = globalThis.fetch.mock.calls.map(([u]) => String(u)).filter((u) => u.includes('/atlas/series'))
+    return JSON.parse(new URL(calls.at(-1), 'http://x').searchParams.get('dimensions'))
+  }
+
+  it('is the headline the catalog names, not the richest slice', async () => {
+    globalThis.fetch = makeFetch({ datasets: [POVERTY], series: { data: [] }, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('ilc_peps01n')
+    await flushPromises()
+    expect(lastSeriesDims()).toEqual({ age: 'Y_LT18', sex: 'T', unit: 'PC' })
+    // Dimension and code names from the catalog.
+    expect(w.find('[data-testid="atlas-dims"]').text()).toContain('Age class')
+    expect(w.find('[data-testid="atlas-dim-age"]').text()).toContain('Less than 18 years')
+    w.unmount()
+  })
+
+  it('keeps the other choices when the reader changes one dimension', async () => {
+    globalThis.fetch = makeFetch({ datasets: [POVERTY], series: { data: [] }, sliceStats: SLICES })
+    const w = await mountAtlas()
+    await flushPromises()
+    await w.find('[data-testid="atlas-dataset"]').setValue('ilc_peps01n')
+    await flushPromises()
+    await w.find('[data-testid="atlas-dim-unit"]').setValue('THS_PER')
+    await flushPromises()
+    expect(lastSeriesDims()).toEqual({ age: 'Y_LT18', sex: 'T', unit: 'THS_PER' })
+    w.unmount()
+  })
+})
+
