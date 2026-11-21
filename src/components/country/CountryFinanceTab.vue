@@ -18,6 +18,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
+import ShareableChart from '../charts/ShareableChart.vue'
 import { getCountryPublicFinance } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
 import { categorical } from '../../utils/vizPalette.js'
@@ -26,6 +27,9 @@ const props = defineProps({
   country: { type: Object, required: true },
   name: { type: String, required: true },
 })
+
+// A chart's title as a downloaded figure: whose figures, then the heading.
+const titled = (heading) => `${props.name} — ${heading}`
 
 const { t, locale } = useI18n()
 
@@ -220,11 +224,13 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
         </div>
         <template v-if="budgetSeries.length">
           <h3>{{ $t('finance.budget_history', { year: budgetFirstYear }) }}</h3>
-          <MultiLineChart
-            :series="budgetSeries" x-is-numeric
-            :format-value="(v) => pct(v)" :format-x="String" :format-y="(v) => pct(v, 0)"
-            :x-label="$t('country.year')" :y-label="$t('finance.share_of_gdp')"
-          />
+          <ShareableChart :name="titled($t('finance.budget_history', { year: budgetFirstYear }))">
+            <MultiLineChart
+              :series="budgetSeries" x-is-numeric
+              :format-value="(v) => pct(v)" :format-x="String" :format-y="(v) => pct(v, 0)"
+              :x-label="$t('country.year')" :y-label="$t('finance.share_of_gdp')"
+            />
+          </ShareableChart>
         </template>
       </template>
 
@@ -280,11 +286,13 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
         </div>
         <template v-if="taxSeries.length">
           <h3>{{ $t('finance.wealth_history', { year: taxFirstYear }) }}</h3>
-          <MultiLineChart
-            :series="taxSeries" x-is-numeric
-            :format-value="(v) => smallPct(v)" :format-x="String" :format-y="(v) => smallPct(v)"
-            :x-label="$t('country.year')" :y-label="$t('finance.share_of_gdp')"
-          />
+          <ShareableChart :name="titled($t('finance.wealth_history', { year: taxFirstYear }))">
+            <MultiLineChart
+              :series="taxSeries" x-is-numeric
+              :format-value="(v) => smallPct(v)" :format-x="String" :format-y="(v) => smallPct(v)"
+              :x-label="$t('country.year')" :y-label="$t('finance.share_of_gdp')"
+            />
+          </ShareableChart>
         </template>
         <p class="cf-source">{{ $t('finance.source_oecd') }}</p>
       </template>
@@ -323,11 +331,13 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
           </div>
           <template v-if="rateSeries.length">
             <h3>{{ $t('finance.rates_history', { year: rateFirstYear }) }}</h3>
-            <MultiLineChart
-              :series="rateSeries" x-is-numeric
-              :format-value="(v) => pct(v, 0)" :format-x="String" :format-y="(v) => pct(v, 0)"
-              :x-label="$t('country.year')" :y-label="$t('finance.rate_axis')"
-            />
+            <ShareableChart :name="titled($t('finance.rates_history', { year: rateFirstYear }))">
+              <MultiLineChart
+                :series="rateSeries" x-is-numeric
+                :format-value="(v) => pct(v, 0)" :format-x="String" :format-y="(v) => pct(v, 0)"
+                :x-label="$t('country.year')" :y-label="$t('finance.rate_axis')"
+              />
+            </ShareableChart>
           </template>
         </template>
         <p class="cf-source">{{ $t('finance.source_taxobs') }}</p>

@@ -18,6 +18,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../components/charts/MultiLineChart.vue'
+import ShareableChart from '../components/charts/ShareableChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
 import CountryFinanceTab from '../components/country/CountryFinanceTab.vue'
@@ -265,13 +266,17 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
             <h2>{{ $t(granularity === 'year' ? 'country.yearly_trade' : 'country.monthly_trade') }}</h2>
             <GranularityToggle :value="granularity" @change="setGranularity" />
           </div>
-          <MultiLineChart
+          <ShareableChart
             v-if="overviewSeries.length"
-            :series="overviewSeries"
-            :events="events"
-            :format-value="(v) => fmtMoney(v)"
-            :y-label="$t('country.metric_value')"
-          />
+            :name="`${name} — ${$t(granularity === 'year' ? 'country.yearly_trade' : 'country.monthly_trade')}`"
+          >
+            <MultiLineChart
+              :series="overviewSeries"
+              :events="events"
+              :format-value="(v) => fmtMoney(v)"
+              :y-label="$t('country.metric_value')"
+            />
+          </ShareableChart>
           <p v-if="latestLabel" class="cv-fine">
             {{ $t('country.provisional_note', { period: latestLabel }) }}
           </p>

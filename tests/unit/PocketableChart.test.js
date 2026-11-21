@@ -35,9 +35,13 @@ describe('PocketableChart — recipe-only pocket', () => {
     expect(w.find('[data-testid="pocket-menu-btn"]').exists()).toBe(false)
   })
 
-  it('hides the menu when there is no chart-key (cannot pocket inline data)', () => {
-    const w = mount(PocketableChart, { props: { chart: 'stat', chartProps: { value: 1 } } })
-    expect(w.find('[data-testid="pocket-menu-btn"]').exists()).toBe(false)
+  it('without a chart-key offers the downloads only (cannot pocket inline data)', async () => {
+    const w = mount(PocketableChart, { props: { chart: 'stat', chartProps: { value: 1 } }, attachTo: document.body })
+    await w.find('[data-testid="pocket-menu-btn"]').trigger('click')
+    expect(w.find('[data-testid="pocket-download-btn"]').exists()).toBe(true)
+    expect(w.find('[data-testid="pocket-save-btn"]').exists()).toBe(false)
+    expect(w.find('[data-testid="pocket-add-investigation-btn"]').exists()).toBe(false)
+    w.unmount()
   })
 
   it('pockets a dq_chart RECIPE (params), never inline data', async () => {

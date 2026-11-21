@@ -2,6 +2,10 @@
 /**
  * Vue NodeView for the WidgetNode TipTap extension.
  * Renders the existing WidgetRenderer component inline in the editor.
+ *
+ * A published story draws through a read-only editor: its readers get the
+ * widget alone, without the author's header (the widget type and the
+ * remove button).
  */
 import { computed } from 'vue'
 import { NodeViewWrapper } from '@tiptap/vue-3'
@@ -11,7 +15,10 @@ const props = defineProps({
   node: { type: Object, required: true },
   selected: { type: Boolean, default: false },
   deleteNode: { type: Function, required: true },
+  editor: { type: Object, default: null },
 })
+
+const editing = computed(() => props.editor?.isEditable !== false)
 
 const config = computed(() => {
   const a = props.node.attrs
@@ -31,6 +38,8 @@ const config = computed(() => {
   if (a.props)      out.props = a.props
   if (a.data_params) out.data_params = a.data_params
   if (a.ui_params)   out.ui_params = a.ui_params
+  // The chart's name: heads a downloaded figure, names a pocketed one.
+  if (a.title)       out.title = a.title
   return out
 })
 </script>
@@ -41,7 +50,7 @@ const config = computed(() => {
     :class="{ 'widget-node-view--selected': selected }"
     data-testid="widget-node"
   >
-    <div class="widget-node-header">
+    <div v-if="editing" class="widget-node-header">
       <span class="widget-node-badge">{{ config.widget_type?.replace(/_/g, ' ') }}</span>
       <button class="widget-node-delete" :title="$t('widget_node.remove_widget')" @click="deleteNode">×</button>
     </div>

@@ -18,6 +18,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
+import ShareableChart from '../charts/ShareableChart.vue'
 import StackedShareBars from '../charts/StackedShareBars.vue'
 import { getCountryWealth } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
@@ -29,6 +30,8 @@ const props = defineProps({
 })
 
 const { t, locale } = useI18n()
+// A chart's title as a downloaded figure: whose figures, then the heading.
+const titled = (heading) => `${props.name} — ${heading}`
 
 const wealth = ref(null)
 const state = ref('loading')
@@ -187,10 +190,12 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
 
         <template v-if="split">
           <h3>{{ $t('wealth.split_heading') }}</h3>
-          <StackedShareBars
-            :rows="split.rows" :parts="split.parts" :table-label="$t('wealth.show_table')"
-            data-testid="wealth-split"
-          />
+          <ShareableChart :name="titled($t('wealth.split_heading'))">
+            <StackedShareBars
+              :rows="split.rows" :parts="split.parts" :table-label="$t('wealth.show_table')"
+              data-testid="wealth-split"
+            />
+          </ShareableChart>
           <p v-if="negativeNote" class="cw-fine" data-testid="wealth-negative">{{ negativeNote }}</p>
         </template>
 
@@ -219,11 +224,13 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
         </div>
 
         <h3>{{ $t('wealth.history_heading', { year: firstYear }) }}</h3>
-        <MultiLineChart
-          v-if="widSeries.length" :series="widSeries" x-is-numeric
-          :format-value="(v) => pct(v)" :format-x="String" :format-y="(v) => pct(v, 0)"
-          :x-label="$t('country.year')" :y-label="$t('wealth.col_share')"
-        />
+        <ShareableChart v-if="widSeries.length" :name="titled($t('wealth.history_heading', { year: firstYear }))">
+          <MultiLineChart
+            :series="widSeries" x-is-numeric
+            :format-value="(v) => pct(v)" :format-x="String" :format-y="(v) => pct(v, 0)"
+            :x-label="$t('country.year')" :y-label="$t('wealth.col_share')"
+          />
+        </ShareableChart>
         <p class="cw-source">{{ $t('wealth.source_wid') }}</p>
       </template>
 
@@ -240,16 +247,20 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
         <template v-if="composition.length">
           <h3>{{ $t('wealth.composition_heading', { period: ecb.composition_period }) }}</h3>
           <p class="cw-fine">{{ $t('wealth.composition_lead') }}</p>
-          <StackedShareBars
-            :rows="composition" :parts="assetParts" :format-value="euros"
-            :table-label="$t('wealth.show_table')" data-testid="wealth-composition"
-          />
+          <ShareableChart :name="titled($t('wealth.composition_heading', { period: ecb.composition_period }))">
+            <StackedShareBars
+              :rows="composition" :parts="assetParts" :format-value="euros"
+              :table-label="$t('wealth.show_table')" data-testid="wealth-composition"
+            />
+          </ShareableChart>
         </template>
         <h3>{{ $t('wealth.households_history') }}</h3>
-        <MultiLineChart
-          v-if="ecbSeries.length" :series="ecbSeries"
-          :format-value="(v) => pct(v)" :format-y="(v) => pct(v, 0)" :y-label="$t('wealth.col_share')"
-        />
+        <ShareableChart v-if="ecbSeries.length" :name="titled($t('wealth.households_history'))">
+          <MultiLineChart
+            :series="ecbSeries"
+            :format-value="(v) => pct(v)" :format-y="(v) => pct(v, 0)" :y-label="$t('wealth.col_share')"
+          />
+        </ShareableChart>
         <p class="cw-source">{{ $t('wealth.source_ecb') }}</p>
       </template>
       <p v-else class="cw-note" data-testid="wealth-no-ecb">{{ $t('wealth.not_covered', { country: name }) }}</p>

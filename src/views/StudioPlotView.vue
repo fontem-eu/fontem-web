@@ -12,6 +12,7 @@ import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ChartSpec from '../components/charts/ChartSpec.vue'
 import StudioMap from '../components/StudioMap.vue'
+import ShareableChart from '../components/charts/ShareableChart.vue'
 import { useStudio } from '../composables/useStudio.js'
 import { registerStudioContext } from '../composables/useAssistantContext.js'
 import { runSource } from '../composables/studioEngines.js'
@@ -253,6 +254,11 @@ const currentSpec = () => ({
   ...(eventSpec() ? { events: eventSpec() } : {}),
 })
 
+// The chart as a widget recipe, for its ⋮ menu: the same object the Pocket
+// button above saves, under the plot's name (a new one has none yet).
+const pocketRecipe = computed(() => specToPipelineConfig(currentSpec()))
+const chartName = computed(() => plotName.value.trim() || `Studio · ${plot.y || 'plot'}`)
+
 function snapshot() {
   try { return JSON.stringify({ name: plotName.value, spec: currentSpec() }) } catch { return '' }
 }
@@ -454,8 +460,10 @@ function pocket() {
           <label>Y <select v-model="plot.y" data-testid="plot-y"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
         </template>
       </div>
-      <StudioMap v-if="plot.chart === 'atlas_map'" :rows="combine.result.rows" :columns="combine.result.columns" :geo-col="plot.x" :value-col="plot.y" :value2-col="plot.y2" :bivariate="plot.bivariate" :level="plot.level" />
-      <div v-else-if="chartProps" class="pchart"><ChartSpec :chart="plot.chart" :chart-props="chartProps" /></div>
+      <ShareableChart v-if="plot.chart === 'atlas_map' || chartProps" :name="chartName" widget-type="pipeline" :config="pocketRecipe">
+        <StudioMap v-if="plot.chart === 'atlas_map'" :rows="combine.result.rows" :columns="combine.result.columns" :geo-col="plot.x" :value-col="plot.y" :value2-col="plot.y2" :bivariate="plot.bivariate" :level="plot.level" />
+        <div v-else class="pchart"><ChartSpec :chart="plot.chart" :chart-props="chartProps" /></div>
+      </ShareableChart>
     </section>
   </div>
   <p v-else class="ploading" data-testid="plot-loading">{{ $t('studio_plot.loading') }}</p>

@@ -17,6 +17,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
+import ShareableChart from '../charts/ShareableChart.vue'
 import Sparkline from '../charts/Sparkline.vue'
 import GranularityToggle from './GranularityToggle.vue'
 import { getCountryEvents, getCountryTrade, getCountryTradeSeries } from '../../api/countries.js'
@@ -237,6 +238,14 @@ const latestLabel = computed(() => monthLabel(props.country.latest_period, local
 
 const flowTitle = computed(() => t(mirror.value
   ? `country.mirror_${props.flow}s` : `country.${props.flow}s`))
+// The chart's title as a downloaded figure: whose trade, which flow, at
+// which step, and the product and partner it is narrowed to.
+const chartTitle = computed(() => [
+  countryName(props.country.code, props.country.iso2, props.country.label, locale.value),
+  `${flowTitle.value} · ${t(granularity.value === 'year' ? 'country.per_year' : 'country.per_month')}`,
+  product.value && productName(product.value),
+  partner.value && partnerName(partner.value),
+].filter(Boolean).join(' — '))
 const counterpartLabel = computed(() => t(mirror.value ? 'country.member_state' : 'country.partner'))
 </script>
 
@@ -314,14 +323,15 @@ const counterpartLabel = computed(() => t(mirror.value ? 'country.member_state' 
         </fieldset>
       </div>
     </div>
-    <MultiLineChart
-      v-if="chartSeries.length"
-      :series="chartSeries"
-      :events="events"
-      :format-value="chartFormat"
-      :y-label="$t(`country.metric_${metric}`)"
-      data-testid="trade-chart"
-    />
+    <ShareableChart v-if="chartSeries.length" :name="chartTitle">
+      <MultiLineChart
+        :series="chartSeries"
+        :events="events"
+        :format-value="chartFormat"
+        :y-label="$t(`country.metric_${metric}`)"
+        data-testid="trade-chart"
+      />
+    </ShareableChart>
     <p v-if="latestLabel" class="ct-fine" data-testid="trade-provisional">
       {{ $t('country.provisional_note', { period: latestLabel }) }}
     </p>

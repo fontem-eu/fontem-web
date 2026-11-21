@@ -25,7 +25,13 @@ vi.mock('../../src/api/countries.js', () => ({
   getCountryPublicFinance: vi.fn(),
 }))
 
+vi.mock('../../src/utils/downloadViz.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  downloadElementAsImage: vi.fn(),
+}))
+
 import * as api from '../../src/api/countries.js'
+import { downloadElementAsImage } from '../../src/utils/downloadViz.js'
 import CountryView from '../../src/views/CountryView.vue'
 
 const member = (code, iso2, label) => ({
@@ -161,6 +167,20 @@ describe('Taxes & budget tab', () => {
     expect(w.text()).not.toContain('Data through')
     const chart = w.findAllComponents({ name: 'MultiLineChart' })[0]
     expect(chart.props('series').map((s) => s.name)).toEqual(['Spending', 'Revenue'])
+  })
+
+  // The owner, 2026-11-20: any chart should be easy to share.
+  it('offers each chart as a picture titled with the country and its heading', async () => {
+    const w = await mountAt('/country/FRA/finance')
+    const charts = w.findAll('[data-testid="shareable-chart"]')
+    expect(charts.length).toBe(w.findAllComponents({ name: 'MultiLineChart' }).length)
+    await charts[0].find('[data-testid="pocket-menu-btn"]').trigger('click')
+    // Drawn from the page's own data: downloads, but nothing to save.
+    expect(charts[0].find('[data-testid="pocket-download-btn"]').exists()).toBe(true)
+    expect(charts[0].find('[data-testid="pocket-save-btn"]').exists()).toBe(false)
+    await charts[0].find('[data-testid="pocket-download-btn"]').trigger('click')
+    const title = 'France — Spending and revenue since 1995'
+    expect(downloadElementAsImage).toHaveBeenCalledWith(expect.anything(), title, { format: 'png', title })
   })
 
   it('leaves out a budget figure the source has not published', async () => {

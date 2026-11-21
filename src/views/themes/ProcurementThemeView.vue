@@ -10,6 +10,7 @@ import { ref, computed, onMounted } from 'vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import StatCard from '../../components/charts/StatCard.vue'
 import HorizontalBarChart from '../../components/charts/HorizontalBarChart.vue'
+import ShareableChart from '../../components/charts/ShareableChart.vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 
 onMounted(() => { document.title = 'Public Procurement — Dargle' })
@@ -87,14 +88,18 @@ const flagBars = computed(() => {
       <section class="theme-section">
         <h2>{{ $t('procurement_theme.spend_by_country_confidence_gated') }}</h2>
         <p class="theme-hint">{{ $t('procurement_theme.low_confidence_values_excluded') }}</p>
-        <HorizontalBarChart :data="countryBars" :max-bars="20" :format-value="fmtEur" color="#16a34a" />
+        <ShareableChart :name="$t('procurement_theme.spend_by_country_confidence_gated')">
+          <HorizontalBarChart :data="countryBars" :max-bars="20" :format-value="fmtEur" color="#16a34a" />
+        </ShareableChart>
       </section>
 
       <section v-if="flagBars.length" class="theme-section">
         <h2>{{ $t('procurement_theme.data_quality_values_held_back') }}</h2>
         <p class="theme-hint">{{ fmt(valueQuality?.flagged_low_confidence) }} {{ $t('procurement_theme.contracts_2') }}
           ({{ valueQuality?.low_confidence_pct }}%) {{ $t('procurement_theme.are_flagged_and_excluded_from_figures') }}</p>
-        <HorizontalBarChart :data="flagBars" :max-bars="10" color="#dc2626" />
+        <ShareableChart :name="$t('procurement_theme.data_quality_values_held_back')">
+          <HorizontalBarChart :data="flagBars" :max-bars="10" color="#dc2626" />
+        </ShareableChart>
       </section>
 
       <!-- Cross-source panel placeholder: rolling contract winners up to

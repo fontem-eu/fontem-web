@@ -8,6 +8,10 @@
  *    charts, maps and the graph so the actions are consistent everywhere.
  *  - Without one: the original single "Save to pocket" button (unchanged),
  *    so callers that only save keep their existing look/behaviour.
+ *
+ * A chart no widget can draw again (one made from a page's own data) has
+ * no `widgetType`: its menu offers the downloads alone. ShareableChart
+ * wraps a chart in this menu.
  */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { usePocket } from '../composables/usePocket.js'
@@ -16,8 +20,9 @@ import { listAllInvestigations, createVisualization } from '../api/community.js'
 import { canContribute } from '../utils/investigationRole.js'
 
 const props = defineProps({
-  widgetType: { type: String, required: true },
-  config: { type: Object, required: true },
+  // The widget that draws this again from `config`; '' = nothing to save.
+  widgetType: { type: String, default: '' },
+  config: { type: Object, default: () => ({}) },
   defaultName: { type: String, default: '' },
   // Element / ref-getter / selector to export. Presence enables the
   // "Download as image" action and switches to the ⋮ menu layout.
@@ -26,6 +31,7 @@ const props = defineProps({
 
 const { save } = usePocket()
 const menuMode = computed(() => props.captureTarget != null)
+const savable = computed(() => Boolean(props.widgetType))
 
 const menuOpen = ref(false)
 // What the target can be downloaded as, read when the menu opens: a chart
@@ -125,6 +131,7 @@ async function saveToInvestigation(investigationId) {
       >⋮</button>
       <div v-if="menuOpen" class="pocket-menu" data-testid="pocket-menu" role="menu">
         <button
+          v-if="savable"
           type="button"
           class="pocket-menu-item"
           data-testid="pocket-save-btn"
@@ -147,6 +154,7 @@ async function saveToInvestigation(investigationId) {
           @click="downloadImage('svg')"
         >{{ $t('pocket_button.download_svg') }}</button>
         <button
+          v-if="savable"
           type="button"
           class="pocket-menu-item"
           data-testid="pocket-add-investigation-btn"

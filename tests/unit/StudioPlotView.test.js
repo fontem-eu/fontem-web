@@ -118,6 +118,27 @@ describe('StudioPlotView (server-backed, new + edit)', () => {
     expect(pocket[0].config.data_params.sources[0].name).toBe('q1')
     expect(pocket[0].config.props).toBeUndefined()
   })
+
+  // The owner, 2026-11-20: no ⋮ on Data Studio charts.
+  it('the chart carries the chart menu, which saves what the Pocket button saves', async () => {
+    localStorage.clear()
+    seedProject()
+    global.fetch.mockResolvedValue({ ok: true, json: async () => ({ columns: ['country', 'value'], rows: [['X', 1]] }) })
+    runTransform.mockResolvedValue({ columns: ['country', 'total'], rows: [['X', 3]] })
+    const w = mount(StudioPlotView, { global: { stubs } }); await flushPromises()
+    await w.findAll('[data-testid="plot-query-toggle"] input')[0].setValue(true)
+    await w.find('[data-testid="plot-combine"]').trigger('click'); await flushPromises()
+    const plot = w.find('[data-testid="studio-plot"]')
+    await plot.find('[data-testid="pocket-menu-btn"]').trigger('click')
+    expect(plot.find('[data-testid="pocket-download-btn"]').exists()).toBe(true)
+    await plot.find('[data-testid="pocket-save-btn"]').trigger('click')
+    await w.find('[data-testid="pocket-confirm"]').trigger('click')
+    await w.find('[data-testid="plot-pocket"]').trigger('click'); await flushPromises()
+    const [byButton, byMenu] = JSON.parse(localStorage.getItem('gmr-pocket') || '[]')
+    expect(byMenu.widget_type).toBe('pipeline')
+    expect(byMenu.config).toEqual(byButton.config)
+    expect(byMenu.name).toBe(w.find('[data-testid="plot-name"]').element.value)
+  })
 })
 
 describe('StudioPlotView — line-chart event annotations', () => {
