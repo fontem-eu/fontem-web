@@ -35,7 +35,7 @@ COPY package*.json .npmrc ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 # ── runtime ──────────────────────────────────────────────────────────
-FROM dhi.void42.internal/node:24@sha256:84adaf3bdd9fa350e753078db2928a1584e481e11225d14f96014b17ffc96c5a
+FROM dhi.void42.internal/node:24@sha256:927ecf24d99ce7bffe8abd063177242bdfe79a4f41aa6c5ad548f3be0a31f030
 WORKDIR /app
 # Node reads the void42 CA from here on top of its bundled roots; the
 # runtime has no update-ca-certificates to fold it into the system store.
