@@ -38,8 +38,8 @@ import { EU_LANGUAGES } from './composables/eu-languages.js'
 export const AUDIT_FLAG = 'dargle-i18n-audit'
 
 const LETTER = /\p{L}/u
-// An address is not words: an email, a URL, a host name.
-const ADDRESS = /\S+@\S+\.\S+|\b(?:https?:\/\/|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eu|com|org|net|io)\b\S*/giu
+// A host name ends in one of these: "db-ip.com", "dargle.eu/api".
+const HOST = /\.(?:eu|com|org|net|io)(?:[/:?#)]|$)/i
 const WORD = /[\p{L}\p{M}]+/gu
 const GAP = '\u0000'  // between data strings in the corpus
 // Not platform text: code, and what people type into a field.
@@ -49,6 +49,8 @@ const ATTRS = [
   'title', 'aria-label', 'aria-description', 'aria-placeholder',
   'aria-roledescription', 'aria-valuetext', 'placeholder', 'alt',
 ]
+const BUTTONS = 'input[type=submit][value],input[type=button][value],input[type=reset][value]'
+const WITH_TEXT = [...ATTRS.map((a) => `[${a}]`), BUTTONS].join(',')
 const HIGHLIGHT = 'data-i18n-audit'
 
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim().toLowerCase()
@@ -87,6 +89,37 @@ export function remaining(text, gone) {
     }
   }
   return out
+}
+
+/** An address is not words: an email, a URL, a host name. */
+function isAddress(token) {
+  return token.includes('@') || token.includes('://') || token.startsWith('www.') || HOST.test(token)
+}
+
+/** The words of `text` that could be platform text: not addresses. */
+function wordsOf(text) {
+  return text.split(/\s+/).filter((token) => !isAddress(token)).flatMap((token) => token.match(WORD) || [])
+}
+
+/** Strike every whole-word occurrence of each of `parts` in `low`. */
+function strikeAll(low, parts, gone) {
+  for (const part of parts) if (part.length <= low.length && low.includes(part)) strike(low, part, gone)
+}
+
+/** A label cut short ("Contracts + Cohe…") that starts a known string. */
+function truncatedKnown(lowPiece, ctx) {
+  const cutAt = lowPiece.search(/(\.\.\.|…)$/)
+  if (cutAt < 3) return false
+  const start = lowPiece.slice(0, cutAt).trim()
+  return ctx.translated.some((t) => t.startsWith(start)) || ctx.data.some((d) => d.startsWith(start))
+}
+
+/** Take away the outlines scan({ highlight: true }) drew. */
+function clearHighlight(root = globalThis.document) {
+  for (const el of root.querySelectorAll(`[${HIGHLIGHT}]`)) {
+    el.removeAttribute(HIGHLIGHT)
+    el.style.outline = ''
+  }
 }
 
 /** Words that the locale's own formatting produces, lower-cased. */
@@ -168,10 +201,10 @@ function neutral(word, words) {
 function skipped(el) {
   if (el.closest(CODE)) return true
   if (el.closest('[data-i18n-content]')) return true
-  const marked = el.closest('[translate]')
-  if (marked && marked.getAttribute('translate') === 'no') return true
+  if (el.closest('[translate]')?.getAttribute('translate') === 'no') return true
   const editable = el.closest('[contenteditable]')
-  return Boolean(editable && editable.getAttribute('contenteditable') !== 'false')
+  if (!editable) return false
+  return editable.getAttribute('contenteditable') !== 'false'
 }
 
 function shown(el) {
@@ -190,7 +223,7 @@ function shown(el) {
 
 function describe(el) {
   const parts = []
-  for (let e = el; e && e.nodeType === 1 && parts.length < 4 && e.tagName !== 'BODY'; e = e.parentElement) {
+  for (let e = el; e?.nodeType === 1 && parts.length < 4 && e.tagName !== 'BODY'; e = e.parentElement) {
     let part = e.tagName.toLowerCase()
     if (e.id) part += `#${e.id}`
     else if (e.classList?.length) part += `.${[...e.classList][0]}`
@@ -276,19 +309,6 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
     return wordsByLang.get(code)
   }
 
-  /** Strike every whole-word occurrence of each of `parts` in `low`. */
-  function strikeAll(low, parts, gone) {
-    for (const part of parts) if (part.length <= low.length && low.includes(part)) strike(low, part, gone)
-  }
-
-  /** A label cut short ("Contracts + Cohe…") that starts a known string. */
-  function truncatedKnown(lowPiece, ctx) {
-    const cutAt = lowPiece.search(/(\.\.\.|…)$/)
-    if (cutAt < 3) return false
-    const start = lowPiece.slice(0, cutAt).trim()
-    return ctx.translated.some((t) => t.startsWith(start)) || ctx.data.some((d) => d.startsWith(start))
-  }
-
   /**
    * The words left in `shown` once `first` is struck from the whole of it,
    * pieces found in the data are set aside, and `second` is struck from the
@@ -305,7 +325,7 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
       const struck = new Array(piece.length).fill(false)
       strikeAll(pieceLow, second, struck)
       for (const rest of remaining(piece, struck)) {
-        for (const w of rest.replace(ADDRESS, ' ').match(WORD) || []) if (!neutral(w, ctx.words)) left.push(w)
+        for (const w of wordsOf(rest)) if (!neutral(w, ctx.words)) left.push(w)
       }
     }
     return left
@@ -332,6 +352,30 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
     return other.length < left.length ? other : left
   }
 
+  /** Collects findings, one per element, attribute and text. */
+  function reporter(ctx, highlight) {
+    const findings = []
+    const seen = new Set()
+    const report = (el, text, attr) => {
+      const words = untranslated(text, ctx)
+      if (!words.length) return
+      const where = el ? describe(el) : 'document.title'
+      const key = `${where}|${attr || ''}|${text}`
+      if (seen.has(key)) return
+      seen.add(key)
+      const finding = { text: String(text).replace(/\s+/g, ' ').trim().slice(0, 200), words, where }
+      if (attr) finding.attr = attr
+      const testid = el?.closest?.('[data-testid]')?.dataset.testid
+      if (testid) finding.testid = testid
+      findings.push(finding)
+      if (highlight && el?.style) {
+        el.setAttribute(HIGHLIGHT, '')
+        el.style.outline = '2px dashed #d00'
+      }
+    }
+    return { findings, report }
+  }
+
   /**
    * The platform text on screen that did not come through vue-i18n.
    * Each finding: { text, words, where, testid, attr? }.
@@ -344,26 +388,7 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
       corpus: [...data].join(GAP),
       words: wordsFor(lang()),
     }
-    const findings = []
-    const seen = new Set()
-    const report = (el, text, attr) => {
-      const words = untranslated(text, ctx)
-      if (!words.length) return
-      const where = el ? describe(el) : 'document.title'
-      const key = `${where}|${attr || ''}|${text}`
-      if (seen.has(key)) return
-      seen.add(key)
-      const finding = { text: String(text).replace(/\s+/g, ' ').trim().slice(0, 200), words, where }
-      if (attr) finding.attr = attr
-      const testid = el?.closest?.('[data-testid]')?.getAttribute('data-testid')
-      if (testid) finding.testid = testid
-      findings.push(finding)
-      if (highlight && el?.style) {
-        el.setAttribute(HIGHLIGHT, '')
-        el.style.outline = '2px dashed #d00'
-      }
-    }
-
+    const { findings, report } = reporter(ctx, highlight)
     if (!root) return findings
     const doc = root.ownerDocument || root
     const walker = doc.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */)
@@ -372,21 +397,13 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
       if (!el || !LETTER.test(node.nodeValue) || el.closest(TYPED) || skipped(el) || !shown(el)) continue
       report(el, node.nodeValue)
     }
-    const buttons = 'input[type=submit][value],input[type=button][value],input[type=reset][value]'
-    for (const el of root.querySelectorAll(`${ATTRS.map((a) => `[${a}]`).join(',')},${buttons}`)) {
+    for (const el of root.querySelectorAll(WITH_TEXT)) {
       if (skipped(el) || !shown(el)) continue
       for (const attr of ATTRS) if (el.hasAttribute(attr)) report(el, el.getAttribute(attr), attr)
-      if (el.matches(buttons)) report(el, el.value, 'value')
+      if (el.matches(BUTTONS)) report(el, el.value, 'value')
     }
     if (doc.title && root === doc.body) report(null, doc.title, 'title')
     return findings
-  }
-
-  function clearHighlight(root = globalThis.document) {
-    for (const el of root.querySelectorAll(`[${HIGHLIGHT}]`)) {
-      el.removeAttribute(HIGHLIGHT)
-      el.style.outline = ''
-    }
   }
 
   return { noteTranslated, noteData, watchFetch, quietFor, scan, clearHighlight, translated, data }
