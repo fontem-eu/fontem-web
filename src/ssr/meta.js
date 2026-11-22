@@ -45,7 +45,7 @@ const DESCRIPTIONS = {
   '/answers': "Questions about public spending, EU funds, companies and lobbying, answered by Dargle's assistant from the data, with charts and the sources of every figure.",
 }
 
-const DEFAULT_TITLE = 'Dargle — check claims about Europe against the numbers'
+export const DEFAULT_TITLE = 'Dargle — check claims about Europe against the numbers'
 const DEFAULT_DESCRIPTION =
   'Dargle links public records about Europe to their primary sources, so that a claim can be checked against the numbers. Independent, and free to use.'
 

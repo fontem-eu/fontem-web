@@ -8,6 +8,7 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createI18n } from 'vue-i18n'
 
+import { DEFAULT_TITLE } from '../../src/ssr/meta.js'
 import { useDocumentMeta } from '../../src/composables/useDocumentMeta.js'
 import en from '../../src/locales/en.json'
 import de from '../../src/locales/de.json'
@@ -103,6 +104,23 @@ describe('useDocumentMeta', () => {
     mount(Host, { global: { plugins: [router, i18n] } })
     await nextTick()
     expect(document.title).toBe('pre-existing')
+  })
+
+  // Pages without a title of their own showed the shell's English default
+  // ("Dargle — check claims about Europe against the numbers") in every
+  // language; the page check in the smoke suite found it on eight pages.
+  it('says the shell\'s default title in the reader\'s language, and follows a change of language', async () => {
+    document.title = DEFAULT_TITLE
+    const { router, i18n, Host } = makeHarness()
+    i18n.global.locale.value = 'de'
+    router.push('/no-such')
+    await router.isReady()
+    mount(Host, { global: { plugins: [router, i18n] } })
+    await nextTick()
+    expect(document.title).toBe(de.meta.title.default)
+    i18n.global.locale.value = 'en'
+    await nextTick()
+    expect(document.title).toBe(en.meta.title.default)
   })
 })
 
