@@ -467,7 +467,9 @@
       "other": "Wird bearbeitet"
     },
     "tool_step": "{label}: „{subject}“",
-    "edit_failed": "Änderung fehlgeschlagen: {error}"
+    "edit_failed": "Änderung fehlgeschlagen: {error}",
+    "accept_all_on": "„Alle akzeptieren“ ist an: Vorgeschlagene Änderungen werden automatisch übernommen.",
+    "accept_all_off": "„Alle akzeptieren“ ist aus: Jede vorgeschlagene Änderung wartet auf „Anwenden“."
   },
   "assist_panel": {
     "no_response": "Keine Antwort vom Assistenten erhalten."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlas-Karte",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Europäische Statistiken auf Dargle kartieren"
+    "document_title": "Atlas — Europäische Statistiken auf Dargle kartieren",
+    "hidden_datasets_hint": "Datensätze, deren beste Kombination aus Ebene, Ausschnitt und Jahr weniger als {pct} % der Regionen abdeckt, werden in der Auswahl ausgeblendet.",
+    "hidden_years_hint": "Jahre, in denen weniger als {pct} % der Regionen Daten für diesen Ausschnitt haben, werden im Schieberegler ausgeblendet."
   },
   "atlas_legend": {
     "atlas_legend": "Atlas-Legende",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Briefing",
     "public_data_stories_from_the_community_n": "Öffentliche Datengeschichten der Community, neueste zuerst.",
     "show_label": "Anzeigen",
-    "unfollow": "Nicht mehr folgen"
+    "unfollow": "Nicht mehr folgen",
+    "follow_tag": "Folgen: {tag}",
+    "unfollow_tag": "Nicht mehr folgen: {tag}"
   },
   "feeds": {
     "add_query": "Abfrage hinzufügen",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Unbekannter Visualisierungstyp."
+  },
+  "access": {
+    "level_viewer": "Betrachter",
+    "level_commenter": "Kommentator",
+    "level_editor": "Bearbeiter",
+    "level_owner": "Eigentümer",
+    "visibility_private": "Privat",
+    "visibility_group": "Gruppe",
+    "visibility_public_auth": "Angemeldete Benutzer",
+    "visibility_public_open": "Öffentlich",
+    "source_owner": "Eigentümer",
+    "source_direct": "Direkt geteilt",
+    "source_investigation": "Untersuchung {id}"
   }
 }

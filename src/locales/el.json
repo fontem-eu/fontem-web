@@ -467,7 +467,9 @@
       "other": "Επεξεργασία"
     },
     "tool_step": "{label}: «{subject}»",
-    "edit_failed": "Η επεξεργασία απέτυχε: {error}"
+    "edit_failed": "Η επεξεργασία απέτυχε: {error}",
+    "accept_all_on": "Το «Αποδοχή όλων» είναι ενεργό: οι προτεινόμενες αλλαγές εφαρμόζονται αυτόματα.",
+    "accept_all_off": "Το «Αποδοχή όλων» είναι ανενεργό: κάθε προτεινόμενη αλλαγή περιμένει «Εφαρμογή»."
   },
   "assist_panel": {
     "no_response": "Δεν ελήφθη απάντηση από τον βοηθό."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Χάρτης Atlas",
     "pocket_name": "Άτλας — {dataset}",
     "pocket_name_year": "Άτλας — {dataset} ({year})",
-    "document_title": "Άτλας — Ευρωπαϊκές στατιστικές στον χάρτη στο Dargle"
+    "document_title": "Άτλας — Ευρωπαϊκές στατιστικές στον χάρτη στο Dargle",
+    "hidden_datasets_hint": "Τα σύνολα δεδομένων των οποίων το καλύτερο επίπεδο, τμήμα και έτος καλύπτουν λιγότερο από το {pct}% των περιφερειών αποκρύπτονται από τον επιλογέα.",
+    "hidden_years_hint": "Τα έτη στα οποία λιγότερο από το {pct}% των περιφερειών έχουν δεδομένα για αυτό το τμήμα αποκρύπτονται από το ρυθμιστικό."
   },
   "atlas_legend": {
     "atlas_legend": "Υπόμνημα Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Ενημέρωση",
     "public_data_stories_from_the_community_n": "Δημόσιες ιστορίες δεδομένων από την κοινότητα, νεότερες πρώτα.",
     "show_label": "Εμφάνιση",
-    "unfollow": "Σταμάτησε να ακολουθείς"
+    "unfollow": "Σταμάτησε να ακολουθείς",
+    "follow_tag": "Ακολούθησε: {tag}",
+    "unfollow_tag": "Σταμάτησε να ακολουθείς: {tag}"
   },
   "feeds": {
     "add_query": "Προσθήκη ερωτήματος",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Άγνωστος τύπος οπτικοποίησης."
+  },
+  "access": {
+    "level_viewer": "Θεατής",
+    "level_commenter": "Σχολιαστής",
+    "level_editor": "Συντάκτης",
+    "level_owner": "Ιδιοκτήτης",
+    "visibility_private": "Ιδιωτικό",
+    "visibility_group": "Ομάδα",
+    "visibility_public_auth": "Συνδεδεμένοι χρήστες",
+    "visibility_public_open": "Δημόσιο",
+    "source_owner": "Ιδιοκτήτης",
+    "source_direct": "Κοινοποιήθηκε απευθείας",
+    "source_investigation": "Έρευνα {id}"
   }
 }

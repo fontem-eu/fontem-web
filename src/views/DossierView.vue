@@ -95,7 +95,7 @@ function editArticle() {
         </aside>
         <section class="dv-main" data-testid="dossier-main">
           <template v-if="selected">
-            <h2 data-testid="dossier-selected-title">{{ selected.title || 'Untitled' }}</h2>
+            <h2 data-testid="dossier-selected-title">{{ selected.title || $t('investigation_detail.untitled') }}</h2>
             <button class="inv-primary" data-testid="dossier-edit-article" @click="editArticle">
               {{ $t('investigations.open_in_editor') }}
             </button>

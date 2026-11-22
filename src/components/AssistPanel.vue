@@ -1918,9 +1918,7 @@ defineExpose({ applyProposal, messages })
           <label
             class="assist-bypass"
             :class="{ 'assist-bypass--on': bypassPermissions }"
-            :title="bypassPermissions
-              ? 'Accept-all is ON — proposed edits apply automatically'
-              : 'Accept-all is OFF — proposed edits require Apply'"
+            :title="$t(bypassPermissions ? 'assist.accept_all_on' : 'assist.accept_all_off')"
           >
             <input
               v-model="bypassPermissions"

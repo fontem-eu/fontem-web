@@ -467,7 +467,9 @@
       "other": "Working"
     },
     "tool_step": "{label}: “{subject}”",
-    "edit_failed": "Edit failed: {error}"
+    "edit_failed": "Edit failed: {error}",
+    "accept_all_on": "Accept all is on: proposed edits are applied automatically.",
+    "accept_all_off": "Accept all is off: each proposed edit waits for Apply."
   },
   "assist_panel": {
     "no_response": "No response received from assistant."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlas map",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Map European statistics on Dargle"
+    "document_title": "Atlas — Map European statistics on Dargle",
+    "hidden_datasets_hint": "Datasets whose best level, slice and year cover fewer than {pct}% of regions are hidden from the picker.",
+    "hidden_years_hint": "Years in which fewer than {pct}% of regions have data for this slice are hidden from the slider."
   },
   "atlas_legend": {
     "atlas_legend": "Atlas legend",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Briefing",
     "public_data_stories_from_the_community_n": "Public data stories from the community, newest first.",
     "show_label": "Show",
-    "unfollow": "Unfollow"
+    "unfollow": "Unfollow",
+    "follow_tag": "Follow: {tag}",
+    "unfollow_tag": "Unfollow: {tag}"
   },
   "feeds": {
     "add_query": "Add a query",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Unknown visualization type."
+  },
+  "access": {
+    "level_viewer": "Viewer",
+    "level_commenter": "Commenter",
+    "level_editor": "Editor",
+    "level_owner": "Owner",
+    "visibility_private": "Private",
+    "visibility_group": "Group",
+    "visibility_public_auth": "Signed-in users",
+    "visibility_public_open": "Public",
+    "source_owner": "Owner",
+    "source_direct": "Shared directly",
+    "source_investigation": "Investigation {id}"
   }
 }

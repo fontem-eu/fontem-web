@@ -467,7 +467,9 @@
       "other": "Qed jaħdem"
     },
     "tool_step": "{label}: “{subject}”",
-    "edit_failed": "Il-modifika falliet: {error}"
+    "edit_failed": "Il-modifika falliet: {error}",
+    "accept_all_on": "“Aċċetta kollox” mixgħul: il-bidliet proposti jiġu applikati awtomatikament.",
+    "accept_all_off": "“Aċċetta kollox” mitfi: kull bidla proposta tistenna “Applika”."
   },
   "assist_panel": {
     "no_response": "Ma waslet l-ebda tweġiba mill-assistent."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mappa Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Statistika Ewropea fuq il-mappa f'Dargle"
+    "document_title": "Atlas — Statistika Ewropea fuq il-mappa f'Dargle",
+    "hidden_datasets_hint": "Is-settijiet tad-data li l-aħjar livell, slice u sena tagħhom ikopru inqas minn {pct}% tar-reġjuni huma moħbija mis-selettur.",
+    "hidden_years_hint": "Is-snin li fihom inqas minn {pct}% tar-reġjuni għandhom data għal dan is-slice huma moħbija mill-kursur."
   },
   "atlas_legend": {
     "atlas_legend": "Leġġenda Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Taqsira",
     "public_data_stories_from_the_community_n": "Stejjer pubbliċi tad-data mill-komunità, l-aħħar l-ewwel.",
     "show_label": "Uri",
-    "unfollow": "Tibqax issegwi"
+    "unfollow": "Tibqax issegwi",
+    "follow_tag": "Segwi: {tag}",
+    "unfollow_tag": "Tibqax issegwi: {tag}"
   },
   "feeds": {
     "add_query": "Żid mistoqsija",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tip ta' viżwalizzazzjoni mhux magħruf."
+  },
+  "access": {
+    "level_viewer": "Osservatur",
+    "level_commenter": "Kummentatur",
+    "level_editor": "Editur",
+    "level_owner": "Sid",
+    "visibility_private": "Privat",
+    "visibility_group": "Grupp",
+    "visibility_public_auth": "Utenti li daħlu fil-kont",
+    "visibility_public_open": "Pubbliku",
+    "source_owner": "Sid",
+    "source_direct": "Maqsum direttament",
+    "source_investigation": "Investigazzjoni {id}"
   }
 }

@@ -467,7 +467,9 @@
       "other": "Työskennellään"
     },
     "tool_step": "{label}: ”{subject}”",
-    "edit_failed": "Muokkaus epäonnistui: {error}"
+    "edit_failed": "Muokkaus epäonnistui: {error}",
+    "accept_all_on": "”Hyväksy kaikki” on päällä: ehdotetut muutokset otetaan käyttöön automaattisesti.",
+    "accept_all_off": "”Hyväksy kaikki” on pois: jokainen ehdotettu muutos odottaa ”Käytä”-painiketta."
   },
   "assist_panel": {
     "no_response": "Avustajalta ei saatu vastausta."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlas-kartta",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Euroopan tilastot kartalla Darglessa"
+    "document_title": "Atlas — Euroopan tilastot kartalla Darglessa",
+    "hidden_datasets_hint": "Tietoaineistot, joiden paras taso, leike ja vuosi kattavat alle {pct} prosenttia alueista, on piilotettu valitsimesta.",
+    "hidden_years_hint": "Vuodet, joina tästä leikkeestä on tietoja alle {pct} prosentilla alueista, on piilotettu liukusäätimestä."
   },
   "atlas_legend": {
     "atlas_legend": "Atlas-selite",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Katsaus",
     "public_data_stories_from_the_community_n": "Julkiset yhteisön datatarinat, uusimmat ensin.",
     "show_label": "Näytä",
-    "unfollow": "Lopeta seuraaminen"
+    "unfollow": "Lopeta seuraaminen",
+    "follow_tag": "Seuraa: {tag}",
+    "unfollow_tag": "Lopeta seuraaminen: {tag}"
   },
   "feeds": {
     "add_query": "Lisää kysely",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tuntematon visualisointityyppi."
+  },
+  "access": {
+    "level_viewer": "Katselija",
+    "level_commenter": "Kommentoija",
+    "level_editor": "Muokkaaja",
+    "level_owner": "Omistaja",
+    "visibility_private": "Yksityinen",
+    "visibility_group": "Ryhmä",
+    "visibility_public_auth": "Kirjautuneet käyttäjät",
+    "visibility_public_open": "Julkinen",
+    "source_owner": "Omistaja",
+    "source_direct": "Jaettu suoraan",
+    "source_investigation": "Tutkinta {id}"
   }
 }

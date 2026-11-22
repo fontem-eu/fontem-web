@@ -467,7 +467,9 @@
       "other": "Strādā"
     },
     "tool_step": "{label}: „{subject}”",
-    "edit_failed": "Labošana neizdevās: {error}"
+    "edit_failed": "Labošana neizdevās: {error}",
+    "accept_all_on": "“Pieņemt visus” ir ieslēgts: ierosinātās izmaiņas tiek lietotas automātiski.",
+    "accept_all_off": "“Pieņemt visus” ir izslēgts: katra ierosinātā izmaiņa gaida “Lietot”."
   },
   "assist_panel": {
     "no_response": "No asistenta netika saņemta atbilde."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlanta karte",
     "pocket_name": "Atlants — {dataset}",
     "pocket_name_year": "Atlants — {dataset} ({year})",
-    "document_title": "Atlants — Eiropas statistikas kartes Dargle"
+    "document_title": "Atlants — Eiropas statistikas kartes Dargle",
+    "hidden_datasets_hint": "Datu kopas, kuru labākais līmenis, šķēlums un gads aptver mazāk nekā {pct}% reģionu, atlasītājā ir paslēptas.",
+    "hidden_years_hint": "Gadi, kuros mazāk nekā {pct}% reģionu ir dati par šo šķēlumu, slīdnī ir paslēpti."
   },
   "atlas_legend": {
     "atlas_legend": "Atlanta apzīmējumi",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Pārskats",
     "public_data_stories_from_the_community_n": "Publiski datu stāsti no kopienas, jaunākie pirmie.",
     "show_label": "Rādīt",
-    "unfollow": "Pārtraukt sekošanu"
+    "unfollow": "Pārtraukt sekošanu",
+    "follow_tag": "Seko: {tag}",
+    "unfollow_tag": "Pārtraukt sekošanu: {tag}"
   },
   "feeds": {
     "add_query": "Pievienot vaicājumu",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Nezināms vizualizācijas veids."
+  },
+  "access": {
+    "level_viewer": "Skatītājs",
+    "level_commenter": "Komentētājs",
+    "level_editor": "Redaktors",
+    "level_owner": "Īpašnieks",
+    "visibility_private": "Privāts",
+    "visibility_group": "Grupa",
+    "visibility_public_auth": "Pierakstītiem lietotājiem",
+    "visibility_public_open": "Publisks",
+    "source_owner": "Īpašnieks",
+    "source_direct": "Kopīgots tieši",
+    "source_investigation": "Izmeklēšana {id}"
   }
 }

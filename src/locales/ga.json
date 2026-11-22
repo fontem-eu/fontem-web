@@ -467,7 +467,9 @@
       "other": "Ag obair"
     },
     "tool_step": "{label}: ‘{subject}’",
-    "edit_failed": "Theip ar an athrú: {error}"
+    "edit_failed": "Theip ar an athrú: {error}",
+    "accept_all_on": "Tá „Glac le gach“ ar siúl: cuirtear na heagarthóireachtaí molta i bhfeidhm go huathoibríoch.",
+    "accept_all_off": "Tá „Glac le gach“ múchta: fanann gach eagarthóireacht mholta le „Cuir i bhfeidhm“."
   },
   "assist_panel": {
     "no_response": "Ní bhfuarthas freagra ar bith ón gcúntóir."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Léarscáil Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Staitisticí Eorpacha ar léarscáil ar Dargle"
+    "document_title": "Atlas — Staitisticí Eorpacha ar léarscáil ar Dargle",
+    "hidden_datasets_hint": "Folaítear ón roghnóir na tacair shonraí nach gclúdaíonn a leibhéal, a slis agus a bliain is fearr ach níos lú ná {pct}% de na réigiúin.",
+    "hidden_years_hint": "Folaítear ón sleamhnán na blianta ina bhfuil sonraí don slis seo ag níos lú ná {pct}% de na réigiúin."
   },
   "atlas_legend": {
     "atlas_legend": "Eochair Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Faisnéiseán",
     "public_data_stories_from_the_community_n": "Scéalta sonraí poiblí ón bpobal, an chuid is nuaí ar dtús.",
     "show_label": "Taispeáin",
-    "unfollow": "Stop ag leanúint"
+    "unfollow": "Stop ag leanúint",
+    "follow_tag": "Lean: {tag}",
+    "unfollow_tag": "Stop ag leanúint: {tag}"
   },
   "feeds": {
     "add_query": "Cuir iarratas leis",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Cineál léirshamhlaithe anaithnid."
+  },
+  "access": {
+    "level_viewer": "Amharcóir",
+    "level_commenter": "Tráchtaire",
+    "level_editor": "Eagarthóir",
+    "level_owner": "Úinéir",
+    "visibility_private": "Príobháideach",
+    "visibility_group": "Grúpa",
+    "visibility_public_auth": "Úsáideoirí sínithe isteach",
+    "visibility_public_open": "Poiblí",
+    "source_owner": "Úinéir",
+    "source_direct": "Comhroinnte go díreach",
+    "source_investigation": "Imscrúdú {id}"
   }
 }

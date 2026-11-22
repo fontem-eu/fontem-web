@@ -467,7 +467,9 @@
       "other": "Rad u tijeku"
     },
     "tool_step": "{label}: „{subject}”",
-    "edit_failed": "Izmjena nije uspjela: {error}"
+    "edit_failed": "Izmjena nije uspjela: {error}",
+    "accept_all_on": "„Prihvati sve” je uključeno: predložene izmjene primjenjuju se automatski.",
+    "accept_all_off": "„Prihvati sve” je isključeno: svaka predložena izmjena čeka „Primijeni”."
   },
   "assist_panel": {
     "no_response": "Nije zaprimljen odgovor od asistenta."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlas karta",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year}.)",
-    "document_title": "Atlas — europska statistika na karti na Dargleu"
+    "document_title": "Atlas — europska statistika na karti na Dargleu",
+    "hidden_datasets_hint": "Skupovi podataka čija najbolja razina, isječak i godina pokrivaju manje od {pct} % regija skriveni su u biraču.",
+    "hidden_years_hint": "Godine u kojima manje od {pct} % regija ima podatke za ovaj isječak skrivene su na klizaču."
   },
   "atlas_legend": {
     "atlas_legend": "Legenda atlasa",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Bilten",
     "public_data_stories_from_the_community_n": "Javne podatkovne priče iz zajednice, najnovije prvo.",
     "show_label": "Prikaži",
-    "unfollow": "Prestani pratiti"
+    "unfollow": "Prestani pratiti",
+    "follow_tag": "Prati: {tag}",
+    "unfollow_tag": "Prestani pratiti: {tag}"
   },
   "feeds": {
     "add_query": "Dodaj upit",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Nepoznata vrsta vizualizacije."
+  },
+  "access": {
+    "level_viewer": "Preglednik",
+    "level_commenter": "Komentator",
+    "level_editor": "Urednik",
+    "level_owner": "Vlasnik",
+    "visibility_private": "Privatno",
+    "visibility_group": "Grupa",
+    "visibility_public_auth": "Prijavljeni korisnici",
+    "visibility_public_open": "Javno",
+    "source_owner": "Vlasnik",
+    "source_direct": "Izravno podijeljeno",
+    "source_investigation": "Istraga {id}"
   }
 }
