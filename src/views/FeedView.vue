@@ -490,8 +490,8 @@ const subtitle = computed(() => ({
           type="button"
           class="follow-btn"
           :class="{ followed: isFollowing(t.tag) }"
-          :aria-label="isFollowing(t.tag) ? `Unfollow ${t.tag}` : `Follow ${t.tag}`"
-          :title="isFollowing(t.tag) ? 'Unfollow' : 'Follow'"
+          :aria-label="$t(isFollowing(t.tag) ? 'feed.unfollow_tag' : 'feed.follow_tag', { tag: t.tag })"
+          :title="$t(isFollowing(t.tag) ? 'feed.unfollow' : 'feed.follow')"
           :data-testid="`tag-follow-${t.tag}`"
           @click.stop="toggle(t.tag)"
         >{{ isFollowing(t.tag) ? '★' : '☆' }}</button>

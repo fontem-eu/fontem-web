@@ -467,7 +467,9 @@
       "other": "Przetwarzanie"
     },
     "tool_step": "{label}: „{subject}”",
-    "edit_failed": "Edycja nie powiodła się: {error}"
+    "edit_failed": "Edycja nie powiodła się: {error}",
+    "accept_all_on": "„Akceptuj wszystko” jest włączone: proponowane zmiany są stosowane automatycznie.",
+    "accept_all_off": "„Akceptuj wszystko” jest wyłączone: każda proponowana zmiana czeka na „Zastosuj”."
   },
   "assist_panel": {
     "no_response": "Nie otrzymano odpowiedzi od asystenta."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mapa Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — mapy statystyk europejskich w Dargle"
+    "document_title": "Atlas — mapy statystyk europejskich w Dargle",
+    "hidden_datasets_hint": "Zbiory danych, których najlepszy poziom, wycinek i rok obejmują mniej niż {pct}% regionów, są ukryte w selektorze.",
+    "hidden_years_hint": "Lata, w których mniej niż {pct}% regionów ma dane dla tego wycinka, są ukryte na suwaku."
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlasu",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Biuletyn",
     "public_data_stories_from_the_community_n": "Publiczne historie danych od społeczności, najnowsze pierwsze.",
     "show_label": "Pokaż",
-    "unfollow": "Przestań obserwować"
+    "unfollow": "Przestań obserwować",
+    "follow_tag": "Obserwuj: {tag}",
+    "unfollow_tag": "Przestań obserwować: {tag}"
   },
   "feeds": {
     "add_query": "Dodaj zapytanie",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Nieznany typ wizualizacji."
+  },
+  "access": {
+    "level_viewer": "Obserwator",
+    "level_commenter": "Komentujący",
+    "level_editor": "Edytor",
+    "level_owner": "Właściciel",
+    "visibility_private": "Prywatne",
+    "visibility_group": "Grupa",
+    "visibility_public_auth": "Zalogowani użytkownicy",
+    "visibility_public_open": "Publiczne",
+    "source_owner": "Właściciel",
+    "source_direct": "Udostępnione bezpośrednio",
+    "source_investigation": "Dochodzenie {id}"
   }
 }

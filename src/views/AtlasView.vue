@@ -942,7 +942,7 @@ onBeforeUnmount(() => {
             <span>{{ $t('atlas.hide_low_coverage_datasets') }}<span
                 v-if="hiddenLowCoverageDatasetCount > 0"
                 class="atlas-hint-inline"
-                :title="`Datasets whose best (level, slice, year) covers fewer than ${Math.round(MIN_AVAILABILITY * 100)}% of regions are hidden from the picker.`"
+                :title="t('atlas.hidden_datasets_hint', { pct: Math.round(MIN_AVAILABILITY * 100) })"
               >({{ hiddenLowCoverageDatasetCount }} {{ $t('atlas.hidden') }})</span>
             </span>
           </label>
@@ -956,7 +956,7 @@ onBeforeUnmount(() => {
             <span>{{ $t('atlas.hide_low_coverage_years') }}<span
                 v-if="hiddenLowCoverageYearCount > 0"
                 class="atlas-hint-inline"
-                :title="`Years where fewer than ${Math.round(MIN_AVAILABILITY * 100)}% of regions have data for this slice are hidden from the slider.`"
+                :title="t('atlas.hidden_years_hint', { pct: Math.round(MIN_AVAILABILITY * 100) })"
               >({{ hiddenLowCoverageYearCount }} {{ $t('atlas.hidden') }})</span>
             </span>
           </label>

@@ -34,6 +34,11 @@ function english(key) {
   return typeof value === 'string' ? value : null
 }
 
+/** Whether there is a message for `key` (every locale has every key). */
+export function knows(key) {
+  return translator ? translator.te(key, 'en') : english(key) !== null
+}
+
 /** A message by key: translated, or its English where nothing translates. */
 export function say(key, params = {}) {
   if (translator) return translator.t(key, params)

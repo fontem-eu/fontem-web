@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { getAccess, grantAccess, revokeAccess, updateReport, reportEffectiveAccess } from '../api/community.js'
+import { levelLabel, visibilityLabel, sourceLabel } from '../utils/accessLabels.js'
 
 const props = defineProps({
   reportId: { type: String, required: true },
@@ -42,12 +43,6 @@ async function fetchAccess() {
   }
 }
 
-function sourceLabel(src) {
-  if (src === 'owner') return 'Owner'
-  if (src === 'direct') return 'Shared directly'
-  if (src && src.startsWith('inherited:')) return `Investigation ${src.split(':')[1]}`
-  return src
-}
 
 async function addPerson() {
   if (!newEmail.value.trim()) return
@@ -123,7 +118,7 @@ function onBackdrop(e) {
             :data-testid="'report-access-' + (a.user_id || a.group_id)"
           >
             <span class="share-eff-id">{{ a.email || a.name || a.user_id || a.group_id }}</span>
-            <span class="share-eff-level">{{ a.level }}</span>
+            <span class="share-eff-level">{{ levelLabel(a.level) }}</span>
             <span class="share-eff-source">{{ sourceLabel(a.source) }}</span>
           </div>
         </div>
@@ -138,7 +133,7 @@ function onBackdrop(e) {
             data-testid="share-visibility"
             @change="changeVisibility"
           >
-            <option v-for="v in visibilityOptions" :key="v" :value="v">{{ v }}</option>
+            <option v-for="v in visibilityOptions" :key="v" :value="v">{{ visibilityLabel(v) }}</option>
           </select>
         </div>
 
@@ -154,7 +149,7 @@ function onBackdrop(e) {
               data-testid="share-email-input"
             />
             <select v-model="newEmailLevel" class="share-select" data-testid="share-email-level">
-              <option v-for="l in levelOptions" :key="l" :value="l">{{ l }}</option>
+              <option v-for="l in levelOptions" :key="l" :value="l">{{ levelLabel(l) }}</option>
             </select>
             <button class="share-btn" data-testid="share-add-person" @click="addPerson">{{ $t('share.add') }}</button>
           </div>
@@ -172,7 +167,7 @@ function onBackdrop(e) {
               data-testid="share-group-input"
             />
             <select v-model="newGroupLevel" class="share-select" data-testid="share-group-level">
-              <option v-for="l in levelOptions" :key="l" :value="l">{{ l }}</option>
+              <option v-for="l in levelOptions" :key="l" :value="l">{{ levelLabel(l) }}</option>
             </select>
             <button class="share-btn" data-testid="share-add-group" @click="addGroup">{{ $t('share.add') }}</button>
           </div>
@@ -188,8 +183,8 @@ function onBackdrop(e) {
             class="share-collab-row"
             data-testid="share-collaborator"
           >
-            <span class="share-collab-name">{{ c.name || c.email || c.group || 'Unknown' }}</span>
-            <span class="share-level-badge">{{ c.level }}</span>
+            <span class="share-collab-name">{{ c.name || c.email || c.group || $t('app.unknown') }}</span>
+            <span class="share-level-badge">{{ levelLabel(c.level) }}</span>
             <button
               class="share-remove-btn"
               data-testid="share-remove"

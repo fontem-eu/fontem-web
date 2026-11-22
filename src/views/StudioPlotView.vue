@@ -25,6 +25,10 @@ import { usePocket } from '../composables/usePocket.js'
 import { markEntitySeen } from '../composables/useUnseen.js'
 import { useI18n } from 'vue-i18n'
 
+// An example query, shown in the editor until something is written: code,
+// so it is not translated.
+const COMBINE_EXAMPLE = 'SELECT q1.country, q1.value AS a, q2.value AS b FROM q1 JOIN q2 ON q1.country = q2.country'
+
 const { t, locale } = useI18n()
 const fmtCount = (n) => new Intl.NumberFormat(locale.value || undefined).format(n)
 const CHARTS = [{ key: 'bar_h', label: 'studio_plot.bar' }, { key: 'line', label: 'studio_plot.line' }, { key: 'corr_matrix', label: 'studio_plot.correlation' }, { key: 'stat', label: 'studio_plot.stat' }, { key: 'atlas_map', label: 'studio_plot.map' }]
@@ -391,7 +395,7 @@ function pocket() {
 
     <section class="grp">
       <h2 class="grp-title">{{ $t('studio_plot.step_2_combine') }} <span class="hint">{{ $t('studio_plot.duckdb_sql_over_sources', { sources: activeSources.map((s) => s.name).join(', ') || $t('studio_plot.your_sources') }) }}</span></h2>
-      <QueryEditor v-model="transformSql" lang="sql" :schema="transformSchema" data-testid="plot-transform-sql" :placeholder="'SELECT q1.country, q1.value AS a, q2.value AS b FROM q1 JOIN q2 ON q1.country = q2.country'" @run="runCombine" />
+      <QueryEditor v-model="transformSql" lang="sql" :schema="transformSchema" data-testid="plot-transform-sql" :placeholder="COMBINE_EXAMPLE" @run="runCombine" />
       <div class="row">
         <button type="button" class="sbtn sbtn--primary" data-testid="plot-combine" :disabled="combine.loading || !activeSources.length" @click="runCombine">
           {{ combine.loading ? $t('studio_plot.combining') : $t('studio_plot.run_combine') }}

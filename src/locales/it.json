@@ -467,7 +467,9 @@
       "other": "Elaborazione in corso"
     },
     "tool_step": "{label}: «{subject}»",
-    "edit_failed": "Modifica non riuscita: {error}"
+    "edit_failed": "Modifica non riuscita: {error}",
+    "accept_all_on": "«Accetta tutto» è attivo: le modifiche proposte vengono applicate automaticamente.",
+    "accept_all_off": "«Accetta tutto» è disattivato: ogni modifica proposta attende «Applica»."
   },
   "assist_panel": {
     "no_response": "Nessuna risposta ricevuta dall'assistente."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mappa Atlas",
     "pocket_name": "Atlante — {dataset}",
     "pocket_name_year": "Atlante — {dataset} ({year})",
-    "document_title": "Atlante — Mappa le statistiche europee su Dargle"
+    "document_title": "Atlante — Mappa le statistiche europee su Dargle",
+    "hidden_datasets_hint": "I dataset la cui migliore combinazione di livello, sezione e anno copre meno del {pct}% delle regioni sono nascosti nel selettore.",
+    "hidden_years_hint": "Gli anni in cui meno del {pct}% delle regioni ha dati per questa sezione sono nascosti nel cursore."
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Bollettino",
     "public_data_stories_from_the_community_n": "Storie di dati pubbliche dalla community, le più recenti prima.",
     "show_label": "Mostra",
-    "unfollow": "Smetti di seguire"
+    "unfollow": "Smetti di seguire",
+    "follow_tag": "Segui: {tag}",
+    "unfollow_tag": "Smetti di seguire: {tag}"
   },
   "feeds": {
     "add_query": "Aggiungi query",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tipo di visualizzazione sconosciuto."
+  },
+  "access": {
+    "level_viewer": "Visualizzatore",
+    "level_commenter": "Commentatore",
+    "level_editor": "Editor",
+    "level_owner": "Proprietario",
+    "visibility_private": "Privato",
+    "visibility_group": "Gruppo",
+    "visibility_public_auth": "Utenti autenticati",
+    "visibility_public_open": "Pubblico",
+    "source_owner": "Proprietario",
+    "source_direct": "Condiviso direttamente",
+    "source_investigation": "Indagine {id}"
   }
 }

@@ -467,7 +467,9 @@
       "other": "Töö käib"
     },
     "tool_step": "{label}: „{subject}“",
-    "edit_failed": "Muutmine ebaõnnestus: {error}"
+    "edit_failed": "Muutmine ebaõnnestus: {error}",
+    "accept_all_on": "„Aktsepteeri kõik“ on sees: pakutud muudatused rakendatakse automaatselt.",
+    "accept_all_off": "„Aktsepteeri kõik“ on väljas: iga pakutud muudatus ootab nuppu „Rakenda“."
   },
   "assist_panel": {
     "no_response": "Assistendilt ei saadud vastust."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlase kaart",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Euroopa statistika kaardil Dargle'is"
+    "document_title": "Atlas — Euroopa statistika kaardil Dargle'is",
+    "hidden_datasets_hint": "Andmestikud, mille parim tase, lõik ja aasta katavad alla {pct}% piirkondadest, on valikust peidetud.",
+    "hidden_years_hint": "Aastad, mil alla {pct}% piirkondadest on selle lõigu kohta andmeid, on liugurilt peidetud."
   },
   "atlas_legend": {
     "atlas_legend": "Atlase legend",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Ülevaade",
     "public_data_stories_from_the_community_n": "Avalikud andmelood kogukonnalt, uuemad eespool.",
     "show_label": "Näita",
-    "unfollow": "Lõpeta jälgimine"
+    "unfollow": "Lõpeta jälgimine",
+    "follow_tag": "Jälgi: {tag}",
+    "unfollow_tag": "Lõpeta jälgimine: {tag}"
   },
   "feeds": {
     "add_query": "Lisa päring",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tundmatu visualiseeringu tüüp."
+  },
+  "access": {
+    "level_viewer": "Vaataja",
+    "level_commenter": "Kommenteerija",
+    "level_editor": "Toimetaja",
+    "level_owner": "Omanik",
+    "visibility_private": "Privaatne",
+    "visibility_group": "Grupp",
+    "visibility_public_auth": "Sisselogitud kasutajad",
+    "visibility_public_open": "Avalik",
+    "source_owner": "Omanik",
+    "source_direct": "Jagatud otse",
+    "source_investigation": "Uurimine {id}"
   }
 }

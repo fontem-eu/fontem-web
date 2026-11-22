@@ -467,7 +467,9 @@
       "other": "Spracovanie"
     },
     "tool_step": "{label}: „{subject}“",
-    "edit_failed": "Úprava zlyhala: {error}"
+    "edit_failed": "Úprava zlyhala: {error}",
+    "accept_all_on": "„Prijať všetko“ je zapnuté: navrhnuté úpravy sa použijú automaticky.",
+    "accept_all_off": "„Prijať všetko“ je vypnuté: každá navrhnutá úprava čaká na „Použiť“."
   },
   "assist_panel": {
     "no_response": "Od asistenta neprišla žiadna odpoveď."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mapa Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — mapy európskych štatistík na Dargle"
+    "document_title": "Atlas — mapy európskych štatistík na Dargle",
+    "hidden_datasets_hint": "Dátové sady, ktorých najlepšia úroveň, rez a rok pokrývajú menej ako {pct} % regiónov, sú vo výbere skryté.",
+    "hidden_years_hint": "Roky, v ktorých má údaje pre tento rez menej ako {pct} % regiónov, sú na posúvači skryté."
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Prehľad",
     "public_data_stories_from_the_community_n": "Verejné dátové príbehy z komunity, najnovšie prvé.",
     "show_label": "Zobraziť",
-    "unfollow": "Prestať sledovať"
+    "unfollow": "Prestať sledovať",
+    "follow_tag": "Sledovať: {tag}",
+    "unfollow_tag": "Prestať sledovať: {tag}"
   },
   "feeds": {
     "add_query": "Pridať dopyt",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Neznámy typ vizualizácie."
+  },
+  "access": {
+    "level_viewer": "Divák",
+    "level_commenter": "Komentátor",
+    "level_editor": "Redaktor",
+    "level_owner": "Vlastník",
+    "visibility_private": "Súkromné",
+    "visibility_group": "Skupina",
+    "visibility_public_auth": "Prihlásení používatelia",
+    "visibility_public_open": "Verejné",
+    "source_owner": "Vlastník",
+    "source_direct": "Zdieľané priamo",
+    "source_investigation": "Vyšetrovanie {id}"
   }
 }

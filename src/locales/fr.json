@@ -467,7 +467,9 @@
       "other": "Traitement en cours"
     },
     "tool_step": "{label} : « {subject} »",
-    "edit_failed": "Échec de la modification : {error}"
+    "edit_failed": "Échec de la modification : {error}",
+    "accept_all_on": "« Tout accepter » est activé : les modifications proposées s’appliquent automatiquement.",
+    "accept_all_off": "« Tout accepter » est désactivé : chaque modification proposée attend « Appliquer »."
   },
   "assist_panel": {
     "no_response": "Aucune réponse reçue de l'assistant."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Carte Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Cartographier les statistiques européennes sur Dargle"
+    "document_title": "Atlas — Cartographier les statistiques européennes sur Dargle",
+    "hidden_datasets_hint": "Les jeux de données dont la meilleure combinaison de niveau, de tranche et d'année couvre moins de {pct} % des régions sont masqués dans le sélecteur.",
+    "hidden_years_hint": "Les années pour lesquelles moins de {pct} % des régions ont des données pour cette tranche sont masquées dans le curseur."
   },
   "atlas_legend": {
     "atlas_legend": "Légende Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Bulletin",
     "public_data_stories_from_the_community_n": "Histoires de données publiques de la communauté, les plus récentes en premier.",
     "show_label": "Afficher",
-    "unfollow": "Ne plus suivre"
+    "unfollow": "Ne plus suivre",
+    "follow_tag": "Suivre : {tag}",
+    "unfollow_tag": "Ne plus suivre : {tag}"
   },
   "feeds": {
     "add_query": "Ajouter une requête",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Type de visualisation inconnu."
+  },
+  "access": {
+    "level_viewer": "Lecteur",
+    "level_commenter": "Commentateur",
+    "level_editor": "Éditeur",
+    "level_owner": "Propriétaire",
+    "visibility_private": "Privé",
+    "visibility_group": "Groupe",
+    "visibility_public_auth": "Utilisateurs connectés",
+    "visibility_public_open": "Public",
+    "source_owner": "Propriétaire",
+    "source_direct": "Partagé directement",
+    "source_investigation": "Enquête {id}"
   }
 }

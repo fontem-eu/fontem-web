@@ -8,6 +8,7 @@ import { ref, onMounted } from 'vue'
 import {
   dossierEffectiveAccess, shareDossier, revokeDossierAccess,
 } from '../api/community.js'
+import { levelLabel, sourceLabel } from '../utils/accessLabels.js'
 
 const props = defineProps({ dossierId: { type: String, required: true } })
 const emit = defineEmits(['close'])
@@ -53,12 +54,6 @@ async function remove(uid) {
   }
 }
 
-function sourceLabel(src) {
-  if (src === 'owner') return 'Owner'
-  if (src === 'direct') return 'Shared directly'
-  if (src && src.startsWith('inherited:')) return `Investigation ${src.split(':')[1]}`
-  return src
-}
 </script>
 
 <template>
@@ -72,7 +67,7 @@ function sourceLabel(src) {
       <ul v-else class="dsm-list" data-testid="dossier-access-list">
         <li v-for="a in access" :key="a.user_id" class="dsm-row" :data-testid="'share-access-' + a.user_id">
           <span class="dsm-id">{{ a.email || a.name || a.user_id }}</span>
-          <span class="dsm-level">{{ a.level }}</span>
+          <span class="dsm-level">{{ levelLabel(a.level) }}</span>
           <span class="dsm-source">{{ sourceLabel(a.source) }}</span>
           <button
             v-if="a.source === 'direct'"

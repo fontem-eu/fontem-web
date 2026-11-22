@@ -467,7 +467,9 @@
       "other": "Zpracování"
     },
     "tool_step": "{label}: „{subject}“",
-    "edit_failed": "Úprava se nezdařila: {error}"
+    "edit_failed": "Úprava se nezdařila: {error}",
+    "accept_all_on": "„Přijmout vše“ je zapnuto: navržené úpravy se použijí automaticky.",
+    "accept_all_off": "„Přijmout vše“ je vypnuto: každá navržená úprava čeká na „Použít“."
   },
   "assist_panel": {
     "no_response": "Od asistenta nebyla přijata žádná odpověď."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mapa Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — mapy evropských statistik na Dargle"
+    "document_title": "Atlas — mapy evropských statistik na Dargle",
+    "hidden_datasets_hint": "Datové sady, jejichž nejlepší úroveň, řez a rok pokrývají méně než {pct} % regionů, jsou ve výběru skryty.",
+    "hidden_years_hint": "Roky, ve kterých má data pro tento řez méně než {pct} % regionů, jsou na posuvníku skryty."
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Přehled",
     "public_data_stories_from_the_community_n": "Veřejné datové příběhy od komunity, nejnovější jako první.",
     "show_label": "Zobrazit",
-    "unfollow": "Přestat sledovat"
+    "unfollow": "Přestat sledovat",
+    "follow_tag": "Sledovat: {tag}",
+    "unfollow_tag": "Přestat sledovat: {tag}"
   },
   "feeds": {
     "add_query": "Přidat dotaz",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Neznámý typ vizualizace."
+  },
+  "access": {
+    "level_viewer": "Pozorovatel",
+    "level_commenter": "Komentátor",
+    "level_editor": "Editor",
+    "level_owner": "Vlastník",
+    "visibility_private": "Soukromé",
+    "visibility_group": "Skupina",
+    "visibility_public_auth": "Přihlášení uživatelé",
+    "visibility_public_open": "Veřejné",
+    "source_owner": "Vlastník",
+    "source_direct": "Sdíleno přímo",
+    "source_investigation": "Vyšetřování {id}"
   }
 }

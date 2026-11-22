@@ -467,7 +467,9 @@
       "other": "Bezig"
     },
     "tool_step": "{label}: “{subject}”",
-    "edit_failed": "Bewerken mislukt: {error}"
+    "edit_failed": "Bewerken mislukt: {error}",
+    "accept_all_on": "‘Alles accepteren’ staat aan: voorgestelde wijzigingen worden automatisch toegepast.",
+    "accept_all_off": "‘Alles accepteren’ staat uit: elke voorgestelde wijziging wacht op ‘Toepassen’."
   },
   "assist_panel": {
     "no_response": "Geen reactie ontvangen van de assistent."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlaskaart",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Breng Europese statistieken in kaart op Dargle"
+    "document_title": "Atlas — Breng Europese statistieken in kaart op Dargle",
+    "hidden_datasets_hint": "Gegevenssets waarvan de beste combinatie van niveau, slice en jaar minder dan {pct}% van de regio's dekt, worden in de kiezer verborgen.",
+    "hidden_years_hint": "Jaren waarin minder dan {pct}% van de regio's gegevens voor deze slice heeft, worden op de schuifregelaar verborgen."
   },
   "atlas_legend": {
     "atlas_legend": "Atlaslegenda",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Briefing",
     "public_data_stories_from_the_community_n": "Openbare dataverhalen uit de community, nieuwste eerst.",
     "show_label": "Tonen",
-    "unfollow": "Niet meer volgen"
+    "unfollow": "Niet meer volgen",
+    "follow_tag": "Volgen: {tag}",
+    "unfollow_tag": "Niet meer volgen: {tag}"
   },
   "feeds": {
     "add_query": "Query toevoegen",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Onbekend visualisatietype."
+  },
+  "access": {
+    "level_viewer": "Lezer",
+    "level_commenter": "Reageerder",
+    "level_editor": "Bewerker",
+    "level_owner": "Eigenaar",
+    "visibility_private": "Privé",
+    "visibility_group": "Groep",
+    "visibility_public_auth": "Ingelogde gebruikers",
+    "visibility_public_open": "Openbaar",
+    "source_owner": "Eigenaar",
+    "source_direct": "Direct gedeeld",
+    "source_investigation": "Onderzoek {id}"
   }
 }

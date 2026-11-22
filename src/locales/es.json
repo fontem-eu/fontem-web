@@ -467,7 +467,9 @@
       "other": "Trabajando"
     },
     "tool_step": "{label}: «{subject}»",
-    "edit_failed": "Error al editar: {error}"
+    "edit_failed": "Error al editar: {error}",
+    "accept_all_on": "«Aceptar todo» está activado: los cambios propuestos se aplican automáticamente.",
+    "accept_all_off": "«Aceptar todo» está desactivado: cada cambio propuesto espera a «Aplicar»."
   },
   "assist_panel": {
     "no_response": "No se ha recibido respuesta del asistente."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Mapa de Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Estadísticas europeas en el mapa en Dargle"
+    "document_title": "Atlas — Estadísticas europeas en el mapa en Dargle",
+    "hidden_datasets_hint": "Los conjuntos de datos cuya mejor combinación de nivel, fragmento y año cubre menos del {pct} % de las regiones se ocultan en el selector.",
+    "hidden_years_hint": "Los años en los que menos del {pct} % de las regiones tienen datos para este fragmento se ocultan en el control deslizante."
   },
   "atlas_legend": {
     "atlas_legend": "Leyenda del Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Boletín",
     "public_data_stories_from_the_community_n": "Historias de datos públicas de la comunidad, las más recientes primero.",
     "show_label": "Mostrar",
-    "unfollow": "Dejar de seguir"
+    "unfollow": "Dejar de seguir",
+    "follow_tag": "Seguir: {tag}",
+    "unfollow_tag": "Dejar de seguir: {tag}"
   },
   "feeds": {
     "add_query": "Añadir consulta",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tipo de visualización desconocido."
+  },
+  "access": {
+    "level_viewer": "Lector",
+    "level_commenter": "Comentarista",
+    "level_editor": "Editor",
+    "level_owner": "Propietario",
+    "visibility_private": "Privado",
+    "visibility_group": "Grupo",
+    "visibility_public_auth": "Usuarios con sesión iniciada",
+    "visibility_public_open": "Público",
+    "source_owner": "Propietario",
+    "source_direct": "Compartido directamente",
+    "source_investigation": "Investigación {id}"
   }
 }

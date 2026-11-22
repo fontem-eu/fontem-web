@@ -14,6 +14,7 @@ import {
 } from '../api/studio.js'
 import { listAllInvestigations } from '../api/community.js'
 import { canContribute } from '../utils/investigationRole.js'
+import { levelLabel, sourceLabel } from '../utils/accessLabels.js'
 
 const props = defineProps({ project: { type: Object, required: true } })
 const emit = defineEmits(['close'])
@@ -56,12 +57,6 @@ async function refresh() {
   loading.value = false
 }
 
-function sourceLabel(src) {
-  if (src === 'owner') return 'Owner'
-  if (src === 'direct') return 'Shared directly'
-  if (src && src.startsWith('inherited:')) return `Investigation ${src.split(':')[1]}`
-  return src
-}
 
 async function attach() {
   if (!attachTarget.value) return
@@ -126,7 +121,7 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
           <div class="sh-label">{{ $t('studio_share_modal.who_has_access') }}</div>
           <div v-for="a in effective" :key="a.user_id" class="sh-eff-row" :data-testid="'studio-access-' + a.user_id">
             <span class="sh-eff-id">{{ a.email || a.name || a.user_id }}</span>
-            <span class="sh-eff-level">{{ a.level }}</span>
+            <span class="sh-eff-level">{{ levelLabel(a.level) }}</span>
             <span class="sh-eff-src">{{ sourceLabel(a.source) }}</span>
           </div>
         </div>
@@ -137,7 +132,7 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
           <div class="sh-add-row">
             <input v-model="newEmail" type="email" :placeholder="$t('studio_share_modal.email_address')" :aria-label="$t('studio_share_modal.email_address_to_share_with')" class="sh-input" data-testid="studio-share-email" />
             <select v-model="newLevel" class="sh-select" data-testid="studio-share-level" :aria-label="$t('studio_share_modal.access_level')">
-              <option v-for="l in levelOptions" :key="l" :value="l">{{ l }}</option>
+              <option v-for="l in levelOptions" :key="l" :value="l">{{ levelLabel(l) }}</option>
             </select>
             <button class="sh-btn" data-testid="studio-share-add" @click="addPerson">{{ $t('studio_share_modal.add') }}</button>
           </div>

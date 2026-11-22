@@ -2,14 +2,15 @@
  * Investigation membership roles: viewer < contributor < admin < owner.
  * A single linear role replaces the old capability-flag grid.
  */
+import { say } from '../api/apiError.js'
+
 export const ROLES = ['viewer', 'contributor', 'admin', 'owner']
 export const ROLE_RANK = { viewer: 0, contributor: 1, admin: 2, owner: 3 }
 
-const LABELS = { viewer: 'Viewer', contributor: 'Contributor', admin: 'Admin', owner: 'Owner' }
-
-/** Short display label for a membership's role. */
+/** Short display label for a membership's role, in the reader's language. */
 export function roleLabel(membership) {
-  return LABELS[membership?.role] || 'Viewer'
+  const role = ROLES.includes(membership?.role) ? membership.role : 'viewer'
+  return say(`investigations.role_${role}`)
 }
 
 /** True if the membership's role is at or above `min`. */

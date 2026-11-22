@@ -467,7 +467,9 @@
       "other": "Munka folyamatban"
     },
     "tool_step": "{label}: „{subject}”",
-    "edit_failed": "A szerkesztés nem sikerült: {error}"
+    "edit_failed": "A szerkesztés nem sikerült: {error}",
+    "accept_all_on": "A „Mindet elfogadom” be van kapcsolva: a javasolt módosítások automatikusan érvényesülnek.",
+    "accept_all_off": "A „Mindet elfogadom” ki van kapcsolva: minden javasolt módosítás az „Alkalmaz” gombra vár."
   },
   "assist_panel": {
     "no_response": "Nem érkezett válasz az asszisztenstől."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Atlasz térkép",
     "pocket_name": "Atlasz — {dataset}",
     "pocket_name_year": "Atlasz — {dataset} ({year})",
-    "document_title": "Atlasz — Európai statisztikák térképen a Dargle-n"
+    "document_title": "Atlasz — Európai statisztikák térképen a Dargle-n",
+    "hidden_datasets_hint": "Rejtve maradnak a választóban azok az adatkészletek, amelyek legjobb szintje, szelete és éve a régiók kevesebb mint {pct}%-át fedi le.",
+    "hidden_years_hint": "Rejtve maradnak a csúszkán azok az évek, amelyekben a régiók kevesebb mint {pct}%-ának van adata ehhez a szelethez."
   },
   "atlas_legend": {
     "atlas_legend": "Atlasz jelmagyarázat",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Tájékoztató",
     "public_data_stories_from_the_community_n": "Nyilvános közösségi adat-történetek, legújabbak elöl.",
     "show_label": "Megjelenítés",
-    "unfollow": "Követés megszüntetése"
+    "unfollow": "Követés megszüntetése",
+    "follow_tag": "Követés: {tag}",
+    "unfollow_tag": "Követés megszüntetése: {tag}"
   },
   "feeds": {
     "add_query": "Lekérdezés hozzáadása",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Ismeretlen vizualizációtípus."
+  },
+  "access": {
+    "level_viewer": "Megtekintő",
+    "level_commenter": "Hozzászóló",
+    "level_editor": "Szerkesztő",
+    "level_owner": "Tulajdonos",
+    "visibility_private": "Privát",
+    "visibility_group": "Csoport",
+    "visibility_public_auth": "Bejelentkezett felhasználók",
+    "visibility_public_open": "Nyilvános",
+    "source_owner": "Tulajdonos",
+    "source_direct": "Közvetlenül megosztva",
+    "source_investigation": "Vizsgálat {id}"
   }
 }

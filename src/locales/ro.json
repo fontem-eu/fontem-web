@@ -467,7 +467,9 @@
       "other": "Se lucrează"
     },
     "tool_step": "{label}: „{subject}”",
-    "edit_failed": "Editarea a eșuat: {error}"
+    "edit_failed": "Editarea a eșuat: {error}",
+    "accept_all_on": "„Acceptă tot” este activat: modificările propuse se aplică automat.",
+    "accept_all_off": "„Acceptă tot” este dezactivat: fiecare modificare propusă așteaptă „Aplică”."
   },
   "assist_panel": {
     "no_response": "Niciun răspuns primit de la asistent."
@@ -537,7 +539,9 @@
     "pocket_name_default": "Hartă Atlas",
     "pocket_name": "Atlas — {dataset}",
     "pocket_name_year": "Atlas — {dataset} ({year})",
-    "document_title": "Atlas — Statistici europene pe hartă, pe Dargle"
+    "document_title": "Atlas — Statistici europene pe hartă, pe Dargle",
+    "hidden_datasets_hint": "Seturile de date pentru care cea mai bună combinație de nivel, felie și an acoperă mai puțin de {pct}% din regiuni sunt ascunse în selector.",
+    "hidden_years_hint": "Anii în care mai puțin de {pct}% din regiuni au date pentru această felie sunt ascunși pe glisor."
   },
   "atlas_legend": {
     "atlas_legend": "Legendă Atlas",
@@ -1380,7 +1384,9 @@
     "pick_briefing": "Buletin",
     "public_data_stories_from_the_community_n": "Povești publice de date din comunitate, cele mai noi primele.",
     "show_label": "Afișează",
-    "unfollow": "Nu mai urmări"
+    "unfollow": "Nu mai urmări",
+    "follow_tag": "Urmărește: {tag}",
+    "unfollow_tag": "Nu mai urmări: {tag}"
   },
   "feeds": {
     "add_query": "Adaugă o interogare",
@@ -3549,5 +3555,18 @@
   },
   "viz_embed": {
     "unknown_type": "Tip de vizualizare necunoscut."
+  },
+  "access": {
+    "level_viewer": "Vizualizator",
+    "level_commenter": "Comentator",
+    "level_editor": "Editor",
+    "level_owner": "Proprietar",
+    "visibility_private": "Privat",
+    "visibility_group": "Grup",
+    "visibility_public_auth": "Utilizatori autentificați",
+    "visibility_public_open": "Public",
+    "source_owner": "Proprietar",
+    "source_direct": "Distribuit direct",
+    "source_investigation": "Investigație {id}"
   }
 }
