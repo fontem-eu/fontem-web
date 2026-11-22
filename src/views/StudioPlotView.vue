@@ -25,6 +25,8 @@ import { usePocket } from '../composables/usePocket.js'
 import { markEntitySeen } from '../composables/useUnseen.js'
 import { useI18n } from 'vue-i18n'
 
+const { t, locale } = useI18n()
+const fmtCount = (n) => new Intl.NumberFormat(locale.value || undefined).format(n)
 const CHARTS = [{ key: 'bar_h', label: 'studio_plot.bar' }, { key: 'line', label: 'studio_plot.line' }, { key: 'corr_matrix', label: 'studio_plot.correlation' }, { key: 'stat', label: 'studio_plot.stat' }, { key: 'atlas_map', label: 'studio_plot.map' }]
 const route = useRoute()
 const router = useRouter()
@@ -37,7 +39,7 @@ const canEdit = computed(() => project.value?.my_access?.can_edit !== false)
 const ready = ref(false)
 const editMode = computed(() => !!route.params.plotId)
 
-const plotName = ref('Untitled plot')
+const plotName = ref(t('studio_plot.untitled_plot'))
 const selection = ref([])          // new mode: selected query ids (ordered)
 const storedSources = ref([])      // edit mode: recipe sources from the saved plot
 const transformSql = ref('')
@@ -53,7 +55,6 @@ const pocketed = ref(false)
 const qCols = reactive({})       // new mode: query id -> columns
 const editCols = reactive({})    // edit mode: source name -> columns
 const autoFilled = ref('')       // last auto-generated transform (detects user edits)
-const { t } = useI18n()
 // The stored version this builder was loaded from; a save says so, and one
 // over a newer version is refused (409) rather than replacing it.
 const base = ref(null)
@@ -109,7 +110,7 @@ async function hydrate() {
     plot.series = Array.isArray(spec.series) ? [...spec.series] : []
     plot.corrCols = Array.isArray(spec.corrCols) ? [...spec.corrCols] : []
   } else {
-    plotName.value = 'Untitled plot'
+    plotName.value = t('studio_plot.untitled_plot')
     selection.value = []; transformSql.value = ''; autoFilled.value = ''
     Object.keys(qCols).forEach((k) => delete qCols[k])
     plot.chart = 'bar_h'; plot.x = ''; plot.y = ''
@@ -166,7 +167,7 @@ function defaultTransform() {
     const a = `q${i + 1}`
     sql += shared
       ? `\nJOIN ${a} ON q1.${shared} = ${a}.${shared}`
-      : `\nJOIN ${a} ON q1.column = ${a}.column  -- edit the join keys`
+      : `\nJOIN ${a} ON q1.column = ${a}.column  -- ${t('studio_plot.edit_the_join_keys')}`
   }
   return sql
 }
@@ -194,7 +195,7 @@ async function runCombine() {
   combine.loading = true; combine.error = null; combine.result = null
   try {
     const sources = activeSources.value
-    if (!sources.length) throw new Error('Pick at least one query to combine')
+    if (!sources.length) throw new Error(t('studio_plot.pick_at_least_one_query'))
     const inputs = []
     for (const s of sources) {
       const r = await runSource(s.lang, s.query)
@@ -257,7 +258,11 @@ const currentSpec = () => ({
 // The chart as a widget recipe, for its ⋮ menu: the same object the Pocket
 // button above saves, under the plot's name (a new one has none yet).
 const pocketRecipe = computed(() => specToPipelineConfig(currentSpec()))
-const chartName = computed(() => plotName.value.trim() || `Studio · ${plot.y || 'plot'}`)
+const chartName = computed(() => plotName.value.trim() || defaultChartName('Studio'))
+// "<name> · <value column>": a name, not a sentence; "plot" before a column is picked.
+function defaultChartName(prefix) {
+  return `${prefix} · ${plot.y || t('studio_plot.plot_fallback_name')}`
+}
 
 function snapshot() {
   try { return JSON.stringify({ name: plotName.value, spec: currentSpec() }) } catch { return '' }
@@ -266,7 +271,7 @@ function snapshot() {
 async function savePlot({ force = false } = {}) {
   if (!canEdit.value || removed.value) return
   const pid = route.params.projectId
-  const name = plotName.value.trim() || 'Untitled plot'
+  const name = plotName.value.trim() || t('studio_plot.untitled_plot')
   if (editMode.value) {
     const body = { name, spec: currentSpec() }
     if (!force && base.value) body.base_updated_at = base.value
@@ -322,7 +327,7 @@ function pocket() {
   // embedded by the bot has to be the same object as one embedded by
   // this button.
   pocketSave('pipeline', specToPipelineConfig(currentSpec()),
-    `${plotName.value || 'Studio'} · ${plot.y || 'plot'}`)
+    defaultChartName(plotName.value || 'Studio'))
   pocketed.value = true
   setTimeout(() => { pocketed.value = false }, 2000)
 }
@@ -385,13 +390,13 @@ function pocket() {
     </section>
 
     <section class="grp">
-      <h2 class="grp-title">{{ $t('studio_plot.step_2_combine') }} <span class="hint">{{ $t('studio_plot.duckdb_sql_over') }} {{ activeSources.map((s) => s.name).join(', ') || $t('studio_plot.your_sources') }} {{ $t('studio_plot.runs_in_your_browser') }}</span></h2>
-      <QueryEditor v-model="transformSql" lang="sql" :schema="transformSchema" data-testid="plot-transform-sql" placeholder="SELECT q1.country, q1.value AS a, q2.value AS b FROM q1 JOIN q2 ON q1.country = q2.country" @run="runCombine" />
+      <h2 class="grp-title">{{ $t('studio_plot.step_2_combine') }} <span class="hint">{{ $t('studio_plot.duckdb_sql_over_sources', { sources: activeSources.map((s) => s.name).join(', ') || $t('studio_plot.your_sources') }) }}</span></h2>
+      <QueryEditor v-model="transformSql" lang="sql" :schema="transformSchema" data-testid="plot-transform-sql" :placeholder="'SELECT q1.country, q1.value AS a, q2.value AS b FROM q1 JOIN q2 ON q1.country = q2.country'" @run="runCombine" />
       <div class="row">
         <button type="button" class="sbtn sbtn--primary" data-testid="plot-combine" :disabled="combine.loading || !activeSources.length" @click="runCombine">
           {{ combine.loading ? $t('studio_plot.combining') : $t('studio_plot.run_combine') }}
         </button>
-        <span v-if="combine.result" class="meta">{{ combine.result.rows.length }} {{ $t('studio_plot.rows') }}</span>
+        <span v-if="combine.result" class="meta">{{ $t('studio_plot.rows_count', { count: fmtCount(combine.result.rows.length) }, combine.result.rows.length) }}</span>
         <span v-if="combine.error" class="err" data-testid="plot-error">{{ combine.error }}</span>
       </div>
       <div v-if="combine.result" class="twrap" data-testid="plot-result">
@@ -411,10 +416,10 @@ function pocket() {
           <label>{{ $t('studio_plot.value') }} <select v-model="plot.y" data-testid="plot-value"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
           <label>{{ $t('studio_plot.bivariate') }} <select v-model="plot.bivariate" data-testid="plot-bivariate"><option value="none">{{ $t('studio_plot.off') }}</option><option value="alpha">{{ $t('studio_plot.colour_opacity') }}</option><option value="choropleth">{{ $t('studio_plot.two_colour_matrix') }}</option></select></label>
           <label v-if="plot.bivariate !== 'none'">{{ $t('studio_plot.second_value') }} <select v-model="plot.y2" data-testid="plot-value2"><option v-for="c in numericCols" :key="c" :value="c">{{ c }}</option></select></label>
-          <label>{{ $t('studio_plot.level') }} <select v-model.number="plot.level" data-testid="plot-level"><option v-for="l in [0, 1, 2, 3]" :key="l" :value="l">NUTS {{ l }}</option></select></label>
+          <label>{{ $t('studio_plot.level') }} <select v-model.number="plot.level" data-testid="plot-level"><option v-for="l in [0, 1, 2, 3]" :key="l" :value="l" translate="no">{{ `NUTS ${l}` }}</option></select></label>
         </template>
         <template v-else-if="plot.chart === 'line'">
-          <label>X <select v-model="plot.x" data-testid="plot-x"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
+          <label><span translate="no">{{ 'X' }}</span> <select v-model="plot.x" data-testid="plot-x"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
           <div class="pmulti" data-testid="plot-series">
             <span class="pmulti-lbl">{{ $t('studio_plot.series') }}</span>
             <label v-for="c in numericCols" :key="c" class="pmulti-opt"><input v-model="plot.series" type="checkbox" :value="c" /> {{ c }}</label>
@@ -456,8 +461,8 @@ function pocket() {
           </div>
         </template>
         <template v-else>
-          <label>X <select v-model="plot.x" data-testid="plot-x"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
-          <label>Y <select v-model="plot.y" data-testid="plot-y"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
+          <label><span translate="no">{{ 'X' }}</span> <select v-model="plot.x" data-testid="plot-x"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
+          <label><span translate="no">{{ 'Y' }}</span> <select v-model="plot.y" data-testid="plot-y"><option v-for="c in combine.result.columns" :key="c" :value="c">{{ c }}</option></select></label>
         </template>
       </div>
       <ShareableChart v-if="plot.chart === 'atlas_map' || chartProps" :name="chartName" widget-type="pipeline" :config="pocketRecipe">

@@ -43,7 +43,7 @@ async function load() {
     finance.value = await getCountryPublicFinance(props.country.code)
     state.value = 'ready'
   } catch (err) {
-    state.value = /HTTP 404/.test(err.message) ? 'empty' : 'error'
+    state.value = err?.status === 404 ? 'empty' : 'error'
   }
 }
 watch(() => props.country.code, load, { immediate: true })

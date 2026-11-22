@@ -5,7 +5,13 @@
     "last_7_days": "Laatste 7 dagen",
     "last_hour": "Laatste uur",
     "input_tokens": "Invoertokens",
-    "output_tokens": "Uitvoertokens"
+    "output_tokens": "Uitvoertokens",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days} d",
+    "total_in": "Invoer: {count}",
+    "total_out": "Uitvoer: {count}",
+    "load_failed": "Gebruiksgegevens konden niet worden geladen"
   },
   "about": {
     "chip_company": "Zoek een bedrijf: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privacy & gegevensbeleid",
     "theme": "Thema",
     "title": "Account & instellingen",
-    "your_activity": "Uw activiteit"
+    "your_activity": "Uw activiteit",
+    "palette_auto": "automatisch",
+    "confirm_delete_account": "Je account en ALLE bijbehorende gegevens (verhalen, reacties, AI-gesprekken, profiel) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
   },
   "achievements": {
     "badges": "Badges",
@@ -294,7 +302,9 @@
     "working": "Bezig…",
     "xbrl_field_coverage": "XBRL-velddekking (%)",
     "show_more": "Meer tonen",
-    "loading_more": "Meer laden…"
+    "loading_more": "Meer laden…",
+    "public_open": "openbaar",
+    "public_auth": "ingelogde gebruikers"
   },
   "app_footer": {
     "about": "Over",
@@ -304,10 +314,11 @@
     "footer": "Voettekst",
     "help": "Help",
     "independent": "Onafhankelijk burgerinitiatief. Niet verbonden aan de Europese Unie.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-geolocatie door {name}"
   },
   "article": {
-    "by": "door"
+    "by_author": "door {author}"
   },
   "article_quality": {
     "button": "Kwaliteit beoordelen",
@@ -349,7 +360,21 @@
     "etl_runs": "Recente ETL-runs",
     "etl_runs_sub": "De laatste vier runs van elke geplande taak",
     "no_consumers": "Nog geen consumers geregistreerd.",
-    "no_etl_runs": "Nog geen ETL-runs vastgelegd."
+    "no_etl_runs": "Nog geen ETL-runs vastgelegd.",
+    "doc_title": "Assertiemonitor — Dargle",
+    "passing": "Geslaagd",
+    "warnings": "Waarschuwingen",
+    "failing": "Mislukt",
+    "refreshed_at": "Laatst ververst: {when}",
+    "severity_block": "blokkeren",
+    "severity_warn": "waarschuwen",
+    "failing_since": "mislukt sinds {when}",
+    "failing_for_days": "al {count} dag mislukt | al {count} dagen mislukt",
+    "lag_behind": "{count} achter",
+    "run_success": "Geslaagd",
+    "run_failed": "Mislukt",
+    "run_running": "Bezig",
+    "run_stuck": "Vastgelopen"
   },
   "assist": {
     "untitled_chat": "Nieuwe chat",
@@ -408,7 +433,41 @@
     "still_working": "Nog bezig met uw laatste bericht…",
     "reconnecting": "Opnieuw verbinden…",
     "connection_lost": "De verbinding is verbroken. De assistent werkt mogelijk nog: open dit gesprek later opnieuw om het antwoord te zien.",
-    "turn_running": "De assistent beantwoordt in dit gesprek nog een eerder bericht. Wacht tot hij klaar is, of stop hem."
+    "turn_running": "De assistent beantwoordt in dit gesprek nog een eerder bericht. Wacht tot hij klaar is, of stop hem.",
+    "phase": {
+      "connecting": "De assistent wordt gestart…",
+      "streaming": "Het antwoord wordt geschreven…",
+      "truncated": "De assistent heeft deze beurt geen uitvoer geproduceerd.",
+      "spent": "De assistent kon dit antwoord niet afmaken binnen het aantal stappen dat één beurt toestaat. Stel je vraag gerichter, of splits hem op."
+    },
+    "tool_label": {
+      "search_entities": "Entiteiten zoeken",
+      "investigate_entity": "Onderzoeken",
+      "find_paths": "Verbanden zoeken",
+      "propose_edit": "Wijziging voorstellen",
+      "read_document": "Het verhaal lezen",
+      "list_stories": "Verhalen ophalen",
+      "create_story": "Een verhaal aanmaken",
+      "set_title": "De titel instellen",
+      "set_abstract": "De samenvatting instellen",
+      "replace_body": "Het verhaal schrijven",
+      "replace_part": "Een passage bewerken",
+      "insert_widget": "Een widget toevoegen",
+      "insert_studio_plot": "Een grafiek toevoegen",
+      "studio_propose_query": "Een query voorstellen",
+      "query_graph": "De gegevensopslag bevragen",
+      "calculate": "Berekenen",
+      "ask_record_claims": "Per bewering noteren wat de gegevens laten zien",
+      "ask_log_gap": "Ontbrekende gegevens noteren",
+      "ask_add_chart": "De grafiek tekenen",
+      "get_company": "Een bedrijf opzoeken",
+      "get_authority": "Een instantie opzoeken",
+      "get_contracts": "Contracten ophalen",
+      "explore_graph": "De graaf verkennen",
+      "other": "Bezig"
+    },
+    "tool_step": "{label}: “{subject}”",
+    "edit_failed": "Bewerken mislukt: {error}"
   },
   "assist_panel": {
     "no_response": "Geen reactie ontvangen van de assistent."
@@ -435,8 +494,6 @@
     "updated": "Bijgewerkt",
     "value_scale": "Waardeschaal",
     "map_view_of_the_curated_eurostat_datasets": "Kaartweergave van de samengestelde Eurostat-datasets. Kies een metriek, een NUTS-niveau en een jaar.",
-    "no_datasets_registered_yet": "Nog geen datasets geregistreerd — de statistiekenopslag is online, maar de seed is nog niet geladen. Voer uit",
-    "to_populate_the_catalog": "om de catalogus te vullen.",
     "pick_a_dataset": "— kies een dataset —",
     "backend_hasnt_computed_slice_stats": "De backend heeft nog geen segmentstatistieken voor deze dataset berekend — valt terug op automatische schaling per jaar.",
     "unavailable": "(niet beschikbaar)",
@@ -475,7 +532,12 @@
     "theme_tax": "Belastingen",
     "theme_tourism": "Toerisme",
     "theme_transport": "Vervoer",
-    "theme_wealth": "Vermogen"
+    "theme_wealth": "Vermogen",
+    "no_datasets_run_command": "Nog geen gegevenssets geregistreerd — de statistiekopslag is online, maar de basisgegevens zijn nog niet geladen. Voer {command} uit om de catalogus te vullen.",
+    "pocket_name_default": "Atlaskaart",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Breng Europese statistieken in kaart op Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlaslegenda",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Openen in Atlas →",
     "atlas_map": "Atlaskaart",
     "loading_map_data": "Kaartgegevens laden…",
-    "no_data": "geen gegevens"
+    "no_data": "geen gegevens",
+    "dataset_required": "Atlas-widget: gegevensset is verplicht"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Aanbestedende dienst",
+    "authority_not_found": "Instantie niet gevonden",
+    "loading_authority_profile": "Instantie laden…",
+    "no_contracts": "Nog geen contracten geregistreerd voor deze instantie."
   },
   "balance": {
     "capital_structure": "Kapitaalstructuur"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Per rapportagejaar",
     "cdp_climate_disclosure": "CDP-klimaatrapportage",
     "cdp_scores_and_climate_reporting_score_d": "CDP-scores en klimaatrapportage — scoreverdeling en rapportagejaren",
-    "score_distribution": "Scoreverdeling"
+    "score_distribution": "Scoreverdeling",
+    "doc_title": "Datakwaliteit CDP — Dargle",
+    "companies_with_score": "Bedrijven met CDP-score"
   },
   "chapter_rail": {
     "chapters": "Hoofdstukken",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU-cohesiesubsidies",
-    "grant": "subsidie",
-    "attained": "behaald",
-    "eu_contribution": "EU-bijdrage",
     "project": "Project",
     "fund": "Fonds",
     "programme": "Programma",
     "eu_euro": "EU €",
-    "period": "Periode"
+    "period": "Periode",
+    "grants_attained": "geen subsidies verkregen | {count} subsidie verkregen | {count} subsidies verkregen",
+    "eu_contribution_amount": "{amount} EU-bijdrage"
   },
   "company_profile": {
     "company_not_found": "Bedrijf niet gevonden.",
@@ -595,7 +659,15 @@
     "mean": "Gemiddelde",
     "median": "Mediaan",
     "min": "Min",
-    "per_type_summary": "Samenvatting per type"
+    "per_type_summary": "Samenvatting per type",
+    "doc_title": "Graafverbondenheid — Dargle",
+    "subtitle": "Hoe goed elk entiteitstype met de rest van de graaf verbonden is. Geïsoleerd = knooppunten zonder enige relatie. Veel isolatie bij een type betekent meestal dat die gegevensbron is binnengekomen, maar dat de entiteitsresolutie nog niet bij is.",
+    "load_failed": "Verbondenheid kon niet worden geladen",
+    "load_error": "Kon verbondenheid niet laden: {error}",
+    "total_nodes": "Totaal knooppunten",
+    "snapshot_note": "Momentopname van {when} · elk uur ververst",
+    "p95": "p95",
+    "histogram_help": "Hoeveel knooppunten in elke klasse van het aantal verbindingen vallen. Een stapel bij “0” betekent veel wezen voor dat type; een lange staart naar rechts betekent dat een paar hubs domineren."
   },
   "contract": {
     "supplier_not_disclosed": "Leverancier niet bekendgemaakt in de aankondiging",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Geen EU-aanbestedingsgegevens gevonden voor dit bedrijf.",
     "top_authority": "Belangrijkste aanbestedende dienst",
     "top_sector_cpv": "Belangrijkste sector (CPV)",
-    "type": "Type"
+    "type": "Type",
+    "pocket_name": "{name} — Contracten",
+    "contractor": "Opdrachtnemer",
+    "authority": "Aanbestedende dienst",
+    "ted_thresholds_note": "TED dekt contracten boven {services} (diensten) / {works} (werken) in {count} EU-lidstaten.",
+    "date": "Datum",
+    "title": "Titel",
+    "value": "Waarde",
+    "open_contract_details": "Details van contract {id} openen",
+    "details_link": "Details →",
+    "view_details_link": "Details bekijken →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Contractwaarde in de tijd (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Percentage aanbestedingen met een enige inschrijver en risico-indicatoren volgens de EC Single Market Scoreboard / ECA CRI-methodiek — een indicator is een aanleiding om te kijken, geen bewijs van onregelmatigheden.",
     "ted_contracts": "TED-contracten",
     "tender_integrity": "Integriteit van aanbestedingen",
-    "total_eur_by_country_top_15": "Totaal EUR per land (Top 15)"
+    "total_eur_by_country_top_15": "Totaal EUR per land (Top 15)",
+    "doc_title": "Datakwaliteit TED-contracten — Dargle",
+    "field_value_eur": "Waarde (EUR)",
+    "field_cpv": "CPV-code",
+    "field_publication_date": "Publicatiedatum",
+    "field_title": "Titel",
+    "field_country": "Land",
+    "flag_single_bidder": "Eén inschrijver",
+    "flag_non_open": "Niet-openbare procedure",
+    "flag_no_call": "Geen oproep tot mededinging",
+    "flag_price_only": "Alleen laagste prijs",
+    "flag_count": "{count} signaal | {count} signalen",
+    "total_contracts": "Totaal contracten",
+    "total_eur_value": "Totale waarde in EUR",
+    "countries": "Landen",
+    "undisclosed_value": "Waarde niet bekendgemaakt",
+    "single_bidder_rate": "Aandeel met één inschrijver",
+    "single_bidder_contracts": "Contracten met één inschrijver",
+    "bidder_count_coverage": "Dekking aantal inschrijvers",
+    "procedure_type_coverage": "Dekking proceduretype",
+    "eur_conversion_success": "Geslaagde EUR-conversie",
+    "value_disclosed": "Waarde bekendgemaakt",
+    "contracts": "Contracten"
   },
   "cookie_consent_banner": {
     "accept": "Accepteren",
@@ -701,11 +805,11 @@
     "mild": "zwak",
     "moderate": "matig",
     "strong": "sterk",
-    "inverse": "invers",
     "self": "zelfde variabele",
     "hint": "Beweeg de muis over een cel of tik erop voor de exacte waarde.",
     "pick_at_least_two_numeric_columns": "Kies minstens twee numerieke kolommen om te correleren.",
-    "pearson_r": "Pearson r"
+    "pearson_r": "Pearson r",
+    "inverse_strength": "{strength} (omgekeerd)"
   },
   "countries": {
     "title": "Landen",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", de officiële database van de EU voor overheidsopdrachten. Financiële gegevens zijn afkomstig van",
     "company_identifiers_and": "(bedrijfsidentificatoren) en",
     "financial_statements": "(jaarrekeningen).",
-    "this_dashboard_shows_the_current_state": "Dit dashboard toont de huidige staat van de kennisgraaf. Gegevens worden dagelijks geladen vanuit TED en periodiek vernieuwd vanuit GLEIF. Alle records zijn herleidbaar tot hun bron via TED-aankondigingsnummers en LEI-nummers."
+    "this_dashboard_shows_the_current_state": "Dit dashboard toont de huidige staat van de kennisgraaf. Gegevens worden dagelijks geladen vanuit TED en periodiek vernieuwd vanuit GLEIF. Alle records zijn herleidbaar tot hun bron via TED-aankondigingsnummers en LEI-nummers.",
+    "filing_field_revenue": "Omzet",
+    "filing_field_net_income": "Nettowinst",
+    "filing_field_total_assets": "Totale activa",
+    "filing_field_equity": "Eigen vermogen",
+    "filing_field_operating_cashflow": "Operationele kasstroom",
+    "financial_years": "Boekjaren",
+    "filings": "Deponeringen",
+    "doc_title": "Datakwaliteit — Dargle",
+    "date_range": "{from} tot {to}",
+    "source_financials": "Financiële gegevens {source}",
+    "years_count": "{count} jaar | {count} jaar",
+    "sources_note": "Alle aanbestedingsgegevens komen uit {ted}, de officiële aanbestedingsdatabank van de EU. Financiële gegevens komen uit {gleif} (bedrijfsidentificatoren) en {edgar} / {esef} (jaarrekeningen).",
+    "pending_review_same_as": "Wacht op beoordeling (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Versheid van gegevens",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Live status van elke datakwaliteitsassertie — alleen mislukkingen worden getoond, met omschrijving en sinds wanneer. Elke 4 uur ververst.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Kies een dashboard — één per datapijplijn, plus een overzicht over alle bronnen.",
-    "overview": "Overzicht"
+    "overview": "Overzicht",
+    "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
     "data_view": "Gegevensweergave",
@@ -939,7 +1057,13 @@
     "use_the": "Gebruik de",
     "reviewed": "Beoordeeld",
     "pending": "In behandeling",
-    "tool_to_review_pending_duplicates": "hulpmiddel om openstaande duplicaten te beoordelen."
+    "tool_to_review_pending_duplicates": "hulpmiddel om openstaande duplicaten te beoordelen.",
+    "doc_title": "Datakwaliteit deduplicatie — Dargle",
+    "pending_review": "Wacht op beoordeling",
+    "total_same_as": "Totaal SAME_AS",
+    "reviewed_share": "Beoordeeld ({pct})",
+    "pending_share": "Openstaand ({pct})",
+    "review_tool_note": "Gebruik de tool {tool} om openstaande duplicaten te beoordelen."
   },
   "communications": {
     "copy_link": "Link kopiëren",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC-financiële overzichten — XBRL-velddekking en indieningstrends",
-    "us_edgar_financials": "US EDGAR-financiële gegevens"
+    "us_edgar_financials": "US EDGAR-financiële gegevens",
+    "doc_title": "Datakwaliteit EDGAR — Dargle",
+    "us_companies": "Amerikaanse bedrijven"
   },
   "entity_mention": {
     "remove_mention": "Vermelding verwijderen"
@@ -1173,7 +1299,8 @@
     "your_name": "uw naam"
   },
   "entity_side": {
-    "entity_details": "Entiteitsdetails"
+    "entity_details": "Entiteitsdetails",
+    "open_full_profile": "Volledig profiel openen →"
   },
   "errata": {
     "icon_title": "Dit contract is gewijzigd — klik om te zien wat er is veranderd",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF-financiële gegevens",
     "european_financial_statements_xbrl_cover": "Europese financiële overzichten — XBRL-dekking en verdeling per land",
-    "filings_by_country": "Indieningen per land"
+    "filings_by_country": "Indieningen per land",
+    "doc_title": "Datakwaliteit ESEF — Dargle",
+    "eu_companies": "EU-bedrijven"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Status:",
     "status_2": "Status",
     "success": "Geslaagd",
-    "summary": "Samenvatting"
+    "summary": "Samenvatting",
+    "doc_title": "ETL-uitvoeringen — Datakwaliteit Dargle",
+    "subtitle": "Recente CronJob-aanroepen uit {table}. Vervangt de oude Uptime-Kuma-pings; één rij per loader-uitvoering.",
+    "load_error": "Laden mislukt: {error}",
+    "runs_last_n": "Uitvoeringen (laatste {count})",
+    "successful": "Geslaagd",
+    "in_progress": "Bezig",
+    "crashed_running_6h": "Gecrasht (loopt >6 u)",
+    "status_crashed": "Gecrasht",
+    "no_runs": "Nog geen uitvoeringen geregistreerd. De ETL-CronJobs zijn nog opgeschort, of de tabel {table} is nog niet aangemaakt — controleer de bootstrap-job van de gitops-infra."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU-cohesiebeleidsprojecten — financiering, begunstigden en geografische spreiding",
     "eu_knowledge_graph": "EU-kennisgraf",
     "projects_by_country_top_15": "Projecten per land (Top 15)",
-    "projects_by_fund_top_10": "Projecten per fonds (Top 10)"
+    "projects_by_fund_top_10": "Projecten per fonds (Top 10)",
+    "doc_title": "Datakwaliteit EU-kennisgraaf — Dargle",
+    "total_projects": "Totaal projecten",
+    "beneficiary_links": "Koppelingen met begunstigden",
+    "eu_contribution": "EU-bijdrage"
   },
   "feed": {
     "all_briefings": "Alle briefings",
@@ -1257,7 +1399,6 @@
     "membership_hint": "De volgorde geldt alleen voor deze groep; dezelfde query kan elders anders staan.",
     "move_down": "Omlaag",
     "move_up": "Omhoog",
-    "n_queries": "{n} query's",
     "name": "Naam",
     "named_queries": "Benoemde query's",
     "named_queries_intro": "Samengestelde query's waarop feeds zich abonneren. Bekijk een voorbeeld, toets aan het feedcontract en publiceer.",
@@ -1284,13 +1425,24 @@
     "visibility": "Zichtbaarheid",
     "waiver_placeholder": "Waarom deze query hem niet nodig heeft",
     "waivers": "Ontheffingen",
-    "waivers_hint": "Een ontbrekende parameter kan ontheven worden, maar alleen met een geschreven reden, die bij het oordeel wordt bewaard."
+    "waivers_hint": "Een ontbrekende parameter kan ontheven worden, maar alleen met een geschreven reden, die bij het oordeel wordt bewaard.",
+    "queries_count": "geen query's | 1 query | {count} query's",
+    "visibility_public": "openbaar",
+    "visibility_admin": "beheerders",
+    "status_draft": "concept",
+    "status_published": "gepubliceerd",
+    "status_retired": "buiten gebruik"
   },
   "firds_d_q": {
     "by_instrument_type": "Per instrumenttype",
     "esma_financial_instruments_reference_dat": "ESMA-referentiegegevens van financiële instrumenten — ISIN-dekking, instrumenttypes, handelsplaatsen",
     "firds_instruments": "FIRDS-instrumenten",
-    "top_trading_venues_mic": "Belangrijkste handelsplaatsen (MIC)"
+    "top_trading_venues_mic": "Belangrijkste handelsplaatsen (MIC)",
+    "doc_title": "Datakwaliteit FIRDS — Dargle",
+    "total_instruments_with_isin": "Totaal instrumenten (met ISIN)",
+    "with_ticker": "Met ticker",
+    "without_ticker": "Zonder ticker",
+    "ticker_coverage": "Tickerdekking"
   },
   "flower_button": {
     "cap_tooltip": "Je hebt dit verhaal het maximum van {max} bloemen gegeven",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Bedrijven per land (Top 30)",
     "gleif_companies": "GLEIF-bedrijven",
-    "global_lei_directory_entity_identificati": "Wereldwijde LEI-directory — entiteitsidentificatie en concernstructuur"
+    "global_lei_directory_entity_identificati": "Wereldwijde LEI-directory — entiteitsidentificatie en concernstructuur",
+    "doc_title": "Datakwaliteit GLEIF — Dargle",
+    "total_companies": "Totaal bedrijven",
+    "with_lei": "Met LEI",
+    "subsidiary_links": "Koppelingen met dochterondernemingen",
+    "orphan_subsidiaries": "Verweesde dochterondernemingen",
+    "lei_coverage": "LEI-dekking",
+    "active_companies": "Actieve bedrijven"
   },
   "grant": {
     "beneficiaries": "Ontvangers",
@@ -1434,13 +1593,13 @@
     "n_removed": "{n} verwijderd",
     "no_change": "Geen zichtbare wijziging",
     "no_revisions": "Nog geen opgeslagen versies.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Review openen",
+    "published_via": "gepubliceerd via “{title}”",
     "restore": "Herstellen",
     "restored": "Hersteld",
     "show_history": "Geschiedenis",
     "title": "Geschiedenis",
-    "unreviewed": "no second reader"
+    "unreviewed": "geen tweede lezer"
   },
   "home": {
     "overview": "Overzicht",
@@ -1456,7 +1615,8 @@
     "procurement": "Aanbestedingen",
     "contracts": "Opdrachten",
     "business_map": "Bedrijvenkaart",
-    "discussions": "Discussies"
+    "discussions": "Discussies",
+    "no_financial_data": "Geen financiële gegevens beschikbaar voor deze entiteit."
   },
   "income": {
     "revenue_amp_net_income": "Omzet &amp; nettowinst"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Beschrijf het probleem uitgebreid (Markdown ondersteund)",
     "entity_id": "Entiteits-ID",
     "issue_type": "Issue-type",
-    "title": "Titel"
+    "title": "Titel",
+    "type_incorrect_data": "Onjuiste gegevens",
+    "type_duplicate_entity": "Dubbele entiteit",
+    "type_missing_connection": "Ontbrekende koppeling",
+    "type_missing_entity": "Ontbrekende entiteit",
+    "type_other": "Overig"
   },
   "issue_create_modal": {
     "eg_company": "bijv. bedrijf",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Nog geen reacties.",
     "post_comment": "Reactie plaatsen",
     "reject": "Weigeren",
-    "resolve": "Oplossen"
+    "resolve": "Oplossen",
+    "by_author": "door {author}",
+    "comments_heading": "Reacties ({count})"
   },
   "issues": {
     "loading_issues": "Issues laden...",
     "no_issues_found": "Geen issues gevonden.",
     "all": "Alle",
     "open": "Open",
-    "resolved": "Opgelost"
+    "resolved": "Opgelost",
+    "comments_count": "geen reacties | 1 reactie | {count} reacties",
+    "status_open": "open",
+    "status_resolved": "opgelost",
+    "status_rejected": "afgewezen",
+    "status_closed": "gesloten",
+    "vote_score": "{count} stemmen | {count} stem | {count} stemmen"
   },
   "legislative_d_q": {
     "title": "EU-wetgeving",
@@ -1568,7 +1741,20 @@
     "by_year": "Besluiten per jaar (sinds 2011)",
     "pipeline_ok": "Dagelijkse spiegelsynchronisatie in orde — laatste run",
     "pipeline_never": "De dagelijkse spiegelsynchronisatie heeft in deze omgeving nog nooit gedraaid.",
-    "pipeline_bad": "Probleem met de dagelijkse spiegelsynchronisatie"
+    "pipeline_bad": "Probleem met de dagelijkse spiegelsynchronisatie",
+    "doc_title": "Datakwaliteit EU-wetgeving — Dargle",
+    "latest_act": "Nieuwste handeling in spiegel",
+    "legal_acts_works": "Rechtshandelingen (werken)",
+    "language_versions": "Taalversies",
+    "published_formats": "Gepubliceerde formaten",
+    "mirror_triples": "Triples in spiegel",
+    "acts_with_eli": "Handelingen met een ELI-identificator",
+    "run_failed": "mislukt",
+    "run_running": "bezig",
+    "pipeline_ok_at": "Dagelijkse spiegelsynchronisatie in orde — laatste uitvoering {when}",
+    "pipeline_bad_status": "Probleem met dagelijkse spiegelsynchronisatie: {status} ({when})",
+    "span_range": "Dekkingsperiode: {from} → {to}",
+    "named_graph": "Benoemde graaf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Gewijzigd door de assistent sinds je laatste bezoek",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registranten gekoppeld aan een bekend bedrijf via de consolidator (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Categorieverdeling van registranten",
     "top_declared_spenders": "Grootste opgegeven bestedingen",
-    "by_declared_annual_lobbying_cost_ceiling": "Op basis van het opgegeven jaarlijkse maximum aan lobbykosten."
+    "by_declared_annual_lobbying_cost_ceiling": "Op basis van het opgegeven jaarlijkse maximum aan lobbykosten.",
+    "doc_title": "Datakwaliteit lobbying — Dargle",
+    "lobbyists": "Lobbyisten",
+    "ep_pass_holders": "Houders van een EP-toegangspas",
+    "matched_to_company": "Gekoppeld aan bedrijf",
+    "company_match_rate": "Koppelingsgraad bedrijven",
+    "registrations": "Inschrijvingen"
   },
   "lobbyist": {
     "lobbyist": "Belangenvertegenwoordiger",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "of ga verder met",
     "sign_in_with_token": "Aanmelden met token",
     "paste_a_jwt_token": "Plak een JWT-token",
-    "go": "Ga"
+    "go": "Ga",
+    "manual_token_unsupported": "Inloggen met een handmatig token wordt niet meer ondersteund. Gebruik e-mail en wachtwoord of log in met Google."
   },
   "mcp_tokens": {
     "title": "Verbind je AI-assistent",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderatielogboek",
     "no_flagged_content": "Geen gemarkeerde inhoud.",
     "no_moderation_actions_yet": "Nog geen moderatieacties.",
-    "review_flagged_content_and_moderation_hi": "Bekijk gemarkeerde inhoud en moderatiegeschiedenis"
+    "review_flagged_content_and_moderation_hi": "Bekijk gemarkeerde inhoud en moderatiegeschiedenis",
+    "no_reason_given": "Geen reden opgegeven",
+    "flags_count": "geen markeringen | 1 markering | {count} markeringen",
+    "by_moderator": "door {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Geen reeksen om weer te geven."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Nog geen verhalen. Begin uw eerste hierboven.",
     "or_read_recent_public_stories": "Of lees recente openbare verhalen →",
     "start_a_new_story": "Begin een nieuw verhaal",
-    "story": "Verhaal"
+    "story": "Verhaal",
+    "dossiers": "Dossiers",
+    "untitled_analysis": "Naamloze analyse",
+    "untitled_dossier": "Naamloos dossier"
   },
   "nav": {
     "account": "Account",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-classificatie — geografische dekking van bedrijven en autoriteiten",
     "nuts_regions": "NUTS-regio's",
     "regions_by_level": "Regio's per niveau",
-    "top_nuts_0_regions_by_company_count": "Top NUTS 0-regio's per aantal bedrijven"
+    "top_nuts_0_regions_by_company_count": "Top NUTS 0-regio's per aantal bedrijven",
+    "doc_title": "Datakwaliteit NUTS-regio's — Dargle",
+    "total_regions": "Totaal regio's",
+    "companies_linked": "Gekoppelde bedrijven",
+    "authorities_linked": "Gekoppelde instanties",
+    "company_coverage": "Dekking bedrijven",
+    "level_n": "Niveau {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & beleggingsfondsen",
     "subtitle": "Verrijking van noteringen — soorten effecten, werkmaatschappijen versus gepoolde vehikels",
     "by_security_type": "Noteringen per soort effect",
-    "funds_by_type": "Fondsen per soort vehikel"
+    "funds_by_type": "Fondsen per soort vehikel",
+    "doc_title": "Datakwaliteit OpenFIGI & fondsen — Dargle",
+    "listings": "Noteringen",
+    "companies_with_listing": "Bedrijven met een notering",
+    "investment_funds": "Beleggingsfondsen",
+    "fund_unit_listings": "Noteringen van fondsrechten",
+    "field_coverage": "Dekking {field}",
+    "dual_label_alert": "⚠ {count} knooppunt heeft ZOWEL {company} ALS {fund} — de relabel-invariant is geschonden, voer {command} uit. | ⚠ {count} knooppunten hebben ZOWEL {company} ALS {fund} — de relabel-invariant is geschonden, voer {command} uit."
   },
   "overview_d_q": {
     "cohesion": "Cohesie",
@@ -1857,7 +2069,29 @@
     "projects": "projecten",
     "companies": "Bedrijven",
     "companies_2": "bedrijven",
-    "graph_totals": "Graaftotalen"
+    "graph_totals": "Graaftotalen",
+    "doc_title": "Overzicht datakwaliteit — Dargle",
+    "overlap_contracts_cohesion": "Contracten + cohesie",
+    "overlap_contracts_lobby": "Contracten + lobby",
+    "overlap_listed_contracts": "Beursgenoteerd + contracten",
+    "sanctions_matched": "Gekoppelde sancties",
+    "alpha2_codes": "Alpha-2-codes",
+    "alpha3_codes": "Alpha-3-codes",
+    "other_format": "Ander formaat",
+    "no_country": "Geen land",
+    "alpha3_pct": "% alpha-3",
+    "alpha2_pct": "% alpha-2",
+    "companies_still_alpha_2": "{count} bedrijf gebruikt nog een alpha-2-landcode in plaats van ISO 3166-1 alpha-3. | {count} bedrijven gebruiken nog alpha-2-landcodes in plaats van ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Sancties ({count} entiteit) | Sancties ({count} entiteiten)",
+    "cohesion_projects_heading": "Cohesieprojecten ({count} project) | Cohesieprojecten ({count} projecten)",
+    "companies_heading": "Bedrijven ({count} bedrijf) | Bedrijven ({count} bedrijven)",
+    "field_name": "Naam",
+    "field_sanction_regime": "Sanctieregime",
+    "field_start_date": "Begindatum",
+    "field_nuts_code": "NUTS-code",
+    "field_nuts_linked": "NUTS gekoppeld",
+    "field_lei": "LEI",
+    "field_country": "Land"
   },
   "petitions": {
     "title": "Petities",
@@ -1874,7 +2108,6 @@
     "legislation": "Wetgeving",
     "organizers": "Organisatoren",
     "funding": "Financiering",
-    "sponsors": "sponsors",
     "official_page": "Officiële petitiepagina",
     "answer_documented": "Antwoord van de Commissie gedocumenteerd, nog niet koppelbaar",
     "no_legislation": "Nog geen gekoppelde wetgeving.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "In het kort",
     "machine_summary": "Door een machine geschreven samenvatting",
-    "not_in_language": "Het register publiceert dit initiatief niet in uw taal; het wordt in het Engels getoond."
+    "not_in_language": "Het register publiceert dit initiatief niet in uw taal; het wordt in het Engels getoond.",
+    "sponsors_count": "geen financiers | {count} financier | {count} financiers"
   },
   "pocket_button": {
     "add_to_investigation": "Aan onderzoek toevoegen",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Aandelenkoersen",
     "subtitle": "EOD-koerslaag — actualiteit van de fetcher-index versus het uit de graaf geëxporteerde universum",
-    "detail": "Dekkingsdetail"
+    "detail": "Dekkingsdetail",
+    "doc_title": "Datakwaliteit aandelenkoersen — Dargle",
+    "files_missing": "⚠ Bestanden van de koerspipeline ontbreken op NFS (index: {index}, universum: {universe}) — controleer {universe_job} (02:30) en {fetcher_job} (03:00).",
+    "file_ok": "in orde",
+    "file_missing": "ONTBREEKT",
+    "tickers_tracked": "Gevolgde tickers",
+    "fresh_7d": "Actueel (≤7 d)",
+    "stale_30d": "Verouderd (>30 d)",
+    "no_data_on_yahoo": "Geen gegevens op Yahoo",
+    "universe_backlog": "Achterstand universum",
+    "freshness_7d": "Actualiteit (7 d)",
+    "graph_universe_coverage": "Dekking graafuniversum",
+    "coverage_detail": "{symbols} symbool gevraagd door de graaf ({covered} al gevolgd) · recentste koers in totaal: {latest} · nooit opgehaald: {never} | {symbols} symbolen gevraagd door de graaf ({covered} al gevolgd) · recentste koers in totaal: {latest} · nooit opgehaald: {never}"
   },
   "privacy": {
     "access": "Toegang",
@@ -1954,7 +2200,6 @@
     "port": "Overdraagbaarheid",
     "privacy_policy": "Privacybeleid",
     "rectify": "Rectificeren",
-    "to_exercise_any_of_these_rights_contact_": "Om deze rechten uit te oefenen kunt u contact met ons opnemen via",
     "under_the_gdpr_you_have_the_right_to": "Onder de AVG hebt u het recht om:",
     "when_you_sign_in_we_collect_and_store": "Wanneer u inlogt, verzamelen en bewaren wij:",
     "your": "Uw",
@@ -1996,7 +2241,8 @@
     "location": "5. Uw globale locatie",
     "location_estimate": "Om zoekresultaten bij u in de buurt eerst te tonen, vraagt de zoekpagina onze server in welke regio u zich waarschijnlijk bevindt. De server zoekt uw IP-adres op in een database die op onze eigen servers staat (IP to City Lite van DB-IP, onder CC BY 4.0), zodat geen externe dienst het ontvangt, en antwoordt met een regio. Het opzoeken wordt niet opgeslagen.",
     "location_use": "Uw browser stuurt de regio vervolgens mee met elke zoekopdracht: resultaten uit die regio komen hoger te staan en er wordt niets weggelaten. De regio komt niet in onze serverlogs terecht. Op de zoekpagina kunt u een andere regio kiezen of dit uitzetten; die keuze blijft in uw browser.",
-    "location_basis": "gerechtvaardigd belang om u relevante resultaten te tonen (art. 6, lid 1, onder f, AVG)."
+    "location_basis": "gerechtvaardigd belang om u relevante resultaten te tonen (art. 6, lid 1, onder f, AVG).",
+    "exercise_rights_contact": "Neem contact met ons op via {email} om een van deze rechten uit te oefenen."
   },
   "procurement_theme": {
     "public_procurement": "Overheidsopdrachten",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Winnaars geconsolideerd naar hun uiteindelijke moederonderneming — zodat \"Bedrijf X won €2 mln\" wordt \"Groep Y won €400 mln over 30 dochterondernemingen\". Beschikbaar zodra de herinname van de eigendomsgraaf is voltooid.",
     "source_and_pipeline": "Bron & pipeline",
     "ted_contracts_pipeline_health": "TED-contracten — pipelinegezondheid",
-    "open_operational_ted_dashboard": "Open het operationele TED-contractendashboard →"
+    "open_operational_ted_dashboard": "Open het operationele TED-contractendashboard →",
+    "doc_title": "Overheidsopdrachten — Dargle",
+    "flag_no_awarded_value": "Geen gegunde waarde",
+    "flag_zero_value": "Waarde nul",
+    "flag_concession_negative": "Negatieve waarde (concessie)",
+    "flag_value_disagreement": "Gunning wijkt af van raming",
+    "flag_implausible_magnitude": "Onwaarschijnlijke grootteorde",
+    "flag_unverified_single_signal": "Niet-geverifieerde enkele waarde",
+    "flagged_excluded": "{count} contract ({pct}) is gemarkeerd en uitgesloten van de bovenstaande cijfers. | {count} contracten ({pct}) zijn gemarkeerd en uitgesloten van de bovenstaande cijfers."
   },
   "profile": {
     "account_settings": "Accountinstellingen",
@@ -2072,7 +2326,8 @@
     "byo_title": "Gebruik in plaats daarvan je eigen model",
     "byo_intro": "Optioneel. Met een sleutel van Anthropic, Mistral of OpenAI gebruikt de assistent in plaats daarvan het model van die aanbieder, door hen aan jou gefactureerd.",
     "model_rate": "~{n} woorden/s",
-    "model_short_context": "kort geheugen ({n} tokens)"
+    "model_short_context": "kort geheugen ({n} tokens)",
+    "enter_api_key": "Voer een API-sleutel in."
   },
   "public_spending": {
     "intro": "Zoek EU-bedrijven, aanbestedende diensten, lobbyisten en door de EU gefinancierde projecten. Of blader door wat groot is in jouw land.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Carrouselpositie",
-    "recently_published_data_stories": "Onlangs gepubliceerde dataverhalen"
+    "recently_published_data_stories": "Onlangs gepubliceerde dataverhalen",
+    "carousel": "carrousel",
+    "show_story_n_of_total": "Verhaal {n} van {total} tonen",
+    "story_n_of_total": "Verhaal {n} van {total}"
   },
   "region_input": {
     "placeholder": "Zoek een regio of land",
@@ -2133,7 +2391,8 @@
   },
   "report": {
     "edit": "Bewerken",
-    "reading_time": "{n} min lezen"
+    "reading_time": "{n} min lezen",
+    "language_switch_rate_limited": "Te veel verzoeken op dit moment — probeer die taal zo meteen opnieuw."
   },
   "report_editor": {
     "brief_abstract": "Korte samenvatting...",
@@ -2152,7 +2411,15 @@
     "region_label": "Regio",
     "region_none": "geen",
     "region_eu": "Europese Unie",
-    "more_actions": "Meer acties"
+    "more_actions": "Meer acties",
+    "story_changed_elsewhere": "Dit verhaal is elders gewijzigd.",
+    "text_not_saved_nothing_overwritten": "Je tekst is niet opgeslagen en er is niets overschreven.",
+    "translation_marked_up_to_date": "Vertaling gemarkeerd als bijgewerkt",
+    "image_upload_failed": "Uploaden van afbeelding mislukt: {error}",
+    "applied_locally_save_failed": "Lokaal toegepast, maar opslaan mislukt: {error}",
+    "translation_saved": "Vertaling opgeslagen",
+    "story_saved": "Verhaal opgeslagen",
+    "save_failed": "Opslaan mislukt: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Stel een nieuw wachtwoord in",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Uw wachtwoord is gewijzigd en alle sessies zijn afgemeld. U wordt doorgestuurd naar de aanmeldpagina…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
+    "add_comment": "Reageren",
+    "asked_of_me": "aan mij gevraagd",
+    "back_to_editor": "Terug naar de editor",
+    "behind": "De gepubliceerde tekst is intussen {n} versie(s) verder. Werk deze review bij voordat je publiceert.",
+    "behind_warning": "De gepubliceerde tekst is gewijzigd terwijl dit openstond. Er is niets overschreven.",
+    "comment": "Plaatsen",
+    "comment_placeholder": "Wat vind je van dit deel?",
+    "invite": "Uitnodigen",
+    "invite_placeholder": "Gebruikers-ID",
+    "invite_reviewer": "Een reviewer uitnodigen",
+    "kind_article": "Review van het artikel",
+    "kind_change": "Review van wijzigingen",
+    "loading": "Laden…",
+    "mark_done": "Markeren als afgerond",
+    "my_reviews": "Mijn reviews",
+    "n_open_comments": "{n} open opmerking(en)",
     "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
+    "none_yet": "Nog geen reviews.",
+    "not_found": "Deze review is niet beschikbaar.",
+    "nothing_to_review": "Niets te reviewen — je concept komt overeen met wat er gepubliceerd is.",
+    "publish": "Publiceren",
+    "published": "Gepubliceerd",
+    "request_review": "Review aanvragen",
+    "resolve": "Afhandelen",
+    "review": "Nakijken",
+    "reviewer_invited": "Reviewer uitgenodigd",
+    "start_self_review": "Zelfreview starten",
+    "started_by_me": "door mij gestart",
+    "state_closed": "ingetrokken",
+    "state_completed": "afgerond",
+    "state_merged": "gepubliceerd",
     "state_open": "open",
-    "withdraw": "Withdraw"
+    "withdraw": "Intrekken"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Gesanctioneerde entiteiten — personen, organisaties, dekking van regimes en bedrijfsmatching",
-    "top_sanction_regimes": "Belangrijkste sanctieregimes"
+    "top_sanction_regimes": "Belangrijkste sanctieregimes",
+    "doc_title": "Datakwaliteit sancties — Dargle",
+    "total_sanctioned_entities": "Totaal gesanctioneerde entiteiten",
+    "persons": "Personen",
+    "organisations": "Organisaties",
+    "matched_to_companies": "Gekoppeld aan bedrijven",
+    "company_match_rate": "Koppelingsgraad bedrijven"
   },
   "schema_panel": {
     "schema": "Schema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Pipelinestatistieken niet beschikbaar.",
-    "no_events_recorded_in_the_window": "Geen gebeurtenissen vastgelegd in het tijdvenster."
+    "no_events_recorded_in_the_window": "Geen gebeurtenissen vastgelegd in het tijdvenster.",
+    "pipeline_health": "Pipelinegezondheid",
+    "events": "Gebeurtenissen"
   },
   "sparql": {
-    "discoverable_json": "geeft dezelfde documentatie terug als JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "Endpoint-URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Bevraag de open datasets die Dargle spiegelt — EU-recht uit EUR-Lex (CELLAR), de thesaurus EuroVoc en Wikidata — rechtstreeks vanuit de browser, of koppel het endpoint aan OpenRefine, een notebook of je eigen tools. Dargles eigen graaf van bedrijven, contracten en overheden bevraag je in Data Studio.",
     "limits": "Limieten",
     "method": "Methode",
-    "post": "POST",
     "query_cap_note": "4 KB query-limiet; alleen-lezen (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE-trefwoorden worden geweigerd.",
     "query_failed": "Query mislukt:",
     "response": "Antwoord",
@@ -2294,11 +2566,8 @@
     "no_rows": "De query is uitgevoerd en heeft niets gevonden.",
     "query_returned_no_projected_columns": "Query gaf geen geprojecteerde kolommen terug.",
     "example_queries": "Voorbeeldquery's",
-    "click": "Klik",
     "use_this_query": "Deze query gebruiken",
-    "drop_query_into_editor_hint": "om er een in de bovenstaande editor te plaatsen.",
     "vocabularies_note": "Elke spiegel behoudt het vocabulaire van zijn bron: de CELLAR-ontologie (cdm:) voor EU-recht, SKOS voor EuroVoc en de eigen eigenschappen van Wikidata.",
-    "row": "rij",
     "triple_store_inventory": "Triple-store-inventaris — elke benoemde graaf",
     "sanity_check_store_data": "Controle: toont welke gegevens er nu in de store staan.",
     "eu_act_by_celex": "Een EU-handeling op CELEX-nummer",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Wat Wikidata zegt over de Europese Commissie",
     "wikidata_facts_hint": "Directe beweringen uit de Wikidata-spiegel. Vervang Q8880 door elk ander Wikidata-id.",
     "first_look": "Eerste blik op de opslag",
-    "first_look_hint": "Tien triples rechtstreeks uit de graaf — de snelste controle dat alles werkt."
+    "first_look_hint": "Tien triples rechtstreeks uit de graaf — de snelste controle dat alles werkt.",
+    "method_details": "{post} met een {type}-body {body}. {get} geeft dezelfde documentatie terug als JSON.",
+    "rows_in_ms": "geen rijen in {ms} ms | {count} rij in {ms} ms | {count} rijen in {ms} ms",
+    "use_this_query_hint": "Klik op {button} om er een in de editor hierboven te zetten."
   },
   "story_editor_toolbar": {
     "blockquote": "Citaat",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Doorstreept",
     "table": "Tabel",
     "underline_u": "Onderstreept (⌘U)",
-    "widget_from_pocket": "Widget uit Pocket"
+    "widget_from_pocket": "Widget uit Pocket",
+    "enter_url": "URL invoeren",
+    "bold": "Vet",
+    "italic": "Cursief",
+    "underline": "Onderstrepen",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Bronnen",
     "this_project_has_no_queries_yet": "Dit project heeft nog geen query's.",
     "step_2_combine": "2 · Combineren",
-    "duckdb_sql_over": "— DuckDB SQL over",
     "your_sources": "uw bronnen",
-    "runs_in_your_browser": "(draait in uw browser)",
     "combining": "Combineren…",
     "run_combine": "Uitvoeren & combineren",
-    "rows": "rijen",
     "step_3_plot": "3 · Grafiek",
     "chart": "Grafiek",
     "nuts_column": "NUTS-kolom",
@@ -2402,7 +2679,13 @@
     "line": "Lijn",
     "correlation": "Correlatie",
     "stat": "Statistiek",
-    "map": "Kaart"
+    "map": "Kaart",
+    "untitled_plot": "Naamloze grafiek",
+    "edit_the_join_keys": "bewerk de join-sleutels",
+    "pick_at_least_one_query": "Kies minstens één query om te combineren",
+    "plot_fallback_name": "grafiek",
+    "duckdb_sql_over_sources": "— DuckDB-SQL over {sources} (draait in je browser)",
+    "rows_count": "geen rijen | 1 rij | {count} rijen"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Schrijf uw query — Ctrl/Cmd+Enter om uit te voeren",
     "running": "Uitvoeren…",
     "run_query": "Query uitvoeren",
-    "rows": "rijen",
-    "cols": "kolommen",
     "query_ran_no_rows": "Query succesvol uitgevoerd — geen rijen geretourneerd.",
     "showing_first_100_of": "Eerste 100 weergegeven van",
     "rows_2": "rijen.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Accepteren",
     "proposal_reject": "Afwijzen",
     "proposal_applying": "Toepassen…",
-    "proposal_error": "De wijziging kon niet worden opgeslagen: {error}"
+    "proposal_error": "De wijziging kon niet worden opgeslagen: {error}",
+    "rows_count": "geen rijen | 1 rij | {count} rijen",
+    "columns_count": "geen kolommen | 1 kolom | {count} kolommen"
   },
   "studio_share_modal": {
     "share": "Delen",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div.rend.",
     "week_52_high": "52w hoog",
     "week_52_low": "52w laag",
-    "all": "Alles"
+    "all": "Alles",
+    "period_months": "{n}M",
+    "period_years": "{n}J",
+    "could_not_load_price_data": "Kon geen koersgegevens laden voor {name}.",
+    "no_price_data_in_period": "Geen koersgegevens beschikbaar voor {name} in de gekozen periode.",
+    "open": "Opening",
+    "open_short": "O",
+    "high": "Hoogste",
+    "high_short": "H",
+    "low": "Laagste",
+    "low_short": "L",
+    "close": "Slot",
+    "close_short": "S",
+    "could_not_load_price_data_unnamed": "Kon geen koersgegevens laden voor deze entiteit.",
+    "no_price_data_in_period_unnamed": "Geen koersgegevens beschikbaar voor deze entiteit in de gekozen periode."
   },
   "table_controls_overlay": {
     "add_row": "+ Rij",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Voeg een tag toe…",
     "remove_tag_aria": "Tag {tag} verwijderen",
-    "tags": "Labels"
+    "tags": "Labels",
+    "max_tags_reached": "Maximum van {count} tag bereikt. Verwijder deze om een andere toe te voegen. | Maximum van {count} tag bereikt. Verwijder deze om een andere toe te voegen. | Maximum van {count} tags bereikt. Verwijder er een om een andere toe te voegen."
   },
   "theme": {
     "dark": "Donker",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Nog geen specifiek dashboard.",
     "deeper_insights": "Diepere inzichten",
     "coming_soon": "binnenkort beschikbaar",
-    "no_configuration_yet": "Dit thema heeft nog geen configuratie."
+    "no_configuration_yet": "Dit thema heeft nog geen configuratie.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Thema — Dargle",
+    "open_dashboard": "Open het {source}-dashboard →"
   },
   "ticker_card": {
     "active": "Actief",
@@ -2521,13 +2822,10 @@
     "close_financials": "Financiële gegevens sluiten",
     "history": "Geschiedenis",
     "taking_longer_than_expected": "Duurt langer dan verwacht…",
-    "data_as_of": "gegevens per",
     "link_copied": "Link gekopieerd",
     "copy_link": "Link kopiëren",
     "copied": "Gekopieerd!",
     "copy_link_to_this_view": "Link naar deze weergave kopiëren",
-    "could_not_load_data_for": "Kon gegevens niet laden voor",
-    "this_entity": "deze entiteit",
     "annual_data": "Jaargegevens",
     "metric": "Metriek",
     "averages": "Gemiddelden",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Gem. FCF-rendement",
     "avg_div_yield": "Gem. div.rendement",
     "free_cashflow": "Vrije kasstroom",
-    "net_margin": "Nettomarge"
+    "net_margin": "Nettomarge",
+    "years_short": "{n}J",
+    "entity_profile": "Entiteitsprofiel",
+    "view_financial_overview": "Financieel overzicht",
+    "view_enterprise_valuation": "Ondernemingswaarde",
+    "view_price_summary": "Koersoverzicht",
+    "view_income_growth": "Inkomsten & groei",
+    "view_cash_flow": "Kasstroom",
+    "view_balance_sheet": "Balans",
+    "view_fundamentals": "Fundamentele gegevens",
+    "not_available": "n.v.t.",
+    "eps": "WPA",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "gegevens per {year}",
+    "could_not_load_data_for_name": "Kon geen gegevens laden voor {name}.",
+    "could_not_load_data_for_this_entity": "Kon geen gegevens laden voor deze entiteit."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Geen tickers gevonden voor &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Gematerialiseerde autoriteit-bedrijf-handelsrelaties uit contracten",
     "trade_edges": "Handelskanten",
     "counts_derive_live": "Tellingen worden live afgeleid uit de per-contract-",
-    "chain_no_materialised_cache": "keten. Geen gematerialiseerde cache; cijfers weerspiegelen altijd de huidige graaf."
+    "chain_no_materialised_cache": "keten. Geen gematerialiseerde cache; cijfers weerspiegelen altijd de huidige graaf.",
+    "doc_title": "Datakwaliteit handelskanten — Dargle",
+    "trade_pairs": "Handelsparen",
+    "total_eur_value": "Totale waarde in EUR",
+    "total_contracts": "Totaal contracten",
+    "live_counts_note": "Tellingen worden live afgeleid uit de {chain}-keten per contract. Geen gematerialiseerde cache; de cijfers weerspiegelen altijd de huidige graaf."
   },
   "translations": {
     "label": "Vertalingen",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Kon statistieken van de triple-store niet laden:",
     "this_environment_has_no_rdf_store": "Deze omgeving heeft geen aangesloten RDF-opslag — de RDF-grafen voor sancties, deponeringen en andere fase 2-graafgegevens bestaan alleen waar",
     "is_set_on_the_gmr_api_deployment": "is ingesteld op de fontem-api-deployment. Raadpleeg het staging- of productiedashboard voor actuele cijfers.",
-    "assertions_in_this_graph": "assertions in deze graaf."
+    "assertions_in_this_graph": "assertions in deze graaf.",
+    "doc_title": "Triplestore — Dargle",
+    "subtitle": "RDF-inventaris in de Virtuoso-store — totalen, aantallen per benoemde graaf en de opbouw naar klasse en predicaat van elke graaf. Opgehaald via SPARQL over {graphs}.",
+    "load_error": "Kon statistieken van de triplestore niet laden: {error}",
+    "no_rdf_store": "Deze omgeving heeft geen gekoppelde RDF-store — de sancties, deponeringen en andere RDF-grafen uit fase 2 bestaan alleen waar {setting} is ingesteld op de fontem-api-deployment. Bekijk het staging- of productiedashboard voor actuele cijfers.",
+    "total_triples": "Totaal triples",
+    "named_graphs": "Benoemde grafen",
+    "snapshot_taken": "Momentopname gemaakt",
+    "no_type_assertions": "Geen {predicate}-beweringen in deze graaf."
   },
   "user_profile": {
     "articles": "Artikelen",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Waar u vandaan komt",
     "home_region_hint": "Laat leeg om uw gedetecteerde locatie te gebruiken:",
-    "home_detected": "(gedetecteerd op basis van uw locatie)"
+    "home_detected": "(gedetecteerd op basis van uw locatie)",
+    "ent_request": "verzoek",
+    "ent_data_project": "project",
+    "ent_other": "overig",
+    "activity_translated": "{entity} vertaald",
+    "activity_post": "Verzoek {entity} verzonden",
+    "activity_put": "Verzoek {entity} verzonden",
+    "activity_patch": "Verzoek {entity} verzonden",
+    "activity_delete": "Verzoek {entity} verzonden",
+    "activity_query_added": "Query {entity} toegevoegd",
+    "activity_query_updated": "Query {entity} bijgewerkt",
+    "activity_query_deleted": "Query {entity} verwijderd",
+    "activity_plot_added": "Grafiek {entity} toegevoegd",
+    "activity_plot_updated": "Grafiek {entity} bijgewerkt",
+    "activity_plot_deleted": "Grafiek {entity} verwijderd",
+    "activity_other": "{entity} gewijzigd"
   },
   "valuation": {
     "averages": "Gemiddelden"
@@ -2738,7 +3080,8 @@
     "col_decision": "Beslissing",
     "corrected_placeholder": "Gecorrigeerde waarde in €",
     "action_correct": "Corrigeren",
-    "action_bogus": "Onbetrouwbaar"
+    "action_bogus": "Onbetrouwbaar",
+    "decided_counts": "({corrected} gecorrigeerd · {bogus} bevestigd als onjuist)"
   },
   "verify_email": {
     "confirming_your_email": "Uw e-mailadres bevestigen…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Doorgaan naar Dargle",
     "the_link_may_have_expired": "De link is mogelijk verlopen of al gebruikt. Meld u aan en vraag een nieuwe verificatie-e-mail aan via de banner bovenaan.",
     "go_to_dargle": "Ga naar Dargle",
-    "couldnt_confirm_your_email": "Kon uw e-mailadres niet bevestigen"
+    "couldnt_confirm_your_email": "Kon uw e-mailadres niet bevestigen",
+    "link_missing_token": "Deze link mist het verificatietoken."
   },
   "wealth": {
     "load_error": "De vermogenscijfers konden niet worden geladen.",
@@ -3071,5 +3415,138 @@
     "submit": "Vraag stellen",
     "sign_in_first": "Log eerst in",
     "visitor_notice": "U bent niet aangemeld. Uw vraag blijft privé voor deze browser en de beheerders van Dargle, en u hebt een paar gratis vragen. Meld u aan om zonder limiet te vragen en uw antwoorden in uw account te bewaren."
+  },
+  "source_health": {
+    "no_runs": "geen uitvoeringen",
+    "just_now": "zojuist",
+    "dlq_pct": "{pct} in DLQ",
+    "run_running": "bezig",
+    "run_failed": "mislukt",
+    "freshness_hint": "actualiteit: {age}",
+    "events_total": "geen gebeurtenissen in totaal | {count} gebeurtenis in totaal | {count} gebeurtenissen in totaal",
+    "last_30_days_unit": "30 d",
+    "deadlettered_events": "geen afgewezen gebeurtenissen (DLQ) | {count} afgewezen gebeurtenis (DLQ) | {count} afgewezen gebeurtenissen (DLQ)"
+  },
+  "errors": {
+    "status": {
+      "400": "Dat verzoek werd niet geaccepteerd.",
+      "401": "Log opnieuw in.",
+      "403": "Je hebt geen toestemming om dat te doen.",
+      "404": "Niet gevonden.",
+      "409": "Dit is intussen gewijzigd. Laad de pagina opnieuw en probeer het nog eens.",
+      "413": "Dat is te groot om te verzenden.",
+      "422": "Een deel van wat is verzonden, is niet geldig.",
+      "429": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+      "server": "Er is bij ons iets misgegaan. Probeer het later opnieuw.",
+      "other": "Het verzoek is mislukt (fout {status})."
+    },
+    "session_expired": "Sessie verlopen. Log opnieuw in.",
+    "upload_failed": "Het uploaden is mislukt. Probeer het opnieuw.",
+    "verify_link_invalid": "De verificatielink is ongeldig of verlopen.",
+    "resend_failed": "De verificatie-e-mail kon niet opnieuw worden verzonden.",
+    "reset_link_invalid": "De resetlink is ongeldig of verlopen.",
+    "try_again": "Er is iets misgegaan. Probeer het opnieuw.",
+    "code": {
+      "account_banned": "Dit account is verbannen.",
+      "account_locked": "Te veel mislukte inlogpogingen. Probeer het over {minutes} minuten opnieuw.",
+      "invalid_credentials": "Ongeldig e-mailadres of wachtwoord.",
+      "email_registered": "Er bestaat al een account met dit e-mailadres.",
+      "password_too_short": "Het wachtwoord moet minstens {min} tekens hebben.",
+      "password_too_long": "Het wachtwoord is te lang: maximaal {max} bytes (minder tekens als het accenten of emoji bevat).",
+      "google_sign_in_failed": "Inloggen met Google is niet gelukt. Probeer het opnieuw.",
+      "google_email_unverified": "Google heeft dit e-mailadres niet geverifieerd.",
+      "verify_link_invalid": "Deze verificatielink is ongeldig, verlopen of al gebruikt.",
+      "reset_link_invalid": "Deze resetlink is ongeldig, verlopen of al gebruikt.",
+      "sign_in_required": "Log in om dit te doen.",
+      "email_not_verified": "Bevestig eerst je e-mailadres.",
+      "account_restricted": "Je account kan dit op dit moment niet doen.",
+      "trust_level_new_user": "Je account kan dit nog niet doen.",
+      "trust_level_commenter": "Je account kan dit nog niet doen. Dat kan zodra je wat langer hebt meegedaan.",
+      "trust_level_contributor": "Hiervoor is een bijdragersaccount nodig.",
+      "trust_level_moderator": "Alleen moderators kunnen dit doen.",
+      "trust_level_admin": "Alleen beheerders kunnen dit doen.",
+      "not_allowed": "Je hebt hier geen toegang toe.",
+      "store_unavailable": "De gegevensdienst is niet bereikbaar. Probeer het zo meteen opnieuw.",
+      "ask_rate_limited": "Te veel vragen vanaf dit adres. Probeer het later opnieuw.",
+      "answer_owner_only": "Alleen degene die de vraag stelde, kan dit doen.",
+      "answer_being_written": "Dit antwoord wordt nog geschreven. Probeer het opnieuw als het klaar is.",
+      "answer_no_text": "Dit antwoord heeft nog geen tekst.",
+      "changed_since_opened": "Dit is gewijzigd sinds je het opende. Laad opnieuw om de nieuwste versie te zien.",
+      "review_behind": "De gepubliceerde tekst is gewijzigd sinds dit werd voorgesteld.",
+      "review_no_draft": "Je hebt geen concept om voor te stellen.",
+      "review_draft_unchanged": "Je concept is gelijk aan de gepubliceerde tekst.",
+      "review_nothing_yet": "Er valt in dit artikel nog niets te reviewen.",
+      "review_nothing_to_publish": "Er is niets te publiceren in deze review.",
+      "review_closed": "Deze review is al gesloten.",
+      "comment_empty": "Een reactie moet tekst bevatten.",
+      "name_required": "Geef het een naam.",
+      "owner_change_other": "Je kunt de rol van een andere eigenaar niet wijzigen. Die kan dat zelf doen, of een beheerder.",
+      "owner_grant_owner_only": "Alleen een eigenaar kan iemand eigenaar maken.",
+      "owner_last": "Er moet altijd minstens één eigenaar zijn. Maak eerst een ander lid eigenaar.",
+      "owner_remove_other": "Je kunt een andere eigenaar niet verwijderen. Die kan zelf vertrekken, of een beheerder kan hem verwijderen.",
+      "title_too_short": "De titel is te kort.",
+      "title_too_long": "De titel is langer dan {max} tekens.",
+      "text_too_short": "De tekst is te kort.",
+      "text_too_long": "De tekst is langer dan {max} tekens.",
+      "appeal_too_short": "Het bezwaar is te kort.",
+      "appeal_too_long": "Het bezwaar is langer dan {max} tekens.",
+      "post_cooldown": "Na een korte pauze kun je weer iets plaatsen.",
+      "posts_pending": "Wacht tot je eerdere berichten zijn gecontroleerd.",
+      "posts_hourly_limit": "Je hebt dit uur veel geplaatst. Probeer het later opnieuw.",
+      "discussion_not_open": "Deze discussie staat nog niet open voor reacties.",
+      "own_discussion_voice": "Je kunt je eigen discussie geen stem geven.",
+      "author_or_moderator_only": "Alleen de auteur of een moderator kan dit doen.",
+      "own_post_report": "Je kunt je eigen bericht niet melden.",
+      "already_appealed": "Tegen dit bericht is al bezwaar gemaakt.",
+      "appeal_not_blocked": "Alleen tegen een geblokkeerd bericht kan bezwaar worden gemaakt.",
+      "already_flagged": "Je hebt dit al gemeld.",
+      "photo_post_removed": "Foto's kunnen alleen worden toegevoegd aan een bericht dat nog online staat.",
+      "caption_too_long": "Het bijschrift is langer dan {max} tekens.",
+      "too_many_photos": "Een bericht kan maximaal {max} foto's hebben.",
+      "photos_daily_limit": "Je hebt vandaag veel foto's toegevoegd. Probeer het morgen opnieuw.",
+      "photo_type": "Een foto moet een JPEG-, PNG- of WebP-afbeelding zijn.",
+      "file_rejected": "Dit bestand kan niet worden gebruikt. Upload een JPEG-, PNG-, WebP- of SVG-afbeelding van redelijke grootte.",
+      "issue_closed": "Deze issue is gesloten voor nieuwe reacties.",
+      "flower_cap": "Je hebt dit verhaal al je {max} bloemen gegeven.",
+      "too_many_regions": "Je kunt maximaal {max} regio's tegelijk volgen.",
+      "too_many_watches": "Je kunt maximaal {max} briefings tegelijk volgen. Volg er eerst een niet meer.",
+      "visitor_message_too_long": "Dit bericht heeft {length} tekens; zonder account is de limiet {limit}. Log in om langere vragen te stellen.",
+      "visitor_rate_limited": "Te veel vragen aan de assistent vanaf dit adres. Log in om door te gaan, of probeer het later opnieuw.",
+      "assistant_failed": "De assistent liep tegen een fout aan. Probeer het opnieuw.",
+      "assistant_unavailable": "De assistent is nu niet beschikbaar. Probeer het later opnieuw.",
+      "turn_too_long": "De assistent deed er te lang over en is gestopt. Vraag het opnieuw, eventueel in kleinere stappen.",
+      "turn_restarted": "De assistent werd onderbroken door een herstart van de server. Vraag het opnieuw.",
+      "turn_lost": "De assistent stopte met antwoorden, waarschijnlijk omdat een server opnieuw is opgestart. Vraag het opnieuw.",
+      "turn_failed": "De assistent stuitte op een interne fout en het antwoord is afgebroken. Probeer het opnieuw."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Bevestig je e-mailadres om te publiceren, te reageren en onderwerpen te volgen. Kijk in je inbox voor de link.",
+    "sent_check_inbox": "Verzonden — kijk in je inbox.",
+    "sending": "Verzenden…",
+    "resend_email": "E-mail opnieuw verzenden"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Deze opgeslagen grafiek gebruikt het oude inline-formaat en kan niet meer worden weergegeven. Voeg hem opnieuw toe vanuit het datakwaliteitsdashboard."
+  },
+  "user_avatar": {
+    "signed_in": "Ingelogd"
+  },
+  "maplibre": {
+    "zoom_in": "Inzoomen",
+    "zoom_out": "Uitzoomen",
+    "reset_bearing": "Sleep om de kaart te draaien, klik om het noorden te herstellen",
+    "toggle_attribution": "Bronvermelding tonen/verbergen",
+    "map_feedback": "Feedback over de kaart",
+    "map": "Kaart",
+    "map_marker": "Kaartmarkering",
+    "close_popup": "Pop-up sluiten",
+    "osm_attribution": "© {name}-bijdragers"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Onbekende grafiek"
+  },
+  "viz_embed": {
+    "unknown_type": "Onbekend visualisatietype."
   }
 }

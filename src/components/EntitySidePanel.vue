@@ -13,6 +13,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
+import { apiError } from '../api/apiError.js'
 
 const open = ref(false)
 const loading = ref(false)
@@ -26,10 +27,7 @@ async function resolve(iri) {
   detail.value = null
   try {
     const res = await fetch(withLang(`/api/mentions/resolve?iri=${encodeURIComponent(iri)}`))
-    if (!res.ok) {
-      const body = await res.text().catch(() => '')
-      throw new Error(`HTTP ${res.status}: ${body}`)
-    }
+    if (!res.ok) throw await apiError(res)
     const data = await res.json()
     // Guard against stale responses if the user clicked a different
     // chip while the previous fetch was in flight.
@@ -92,14 +90,14 @@ onBeforeUnmount(() => {
         <span v-if="detail" class="cls-pill" :class="`cls-${detail.class.toLowerCase()}`">
           {{ detail.class }}
         </span>
-        <button type="button" class="close-btn" data-testid="entity-side-panel-close" @click="close">×</button>
+        <button type="button" class="close-btn" data-testid="entity-side-panel-close" :aria-label="$t('app.close')" @click="close">×</button>
       </div>
 
       <div v-if="loading" class="side-panel-loading">{{ $t('app.loading') }}</div>
       <div v-else-if="error" class="side-panel-error">{{ error }}</div>
       <template v-else-if="detail">
         <h2 class="side-panel-title" data-testid="entity-side-panel-label">
-          {{ detail.label || '(no label)' }}
+          {{ detail.label || $t('app.no_label') }}
         </h2>
         <p v-if="detail.label_original" class="side-panel-original" data-testid="entity-side-panel-original">
           {{ $t(detail.class === 'Authority' ? 'title_translation.name_hint' : 'title_translation.hint',
@@ -117,7 +115,7 @@ onBeforeUnmount(() => {
             class="profile-link"
             data-testid="entity-side-panel-profile-link"
             @click="close"
-          >Open full profile →</router-link>
+          >{{ $t('entity_side.open_full_profile') }}</router-link>
         </div>
       </template>
     </dialog>

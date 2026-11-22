@@ -5,7 +5,13 @@
     "last_7_days": "L-aħħar 7 ijiem",
     "last_hour": "L-aħħar siegħa",
     "input_tokens": "Tokens tad-dħul",
-    "output_tokens": "Tokens tal-ħruġ"
+    "output_tokens": "Tokens tal-ħruġ",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days} j",
+    "total_in": "Dħul: {count}",
+    "total_out": "Ħruġ: {count}",
+    "load_failed": "Falliet it-tagħbija tad-data tal-użu"
   },
   "about": {
     "chip_company": "Fittex kumpanija: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Politika tal-privatezza u tad-data",
     "theme": "Tema",
     "title": "Kont u settings",
-    "your_activity": "L-attività tiegħek"
+    "your_activity": "L-attività tiegħek",
+    "palette_auto": "awtomatiku",
+    "confirm_delete_account": "Trid tħassar għal kollox il-kont tiegħek u D-DATA KOLLHA assoċjata (stejjer, kummenti, konversazzjonijiet mal-IA, profil)? Din l-azzjoni ma tistax titreġġa' lura."
   },
   "achievements": {
     "badges": "Badges",
@@ -294,7 +302,9 @@
     "working": "Qed jaħdem…",
     "xbrl_field_coverage": "Kopertura tal-kampi XBRL (%)",
     "show_more": "Uri aktar",
-    "loading_more": "Qed jitgħabba aktar…"
+    "loading_more": "Qed jitgħabba aktar…",
+    "public_open": "pubbliku",
+    "public_auth": "utenti li daħlu fil-kont"
   },
   "app_footer": {
     "about": "Dwar",
@@ -304,10 +314,11 @@
     "footer": "Qiegħ tal-paġna",
     "help": "Għajnuna",
     "independent": "Inizjattiva indipendenti ta' ċittadini. Mhix affiljata mal-Unjoni Ewropea.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Ġeolokalizzazzjoni tal-IP minn {name}"
   },
   "article": {
-    "by": "minn"
+    "by_author": "minn {author}"
   },
   "article_quality": {
     "button": "Evalwa l-kwalità",
@@ -349,7 +360,21 @@
     "etl_runs": "Eżekuzzjonijiet ETL reċenti",
     "etl_runs_sub": "L-aħħar erba' eżekuzzjonijiet ta' kull xogħol skedat",
     "no_consumers": "Għad m'hemm ebda konsumatur irreġistrat.",
-    "no_etl_runs": "Għad ma ġiet irreġistrata ebda eżekuzzjoni ETL."
+    "no_etl_runs": "Għad ma ġiet irreġistrata ebda eżekuzzjoni ETL.",
+    "doc_title": "Monitor tal-asserzjonijiet — Dargle",
+    "passing": "Jgħaddu",
+    "warnings": "Twissijiet",
+    "failing": "Ifallu",
+    "refreshed_at": "L-aħħar aġġornament: {when}",
+    "severity_block": "jimblokka",
+    "severity_warn": "iwissi",
+    "failing_since": "ifalli minn {when}",
+    "failing_for_days": "ilu jfalli {count} jum | ilu jfalli {count} ijiem",
+    "lag_behind": "{count} lura",
+    "run_success": "Suċċess",
+    "run_failed": "Falla",
+    "run_running": "Qed jaħdem",
+    "run_stuck": "Imwaħħal"
   },
   "assist": {
     "untitled_chat": "Chat ġdid",
@@ -408,7 +433,41 @@
     "still_working": "Għadu qed jaħdem fuq l-aħħar messaġġ tiegħek…",
     "reconnecting": "Qed jerġa' jaqbad…",
     "connection_lost": "Il-konnessjoni intilfet. L-assistent jista' jkun għadu qed jaħdem: erġa' iftaħ din il-konversazzjoni aktar tard biex tara t-tweġiba tiegħu.",
-    "turn_running": "L-assistent għadu qed iwieġeb messaġġ preċedenti f'din il-konversazzjoni. Stenna sakemm jispiċċa, jew waqqfu."
+    "turn_running": "L-assistent għadu qed iwieġeb messaġġ preċedenti f'din il-konversazzjoni. Stenna sakemm jispiċċa, jew waqqfu.",
+    "phase": {
+      "connecting": "Qed jibda l-assistent…",
+      "streaming": "Qed tinkiteb it-tweġiba…",
+      "truncated": "L-assistent ma ta l-ebda tweġiba din id-darba.",
+      "spent": "L-assistent ma setax itemm din it-tweġiba fil-passi li jippermetti tur wieħed. Erġa' staqsi b'mod aktar speċifiku, jew aqsam il-mistoqsija."
+    },
+    "tool_label": {
+      "search_entities": "Qed ifittex entitajiet",
+      "investigate_entity": "Qed jinvestiga",
+      "find_paths": "Qed isib konnessjonijiet",
+      "propose_edit": "Qed jipproponi modifika",
+      "read_document": "Qed jaqra l-istorja",
+      "list_stories": "Qed jelenka l-istejjer",
+      "create_story": "Qed joħloq storja",
+      "set_title": "Qed jissettja t-titlu",
+      "set_abstract": "Qed jissettja l-estratt",
+      "replace_body": "Qed jikteb l-istorja",
+      "replace_part": "Qed jeditja silta",
+      "insert_widget": "Qed iżid widget",
+      "insert_studio_plot": "Qed iżid ċart",
+      "studio_propose_query": "Qed jipproponi query",
+      "query_graph": "Qed jeżamina l-maħżen tad-data",
+      "calculate": "Qed jikkalkula",
+      "ask_record_claims": "Qed jinnota x'turi d-data għal kull stqarrija",
+      "ask_log_gap": "Qed jinnota d-data nieqsa",
+      "ask_add_chart": "Qed jiġbed iċ-ċart",
+      "get_company": "Qed ifittex kumpanija",
+      "get_authority": "Qed ifittex awtorità",
+      "get_contracts": "Qed iġib il-kuntratti",
+      "explore_graph": "Qed jesplora l-graff",
+      "other": "Qed jaħdem"
+    },
+    "tool_step": "{label}: “{subject}”",
+    "edit_failed": "Il-modifika falliet: {error}"
   },
   "assist_panel": {
     "no_response": "Ma waslet l-ebda tweġiba mill-assistent."
@@ -435,8 +494,6 @@
     "updated": "Aġġornat",
     "value_scale": "Skala tal-valuri",
     "map_view_of_the_curated_eurostat_datasets": "Veduta ta' mappa tas-settijiet ta' data kkurati tal-Eurostat. Agħżel metrika, livell NUTS, u sena.",
-    "no_datasets_registered_yet": "L-ebda sett ta' data reġistrat s'issa — il-maħżen tal-istatistika huwa onlajn imma ż-żerriegħa għadha ma tgħabbatx. Ħaddem",
-    "to_populate_the_catalog": "biex timla l-katalgu.",
     "pick_a_dataset": "— agħżel sett ta' data —",
     "backend_hasnt_computed_slice_stats": "Il-backend għadu ma kkalkulax l-istatistika tal-porzjonijiet għal dan is-sett ta' data — jaqleb għal skala awtomatika għal kull sena.",
     "unavailable": "(mhux disponibbli)",
@@ -475,7 +532,12 @@
     "theme_tax": "Taxxi",
     "theme_tourism": "Turiżmu",
     "theme_transport": "Trasport",
-    "theme_wealth": "Ġid"
+    "theme_wealth": "Ġid",
+    "no_datasets_run_command": "L-ebda sett ta' data għadu mhu rreġistrat — il-maħżen tal-istatistika qed jaħdem iżda d-data inizjali ma ġietx mgħobbija. Ħaddem {command} biex timla l-katalgu.",
+    "pocket_name_default": "Mappa Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Statistika Ewropea fuq il-mappa f'Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Leġġenda Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Iftaħ f'Atlas →",
     "atlas_map": "Mappa Atlas",
     "loading_map_data": "Qed titgħabba d-data tal-mappa…",
-    "no_data": "l-ebda data"
+    "no_data": "l-ebda data",
+    "dataset_required": "Widget Atlas: is-sett ta' data huwa meħtieġ"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Awtorità kontraenti",
+    "authority_not_found": "L-awtorità ma nstabitx",
+    "loading_authority_profile": "Qed titgħabba l-awtorità…",
+    "no_contracts": "Għad m'hemm l-ebda kuntratt irreġistrat għal din l-awtorità."
   },
   "balance": {
     "capital_structure": "Struttura tal-kapital"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Skont is-sena tar-rappurtar",
     "cdp_climate_disclosure": "Iżvelar klimatiku CDP",
     "cdp_scores_and_climate_reporting_score_d": "Punteġġi CDP u rappurtar klimatiku — distribuzzjoni tal-punteġġi u snin tar-rappurtar",
-    "score_distribution": "Distribuzzjoni tal-punteġġi"
+    "score_distribution": "Distribuzzjoni tal-punteġġi",
+    "doc_title": "Kwalità tad-data CDP — Dargle",
+    "companies_with_score": "Kumpaniji b'punteġġ CDP"
   },
   "chapter_rail": {
     "chapters": "Kapitli",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Għotjiet ta' Koeżjoni tal-UE",
-    "grant": "għotja",
-    "attained": "miksuba",
-    "eu_contribution": "Kontribuzzjoni tal-UE",
     "project": "Proġett",
     "fund": "Fond",
     "programme": "Programm",
     "eu_euro": "UE €",
-    "period": "Perjodu"
+    "period": "Perjodu",
+    "grants_attained": "l-ebda għotja miksuba | {count} għotja miksuba | għotjiet miksuba: {count}",
+    "eu_contribution_amount": "Kontribuzzjoni tal-UE: {amount}"
   },
   "company_profile": {
     "company_not_found": "Il-kumpanija ma nstabitx.",
@@ -595,7 +659,15 @@
     "mean": "Medja",
     "median": "Medjan",
     "min": "Min",
-    "per_type_summary": "Sommarju skont it-tip"
+    "per_type_summary": "Sommarju skont it-tip",
+    "doc_title": "Konnettività tal-graff — Dargle",
+    "subtitle": "Kemm kull tip ta' entità hija konnessa mal-bqija tal-graff. Iżolati = nodi mingħajr ebda relazzjoni. Iżolament għoli f'tip ġeneralment ifisser li s-sors tad-data daħal iżda r-riżoluzzjoni tal-entitajiet għadha ma laħqitx.",
+    "load_failed": "Falliet it-tagħbija tal-konnettività",
+    "load_error": "Ma setgħetx titgħabba l-konnettività: {error}",
+    "total_nodes": "Nodi totali",
+    "snapshot_note": "Stampa ta' {when} · tiġi aġġornata kull siegħa",
+    "p95": "p95",
+    "histogram_help": "Kemm-il nodu jaqgħu f'kull grupp skont l-għadd ta' konnessjonijiet. Munzell fuq “0” ifisser ħafna nodi iżolati għal dak it-tip; denb twil fuq il-lemin ifisser li ftit ċentri jiddominaw."
   },
   "contract": {
     "supplier_not_disclosed": "Il-fornitur ma ġiex żvelat fl-avviż",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Ma nstabet ebda data tal-akkwist pubbliku tal-UE għal din il-kumpanija.",
     "top_authority": "Awtorità prinċipali",
     "top_sector_cpv": "Settur prinċipali (CPV)",
-    "type": "Tip"
+    "type": "Tip",
+    "pocket_name": "{name} — Kuntratti",
+    "contractor": "Kuntrattur",
+    "authority": "Awtorità",
+    "ted_thresholds_note": "TED ikopri kuntratti 'l fuq minn {services} (servizzi) / {works} (xogħlijiet) f'{count} Stat Membru tal-UE.",
+    "date": "Data",
+    "title": "Titlu",
+    "value": "Valur",
+    "open_contract_details": "Iftaħ id-dettalji tal-kuntratt {id}",
+    "details_link": "Dettalji →",
+    "view_details_link": "Ara d-dettalji →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Valur tal-kuntratt maż-żmien (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Ir-rata ta' offerent uniku u indikaturi tar-riskju skont il-metodoloġija tal-EC Single Market Scoreboard / ECA CRI — indikatur huwa stedina biex tħares, mhux prova ta' għemil ħażin.",
     "ted_contracts": "Kuntratti TED",
     "tender_integrity": "Integrità tal-Offerti",
-    "total_eur_by_country_top_15": "Total EUR skont il-pajjiż (Top 15)"
+    "total_eur_by_country_top_15": "Total EUR skont il-pajjiż (Top 15)",
+    "doc_title": "Kwalità tad-data tal-kuntratti TED — Dargle",
+    "field_value_eur": "Valur (EUR)",
+    "field_cpv": "Kodiċi CPV",
+    "field_publication_date": "Data tal-pubblikazzjoni",
+    "field_title": "Titlu",
+    "field_country": "Pajjiż",
+    "flag_single_bidder": "Offerent wieħed",
+    "flag_non_open": "Proċedura mhux miftuħa",
+    "flag_no_call": "L-ebda sejħa għall-offerti",
+    "flag_price_only": "L-inqas prezz biss",
+    "flag_count": "{count} indikatur | indikaturi: {count}",
+    "total_contracts": "Kuntratti totali",
+    "total_eur_value": "Valur totali f'EUR",
+    "countries": "Pajjiżi",
+    "undisclosed_value": "Valur mhux żvelat",
+    "single_bidder_rate": "Rata ta' offerent wieħed",
+    "single_bidder_contracts": "Kuntratti b'offerent wieħed",
+    "bidder_count_coverage": "Kopertura tal-għadd ta' offerenti",
+    "procedure_type_coverage": "Kopertura tat-tip ta' proċedura",
+    "eur_conversion_success": "Suċċess tal-konverżjoni f'EUR",
+    "value_disclosed": "Valur żvelat",
+    "contracts": "Kuntratti"
   },
   "cookie_consent_banner": {
     "accept": "Aċċetta",
@@ -701,11 +805,11 @@
     "mild": "ħafifa",
     "moderate": "moderata",
     "strong": "qawwija",
-    "inverse": "inversa",
     "self": "l-istess varjabbli",
     "hint": "Għaddi l-maws jew missu ċellola għall-valur eżatt.",
     "pick_at_least_two_numeric_columns": "Agħżel mill-inqas żewġ kolonni numeriċi biex tikkorrelahom.",
-    "pearson_r": "Pearson r"
+    "pearson_r": "Pearson r",
+    "inverse_strength": "{strength} (inversa)"
   },
   "countries": {
     "title": "Pajjiżi",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", id-database uffiċjali tal-akkwist pubbliku tal-UE. Id-data finanzjarja tiġi minn",
     "company_identifiers_and": "(identifikaturi tal-kumpanija) u",
     "financial_statements": "(rapporti finanzjarji).",
-    "this_dashboard_shows_the_current_state": "Din id-dashboard turi l-istat attwali tal-graff tal-għarfien. Id-data titgħabba kuljum minn TED u tiġġedded perjodikament minn GLEIF. Ir-rekords kollha huma traċċabbli lejn is-sors tagħhom permezz tal-IDs tal-avviżi TED u n-numri LEI."
+    "this_dashboard_shows_the_current_state": "Din id-dashboard turi l-istat attwali tal-graff tal-għarfien. Id-data titgħabba kuljum minn TED u tiġġedded perjodikament minn GLEIF. Ir-rekords kollha huma traċċabbli lejn is-sors tagħhom permezz tal-IDs tal-avviżi TED u n-numri LEI.",
+    "filing_field_revenue": "Dħul",
+    "filing_field_net_income": "Dħul nett",
+    "filing_field_total_assets": "Assi totali",
+    "filing_field_equity": "Ekwità",
+    "filing_field_operating_cashflow": "Fluss tal-kontanti operattiv",
+    "financial_years": "Snin finanzjarji",
+    "filings": "Sottomissjonijiet",
+    "doc_title": "Kwalità tad-data — Dargle",
+    "date_range": "minn {from} sa {to}",
+    "source_financials": "Data finanzjarja ta' {source}",
+    "years_count": "{count} sena | snin: {count}",
+    "sources_note": "Id-data kollha dwar l-akkwist tiġi minn {ted}, il-bażi tad-data uffiċjali tal-UE dwar l-akkwist pubbliku. Id-data finanzjarja tiġi minn {gleif} (identifikaturi tal-kumpaniji) u minn {edgar} / {esef} (rapporti finanzjarji).",
+    "pending_review_same_as": "Pendenti reviżjoni (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Friskezza tad-data",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Stat fil-ħin reali ta' kull asserzjoni dwar il-kwalità tad-data — jintwerew biss il-falliment, bid-deskrizzjoni u minn meta qed ifallu. Aġġornat kull 4 sigħat.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Agħżel dashboard — waħda għal kull pipeline tad-data, flimkien ma' ħarsa ġenerali bejn is-sorsi.",
-    "overview": "Ħarsa ġenerali"
+    "overview": "Ħarsa ġenerali",
+    "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
     "data_view": "Veduta tad-data",
@@ -939,7 +1057,13 @@
     "use_the": "Uża",
     "reviewed": "Riveduti",
     "pending": "Pendenti",
-    "tool_to_review_pending_duplicates": "għodda biex tirrevedi duplikati pendenti."
+    "tool_to_review_pending_duplicates": "għodda biex tirrevedi duplikati pendenti.",
+    "doc_title": "Kwalità tad-data tad-deduplikazzjoni — Dargle",
+    "pending_review": "Pendenti reviżjoni",
+    "total_same_as": "SAME_AS totali",
+    "reviewed_share": "Riveduti ({pct})",
+    "pending_share": "Pendenti ({pct})",
+    "review_tool_note": "Uża l-għodda {tool} biex tirrevedi d-duplikati pendenti."
   },
   "communications": {
     "copy_link": "Ikkopja l-link",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Rapporti finanzjarji SEC — kopertura tal-kampi XBRL u tendenzi tas-sottomissjonijiet",
-    "us_edgar_financials": "Dejta finanzjarja US EDGAR"
+    "us_edgar_financials": "Dejta finanzjarja US EDGAR",
+    "doc_title": "Kwalità tad-data EDGAR — Dargle",
+    "us_companies": "Kumpaniji tal-Istati Uniti"
   },
   "entity_mention": {
     "remove_mention": "Neħħi l-imsemmi"
@@ -1173,7 +1299,8 @@
     "your_name": "ismek"
   },
   "entity_side": {
-    "entity_details": "Dettalji tal-entità"
+    "entity_details": "Dettalji tal-entità",
+    "open_full_profile": "Iftaħ il-profil sħiħ →"
   },
   "errata": {
     "icon_title": "Dan il-kuntratt ġie modifikat — ikklikkja biex tara x'inbidel",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Dejta finanzjarja EU ESEF",
     "european_financial_statements_xbrl_cover": "Rapporti finanzjarji Ewropej — kopertura XBRL u distribuzzjoni skont il-pajjiż",
-    "filings_by_country": "Sottomissjonijiet skont il-pajjiż"
+    "filings_by_country": "Sottomissjonijiet skont il-pajjiż",
+    "doc_title": "Kwalità tad-data ESEF — Dargle",
+    "eu_companies": "Kumpaniji tal-UE"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Status:",
     "status_2": "Status",
     "success": "Suċċess",
-    "summary": "Sommarju"
+    "summary": "Sommarju",
+    "doc_title": "Eżekuzzjonijiet ETL — Kwalità tad-data ta' Dargle",
+    "subtitle": "Eżekuzzjonijiet reċenti ta' CronJob minn {table}. Jissostitwixxu l-pings antiki ta' Uptime-Kuma; ringiela waħda għal kull eżekuzzjoni ta' loader.",
+    "load_error": "It-tagħbija falliet: {error}",
+    "runs_last_n": "Eżekuzzjonijiet (l-aħħar {count})",
+    "successful": "B'suċċess",
+    "in_progress": "Għaddejjin",
+    "crashed_running_6h": "Waqgħu (ilhom jaħdmu >6 s)",
+    "status_crashed": "Waqa'",
+    "no_runs": "Għad m'hemm l-ebda eżekuzzjoni rreġistrata. Il-CronJobs tal-ETL għadhom sospiżi, jew it-tabella {table} għadha ma ġietx inizjalizzata — iċċekkja l-job gitops infra bootstrap."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Proġetti tal-politika ta' koeżjoni tal-UE — finanzjament, benefiċjarji u distribuzzjoni ġeografika",
     "eu_knowledge_graph": "Graf tal-għarfien tal-UE",
     "projects_by_country_top_15": "Proġetti skont il-pajjiż (Top 15)",
-    "projects_by_fund_top_10": "Proġetti skont il-fond (Top 10)"
+    "projects_by_fund_top_10": "Proġetti skont il-fond (Top 10)",
+    "doc_title": "Kwalità tad-data tal-Graf tal-għarfien tal-UE — Dargle",
+    "total_projects": "Proġetti totali",
+    "beneficiary_links": "Rabtiet mal-benefiċjarji",
+    "eu_contribution": "Kontribuzzjoni tal-UE"
   },
   "feed": {
     "all_briefings": "It-taqsiriet kollha",
@@ -1257,7 +1399,6 @@
     "membership_hint": "L-ordni tapplika biss għal dan il-grupp; l-istess mistoqsija tista' tkun x'imkien ieħor f'pożizzjoni oħra.",
     "move_down": "Mexxi 'l isfel",
     "move_up": "Mexxi 'l fuq",
-    "n_queries": "{n} mistoqsijiet",
     "name": "Isem",
     "named_queries": "Mistoqsijiet imsemmija",
     "named_queries_intro": "Mistoqsijiet magħżula li għalihom jabbonaw il-feeds. Ara minn qabel, ivvalida skont il-kuntratt tal-feed, u ippubblika.",
@@ -1284,13 +1425,24 @@
     "visibility": "Viżibbiltà",
     "waiver_placeholder": "Għaliex din il-mistoqsija ma teħtieġux",
     "waivers": "Eċċezzjonijiet",
-    "waivers_hint": "Parametru nieqes jista' jiġi eżentat, iżda biss b'raġuni miktuba, li tinżamm mal-verdett."
+    "waivers_hint": "Parametru nieqes jista' jiġi eżentat, iżda biss b'raġuni miktuba, li tinżamm mal-verdett.",
+    "queries_count": "l-ebda mistoqsija | 1 mistoqsija | mistoqsijiet: {count}",
+    "visibility_public": "pubbliku",
+    "visibility_admin": "amministraturi",
+    "status_draft": "abbozz",
+    "status_published": "ippubblikat",
+    "status_retired": "irtirat"
   },
   "firds_d_q": {
     "by_instrument_type": "Skont it-tip ta' strument",
     "esma_financial_instruments_reference_dat": "Dejta ta' referenza għal strumenti finanzjarji ESMA — kopertura ISIN, tipi ta' strumenti, postijiet ta' negozjar",
     "firds_instruments": "Strumenti FIRDS",
-    "top_trading_venues_mic": "Postijiet ewlenin tan-negozjar (MIC)"
+    "top_trading_venues_mic": "Postijiet ewlenin tan-negozjar (MIC)",
+    "doc_title": "Kwalità tad-data FIRDS — Dargle",
+    "total_instruments_with_isin": "Strumenti totali (b'ISIN)",
+    "with_ticker": "B'ticker",
+    "without_ticker": "Mingħajr ticker",
+    "ticker_coverage": "Kopertura tat-tickers"
   },
   "flower_button": {
     "cap_tooltip": "Tajt il-massimu ta' {max} fjuri lil din l-istorja",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Kumpaniji skont il-pajjiż (Top 30)",
     "gleif_companies": "Kumpaniji GLEIF",
-    "global_lei_directory_entity_identificati": "Direttorju globali LEI — identifikazzjoni tal-entitajiet u struttura korporattiva"
+    "global_lei_directory_entity_identificati": "Direttorju globali LEI — identifikazzjoni tal-entitajiet u struttura korporattiva",
+    "doc_title": "Kwalità tad-data GLEIF — Dargle",
+    "total_companies": "Kumpaniji totali",
+    "with_lei": "B'LEI",
+    "subsidiary_links": "Rabtiet ma' sussidjarji",
+    "orphan_subsidiaries": "Sussidjarji mingħajr kumpanija omm",
+    "lei_coverage": "Kopertura tal-LEI",
+    "active_companies": "Kumpaniji attivi"
   },
   "grant": {
     "beneficiaries": "Benefiċjarji",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "assistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "fir-reviżjoni “{title}” ({state})",
     "loading": "Qed titgħabba l-kronoloġija…",
     "n_added": "{n} miżjuda",
     "n_changed": "{n} mibdula",
     "n_removed": "{n} imneħħija",
     "no_change": "L-ebda bidla viżibbli",
     "no_revisions": "Għad m'hemmx verżjonijiet salvati.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Iftaħ ir-reviżjoni",
+    "published_via": "ippubblikat permezz ta' “{title}”",
     "restore": "Irkupra",
     "restored": "Irkuprat",
     "show_history": "Kronoloġija",
     "title": "Kronoloġija",
-    "unreviewed": "no second reader"
+    "unreviewed": "mingħajr it-tieni qarrej"
   },
   "home": {
     "overview": "Ħarsa Ġenerali",
@@ -1456,7 +1615,8 @@
     "procurement": "Akkwist",
     "contracts": "Kuntratti",
     "business_map": "Mappa tan-Negozju",
-    "discussions": "Diskussjonijiet"
+    "discussions": "Diskussjonijiet",
+    "no_financial_data": "L-ebda data finanzjarja disponibbli għal din l-entità."
   },
   "income": {
     "revenue_amp_net_income": "Dħul &amp; dħul nett"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Iddeskrivi l-problema fid-dettall (Markdown appoġġjat)",
     "entity_id": "ID tal-entità",
     "issue_type": "Tip tal-problema",
-    "title": "Titlu"
+    "title": "Titlu",
+    "type_incorrect_data": "Data skorretta",
+    "type_duplicate_entity": "Entità duplikata",
+    "type_missing_connection": "Konnessjoni nieqsa",
+    "type_missing_entity": "Entità nieqsa",
+    "type_other": "Oħra"
   },
   "issue_create_modal": {
     "eg_company": "eż. kumpanija",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "L-ebda kummenti s'issa.",
     "post_comment": "Ippubblika kumment",
     "reject": "Irrifjuta",
-    "resolve": "Solvi"
+    "resolve": "Solvi",
+    "by_author": "minn {author}",
+    "comments_heading": "Kummenti ({count})"
   },
   "issues": {
     "loading_issues": "Qed jitgħabbu l-problemi...",
     "no_issues_found": "Ma nstabet ebda problema.",
     "all": "Kollha",
     "open": "Miftuħa",
-    "resolved": "Solvuti"
+    "resolved": "Solvuti",
+    "comments_count": "l-ebda kumment | 1 kumment | kummenti: {count}",
+    "status_open": "miftuħa",
+    "status_resolved": "solvuta",
+    "status_rejected": "rrifjutata",
+    "status_closed": "magħluqa",
+    "vote_score": "{count} voti | {count} vot | voti: {count}"
   },
   "legislative_d_q": {
     "title": "Leġiżlazzjoni tal-UE",
@@ -1568,7 +1741,20 @@
     "by_year": "Atti skont is-sena (mill-2011)",
     "pipeline_ok": "Sinkronizzazzjoni ta' kuljum tal-mera f'saħħitha — l-aħħar eżekuzzjoni",
     "pipeline_never": "Is-sinkronizzazzjoni ta' kuljum tal-mera qatt ma ġiet eżegwita f'dan l-ambjent.",
-    "pipeline_bad": "Problema fis-sinkronizzazzjoni ta' kuljum tal-mera"
+    "pipeline_bad": "Problema fis-sinkronizzazzjoni ta' kuljum tal-mera",
+    "doc_title": "Kwalità tad-data tal-leġiżlazzjoni tal-UE — Dargle",
+    "latest_act": "L-aħħar att fil-mera",
+    "legal_acts_works": "Atti legali (xogħlijiet)",
+    "language_versions": "Verżjonijiet lingwistiċi",
+    "published_formats": "Formati ppubblikati",
+    "mirror_triples": "Tripletti fil-mera",
+    "acts_with_eli": "Atti b'identifikatur ELI",
+    "run_failed": "falla",
+    "run_running": "qed jaħdem",
+    "pipeline_ok_at": "Is-sinkronizzazzjoni ta' kuljum tal-mera qed taħdem tajjeb — l-aħħar eżekuzzjoni {when}",
+    "pipeline_bad_status": "Problema fis-sinkronizzazzjoni ta' kuljum tal-mera: {status} ({when})",
+    "span_range": "Perjodu kopert: {from} → {to}",
+    "named_graph": "Graf bl-isem: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Mibdul mill-assistent minn meta ħarist l-aħħar darba",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Reġistranti riżolti għal kumpanija magħrufa permezz tal-konsolidatur (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Taħlita tal-kategoriji tar-reġistranti",
     "top_declared_spenders": "L-akbar infiq iddikjarat",
-    "by_declared_annual_lobbying_cost_ceiling": "Skont il-limitu massimu annwali ddikjarat tal-ispiża tal-lobbying."
+    "by_declared_annual_lobbying_cost_ceiling": "Skont il-limitu massimu annwali ddikjarat tal-ispiża tal-lobbying.",
+    "doc_title": "Kwalità tad-data tal-lobbying — Dargle",
+    "lobbyists": "Lobbisti",
+    "ep_pass_holders": "Detenturi ta' pass tal-PE",
+    "matched_to_company": "Imqabbla ma' kumpanija",
+    "company_match_rate": "Rata ta' qbil mal-kumpaniji",
+    "registrations": "Reġistrazzjonijiet"
   },
   "lobbyist": {
     "lobbyist": "Lobbyist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "jew kompli b'",
     "sign_in_with_token": "Idħol b'token",
     "paste_a_jwt_token": "Waħħal token JWT",
-    "go": "Mur"
+    "go": "Mur",
+    "manual_token_unsupported": "Id-dħul b'token manwali m'għadux appoġġjat. Uża l-email u l-password jew id-dħul permezz ta' Google."
   },
   "mcp_tokens": {
     "title": "Qabbad l-assistent tal-IA tiegħek",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Reġistru tal-moderazzjoni",
     "no_flagged_content": "Ebda kontenut immarkat.",
     "no_moderation_actions_yet": "L-ebda azzjonijiet ta' moderazzjoni s'issa.",
-    "review_flagged_content_and_moderation_hi": "Irrevedi kontenut immarkat u storja tal-moderazzjoni"
+    "review_flagged_content_and_moderation_hi": "Irrevedi kontenut immarkat u storja tal-moderazzjoni",
+    "no_reason_given": "L-ebda raġuni mogħtija",
+    "flags_count": "l-ebda marka | 1 marka | marki: {count}",
+    "by_moderator": "minn {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "L-ebda serje x'tiġi mfassla."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "L-ebda stejjer s'issa. Ibda l-ewwel waħda fuq.",
     "or_read_recent_public_stories": "Jew aqra stejjer pubbliċi reċenti →",
     "start_a_new_story": "Ibda storja ġdida",
-    "story": "Storja"
+    "story": "Storja",
+    "dossiers": "Dossiers",
+    "untitled_analysis": "Analiżi mingħajr titlu",
+    "untitled_dossier": "Dossier mingħajr titlu"
   },
   "nav": {
     "account": "Kont",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Klassifikazzjoni NUTS tal-Eurostat — kopertura ġeografika tal-kumpaniji u awtoritajiet",
     "nuts_regions": "Reġjuni NUTS",
     "regions_by_level": "Reġjuni skont il-livell",
-    "top_nuts_0_regions_by_company_count": "Reġjuni NUTS 0 ewlenin skont l-għadd ta' kumpaniji"
+    "top_nuts_0_regions_by_company_count": "Reġjuni NUTS 0 ewlenin skont l-għadd ta' kumpaniji",
+    "doc_title": "Kwalità tad-data tar-reġjuni NUTS — Dargle",
+    "total_regions": "Reġjuni totali",
+    "companies_linked": "Kumpaniji marbuta",
+    "authorities_linked": "Awtoritajiet marbuta",
+    "company_coverage": "Kopertura tal-kumpaniji",
+    "level_n": "Livell {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI u Fondi ta' Investiment",
     "subtitle": "Arrikkiment tal-listings — tipi ta' titoli, kumpaniji operattivi vs vetturi miġbura",
     "by_security_type": "Listings skont it-Tip ta' Titolu",
-    "funds_by_type": "Fondi skont it-Tip ta' Vettura"
+    "funds_by_type": "Fondi skont it-Tip ta' Vettura",
+    "doc_title": "Kwalità tad-data OpenFIGI u tal-fondi — Dargle",
+    "listings": "Listi",
+    "companies_with_listing": "Kumpaniji elenkati",
+    "investment_funds": "Fondi ta' investiment",
+    "fund_unit_listings": "Listi ta' unitajiet tal-fondi",
+    "field_coverage": "Kopertura ta' {field}",
+    "dual_label_alert": "⚠ {count} nodu għandu KEMM {company} KIF UKOLL {fund} — l-invarjant tar-rietikkettar inkiser, ħaddem {command}. | ⚠ Nodi li għandhom KEMM {company} KIF UKOLL {fund}: {count} — l-invarjant tar-rietikkettar inkiser, ħaddem {command}."
   },
   "overview_d_q": {
     "cohesion": "Koeżjoni",
@@ -1857,7 +2069,29 @@
     "projects": "proġetti",
     "companies": "Kumpaniji",
     "companies_2": "kumpaniji",
-    "graph_totals": "Totali tal-graff"
+    "graph_totals": "Totali tal-graff",
+    "doc_title": "Ħarsa ġenerali lejn il-kwalità tad-data — Dargle",
+    "overlap_contracts_cohesion": "Kuntratti + Koeżjoni",
+    "overlap_contracts_lobby": "Kuntratti + Lobbying",
+    "overlap_listed_contracts": "Elenkati + Kuntratti",
+    "sanctions_matched": "Sanzjonijiet imqabbla",
+    "alpha2_codes": "Kodiċijiet Alpha-2",
+    "alpha3_codes": "Kodiċijiet Alpha-3",
+    "other_format": "Format ieħor",
+    "no_country": "L-ebda pajjiż",
+    "alpha3_pct": "Alpha-3 %",
+    "alpha2_pct": "Alpha-2 %",
+    "companies_still_alpha_2": "{count} kumpanija għadha tuża kodiċi tal-pajjiż alpha-2 minflok ISO 3166-1 alpha-3. | Kumpaniji li għadhom jużaw kodiċijiet tal-pajjiż alpha-2 minflok ISO 3166-1 alpha-3: {count}.",
+    "sanctions_heading": "Sanzjonijiet ({count} entità) | Sanzjonijiet (entitajiet: {count})",
+    "cohesion_projects_heading": "Proġetti ta' koeżjoni ({count} proġett) | Proġetti ta' koeżjoni (proġetti: {count})",
+    "companies_heading": "Kumpaniji ({count} kumpanija) | Kumpaniji (kumpaniji: {count})",
+    "field_name": "Isem",
+    "field_sanction_regime": "Reġim ta' sanzjonijiet",
+    "field_start_date": "Data tal-bidu",
+    "field_nuts_code": "Kodiċi NUTS",
+    "field_nuts_linked": "Marbut ma' NUTS",
+    "field_lei": "LEI",
+    "field_country": "Pajjiż"
   },
   "petitions": {
     "title": "Petizzjonijiet",
@@ -1874,7 +2108,6 @@
     "legislation": "Leġiżlazzjoni",
     "organizers": "Organizzaturi",
     "funding": "Finanzjament",
-    "sponsors": "sponsors",
     "official_page": "Paġna uffiċjali tal-petizzjoni",
     "answer_documented": "It-tweġiba tal-Kummissjoni ddokumentata, għadha ma tistax tintrabat",
     "no_legislation": "Għad m'hemm l-ebda leġiżlazzjoni marbuta.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Fil-qosor",
     "machine_summary": "Sommarju miktub minn magna",
-    "not_in_language": "Ir-reġistru ma jippubblikax din l-inizjattiva bil-lingwa tiegħek; tidher bl-Ingliż."
+    "not_in_language": "Ir-reġistru ma jippubblikax din l-inizjattiva bil-lingwa tiegħek; tidher bl-Ingliż.",
+    "sponsors_count": "l-ebda sponsor | {count} sponsor | sponsors: {count}"
   },
   "pocket_button": {
     "add_to_investigation": "Żid mal-investigazzjoni",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Prezzijiet tal-Ishma",
     "subtitle": "Saff tal-prezzijiet EOD — freskezza tal-indiċi tal-fetcher vs l-univers esportat mill-graff",
-    "detail": "Dettall tal-Kopertura"
+    "detail": "Dettall tal-Kopertura",
+    "doc_title": "Kwalità tad-data tal-prezzijiet tal-ishma — Dargle",
+    "files_missing": "⚠ Fajls tal-pipeline tal-prezzijiet neqsin fuq l-NFS (indiċi: {index}, univers: {universe}) — iċċekkja {universe_job} (02:30) u {fetcher_job} (03:00).",
+    "file_ok": "tajjeb",
+    "file_missing": "NIEQES",
+    "tickers_tracked": "Tickers segwiti",
+    "fresh_7d": "Friski (≤7 j)",
+    "stale_30d": "Skaduti (>30 j)",
+    "no_data_on_yahoo": "L-ebda data fuq Yahoo",
+    "universe_backlog": "Arretrat tal-univers",
+    "freshness_7d": "Freskezza (7 j)",
+    "graph_universe_coverage": "Kopertura tal-univers tal-graff",
+    "coverage_detail": "{symbols} simbolu mitlub mill-graff ({covered} diġà segwiti) · l-aħħar prezz b'kollox: {latest} · qatt miġbura: {never} | Simboli mitluba mill-graff: {symbols} ({covered} diġà segwiti) · l-aħħar prezz b'kollox: {latest} · qatt miġbura: {never}"
   },
   "privacy": {
     "access": "Aċċess",
@@ -1954,7 +2200,6 @@
     "port": "Portabbiltà",
     "privacy_policy": "Politika tal-privatezza",
     "rectify": "Rettifika",
-    "to_exercise_any_of_these_rights_contact_": "Biex teżerċita kwalunkwe minn dawn id-drittijiet, ikkuntattjana fuq",
     "under_the_gdpr_you_have_the_right_to": "Skont il-GDPR għandek id-dritt:",
     "when_you_sign_in_we_collect_and_store": "Meta tidħol, niġbru u naħżnu:",
     "your": "Tiegħek",
@@ -1996,7 +2241,8 @@
     "location": "5. Il-lokazzjoni approssimattiva tiegħek",
     "location_estimate": "Biex ir-riżultati tat-tfittxija qribek jidhru l-ewwel, il-paġna tat-tfittxija tistaqsi lis-server tagħna f'liema reġjun x'aktarx tinsab. Is-server ifittex l-indirizz IP tiegħek f'database miżmuma fuq is-servers tagħna stess (IP to City Lite ta' DB-IP, taħt CC BY 4.0), għalhekk l-ebda servizz estern ma jirċevih, u jwieġeb b'reġjun. Din it-tfittxija ma tinħażinx.",
     "location_use": "Imbagħad il-browser tiegħek jibgħat ir-reġjun ma' kull tfittxija: ir-riżultati minn hemm jitpoġġew ogħla, u xejn ma jitħalla barra. Ir-reġjun ma jidħolx fil-logs tas-server tagħna. Fil-paġna tat-tfittxija tista' tagħżel reġjun ieħor jew titfi din il-funzjoni; dik l-għażla tibqa' fil-browser tiegħek.",
-    "location_basis": "interess leġittimu li nuruk riżultati rilevanti (Art. 6(1)(f) GDPR)."
+    "location_basis": "interess leġittimu li nuruk riżultati rilevanti (Art. 6(1)(f) GDPR).",
+    "exercise_rights_contact": "Biex teżerċita kwalunkwe wieħed minn dawn id-drittijiet, ikkuntattjana fuq {email}."
   },
   "procurement_theme": {
     "public_procurement": "Akkwist Pubbliku",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Ir-rebbieħa aggregati mal-kumpanija prinċipali aħħarija tagħhom — b'hekk \"Il-Kumpanija X rebħet €2M\" issir \"Il-Grupp Y rebaħ €400M fost 30 sussidjarja\". Jasal hekk kif jitlesta l-inġestjoni mill-ġdid tal-graff tas-sjieda.",
     "source_and_pipeline": "Sors u pipeline",
     "ted_contracts_pipeline_health": "Kuntratti TED — saħħa tal-pipeline",
-    "open_operational_ted_dashboard": "Iftaħ id-dashboard operazzjonali tal-Kuntratti TED →"
+    "open_operational_ted_dashboard": "Iftaħ id-dashboard operazzjonali tal-Kuntratti TED →",
+    "doc_title": "Akkwist pubbliku — Dargle",
+    "flag_no_awarded_value": "L-ebda valur mogħti",
+    "flag_zero_value": "Valur żero",
+    "flag_concession_negative": "Valur negattiv (konċessjoni)",
+    "flag_value_disagreement": "L-għoti ma jaqbilx mal-istima",
+    "flag_implausible_magnitude": "Kobor mhux plawżibbli",
+    "flag_unverified_single_signal": "Valur uniku mhux ivverifikat",
+    "flagged_excluded": "{count} kuntratt ({pct}) huwa mmarkat u eskluż miċ-ċifri ta' hawn fuq. | Kuntratti mmarkati u esklużi miċ-ċifri ta' hawn fuq: {count} ({pct})."
   },
   "profile": {
     "account_settings": "Settings tal-kont",
@@ -2072,7 +2326,8 @@
     "byo_title": "Uża l-mudell tiegħek minflok",
     "byo_intro": "Fakultattiv. B'ċavetta mingħand Anthropic, Mistral jew OpenAI, l-assistent juża minflok il-mudell ta' dak il-fornitur, iffatturat lilek minnhom.",
     "model_rate": "~{n} kliem/s",
-    "model_short_context": "memorja qasira ({n} tokens)"
+    "model_short_context": "memorja qasira ({n} tokens)",
+    "enter_api_key": "Daħħal ċavetta API."
   },
   "public_spending": {
     "intro": "Fittex kumpaniji tal-UE, awtoritajiet kontraenti, lobbyists u proġetti ffinanzjati mill-UE. Jew esplora dak li hu kbir f'pajjiżek.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Pożizzjoni fil-carousel",
-    "recently_published_data_stories": "Stejjer tad-data ippubblikati reċentement"
+    "recently_published_data_stories": "Stejjer tad-data ippubblikati reċentement",
+    "carousel": "karużell",
+    "show_story_n_of_total": "Uri l-istorja {n} minn {total}",
+    "story_n_of_total": "Storja {n} minn {total}"
   },
   "region_input": {
     "placeholder": "Fittex reġjun jew pajjiż",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Ir-reġjuni kollha",
     "clear": "Neħħi r-reġjun",
     "no_match": "L-ebda reġjun ma jaqbel ma' “{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "L-isem li bih instab dan ir-reġjun"
   },
   "report": {
     "edit": "Editja",
-    "reading_time": "{n} min qari"
+    "reading_time": "{n} min qari",
+    "language_switch_rate_limited": "Wisq talbiet bħalissa — erġa' pprova dik il-lingwa ftit wara."
   },
   "report_editor": {
     "brief_abstract": "Estratt qasir...",
@@ -2152,7 +2411,15 @@
     "region_label": "Reġjun",
     "region_none": "l-ebda",
     "region_eu": "Unjoni Ewropea",
-    "more_actions": "Aktar azzjonijiet"
+    "more_actions": "Aktar azzjonijiet",
+    "story_changed_elsewhere": "Din l-istorja nbidlet x'imkien ieħor.",
+    "text_not_saved_nothing_overwritten": "It-test tiegħek ma ġiex salvat, u xejn ma nkiteb fuqu.",
+    "translation_marked_up_to_date": "It-traduzzjoni ġiet immarkata bħala aġġornata",
+    "image_upload_failed": "It-tlugħ tal-immaġni falla: {error}",
+    "applied_locally_save_failed": "Ġie applikat lokalment iżda s-salvataġġ falla: {error}",
+    "translation_saved": "It-traduzzjoni ġiet salvata",
+    "story_saved": "L-istorja ġiet salvata",
+    "save_failed": "Is-salvataġġ falla: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Issettja password ġdida",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Il-password tiegħek inbidlet u s-sessjonijiet kollha ġew maħruġa. Qed niddirieġuk lejn id-daħla…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Ikkummenta",
+    "asked_of_me": "mitluba minni",
+    "back_to_editor": "Lura għall-editur",
+    "behind": "It-test ippubblikat inbidel sadanittant (verżjonijiet ġodda: {n}). Aġġorna din ir-reviżjoni qabel tippubblika.",
+    "behind_warning": "It-test ippubblikat inbidel waqt li dan kien miftuħ. Xejn ma nkiteb fuqu.",
+    "comment": "Ibgħat",
+    "comment_placeholder": "X'taħseb dwar din il-parti?",
+    "invite": "Istieden",
+    "invite_placeholder": "L-ID tal-utent",
+    "invite_reviewer": "Istieden reviżur",
+    "kind_article": "Reviżjoni tal-artiklu",
+    "kind_change": "Reviżjoni tal-bidliet",
+    "loading": "Qed jitgħabba…",
+    "mark_done": "Immarka bħala lesta",
+    "my_reviews": "Ir-reviżjonijiet tiegħi",
+    "n_open_comments": "Kummenti miftuħa: {n}",
+    "n_reviewers": "Reviżuri: {n}",
+    "none_yet": "Għad m'hemm l-ebda reviżjoni.",
+    "not_found": "Din ir-reviżjoni mhix disponibbli.",
+    "nothing_to_review": "M'hemm xejn x'tirrevedi — l-abbozz tiegħek jaqbel ma' dak ippubblikat.",
+    "publish": "Ippubblika",
+    "published": "Ippubblikat",
+    "request_review": "Itlob reviżjoni",
+    "resolve": "Solvi",
+    "review": "Irrevedi",
+    "reviewer_invited": "Ir-reviżur ġie mistieden",
+    "start_self_review": "Ibda awtoreviżjoni",
+    "started_by_me": "mibdija minni",
+    "state_closed": "irtirata",
+    "state_completed": "lesta",
+    "state_merged": "ippubblikata",
+    "state_open": "miftuħa",
+    "withdraw": "Irtira"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Entitajiet sanzjonati — persuni, organizzazzjonijiet, kopertura tar-reġim u qbil tal-kumpaniji",
-    "top_sanction_regimes": "Reġimi ewlenin tas-sanzjonijiet"
+    "top_sanction_regimes": "Reġimi ewlenin tas-sanzjonijiet",
+    "doc_title": "Kwalità tad-data tas-sanzjonijiet — Dargle",
+    "total_sanctioned_entities": "Entitajiet sanzjonati totali",
+    "persons": "Persuni",
+    "organisations": "Organizzazzjonijiet",
+    "matched_to_companies": "Imqabbla ma' kumpaniji",
+    "company_match_rate": "Rata ta' qbil mal-kumpaniji"
   },
   "schema_panel": {
     "schema": "Skema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Il-metriċi tal-pipeline mhux disponibbli.",
-    "no_events_recorded_in_the_window": "L-ebda avveniment irreġistrat fit-tieqa."
+    "no_events_recorded_in_the_window": "L-ebda avveniment irreġistrat fit-tieqa.",
+    "pipeline_health": "Saħħa tal-pipeline",
+    "events": "Avvenimenti"
   },
   "sparql": {
-    "discoverable_json": "tirritorna l-istess dokumentazzjoni bħala JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "URL tal-endpoint",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Fittex fis-settijiet tad-data miftuħa li Dargle jżomm kopja tagħhom — il-liġi tal-UE minn EUR-Lex (CELLAR), it-tesawru EuroVoc u Wikidata — direttament mill-browser, jew qabbad il-punt aħħari ma' OpenRefine, notebook jew l-għodod tiegħek. Il-graff ta' Dargle stess, b'kumpaniji, kuntratti u awtoritajiet, jitfittex f'Data Studio.",
     "limits": "Limiti",
     "method": "Metodu",
-    "post": "POST",
     "query_cap_note": "Limitu ta' mistoqsija ta' 4 KB; qari biss (SELECT / ASK / CONSTRUCT / DESCRIBE). Il-kelmiet UPDATE jiġu miċħuda.",
     "query_failed": "Il-mistoqsija fallit:",
     "response": "Rispons",
@@ -2294,11 +2566,8 @@
     "no_rows": "Il-mistoqsija ġiet eżegwita u ma sabet xejn.",
     "query_returned_no_projected_columns": "Il-query ma rritornat l-ebda kolonna pproġettata.",
     "example_queries": "Queries ta' eżempju",
-    "click": "Ikklikkja",
     "use_this_query": "Uża din il-query",
-    "drop_query_into_editor_hint": "biex iddaħħal waħda fl-editur ta' hawn fuq.",
     "vocabularies_note": "Kull kopja żżomm il-vokabularju tas-sors tagħha: l-ontoloġija CELLAR (cdm:) għall-liġi tal-UE, SKOS għal EuroVoc u l-proprjetajiet ta' Wikidata stess.",
-    "row": "ringiela",
     "triple_store_inventory": "Inventarju tat-triple-store — kull named graph",
     "sanity_check_store_data": "Verifika: turi liema data tinsab fil-ħażna bħalissa.",
     "eu_act_by_celex": "Att tal-UE skont in-numru CELEX tiegħu",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "X'tgħid Wikidata dwar il-Kummissjoni Ewropea",
     "wikidata_facts_hint": "Dikjarazzjonijiet diretti mill-kopja ta' Wikidata. Poġġi kwalunkwe identifikatur ta' Wikidata minflok Q8880.",
     "first_look": "L-ewwel ħarsa lejn il-maħżen",
-    "first_look_hint": "Għaxar tripli dirett mill-graf — l-aktar verifika mgħaġġla li kollox jaħdem."
+    "first_look_hint": "Għaxar tripli dirett mill-graf — l-aktar verifika mgħaġġla li kollox jaħdem.",
+    "method_details": "{post} b'korp tat-tip {type} {body}. {get} jirritorna din l-istess dokumentazzjoni bħala JSON.",
+    "rows_in_ms": "l-ebda ringiela f'{ms} ms | {count} ringiela f'{ms} ms | ringieli: {count} f'{ms} ms",
+    "use_this_query_hint": "Ikklikkja {button} biex tpoġġi waħda fl-editur ta' hawn fuq."
   },
   "story_editor_toolbar": {
     "blockquote": "Kwotazzjoni",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Maqtugħ",
     "table": "Tabella",
     "underline_u": "Sottolinjat (⌘U)",
-    "widget_from_pocket": "Widget minn Pocket"
+    "widget_from_pocket": "Widget minn Pocket",
+    "enter_url": "Daħħal URL",
+    "bold": "Grassi",
+    "italic": "Korsiv",
+    "underline": "Sottolinjat",
+    "bold_letter": "G",
+    "italic_letter": "K",
+    "underline_letter": "S",
+    "strikethrough_letter": "M"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Sorsi",
     "this_project_has_no_queries_yet": "Dan il-proġett għadu m'għandu l-ebda query.",
     "step_2_combine": "2 · Ikkombina",
-    "duckdb_sql_over": "— DuckDB SQL fuq",
     "your_sources": "is-sorsi tiegħek",
-    "runs_in_your_browser": "(jaħdem fil-browser tiegħek)",
     "combining": "Qed jikkombina…",
     "run_combine": "Ħaddem u ikkombina",
-    "rows": "ringieli",
     "step_3_plot": "3 · Plott",
     "chart": "Ċart",
     "nuts_column": "Kolonna NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Linja",
     "correlation": "Korrelazzjoni",
     "stat": "Statistika",
-    "map": "Mappa"
+    "map": "Mappa",
+    "untitled_plot": "Plott mingħajr titlu",
+    "edit_the_join_keys": "editja ċ-ċwievet tal-għaqda",
+    "pick_at_least_one_query": "Agħżel mill-inqas query waħda biex tikkombina",
+    "plot_fallback_name": "plott",
+    "duckdb_sql_over_sources": "— DuckDB SQL fuq {sources} (jaħdem fil-browser tiegħek)",
+    "rows_count": "l-ebda ringiela | 1 ringiela | ringieli: {count}"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Ikteb il-query tiegħek — Ctrl/Cmd+Enter biex tħaddem",
     "running": "Qed jaħdem…",
     "run_query": "Ħaddem il-query",
-    "rows": "ringieli",
-    "cols": "kolonni",
     "query_ran_no_rows": "Il-query ħadmet b'suċċess — l-ebda ringiela ma ġiet ritornata.",
     "showing_first_100_of": "Qed jintwerew l-ewwel 100 minn",
     "rows_2": "ringieli.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Aċċetta",
     "proposal_reject": "Irrifjuta",
     "proposal_applying": "Qed tiġi applikata…",
-    "proposal_error": "Il-bidla ma setgħetx tiġi salvata: {error}"
+    "proposal_error": "Il-bidla ma setgħetx tiġi salvata: {error}",
+    "rows_count": "l-ebda ringiela | 1 ringiela | ringieli: {count}",
+    "columns_count": "l-ebda kolonna | 1 kolonna | kolonni: {count}"
   },
   "studio_share_modal": {
     "share": "Ixxerja",
@@ -2477,7 +2760,21 @@
     "div_yld": "Rend. Div.",
     "week_52_high": "Ogħla 52ġ",
     "week_52_low": "Anqas 52ġ",
-    "all": "Kollha"
+    "all": "Kollha",
+    "period_months": "{n} xh",
+    "period_years": "{n} sn",
+    "could_not_load_price_data": "Ma setgħetx titgħabba d-data tal-prezzijiet għal {name}.",
+    "no_price_data_in_period": "L-ebda data tal-prezzijiet disponibbli għal {name} fil-perjodu magħżul.",
+    "open": "Ftuħ",
+    "open_short": "F",
+    "high": "L-ogħla",
+    "high_short": "Mass",
+    "low": "L-inqas",
+    "low_short": "Min",
+    "close": "Għeluq",
+    "close_short": "Għ",
+    "could_not_load_price_data_unnamed": "Ma setgħetx titgħabba d-data tal-prezzijiet għal din l-entità.",
+    "no_price_data_in_period_unnamed": "L-ebda data tal-prezzijiet disponibbli għal din l-entità fil-perjodu magħżul."
   },
   "table_controls_overlay": {
     "add_row": "+ Ringiela",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Żid tag…",
     "remove_tag_aria": "Neħħi t-tag {tag}",
-    "tags": "Tags"
+    "tags": "Tags",
+    "max_tags_reached": "Intlaħaq il-massimu ta' {count} tag. Neħħih biex iżżid ieħor. | Intlaħaq il-massimu ta' {count} tag. Neħħih biex iżżid ieħor. | Intlaħaq il-massimu ta' {count} tags. Neħħi wieħed biex iżżid ieħor."
   },
   "theme": {
     "dark": "Skur",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "L-ebda dashboard dedikat s'issa.",
     "deeper_insights": "Għarfien aktar fil-fond",
     "coming_soon": "dalwaqt",
-    "no_configuration_yet": "Din it-tema għadha m'għandha l-ebda konfigurazzjoni."
+    "no_configuration_yet": "Din it-tema għadha m'għandha l-ebda konfigurazzjoni.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Iftaħ id-dashboard {source} →"
   },
   "ticker_card": {
     "active": "Attiv",
@@ -2521,13 +2822,10 @@
     "close_financials": "Agħlaq il-finanzi",
     "history": "Storja",
     "taking_longer_than_expected": "Qed jieħu aktar milli mistenni…",
-    "data_as_of": "data sa",
     "link_copied": "Link ikkupjat",
     "copy_link": "Ikkopja l-link",
     "copied": "Ikkupjat!",
     "copy_link_to_this_view": "Ikkopja l-link għal din il-veduta",
-    "could_not_load_data_for": "Ma stajniex ngħabbu d-data għal",
-    "this_entity": "din l-entità",
     "annual_data": "Data Annwali",
     "metric": "Metrika",
     "averages": "Medji",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Rend. Medju FCF",
     "avg_div_yield": "Rend. Medju tad-Div.",
     "free_cashflow": "Fluss ta' Flus Liberu",
-    "net_margin": "Marġni Nett"
+    "net_margin": "Marġni Nett",
+    "years_short": "{n} sn",
+    "entity_profile": "Profil tal-entità",
+    "view_financial_overview": "Ħarsa ġenerali finanzjarja",
+    "view_enterprise_valuation": "Valutazzjoni tal-intrapriża",
+    "view_price_summary": "Sommarju tal-prezzijiet",
+    "view_income_growth": "Dħul u tkabbir",
+    "view_cash_flow": "Fluss tal-kontanti",
+    "view_balance_sheet": "Karta tal-bilanċ",
+    "view_fundamentals": "Fundamentali",
+    "not_available": "M/D",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "data sal-{year}",
+    "could_not_load_data_for_name": "Ma setgħetx titgħabba d-data għal {name}.",
+    "could_not_load_data_for_this_entity": "Ma setgħetx titgħabba d-data għal din l-entità."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Ma nstabu ebda tickers għal &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Relazzjonijiet kummerċjali awtorità-kumpanija materjalizzati minn kuntratti",
     "trade_edges": "Truf kummerċjali",
     "counts_derive_live": "L-għadd jinħadem live mill-katina",
-    "chain_no_materialised_cache": "għal kull kuntratt. L-ebda cache materjalizzat; in-numri dejjem jirriflettu l-graff attwali."
+    "chain_no_materialised_cache": "għal kull kuntratt. L-ebda cache materjalizzat; in-numri dejjem jirriflettu l-graff attwali.",
+    "doc_title": "Kwalità tad-data tat-truf kummerċjali — Dargle",
+    "trade_pairs": "Pari kummerċjali",
+    "total_eur_value": "Valur totali f'EUR",
+    "total_contracts": "Kuntratti totali",
+    "live_counts_note": "L-għadd jinħadem live mill-katina {chain} għal kull kuntratt. L-ebda cache materjalizzat; in-numri dejjem jirriflettu l-graff attwali."
   },
   "translations": {
     "label": "Traduzzjonijiet",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Ma stajniex ngħabbu l-istatistika tal-maħżen tat-triples:",
     "this_environment_has_no_rdf_store": "Dan l-ambjent m'għandu l-ebda maħżen RDF konness — is-sanzjonijiet, il-filings, u l-graffijiet RDF l-oħra tal-Fażi 2 jeżistu biss fejn",
     "is_set_on_the_gmr_api_deployment": "huwa stabbilit fuq id-deployment tal-fontem-api. Iċċekkja d-dashboard tal-istaging jew tal-prod għal numri live.",
-    "assertions_in_this_graph": "asserzjonijiet f'dan il-graff."
+    "assertions_in_this_graph": "asserzjonijiet f'dan il-graff.",
+    "doc_title": "Maħżen tat-tripletti — Dargle",
+    "subtitle": "Inventarju RDF fil-maħżen Virtuoso — totali, għadd għal kull graf imsemmi, u l-forma tal-klassijiet u l-predikati ta' kull graf. Miġbur permezz ta' SPARQL fuq {graphs}.",
+    "load_error": "Ma setgħux jitgħabbew l-istatistiki tal-maħżen tat-tripletti: {error}",
+    "no_rdf_store": "Dan l-ambjent m'għandu l-ebda maħżen RDF konness — il-grafi RDF tas-sanzjonijiet, tas-sottomissjonijiet u l-oħrajn tal-Fażi 2 jeżistu biss fejn {setting} huwa ssettjat fuq l-iskjerament ta' fontem-api. Ara d-dashboard ta' staging jew prod għal numri live.",
+    "total_triples": "Tripletti totali",
+    "named_graphs": "Grafi msemmija",
+    "snapshot_taken": "Stampa meħuda",
+    "no_type_assertions": "L-ebda asserzjoni {predicate} f'dan il-graf."
   },
   "user_profile": {
     "articles": "Artikli",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Minn fejn int",
     "home_region_hint": "Ħalli vojt biex tuża l-post misjub tiegħek:",
-    "home_detected": "(misjub mill-post tiegħek)"
+    "home_detected": "(misjub mill-post tiegħek)",
+    "ent_request": "talba",
+    "ent_data_project": "proġett",
+    "ent_other": "oħra",
+    "activity_translated": "Ittraduċa {entity}",
+    "activity_post": "Bagħat talba {entity}",
+    "activity_put": "Bagħat talba {entity}",
+    "activity_patch": "Bagħat talba {entity}",
+    "activity_delete": "Bagħat talba {entity}",
+    "activity_query_added": "Żied query {entity}",
+    "activity_query_updated": "Aġġorna query {entity}",
+    "activity_query_deleted": "Ħassar query {entity}",
+    "activity_plot_added": "Żied plott {entity}",
+    "activity_plot_updated": "Aġġorna plott {entity}",
+    "activity_plot_deleted": "Ħassar plott {entity}",
+    "activity_other": "Biddel {entity}"
   },
   "valuation": {
     "averages": "Medji"
@@ -2738,7 +3080,8 @@
     "col_decision": "Deċiżjoni",
     "corrected_placeholder": "Valur € ikkoreġut",
     "action_correct": "Ikkoreġi",
-    "action_bogus": "Falz"
+    "action_bogus": "Falz",
+    "decided_counts": "({corrected} ikkoreġuti · {bogus} ikkonfermati bħala foloz)"
   },
   "verify_email": {
     "confirming_your_email": "Qed nikkonfermaw l-email tiegħek…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Kompli għal Dargle",
     "the_link_may_have_expired": "Il-link jista' jkun skada jew diġà ntuża. Idħol u itlob email ta' verifika ġdida mill-banner fin-naħa ta' fuq.",
     "go_to_dargle": "Mur għal Dargle",
-    "couldnt_confirm_your_email": "Ma stajniex nikkonfermaw l-email tiegħek"
+    "couldnt_confirm_your_email": "Ma stajniex nikkonfermaw l-email tiegħek",
+    "link_missing_token": "Dan il-link m'għandux it-token tal-verifika."
   },
   "wealth": {
     "load_error": "Iċ-ċifri tal-ġid ma setgħux jitniżżlu.",
@@ -3071,5 +3415,138 @@
     "submit": "Staqsi",
     "sign_in_first": "L-ewwel idħol",
     "visitor_notice": "Ma dħaltx fil-kont. Id-domanda tiegħek tibqa' privata għal dan il-browser u għall-amministraturi ta' Dargle, u għandek ftit domandi b'xejn. Idħol biex tistaqsi mingħajr limitu u żżomm it-tweġibiet fil-kont tiegħek."
+  },
+  "source_health": {
+    "no_runs": "l-ebda eżekuzzjoni",
+    "just_now": "issa stess",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "qed jaħdem",
+    "run_failed": "falla",
+    "freshness_hint": "freskezza: {age}",
+    "events_total": "l-ebda avveniment b'kollox | {count} avveniment b'kollox | avvenimenti b'kollox: {count}",
+    "last_30_days_unit": "30 j",
+    "deadlettered_events": "l-ebda avveniment mhux ikkonsenjat | {count} avveniment mhux ikkonsenjat | avvenimenti mhux ikkonsenjati: {count}"
+  },
+  "errors": {
+    "status": {
+      "400": "Dik it-talba ma ġietx aċċettata.",
+      "401": "Jekk jogħġbok idħol mill-ġdid.",
+      "403": "M'għandekx permess tagħmel dan.",
+      "404": "Ma nstabx.",
+      "409": "Dan inbidel sadanittant. Erġa' għabbi u erġa' pprova.",
+      "413": "Dan huwa kbir wisq biex jintbagħat.",
+      "422": "Parti minn dak li ntbagħat mhix valida.",
+      "429": "Wisq talbiet. Stenna ftit u erġa' pprova.",
+      "server": "Inqala' xi ħaġa ħażina min-naħa tagħna. Erġa' pprova aktar tard.",
+      "other": "It-talba falliet (żball {status})."
+    },
+    "session_expired": "Is-sessjoni skadiet. Jekk jogħġbok idħol mill-ġdid.",
+    "upload_failed": "It-tlugħ falla. Erġa' pprova.",
+    "verify_link_invalid": "Il-link tal-verifika mhux validu jew skada.",
+    "resend_failed": "Ma setgħetx terġa' tintbagħat l-email tal-verifika.",
+    "reset_link_invalid": "Il-link tar-reset mhux validu jew skada.",
+    "try_again": "Inqala' xi ħaġa ħażina. Jekk jogħġbok erġa' pprova.",
+    "code": {
+      "account_banned": "Dan il-kont ġie pprojbit.",
+      "account_locked": "Wisq tentattivi ta' dħul li fallew. Erġa' pprova wara {minutes} minuta.",
+      "invalid_credentials": "Email jew password ħżiena.",
+      "email_registered": "Diġà jeżisti kont b'din l-email.",
+      "password_too_short": "Il-password għandu jkollha mill-inqas {min} karattri.",
+      "password_too_long": "Il-password hija twila wisq: l-aktar {max} byte (inqas karattri jekk fiha aċċenti jew emoji).",
+      "google_sign_in_failed": "Id-dħul permezz ta' Google ma ħadimx. Erġa' pprova.",
+      "google_email_unverified": "Google ma vverifikax dan l-indirizz tal-email.",
+      "verify_link_invalid": "Dan il-link tal-verifika mhux validu, skada jew diġà ntuża.",
+      "reset_link_invalid": "Dan il-link tar-reset mhux validu, skada jew diġà ntuża.",
+      "sign_in_required": "Idħol biex tagħmel dan.",
+      "email_not_verified": "L-ewwel ikkonferma l-indirizz tal-email tiegħek.",
+      "account_restricted": "Il-kont tiegħek ma jistax jagħmel dan bħalissa.",
+      "trust_level_new_user": "Il-kont tiegħek għadu ma jistax jagħmel dan.",
+      "trust_level_commenter": "Il-kont tiegħek għadu ma jistax jagħmel dan. Ikun jista' ladarba tkun ilek tieħu sehem ftit iżjed.",
+      "trust_level_contributor": "Dan jeħtieġ kont ta' kontributur.",
+      "trust_level_moderator": "Il-moderaturi biss jistgħu jagħmlu dan.",
+      "trust_level_admin": "L-amministraturi biss jistgħu jagħmlu dan.",
+      "not_allowed": "M'għandekx aċċess għal dan.",
+      "store_unavailable": "Is-servizz tad-data ma setax jintlaħaq. Erġa' pprova ftit wara.",
+      "ask_rate_limited": "Wisq mistoqsijiet minn dan l-indirizz. Erġa' pprova aktar tard.",
+      "answer_owner_only": "Il-persuna li staqsiet biss tista' tagħmel dan.",
+      "answer_being_written": "Din it-tweġiba għadha qed tinkiteb. Erġa' pprova meta tkun lesta.",
+      "answer_no_text": "Din it-tweġiba għad m'għandha l-ebda test.",
+      "changed_since_opened": "Dan inbidel minn meta ftaħtu. Erġa' għabbi biex tara l-aħħar verżjoni.",
+      "review_behind": "It-test ippubblikat inbidel minn meta dan ġie propost.",
+      "review_no_draft": "M'għandek l-ebda abbozz x'tipproponi.",
+      "review_draft_unchanged": "L-abbozz tiegħek huwa l-istess bħat-test ippubblikat.",
+      "review_nothing_yet": "Dan l-artiklu għad m'għandu xejn x'jiġi rivedut.",
+      "review_nothing_to_publish": "M'hemm xejn x'jiġi ppubblikat f'din ir-reviżjoni.",
+      "review_closed": "Din ir-reviżjoni diġà ngħalqet.",
+      "comment_empty": "Kumment jeħtieġ ftit test.",
+      "name_required": "Agħtih isem.",
+      "owner_change_other": "Ma tistax tbiddel ir-rwol ta' sid ieħor. Jista' jibdlu hu stess, jew amministratur.",
+      "owner_grant_owner_only": "Sid biss jista' jagħmel lil xi ħadd sid.",
+      "owner_last": "Irid ikun hemm dejjem mill-inqas sid wieħed. L-ewwel agħmel membru ieħor sid.",
+      "owner_remove_other": "Ma tistax tneħħi sid ieħor. Jista' joħroġ hu stess, jew amministratur jista' jneħħih.",
+      "title_too_short": "It-titlu qasir wisq.",
+      "title_too_long": "It-titlu huwa itwal minn {max} karattri.",
+      "text_too_short": "It-test qasir wisq.",
+      "text_too_long": "It-test huwa itwal minn {max} karattri.",
+      "appeal_too_short": "L-appell qasir wisq.",
+      "appeal_too_long": "L-appell huwa itwal minn {max} karattri.",
+      "post_cooldown": "Tista' terġa' tippubblika wara waqfa qasira.",
+      "posts_pending": "Stenna sakemm il-messaġġi preċedenti tiegħek jiġu vverifikati.",
+      "posts_hourly_limit": "Ippubblikajt ħafna din is-siegħa. Erġa' pprova aktar tard.",
+      "discussion_not_open": "Din id-diskussjoni għadha mhix miftuħa għall-kummenti.",
+      "own_discussion_voice": "Ma tistax tagħti leħen lid-diskussjoni tiegħek stess.",
+      "author_or_moderator_only": "L-awtur jew moderatur biss jistgħu jagħmlu dan.",
+      "own_post_report": "Ma tistax tirrapporta l-messaġġ tiegħek stess.",
+      "already_appealed": "Diġà sar appell għal dan il-messaġġ.",
+      "appeal_not_blocked": "Jista' jsir appell biss għal messaġġ imblukkat.",
+      "already_flagged": "Diġà rrappurtajt dan.",
+      "photo_post_removed": "Ir-ritratti jistgħu jiżdiedu biss ma' messaġġ li għadu ppubblikat.",
+      "caption_too_long": "Id-deskrizzjoni tar-ritratt hija itwal minn {max} karattri.",
+      "too_many_photos": "Messaġġ jista' jkollu mhux aktar minn {max} ritratti.",
+      "photos_daily_limit": "Illum żidt ħafna ritratti. Erġa' pprova għada.",
+      "photo_type": "Ritratt irid ikun immaġni JPEG, PNG jew WebP.",
+      "file_rejected": "Dan il-fajl ma setax jintuża. Tella' immaġni JPEG, PNG, WebP jew SVG ta' daqs raġonevoli.",
+      "issue_closed": "Din il-problema hija magħluqa għal kummenti ġodda.",
+      "flower_cap": "Tajt lil din l-istorja l-fjuri kollha tiegħek ({max}).",
+      "too_many_regions": "Tista' ssegwi mhux aktar minn {max} reġjuni f'daqqa.",
+      "too_many_watches": "Tista' żżomm mhux aktar minn {max} segwiment f'daqqa. L-ewwel neħħi wieħed.",
+      "visitor_message_too_long": "Dan il-messaġġ għandu {length} karattri; mingħajr kont il-limitu huwa {limit}. Idħol biex tistaqsi mistoqsijiet itwal.",
+      "visitor_rate_limited": "Wisq mistoqsijiet lill-assistent minn dan l-indirizz. Idħol biex tkompli, jew erġa' pprova aktar tard.",
+      "assistant_failed": "L-assistent iltaqa' ma' żball. Erġa' pprova.",
+      "assistant_unavailable": "L-assistent mhux disponibbli bħalissa. Erġa' pprova aktar tard.",
+      "turn_too_long": "L-assistent dam wisq u twaqqaf. Erġa' staqsi, forsi f'passi iżgħar.",
+      "turn_restarted": "L-assistent ġie interrott minn restart tas-server. Erġa' staqsi.",
+      "turn_lost": "L-assistent waqaf iwieġeb, probabbilment għax is-server reġa' beda. Erġa' staqsi.",
+      "turn_failed": "L-assistent iltaqa' ma' żball intern u t-tweġiba nqatgħet. Erġa' pprova."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Ikkonferma l-email tiegħek biex tippubblika, tikkummenta u ssegwi suġġetti. Fittex il-link fl-inbox tiegħek.",
+    "sent_check_inbox": "Intbagħtet — iċċekkja l-inbox tiegħek.",
+    "sending": "Qed tintbagħat…",
+    "resend_email": "Erġa' ibgħat l-email"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Dan iċ-ċart salvat juża l-format inline il-qadim u ma jistax jibqa' jintwera. Erġa' żidu mid-dashboard tal-kwalità tad-data."
+  },
+  "user_avatar": {
+    "signed_in": "Dħalt fil-kont"
+  },
+  "maplibre": {
+    "zoom_in": "Kabbar",
+    "zoom_out": "Ċekken",
+    "reset_bearing": "Ikkaxkar biex iddawwar il-mappa, ikklikkja biex terġa' tpoġġiha lejn it-tramuntana",
+    "toggle_attribution": "Uri/aħbi l-attribuzzjoni",
+    "map_feedback": "Rimarki dwar il-mappa",
+    "map": "Mappa",
+    "map_marker": "Marka fuq il-mappa",
+    "close_popup": "Agħlaq il-popup",
+    "osm_attribution": "© kontributuri ta' {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Ċart mhux magħruf"
+  },
+  "viz_embed": {
+    "unknown_type": "Tip ta' viżwalizzazzjoni mhux magħruf."
   }
 }

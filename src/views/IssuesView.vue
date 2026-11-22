@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { listIssues } from '../api/community.js'
 import IssueCreateModal from '../components/IssueCreateModal.vue'
+import { currentLang } from '../composables/useLang.js'
 
 const router = useRouter()
 
@@ -53,10 +54,21 @@ function statusClass(status) {
   return map[status] || 'pill-closed'
 }
 
+// The status as a label in the UI language; one the UI does not know is shown as sent.
+const STATUS_KEYS = {
+  open: 'issues.status_open',
+  resolved: 'issues.status_resolved',
+  rejected: 'issues.status_rejected',
+  closed: 'issues.status_closed',
+}
+function issueStatusKey(status) {
+  return STATUS_KEYS[status] || ''
+}
+
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+    return new Date(dateStr).toLocaleDateString(currentLang() || undefined, { year: 'numeric', month: 'short', day: 'numeric' })
   } catch {
     return dateStr
   }
@@ -101,15 +113,16 @@ function formatDate(dateStr) {
         <div class="issues-item-top">
           <span class="issues-item-title">{{ issue.title }}</span>
           <span class="issues-pill" :class="statusClass(issue.status)" data-testid="issues-status">
-            {{ issue.status }}
+            {{ issueStatusKey(issue.status) ? $t(issueStatusKey(issue.status)) : issue.status }}
           </span>
         </div>
         <div class="issues-item-meta">
           <span v-if="issue.entity_type" class="issues-entity" data-testid="issues-entity">
             {{ issue.entity_type }}: {{ issue.entity_id }}
           </span>
-          <span class="issues-votes">{{ issue.vote_count ?? 0 }} votes</span>
-          <span class="issues-comments">{{ issue.comment_count ?? 0 }} comments</span>
+          <!-- A net score (up minus down): it can be 0 or negative, so no "no votes" / literal "1" forms. -->
+          <span class="issues-votes">{{ $t('issues.vote_score', issue.vote_count ?? 0, { count: issue.vote_count ?? 0 }) }}</span>
+          <span class="issues-comments">{{ $t('issues.comments_count', issue.comment_count ?? 0, { count: issue.comment_count ?? 0 }) }}</span>
           <span class="issues-date">{{ formatDate(issue.created_at) }}</span>
         </div>
       </li>

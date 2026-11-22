@@ -8,6 +8,7 @@
  * file is the financials/profile shell for a single ticker.
  */
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter, useRoute } from 'vue-router'
 import TickerFinancials from '../components/TickerFinancials.vue'
 import DataViewSelector from '../components/DataViewSelector.vue'
@@ -184,7 +185,7 @@ const computedViewGroups = computed(() => VIEW_GROUPS.map(withCounts).flatMap((g
     return [{
       ...g,
       disabled: true,
-      disabledReason: 'No financial data available for this entity.',
+      disabledReason: t('home.no_financial_data'),
     }]
   }
   return [g]
@@ -202,6 +203,7 @@ function onCompanyResolved(info) {
 }
 
 const { track } = useAnalytics()
+const { t } = useI18n()
 
 function onViewChange(view) {
   track('view-changed', { symbol: selectedTicker.value, view })

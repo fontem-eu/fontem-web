@@ -7,13 +7,16 @@
  * layer (SourcePipelinePanel below links straight to them).
  */
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import StatCard from '../../components/charts/StatCard.vue'
 import HorizontalBarChart from '../../components/charts/HorizontalBarChart.vue'
 import ShareableChart from '../../components/charts/ShareableChart.vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
+import { fmtNum as fmt, fmtPct, fmtEurCompact, useDocTitle } from '../dq/dqFormat.js'
 
-onMounted(() => { document.title = 'Public Procurement — Dargle' })
+const { t } = useI18n()
+useDocTitle('procurement_theme.doc_title')
 
 const loading = ref(true)
 const valueQuality = ref(null)
@@ -33,14 +36,8 @@ async function load() {
 }
 onMounted(load)
 
-function fmtEur(n) {
-  if (n == null) return '—'
-  if (n >= 1e9) return `€${(n / 1e9).toFixed(1)}B`
-  if (n >= 1e6) return `€${(n / 1e6).toFixed(1)}M`
-  if (n >= 1e3) return `€${(n / 1e3).toFixed(0)}k`
-  return `€${Math.round(n)}`
-}
-function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
+// "€8.0B", "8,0 Mrd. €": compact euros in the reader's language.
+const fmtEur = (n) => fmtEurCompact(n, 1)
 
 // Trusted total = the confidence-gated per-country sums (low-confidence
 // contracts are already excluded server-side via trusted_value_sum).
@@ -56,10 +53,19 @@ const trustedPct = computed(() => {
   if (!vq || !vq.total) return null
   return Math.round((1 - vq.flagged_low_confidence / vq.total) * 100)
 })
+// fontem-api's contract_confidence.ValueFlag; any other flag by its name.
+const FLAG_KEYS = {
+  no_awarded_value: 'procurement_theme.flag_no_awarded_value',
+  zero_value: 'procurement_theme.flag_zero_value',
+  concession_negative: 'procurement_theme.flag_concession_negative',
+  value_disagreement: 'procurement_theme.flag_value_disagreement',
+  implausible_magnitude: 'procurement_theme.flag_implausible_magnitude',
+  unverified_single_signal: 'procurement_theme.flag_unverified_single_signal',
+}
 const flagBars = computed(() => {
   const bf = valueQuality.value?.by_flag || []
   return bf.filter(f => f.flag !== 'ok')
-    .map(f => ({ label: f.flag.replace(/_/g, ' '), value: f.count }))
+    .map(f => ({ label: FLAG_KEYS[f.flag] ? t(FLAG_KEYS[f.flag]) : f.flag.replace(/_/g, ' '), value: f.count }))
     .sort((a, b) => b.value - a.value)
 })
 </script>
@@ -81,7 +87,7 @@ const flagBars = computed(() => {
       <div class="theme-stats">
         <StatCard :value="fmt(valueQuality?.total)" :label="$t('procurement_theme.contracts')" />
         <StatCard :value="fmtEur(trustedTotal)" :label="$t('procurement_theme.trusted_value')" />
-        <StatCard :value="trustedPct == null ? '—' : trustedPct + '%'" :label="$t('procurement_theme.values_trusted')" />
+        <StatCard :value="fmtPct(trustedPct, 0)" :label="$t('procurement_theme.values_trusted')" />
         <StatCard :value="fmt(byCountry.length)" :label="$t('procurement_theme.countries')" />
       </div>
 
@@ -95,8 +101,10 @@ const flagBars = computed(() => {
 
       <section v-if="flagBars.length" class="theme-section">
         <h2>{{ $t('procurement_theme.data_quality_values_held_back') }}</h2>
-        <p class="theme-hint">{{ fmt(valueQuality?.flagged_low_confidence) }} {{ $t('procurement_theme.contracts_2') }}
-          ({{ valueQuality?.low_confidence_pct }}%) {{ $t('procurement_theme.are_flagged_and_excluded_from_figures') }}</p>
+        <p class="theme-hint">{{ $t('procurement_theme.flagged_excluded', {
+          count: fmt(valueQuality?.flagged_low_confidence),
+          pct: fmtPct(valueQuality?.low_confidence_pct),
+        }, valueQuality?.flagged_low_confidence ?? 0) }}</p>
         <ShareableChart :name="$t('procurement_theme.data_quality_values_held_back')">
           <HorizontalBarChart :data="flagBars" :max-bars="10" color="#dc2626" />
         </ShareableChart>

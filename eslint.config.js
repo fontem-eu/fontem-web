@@ -22,6 +22,23 @@ export default [
     },
   },
   {
+    // Platform text goes through vue-i18n: English written straight into a
+    // template is shown untranslated in the 23 other languages. Text with no
+    // letters (punctuation, symbols, numbers) is fine. Text that is not to be
+    // translated (a name, code) is a mustache literal, and is marked
+    // translate="no" if it is shown. The page check (src/i18nAudit.js) finds
+    // what lint cannot: text a script builds or the server sends.
+    files: ['src/**/*.vue'],
+    rules: {
+      'vue/no-bare-strings-in-template': ['error', {
+        allowlist: ['/^[^\\p{L}]*$/u'],
+        attributes: {
+          '/.+/': ['title', 'aria-label', 'aria-description', 'aria-placeholder', 'aria-roledescription', 'aria-valuetext', 'placeholder', 'alt'],
+        },
+      }],
+    },
+  },
+  {
     files: ['*.config.js', '*.config.ts'],
     languageOptions: {
       globals: {

@@ -14,12 +14,12 @@
 
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 async function _json(url, { signal } = {}) {
   const res = await fetchRetrying(withLang(url), signal ? { signal } : undefined)
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

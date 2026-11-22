@@ -5,10 +5,11 @@
  */
 import { fetchRetrying } from './_retry.js'
 import { memoized } from './_memo.js'
+import { apiError } from './apiError.js'
 
 const getJson = memoized(async (url) => {
   const res = await fetchRetrying(url)
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.ok) throw await apiError(res)
   return res.json()
 }, { ttlMs: 60 * 60 * 1000, max: 2 })
 

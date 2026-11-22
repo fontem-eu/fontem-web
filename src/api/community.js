@@ -18,6 +18,7 @@ import { fetchRetrying } from './_retry.js'
 import { getAccessToken, refresh, whenSessionReady } from './session.js'
 import { clientId } from './clientId.js'
 import { visitorKey } from '../utils/visitorKey.js'
+import { ApiError, apiError, say } from './apiError.js'
 
 
 function authHeaders() {
@@ -75,7 +76,7 @@ export async function request(method, path, body, { retries = 0, refreshed = fal
     if (typeof globalThis !== 'undefined' && globalThis.location) {
       globalThis.location.href = '/login'
     }
-    throw new Error('Session expired')
+    throw new Error(say('errors.session_expired'))
   }
 
   // Retry on transient server errors (GET only).
@@ -96,19 +97,12 @@ export async function request(method, path, body, { retries = 0, refreshed = fal
   }
 
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    const err = new Error(`HTTP ${res.status}: ${text}`)
-    // The status, reachable without parsing the message. Callers that want
-    // to say "we were rate limited" rather than "something went wrong"
-    // could not tell before.
-    err.status = res.status
-    err.method = method
-    err.path = path
-    // The parsed body, for errors that carry the means to recover: a 409
-    // on a document save returns the revision and content it protected,
-    // so the caller can show the difference rather than just failing.
-    try { err.body = JSON.parse(text) } catch { err.body = null }
-    throw err
+    // An ApiError (./apiError.js): its message is in the reader's language;
+    // `status` says what happened without parsing the message, and `body`
+    // carries what a caller needs to recover: a 409 on a document save
+    // returns the revision and content it protected, so the editor can
+    // show the difference rather than just failing.
+    throw new ApiError(res.status, await res.text().catch(() => ''), { method, path })
   }
   if (res.status === 204) return null
   return res.json()
@@ -597,7 +591,7 @@ export async function uploadImage(reportId, file) {
     headers: authHeaders(),
     body: form,
   })
-  if (!res.ok) throw new Error(`Upload failed: ${res.status}`)
+  if (!res.ok) throw await apiError(res, { fallback: 'errors.upload_failed' })
   return res.json()
 }
 
@@ -872,7 +866,7 @@ async function openStream(method, path, body, { refreshed = false, signal } = {}
     if (typeof globalThis !== 'undefined' && globalThis.location) {
       globalThis.location.href = '/login'
     }
-    throw new Error('Session expired')
+    throw new Error(say('errors.session_expired'))
   }
   return res
 }

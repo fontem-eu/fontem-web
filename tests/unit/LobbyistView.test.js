@@ -14,6 +14,7 @@ vi.mock('../../src/api/lobbyists.js', () => ({ getLobbyist: vi.fn() }))
 
 import * as api from '../../src/api/lobbyists.js'
 import LobbyistView from '../../src/views/LobbyistView.vue'
+import { ApiError } from '../../src/api/apiError.js'
 
 const JANE = {
   disclosure_id: '763743132433-49',
@@ -125,7 +126,7 @@ describe('LobbyistView', () => {
   })
 
   it('reports a missing registrant rather than rendering an empty page', async () => {
-    api.getLobbyist.mockRejectedValue(new Error('HTTP 404: not found'))
+    api.getLobbyist.mockRejectedValue(new ApiError(404, 'not found'))
     const w = await mountView('nope')
     expect(w.find('[data-testid="lobbyist-not-found"]').exists()).toBe(true)
   })

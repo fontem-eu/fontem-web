@@ -1,5 +1,6 @@
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 const BASE = '/api/lobbyists'
 
@@ -16,8 +17,7 @@ export async function getLobbyist(disclosureId) {
   const url = `${BASE}/${encodeURIComponent(disclosureId)}`
   const res = await fetchRetrying(withLang(url))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

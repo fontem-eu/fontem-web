@@ -12,14 +12,14 @@
  */
 import { fetchRetrying } from './_retry.js'
 import { memoized } from './_memo.js'
+import { apiError } from './apiError.js'
 
 const BASE = '/api/countries'
 
 const getJson = memoized(async (url) => {
   const res = await fetchRetrying(url)
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }, { ttlMs: 30 * 60 * 1000, max: 64 })

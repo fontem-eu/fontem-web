@@ -3,8 +3,10 @@ import { ref, onMounted, computed } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import SourceHealthBadge from '../components/SourceHealthBadge.vue'
 import { THEMES } from './themes/themeConfig.js'
+import { useDocTitle } from './dq/dqFormat.js'
+import { apiError } from '../api/apiError.js'
 
-onMounted(() => { document.title = 'Dashboards — Dargle' })
+useDocTitle('data_quality_hub.doc_title')
 
 // The hub is a fast SELECTOR, not a dashboard. It used to block its whole
 // render on GET /api/data-quality (a heavy cross-graph aggregate) just to
@@ -41,7 +43,7 @@ const pipelineHealth = ref([])
 async function loadPipeline() {
   try {
     const resp = await fetch('/api/data-quality/pipeline')
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+    if (!resp.ok) throw await apiError(resp)
     pipelineHealth.value = await resp.json()
   } catch { /* hub still renders without KPIs */ }
 }

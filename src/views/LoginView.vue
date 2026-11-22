@@ -1,10 +1,16 @@
 <script setup>
 import { isAuthed, login, register, loginWithGoogle, logout } from '../api/session.js'
 import { takeAfterLogin } from '../utils/afterLogin.js'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { useLang } from '../composables/useLang.js'
 
 const router = useRouter()
+const { t } = useI18n()
+// Google draws its button in the language it guesses unless told: tell it
+// the UI's (a German page otherwise got a French button).
+const { lang: uiLang } = useLang()
 const error = ref(null)
 const loading = ref(false)
 const manualToken = ref('')
@@ -36,6 +42,9 @@ const hasToken = computed(() => isAuthed.value)
 //: Google Identity Services. Loaded here and nowhere else.
 const GSI_SRC = 'https://accounts.google.com/gsi/client'
 
+// Google's code for EU Portuguese; every other UI code is Google's too.
+const googleLocale = (code) => (code === 'pt' ? 'pt-PT' : code)
+
 /**
  * Fetch the Google Identity script on demand.
  *
@@ -51,12 +60,29 @@ const GSI_SRC = 'https://accounts.google.com/gsi/client'
  * outage. Scope is the control that works here — one page instead of forty.
  */
 function loadGoogleScript() {
-  if (document.querySelector(`script[src="${GSI_SRC}"]`)) return
+  if (document.querySelector(`script[src^="${GSI_SRC}"]`)) return
   const el = document.createElement('script')
-  el.src = GSI_SRC
+  // Google serves the script in a language of its choosing (from the IP)
+  // unless asked, and the script writes the button's placeholder and its
+  // frame's title: a German page showed "Se connecter avec Google".
+  el.src = uiLang.value ? `${GSI_SRC}?hl=${googleLocale(uiLang.value)}` : GSI_SRC
   el.async = true
   el.defer = true
   document.head.appendChild(el)
+}
+
+function renderGoogleButton() {
+  const el = document.getElementById('google-signin-btn')
+  if (!el || !window.google?.accounts?.id) return
+  window.google.accounts.id.renderButton(el, {
+    type: 'standard',
+    shape: 'rectangular',
+    theme: 'outline',
+    text: 'signin_with',
+    size: 'large',
+    width: 320,
+    ...(uiLang.value ? { locale: googleLocale(uiLang.value) } : {}),
+  })
 }
 
 onMounted(() => {
@@ -69,19 +95,12 @@ onMounted(() => {
       client_id: GOOGLE_CLIENT_ID,
       callback: onGoogleResponse,
     })
-    window.google.accounts.id.renderButton(
-      document.getElementById('google-signin-btn'),
-      {
-        type: 'standard',
-        shape: 'rectangular',
-        theme: 'outline',
-        text: 'signin_with',
-        size: 'large',
-        width: 320,
-      },
-    )
+    renderGoogleButton()
   })
 })
+
+// A language picked on this page redraws the button in it.
+watch(uiLang, renderGoogleButton)
 
 function waitForGoogle(cb, attempts = 0) {
   if (window.google?.accounts?.id) {
@@ -108,10 +127,7 @@ async function handleTokenSignIn() {
   // Deprecated post-2026-06-13 session migration — the access token
   // now lives in memory only and there's no userspace path to inject
   // one. Surface a helpful error rather than silently breaking.
-  error.value = (
-    'Manual-token sign-in is no longer supported. ' +
-    'Use email + password or Google sign-in.'
-  )
+  error.value = t('login.manual_token_unsupported')
 }
 
 async function handleLocalLogin() {
@@ -133,7 +149,7 @@ async function handleRegister() {
   // backend can't tell — it only receives `password` — so this is
   // the only place the second field's contract is enforced.
   if (regPassword.value !== regPasswordConfirm.value) {
-    error.value = "Passwords don't match"
+    error.value = t('login.passwords_dont_match')
     return
   }
   loading.value = true
@@ -217,8 +233,10 @@ async function handleSignOut() {
 
         <div class="login-divider"><span>{{ $t('login.or_continue_with') }}</span></div>
 
-        <!-- Google button -->
-        <div id="google-signin-btn" class="google-btn-wrapper" data-testid="google-signin-btn"></div>
+        <!-- Google button. Google writes its words, in the language asked for
+             (hl= on the script, locale on renderButton): already in the
+             page's language, so not for a translator, ours or the browser's. -->
+        <div id="google-signin-btn" class="google-btn-wrapper" data-testid="google-signin-btn" translate="no"></div>
 
         <!-- Token entry (dev) -->
         <details class="token-details">

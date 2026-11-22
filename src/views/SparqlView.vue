@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref, computed } from 'vue'
+import { useLang } from '../composables/useLang.js'
 
 onMounted(() => { document.title = 'SPARQL — Dargle' })
 
@@ -124,6 +125,12 @@ function onEditorKeydown(e) {
 }
 
 // ── Results derived state ───────────────────────────────────────
+const { lang } = useLang()
+const fmtInt = (n) => new Intl.NumberFormat(lang.value || undefined).format(n)
+// Code shown in the docs panel: not words to translate, and braces a
+// template mustache cannot hold.
+const REQUEST_BODY = '{"query": "…"}'
+const RESULTS_ENVELOPE = '{head, results: {bindings}}'
 const headVars = computed(() => results.value?.head?.vars || [])
 const resultRows = computed(() => results.value?.results?.bindings || [])
 
@@ -150,11 +157,16 @@ function cellIsIri(row, varName) {
     <section class="sparql-meta" :aria-label="$t('sparql.endpoint')" data-testid="sparql-meta">
       <dl>
         <dt>{{ $t('sparql.endpoint_url') }}</dt>
-        <dd><code data-testid="sparql-endpoint-url">https://www.dargle.eu/api/sparql</code></dd>
+        <dd><code data-testid="sparql-endpoint-url">{{ 'https://www.dargle.eu/api/sparql' }}</code></dd>
         <dt>{{ $t('sparql.method') }}</dt>
-        <dd><code>{{ $t('sparql.post') }}</code> with <code>application/json</code> body <code>{"query": "…"}</code>. <code>{{ $t('sparql.get_apisparql') }}</code> {{ $t('sparql.discoverable_json') }}</dd>
+        <i18n-t keypath="sparql.method_details" tag="dd">
+          <template #post><code>{{ 'POST' }}</code></template>
+          <template #type><code>{{ 'application/json' }}</code></template>
+          <template #body><code>{{ REQUEST_BODY }}</code></template>
+          <template #get><code>{{ 'GET /api/sparql' }}</code></template>
+        </i18n-t>
         <dt>{{ $t('sparql.response') }}</dt>
-        <dd>{{ $t('sparql.sparql_11_json_results_envelope') }}<code>{head, results: {bindings}}</code>.</dd>
+        <dd>{{ $t('sparql.sparql_11_json_results_envelope') }}<code>{{ RESULTS_ENVELOPE }}</code>.</dd>
         <dt>{{ $t('sparql.limits') }}</dt>
         <dd>{{ $t('sparql.query_cap_note') }}</dd>
       </dl>
@@ -191,7 +203,7 @@ function cellIsIri(row, varName) {
           @click="clearEditor"
         >{{ $t('app.clear') }}</button>
         <span v-if="elapsedMs != null && !running" class="sparql-elapsed" data-testid="sparql-elapsed">
-          {{ resultRows.length }} {{ $t('sparql.row') }}{{ resultRows.length === 1 ? '' : 's' }} in {{ elapsedMs }} ms
+          {{ $t('sparql.rows_in_ms', { count: fmtInt(resultRows.length), ms: fmtInt(elapsedMs) }, resultRows.length) }}
         </span>
       </div>
 
@@ -256,7 +268,9 @@ function cellIsIri(row, varName) {
     <section class="sparql-examples" :aria-label="$t('sparql.example_queries')">
       <h2>{{ $t('sparql.example_queries') }}</h2>
       <p class="sparql-hint">
-        {{ $t('sparql.click') }} <em>{{ $t('sparql.use_this_query') }}</em> {{ $t('sparql.drop_query_into_editor_hint') }}
+        <i18n-t keypath="sparql.use_this_query_hint" tag="span">
+          <template #button><em>{{ $t('sparql.use_this_query') }}</em></template>
+        </i18n-t>
         {{ $t('sparql.vocabularies_note') }}
       </p>
       <article

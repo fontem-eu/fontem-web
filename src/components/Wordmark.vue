@@ -30,7 +30,8 @@
  * so the mark adapts to light and dark without per-theme markup.
  *
  * The wrapper carries the accessible name and the three spans are
- * aria-hidden, or a screen reader reads out "D, ARG, LE".
+ * aria-hidden, or a screen reader reads out "D, ARG, LE". The letters are
+ * mustache literals under translate="no": a name, not platform text.
  */
 defineProps({
   /** Rendered size. 'sm' = header; 'lg' = landing-card hero. */
@@ -39,11 +40,11 @@ defineProps({
 </script>
 
 <template>
-  <span class="wordmark" :class="`wordmark--${size}`" :aria-label="$t('wordmark.name')">
-    <span class="wordmark-a" aria-hidden="true">D</span><span
+  <span class="wordmark" :class="`wordmark--${size}`" :aria-label="$t('wordmark.name')" translate="no">
+    <span class="wordmark-a" aria-hidden="true">{{ 'D' }}</span><span
       class="wordmark-b"
       aria-hidden="true"
-    >ARG</span><span class="wordmark-a" aria-hidden="true">LE</span>
+    >{{ 'ARG' }}</span><span class="wordmark-a" aria-hidden="true">{{ 'LE' }}</span>
   </span>
 </template>
 

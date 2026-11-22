@@ -79,8 +79,8 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
           data-testid="profile-header"
           @click="goProfile"
         >
-          <div v-if="user.name" class="pm-name">{{ user.name }}</div>
-          <div v-if="user.email" class="pm-email">{{ user.email }}</div>
+          <div v-if="user.name" class="pm-name" translate="no">{{ user.name }}</div>
+          <div v-if="user.email" class="pm-email" translate="no">{{ user.email }}</div>
         </button>
         <button class="pm-row" role="menuitem" data-testid="profile-my-profile" @click="goProfile">{{ $t('profile.my_profile') }}</button>
         <button class="pm-row" role="menuitem" data-testid="profile-account" @click="go('/account')">{{ $t('profile.account_settings') }}</button>

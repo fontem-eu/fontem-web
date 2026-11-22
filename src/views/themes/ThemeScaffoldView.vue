@@ -14,17 +14,19 @@ import ThemeToggle from '../../components/ThemeToggle.vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import { THEMES, SCAFFOLD } from './themeConfig.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const themeId = computed(() => route.params.themeId)
 const meta = computed(() => THEMES.find(t => t.id === themeId.value) || null)
 const cfg = computed(() => SCAFFOLD[themeId.value] || null)
 
 function setTitle() {
-  document.title = meta.value ? `${t(meta.value.title)} — Dargle` : 'Theme — Dargle'
+  document.title = meta.value
+    ? t('theme_scaffold.doc_title', { theme: t(meta.value.title) })
+    : t('theme_scaffold.doc_title_unknown')
 }
 onMounted(setTitle)
-watch(themeId, setTitle)
+watch([themeId, locale], setTitle)
 </script>
 
 <template>
@@ -52,7 +54,7 @@ watch(themeId, setTitle)
         <div v-for="src in cfg.sources" :key="src.id" class="theme-src">
           <SourcePipelinePanel :source-id="src.id" :title="$t(src.label)" />
           <router-link v-if="src.route" :to="src.route" class="theme-drill">
-            {{ $t('theme_scaffold.open_the') }} {{ $t(src.label) }} {{ $t('theme_scaffold.dashboard_arrow') }}
+            {{ $t('theme_scaffold.open_dashboard', { source: $t(src.label) }) }}
           </router-link>
           <p v-else class="theme-hint">{{ $t('theme_scaffold.no_dedicated_dashboard_yet') }}</p>
         </div>

@@ -1,11 +1,14 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
 import { fmtEur } from '../../utils/format.js'
+import { fmtNum, fmtPct, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'TED Contracts Data Quality — Dargle' })
+const { t } = useI18n()
+useDocTitle('contracts_d_q.doc_title')
 
 const loading = ref(true)
 const timeline = ref([])
@@ -41,11 +44,19 @@ const totalEur = computed(() => valueTimeline.value.reduce((s, d) => s + d.value
 const countryBars = computed(() => byCountry.value.slice(0, 25).map(c => ({ label: c.country, value: c.contracts })))
 const countryEurBars = computed(() => byCountry.value.slice(0, 15).map(c => ({ label: c.country, value: c.total_eur || 0 })))
 
+// The fields fontem-api's get_contracts_nulls counts; any other by its name.
+const FIELD_KEYS = {
+  value_eur: 'contracts_d_q.field_value_eur',
+  cpv: 'contracts_d_q.field_cpv',
+  publication_date: 'contracts_d_q.field_publication_date',
+  title: 'contracts_d_q.field_title',
+  country: 'contracts_d_q.field_country',
+}
 const nullBars = computed(() => {
   if (!nulls.value) return []
   const total = nulls.value.total || 1
   return Object.entries(nulls.value.missing || {}).map(([field, count]) => ({
-    label: field.replace(/_/g, ' '),
+    label: FIELD_KEYS[field] ? t(FIELD_KEYS[field]) : field.replace(/_/g, ' '),
     value: Math.round(count / total * 100),
   })).sort((a, b) => b.value - a.value)
 })
@@ -73,19 +84,19 @@ const singleBidderRatePct = computed(() => pct(integrity.value?.single_bidder_ra
 const bidderCoveragePct = computed(() => pct(integrity.value?.bidder_count_coverage))
 const procCoveragePct = computed(() => pct(integrity.value?.procedure_type_coverage))
 const flagLabels = {
-  single_bidder: 'Single bidder', non_open: 'Non-open procedure',
-  no_call: 'No call for bids', price_only: 'Lowest-price only',
+  single_bidder: 'contracts_d_q.flag_single_bidder', non_open: 'contracts_d_q.flag_non_open',
+  no_call: 'contracts_d_q.flag_no_call', price_only: 'contracts_d_q.flag_price_only',
 }
 const flagBars = computed(() => {
   const f = integrity.value?.flags
   if (!f) return []
   return Object.entries(f)
-    .map(([k, v]) => ({ label: flagLabels[k] || k, value: v }))
+    .map(([k, v]) => ({ label: flagLabels[k] ? t(flagLabels[k]) : k, value: v }))
     .sort((a, b) => b.value - a.value)
 })
 const redFlagDistBars = computed(() =>
   (integrity.value?.red_flag_distribution || []).map(d => ({
-    label: `${d.flags} flag${d.flags === 1 ? '' : 's'}`, value: d.contracts,
+    label: t('contracts_d_q.flag_count', { count: fmtNum(d.flags) }, d.flags), value: d.contracts,
   })))
 </script>
 
@@ -109,27 +120,27 @@ const redFlagDistBars = computed(() =>
         <PocketableChart
           chart="stat"
           chart-key="contracts_total"
-          :chart-props="{ value: totalContracts.toLocaleString(), label: 'Total Contracts' }"
-          name="Total Contracts"
+          :chart-props="{ value: fmtNum(totalContracts), label: $t('contracts_d_q.total_contracts') }"
+          :name="$t('contracts_d_q.total_contracts')"
         />
         <PocketableChart
           chart="stat"
           chart-key="contracts_total_eur"
-          :chart-props="{ value: fmtEur(totalEur), label: 'Total EUR Value' }"
-          name="Total EUR Value"
+          :chart-props="{ value: fmtEur(totalEur), label: $t('contracts_d_q.total_eur_value') }"
+          :name="$t('contracts_d_q.total_eur_value')"
         />
         <PocketableChart
           chart="stat"
           chart-key="contracts_countries"
-          :chart-props="{ value: byCountry.length, label: 'Countries' }"
-          name="Countries"
+          :chart-props="{ value: fmtNum(byCountry.length), label: $t('contracts_d_q.countries') }"
+          :name="$t('contracts_d_q.countries')"
         />
         <PocketableChart
           v-if="currencyQuality"
           chart="stat"
           chart-key="contracts_undisclosed_value"
-          :chart-props="{ value: undisclosedPct + '%', label: 'Undisclosed Value', color: '#d97706' }"
-          name="Undisclosed Value"
+          :chart-props="{ value: fmtPct(undisclosedPct, 0), label: $t('contracts_d_q.undisclosed_value'), color: '#d97706' }"
+          :name="$t('contracts_d_q.undisclosed_value')"
         />
       </div>
 
@@ -141,41 +152,41 @@ const redFlagDistBars = computed(() =>
           <PocketableChart
             chart="stat"
             chart-key="contracts_single_bidder_rate"
-            :chart-props="{ value: (singleBidderRatePct ?? '—') + (singleBidderRatePct == null ? '' : '%'), label: 'Single-bidder rate', color: singleBidderRatePct >= 30 ? '#dc2626' : '#d97706' }"
-            name="Single-bidder rate"
+            :chart-props="{ value: fmtPct(singleBidderRatePct, 0), label: $t('contracts_d_q.single_bidder_rate'), color: singleBidderRatePct >= 30 ? '#dc2626' : '#d97706' }"
+            :name="$t('contracts_d_q.single_bidder_rate')"
             data-testid="dq-single-bidder-rate"
           />
           <PocketableChart
             chart="stat"
             chart-key="contracts_single_bidder_count"
-            :chart-props="{ value: (integrity.single_bidder ?? 0).toLocaleString(), label: 'Single-bidder contracts' }"
-            name="Single-bidder contracts"
+            :chart-props="{ value: fmtNum(integrity.single_bidder ?? 0), label: $t('contracts_d_q.single_bidder_contracts') }"
+            :name="$t('contracts_d_q.single_bidder_contracts')"
           />
           <PocketableChart
             chart="stat"
             chart-key="contracts_bidder_coverage"
-            :chart-props="{ value: (bidderCoveragePct ?? '—') + (bidderCoveragePct == null ? '' : '%'), label: 'Bidder-count coverage' }"
-            name="Bidder-count coverage"
+            :chart-props="{ value: fmtPct(bidderCoveragePct, 0), label: $t('contracts_d_q.bidder_count_coverage') }"
+            :name="$t('contracts_d_q.bidder_count_coverage')"
           />
           <PocketableChart
             chart="stat"
             chart-key="contracts_proc_coverage"
-            :chart-props="{ value: (procCoveragePct ?? '—') + (procCoveragePct == null ? '' : '%'), label: 'Procedure-type coverage' }"
-            name="Procedure-type coverage"
+            :chart-props="{ value: fmtPct(procCoveragePct, 0), label: $t('contracts_d_q.procedure_type_coverage') }"
+            :name="$t('contracts_d_q.procedure_type_coverage')"
           />
         </div>
         <div class="dq-gauges">
           <PocketableChart
             chart="gauge"
             chart-key="contracts_single_bidder_rate_gauge"
-            :chart-props="{ value: singleBidderRatePct || 0, label: 'Single-bidder rate' }"
-            name="Single-bidder rate"
+            :chart-props="{ value: singleBidderRatePct || 0, label: $t('contracts_d_q.single_bidder_rate') }"
+            :name="$t('contracts_d_q.single_bidder_rate')"
           />
           <PocketableChart
             chart="gauge"
             chart-key="contracts_bidder_coverage_gauge"
-            :chart-props="{ value: bidderCoveragePct || 0, label: 'Bidder-count coverage' }"
-            name="Bidder-count coverage"
+            :chart-props="{ value: bidderCoveragePct || 0, label: $t('contracts_d_q.bidder_count_coverage') }"
+            :name="$t('contracts_d_q.bidder_count_coverage')"
           />
         </div>
         <section v-if="flagBars.length" class="dq-subsection">
@@ -184,7 +195,7 @@ const redFlagDistBars = computed(() =>
             chart="bar_h"
             chart-key="contracts_red_flags"
             :chart-props="{ data: flagBars, color: '#d97706' }"
-            name="Risk indicators by type"
+            :name="$t('contracts_d_q.red_flags_by_type')"
           />
         </section>
         <section v-if="redFlagDistBars.length" class="dq-subsection">
@@ -193,7 +204,7 @@ const redFlagDistBars = computed(() =>
             chart="bar_h"
             chart-key="contracts_red_flag_dist"
             :chart-props="{ data: redFlagDistBars, color: '#dc2626' }"
-            name="Red-flag count distribution"
+            :name="$t('contracts_d_q.red_flag_count_distribution')"
           />
         </section>
       </section>
@@ -205,14 +216,14 @@ const redFlagDistBars = computed(() =>
           <PocketableChart
             chart="gauge"
             chart-key="contracts_conversion_gauge"
-            :chart-props="{ value: conversionRate, label: 'EUR Conversion Success' }"
-            name="EUR Conversion Success"
+            :chart-props="{ value: conversionRate, label: $t('contracts_d_q.eur_conversion_success') }"
+            :name="$t('contracts_d_q.eur_conversion_success')"
           />
           <PocketableChart
             chart="gauge"
             chart-key="contracts_value_disclosed_gauge"
-            :chart-props="{ value: 100 - undisclosedPct, label: 'Value Disclosed' }"
-            name="Value Disclosed"
+            :chart-props="{ value: 100 - undisclosedPct, label: $t('contracts_d_q.value_disclosed') }"
+            :name="$t('contracts_d_q.value_disclosed')"
           />
         </div>
       </section>
@@ -223,7 +234,7 @@ const redFlagDistBars = computed(() =>
         <PocketableChart
           chart="ts_bar"
           chart-key="contracts_volume_timeline"
-          :chart-props="{ data: timeline, valueLabel: 'Contracts', height: 350 }"
+          :chart-props="{ data: timeline, valueLabel: $t('contracts_d_q.contracts'), height: 350 }"
           :name="$t('contracts_d_q.contract_volume_over_time')"
         />
       </section>

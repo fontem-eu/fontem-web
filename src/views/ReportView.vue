@@ -136,7 +136,7 @@ async function switchLanguage(lang) {
     // the <select> shows the new one is how TRANS-01 failed: a Portuguese
     // picker above an English title, and an error nobody looked at.
     error.value = err.status === 429
-      ? 'Too many requests just now — try that language again in a moment.'
+      ? t('report.language_switch_rate_limited')
       : err.message
     if (typeof console !== 'undefined') {
       console.warn(`[report] language switch to ${lang} failed`, err)
@@ -237,7 +237,7 @@ onBeforeUnmount(() => {
 // A co-author published, retitled or translated this story while it is
 // open: read it again and say so. Only the story's own people hear of it
 // (see useLive.js); its public readers get the new version on their next visit.
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const liveNote = ref('')
 const LIVE_NOTES = {
   deleted: 'live.story_deleted',
@@ -273,7 +273,7 @@ onMounted(() => { markEntitySeen('story', reportId) })
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
+    return new Date(dateStr).toLocaleDateString(locale.value || undefined, {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -391,14 +391,16 @@ function parseSectionContent(content) {
       <h1 class="report-title" data-testid="story-title">{{ displayTitle }}</h1>
 
       <div class="report-meta" data-testid="story-meta">
-        <span v-if="author && author.name" class="report-byline">
-          {{ $t('article.by') }}
-          <RouterLink
-            :to="`/users/${report.created_by}`"
-            class="report-author-link"
-            data-testid="story-author-link"
-          >{{ author.name }}</RouterLink>
-        </span>
+        <i18n-t v-if="author && author.name" keypath="article.by_author" tag="span" class="report-byline">
+          <template #author>
+            <RouterLink
+              :to="`/users/${report.created_by}`"
+              class="report-author-link"
+              data-testid="story-author-link"
+              translate="no"
+            >{{ author.name }}</RouterLink>
+          </template>
+        </i18n-t>
         <span v-if="report.created_at">&middot; {{ formatDate(report.created_at) }}</span>
         <span class="reading-time" data-testid="story-reading-time">&middot; {{ $t('report.reading_time', { n: readingMinutes }) }}</span>
         <span

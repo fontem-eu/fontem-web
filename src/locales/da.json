@@ -5,7 +5,13 @@
     "last_7_days": "Sidste 7 dage",
     "last_hour": "Sidste time",
     "input_tokens": "Input-tokens",
-    "output_tokens": "Output-tokens"
+    "output_tokens": "Output-tokens",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days} d",
+    "total_in": "Ind: {count}",
+    "total_out": "Ud: {count}",
+    "load_failed": "Kunne ikke indlæse forbrugsdata"
   },
   "about": {
     "chip_company": "Søg en virksomhed: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privatlivs- & datapolitik",
     "theme": "Tema",
     "title": "Konto & indstillinger",
-    "your_activity": "Din aktivitet"
+    "your_activity": "Din aktivitet",
+    "palette_auto": "automatisk",
+    "confirm_delete_account": "Vil du slette din konto og ALLE tilknyttede data (historier, kommentarer, AI-samtaler, profil) permanent? Dette kan ikke fortrydes."
   },
   "achievements": {
     "badges": "Badges",
@@ -294,7 +302,9 @@
     "working": "Arbejder…",
     "xbrl_field_coverage": "XBRL-feltdækning (%)",
     "show_more": "Vis flere",
-    "loading_more": "Indlæser flere…"
+    "loading_more": "Indlæser flere…",
+    "public_open": "offentlig",
+    "public_auth": "indloggede brugere"
   },
   "app_footer": {
     "about": "Om",
@@ -304,10 +314,11 @@
     "footer": "Sidefod",
     "help": "Hjælp",
     "independent": "Uafhængigt borgerinitiativ. Ikke tilknyttet Den Europæiske Union.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-geolokalisering fra {name}"
   },
   "article": {
-    "by": "af"
+    "by_author": "af {author}"
   },
   "article_quality": {
     "button": "Vurdér kvaliteten",
@@ -349,7 +360,21 @@
     "etl_runs": "Seneste ETL-kørsler",
     "etl_runs_sub": "De sidste fire kørsler af hvert planlagt job",
     "no_consumers": "Ingen forbrugere er registreret endnu.",
-    "no_etl_runs": "Ingen ETL-kørsler er registreret endnu."
+    "no_etl_runs": "Ingen ETL-kørsler er registreret endnu.",
+    "doc_title": "Assertionsovervågning — Dargle",
+    "passing": "Består",
+    "warnings": "Advarsler",
+    "failing": "Fejler",
+    "refreshed_at": "Seneste opdatering: {when}",
+    "severity_block": "blokerende",
+    "severity_warn": "advarsel",
+    "failing_since": "har fejlet siden {when}",
+    "failing_for_days": "har fejlet i {count} dag | har fejlet i {count} dage",
+    "lag_behind": "{count} bagud",
+    "run_success": "Lykkedes",
+    "run_failed": "Mislykket",
+    "run_running": "Kører",
+    "run_stuck": "Sidder fast"
   },
   "assist": {
     "untitled_chat": "Ny chat",
@@ -408,7 +433,41 @@
     "still_working": "Arbejder stadig på din seneste besked…",
     "reconnecting": "Genopretter forbindelsen…",
     "connection_lost": "Forbindelsen blev afbrudt. Assistenten arbejder måske stadig: åbn samtalen igen senere for at se svaret.",
-    "turn_running": "Assistenten svarer stadig på en tidligere besked i denne samtale. Vent, til den er færdig, eller stop den."
+    "turn_running": "Assistenten svarer stadig på en tidligere besked i denne samtale. Vent, til den er færdig, eller stop den.",
+    "phase": {
+      "connecting": "Starter assistenten…",
+      "streaming": "Skriver svaret…",
+      "truncated": "Assistenten gav intet svar i denne omgang.",
+      "spent": "Assistenten kunne ikke gøre svaret færdigt inden for det antal trin, én omgang tillader. Spørg igen mere afgrænset, eller del spørgsmålet op."
+    },
+    "tool_label": {
+      "search_entities": "Søger efter entiteter",
+      "investigate_entity": "Undersøger",
+      "find_paths": "Finder forbindelser",
+      "propose_edit": "Foreslår en ændring",
+      "read_document": "Læser historien",
+      "list_stories": "Viser historier",
+      "create_story": "Opretter en historie",
+      "set_title": "Angiver titlen",
+      "set_abstract": "Angiver sammenfatningen",
+      "replace_body": "Skriver historien",
+      "replace_part": "Redigerer et afsnit",
+      "insert_widget": "Tilføjer en widget",
+      "insert_studio_plot": "Tilføjer et diagram",
+      "studio_propose_query": "Foreslår en forespørgsel",
+      "query_graph": "Undersøger datalageret",
+      "calculate": "Regner",
+      "ask_record_claims": "Noterer, hvad data viser for hver påstand",
+      "ask_log_gap": "Noterer manglende data",
+      "ask_add_chart": "Tegner diagrammet",
+      "get_company": "Slår en virksomhed op",
+      "get_authority": "Slår en myndighed op",
+      "get_contracts": "Henter kontrakter",
+      "explore_graph": "Udforsker grafen",
+      "other": "Arbejder"
+    },
+    "tool_step": "{label}: »{subject}«",
+    "edit_failed": "Ændringen mislykkedes: {error}"
   },
   "assist_panel": {
     "no_response": "Intet svar modtaget fra assistenten."
@@ -435,8 +494,6 @@
     "updated": "Opdateret",
     "value_scale": "Værdiskala",
     "map_view_of_the_curated_eurostat_datasets": "Kortvisning af de kuraterede Eurostat-datasæt. Vælg en måling, et NUTS-niveau og et år.",
-    "no_datasets_registered_yet": "Ingen datasæt registreret endnu — statistik-lageret er online, men seed'et er ikke indlæst. Kør",
-    "to_populate_the_catalog": "for at udfylde kataloget.",
     "pick_a_dataset": "— vælg et datasæt —",
     "backend_hasnt_computed_slice_stats": "Backenden har ikke beregnet andelsstatistik for dette datasæt endnu — falder tilbage til automatisk skalering pr. år.",
     "unavailable": "(ikke tilgængelig)",
@@ -475,7 +532,12 @@
     "theme_tax": "Skatter",
     "theme_tourism": "Turisme",
     "theme_transport": "Transport",
-    "theme_wealth": "Formue"
+    "theme_wealth": "Formue",
+    "no_datasets_run_command": "Der er endnu ikke registreret nogen datasæt — statistiklageret er online, men startdata er ikke indlæst. Kør {command} for at udfylde kataloget.",
+    "pocket_name_default": "Atlaskort",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Europæisk statistik på kortet i Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlas-signaturforklaring",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Åbn i Atlas →",
     "atlas_map": "Atlas-kort",
     "loading_map_data": "Indlæser kortdata…",
-    "no_data": "ingen data"
+    "no_data": "ingen data",
+    "dataset_required": "Atlas-widget: datasæt er påkrævet"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Ordregivende myndighed",
+    "authority_not_found": "Myndigheden blev ikke fundet",
+    "loading_authority_profile": "Indlæser myndighed…",
+    "no_contracts": "Der er endnu ikke registreret kontrakter for denne myndighed."
   },
   "balance": {
     "capital_structure": "Kapitalstruktur"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Efter rapporteringsår",
     "cdp_climate_disclosure": "CDP-klimaoplysninger",
     "cdp_scores_and_climate_reporting_score_d": "CDP-score og klimarapportering — scorefordeling og rapporteringsår",
-    "score_distribution": "Scorefordeling"
+    "score_distribution": "Scorefordeling",
+    "doc_title": "Datakvalitet for CDP — Dargle",
+    "companies_with_score": "Virksomheder med CDP-score"
   },
   "chapter_rail": {
     "chapters": "Kapitler",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU-samhørighedstilskud",
-    "grant": "tilskud",
-    "attained": "opnået",
-    "eu_contribution": "EU-bidrag",
     "project": "Projekt",
     "fund": "Fond",
     "programme": "Program",
     "eu_euro": "EU €",
-    "period": "Periode"
+    "period": "Periode",
+    "grants_attained": "ingen tildelte tilskud | {count} tildelt tilskud | {count} tildelte tilskud",
+    "eu_contribution_amount": "{amount} i EU-bidrag"
   },
   "company_profile": {
     "company_not_found": "Selskab ikke fundet.",
@@ -595,7 +659,15 @@
     "mean": "Gennemsnit",
     "median": "Median",
     "min": "Min",
-    "per_type_summary": "Sammenfatning pr. type"
+    "per_type_summary": "Sammenfatning pr. type",
+    "doc_title": "Grafsammenhæng — Dargle",
+    "subtitle": "Hvor godt hver entitetstype er forbundet med resten af grafen. Isoleret = knuder uden nogen relationer. Høj isolation for en type betyder som regel, at datakilden er indlæst, men at entitetsopløsningen ikke har indhentet den endnu.",
+    "load_failed": "Kunne ikke indlæse grafsammenhængen",
+    "load_error": "Kunne ikke indlæse grafsammenhængen: {error}",
+    "total_nodes": "Knuder i alt",
+    "snapshot_note": "Øjebliksbillede fra {when} · opdateres hver time",
+    "p95": "p95",
+    "histogram_help": "Hvor mange knuder der falder i hvert interval for antal forbindelser. En stak, der sidder fast på »0«, betyder mange isolerede knuder for den type; en lang hale til højre betyder, at nogle få knudepunkter dominerer."
   },
   "contract": {
     "supplier_not_disclosed": "Leverandør ikke oplyst i bekendtgørelsen",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Ingen EU-udbudsdata fundet for dette selskab.",
     "top_authority": "Øverste myndighed",
     "top_sector_cpv": "Top-sektor (CPV)",
-    "type": "Type"
+    "type": "Type",
+    "pocket_name": "{name} — Kontrakter",
+    "contractor": "Kontrahent",
+    "authority": "Myndighed",
+    "ted_thresholds_note": "TED dækker kontrakter over {services} (tjenesteydelser) / {works} (bygge- og anlægsarbejder) i {count} EU-medlemsstater.",
+    "date": "Dato",
+    "title": "Titel",
+    "value": "Værdi",
+    "open_contract_details": "Åbn kontraktdetaljer {id}",
+    "details_link": "Detaljer →",
+    "view_details_link": "Se detaljer →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Kontraktværdi over tid (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Andel af enkeltbyder-udbud og risikoindikatorer efter EC's Single Market Scoreboard / ECA's CRI-metode — en indikator er en opfordring til at se nærmere, ikke bevis på uregelmæssigheder.",
     "ted_contracts": "TED-kontrakter",
     "tender_integrity": "Udbudsintegritet",
-    "total_eur_by_country_top_15": "Samlet EUR pr. land (Top 15)"
+    "total_eur_by_country_top_15": "Samlet EUR pr. land (Top 15)",
+    "doc_title": "Datakvalitet for TED-kontrakter — Dargle",
+    "field_value_eur": "Værdi (EUR)",
+    "field_cpv": "CPV-kode",
+    "field_publication_date": "Offentliggørelsesdato",
+    "field_title": "Titel",
+    "field_country": "Land",
+    "flag_single_bidder": "Én tilbudsgiver",
+    "flag_non_open": "Ikke-åben procedure",
+    "flag_no_call": "Ingen udbudsbekendtgørelse",
+    "flag_price_only": "Kun laveste pris",
+    "flag_count": "{count} markering | {count} markeringer",
+    "total_contracts": "Kontrakter i alt",
+    "total_eur_value": "Samlet værdi i EUR",
+    "countries": "Lande",
+    "undisclosed_value": "Ikke oplyst værdi",
+    "single_bidder_rate": "Andel med én tilbudsgiver",
+    "single_bidder_contracts": "Kontrakter med én tilbudsgiver",
+    "bidder_count_coverage": "Dækning af antal tilbudsgivere",
+    "procedure_type_coverage": "Dækning af proceduretype",
+    "eur_conversion_success": "Vellykket omregning til EUR",
+    "value_disclosed": "Oplyst værdi",
+    "contracts": "Kontrakter"
   },
   "cookie_consent_banner": {
     "accept": "Accepter",
@@ -701,11 +805,11 @@
     "mild": "svag",
     "moderate": "moderat",
     "strong": "stærk",
-    "inverse": "omvendt",
     "self": "samme variabel",
     "hint": "Hold musen over eller tryk på en celle for den præcise værdi.",
     "pick_at_least_two_numeric_columns": "Vælg mindst to numeriske kolonner at korrelere.",
-    "pearson_r": "Pearsons r"
+    "pearson_r": "Pearsons r",
+    "inverse_strength": "{strength} (omvendt)"
   },
   "countries": {
     "title": "Lande",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", EU's officielle database over offentlige udbud. Finansielle data kommer fra",
     "company_identifiers_and": "(virksomhedsidentifikatorer) og",
     "financial_statements": "(regnskaber).",
-    "this_dashboard_shows_the_current_state": "Dette dashboard viser vidensgrafens aktuelle tilstand. Data indlæses dagligt fra TED og opdateres periodisk fra GLEIF. Alle poster kan spores til deres kilde via TED-bekendtgørelses-id'er og LEI-numre."
+    "this_dashboard_shows_the_current_state": "Dette dashboard viser vidensgrafens aktuelle tilstand. Data indlæses dagligt fra TED og opdateres periodisk fra GLEIF. Alle poster kan spores til deres kilde via TED-bekendtgørelses-id'er og LEI-numre.",
+    "filing_field_revenue": "Omsætning",
+    "filing_field_net_income": "Nettoresultat",
+    "filing_field_total_assets": "Samlede aktiver",
+    "filing_field_equity": "Egenkapital",
+    "filing_field_operating_cashflow": "Pengestrøm fra driften",
+    "financial_years": "Regnskabsår",
+    "filings": "Indberetninger",
+    "doc_title": "Datakvalitet — Dargle",
+    "date_range": "{from} til {to}",
+    "source_financials": "Regnskabsdata fra {source}",
+    "years_count": "{count} år | {count} år",
+    "sources_note": "Alle udbudsdata stammer fra {ted}, EU's officielle database for offentlige udbud. Finansielle data kommer fra {gleif} (virksomhedsidentifikatorer) og {edgar} / {esef} (regnskaber).",
+    "pending_review_same_as": "Afventer gennemgang (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Datafriskhed",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Live-status for hver datakvalitetsassertion — kun fejl vises, med beskrivelse og hvornår fejlen begyndte. Opdateres hver 4. time.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Vælg et dashboard — ét pr. datapipeline, plus en oversigt på tværs af kilder.",
-    "overview": "Oversigt"
+    "overview": "Oversigt",
+    "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
     "data_view": "Datavisning",
@@ -939,7 +1057,13 @@
     "use_the": "Brug",
     "reviewed": "Gennemgået",
     "pending": "Afventer",
-    "tool_to_review_pending_duplicates": "værktøj til at gennemgå afventende dubletter."
+    "tool_to_review_pending_duplicates": "værktøj til at gennemgå afventende dubletter.",
+    "doc_title": "Datakvalitet for deduplikering — Dargle",
+    "pending_review": "Afventer gennemgang",
+    "total_same_as": "SAME_AS i alt",
+    "reviewed_share": "Gennemgået ({pct})",
+    "pending_share": "Afventer ({pct})",
+    "review_tool_note": "Brug værktøjet {tool} til at gennemgå afventende dubletter."
   },
   "communications": {
     "copy_link": "Kopiér link",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC-årsregnskaber — XBRL-feltdækning og indberetningstendenser",
-    "us_edgar_financials": "US EDGAR-finansdata"
+    "us_edgar_financials": "US EDGAR-finansdata",
+    "doc_title": "Datakvalitet for EDGAR — Dargle",
+    "us_companies": "Amerikanske virksomheder"
   },
   "entity_mention": {
     "remove_mention": "Fjern omtale"
@@ -1173,7 +1299,8 @@
     "your_name": "dit navn"
   },
   "entity_side": {
-    "entity_details": "Entitetsdetaljer"
+    "entity_details": "Entitetsdetaljer",
+    "open_full_profile": "Åbn hele profilen →"
   },
   "errata": {
     "icon_title": "Denne kontrakt blev ændret — klik for at se, hvad der blev ændret",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF-finansdata",
     "european_financial_statements_xbrl_cover": "Europæiske årsregnskaber — XBRL-dækning og landefordeling",
-    "filings_by_country": "Indberetninger pr. land"
+    "filings_by_country": "Indberetninger pr. land",
+    "doc_title": "Datakvalitet for ESEF — Dargle",
+    "eu_companies": "EU-virksomheder"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Status:",
     "status_2": "Status",
     "success": "Lykkedes",
-    "summary": "Resumé"
+    "summary": "Resumé",
+    "doc_title": "ETL-kørsler — Dargle datakvalitet",
+    "subtitle": "Seneste CronJob-kørsler fra {table}. Erstatter de gamle Uptime-Kuma-ping; én række pr. indlæserkørsel.",
+    "load_error": "Kunne ikke indlæse: {error}",
+    "runs_last_n": "Kørsler (seneste {count})",
+    "successful": "Lykkedes",
+    "in_progress": "I gang",
+    "crashed_running_6h": "Crashet (kørt >6 t)",
+    "status_crashed": "Crashet",
+    "no_runs": "Der er endnu ikke registreret nogen kørsler. ETL-cronjobs er stadig sat på pause, eller tabellen {table} er ikke initialiseret — tjek bootstrap-jobbet i gitops-infra."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU-samhørighedspolitikprojekter — finansiering, modtagere og geografisk fordeling",
     "eu_knowledge_graph": "EU-vidensgraf",
     "projects_by_country_top_15": "Projekter pr. land (Top 15)",
-    "projects_by_fund_top_10": "Projekter pr. fond (Top 10)"
+    "projects_by_fund_top_10": "Projekter pr. fond (Top 10)",
+    "doc_title": "Datakvalitet for EU-vidensgrafen — Dargle",
+    "total_projects": "Projekter i alt",
+    "beneficiary_links": "Links til modtagere",
+    "eu_contribution": "EU-bidrag"
   },
   "feed": {
     "all_briefings": "Alle briefinger",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Rækkefølgen gælder kun denne gruppe; den samme forespørgsel kan stå anderledes andre steder.",
     "move_down": "Flyt ned",
     "move_up": "Flyt op",
-    "n_queries": "{n} forespørgsler",
     "name": "Navn",
     "named_queries": "Navngivne forespørgsler",
     "named_queries_intro": "Kuraterede forespørgsler, som feeds abonnerer på. Forhåndsvis, valider mod feedkontrakten, og udgiv.",
@@ -1284,13 +1425,24 @@
     "visibility": "Synlighed",
     "waiver_placeholder": "Hvorfor denne forespørgsel ikke har brug for den",
     "waivers": "Undtagelser",
-    "waivers_hint": "En manglende parameter kan undtages, men kun med en skriftlig begrundelse, der gemmes sammen med kendelsen."
+    "waivers_hint": "En manglende parameter kan undtages, men kun med en skriftlig begrundelse, der gemmes sammen med kendelsen.",
+    "queries_count": "ingen forespørgsler | 1 forespørgsel | {count} forespørgsler",
+    "visibility_public": "offentlig",
+    "visibility_admin": "administrator",
+    "status_draft": "kladde",
+    "status_published": "udgivet",
+    "status_retired": "udfaset"
   },
   "firds_d_q": {
     "by_instrument_type": "Efter instrumenttype",
     "esma_financial_instruments_reference_dat": "ESMA-finansinstrument-referencedata — ISIN-dækning, instrumenttyper, handelspladser",
     "firds_instruments": "FIRDS-instrumenter",
-    "top_trading_venues_mic": "Top handelspladser (MIC)"
+    "top_trading_venues_mic": "Top handelspladser (MIC)",
+    "doc_title": "Datakvalitet for FIRDS — Dargle",
+    "total_instruments_with_isin": "Instrumenter i alt (med ISIN)",
+    "with_ticker": "Med ticker",
+    "without_ticker": "Uden ticker",
+    "ticker_coverage": "Tickerdækning"
   },
   "flower_button": {
     "cap_tooltip": "Du har givet det maksimale antal på {max} blomster til denne historie",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Selskaber pr. land (Top 30)",
     "gleif_companies": "GLEIF-selskaber",
-    "global_lei_directory_entity_identificati": "Globalt LEI-register — entitetsidentifikation og koncernstruktur"
+    "global_lei_directory_entity_identificati": "Globalt LEI-register — entitetsidentifikation og koncernstruktur",
+    "doc_title": "Datakvalitet for GLEIF — Dargle",
+    "total_companies": "Virksomheder i alt",
+    "with_lei": "Med LEI",
+    "subsidiary_links": "Links til datterselskaber",
+    "orphan_subsidiaries": "Datterselskaber uden moderselskab",
+    "lei_coverage": "LEI-dækning",
+    "active_companies": "Aktive virksomheder"
   },
   "grant": {
     "beneficiaries": "Modtaget af",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "assistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "i »{title}« ({state})",
     "loading": "Indlæser historik…",
     "n_added": "{n} tilføjet",
     "n_changed": "{n} ændret",
     "n_removed": "{n} fjernet",
     "no_change": "Ingen synlig ændring",
     "no_revisions": "Ingen gemte versioner endnu.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Åbn gennemgangen",
+    "published_via": "udgivet via »{title}«",
     "restore": "Gendan",
     "restored": "Gendannet",
     "show_history": "Historik",
     "title": "Historik",
-    "unreviewed": "no second reader"
+    "unreviewed": "ingen anden læser"
   },
   "home": {
     "overview": "Oversigt",
@@ -1456,7 +1615,8 @@
     "procurement": "Udbud",
     "contracts": "Kontrakter",
     "business_map": "Virksomhedskort",
-    "discussions": "Diskussioner"
+    "discussions": "Diskussioner",
+    "no_financial_data": "Der er ingen finansielle data for denne entitet."
   },
   "income": {
     "revenue_amp_net_income": "Omsætning &amp; nettoresultat"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Beskriv sagen i detaljer (markdown understøttes)",
     "entity_id": "Entitets-ID",
     "issue_type": "Sagstype",
-    "title": "Titel"
+    "title": "Titel",
+    "type_incorrect_data": "Forkerte data",
+    "type_duplicate_entity": "Dubleret entitet",
+    "type_missing_connection": "Manglende forbindelse",
+    "type_missing_entity": "Manglende entitet",
+    "type_other": "Andet"
   },
   "issue_create_modal": {
     "eg_company": "f.eks. virksomhed",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Ingen kommentarer endnu.",
     "post_comment": "Send kommentar",
     "reject": "Afvis",
-    "resolve": "Løs"
+    "resolve": "Løs",
+    "by_author": "af {author}",
+    "comments_heading": "Kommentarer ({count})"
   },
   "issues": {
     "loading_issues": "Indlæser sager...",
     "no_issues_found": "Ingen sager fundet.",
     "all": "Alle",
     "open": "Åbne",
-    "resolved": "Løste"
+    "resolved": "Løste",
+    "comments_count": "ingen kommentarer | 1 kommentar | {count} kommentarer",
+    "status_open": "åben",
+    "status_resolved": "løst",
+    "status_rejected": "afvist",
+    "status_closed": "lukket",
+    "vote_score": "{count} stemmer | {count} stemme | {count} stemmer"
   },
   "legislative_d_q": {
     "title": "EU-lovgivning",
@@ -1568,7 +1741,20 @@
     "by_year": "Retsakter pr. år (siden 2011)",
     "pipeline_ok": "Daglig spejlsynkronisering kører fint — seneste kørsel",
     "pipeline_never": "Den daglige spejlsynkronisering har aldrig kørt i dette miljø.",
-    "pipeline_bad": "Problem med den daglige spejlsynkronisering"
+    "pipeline_bad": "Problem med den daglige spejlsynkronisering",
+    "doc_title": "Datakvalitet for EU-lovgivning — Dargle",
+    "latest_act": "Seneste retsakt i spejlet",
+    "legal_acts_works": "Retsakter (værker)",
+    "language_versions": "Sprogversioner",
+    "published_formats": "Udgivne formater",
+    "mirror_triples": "Tripler i spejlet",
+    "acts_with_eli": "Retsakter med ELI-identifikator",
+    "run_failed": "mislykkedes",
+    "run_running": "kører",
+    "pipeline_ok_at": "Daglig spejlsynkronisering kører fint — seneste kørsel {when}",
+    "pipeline_bad_status": "Problem med den daglige spejlsynkronisering: {status} ({when})",
+    "span_range": "Dækket periode: {from} → {to}",
+    "named_graph": "Navngiven graf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Ændret af assistenten siden dit sidste besøg",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registranter matchet til en kendt virksomhed via konsolidatoren (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Registrantkategorifordeling",
     "top_declared_spenders": "Topangivne udgiftsafholdere",
-    "by_declared_annual_lobbying_cost_ceiling": "Efter angivet årligt loft for lobbyudgifter."
+    "by_declared_annual_lobbying_cost_ceiling": "Efter angivet årligt loft for lobbyudgifter.",
+    "doc_title": "Datakvalitet for lobbyisme — Dargle",
+    "lobbyists": "Lobbyister",
+    "ep_pass_holders": "Indehavere af EP-adgangskort",
+    "matched_to_company": "Matchet til virksomhed",
+    "company_match_rate": "Andel matchet til virksomhed",
+    "registrations": "Registreringer"
   },
   "lobbyist": {
     "lobbyist": "Lobbyist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "eller fortsæt med",
     "sign_in_with_token": "Log ind med token",
     "paste_a_jwt_token": "Indsæt et JWT-token",
-    "go": "Kør"
+    "go": "Kør",
+    "manual_token_unsupported": "Login med manuelt token understøttes ikke længere. Brug e-mail + adgangskode eller log ind med Google."
   },
   "mcp_tokens": {
     "title": "Forbind din AI-assistent",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderationslog",
     "no_flagged_content": "Intet markeret indhold.",
     "no_moderation_actions_yet": "Ingen moderationshandlinger endnu.",
-    "review_flagged_content_and_moderation_hi": "Gennemgå markeret indhold og moderationshistorik"
+    "review_flagged_content_and_moderation_hi": "Gennemgå markeret indhold og moderationshistorik",
+    "no_reason_given": "Ingen begrundelse angivet",
+    "flags_count": "ingen markeringer | 1 markering | {count} markeringer",
+    "by_moderator": "af {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Ingen serier at afbilde."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Ingen fortællinger endnu. Start din første ovenfor.",
     "or_read_recent_public_stories": "Eller læs aktuelle offentlige fortællinger →",
     "start_a_new_story": "Start en ny historie",
-    "story": "Historie"
+    "story": "Historie",
+    "dossiers": "Dossierer",
+    "untitled_analysis": "Analyse uden titel",
+    "untitled_dossier": "Dossier uden titel"
   },
   "nav": {
     "account": "Konto",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-klassifikation — geografisk dækning af selskaber og myndigheder",
     "nuts_regions": "NUTS-regioner",
     "regions_by_level": "Regioner pr. niveau",
-    "top_nuts_0_regions_by_company_count": "Top NUTS-0-regioner efter selskabsantal"
+    "top_nuts_0_regions_by_company_count": "Top NUTS-0-regioner efter selskabsantal",
+    "doc_title": "Datakvalitet for NUTS-regioner — Dargle",
+    "total_regions": "Regioner i alt",
+    "companies_linked": "Tilknyttede virksomheder",
+    "authorities_linked": "Tilknyttede myndigheder",
+    "company_coverage": "Virksomhedsdækning",
+    "level_n": "Niveau {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & investeringsfonde",
     "subtitle": "Berigelse af noteringer — værdipapirtyper, driftsselskaber vs. puljede investeringsenheder",
     "by_security_type": "Noteringer efter værdipapirtype",
-    "funds_by_type": "Fonde efter enhedstype"
+    "funds_by_type": "Fonde efter enhedstype",
+    "doc_title": "Datakvalitet for OpenFIGI & fonde — Dargle",
+    "listings": "Noteringer",
+    "companies_with_listing": "Virksomheder med notering",
+    "investment_funds": "Investeringsfonde",
+    "fund_unit_listings": "Noteringer af fondsandele",
+    "field_coverage": "Dækning af {field}",
+    "dual_label_alert": "⚠ {count} knude har BÅDE {company} og {fund} — invarianten for ommærkning er brudt, kør {command}. | ⚠ {count} knuder har BÅDE {company} og {fund} — invarianten for ommærkning er brudt, kør {command}."
   },
   "overview_d_q": {
     "cohesion": "Samhørighed",
@@ -1857,7 +2069,29 @@
     "projects": "projekter",
     "companies": "Virksomheder",
     "companies_2": "virksomheder",
-    "graph_totals": "Graftotaler"
+    "graph_totals": "Graftotaler",
+    "doc_title": "Datakvalitetsoversigt — Dargle",
+    "overlap_contracts_cohesion": "Kontrakter + samhørighed",
+    "overlap_contracts_lobby": "Kontrakter + lobbyisme",
+    "overlap_listed_contracts": "Børsnoterede + kontrakter",
+    "sanctions_matched": "Matchede sanktioner",
+    "alpha2_codes": "Alfa-2-koder",
+    "alpha3_codes": "Alfa-3-koder",
+    "other_format": "Andet format",
+    "no_country": "Intet land",
+    "alpha3_pct": "Alfa-3 %",
+    "alpha2_pct": "Alfa-2 %",
+    "companies_still_alpha_2": "{count} virksomhed bruger stadig en alfa-2-landekode i stedet for ISO 3166-1 alfa-3. | {count} virksomheder bruger stadig alfa-2-landekoder i stedet for ISO 3166-1 alfa-3.",
+    "sanctions_heading": "Sanktioner ({count} entitet) | Sanktioner ({count} entiteter)",
+    "cohesion_projects_heading": "Samhørighedsprojekter ({count} projekt) | Samhørighedsprojekter ({count} projekter)",
+    "companies_heading": "Virksomheder ({count} virksomhed) | Virksomheder ({count} virksomheder)",
+    "field_name": "Navn",
+    "field_sanction_regime": "Sanktionsordning",
+    "field_start_date": "Startdato",
+    "field_nuts_code": "NUTS-kode",
+    "field_nuts_linked": "Knyttet til NUTS",
+    "field_lei": "LEI",
+    "field_country": "Land"
   },
   "petitions": {
     "title": "Underskriftindsamlinger",
@@ -1874,7 +2108,6 @@
     "legislation": "Lovgivning",
     "organizers": "Organisatorer",
     "funding": "Finansiering",
-    "sponsors": "sponsorer",
     "official_page": "Officiel side for underskriftindsamlingen",
     "answer_documented": "Kommissionens svar er dokumenteret, men kan endnu ikke linkes",
     "no_legislation": "Ingen tilknyttet lovgivning endnu.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Kort fortalt",
     "machine_summary": "Maskinskrevet resumé",
-    "not_in_language": "Registret offentliggør ikke dette initiativ på dit sprog; det vises på engelsk."
+    "not_in_language": "Registret offentliggør ikke dette initiativ på dit sprog; det vises på engelsk.",
+    "sponsors_count": "ingen sponsorer | {count} sponsor | {count} sponsorer"
   },
   "pocket_button": {
     "add_to_investigation": "Føj til undersøgelse",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Aktiekurser",
     "subtitle": "EOD-kurslag — friskhed af fetcher-indeks vs. det grafeksporterede univers",
-    "detail": "Dækningsdetaljer"
+    "detail": "Dækningsdetaljer",
+    "doc_title": "Datakvalitet for aktiekurser — Dargle",
+    "files_missing": "⚠ Filer til kurspipelinen mangler på NFS (indeks: {index}, univers: {universe}) — tjek {universe_job} (02:30) og {fetcher_job} (03:00).",
+    "file_ok": "ok",
+    "file_missing": "MANGLER",
+    "tickers_tracked": "Fulgte tickers",
+    "fresh_7d": "Aktuelle (≤7 d)",
+    "stale_30d": "Forældede (>30 d)",
+    "no_data_on_yahoo": "Ingen data på Yahoo",
+    "universe_backlog": "Efterslæb i universet",
+    "freshness_7d": "Aktualitet (7 d)",
+    "graph_universe_coverage": "Dækning af grafuniverset",
+    "coverage_detail": "{symbols} symbol efterspurgt af grafen ({covered} følges allerede) · seneste søjle samlet: {latest} · aldrig hentet: {never} | {symbols} symboler efterspurgt af grafen ({covered} følges allerede) · seneste søjle samlet: {latest} · aldrig hentet: {never}"
   },
   "privacy": {
     "access": "Adgang",
@@ -1954,7 +2200,6 @@
     "port": "Portabilitet",
     "privacy_policy": "Privatlivspolitik",
     "rectify": "Korriger",
-    "to_exercise_any_of_these_rights_contact_": "For at udøve disse rettigheder kan du kontakte os på",
     "under_the_gdpr_you_have_the_right_to": "Under GDPR har du ret til at:",
     "when_you_sign_in_we_collect_and_store": "Når du logger ind, indsamler og opbevarer vi:",
     "your": "Din",
@@ -1996,7 +2241,8 @@
     "location": "5. Din omtrentlige placering",
     "location_estimate": "For at vise søgeresultater nær dig først spørger søgesiden vores server, hvilken region du sandsynligvis befinder dig i. Serveren slår din IP-adresse op i en database, der ligger på vores egne servere (DB-IP's IP to City Lite, under CC BY 4.0), så ingen ekstern tjeneste modtager den, og svarer med en region. Opslaget gemmes ikke.",
     "location_use": "Din browser sender derefter regionen med ved hver søgning: resultater dér rangeres højere, og intet udelades. Regionen holdes ude af vores serverlogfiler. På søgesiden kan du vælge en anden region eller slå dette fra; det valg forbliver i din browser.",
-    "location_basis": "legitim interesse i at vise dig relevante resultater (art. 6, stk. 1, litra f), i GDPR)."
+    "location_basis": "legitim interesse i at vise dig relevante resultater (art. 6, stk. 1, litra f), i GDPR).",
+    "exercise_rights_contact": "Kontakt os på {email} for at udøve nogen af disse rettigheder."
   },
   "procurement_theme": {
     "public_procurement": "Offentlige udbud",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Vindere lagt sammen op til deres ultimative moderselskab — så \"Virksomhed X vandt 2 mio. €\" bliver til \"Koncern Y vandt 400 mio. € på tværs af 30 datterselskaber\". Ankommer, når genindlæsningen af ejerskabsgrafen lander.",
     "source_and_pipeline": "Kilde & pipeline",
     "ted_contracts_pipeline_health": "TED-kontrakter — pipeline-tilstand",
-    "open_operational_ted_dashboard": "Åbn det operationelle TED-kontrakter-dashboard →"
+    "open_operational_ted_dashboard": "Åbn det operationelle TED-kontrakter-dashboard →",
+    "doc_title": "Offentlige udbud — Dargle",
+    "flag_no_awarded_value": "Ingen tildelt værdi",
+    "flag_zero_value": "Nulværdi",
+    "flag_concession_negative": "Negativ værdi (koncession)",
+    "flag_value_disagreement": "Tildelingen afviger fra skønnet",
+    "flag_implausible_magnitude": "Usandsynlig størrelsesorden",
+    "flag_unverified_single_signal": "Ubekræftet enkeltværdi",
+    "flagged_excluded": "{count} kontrakt ({pct}) er markeret og udelukket fra ovenstående tal. | {count} kontrakter ({pct}) er markeret og udelukket fra ovenstående tal."
   },
   "profile": {
     "account_settings": "Kontoindstillinger",
@@ -2072,7 +2326,8 @@
     "byo_title": "Brug din egen model i stedet",
     "byo_intro": "Valgfrit. Med en nøgle fra Anthropic, Mistral eller OpenAI bruger assistenten i stedet den udbyders model, som de fakturerer dig for.",
     "model_rate": "~{n} ord/s",
-    "model_short_context": "kort hukommelse ({n} tokens)"
+    "model_short_context": "kort hukommelse ({n} tokens)",
+    "enter_api_key": "Indtast en API-nøgle."
   },
   "public_spending": {
     "intro": "Søg EU-virksomheder, ordregivende myndigheder, lobbyister og EU-finansierede projekter. Eller bladr i hvad der er stort i dit land.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Karruselposition",
-    "recently_published_data_stories": "Senest udgivne datafortællinger"
+    "recently_published_data_stories": "Senest udgivne datafortællinger",
+    "carousel": "karrusel",
+    "show_story_n_of_total": "Vis historie {n} af {total}",
+    "story_n_of_total": "Historie {n} af {total}"
   },
   "region_input": {
     "placeholder": "Søg efter en region eller et land",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Alle regioner",
     "clear": "Ryd region",
     "no_match": "Ingen region matcher “{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Det navn, regionen blev fundet på"
   },
   "report": {
     "edit": "Rediger",
-    "reading_time": "{n} min læsning"
+    "reading_time": "{n} min læsning",
+    "language_switch_rate_limited": "For mange forespørgsler lige nu — prøv det sprog igen om et øjeblik."
   },
   "report_editor": {
     "brief_abstract": "Kort sammenfatning...",
@@ -2152,7 +2411,15 @@
     "region_label": "Region",
     "region_none": "ingen",
     "region_eu": "Den Europæiske Union",
-    "more_actions": "Flere handlinger"
+    "more_actions": "Flere handlinger",
+    "story_changed_elsewhere": "Denne historie er blevet ændret et andet sted.",
+    "text_not_saved_nothing_overwritten": "Din tekst er ikke gemt, og intet er blevet overskrevet.",
+    "translation_marked_up_to_date": "Oversættelsen er markeret som opdateret",
+    "image_upload_failed": "Upload af billede mislykkedes: {error}",
+    "applied_locally_save_failed": "Ændringen blev anvendt lokalt, men kunne ikke gemmes: {error}",
+    "translation_saved": "Oversættelsen er gemt",
+    "story_saved": "Historien er gemt",
+    "save_failed": "Kunne ikke gemme: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Angiv en ny adgangskode",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Din adgangskode er blevet ændret, og alle sessioner er logget ud. Omdirigerer dig til login…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Kommentér",
+    "asked_of_me": "rettet til mig",
+    "back_to_editor": "Tilbage til editoren",
+    "behind": "Den udgivne tekst er rykket {n} version(er) frem. Opdater denne gennemgang, før du udgiver.",
+    "behind_warning": "Den udgivne tekst blev ændret, mens dette var åbent. Intet blev overskrevet.",
+    "comment": "Send",
+    "comment_placeholder": "Hvad med denne del?",
+    "invite": "Invitér",
+    "invite_placeholder": "Bruger-id",
+    "invite_reviewer": "Invitér en korrekturlæser",
+    "kind_article": "Gennemgang af artikel",
+    "kind_change": "Gennemgang af ændringer",
+    "loading": "Indlæser…",
+    "mark_done": "Markér som færdig",
+    "my_reviews": "Mine gennemgange",
+    "n_open_comments": "Åbne kommentarer: {n}",
+    "n_reviewers": "Korrekturlæsere: {n}",
+    "none_yet": "Ingen gennemgange endnu.",
+    "not_found": "Denne gennemgang er ikke tilgængelig.",
+    "nothing_to_review": "Intet at gennemgå — din kladde svarer til det udgivne.",
+    "publish": "Udgiv",
+    "published": "Udgivet",
+    "request_review": "Anmod om en gennemgang",
+    "resolve": "Løs",
+    "review": "Gennemgå",
+    "reviewer_invited": "Korrekturlæser inviteret",
+    "start_self_review": "Start en selvgennemgang",
+    "started_by_me": "startet af mig",
+    "state_closed": "trukket tilbage",
+    "state_completed": "færdig",
+    "state_merged": "udgivet",
+    "state_open": "åben",
+    "withdraw": "Træk tilbage"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sanktionerede entiteter — personer, organisationer, regimedækning og selskabsmatchning",
-    "top_sanction_regimes": "Top sanktionsregimer"
+    "top_sanction_regimes": "Top sanktionsregimer",
+    "doc_title": "Datakvalitet for sanktioner — Dargle",
+    "total_sanctioned_entities": "Sanktionerede entiteter i alt",
+    "persons": "Personer",
+    "organisations": "Organisationer",
+    "matched_to_companies": "Matchet til virksomheder",
+    "company_match_rate": "Andel matchet til virksomheder"
   },
   "schema_panel": {
     "schema": "Skema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Pipeline-målinger ikke tilgængelige.",
-    "no_events_recorded_in_the_window": "Ingen hændelser registreret i vinduet."
+    "no_events_recorded_in_the_window": "Ingen hændelser registreret i vinduet.",
+    "pipeline_health": "Pipeline-tilstand",
+    "events": "Hændelser"
   },
   "sparql": {
-    "discoverable_json": "returnerer den samme dokumentation som JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "Endpoint-URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Forespørg de åbne datasæt, som Dargle spejler — EU-ret fra EUR-Lex (CELLAR), EuroVoc-tesaurusen og Wikidata — direkte fra browseren, eller forbind endpointet til OpenRefine, en notebook eller dine egne værktøjer. Dargles egen graf over virksomheder, kontrakter og myndigheder forespørges i Data Studio.",
     "limits": "Grænser",
     "method": "Metode",
-    "post": "POST",
     "query_cap_note": "4 KB forespørgselsloft; skrivebeskyttet (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE nøgleord afvises.",
     "query_failed": "Forespørgsel mislykkedes:",
     "response": "Svar",
@@ -2294,11 +2566,8 @@
     "no_rows": "Forespørgslen kørte og fandt ingenting.",
     "query_returned_no_projected_columns": "Forespørgslen returnerede ingen projicerede kolonner.",
     "example_queries": "Eksempelforespørgsler",
-    "click": "Klik",
     "use_this_query": "Brug denne forespørgsel",
-    "drop_query_into_editor_hint": "for at indsætte en i editoren ovenfor.",
     "vocabularies_note": "Hvert spejl bevarer sin kildes vokabular: CELLAR-ontologien (cdm:) for EU-ret, SKOS for EuroVoc og Wikidatas egne egenskaber.",
-    "row": "række",
     "triple_store_inventory": "Triple store-oversigt — hver navngivet graf",
     "sanity_check_store_data": "Sanity-tjek: viser, hvilke data der aktuelt findes i lageret.",
     "eu_act_by_celex": "En EU-retsakt efter CELEX-nummer",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Hvad Wikidata siger om Europa-Kommissionen",
     "wikidata_facts_hint": "Direkte udsagn fra Wikidata-spejlet. Skift Q8880 ud med et hvilket som helst Wikidata-id.",
     "first_look": "Første kig på lageret",
-    "first_look_hint": "Ti tripler direkte fra grafen — den hurtigste kontrol af, at alt virker."
+    "first_look_hint": "Ti tripler direkte fra grafen — den hurtigste kontrol af, at alt virker.",
+    "method_details": "{post} med en {type}-krop {body}. {get} returnerer den samme dokumentation som JSON.",
+    "rows_in_ms": "ingen rækker på {ms} ms | {count} række på {ms} ms | {count} rækker på {ms} ms",
+    "use_this_query_hint": "Klik på {button} for at indsætte en i editoren ovenfor."
   },
   "story_editor_toolbar": {
     "blockquote": "Blokcitat",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Gennemstreget",
     "table": "Tabel",
     "underline_u": "Understreget (⌘U)",
-    "widget_from_pocket": "Widget fra pocket"
+    "widget_from_pocket": "Widget fra pocket",
+    "enter_url": "Indtast URL",
+    "bold": "Fed",
+    "italic": "Kursiv",
+    "underline": "Understreget",
+    "bold_letter": "F",
+    "italic_letter": "K",
+    "underline_letter": "U",
+    "strikethrough_letter": "G"
   },
   "studio_home": {
     "data_studio": "Datastudie",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Kilder",
     "this_project_has_no_queries_yet": "Dette projekt har ingen forespørgsler endnu.",
     "step_2_combine": "2 · Kombiner",
-    "duckdb_sql_over": "— DuckDB SQL over",
     "your_sources": "dine kilder",
-    "runs_in_your_browser": "(kører i din browser)",
     "combining": "Kombinerer…",
     "run_combine": "Kør & kombiner",
-    "rows": "rækker",
     "step_3_plot": "3 · Plot",
     "chart": "Diagram",
     "nuts_column": "NUTS-kolonne",
@@ -2402,7 +2679,13 @@
     "line": "Linje",
     "correlation": "Korrelation",
     "stat": "Statistik",
-    "map": "Kort"
+    "map": "Kort",
+    "untitled_plot": "Plot uden titel",
+    "edit_the_join_keys": "rediger sammenkædningsnøglerne",
+    "pick_at_least_one_query": "Vælg mindst én forespørgsel at kombinere",
+    "plot_fallback_name": "diagram",
+    "duckdb_sql_over_sources": "— DuckDB-SQL over {sources} (kører i din browser)",
+    "rows_count": "ingen rækker | 1 række | {count} rækker"
   },
   "studio_project": {
     "studio": "Datastudie",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Skriv din forespørgsel — Ctrl/Cmd+Enter for at køre",
     "running": "Kører…",
     "run_query": "Kør forespørgsel",
-    "rows": "rækker",
-    "cols": "kolonner",
     "query_ran_no_rows": "Forespørgslen kørte uden fejl — ingen rækker returneret.",
     "showing_first_100_of": "Viser de første 100 af",
     "rows_2": "rækker.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Acceptér",
     "proposal_reject": "Afvis",
     "proposal_applying": "Anvender…",
-    "proposal_error": "Ændringen kunne ikke gemmes: {error}"
+    "proposal_error": "Ændringen kunne ikke gemmes: {error}",
+    "rows_count": "ingen rækker | 1 række | {count} rækker",
+    "columns_count": "ingen kolonner | 1 kolonne | {count} kolonner"
   },
   "studio_share_modal": {
     "share": "Del",
@@ -2477,7 +2760,21 @@
     "div_yld": "Udbytte-afkast",
     "week_52_high": "52u høj",
     "week_52_low": "52u lav",
-    "all": "Alle"
+    "all": "Alle",
+    "period_months": "{n} md.",
+    "period_years": "{n} år",
+    "could_not_load_price_data": "Kunne ikke indlæse kursdata for {name}.",
+    "no_price_data_in_period": "Der er ingen kursdata for {name} i den valgte periode.",
+    "open": "Åbning",
+    "open_short": "Å",
+    "high": "Høj",
+    "high_short": "H",
+    "low": "Lav",
+    "low_short": "L",
+    "close": "Slutkurs",
+    "close_short": "S",
+    "could_not_load_price_data_unnamed": "Kunne ikke indlæse kursdata for denne entitet.",
+    "no_price_data_in_period_unnamed": "Der er ingen kursdata for denne entitet i den valgte periode."
   },
   "table_controls_overlay": {
     "add_row": "+ Række",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Tilføj en tag…",
     "remove_tag_aria": "Fjern tag {tag}",
-    "tags": "Tags"
+    "tags": "Tags",
+    "max_tags_reached": "Højst {count} tag. Fjern det for at tilføje et andet. | Højst {count} tag. Fjern det for at tilføje et andet. | Højst {count} tags. Fjern et for at tilføje et andet."
   },
   "theme": {
     "dark": "Mørk",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Intet dedikeret dashboard endnu.",
     "deeper_insights": "Dybere indsigter",
     "coming_soon": "kommer snart",
-    "no_configuration_yet": "Dette tema har ingen konfiguration endnu."
+    "no_configuration_yet": "Dette tema har ingen konfiguration endnu.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Åbn dashboardet for {source} →"
   },
   "ticker_card": {
     "active": "Aktiv",
@@ -2521,13 +2822,10 @@
     "close_financials": "Luk finansdata",
     "history": "Historik",
     "taking_longer_than_expected": "Tager længere end forventet…",
-    "data_as_of": "data pr.",
     "link_copied": "Link kopieret",
     "copy_link": "Kopiér link",
     "copied": "Kopieret!",
     "copy_link_to_this_view": "Kopiér link til denne visning",
-    "could_not_load_data_for": "Kunne ikke indlæse data for",
-    "this_entity": "denne enhed",
     "annual_data": "Årlige data",
     "metric": "Måling",
     "averages": "Gennemsnit",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Gns. FCF-afkast",
     "avg_div_yield": "Gns. udbytteafkast",
     "free_cashflow": "Frit cashflow",
-    "net_margin": "Nettomargin"
+    "net_margin": "Nettomargin",
+    "years_short": "{n} år",
+    "entity_profile": "Entitetsprofil",
+    "view_financial_overview": "Finansiel oversigt",
+    "view_enterprise_valuation": "Virksomhedsværdi",
+    "view_price_summary": "Kursoversigt",
+    "view_income_growth": "Indtjening & vækst",
+    "view_cash_flow": "Pengestrøm",
+    "view_balance_sheet": "Balance",
+    "view_fundamentals": "Nøgletal",
+    "not_available": "Ikke oplyst",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "data pr. {year}",
+    "could_not_load_data_for_name": "Kunne ikke indlæse data for {name}.",
+    "could_not_load_data_for_this_entity": "Kunne ikke indlæse data for denne entitet."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Ingen tickers fundet for &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Materialiserede myndighed-selskab-handelsrelationer fra kontrakter",
     "trade_edges": "Handelskanter",
     "counts_derive_live": "Tællinger afledes live fra kæden pr. kontrakt",
-    "chain_no_materialised_cache": "kæde. Ingen materialiseret cache; tal afspejler altid den aktuelle graf."
+    "chain_no_materialised_cache": "kæde. Ingen materialiseret cache; tal afspejler altid den aktuelle graf.",
+    "doc_title": "Datakvalitet for handelskanter — Dargle",
+    "trade_pairs": "Handelspar",
+    "total_eur_value": "Samlet værdi i EUR",
+    "total_contracts": "Kontrakter i alt",
+    "live_counts_note": "Antallene udledes direkte fra kæden {chain} pr. kontrakt. Ingen materialiseret cache; tallene afspejler altid den aktuelle graf."
   },
   "translations": {
     "label": "Oversættelser",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Kunne ikke indlæse statistik for triple-lageret:",
     "this_environment_has_no_rdf_store": "Dette miljø har ikke noget RDF-lager konfigureret — RDF-graferne for sanktioner, indberetninger og andre Fase 2-grafer findes kun, hvor",
     "is_set_on_the_gmr_api_deployment": "er sat på fontem-api-deploymentet. Tjek staging- eller prod-dashboardet for aktuelle tal.",
-    "assertions_in_this_graph": "assertioner i denne graf."
+    "assertions_in_this_graph": "assertioner i denne graf.",
+    "doc_title": "Triple-lager — Dargle",
+    "subtitle": "RDF-oversigt i Virtuoso-lageret — totaler, antal pr. navngiven graf og klasse-/prædikatstrukturen i hver graf. Hentes med SPARQL mod {graphs}.",
+    "load_error": "Kunne ikke indlæse statistik for triple-lageret: {error}",
+    "no_rdf_store": "Dette miljø har intet tilsluttet RDF-lager — sanktioner, indberetninger og de øvrige RDF-grafer fra fase 2 findes kun, hvor {setting} er sat i fontem-api-deploymentet. Se dashboardet i staging eller prod for aktuelle tal.",
+    "total_triples": "Tripler i alt",
+    "named_graphs": "Navngivne grafer",
+    "snapshot_taken": "Øjebliksbillede taget",
+    "no_type_assertions": "Ingen {predicate}-udsagn i denne graf."
   },
   "user_profile": {
     "articles": "Artikler",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Hvor du er fra",
     "home_region_hint": "Lad stå tomt for at bruge din registrerede placering:",
-    "home_detected": "(registreret ud fra din placering)"
+    "home_detected": "(registreret ud fra din placering)",
+    "ent_request": "en anmodning",
+    "ent_data_project": "et projekt",
+    "ent_other": "andet",
+    "activity_translated": "Oversatte {entity}",
+    "activity_post": "Sendte anmodningen {entity}",
+    "activity_put": "Sendte anmodningen {entity}",
+    "activity_patch": "Sendte anmodningen {entity}",
+    "activity_delete": "Sendte anmodningen {entity}",
+    "activity_query_added": "Tilføjede forespørgslen {entity}",
+    "activity_query_updated": "Opdaterede forespørgslen {entity}",
+    "activity_query_deleted": "Slettede forespørgslen {entity}",
+    "activity_plot_added": "Tilføjede diagrammet {entity}",
+    "activity_plot_updated": "Opdaterede diagrammet {entity}",
+    "activity_plot_deleted": "Slettede diagrammet {entity}",
+    "activity_other": "Ændrede {entity}"
   },
   "valuation": {
     "averages": "Gennemsnit"
@@ -2738,7 +3080,8 @@
     "col_decision": "Beslutning",
     "corrected_placeholder": "Korrigeret €-værdi",
     "action_correct": "Korriger",
-    "action_bogus": "Ugyldig"
+    "action_bogus": "Ugyldig",
+    "decided_counts": "({corrected} rettet · {bogus} bekræftet fejlagtige)"
   },
   "verify_email": {
     "confirming_your_email": "Bekræfter din e-mail…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Fortsæt til Dargle",
     "the_link_may_have_expired": "Linket kan være udløbet eller allerede være brugt. Log ind, og anmod om en ny bekræftelses-e-mail fra banneret øverst.",
     "go_to_dargle": "Gå til Dargle",
-    "couldnt_confirm_your_email": "Kunne ikke bekræfte din e-mail"
+    "couldnt_confirm_your_email": "Kunne ikke bekræfte din e-mail",
+    "link_missing_token": "Dette link mangler sit verifikationstoken."
   },
   "wealth": {
     "load_error": "Formuetallene kunne ikke indlæses.",
@@ -3071,5 +3415,138 @@
     "submit": "Spørg",
     "sign_in_first": "Log ind først",
     "visitor_notice": "Du er ikke logget ind. Dit spørgsmål forbliver privat for denne browser og Dargles administratorer, og du har et par gratis spørgsmål. Log ind for at spørge uden grænse og gemme dine svar på din konto."
+  },
+  "source_health": {
+    "no_runs": "ingen kørsler",
+    "just_now": "lige nu",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "kører",
+    "run_failed": "mislykkedes",
+    "freshness_hint": "aktualitet: {age}",
+    "events_total": "ingen hændelser i alt | {count} hændelse i alt | {count} hændelser i alt",
+    "last_30_days_unit": "30 d",
+    "deadlettered_events": "ingen ikke-leverbare hændelser | {count} ikke-leverbar hændelse | {count} ikke-leverbare hændelser"
+  },
+  "errors": {
+    "status": {
+      "400": "Anmodningen blev ikke accepteret.",
+      "401": "Log ind igen.",
+      "403": "Du har ikke tilladelse til at gøre det.",
+      "404": "Ikke fundet.",
+      "409": "Dette er blevet ændret i mellemtiden. Genindlæs, og prøv igen.",
+      "413": "Det er for stort til at blive sendt.",
+      "422": "Noget af det sendte er ikke gyldigt.",
+      "429": "For mange forespørgsler. Vent et øjeblik, og prøv igen.",
+      "server": "Noget gik galt hos os. Prøv igen senere.",
+      "other": "Anmodningen mislykkedes (fejl {status})."
+    },
+    "session_expired": "Sessionen er udløbet. Log ind igen.",
+    "upload_failed": "Uploaden mislykkedes. Prøv igen.",
+    "verify_link_invalid": "Verifikationslinket er ugyldigt eller udløbet.",
+    "resend_failed": "Kunne ikke sende verifikationsmailen igen.",
+    "reset_link_invalid": "Nulstillingslinket er ugyldigt eller udløbet.",
+    "try_again": "Noget gik galt. Prøv igen.",
+    "code": {
+      "account_banned": "Denne konto er blevet udelukket.",
+      "account_locked": "For mange mislykkede loginforsøg. Prøv igen om {minutes} minutter.",
+      "invalid_credentials": "Forkert e-mail eller adgangskode.",
+      "email_registered": "Der findes allerede en konto med denne e-mail.",
+      "password_too_short": "Adgangskoden skal have mindst {min} tegn.",
+      "password_too_long": "Adgangskoden er for lang: højst {max} byte (færre tegn, hvis den indeholder accenter eller emojis).",
+      "google_sign_in_failed": "Login med Google virkede ikke. Prøv igen.",
+      "google_email_unverified": "Google har ikke bekræftet denne e-mailadresse.",
+      "verify_link_invalid": "Dette verifikationslink er ugyldigt, udløbet eller allerede brugt.",
+      "reset_link_invalid": "Dette nulstillingslink er ugyldigt, udløbet eller allerede brugt.",
+      "sign_in_required": "Log ind for at gøre dette.",
+      "email_not_verified": "Bekræft først din e-mailadresse.",
+      "account_restricted": "Din konto kan ikke gøre dette i øjeblikket.",
+      "trust_level_new_user": "Din konto kan ikke gøre dette endnu.",
+      "trust_level_commenter": "Din konto kan ikke gøre dette endnu. Det kan den, når du har deltaget lidt længere.",
+      "trust_level_contributor": "Dette kræver en bidragyderkonto.",
+      "trust_level_moderator": "Kun moderatorer kan gøre dette.",
+      "trust_level_admin": "Kun administratorer kan gøre dette.",
+      "not_allowed": "Du har ikke adgang til dette.",
+      "store_unavailable": "Datatjenesten kunne ikke nås. Prøv igen om et øjeblik.",
+      "ask_rate_limited": "For mange spørgsmål fra denne adresse. Prøv igen senere.",
+      "answer_owner_only": "Kun den, der stillede spørgsmålet, kan gøre dette.",
+      "answer_being_written": "Svaret er stadig ved at blive skrevet. Prøv igen, når det er færdigt.",
+      "answer_no_text": "Svaret har endnu ingen tekst.",
+      "changed_since_opened": "Dette er blevet ændret, siden du åbnede det. Genindlæs for at se den seneste version.",
+      "review_behind": "Den udgivne tekst er blevet ændret, siden dette blev foreslået.",
+      "review_no_draft": "Du har ingen kladde at foreslå.",
+      "review_draft_unchanged": "Din kladde er den samme som den udgivne tekst.",
+      "review_nothing_yet": "Denne artikel har endnu intet at gennemgå.",
+      "review_nothing_to_publish": "Der er intet at udgive i denne gennemgang.",
+      "review_closed": "Denne gennemgang er allerede lukket.",
+      "comment_empty": "En kommentar skal indeholde tekst.",
+      "name_required": "Giv den et navn.",
+      "owner_change_other": "Du kan ikke ændre en anden ejers rolle. Ejeren kan selv ændre den, eller en administrator kan.",
+      "owner_grant_owner_only": "Kun en ejer kan gøre nogen til ejer.",
+      "owner_last": "Der skal altid være mindst én ejer. Gør først et andet medlem til ejer.",
+      "owner_remove_other": "Du kan ikke fjerne en anden ejer. Ejeren kan selv træde ud, eller en administrator kan fjerne vedkommende.",
+      "title_too_short": "Titlen er for kort.",
+      "title_too_long": "Titlen er længere end {max} tegn.",
+      "text_too_short": "Teksten er for kort.",
+      "text_too_long": "Teksten er længere end {max} tegn.",
+      "appeal_too_short": "Klagen er for kort.",
+      "appeal_too_long": "Klagen er længere end {max} tegn.",
+      "post_cooldown": "Du kan skrive igen efter en kort pause.",
+      "posts_pending": "Vent, til dine tidligere indlæg er blevet kontrolleret.",
+      "posts_hourly_limit": "Du har skrevet mange indlæg i denne time. Prøv igen senere.",
+      "discussion_not_open": "Denne diskussion er endnu ikke åben for kommentarer.",
+      "own_discussion_voice": "Du kan ikke give din egen diskussion din stemme.",
+      "author_or_moderator_only": "Kun forfatteren eller en moderator kan gøre dette.",
+      "own_post_report": "Du kan ikke anmelde dit eget indlæg.",
+      "already_appealed": "Der er allerede klaget over dette indlæg.",
+      "appeal_not_blocked": "Der kan kun klages over et blokeret indlæg.",
+      "already_flagged": "Du har allerede anmeldt dette.",
+      "photo_post_removed": "Fotos kan kun tilføjes til et indlæg, der stadig er synligt.",
+      "caption_too_long": "Billedteksten er længere end {max} tegn.",
+      "too_many_photos": "Et indlæg kan højst have {max} fotos.",
+      "photos_daily_limit": "Du har tilføjet mange fotos i dag. Prøv igen i morgen.",
+      "photo_type": "Et foto skal være et JPEG-, PNG- eller WebP-billede.",
+      "file_rejected": "Filen kunne ikke bruges. Upload et JPEG-, PNG-, WebP- eller SVG-billede i en rimelig størrelse.",
+      "issue_closed": "Denne sag er lukket for nye kommentarer.",
+      "flower_cap": "Du har givet denne historie alle dine {max} blomster.",
+      "too_many_regions": "Du kan højst følge {max} regioner ad gangen.",
+      "too_many_watches": "Du kan højst følge {max} ting ad gangen. Stop med at følge en først.",
+      "visitor_message_too_long": "Denne besked har {length} tegn; uden konto er grænsen {limit}. Log ind for at stille længere spørgsmål.",
+      "visitor_rate_limited": "For mange spørgsmål til assistenten fra denne adresse. Log ind for at fortsætte, eller prøv igen senere.",
+      "assistant_failed": "Assistenten stødte på en fejl. Prøv igen.",
+      "assistant_unavailable": "Assistenten er ikke tilgængelig lige nu. Prøv igen senere.",
+      "turn_too_long": "Assistenten var for længe om det og blev stoppet. Spørg igen, måske i mindre trin.",
+      "turn_restarted": "Assistenten blev afbrudt af en genstart af serveren. Spørg igen.",
+      "turn_lost": "Assistenten holdt op med at svare, sandsynligvis fordi en server blev genstartet. Spørg igen.",
+      "turn_failed": "Assistenten ramte en intern fejl, og svaret blev afbrudt. Prøv igen."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Bekræft din e-mail for at udgive, kommentere og følge emner. Linket ligger i din indbakke.",
+    "sent_check_inbox": "Sendt — tjek din indbakke.",
+    "sending": "Sender…",
+    "resend_email": "Send e-mail igen"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Dette gemte diagram bruger det gamle indlejrede format og kan ikke længere vises. Tilføj det igen fra datakvalitets-dashboardet."
+  },
+  "user_avatar": {
+    "signed_in": "Logget ind"
+  },
+  "maplibre": {
+    "zoom_in": "Zoom ind",
+    "zoom_out": "Zoom ud",
+    "reset_bearing": "Træk for at rotere kortet, klik for at nulstille til nord",
+    "toggle_attribution": "Vis/skjul kildeangivelse",
+    "map_feedback": "Feedback om kortet",
+    "map": "Kort",
+    "map_marker": "Kortmarkør",
+    "close_popup": "Luk pop op-vinduet",
+    "osm_attribution": "© {name}-bidragydere"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Ukendt diagram"
+  },
+  "viz_embed": {
+    "unknown_type": "Ukendt visualiseringstype."
   }
 }

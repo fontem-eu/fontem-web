@@ -16,6 +16,10 @@ const mcpUrl = computed(() => {
   const host = typeof window !== 'undefined' ? window.location.host : 'dargle.eu'
   return `https://${host}/mcp`
 })
+
+// A command to copy, not platform text: it stays as written in every language.
+const claudeCodeCommand = computed(() =>
+  `claude mcp add --transport http dargle ${mcpUrl.value} \\\n  --header "Authorization: Bearer YOUR_TOKEN"`)
 </script>
 
 <template>
@@ -56,8 +60,7 @@ const mcpUrl = computed(() => {
       <p>{{ $t('help.claude_desktop_body') }}</p>
 
       <h4>{{ $t('help.claude_code') }}</h4>
-      <pre class="help-pre"><code>claude mcp add --transport http dargle {{ mcpUrl }} \
-  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
+      <pre class="help-pre"><code>{{ claudeCodeCommand }}</code></pre>
 
       <h4>{{ $t('help.chatgpt') }}</h4>
       <p>{{ $t('help.chatgpt_body') }}</p>

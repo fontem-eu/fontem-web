@@ -96,7 +96,7 @@ function onBackdrop(e) {
         <div class="icm-field">
           <label class="icm-label" for="icm-type">{{ $t('issue_create.issue_type') }}</label>
           <select id="icm-type" v-model="issueType" class="icm-select" data-testid="issue-create-type">
-            <option v-for="t in issueTypes" :key="t" :value="t">{{ t.replace(/_/g, ' ') }}</option>
+            <option v-for="t in issueTypes" :key="t" :value="t">{{ $t(`issue_create.type_${t}`) }}</option>
           </select>
         </div>
 

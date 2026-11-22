@@ -7,14 +7,14 @@
  */
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 const BASE = '/api/euro-tracker'
 
 async function _json(url) {
   const res = await fetchRetrying(withLang(url))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

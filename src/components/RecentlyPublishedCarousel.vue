@@ -11,6 +11,7 @@
  */
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { currentLang } from '../composables/useLang.js'
 
 const props = defineProps({
   stories: { type: Array, required: true },
@@ -126,7 +127,7 @@ watch(() => props.stories.length, (n, prev) => {
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
+    return new Date(dateStr).toLocaleDateString(currentLang() || undefined, {
       year: 'numeric', month: 'short', day: 'numeric',
     })
   } catch {
@@ -143,7 +144,7 @@ function truncate(text, maxLen = 140) {
 <template>
   <section
     class="carousel"
-    aria-roledescription="carousel"
+    :aria-roledescription="$t('recently_published_carousel.carousel')"
     :aria-label="$t('recently_published_carousel.recently_published_data_stories')"
     data-testid="recent-carousel"
     @pointerdown="pause"
@@ -168,9 +169,9 @@ function truncate(text, maxLen = 140) {
         @keydown.enter="onCardClick(s)"
         @keydown.space.prevent="onCardClick(s)"
       >
-        <h3 class="title">{{ s.title }}</h3>
-        <p v-if="s.abstract" class="abstract">{{ truncate(s.abstract) }}</p>
-        <div v-if="s.tags && s.tags.length" class="tags">
+        <h3 class="title" data-i18n-content>{{ s.title }}</h3>
+        <p v-if="s.abstract" class="abstract" data-i18n-content>{{ truncate(s.abstract) }}</p>
+        <div v-if="s.tags && s.tags.length" class="tags" data-i18n-content>
           <span v-for="t in s.tags" :key="t" class="tag-pill">{{ t }}</span>
         </div>
         <div class="meta">
@@ -192,7 +193,7 @@ function truncate(text, maxLen = 140) {
         type="button"
         class="dot"
         :class="{ active: i === currentIndex }"
-        :aria-label="`Show story ${i + 1} of ${stories.length}`"
+        :aria-label="$t('recently_published_carousel.show_story_n_of_total', { n: i + 1, total: stories.length })"
         :aria-selected="i === currentIndex"
         role="tab"
         @click="goTo(i)"
@@ -200,7 +201,7 @@ function truncate(text, maxLen = 140) {
     </div>
 
     <span class="visually-hidden" aria-live="polite">
-      Story {{ currentIndex + 1 }} of {{ stories.length }}
+      {{ $t('recently_published_carousel.story_n_of_total', { n: currentIndex + 1, total: stories.length }) }}
     </span>
   </section>
 </template>

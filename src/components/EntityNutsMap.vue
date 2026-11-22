@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 // Always through the wrapper: it wires the web worker the region layers need.
-import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
+import { maplibregl, createMap, whenStyleReady, osmAttribution } from '../lib/maplibre.js'
 import { fetchEntityAggregate, fetchBoundaries } from '../api/geo.js'
 import PocketButton from './PocketButton.vue'
 import AtlasLegend from '../widgets/atlas/AtlasLegend.vue'
@@ -191,7 +191,7 @@ onMounted(() => {
           type: 'raster',
           tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors',
+          attribution: osmAttribution(),
         },
       },
       layers: [{ id: 'osm', type: 'raster', source: 'osm' }],

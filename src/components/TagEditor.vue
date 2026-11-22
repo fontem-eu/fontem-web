@@ -146,7 +146,7 @@ watch(() => props.modelValue, () => {
       </li>
     </ul>
 
-    <p v-if="atLimit" class="cap-hint">Maximum {{ maxTags }} tags reached. Remove one to add another.</p>
+    <p v-if="atLimit" class="cap-hint">{{ $t('tag_editor.max_tags_reached', maxTags, { count: maxTags }) }}</p>
   </div>
 </template>
 

@@ -5,7 +5,13 @@
     "last_7_days": "7 lá dheireanacha",
     "last_hour": "An uair dheireanach",
     "input_tokens": "Comharthaí ionchuir",
-    "output_tokens": "Comharthaí aschuir"
+    "output_tokens": "Comharthaí aschuir",
+    "tokens_unit": "comharthaí",
+    "tokens_axis": "Comharthaí",
+    "window_days": "{days} lá",
+    "total_in": "Isteach: {count}",
+    "total_out": "Amach: {count}",
+    "load_failed": "Theip ar luchtú na sonraí úsáide"
   },
   "about": {
     "chip_company": "Cuardaigh comhlacht: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Beartas príobháideachais & sonraí",
     "theme": "Téama",
     "title": "Cuntas & socruithe",
-    "your_activity": "Do ghníomhaíocht"
+    "your_activity": "Do ghníomhaíocht",
+    "palette_auto": "uathoibríoch",
+    "confirm_delete_account": "Do chuntas agus GACH sonra a bhaineann leis (scéalta, tuairimí, comhráite IS, próifíl) a scriosadh go buan? Ní féidir é seo a chealú."
   },
   "achievements": {
     "badges": "Suaitheantais",
@@ -294,7 +302,9 @@
     "working": "Ag obair…",
     "xbrl_field_coverage": "Clúdach réimsí XBRL (%)",
     "show_more": "Taispeáin tuilleadh",
-    "loading_more": "Tuilleadh á lódáil…"
+    "loading_more": "Tuilleadh á lódáil…",
+    "public_open": "poiblí",
+    "public_auth": "úsáideoirí sínithe isteach"
   },
   "app_footer": {
     "about": "Maidir le",
@@ -304,10 +314,11 @@
     "footer": "Buntásc",
     "help": "Cabhair",
     "independent": "Tionscnamh saoránach neamhspleách. Níl sé cleamhnaithe leis an Aontas Eorpach.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Geoshuíomh IP ó {name}"
   },
   "article": {
-    "by": "le"
+    "by_author": "le {author}"
   },
   "article_quality": {
     "button": "Meas an cháilíocht",
@@ -349,7 +360,21 @@
     "etl_runs": "Rití ETL le déanaí",
     "etl_runs_sub": "An ceithre rith dheireanacha de gach post sceidealta",
     "no_consumers": "Níl aon tomhaltóir cláraithe go fóill.",
-    "no_etl_runs": "Níl aon rith ETL taifeadta go fóill."
+    "no_etl_runs": "Níl aon rith ETL taifeadta go fóill.",
+    "doc_title": "Monatóir dearbhuithe — Dargle",
+    "passing": "Ag éirí leo",
+    "warnings": "Rabhaidh",
+    "failing": "Ag teip",
+    "refreshed_at": "An t-athnuachan deireanach: {when}",
+    "severity_block": "bac",
+    "severity_warn": "rabhadh",
+    "failing_since": "ag teip ó {when}",
+    "failing_for_days": "ag teip le {count} lá | ag teip le {count} lá",
+    "lag_behind": "{count} taobh thiar",
+    "run_success": "D'éirigh leis",
+    "run_failed": "Theip air",
+    "run_running": "Ar siúl",
+    "run_stuck": "Greamaithe"
   },
   "assist": {
     "untitled_chat": "Comhrá nua",
@@ -408,7 +433,41 @@
     "still_working": "Fós ag obair ar do theachtaireacht dheireanach…",
     "reconnecting": "Ag athcheangal…",
     "connection_lost": "Cailleadh an ceangal. B'fhéidir go bhfuil an cúntóir fós ag obair: oscail an comhrá seo arís níos déanaí chun a fhreagra a fheiceáil.",
-    "turn_running": "Tá an cúntóir fós ag freagairt teachtaireachta níos luaithe sa chomhrá seo. Fan go gcríochnóidh sé, nó stad é."
+    "turn_running": "Tá an cúntóir fós ag freagairt teachtaireachta níos luaithe sa chomhrá seo. Fan go gcríochnóidh sé, nó stad é.",
+    "phase": {
+      "connecting": "An cúntóir á thosú…",
+      "streaming": "An freagra á scríobh…",
+      "truncated": "Níor tháirg an cúntóir aon aschur an uair seo.",
+      "spent": "Níorbh fhéidir leis an gcúntóir an freagra seo a chríochnú laistigh de na céimeanna a cheadaítear in aon seal amháin. Cuir an cheist arís ar bhealach níos cúinge, nó roinn í."
+    },
+    "tool_label": {
+      "search_entities": "Ag cuardach aonán",
+      "investigate_entity": "Ag fiosrú",
+      "find_paths": "Ag aimsiú naisc",
+      "propose_edit": "Ag moladh athraithe",
+      "read_document": "Ag léamh an scéil",
+      "list_stories": "Ag liostú scéalta",
+      "create_story": "Ag cruthú scéil",
+      "set_title": "Ag socrú an teidil",
+      "set_abstract": "Ag socrú na hachoimre",
+      "replace_body": "Ag scríobh an scéil",
+      "replace_part": "Ag cur sleachta in eagar",
+      "insert_widget": "Ag cur giuirléide leis",
+      "insert_studio_plot": "Ag cur cairte leis",
+      "studio_propose_query": "Ag moladh iarratais",
+      "query_graph": "Ag iniúchadh an stóir sonraí",
+      "calculate": "Ag ríomh",
+      "ask_record_claims": "Ag breacadh síos a léiríonn na sonraí faoi gach éileamh",
+      "ask_log_gap": "Ag breacadh síos sonraí atá ar iarraidh",
+      "ask_add_chart": "Ag tarraingt na cairte",
+      "get_company": "Ag lorg comhlachta",
+      "get_authority": "Ag lorg údaráis",
+      "get_contracts": "Ag fáil conarthaí",
+      "explore_graph": "Ag fiosrú an ghraif",
+      "other": "Ag obair"
+    },
+    "tool_step": "{label}: ‘{subject}’",
+    "edit_failed": "Theip ar an athrú: {error}"
   },
   "assist_panel": {
     "no_response": "Ní bhfuarthas freagra ar bith ón gcúntóir."
@@ -435,8 +494,6 @@
     "updated": "Nuashonraithe",
     "value_scale": "Scála luachanna",
     "map_view_of_the_curated_eurostat_datasets": "Amharc léarscáile ar na tacair sonraí Eurostat coimeádaithe. Roghnaigh méadrach, leibhéal NUTS, agus bliain.",
-    "no_datasets_registered_yet": "Níl aon tacar sonraí cláraithe fós — tá an stór staitisticí ar líne ach níor luchtaíodh an síol. Rith",
-    "to_populate_the_catalog": "chun an catalóg a líonadh.",
     "pick_a_dataset": "— roghnaigh tacar sonraí —",
     "backend_hasnt_computed_slice_stats": "Níor ríomh an cúlchóras staitisticí slise don tacar sonraí seo fós — titeann sé ar ais go huathscála in aghaidh na bliana.",
     "unavailable": "(nach bhfuil ar fáil)",
@@ -475,7 +532,12 @@
     "theme_tax": "Cánacha",
     "theme_tourism": "Turasóireacht",
     "theme_transport": "Iompar",
-    "theme_wealth": "Rachmas"
+    "theme_wealth": "Rachmas",
+    "no_datasets_run_command": "Níl aon tacar sonraí cláraithe fós — tá an stór staitisticí ar líne ach níor lódáladh na sonraí tosaigh. Rith {command} chun an catalóg a líonadh.",
+    "pocket_name_default": "Léarscáil Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Staitisticí Eorpacha ar léarscáil ar Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Eochair Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Oscail in Atlas →",
     "atlas_map": "Léarscáil Atlas",
     "loading_map_data": "Sonraí léarscáile á luchtú…",
-    "no_data": "gan sonraí"
+    "no_data": "gan sonraí",
+    "dataset_required": "Giuirléid Atlas: tá tacar sonraí riachtanach"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Údarás conarthach",
+    "authority_not_found": "Níor aimsíodh an t-údarás",
+    "loading_authority_profile": "An t-údarás á luchtú…",
+    "no_contracts": "Níl aon chonradh taifeadta don údarás seo fós."
   },
   "balance": {
     "capital_structure": "Struchtúr caipitil"
@@ -563,7 +626,9 @@
     "by_reporting_year": "De réir na bliana tuairiscithe",
     "cdp_climate_disclosure": "Nochtadh aeráide CDP",
     "cdp_scores_and_climate_reporting_score_d": "Scóir CDP agus tuairisciú aeráide — dáileadh scór agus blianta tuairiscithe",
-    "score_distribution": "Dáileadh scór"
+    "score_distribution": "Dáileadh scór",
+    "doc_title": "Cáilíocht sonraí CDP — Dargle",
+    "companies_with_score": "Comhlachtaí le scór CDP"
   },
   "chapter_rail": {
     "chapters": "Caibidlí",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Deontais Chomhtháthaithe an AE",
-    "grant": "deontas",
-    "attained": "bainte amach",
-    "eu_contribution": "Ranníocaíocht an AE",
     "project": "Tionscadal",
     "fund": "Ciste",
     "programme": "Clár",
     "eu_euro": "AE €",
-    "period": "Tréimhse"
+    "period": "Tréimhse",
+    "grants_attained": "gan deontas faighte | {count} deontas faighte | Deontais faighte: {count}",
+    "eu_contribution_amount": "Ranníocaíocht an AE: {amount}"
   },
   "company_profile": {
     "company_not_found": "Níor aimsíodh an comhlacht.",
@@ -595,7 +659,15 @@
     "mean": "Meán",
     "median": "Airmheán",
     "min": "Íos",
-    "per_type_summary": "Achoimre de réir cineáil"
+    "per_type_summary": "Achoimre de réir cineáil",
+    "doc_title": "Nascacht graif — Dargle",
+    "subtitle": "Cé chomh maith is atá gach cineál aonáin nasctha leis an gcuid eile den ghraf. Aonraithe = nóid gan aon ghaol. Nuair atá aonrú ard ar chineál, is gnách go gciallaíonn sé gur lódáladh an fhoinse sonraí ach nár tháinig réiteach aonán suas léi fós.",
+    "load_failed": "Theip ar luchtú na nascachta",
+    "load_error": "Níorbh fhéidir an nascacht a luchtú: {error}",
+    "total_nodes": "Nóid iomlána",
+    "snapshot_note": "Seat ó {when} · athnuaite gach uair an chloig",
+    "p95": "95ú peircintíl",
+    "histogram_help": "Cé mhéad nód atá i ngach buicéad de líon na nasc. Má tá carn mór ag ‘0’, tá go leor nód aonraithe den chineál sin; má tá eireaball fada ar dheis, is beagán moil atá i gceannas."
   },
   "contract": {
     "supplier_not_disclosed": "Níor nochtadh an soláthraí san fhógra",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Níor aimsíodh sonraí soláthair poiblí AE don chomhlacht seo.",
     "top_authority": "Príomhúdarás",
     "top_sector_cpv": "Príomhearnáil (CPV)",
-    "type": "Cineál"
+    "type": "Cineál",
+    "pocket_name": "{name} — Conarthaí",
+    "contractor": "Conraitheoir",
+    "authority": "Údarás",
+    "ted_thresholds_note": "Clúdaíonn TED conarthaí os cionn {services} (seirbhísí) / {works} (oibreacha) ar fud {count} Ballstát den AE.",
+    "date": "Dáta",
+    "title": "Teideal",
+    "value": "Luach",
+    "open_contract_details": "Oscail sonraí an chonartha {id}",
+    "details_link": "Sonraí →",
+    "view_details_link": "Féach na sonraí →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Luach na gconarthaí thar am (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Ráta tairgeora aonair agus táscairí riosca de réir mhodheolaíocht Scórchlár an Mhargaidh Aonair an CE / CRI an CIE — is leid é táscaire le breathnú, ní cruthúnas ar mhí-iompar é.",
     "ted_contracts": "Conarthaí TED",
     "tender_integrity": "Ionracas Tairisceana",
-    "total_eur_by_country_top_15": "EUR iomlán de réir tíre (Top 15)"
+    "total_eur_by_country_top_15": "EUR iomlán de réir tíre (Top 15)",
+    "doc_title": "Cáilíocht sonraí conarthaí TED — Dargle",
+    "field_value_eur": "Luach (EUR)",
+    "field_cpv": "Cód CPV",
+    "field_publication_date": "Dáta foilsithe",
+    "field_title": "Teideal",
+    "field_country": "Tír",
+    "flag_single_bidder": "Tairgeoir aonair",
+    "flag_non_open": "Nós imeachta neamhoscailte",
+    "flag_no_call": "Gan glao ar thairiscintí",
+    "flag_price_only": "An praghas is ísle amháin",
+    "flag_count": "{count} táscaire riosca | Táscairí riosca: {count}",
+    "total_contracts": "Conarthaí iomlána",
+    "total_eur_value": "Luach iomlán EUR",
+    "countries": "Tíortha",
+    "undisclosed_value": "Luach nár nochtadh",
+    "single_bidder_rate": "Ráta tairgeora aonair",
+    "single_bidder_contracts": "Conarthaí tairgeora aonair",
+    "bidder_count_coverage": "Clúdach líon na dtairgeoirí",
+    "procedure_type_coverage": "Clúdach chineál an nós imeachta",
+    "eur_conversion_success": "Tiontú rathúil go EUR",
+    "value_disclosed": "Luach nochta",
+    "contracts": "Conarthaí"
   },
   "cookie_consent_banner": {
     "accept": "Glac",
@@ -701,11 +805,11 @@
     "mild": "lag",
     "moderate": "measartha",
     "strong": "láidir",
-    "inverse": "inbhéartach",
     "self": "an athróg chéanna",
     "hint": "Ainligh nó tapáil cill chun an luach beacht a fheiceáil.",
     "pick_at_least_two_numeric_columns": "Roghnaigh dhá cholún uimhriúla ar a laghad chun comhghaolú.",
-    "pearson_r": "r Pearson"
+    "pearson_r": "r Pearson",
+    "inverse_strength": "{strength} (inbhéartach)"
   },
   "countries": {
     "title": "Tíortha",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", bunachar sonraí soláthair phoiblí oifigiúil an AE. Tagann sonraí airgeadais ó",
     "company_identifiers_and": "(aitheantóirí cuideachta) agus",
     "financial_statements": "(ráitis airgeadais).",
-    "this_dashboard_shows_the_current_state": "Taispeánann an deais seo staid reatha an ghraif eolais. Luchtaítear sonraí go laethúil ó TED agus déantar iad a athnuachan go tréimhsiúil ó GLEIF. Tá gach taifead inrianaithe chuig a fhoinse trí aitheantóirí fógra TED agus uimhreacha LEI."
+    "this_dashboard_shows_the_current_state": "Taispeánann an deais seo staid reatha an ghraif eolais. Luchtaítear sonraí go laethúil ó TED agus déantar iad a athnuachan go tréimhsiúil ó GLEIF. Tá gach taifead inrianaithe chuig a fhoinse trí aitheantóirí fógra TED agus uimhreacha LEI.",
+    "filing_field_revenue": "Ioncam",
+    "filing_field_net_income": "Glanioncam",
+    "filing_field_total_assets": "Sócmhainní iomlána",
+    "filing_field_equity": "Cothromas",
+    "filing_field_operating_cashflow": "Sreabhadh airgid oibriúcháin",
+    "financial_years": "Blianta airgeadais",
+    "filings": "Comhduithe",
+    "doc_title": "Cáilíocht sonraí — Dargle",
+    "date_range": "{from} go {to}",
+    "source_financials": "Airgeadas {source}",
+    "years_count": "{count} bhliain | Blianta: {count}",
+    "sources_note": "Tagann na sonraí soláthair go léir ó {ted}, bunachar sonraí oifigiúil soláthair phoiblí an AE. Tagann sonraí airgeadais ó {gleif} (aitheantóirí comhlachtaí) agus ó {edgar} / {esef} (ráitis airgeadais).",
+    "pending_review_same_as": "Ag fanacht le hathbhreithniú (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Úire na sonraí",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Stádas beo gach dearbhaithe cáilíochta sonraí — ní thaispeántar ach na teipeanna, le tuairiscí agus ó cathain a theip orthu. Athnuaite gach 4 uair an chloig.",
     "dashboards": "Deaiseanna",
     "dashboards_sub": "Roghnaigh deais — ceann in aghaidh gach píblíne sonraí, chomh maith le forléargas trasfhoinseach.",
-    "overview": "Forléargas"
+    "overview": "Forléargas",
+    "doc_title": "Deaiseanna — Dargle"
   },
   "data_view_selector": {
     "data_view": "Amharc sonraí",
@@ -939,7 +1057,13 @@
     "use_the": "Úsáid",
     "reviewed": "Athbhreithnithe",
     "pending": "Ar feitheamh",
-    "tool_to_review_pending_duplicates": "uirlis chun dúblaigh atá ar feitheamh a athbhreithniú."
+    "tool_to_review_pending_duplicates": "uirlis chun dúblaigh atá ar feitheamh a athbhreithniú.",
+    "doc_title": "Cáilíocht sonraí dí-dhúblaithe — Dargle",
+    "pending_review": "Ag fanacht le hathbhreithniú",
+    "total_same_as": "SAME_AS iomlán",
+    "reviewed_share": "Athbhreithnithe ({pct})",
+    "pending_share": "Ar feitheamh ({pct})",
+    "review_tool_note": "Úsáid an uirlis {tool} chun dúblaigh atá ar feitheamh a athbhreithniú."
   },
   "communications": {
     "copy_link": "Cóipeáil an nasc",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Ráitis airgeadais SEC — clúdach réimsí XBRL agus treochtaí comhdúcháin",
-    "us_edgar_financials": "Airgeadas US EDGAR"
+    "us_edgar_financials": "Airgeadas US EDGAR",
+    "doc_title": "Cáilíocht sonraí EDGAR — Dargle",
+    "us_companies": "Comhlachtaí SAM"
   },
   "entity_mention": {
     "remove_mention": "Bain an lua"
@@ -1173,7 +1299,8 @@
     "your_name": "d'ainm"
   },
   "entity_side": {
-    "entity_details": "Sonraí an aonáin"
+    "entity_details": "Sonraí an aonáin",
+    "open_full_profile": "Oscail an phróifíl iomlán →"
   },
   "errata": {
     "icon_title": "Athraíodh an conradh seo — cliceáil chun a fheiceáil cad a athraíodh",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Airgeadas EU ESEF",
     "european_financial_statements_xbrl_cover": "Ráitis airgeadais Eorpacha — clúdach XBRL agus dáileadh tíortha",
-    "filings_by_country": "Comhdúcháin de réir tíre"
+    "filings_by_country": "Comhdúcháin de réir tíre",
+    "doc_title": "Cáilíocht sonraí ESEF — Dargle",
+    "eu_companies": "Comhlachtaí AE"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Stádas:",
     "status_2": "Stádas",
     "success": "D'éirigh leis",
-    "summary": "Achoimre"
+    "summary": "Achoimre",
+    "doc_title": "Rití ETL — Cáilíocht sonraí Dargle",
+    "subtitle": "Glaonna CronJob le déanaí ó {table}. Tagann sé seo in áit sheanphingeanna Uptime-Kuma; ró amháin in aghaidh gach rith lódálaí.",
+    "load_error": "Theip ar luchtú: {error}",
+    "runs_last_n": "Rití (na {count} dheireanacha)",
+    "successful": "Rathúil",
+    "in_progress": "Ar siúl",
+    "crashed_running_6h": "Tuairteáilte (ag rith >6 u)",
+    "status_crashed": "Tuairteáilte",
+    "no_runs": "Níl aon rith taifeadta fós. Tá na CronJobs ETL fós ar fionraí, nó níor cuireadh an tábla {table} ar bun — seiceáil post bunaithe infra gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Tionscadail bheartas comhtháthaithe AE — maoiniú, tairbhithe agus dáileadh geografach",
     "eu_knowledge_graph": "Graf eolais AE",
     "projects_by_country_top_15": "Tionscadail de réir tíre (Top 15)",
-    "projects_by_fund_top_10": "Tionscadail de réir ciste (Top 10)"
+    "projects_by_fund_top_10": "Tionscadail de réir ciste (Top 10)",
+    "doc_title": "Cáilíocht sonraí ghraf eolais an AE — Dargle",
+    "total_projects": "Tionscadail iomlána",
+    "beneficiary_links": "Naisc le tairbhithe",
+    "eu_contribution": "Ranníocaíocht an AE"
   },
   "feed": {
     "all_briefings": "Gach faisnéiseán",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Ní bhaineann an t-ord ach leis an ngrúpa seo; féadfaidh an t-iarratas céanna a bheith in áit eile in ionad difriúil.",
     "move_down": "Bog síos",
     "move_up": "Bog suas",
-    "n_queries": "{n} iarratas",
     "name": "Ainm",
     "named_queries": "Iarratais ainmnithe",
     "named_queries_intro": "Iarratais choimeádta a nglacann fothaí leo. Réamhamharc, bailíochtaigh in aghaidh chonradh an fhotha, agus foilsigh.",
@@ -1284,13 +1425,24 @@
     "visibility": "Infheictheacht",
     "waiver_placeholder": "Cén fáth nach bhfuil sé de dhíth ar an iarratas seo",
     "waivers": "Tarscaoiltí",
-    "waivers_hint": "Is féidir paraiméadar atá in easnamh a tharscaoileadh, ach le cúis scríofa amháin, a stóráiltear leis an mbreith."
+    "waivers_hint": "Is féidir paraiméadar atá in easnamh a tharscaoileadh, ach le cúis scríofa amháin, a stóráiltear leis an mbreith.",
+    "queries_count": "gan iarratas | 1 iarratas | Iarratais: {count}",
+    "visibility_public": "poiblí",
+    "visibility_admin": "riarthóirí",
+    "status_draft": "dréacht",
+    "status_published": "foilsithe",
+    "status_retired": "scortha"
   },
   "firds_d_q": {
     "by_instrument_type": "De réir chineál uirlise",
     "esma_financial_instruments_reference_dat": "Sonraí tagartha uirlisí airgeadais ESMA — clúdach ISIN, cineálacha uirlisí, ionaid trádála",
     "firds_instruments": "Uirlisí FIRDS",
-    "top_trading_venues_mic": "Príomhionaid trádála (MIC)"
+    "top_trading_venues_mic": "Príomhionaid trádála (MIC)",
+    "doc_title": "Cáilíocht sonraí FIRDS — Dargle",
+    "total_instruments_with_isin": "Ionstraimí iomlána (le ISIN)",
+    "with_ticker": "Le ticéar",
+    "without_ticker": "Gan ticéar",
+    "ticker_coverage": "Clúdach ticéar"
   },
   "flower_button": {
     "cap_tooltip": "Thug tú an t-uasmhéid de {max} bláth don scéal seo",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Comhlachtaí de réir tíre (Top 30)",
     "gleif_companies": "Comhlachtaí GLEIF",
-    "global_lei_directory_entity_identificati": "Eolaire LEI domhanda — sainaithint aonáin agus struchtúr corparáideach"
+    "global_lei_directory_entity_identificati": "Eolaire LEI domhanda — sainaithint aonáin agus struchtúr corparáideach",
+    "doc_title": "Cáilíocht sonraí GLEIF — Dargle",
+    "total_companies": "Comhlachtaí iomlána",
+    "with_lei": "Le LEI",
+    "subsidiary_links": "Naisc fochuideachtaí",
+    "orphan_subsidiaries": "Fochuideachtaí gan máthairchuideachta",
+    "lei_coverage": "Clúdach LEI",
+    "active_companies": "Comhlachtaí gníomhacha"
   },
   "grant": {
     "beneficiaries": "Faighteoirí",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "cúntóir",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "in ‘{title}’ ({state})",
     "loading": "Stair á lódáil…",
     "n_added": "{n} curtha leis",
     "n_changed": "{n} athraithe",
     "n_removed": "{n} bainte",
     "no_change": "Gan athrú infheicthe",
     "no_revisions": "Níl aon leaganacha sábháilte fós.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Oscail an t-athbhreithniú",
+    "published_via": "foilsithe trí ‘{title}’",
     "restore": "Athchóirigh",
     "restored": "Athchóirithe",
     "show_history": "Stair",
     "title": "Stair",
-    "unreviewed": "no second reader"
+    "unreviewed": "gan dara léitheoir"
   },
   "home": {
     "overview": "Forbhreathnú",
@@ -1456,7 +1615,8 @@
     "procurement": "Soláthar",
     "contracts": "Conarthaí",
     "business_map": "Léarscáil Ghnó",
-    "discussions": "Plé"
+    "discussions": "Plé",
+    "no_financial_data": "Níl sonraí airgeadais ar fáil don aonán seo."
   },
   "income": {
     "revenue_amp_net_income": "Ioncam &amp; ioncam glan"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Déan cur síos ar an tsaincheist go mion (Markdown tacaithe)",
     "entity_id": "Aitheantas aonáin",
     "issue_type": "Cineál saincheiste",
-    "title": "Teideal"
+    "title": "Teideal",
+    "type_incorrect_data": "Sonraí míchearta",
+    "type_duplicate_entity": "Aonán dúblach",
+    "type_missing_connection": "Nasc ar iarraidh",
+    "type_missing_entity": "Aonán ar iarraidh",
+    "type_other": "Eile"
   },
   "issue_create_modal": {
     "eg_company": "m.sh. cuideachta",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Níl tuairimí ann go fóill.",
     "post_comment": "Postáil tuairim",
     "reject": "Diúltaigh",
-    "resolve": "Réitigh"
+    "resolve": "Réitigh",
+    "by_author": "le {author}",
+    "comments_heading": "Tuairimí ({count})"
   },
   "issues": {
     "loading_issues": "Saincheisteanna á luchtú...",
     "no_issues_found": "Níor aimsíodh aon saincheist.",
     "all": "Uile",
     "open": "Oscailte",
-    "resolved": "Réitithe"
+    "resolved": "Réitithe",
+    "comments_count": "gan tuairimí | 1 tuairim | Tuairimí: {count}",
+    "status_open": "oscailte",
+    "status_resolved": "réitithe",
+    "status_rejected": "diúltaithe",
+    "status_closed": "dúnta",
+    "vote_score": "{count} vóta | {count} vóta | Vótaí: {count}"
   },
   "legislative_d_q": {
     "title": "Reachtaíocht an AE",
@@ -1568,7 +1741,20 @@
     "by_year": "Gníomhartha de réir bliana (ó 2011)",
     "pipeline_ok": "Sioncronú laethúil an scátháin folláin — an rith deireanach",
     "pipeline_never": "Níor ritheadh sioncronú laethúil an scátháin riamh sa timpeallacht seo.",
-    "pipeline_bad": "Fadhb le sioncronú laethúil an scátháin"
+    "pipeline_bad": "Fadhb le sioncronú laethúil an scátháin",
+    "doc_title": "Cáilíocht sonraí reachtaíocht an AE — Dargle",
+    "latest_act": "An gníomh is déanaí sa scáthán",
+    "legal_acts_works": "Gníomhartha dlí (saothair)",
+    "language_versions": "Leaganacha teanga",
+    "published_formats": "Formáidí foilsithe",
+    "mirror_triples": "Trírí an scátháin",
+    "acts_with_eli": "Gníomhartha le haitheantóir ELI",
+    "run_failed": "theip air",
+    "run_running": "ar siúl",
+    "pipeline_ok_at": "Sioncronú laethúil an scátháin i gceart — rith deireanach {when}",
+    "pipeline_bad_status": "Fadhb le sioncronú laethúil an scátháin: {status} ({when})",
+    "span_range": "Tréimhse chlúdaithe: {from} → {to}",
+    "named_graph": "Graf ainmnithe: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Athraithe ag an gcúntóir ó d’fhéach tú air go deireanach",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Cláraitheoirí réitithe le cuideachta aitheanta tríd an gcomhdhlúthaitheoir (Nochtadh→FILED_BY→Cuideachta).",
     "registrant_category_mix": "Meascán catagóirí cláraitheora",
     "top_declared_spenders": "Na caiteoirí dearbhaithe is airde",
-    "by_declared_annual_lobbying_cost_ceiling": "De réir uasteorainn dhearbhaithe an chostais stocaireachta bhliantúil."
+    "by_declared_annual_lobbying_cost_ceiling": "De réir uasteorainn dhearbhaithe an chostais stocaireachta bhliantúil.",
+    "doc_title": "Cáilíocht sonraí brústocaireachta — Dargle",
+    "lobbyists": "Brústocairí",
+    "ep_pass_holders": "Sealbhóirí pas PE",
+    "matched_to_company": "Meaitseáilte le comhlacht",
+    "company_match_rate": "Ráta meaitseála comhlachtaí",
+    "registrations": "Cláruithe"
   },
   "lobbyist": {
     "lobbyist": "Stocaire",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "nó lean ar aghaidh le",
     "sign_in_with_token": "Sínigh isteach le token",
     "paste_a_jwt_token": "Greamaigh token JWT",
-    "go": "Téigh"
+    "go": "Téigh",
+    "manual_token_unsupported": "Ní thacaítear a thuilleadh le síniú isteach le comhartha láimhe. Úsáid ríomhphost + pasfhocal nó síniú isteach le Google."
   },
   "mcp_tokens": {
     "title": "Ceangail do chúntóir IS",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Loga modhnúcháin",
     "no_flagged_content": "Níl aon ábhar bratach.",
     "no_moderation_actions_yet": "Níl gníomhartha modhnúcháin ann go fóill.",
-    "review_flagged_content_and_moderation_hi": "Athbhreithnigh ábhar bratach agus stair modhnúcháin"
+    "review_flagged_content_and_moderation_hi": "Athbhreithnigh ábhar bratach agus stair modhnúcháin",
+    "no_reason_given": "Níor tugadh cúis",
+    "flags_count": "gan bhratach | 1 bhratach | Bratacha: {count}",
+    "by_moderator": "le {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Níl aon tsraith le breacadh."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Níl scéalta ann go fóill. Tosaigh do chéad cheann thuas.",
     "or_read_recent_public_stories": "Nó léigh scéalta poiblí le déanaí →",
     "start_a_new_story": "Tosaigh scéal nua",
-    "story": "Scéal"
+    "story": "Scéal",
+    "dossiers": "Comhaid faisnéise",
+    "untitled_analysis": "Anailís gan teideal",
+    "untitled_dossier": "Comhad faisnéise gan teideal"
   },
   "nav": {
     "account": "Cuntas",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Aicmiú NUTS Eurostat — clúdach geografach comhlachtaí agus údarás",
     "nuts_regions": "Réigiúin NUTS",
     "regions_by_level": "Réigiúin de réir leibhéil",
-    "top_nuts_0_regions_by_company_count": "Príomhréigiúin NUTS 0 de réir líon na gcomhlachtaí"
+    "top_nuts_0_regions_by_company_count": "Príomhréigiúin NUTS 0 de réir líon na gcomhlachtaí",
+    "doc_title": "Cáilíocht sonraí réigiún NUTS — Dargle",
+    "total_regions": "Réigiúin iomlána",
+    "companies_linked": "Comhlachtaí nasctha",
+    "authorities_linked": "Údaráis nasctha",
+    "company_coverage": "Clúdach comhlachtaí",
+    "level_n": "Leibhéal {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & Cistí Infheistíochta",
     "subtitle": "Saibhriú liostuithe — cineálacha urrús, cuideachtaí oibriúcháin vs feithiclí comhthiomsaithe",
     "by_security_type": "Liostuithe de réir Cineáil Urrúis",
-    "funds_by_type": "Cistí de réir Cineáil Feithicle"
+    "funds_by_type": "Cistí de réir Cineáil Feithicle",
+    "doc_title": "Cáilíocht sonraí OpenFIGI agus cistí — Dargle",
+    "listings": "Liostuithe",
+    "companies_with_listing": "Comhlachtaí le liostú",
+    "investment_funds": "Cistí infheistíochta",
+    "fund_unit_listings": "Liostuithe aonad ciste",
+    "field_coverage": "Clúdach {field}",
+    "dual_label_alert": "⚠ Tá {company} AGUS {fund} araon ar {count} nód — tá an t-invariant athlipéadaithe briste, rith {command}. | ⚠ Tá {company} AGUS {fund} araon ar {count} nód — tá an t-invariant athlipéadaithe briste, rith {command}."
   },
   "overview_d_q": {
     "cohesion": "Comhtháthú",
@@ -1857,7 +2069,29 @@
     "projects": "tionscadail",
     "companies": "Cuideachtaí",
     "companies_2": "cuideachtaí",
-    "graph_totals": "Iomláin an ghraif"
+    "graph_totals": "Iomláin an ghraif",
+    "doc_title": "Forléargas cáilíochta sonraí — Dargle",
+    "overlap_contracts_cohesion": "Conarthaí + comhtháthú",
+    "overlap_contracts_lobby": "Conarthaí + brústocaireacht",
+    "overlap_listed_contracts": "Liostaithe + conarthaí",
+    "sanctions_matched": "Smachtbhannaí meaitseáilte",
+    "alpha2_codes": "Cóid alfa-2",
+    "alpha3_codes": "Cóid alfa-3",
+    "other_format": "Formáid eile",
+    "no_country": "Gan tír",
+    "alpha3_pct": "% alfa-3",
+    "alpha2_pct": "% alfa-2",
+    "companies_still_alpha_2": "Tá {count} chomhlacht fós ag úsáid cód tíre alfa-2 in ionad ISO 3166-1 alfa-3. | Tá {count} comhlacht fós ag úsáid cóid tíre alfa-2 in ionad ISO 3166-1 alfa-3.",
+    "sanctions_heading": "Smachtbhannaí ({count} aonán) | Smachtbhannaí ({count} aonán)",
+    "cohesion_projects_heading": "Tionscadail chomhtháthaithe ({count} tionscadal) | Tionscadail chomhtháthaithe ({count} tionscadal)",
+    "companies_heading": "Comhlachtaí ({count} comhlacht) | Comhlachtaí ({count} comhlacht)",
+    "field_name": "Ainm",
+    "field_sanction_regime": "Córas smachtbhannaí",
+    "field_start_date": "Dáta tosaigh",
+    "field_nuts_code": "Cód NUTS",
+    "field_nuts_linked": "Nasctha le NUTS",
+    "field_lei": "LEI",
+    "field_country": "Tír"
   },
   "petitions": {
     "title": "Achainíocha",
@@ -1874,7 +2108,6 @@
     "legislation": "Reachtaíocht",
     "organizers": "Eagraithe",
     "funding": "Maoiniú",
-    "sponsors": "urraitheoirí",
     "official_page": "Leathanach oifigiúil na hachainí",
     "answer_documented": "Freagra an Choimisiúin doiciméadaithe, gan a bheith nasctha go fóill",
     "no_legislation": "Níl aon reachtaíocht nasctha ann fós.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Go hachomair",
     "machine_summary": "Achoimre scríofa ag meaisín",
-    "not_in_language": "Ní fhoilsíonn an clár an tionscnamh seo i do theanga; taispeántar i mBéarla é."
+    "not_in_language": "Ní fhoilsíonn an clár an tionscnamh seo i do theanga; taispeántar i mBéarla é.",
+    "sponsors_count": "gan urraitheoir | {count} urraitheoir | Urraitheoirí: {count}"
   },
   "pocket_button": {
     "add_to_investigation": "Cuir leis an imscrúdú",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Praghsanna Stoic",
     "subtitle": "Ciseal praghsanna deireadh lae — úire innéacs an fháltóra vs an chruinne easpórtáilte ón ngraf",
-    "detail": "Sonraí Clúdaigh"
+    "detail": "Sonraí Clúdaigh",
+    "doc_title": "Cáilíocht sonraí praghsanna stoic — Dargle",
+    "files_missing": "⚠ Comhaid na píblíne praghsanna ar iarraidh ar NFS (innéacs: {index}, cruinne: {universe}) — seiceáil {universe_job} (02:30) agus {fetcher_job} (03:00).",
+    "file_ok": "ceart go leor",
+    "file_missing": "AR IARRAIDH",
+    "tickers_tracked": "Ticéir á rianú",
+    "fresh_7d": "Úr (≤7 lá)",
+    "stale_30d": "As dáta (>30 lá)",
+    "no_data_on_yahoo": "Gan sonraí ar Yahoo",
+    "universe_backlog": "Riaráiste na cruinne",
+    "freshness_7d": "Úire (7 lá)",
+    "graph_universe_coverage": "Clúdach chruinne an ghraif",
+    "coverage_detail": "{symbols} siombail ag teastáil ón ngraf ({covered} á rianú cheana) · an barra is déanaí ar fad: {latest} · gan fáil riamh: {never} | {symbols} siombail ag teastáil ón ngraf ({covered} á rianú cheana) · an barra is déanaí ar fad: {latest} · gan fáil riamh: {never}"
   },
   "privacy": {
     "access": "Rochtain",
@@ -1954,7 +2200,6 @@
     "port": "Iniomparthacht",
     "privacy_policy": "Beartas príobháideachta",
     "rectify": "Ceartú",
-    "to_exercise_any_of_these_rights_contact_": "Chun aon cheann de na cearta seo a fheidhmiú, déan teagmháil linn ag",
     "under_the_gdpr_you_have_the_right_to": "Faoin GDPR tá an ceart agat:",
     "when_you_sign_in_we_collect_and_store": "Nuair a shíníonn tú isteach, bailímid agus stórálaimid:",
     "your": "Do",
@@ -1996,7 +2241,8 @@
     "location": "5. Do shuíomh neasach",
     "location_estimate": "Chun torthaí cuardaigh in aice leat a chur ar dtús, fiafraíonn an leathanach cuardaigh dár bhfreastalaí cén réigiún ina bhfuil tú, is dócha. Lorgaíonn an freastalaí do sheoladh IP i mbunachar sonraí a choinnítear ar ár bhfreastalaithe féin (IP to City Lite le DB-IP, faoi CC BY 4.0), ionas nach bhfaigheann aon seirbhís sheachtrach é, agus freagraíonn sé le réigiún. Ní shábháiltear an cuardach sin.",
     "location_use": "Ansin seolann do bhrabhsálaí an réigiún le gach cuardach: rangaítear torthaí ón réigiún sin níos airde, agus ní fhágtar aon rud ar lár. Ní choinnítear an réigiún i logaí ár bhfreastalaí. Ar an leathanach cuardaigh is féidir leat réigiún eile a roghnú nó an ghné seo a mhúchadh; fanann an rogha sin i do bhrabhsálaí.",
-    "location_basis": "leas dlisteanach torthaí ábhartha a thaispeáint duit (Airt. 6(1)(f) RGCS)."
+    "location_basis": "leas dlisteanach torthaí ábhartha a thaispeáint duit (Airt. 6(1)(f) RGCS).",
+    "exercise_rights_contact": "Chun aon cheann de na cearta seo a fheidhmiú, déan teagmháil linn ag {email}."
   },
   "procurement_theme": {
     "public_procurement": "Soláthar Poiblí",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Buaiteoirí rollta suas chuig a máthairchuideachta deiridh — mar sin déantar \"Bhuaigh Cuideachta X €2M\" as \"Bhuaigh Grúpa Y €400M thar 30 fochuideachta\". Tagann sé nuair a thagann athionghabháil an ghraif úinéireachta.",
     "source_and_pipeline": "Foinse & píblíne",
     "ted_contracts_pipeline_health": "Conarthaí TED — sláinte na píblíne",
-    "open_operational_ted_dashboard": "Oscail deais oibríochtúil Conarthaí TED →"
+    "open_operational_ted_dashboard": "Oscail deais oibríochtúil Conarthaí TED →",
+    "doc_title": "Soláthar poiblí — Dargle",
+    "flag_no_awarded_value": "Gan luach dámhachtana",
+    "flag_zero_value": "Luach nialasach",
+    "flag_concession_negative": "Luach diúltach (lamháltas)",
+    "flag_value_disagreement": "Dámhachtain ag easaontú leis an meastachán",
+    "flag_implausible_magnitude": "Méid dochreidte",
+    "flag_unverified_single_signal": "Luach aonair neamhfhíoraithe",
+    "flagged_excluded": "Tá {count} chonradh ({pct}) marcáilte agus fágtha as na figiúirí thuas. | Tá {count} conradh ({pct}) marcáilte agus fágtha as na figiúirí thuas."
   },
   "profile": {
     "account_settings": "Socruithe cuntais",
@@ -2072,7 +2326,8 @@
     "byo_title": "Úsáid do mhúnla féin ina ionad",
     "byo_intro": "Roghnach. Le heochair ó Anthropic, Mistral nó OpenAI, úsáideann an cúntóir múnla an tsoláthraí sin ina ionad, a ghearrfaidh siadsan ort.",
     "model_rate": "~{n} focal/s",
-    "model_short_context": "cuimhne ghearr ({n} comhartha)"
+    "model_short_context": "cuimhne ghearr ({n} comhartha)",
+    "enter_api_key": "Cuir isteach eochair API."
   },
   "public_spending": {
     "intro": "Cuardaigh comhlachtaí AE, údaráis chonarthacha, brústocairí agus tionscadail arna maoiniú ag an AE. Nó féach cad atá mór i do thír.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Suíomh sa charasal",
-    "recently_published_data_stories": "Scéalta sonraí foilsithe le déanaí"
+    "recently_published_data_stories": "Scéalta sonraí foilsithe le déanaí",
+    "carousel": "timpeallán",
+    "show_story_n_of_total": "Taispeáin scéal {n} as {total}",
+    "story_n_of_total": "Scéal {n} as {total}"
   },
   "region_input": {
     "placeholder": "Cuardaigh réigiún nó tír",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Gach réigiún",
     "clear": "Glan an réigiún",
     "no_match": "Níl aon réigiún ag teacht le “{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "An t-ainm ar meaitseáladh an réigiún seo leis"
   },
   "report": {
     "edit": "Cuir in eagar",
-    "reading_time": "{n} nóim. léitheoireachta"
+    "reading_time": "{n} nóim. léitheoireachta",
+    "language_switch_rate_limited": "An iomarca iarratas díreach anois — bain triail as an teanga sin arís i gceann tamaillín."
   },
   "report_editor": {
     "brief_abstract": "Achoimre ghairid...",
@@ -2152,7 +2411,15 @@
     "region_label": "Réigiún",
     "region_none": "gan aon cheann",
     "region_eu": "An tAontas Eorpach",
-    "more_actions": "Tuilleadh gníomhartha"
+    "more_actions": "Tuilleadh gníomhartha",
+    "story_changed_elsewhere": "Athraíodh an scéal seo áit éigin eile.",
+    "text_not_saved_nothing_overwritten": "Níor sábháladh do théacs, agus níor forscríobhadh aon rud.",
+    "translation_marked_up_to_date": "Aistriúchán marcáilte mar cothrom le dáta",
+    "image_upload_failed": "Theip ar uaslódáil na híomhá: {error}",
+    "applied_locally_save_failed": "Cuireadh i bhfeidhm go háitiúil é ach theip ar an sábháil: {error}",
+    "translation_saved": "Aistriúchán sábháilte",
+    "story_saved": "Scéal sábháilte",
+    "save_failed": "Theip ar an sábháil: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Socraigh pasfhocal nua",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Athraíodh do phasfhocal agus síníodh amach as gach seisiún. Á d'atreorú chuig síniú isteach…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Tabhair tuairim",
+    "asked_of_me": "iarrtha orm",
+    "back_to_editor": "Ar ais chuig an eagarthóir",
+    "behind": "Tá an téacs foilsithe chun cinn faoi {n} leagan. Nuashonraigh an t-athbhreithniú seo sula bhfoilseoidh tú.",
+    "behind_warning": "D'athraigh an téacs foilsithe fad a bhí sé seo oscailte. Níor forscríobhadh aon rud.",
+    "comment": "Postáil",
+    "comment_placeholder": "Cad faoin gcuid seo?",
+    "invite": "Tabhair cuireadh",
+    "invite_placeholder": "Aitheantas úsáideora",
+    "invite_reviewer": "Tabhair cuireadh d'athbhreithneoir",
+    "kind_article": "Athbhreithniú ar alt",
+    "kind_change": "Athbhreithniú ar athruithe",
+    "loading": "Á luchtú…",
+    "mark_done": "Marcáil mar déanta",
+    "my_reviews": "Mo chuid athbhreithnithe",
+    "n_open_comments": "Tuairimí oscailte: {n}",
+    "n_reviewers": "Athbhreithneoirí: {n}",
+    "none_yet": "Níl aon athbhreithniú ann fós.",
+    "not_found": "Níl an t-athbhreithniú seo ar fáil.",
+    "nothing_to_review": "Níl aon rud le hathbhreithniú — tá do dhréacht mar an gcéanna leis an leagan foilsithe.",
+    "publish": "Foilsigh",
+    "published": "Foilsithe",
+    "request_review": "Iarr athbhreithniú",
+    "resolve": "Réitigh",
+    "review": "Athbhreithnigh",
+    "reviewer_invited": "Tugadh cuireadh don athbhreithneoir",
+    "start_self_review": "Tosaigh féin-athbhreithniú",
+    "started_by_me": "tosaithe agam",
+    "state_closed": "tarraingthe siar",
+    "state_completed": "déanta",
+    "state_merged": "foilsithe",
+    "state_open": "oscailte",
+    "withdraw": "Tarraing siar"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Aonáin smachtbhannacha — daoine, eagraíochtaí, clúdach réimis agus meaitseáil chomhlachtaí",
-    "top_sanction_regimes": "Príomh-réimis smachtbhannaí"
+    "top_sanction_regimes": "Príomh-réimis smachtbhannaí",
+    "doc_title": "Cáilíocht sonraí smachtbhannaí — Dargle",
+    "total_sanctioned_entities": "Iomlán na n-aonán faoi smachtbhannaí",
+    "persons": "Daoine",
+    "organisations": "Eagraíochtaí",
+    "matched_to_companies": "Meaitseáilte le comhlachtaí",
+    "company_match_rate": "Ráta meaitseála comhlachtaí"
   },
   "schema_panel": {
     "schema": "Scéimre",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Méadraigh phíblíne nach bhfuil ar fáil.",
-    "no_events_recorded_in_the_window": "Níor taifeadadh aon imeacht san fhuinneog."
+    "no_events_recorded_in_the_window": "Níor taifeadadh aon imeacht san fhuinneog.",
+    "pipeline_health": "Sláinte na píblíne",
+    "events": "Imeachtaí"
   },
   "sparql": {
-    "discoverable_json": "filleann an doiciméadú céanna mar JSON.",
     "endpoint": "Críochphointe",
     "endpoint_url": "URL críochphointe",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Déan iarratais ar na tacair sonraí oscailte a scáthánaíonn Dargle — dlí an AE ó EUR-Lex (CELLAR), teasáras EuroVoc agus Wikidata — ón mbrabhsálaí, nó ceangail an críochphointe le OpenRefine, le leabhar nótaí nó le d'uirlisí féin. Déantar iarratais ar ghraf Dargle féin de chuideachtaí, conarthaí agus údaráis in Data Studio.",
     "limits": "Teorainneacha",
     "method": "Modh",
-    "post": "POST",
     "query_cap_note": "Uasteorainn 4 KB ar an gceist; léamh-amháin (SELECT / ASK / CONSTRUCT / DESCRIBE). Diúltaítear focail UPDATE.",
     "query_failed": "Theip ar an gceist:",
     "response": "Freagra",
@@ -2294,11 +2566,8 @@
     "no_rows": "Rith an t-iarratas agus níor aimsigh sé aon rud.",
     "query_returned_no_projected_columns": "Níor aisíoc an t-iarratas aon cholún teilgthe.",
     "example_queries": "Iarratais shamplacha",
-    "click": "Cliceáil",
     "use_this_query": "Úsáid an t-iarratas seo",
-    "drop_query_into_editor_hint": "chun ceann a chur san eagarthóir thuas.",
     "vocabularies_note": "Coinníonn gach scáthán stór focal a fhoinse: ointeolaíocht CELLAR (cdm:) do dhlí an AE, SKOS do EuroVoc agus airíonna Wikidata féin.",
-    "row": "ró",
     "triple_store_inventory": "Fardal an stóir trírí — gach graf ainmnithe",
     "sanity_check_store_data": "Seiceáil slánchéille: taispeánann sé na sonraí atá sa stór faoi láthair.",
     "eu_act_by_celex": "Gníomh de chuid an AE de réir a uimhreach CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "An méid a deir Wikidata faoin gCoimisiún Eorpach",
     "wikidata_facts_hint": "Ráitis dhíreacha ó scáthán Wikidata. Cuir aon aitheantóir Wikidata in áit Q8880.",
     "first_look": "An chéad amharc ar an stór",
-    "first_look_hint": "Deich dtriarán díreach ón ngraf — an seiceáil is tapúla go bhfuil gach rud ag obair."
+    "first_look_hint": "Deich dtriarán díreach ón ngraf — an seiceáil is tapúla go bhfuil gach rud ag obair.",
+    "method_details": "{post} le corp {type} {body}. Tugann {get} an doiciméadú céanna seo ar ais mar JSON.",
+    "rows_in_ms": "gan ró in {ms} ms | {count} ró in {ms} ms | {count} ró in {ms} ms",
+    "use_this_query_hint": "Cliceáil {button} chun ceann acu a chur isteach san eagarthóir thuas."
   },
   "story_editor_toolbar": {
     "blockquote": "Bloc-luachan",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Líne tríd",
     "table": "Tábla",
     "underline_u": "Líne fúthu (⌘U)",
-    "widget_from_pocket": "Giuirléid ó Pocket"
+    "widget_from_pocket": "Giuirléid ó Pocket",
+    "enter_url": "Cuir isteach URL",
+    "bold": "Trom",
+    "italic": "Iodálach",
+    "underline": "Líne faoi",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Stiúideo Sonraí",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Foinsí",
     "this_project_has_no_queries_yet": "Níl aon iarratas ag an tionscadal seo fós.",
     "step_2_combine": "2 · Comhcheangail",
-    "duckdb_sql_over": "— DuckDB SQL thar",
     "your_sources": "do chuid foinsí",
-    "runs_in_your_browser": "(ritheann i do bhrabhsálaí)",
     "combining": "Ag comhcheangal…",
     "run_combine": "Rith & comhcheangail",
-    "rows": "rónna",
     "step_3_plot": "3 · Breacadh",
     "chart": "Cairt",
     "nuts_column": "Colún NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Líne",
     "correlation": "Comhghaolú",
     "stat": "Staitistic",
-    "map": "Léarscáil"
+    "map": "Léarscáil",
+    "untitled_plot": "Breacadh gan teideal",
+    "edit_the_join_keys": "cuir na heochracha nasctha in eagar",
+    "pick_at_least_one_query": "Roghnaigh iarratas amháin ar a laghad le comhcheangal",
+    "plot_fallback_name": "breacadh",
+    "duckdb_sql_over_sources": "— DuckDB SQL thar {sources} (ritheann sé i do bhrabhsálaí)",
+    "rows_count": "gan ró | 1 ró | {count} ró"
   },
   "studio_project": {
     "studio": "Stiúideo Sonraí",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Scríobh d'iarratas — Ctrl/Cmd+Enter chun rith",
     "running": "Ag rith…",
     "run_query": "Rith an t-iarratas",
-    "rows": "rónna",
-    "cols": "colúin",
     "query_ran_no_rows": "Rith an t-iarratas go rathúil — níor aisíocadh aon ró.",
     "showing_first_100_of": "Ag taispeáint an chéad 100 as",
     "rows_2": "rónna.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Glac leis",
     "proposal_reject": "Diúltaigh",
     "proposal_applying": "Á chur i bhfeidhm…",
-    "proposal_error": "Níorbh fhéidir an t-athrú a shábháil: {error}"
+    "proposal_error": "Níorbh fhéidir an t-athrú a shábháil: {error}",
+    "rows_count": "gan ró | 1 ró | {count} ró",
+    "columns_count": "gan cholún | 1 cholún | {count} colún"
   },
   "studio_share_modal": {
     "share": "Comhroinn",
@@ -2477,7 +2760,21 @@
     "div_yld": "Toradh Díbhinne",
     "week_52_high": "Ard 52sn",
     "week_52_low": "Íseal 52sn",
-    "all": "Uile"
+    "all": "Uile",
+    "period_months": "{n} mhí",
+    "period_years": "{n} bl.",
+    "could_not_load_price_data": "Níorbh fhéidir sonraí praghais a luchtú do {name}.",
+    "no_price_data_in_period": "Níl sonraí praghais ar fáil do {name} sa tréimhse roghnaithe.",
+    "open": "Oscailt",
+    "open_short": "Osc.",
+    "high": "Ard",
+    "high_short": "Ard",
+    "low": "Íseal",
+    "low_short": "Ís.",
+    "close": "Dúnadh",
+    "close_short": "Dún.",
+    "could_not_load_price_data_unnamed": "Níorbh fhéidir sonraí praghais a luchtú don aonán seo.",
+    "no_price_data_in_period_unnamed": "Níl sonraí praghais ar fáil don aonán seo sa tréimhse roghnaithe."
   },
   "table_controls_overlay": {
     "add_row": "+ Ró",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Cuir clib leis…",
     "remove_tag_aria": "Bain an chlib {tag}",
-    "tags": "Clibeanna"
+    "tags": "Clibeanna",
+    "max_tags_reached": "Tá an t-uasmhéid de {count} chlib bainte amach. Bain í chun ceann eile a chur leis. | Tá an t-uasmhéid de {count} chlib bainte amach. Bain í chun ceann eile a chur leis. | Tá an t-uasmhéid de {count} clib bainte amach. Bain ceann acu chun ceann eile a chur leis."
   },
   "theme": {
     "dark": "Dorcha",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Níl aon deais tiomnaithe ann fós.",
     "deeper_insights": "Léargais níos doimhne",
     "coming_soon": "ag teacht go luath",
-    "no_configuration_yet": "Níl aon chumraíocht ag an téama seo fós."
+    "no_configuration_yet": "Níl aon chumraíocht ag an téama seo fós.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Téama — Dargle",
+    "open_dashboard": "Oscail deais {source} →"
   },
   "ticker_card": {
     "active": "Gníomhach",
@@ -2521,13 +2822,10 @@
     "close_financials": "Dún airgeadas",
     "history": "Stair",
     "taking_longer_than_expected": "Á thógáil níos faide ná mar a bhíothas ag súil…",
-    "data_as_of": "sonraí amhail",
     "link_copied": "Nasc cóipeáilte",
     "copy_link": "Cóipeáil an nasc",
     "copied": "Cóipeáilte!",
     "copy_link_to_this_view": "Cóipeáil nasc chuig an amharc seo",
-    "could_not_load_data_for": "Níorbh fhéidir sonraí a luchtú le haghaidh",
-    "this_entity": "an eintiteas seo",
     "annual_data": "Sonraí Bliantúla",
     "metric": "Méadrach",
     "averages": "Meáin",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Toradh FCF Meán",
     "avg_div_yield": "Toradh Díbhinne Meán",
     "free_cashflow": "Saorshreabhadh Airgid",
-    "net_margin": "Glanchorrlach"
+    "net_margin": "Glanchorrlach",
+    "years_short": "{n} bl.",
+    "entity_profile": "Próifíl an aonáin",
+    "view_financial_overview": "Forléargas airgeadais",
+    "view_enterprise_valuation": "Luacháil fiontair",
+    "view_price_summary": "Achoimre praghais",
+    "view_income_growth": "Ioncam agus fás",
+    "view_cash_flow": "Sreabhadh airgid",
+    "view_balance_sheet": "Clár comhardaithe",
+    "view_fundamentals": "Bunrudaí",
+    "not_available": "Níl ar fáil",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "sonraí ó {year}",
+    "could_not_load_data_for_name": "Níorbh fhéidir sonraí a luchtú do {name}.",
+    "could_not_load_data_for_this_entity": "Níorbh fhéidir sonraí a luchtú don aonán seo."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Níor aimsíodh ticéirí do &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Caidrimh thrádála údarás-comhlachtaí ábharaithe ó chonarthaí",
     "trade_edges": "Imill thrádála",
     "counts_derive_live": "Faightear na comhaireamh go beo ón",
-    "chain_no_materialised_cache": "slabhra in aghaidh an chonartha. Gan taisce ábharaithe; léiríonn na huimhreacha an graf reatha i gcónaí."
+    "chain_no_materialised_cache": "slabhra in aghaidh an chonartha. Gan taisce ábharaithe; léiríonn na huimhreacha an graf reatha i gcónaí.",
+    "doc_title": "Cáilíocht sonraí imill trádála — Dargle",
+    "trade_pairs": "Péirí trádála",
+    "total_eur_value": "Luach iomlán EUR",
+    "total_contracts": "Conarthaí iomlána",
+    "live_counts_note": "Díorthaítear na comhairimh beo ón slabhra {chain} in aghaidh gach conartha. Níl taisce ábharaithe ann; léiríonn na huimhreacha an graf reatha i gcónaí."
   },
   "translations": {
     "label": "Aistriúcháin",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Níorbh fhéidir staitisticí an stóir triarach a luchtú:",
     "this_environment_has_no_rdf_store": "Níl aon stór RDF sreangaithe suas ag an timpeallacht seo — níl na graif RDF Chéim 2 do smachtbhannaí, comhdúcháin, agus eile ann ach amháin sa áit ina bhfuil",
     "is_set_on_the_gmr_api_deployment": "socraithe ar imscaradh fontem-api. Seiceáil an deais staging nó prod le haghaidh figiúirí beo.",
-    "assertions_in_this_graph": "dearbhuithe sa ghraf seo."
+    "assertions_in_this_graph": "dearbhuithe sa ghraf seo.",
+    "doc_title": "Stór Trírí — Dargle",
+    "subtitle": "Fardal RDF i stór Virtuoso — iomláin, comhairimh in aghaidh an ghraif ainmnithe, agus struchtúr aicme/tuarthaigh gach graif. Faightear é trí SPARQL in aghaidh {graphs}.",
+    "load_error": "Níorbh fhéidir staitisticí an stóir trírí a luchtú: {error}",
+    "no_rdf_store": "Níl aon stór RDF ceangailte sa timpeallacht seo — níl graif RDF na smachtbhannaí, na gcomhduithe ná graif eile Chéim 2 ann ach nuair atá {setting} socraithe ar imscaradh fontem-api. Féach ar dheais an stáitse nó an táirgeachta le haghaidh uimhreacha beo.",
+    "total_triples": "Trírí iomlána",
+    "named_graphs": "Graif ainmnithe",
+    "snapshot_taken": "Seat tógtha",
+    "no_type_assertions": "Níl aon dearbhú {predicate} sa ghraf seo."
   },
   "user_profile": {
     "articles": "Ailt",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Cé as duit",
     "home_region_hint": "Fág folamh chun an suíomh a braitheadh a úsáid:",
-    "home_detected": "(braite ó do shuíomh)"
+    "home_detected": "(braite ó do shuíomh)",
+    "ent_request": "iarratas",
+    "ent_data_project": "tionscadal",
+    "ent_other": "rud eile",
+    "activity_translated": "Aistríodh {entity}",
+    "activity_post": "Seoladh iarratas {entity}",
+    "activity_put": "Seoladh iarratas {entity}",
+    "activity_patch": "Seoladh iarratas {entity}",
+    "activity_delete": "Seoladh iarratas {entity}",
+    "activity_query_added": "Cuireadh iarratas {entity} leis",
+    "activity_query_updated": "Nuashonraíodh iarratas {entity}",
+    "activity_query_deleted": "Scriosadh iarratas {entity}",
+    "activity_plot_added": "Cuireadh breacadh {entity} leis",
+    "activity_plot_updated": "Nuashonraíodh breacadh {entity}",
+    "activity_plot_deleted": "Scriosadh breacadh {entity}",
+    "activity_other": "Athraíodh {entity}"
   },
   "valuation": {
     "averages": "Meánaibh"
@@ -2738,7 +3080,8 @@
     "col_decision": "Cinneadh",
     "corrected_placeholder": "Luach € ceartaithe",
     "action_correct": "Ceartaigh",
-    "action_bogus": "Bréagach"
+    "action_bogus": "Bréagach",
+    "decided_counts": "({corrected} ceartaithe · {bogus} deimhnithe bréagach)"
   },
   "verify_email": {
     "confirming_your_email": "Do ríomhphost á dhearbhú…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Lean ar aghaidh chuig Dargle",
     "the_link_may_have_expired": "Seans go bhfuil an nasc imithe as feidhm nó gur baineadh úsáid as cheana. Sínigh isteach agus iarr ríomhphost fíoraithe nua ón mbratach ag an mbarr.",
     "go_to_dargle": "Téigh chuig Dargle",
-    "couldnt_confirm_your_email": "Níorbh fhéidir do ríomhphost a dhearbhú"
+    "couldnt_confirm_your_email": "Níorbh fhéidir do ríomhphost a dhearbhú",
+    "link_missing_token": "Tá comhartha fíoraithe an naisc seo ar iarraidh."
   },
   "wealth": {
     "load_error": "Níorbh fhéidir na figiúirí saibhris a lódáil.",
@@ -3071,5 +3415,138 @@
     "submit": "Cuir ceist",
     "sign_in_first": "Sínigh isteach ar dtús",
     "visitor_notice": "Níl tú sínithe isteach. Fanann do cheist príobháideach don bhrabhsálaí seo agus do riarthóirí Dargle, agus tá roinnt ceisteanna saor in aisce agat. Sínigh isteach chun ceisteanna a chur gan teorainn agus do fhreagraí a choinneáil i do chuntas."
+  },
+  "source_health": {
+    "no_runs": "gan rití",
+    "just_now": "díreach anois",
+    "dlq_pct": "DLQ: {pct}",
+    "run_running": "ar siúl",
+    "run_failed": "theip air",
+    "freshness_hint": "úire: {age}",
+    "events_total": "gan imeacht ar bith san iomlán | {count} imeacht san iomlán | {count} imeacht san iomlán",
+    "last_30_days_unit": "30 lá",
+    "deadlettered_events": "gan imeacht neamhsheachadta | {count} imeacht neamhsheachadta | {count} imeacht neamhsheachadta"
+  },
+  "errors": {
+    "status": {
+      "400": "Níor glacadh leis an iarratas sin.",
+      "401": "Sínigh isteach arís.",
+      "403": "Níl cead agat é sin a dhéanamh.",
+      "404": "Níor aimsíodh é.",
+      "409": "Athraíodh é seo idir an dá linn. Athluchtaigh agus bain triail eile as.",
+      "413": "Tá sé sin rómhór le seoladh.",
+      "422": "Níl cuid den mhéid a seoladh bailí.",
+      "429": "An iomarca iarratas. Fan nóiméad agus bain triail eile as.",
+      "server": "Chuaigh rud éigin mícheart ar ár dtaobh. Bain triail eile as ar ball.",
+      "other": "Theip ar an iarratas (earráid {status})."
+    },
+    "session_expired": "Tá an seisiún imithe in éag. Sínigh isteach arís.",
+    "upload_failed": "Theip ar an uaslódáil. Bain triail eile as.",
+    "verify_link_invalid": "Tá an nasc fíoraithe neamhbhailí nó imithe in éag.",
+    "resend_failed": "Níorbh fhéidir an ríomhphost fíoraithe a athsheoladh.",
+    "reset_link_invalid": "Tá an nasc athshocraithe neamhbhailí nó imithe in éag.",
+    "try_again": "Chuaigh rud éigin mícheart. Bain triail eile as.",
+    "code": {
+      "account_banned": "Cuireadh cosc ar an gcuntas seo.",
+      "account_locked": "An iomarca iarrachtaí sínithe isteach a theip. Bain triail eile as i gceann {minutes} nóiméad.",
+      "invalid_credentials": "Ríomhphost nó pasfhocal neamhbhailí.",
+      "email_registered": "Tá cuntas ann cheana leis an ríomhphost seo.",
+      "password_too_short": "Caithfidh {min} carachtar ar a laghad a bheith sa phasfhocal.",
+      "password_too_long": "Tá an pasfhocal rófhada: {max} beart ar a mhéad (níos lú carachtar má tá síntí fada nó emoji ann).",
+      "google_sign_in_failed": "Níor éirigh le síniú isteach le Google. Bain triail eile as.",
+      "google_email_unverified": "Níor fhíoraigh Google an seoladh ríomhphoist seo.",
+      "verify_link_invalid": "Tá an nasc fíoraithe seo neamhbhailí, imithe in éag nó úsáidte cheana.",
+      "reset_link_invalid": "Tá an nasc athshocraithe seo neamhbhailí, imithe in éag nó úsáidte cheana.",
+      "sign_in_required": "Sínigh isteach chun é seo a dhéanamh.",
+      "email_not_verified": "Deimhnigh do sheoladh ríomhphoist ar dtús.",
+      "account_restricted": "Ní féidir le do chuntas é seo a dhéanamh faoi láthair.",
+      "trust_level_new_user": "Ní féidir le do chuntas é seo a dhéanamh fós.",
+      "trust_level_commenter": "Ní féidir le do chuntas é seo a dhéanamh fós. Beidh sé in ann nuair a bheidh tú páirteach beagán níos faide.",
+      "trust_level_contributor": "Teastaíonn cuntas rannpháirtí chuige seo.",
+      "trust_level_moderator": "Ní féidir ach le modhnóirí é seo a dhéanamh.",
+      "trust_level_admin": "Ní féidir ach le riarthóirí é seo a dhéanamh.",
+      "not_allowed": "Níl rochtain agat air seo.",
+      "store_unavailable": "Níorbh fhéidir teacht ar an tseirbhís sonraí. Bain triail eile as i gceann nóiméid.",
+      "ask_rate_limited": "An iomarca ceisteanna ón seoladh seo. Bain triail eile as ar ball.",
+      "answer_owner_only": "Ní féidir ach leis an duine a chuir an cheist é seo a dhéanamh.",
+      "answer_being_written": "Tá an freagra seo fós á scríobh. Bain triail eile as nuair a bheidh sé críochnaithe.",
+      "answer_no_text": "Níl aon téacs sa fhreagra seo fós.",
+      "changed_since_opened": "Athraíodh é seo ó d'oscail tú é. Athluchtaigh chun an leagan is déanaí a fheiceáil.",
+      "review_behind": "Athraíodh an téacs foilsithe ó moladh é seo.",
+      "review_no_draft": "Níl aon dréacht agat le moladh.",
+      "review_draft_unchanged": "Tá do dhréacht mar an gcéanna leis an téacs foilsithe.",
+      "review_nothing_yet": "Níl aon rud le hathbhreithniú san alt seo fós.",
+      "review_nothing_to_publish": "Níl aon rud le foilsiú san athbhreithniú seo.",
+      "review_closed": "Tá an t-athbhreithniú seo dúnta cheana.",
+      "comment_empty": "Teastaíonn téacs ó thuairim.",
+      "name_required": "Tabhair ainm dó.",
+      "owner_change_other": "Ní féidir leat ról úinéara eile a athrú. Is féidir leis an úinéir sin é a athrú, nó is féidir le riarthóir é a dhéanamh.",
+      "owner_grant_owner_only": "Ní féidir ach le húinéir duine eile a dhéanamh ina úinéir.",
+      "owner_last": "Caithfidh úinéir amháin ar a laghad a bheith ann i gcónaí. Déan ball eile ina úinéir ar dtús.",
+      "owner_remove_other": "Ní féidir leat úinéir eile a bhaint. Is féidir leis an úinéir sin imeacht, nó is féidir le riarthóir é a bhaint.",
+      "title_too_short": "Tá an teideal róghearr.",
+      "title_too_long": "Tá an teideal níos faide ná {max} carachtar.",
+      "text_too_short": "Tá an téacs róghearr.",
+      "text_too_long": "Tá an téacs níos faide ná {max} carachtar.",
+      "appeal_too_short": "Tá an t-achomharc róghearr.",
+      "appeal_too_long": "Tá an t-achomharc níos faide ná {max} carachtar.",
+      "post_cooldown": "Is féidir leat postáil arís tar éis sosa ghearr.",
+      "posts_pending": "Fan go mbeidh do phostálacha roimhe seo seiceáilte.",
+      "posts_hourly_limit": "Tá go leor postáilte agat an uair seo. Bain triail eile as ar ball.",
+      "discussion_not_open": "Níl an plé seo oscailte do thuairimí fós.",
+      "own_discussion_voice": "Ní féidir leat do ghuth a thabhairt do do phlé féin.",
+      "author_or_moderator_only": "Ní féidir ach leis an údar nó le modhnóir é seo a dhéanamh.",
+      "own_post_report": "Ní féidir leat do phostáil féin a thuairisciú.",
+      "already_appealed": "Rinneadh achomharc ar an bpostáil seo cheana.",
+      "appeal_not_blocked": "Ní féidir achomharc a dhéanamh ach ar phostáil atá bactha.",
+      "already_flagged": "Thuairiscigh tú é seo cheana.",
+      "photo_post_removed": "Ní féidir grianghraif a chur ach le postáil atá fós ar taispeáint.",
+      "caption_too_long": "Tá an fotheideal níos faide ná {max} carachtar.",
+      "too_many_photos": "Is féidir {max} grianghraf ar a mhéad a bheith i bpostáil.",
+      "photos_daily_limit": "Chuir tú go leor grianghraf leis inniu. Bain triail eile as amárach.",
+      "photo_type": "Caithfidh grianghraf a bheith ina íomhá JPEG, PNG nó WebP.",
+      "file_rejected": "Níorbh fhéidir an comhad seo a úsáid. Uaslódáil íomhá JPEG, PNG, WebP nó SVG de mhéid réasúnta.",
+      "issue_closed": "Tá an tsaincheist seo dúnta do thuairimí nua.",
+      "flower_cap": "Thug tú do {max} bláth go léir don scéal seo cheana.",
+      "too_many_regions": "Is féidir leat {max} réigiún ar a mhéad a fhaire ag an am céanna.",
+      "too_many_watches": "Is féidir leat {max} faire ar a mhéad a choinneáil ag an am céanna. Bain ceann acu ar dtús.",
+      "visitor_message_too_long": "Tá {length} carachtar sa teachtaireacht seo; gan cuntas, is é {limit} an teorainn. Sínigh isteach chun ceisteanna níos faide a chur.",
+      "visitor_rate_limited": "An iomarca ceisteanna chuig an gcúntóir ón seoladh seo. Sínigh isteach chun leanúint ar aghaidh, nó bain triail eile as ar ball.",
+      "assistant_failed": "Tharla earráid don chúntóir. Bain triail eile as.",
+      "assistant_unavailable": "Níl an cúntóir ar fáil faoi láthair. Bain triail eile as ar ball.",
+      "turn_too_long": "Thóg an cúntóir rófhada agus stopadh é. Cuir an cheist arís, b'fhéidir i gcéimeanna níos lú.",
+      "turn_restarted": "Cuireadh isteach ar an gcúntóir nuair a atosaíodh freastalaí. Cuir an cheist arís.",
+      "turn_lost": "Stop an cúntóir ag freagairt, is dócha toisc gur atosaíodh freastalaí. Cuir an cheist arís.",
+      "turn_failed": "Tharla earráid inmheánach don chúntóir agus gearradh an freagra gearr. Bain triail eile as."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Deimhnigh do ríomhphost chun foilsiú, tuairimí a thabhairt agus ábhair a leanúint. Féach i do bhosca isteach le haghaidh an naisc.",
+    "sent_check_inbox": "Seolta — féach i do bhosca isteach.",
+    "sending": "Á sheoladh…",
+    "resend_email": "Athsheol an ríomhphost"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Úsáideann an chairt shábháilte seo an tseanfhormáid inlíne agus ní féidir í a thaispeáint a thuilleadh. Cuir leis arís í ón deais cáilíochta sonraí."
+  },
+  "user_avatar": {
+    "signed_in": "Sínithe isteach"
+  },
+  "maplibre": {
+    "zoom_in": "Zúmáil isteach",
+    "zoom_out": "Zúmáil amach",
+    "reset_bearing": "Tarraing chun an léarscáil a rothlú, cliceáil chun an tuaisceart a athshocrú",
+    "toggle_attribution": "Taispeáin/folaigh an sannadh",
+    "map_feedback": "Aiseolas ar an léarscáil",
+    "map": "Léarscáil",
+    "map_marker": "Marcóir léarscáile",
+    "close_popup": "Dún an phreabfhuinneog",
+    "osm_attribution": "© rannpháirtithe {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Cairt anaithnid"
+  },
+  "viz_embed": {
+    "unknown_type": "Cineál léirshamhlaithe anaithnid."
   }
 }

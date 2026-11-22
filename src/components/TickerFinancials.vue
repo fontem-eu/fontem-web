@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { fetchGmrData, fetchFundamentals, fetchValuation } from '../api/gmr.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
@@ -54,10 +55,13 @@ const entityKind = ref(null)
 const state = ref('loading') // 'loading' | 'done' | 'error' | 'timeout'
 const displayYears = ref(10)
 
+const { t } = useI18n()
+
+// "10Y": the Y abbreviates an English word, so the label is a message.
 const YEAR_OPTIONS = [
-  { value: 5,        label: '5Y',  testid: '5'   },
-  { value: 7,        label: '7Y',  testid: '7'   },
-  { value: 10,       label: '10Y', testid: '10'  },
+  { value: 5,        label: 'ticker_financials.years_short', n: 5,  testid: '5'   },
+  { value: 7,        label: 'ticker_financials.years_short', n: 7,  testid: '7'   },
+  { value: 10,       label: 'ticker_financials.years_short', n: 10, testid: '10'  },
   { value: Infinity, label: 'ticker_financials.all', testid: 'all' },
 ]
 
@@ -74,7 +78,7 @@ const isUuidSymbol = computed(() => UUID_RE.test(props.symbol || ''))
 // summary view's no-load path (state == 'done' immediately so
 // companyName never resolves) — exactly the noise the user reported.
 const headerLabel = computed(() => companyName.value
-  || (isUuidSymbol.value ? 'Entity profile' : props.symbol))
+  || (isUuidSymbol.value ? t('ticker_financials.entity_profile') : props.symbol))
 
 async function _tryFetchJson(url) {
   try {
@@ -248,15 +252,15 @@ watch(
   { immediate: true }
 )
 
-const viewLabel = computed(() => {
-  if (props.view === 'gmr-long')  return 'Financial Overview'
-  if (props.view === 'valuation') return 'Enterprise Valuation'
-  if (props.view === 'summary')   return 'Price Summary'
-  if (props.view === 'income')    return 'Income & Growth'
-  if (props.view === 'cashflow')  return 'Cash Flow'
-  if (props.view === 'balance')   return 'Balance Sheet'
-  return 'Fundamentals'
-})
+const VIEW_LABELS = {
+  'gmr-long': 'ticker_financials.view_financial_overview',
+  valuation: 'ticker_financials.view_enterprise_valuation',
+  summary: 'ticker_financials.view_price_summary',
+  income: 'ticker_financials.view_income_growth',
+  cashflow: 'ticker_financials.view_cash_flow',
+  balance: 'ticker_financials.view_balance_sheet',
+}
+const viewLabel = computed(() => t(VIEW_LABELS[props.view] || 'ticker_financials.view_fundamentals'))
 
 // Most recent fiscal year with actual financial data (not just price).
 // Shown as "Data as of YYYY" in the header for transparency.
@@ -271,23 +275,28 @@ const dataAsOf = computed(() => {
 
 // ── Formatting helpers ───────────────────────────────────────
 
+// Counts, ratios and percentages in the reader's language ("1,2 Mio.",
+// "23,5 %"). Money keeps the shared formatters (utils/format.js).
+const numLocale = () => uiLang.value || undefined
+
 function fmtNum(n) {
   if (n == null) return '—'
-  const abs = Math.abs(n)
-  const sign = n < 0 ? '-' : ''
-  if (abs >= 1e9) return `${sign}${(abs / 1e9).toFixed(1)}B`
-  if (abs >= 1e6) return `${sign}${(abs / 1e6).toFixed(1)}M`
-  if (abs >= 1e3) return `${sign}${(abs / 1e3).toFixed(0)}K`
-  return n.toLocaleString()
+  return new Intl.NumberFormat(numLocale(), {
+    notation: 'compact', maximumFractionDigits: 1,
+  }).format(n)
 }
 
 function fmtPct(n) {
   if (n == null) return '—'
-  return `${Number(n).toFixed(1)}%`
+  return new Intl.NumberFormat(numLocale(), {
+    style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
+  }).format(Number(n) / 100)
 }
 
 function fmtRatio(n, decimals = 2) {
-  return n == null ? '—' : Number(n).toFixed(decimals)
+  return n == null ? '—' : new Intl.NumberFormat(numLocale(), {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+  }).format(Number(n))
 }
 
 // ── GMR Long: snapshot & annual ─────────────────────────────
@@ -295,10 +304,10 @@ const gmrSnapshot = computed(() => {
   const s = data.value?.current_snapshot
   if (!s) return []
   const qr = s.current_liabilities
-    ? (
+    ? fmtRatio(
         ((s.current_assets ?? 0) - (s.inventory ?? 0) - (s.prepaid_expenses ?? 0)) /
-        s.current_liabilities
-      ).toFixed(2)
+        s.current_liabilities,
+      )
     : '—'
   return [
     { label: 'ticker_financials.price', value: fmtPrice(s.price), testid: 'snap-price' },
@@ -311,7 +320,7 @@ const gmrSnapshot = computed(() => {
       label: 'ticker_financials.last_dividend',
       value:
         s.last_dividend_amount != null && s.last_dividend_amount > 0
-          ? `${s.last_dividend_amount} (${s.last_dividend_date || 'N/A'})`
+          ? `${s.last_dividend_amount} (${s.last_dividend_date || t('ticker_financials.not_available')})`
           : '—',
       testid: 'snap-div',
     },
@@ -365,7 +374,7 @@ const fundMktSnapshot = computed(() => {
       label: 'ticker_financials.last_dividend',
       value:
         s.last_dividend_amount != null && s.last_dividend_amount > 0
-          ? `${s.last_dividend_amount} (${s.last_dividend_date || 'N/A'})`
+          ? `${s.last_dividend_amount} (${s.last_dividend_date || t('ticker_financials.not_available')})`
           : '—',
       testid: 'fund-snap-div',
     },
@@ -408,12 +417,12 @@ const fundRows = [
   { key: 'avg_price',    label: 'ticker_financials.avg_price',    fmt: fmtPrice },
   { key: 'revenue',      label: 'ticker_financials.revenue',       fmt: fmtUsd },
   { key: 'net_income',   label: 'ticker_financials.net_income',    fmt: fmtUsd },
-  { key: 'eps',          label: 'EPS',           fmt: (n) => (n == null ? '—' : `$${Number(n).toFixed(2)}`) },
+  { key: 'eps',          label: 'ticker_financials.eps', fmt: (n) => (n == null ? '—' : `$${Number(n).toFixed(2)}`) },
   { key: 'free_cashflow',label: 'ticker_financials.free_cashflow', fmt: fmtUsd },
   { key: 'total_assets', label: 'ticker_financials.total_assets',  fmt: fmtUsd },
   { key: 'equity',       label: 'ticker_financials.equity',        fmt: fmtUsd },
-  { key: 'pe',           label: 'P/E',           fmt: (n) => fmtRatio(n, 1) },
-  { key: 'roe',          label: 'ROE',           fmt: fmtPct },
+  { key: 'pe',           label: 'ticker_financials.pe',  fmt: (n) => fmtRatio(n, 1) },
+  { key: 'roe',          label: 'ticker_financials.roe', fmt: fmtPct },
   { key: 'npm',          label: 'ticker_financials.net_margin',    fmt: fmtPct },
 ]
 
@@ -451,7 +460,7 @@ function isFundNegative(year, key) {
           class="gmr-fin__subtitle"
           data-testid="data-as-of"
           style="opacity:0.65"
-        >· {{ $t('ticker_financials.data_as_of') }} {{ dataAsOf }}</span>
+        >· {{ $t('ticker_financials.data_as_of_year', { year: dataAsOf }) }}</span>
       </div>
       <div class="flex items-center gap-1">
         <!-- Copy link -->
@@ -523,7 +532,7 @@ function isFundNegative(year, key) {
         :class="{ active: displayYears === opt.value }"
         :data-testid="`year-btn-${opt.testid}`"
         @click="displayYears = opt.value"
-      >{{ $t(opt.label) }}</button>
+      >{{ $t(opt.label, { n: opt.n }) }}</button>
     </div>
 
     <!-- ── Skeleton loader ─────────────────────────────── -->
@@ -562,7 +571,9 @@ function isFundNegative(year, key) {
     <!-- ── Error ───────────────────────────────────────── -->
     <div v-else-if="state === 'error'" class="gmr-fin__body gmr-fin__state" data-testid="fin-error">
       <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem">
-        <span style="color: var(--negative)">{{ $t('ticker_financials.could_not_load_data_for') }} {{ companyName || (isUuidSymbol ? $t('ticker_financials.this_entity') : symbol) }}.</span>
+        <span style="color: var(--negative)">{{ companyName || !isUuidSymbol
+          ? $t('ticker_financials.could_not_load_data_for_name', { name: companyName || symbol })
+          : $t('ticker_financials.could_not_load_data_for_this_entity') }}</span>
         <button
           class="year-btn"
           style="padding:0.4rem 1rem"

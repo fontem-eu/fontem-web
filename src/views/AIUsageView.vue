@@ -3,6 +3,7 @@ import { ref, onMounted, computed } from 'vue'
 import { getAssistUsage, getAssistUsageHistory } from '../api/community.js'
 import PocketableChart from '../components/charts/PocketableChart.vue'
 import { useI18n } from 'vue-i18n'
+import { currentLang } from '../composables/useLang.js'
 
 const { t } = useI18n()
 
@@ -53,7 +54,7 @@ async function load() {
     snapshot.value = snap
     history.value = hist
   } catch (err) {
-    error.value = err.message || 'Failed to load usage data'
+    error.value = err.message || t('a_i_usage.load_failed')
   } finally {
     loading.value = false
   }
@@ -64,9 +65,9 @@ async function changeWindow(days) {
   await load()
 }
 
+// Numbers in the UI language: "4.268" on a German page, not "4,268".
 function fmt(n) {
-  if (n == null) return '0'
-  return n.toLocaleString()
+  return new Intl.NumberFormat(currentLang() || undefined).format(n ?? 0)
 }
 
 onMounted(load)
@@ -86,17 +87,17 @@ onMounted(load)
         <div class="usage-card">
           <div class="usage-card-label">{{ $t('a_i_usage.last_hour') }}</div>
           <div class="usage-card-value">{{ fmt(snapshot.tokens_1h) }}</div>
-          <div class="usage-card-unit">tokens</div>
+          <div class="usage-card-unit">{{ $t('a_i_usage.tokens_unit') }}</div>
         </div>
         <div class="usage-card">
           <div class="usage-card-label">{{ $t('a_i_usage.last_24_h') }}</div>
           <div class="usage-card-value">{{ fmt(snapshot.tokens_24h) }}</div>
-          <div class="usage-card-unit">tokens</div>
+          <div class="usage-card-unit">{{ $t('a_i_usage.tokens_unit') }}</div>
         </div>
         <div class="usage-card">
           <div class="usage-card-label">{{ $t('a_i_usage.last_7_days') }}</div>
           <div class="usage-card-value">{{ fmt(snapshot.tokens_7d) }}</div>
-          <div class="usage-card-unit">tokens</div>
+          <div class="usage-card-unit">{{ $t('a_i_usage.tokens_unit') }}</div>
         </div>
       </div>
 
@@ -109,15 +110,15 @@ onMounted(load)
             :class="['usage-window-btn', { active: daysWindow === w }]"
             @click="changeWindow(w)"
           >
-            {{ w }}d
+            {{ $t('a_i_usage.window_days', { days: w }) }}
           </button>
         </div>
         <div class="usage-totals">
           <span class="usage-total-chip" :style="{ borderColor: INPUT_COLOR }">
-            In: {{ fmt(totalIn) }}
+            {{ $t('a_i_usage.total_in', { count: fmt(totalIn) }) }}
           </span>
           <span class="usage-total-chip" :style="{ borderColor: OUTPUT_COLOR }">
-            Out: {{ fmt(totalOut) }}
+            {{ $t('a_i_usage.total_out', { count: fmt(totalOut) }) }}
           </span>
         </div>
       </div>
@@ -127,8 +128,8 @@ onMounted(load)
         <PocketableChart
 :savable="false"
           chart="ts_line"
-          :chart-props="{ series: series, height: 360, valueLabel: 'Tokens', formatValue: fmt }"
-          name="AI Usage Metrics"
+          :chart-props="{ series: series, height: 360, valueLabel: $t('a_i_usage.tokens_axis'), formatValue: fmt }"
+          :name="$t('a_i_usage.ai_usage_metrics')"
         />
       </div>
     </template>

@@ -112,7 +112,8 @@ describe('AssistPanel without a session', () => {
     const { wrapper } = await send()
     const notice = wrapper.find('[data-testid="assist-signedout"]')
     expect(notice.exists()).toBe(true)
-    expect(notice.text()).toContain('Signed-out assistant')
+    // Said in the reader's language, not in the server's English.
+    expect(notice.text()).toContain("You're not signed in")
   })
 
   it("at the visitors' daily cap, says when it lifts and that signing in is the way on", async () => {

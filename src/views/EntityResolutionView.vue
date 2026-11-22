@@ -2,6 +2,7 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { getAccessToken } from '../api/session.js'
+import { apiError } from '../api/apiError.js'
 
 /**
  * These calls used to go straight to the consolidator, which nginx
@@ -78,7 +79,7 @@ async function loadCandidates() {
         { headers: authHeaders() },
       )
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    if (!res.ok) throw await apiError(res)
     candidates.value = (await res.json()).map(_normalise)
     state.value = candidates.value.length > 0 ? 'done' : 'empty'
     selected.value = candidates.value[0] || null
@@ -169,10 +170,7 @@ async function _postDecision(decision, fromId, toId) {
     headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify(payload),
   })
-  if (!res.ok) {
-    const err = await res.text()
-    throw new Error(`HTTP ${res.status}: ${err.slice(0, 120)}`)
-  }
+  if (!res.ok) throw await apiError(res)
   return res.json()
 }
 

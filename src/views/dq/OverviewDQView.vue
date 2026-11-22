@@ -1,9 +1,12 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum as fmt, fmtPct, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Data Quality Overview — Dargle' })
+const { t } = useI18n()
+useDocTitle('overview_d_q.doc_title')
 
 const overlap = ref(null)
 const countryCodes = ref(null)
@@ -50,22 +53,23 @@ function makeCompleteBars(group, fields) {
   if (!completeness.value || !completeness.value[group]) return []
   const g = completeness.value[group]
   return fields.map(([key, label]) => ({
-    label,
+    label: t(label),
     value: g[key] ?? 0,
     color: (g[key] ?? 0) >= 90 ? '#16a34a' : (g[key] ?? 0) >= 50 ? '#ca8a04' : '#dc2626',
   }))
 }
 const sanctionBars = computed(() => makeCompleteBars('sanctions', [
-  ['name_pct', 'Name'], ['regime_pct', 'Sanction Regime'],
+  ['name_pct', 'overview_d_q.field_name'], ['regime_pct', 'overview_d_q.field_sanction_regime'],
 ]))
 const cohesionBars = computed(() => makeCompleteBars('cohesion', [
-  ['start_date_pct', 'Start Date'], ['nuts_code_pct', 'NUTS Code'], ['nuts_linked_pct', 'NUTS Linked'],
+  ['start_date_pct', 'overview_d_q.field_start_date'], ['nuts_code_pct', 'overview_d_q.field_nuts_code'], ['nuts_linked_pct', 'overview_d_q.field_nuts_linked'],
 ]))
 const companyBars = computed(() => makeCompleteBars('companies', [
-  ['lei_pct', 'LEI'], ['country_pct', 'Country'], ['nuts_linked_pct', 'NUTS Linked'],
+  ['lei_pct', 'overview_d_q.field_lei'], ['country_pct', 'overview_d_q.field_country'], ['nuts_linked_pct', 'overview_d_q.field_nuts_linked'],
 ]))
 
-function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
+// Completeness percentages: "87.3%", "100%".
+const fmtWholePct = (n) => fmtPct(n, 1, 0)
 </script>
 <template>
   <div class="dq">
@@ -89,7 +93,8 @@ function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
         <div class="dq-totals">
           <div v-for="[label, count] in Object.entries(graph.nodes)" :key="label" class="dq-total">
             <span class="dq-total-num">{{ fmt(count) }}</span>
-            <span class="dq-total-label">{{ label }}</span>
+            <!-- A graph label (:Listing, :NUTSRegion): an identifier. -->
+            <span class="dq-total-label" translate="no">{{ label }}</span>
           </div>
         </div>
       </section>
@@ -99,10 +104,10 @@ function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
         <h2>{{ $t('overview_d_q.cross_source_overlap') }}</h2>
         <p class="dq-hint">{{ $t('overview_d_q.how_many_entities_appear_in_multiple_data_sources') }}</p>
         <div class="dq-stats">
-          <PocketableChart chart-key="overview_overlap_contracts_cohesion" chart="stat" :chart-props="{ value: fmt(overlap.contracts_and_cohesion), label: 'Contracts + Cohesion' }" name="Contracts + Cohesion" />
-          <PocketableChart chart-key="overview_overlap_contracts_lobby" chart="stat" :chart-props="{ value: fmt(overlap.contracts_and_lobby), label: 'Contracts + Lobby' }" name="Contracts + Lobby" />
-          <PocketableChart chart-key="overview_overlap_listed_contracts" chart="stat" :chart-props="{ value: fmt(overlap.listed_and_contracts), label: 'Listed + Contracts' }" name="Listed + Contracts" />
-          <PocketableChart chart-key="overview_overlap_sanctions_matched" chart="stat" :chart-props="{ value: fmt(overlap.sanctions_matched), label: 'Sanctions Matched' }" name="Sanctions Matched" />
+          <PocketableChart chart-key="overview_overlap_contracts_cohesion" chart="stat" :chart-props="{ value: fmt(overlap.contracts_and_cohesion), label: $t('overview_d_q.overlap_contracts_cohesion') }" :name="$t('overview_d_q.overlap_contracts_cohesion')" />
+          <PocketableChart chart-key="overview_overlap_contracts_lobby" chart="stat" :chart-props="{ value: fmt(overlap.contracts_and_lobby), label: $t('overview_d_q.overlap_contracts_lobby') }" :name="$t('overview_d_q.overlap_contracts_lobby')" />
+          <PocketableChart chart-key="overview_overlap_listed_contracts" chart="stat" :chart-props="{ value: fmt(overlap.listed_and_contracts), label: $t('overview_d_q.overlap_listed_contracts') }" :name="$t('overview_d_q.overlap_listed_contracts')" />
+          <PocketableChart chart-key="overview_overlap_sanctions_matched" chart="stat" :chart-props="{ value: fmt(overlap.sanctions_matched), label: $t('overview_d_q.sanctions_matched') }" :name="$t('overview_d_q.sanctions_matched')" />
         </div>
         <table class="overlap-matrix">
           <thead>
@@ -122,17 +127,17 @@ function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
       <section v-if="countryCodes" class="dq-section">
         <h2>{{ $t('overview_d_q.country_code_consistency') }}</h2>
         <div v-if="countryCodes.alpha2_count > 0" class="dq-warn">
-          {{ fmt(countryCodes.alpha2_count) }} {{ $t('overview_d_q.companies_still_use_alpha_2_country_codes') }}
+          {{ $t('overview_d_q.companies_still_alpha_2', { count: fmt(countryCodes.alpha2_count) }, countryCodes.alpha2_count) }}
         </div>
         <div class="dq-stats">
-          <PocketableChart chart-key="overview_alpha2_count" chart="stat" :chart-props="{ value: fmt(countryCodes.alpha2_count), label: 'Alpha-2 Codes' }" name="Alpha-2 Codes" />
-          <PocketableChart chart-key="overview_alpha3_count" chart="stat" :chart-props="{ value: fmt(countryCodes.alpha3_count), label: 'Alpha-3 Codes' }" name="Alpha-3 Codes" />
-          <PocketableChart chart-key="overview_other_count" chart="stat" :chart-props="{ value: fmt(countryCodes.other_count), label: 'Other Format' }" name="Other Format" />
-          <PocketableChart chart-key="overview_no_country_count" chart="stat" :chart-props="{ value: fmt(countryCodes.no_country_count), label: 'No Country' }" name="No Country" />
+          <PocketableChart chart-key="overview_alpha2_count" chart="stat" :chart-props="{ value: fmt(countryCodes.alpha2_count), label: $t('overview_d_q.alpha2_codes') }" :name="$t('overview_d_q.alpha2_codes')" />
+          <PocketableChart chart-key="overview_alpha3_count" chart="stat" :chart-props="{ value: fmt(countryCodes.alpha3_count), label: $t('overview_d_q.alpha3_codes') }" :name="$t('overview_d_q.alpha3_codes')" />
+          <PocketableChart chart-key="overview_other_count" chart="stat" :chart-props="{ value: fmt(countryCodes.other_count), label: $t('overview_d_q.other_format') }" :name="$t('overview_d_q.other_format')" />
+          <PocketableChart chart-key="overview_no_country_count" chart="stat" :chart-props="{ value: fmt(countryCodes.no_country_count), label: $t('overview_d_q.no_country') }" :name="$t('overview_d_q.no_country')" />
         </div>
         <div class="dq-gauges">
-          <PocketableChart chart-key="overview_alpha3_pct" chart="gauge" :chart-props="{ value: alpha3Pct, label: 'Alpha-3 %' }" name="Alpha-3 %" />
-          <PocketableChart chart-key="overview_alpha2_pct" chart="gauge" :chart-props="{ value: alpha2Pct, label: 'Alpha-2 %' }" name="Alpha-2 %" />
+          <PocketableChart chart-key="overview_alpha3_pct" chart="gauge" :chart-props="{ value: alpha3Pct, label: $t('overview_d_q.alpha3_pct') }" :name="$t('overview_d_q.alpha3_pct')" />
+          <PocketableChart chart-key="overview_alpha2_pct" chart="gauge" :chart-props="{ value: alpha2Pct, label: $t('overview_d_q.alpha2_pct') }" :name="$t('overview_d_q.alpha2_pct')" />
         </div>
         <template v-if="alpha2Bars.length">
           <h3>{{ $t('overview_d_q.top_alpha_2_codes') }}</h3>
@@ -146,40 +151,40 @@ function fmt(n) { return n == null ? '—' : Number(n).toLocaleString() }
         <p class="dq-hint">{{ $t('overview_d_q.coverage_percentage_per_field') }}</p>
 
         <div class="completeness-group">
-          <h3>{{ $t('overview_d_q.sanctions') }} ({{ fmt(completeness.sanctions?.total) }} {{ $t('overview_d_q.entities') }})</h3>
+          <h3>{{ $t('overview_d_q.sanctions_heading', { count: fmt(completeness.sanctions?.total) }, completeness.sanctions?.total ?? 0) }}</h3>
           <div class="completeness-bars">
             <div v-for="bar in sanctionBars" :key="bar.label" class="completeness-row">
               <span class="completeness-label">{{ bar.label }}</span>
               <div class="completeness-track">
                 <div class="completeness-fill" :style="{ width: bar.value + '%', background: bar.color }"></div>
               </div>
-              <span class="completeness-pct">{{ bar.value }}%</span>
+              <span class="completeness-pct">{{ fmtWholePct(bar.value) }}</span>
             </div>
           </div>
         </div>
 
         <div class="completeness-group">
-          <h3>{{ $t('overview_d_q.cohesion_projects') }} ({{ fmt(completeness.cohesion?.total) }} {{ $t('overview_d_q.projects') }})</h3>
+          <h3>{{ $t('overview_d_q.cohesion_projects_heading', { count: fmt(completeness.cohesion?.total) }, completeness.cohesion?.total ?? 0) }}</h3>
           <div class="completeness-bars">
             <div v-for="bar in cohesionBars" :key="bar.label" class="completeness-row">
               <span class="completeness-label">{{ bar.label }}</span>
               <div class="completeness-track">
                 <div class="completeness-fill" :style="{ width: bar.value + '%', background: bar.color }"></div>
               </div>
-              <span class="completeness-pct">{{ bar.value }}%</span>
+              <span class="completeness-pct">{{ fmtWholePct(bar.value) }}</span>
             </div>
           </div>
         </div>
 
         <div class="completeness-group">
-          <h3>{{ $t('overview_d_q.companies') }} ({{ fmt(completeness.companies?.total) }} {{ $t('overview_d_q.companies_2') }})</h3>
+          <h3>{{ $t('overview_d_q.companies_heading', { count: fmt(completeness.companies?.total) }, completeness.companies?.total ?? 0) }}</h3>
           <div class="completeness-bars">
             <div v-for="bar in companyBars" :key="bar.label" class="completeness-row">
               <span class="completeness-label">{{ bar.label }}</span>
               <div class="completeness-track">
                 <div class="completeness-fill" :style="{ width: bar.value + '%', background: bar.color }"></div>
               </div>
-              <span class="completeness-pct">{{ bar.value }}%</span>
+              <span class="completeness-pct">{{ fmtWholePct(bar.value) }}</span>
             </div>
           </div>
         </div>

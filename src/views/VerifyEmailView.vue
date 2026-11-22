@@ -7,10 +7,12 @@
  */
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { verifyEmail } from '../api/session.js'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 const status = ref('verifying') // 'verifying' | 'success' | 'error'
 const message = ref('')
 
@@ -18,7 +20,7 @@ onMounted(async () => {
   const token = route.query.token
   if (!token) {
     status.value = 'error'
-    message.value = 'This link is missing its verification token.'
+    message.value = t('verify_email.link_missing_token')
     return
   }
   try {

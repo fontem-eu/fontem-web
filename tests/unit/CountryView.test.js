@@ -25,6 +25,7 @@ import * as api from '../../src/api/countries.js'
 import CountryView from '../../src/views/CountryView.vue'
 import CountriesView from '../../src/views/CountriesView.vue'
 import { countryName, flagOf } from '../../src/components/country/countryNames.js'
+import { ApiError } from '../../src/api/apiError.js'
 
 const GERMANY = {
   code: 'DEU', iso2: 'DE', label: 'Germany', perspective: 'reporter', reporter: true,
@@ -84,7 +85,7 @@ beforeEach(() => {
   api.getCountry.mockImplementation(async (code) => {
     if (code === 'DEU') return GERMANY
     if (code === 'RUS') return RUSSIA
-    throw new Error('HTTP 404: country not found')
+    throw new ApiError(404, 'country not found')
   })
   api.getCountryTrade.mockImplementation(async (_code, params) => tradeAnswer(params))
   api.getCountryTradeSeries.mockResolvedValue({

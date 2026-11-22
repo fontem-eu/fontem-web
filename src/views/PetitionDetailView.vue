@@ -18,7 +18,11 @@ const { lang: uiLang } = useLang()
 
 const detail = ref(null)
 const error = ref('')
-const NUM = new Intl.NumberFormat()
+// Figures in the reader's language ("1.234.567" in German).
+const NUM = computed(() => new Intl.NumberFormat(uiLang.value || undefined))
+const EUR = computed(() => new Intl.NumberFormat(uiLang.value || undefined, {
+  style: 'currency', currency: 'EUR', maximumFractionDigits: 0,
+}))
 
 const petition = computed(() => detail.value?.petition || {})
 const buckets = computed(() => {
@@ -149,8 +153,8 @@ watch(uiLang, load)
       <section v-if="petition.funding_sponsor_count" class="pd-section">
         <h2>{{ t('petitions.funding') }}</h2>
         <p>
-          {{ NUM.format(petition.funding_total_eur || 0) }} EUR ·
-          {{ petition.funding_sponsor_count }} {{ t('petitions.sponsors') }}
+          {{ EUR.format(petition.funding_total_eur || 0) }} ·
+          {{ t('petitions.sponsors_count', { count: NUM.format(petition.funding_sponsor_count) }, petition.funding_sponsor_count) }}
         </p>
       </section>
     </template>

@@ -21,6 +21,7 @@ import {
   deleteProviderCredential,
 } from '../api/community.js'
 
+// Product names: shown as they are in every language (translate="no").
 const PROVIDER_LABELS = {
   anthropic: 'Anthropic (Claude)',
   mistral: 'Mistral',
@@ -74,7 +75,7 @@ async function save() {
   error.value = ''
   notice.value = ''
   if (!apiKey.value.trim()) {
-    error.value = 'Enter an API key.'
+    error.value = t('provider_keys.enter_api_key')
     return
   }
   busy.value = true
@@ -147,7 +148,7 @@ onMounted(load)
     >
       <div>
         <strong>{{ $t('provider_keys.builtin_title') }}</strong>
-        <span class="pk-builtin-model">{{ builtinModel }}</span>
+        <span class="pk-builtin-model" translate="no">{{ builtinModel }}</span>
       </div>
       <span
         v-if="!credentials.length" class="pk-badge" data-testid="provider-builtin-active"
@@ -167,7 +168,7 @@ onMounted(load)
         :data-testid="`builtin-model-${m.id}`"
         @click="pickModel(m.id)"
       >
-        <span class="pk-model-name">{{ m.label }}</span>
+        <span class="pk-model-name" translate="no">{{ m.label }}</span>
         <span class="pk-model-rate">
           {{ $t('provider_keys.model_rate', { n: m.tokens_per_second }) }}
           <template v-if="m.context_tokens < 8192">
@@ -186,11 +187,11 @@ onMounted(load)
     <ul v-if="credentials.length" class="pk-list" data-testid="provider-keys-list">
       <li v-for="c in credentials" :key="c.provider" class="pk-item">
         <div>
-          <strong>{{ PROVIDER_LABELS[c.provider] || c.provider }}</strong>
+          <strong translate="no">{{ PROVIDER_LABELS[c.provider] || c.provider }}</strong>
           <span class="pk-fp" data-testid="provider-fingerprint">
             {{ $t('provider_keys.fingerprint', { fp: c.fingerprint }) }}
           </span>
-          <span v-if="c.model" class="pk-model">{{ c.model }}</span>
+          <span v-if="c.model" class="pk-model" translate="no">{{ c.model }}</span>
           <span class="pk-used">
             {{ c.last_used_at
               ? $t('provider_keys.last_used', { date: fmtDate(c.last_used_at) })
@@ -214,7 +215,7 @@ onMounted(load)
       <label class="pk-label">
         {{ $t('provider_keys.provider') }}
         <select v-model="provider" class="pk-input" data-testid="provider-select">
-          <option v-for="p in supported" :key="p" :value="p">
+          <option v-for="p in supported" :key="p" :value="p" translate="no">
             {{ PROVIDER_LABELS[p] || p }}
           </option>
         </select>

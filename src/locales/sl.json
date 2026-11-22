@@ -5,7 +5,13 @@
     "last_7_days": "Zadnjih 7 dni",
     "last_hour": "Zadnja ura",
     "input_tokens": "Vhodni žetoni",
-    "output_tokens": "Izhodni žetoni"
+    "output_tokens": "Izhodni žetoni",
+    "tokens_unit": "žetoni",
+    "tokens_axis": "Žetoni",
+    "window_days": "{days} dni",
+    "total_in": "Vhod: {count}",
+    "total_out": "Izhod: {count}",
+    "load_failed": "Podatkov o uporabi ni bilo mogoče naložiti"
   },
   "about": {
     "chip_company": "Poišči podjetje: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Politika zasebnosti in podatkov",
     "theme": "Tema",
     "title": "Račun in nastavitve",
-    "your_activity": "Vaša aktivnost"
+    "your_activity": "Vaša aktivnost",
+    "palette_auto": "samodejno",
+    "confirm_delete_account": "Trajno izbrisati vaš račun in VSE povezane podatke (zgodbe, komentarje, pogovore z UI, profil)? Tega ni mogoče razveljaviti."
   },
   "achievements": {
     "badges": "Značke",
@@ -294,7 +302,9 @@
     "working": "Dela…",
     "xbrl_field_coverage": "Pokritost polj XBRL (%)",
     "show_more": "Prikaži več",
-    "loading_more": "Nalaganje več…"
+    "loading_more": "Nalaganje več…",
+    "public_open": "javno",
+    "public_auth": "prijavljeni uporabniki"
   },
   "app_footer": {
     "about": "O nas",
@@ -304,10 +314,11 @@
     "footer": "Noga",
     "help": "Pomoč",
     "independent": "Neodvisna državljanska pobuda. Ni povezana z Evropsko unijo.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Geolokacija IP: {name}"
   },
   "article": {
-    "by": "avtor:"
+    "by_author": "avtor: {author}"
   },
   "article_quality": {
     "button": "Oceni kakovost",
@@ -349,7 +360,21 @@
     "etl_runs": "Nedavni zagoni ETL",
     "etl_runs_sub": "Zadnji štirje zagoni vsakega načrtovanega opravila",
     "no_consumers": "Porabniki še niso registrirani.",
-    "no_etl_runs": "Zagoni ETL še niso zabeleženi."
+    "no_etl_runs": "Zagoni ETL še niso zabeleženi.",
+    "doc_title": "Nadzornik trditev — Dargle",
+    "passing": "Uspešne",
+    "warnings": "Opozorila",
+    "failing": "Neuspešne",
+    "refreshed_at": "Zadnja osvežitev: {when}",
+    "severity_block": "blokirajoče",
+    "severity_warn": "opozorilo",
+    "failing_since": "neuspešno od {when}",
+    "failing_for_days": "neuspešno v obdobju {count} dneva | neuspešno v obdobju {count} dni",
+    "lag_behind": "{count} zadaj",
+    "run_success": "Uspeh",
+    "run_failed": "Neuspešno",
+    "run_running": "V teku",
+    "run_stuck": "Obtičalo"
   },
   "assist": {
     "untitled_chat": "Nov klepet",
@@ -408,7 +433,41 @@
     "still_working": "Še vedno dela na vašem zadnjem sporočilu…",
     "reconnecting": "Ponovno povezovanje…",
     "connection_lost": "Povezava je bila prekinjena. Pomočnik morda še dela: ta pogovor kasneje znova odprite, da vidite njegov odgovor.",
-    "turn_running": "Pomočnik v tem pogovoru še odgovarja na prejšnje sporočilo. Počakajte, da konča, ali ga ustavite."
+    "turn_running": "Pomočnik v tem pogovoru še odgovarja na prejšnje sporočilo. Počakajte, da konča, ali ga ustavite.",
+    "phase": {
+      "connecting": "Zaganjanje pomočnika…",
+      "streaming": "Pisanje odgovora…",
+      "truncated": "Pomočnik v tem krogu ni ustvaril nobenega izpisa.",
+      "spent": "Pomočnik tega odgovora ni mogel dokončati v številu korakov, ki jih dovoljuje en krog. Vprašajte znova bolj ozko ali vprašanje razdelite."
+    },
+    "tool_label": {
+      "search_entities": "Iskanje entitet",
+      "investigate_entity": "Raziskovanje",
+      "find_paths": "Iskanje povezav",
+      "propose_edit": "Predlaganje spremembe",
+      "read_document": "Branje zgodbe",
+      "list_stories": "Izpis zgodb",
+      "create_story": "Ustvarjanje zgodbe",
+      "set_title": "Nastavljanje naslova",
+      "set_abstract": "Nastavljanje povzetka",
+      "replace_body": "Pisanje zgodbe",
+      "replace_part": "Urejanje odlomka",
+      "insert_widget": "Dodajanje gradnika",
+      "insert_studio_plot": "Dodajanje grafikona",
+      "studio_propose_query": "Predlaganje poizvedbe",
+      "query_graph": "Preiskovanje shrambe podatkov",
+      "calculate": "Računanje",
+      "ask_record_claims": "Beleženje, kaj podatki kažejo za vsako trditev",
+      "ask_log_gap": "Beleženje manjkajočih podatkov",
+      "ask_add_chart": "Risanje grafikona",
+      "get_company": "Iskanje podjetja",
+      "get_authority": "Iskanje naročnika",
+      "get_contracts": "Pridobivanje pogodb",
+      "explore_graph": "Raziskovanje grafa",
+      "other": "Obdelava"
+    },
+    "tool_step": "{label}: »{subject}«",
+    "edit_failed": "Urejanje ni uspelo: {error}"
   },
   "assist_panel": {
     "no_response": "Od pomočnika ni bilo prejetega odgovora."
@@ -435,8 +494,6 @@
     "updated": "Posodobljeno",
     "value_scale": "Lestvica vrednosti",
     "map_view_of_the_curated_eurostat_datasets": "Prikaz kuriranih naborov podatkov Eurostat na zemljevidu. Izberite metriko, raven NUTS in leto.",
-    "no_datasets_registered_yet": "Še ni registriranih naborov podatkov — shramba statistike je na spletu, vendar začetni podatki niso naloženi. Zaženite",
-    "to_populate_the_catalog": "za zapolnitev kataloga.",
     "pick_a_dataset": "— izberite nabor podatkov —",
     "backend_hasnt_computed_slice_stats": "Zaledje za ta nabor podatkov še ni izračunalo statistike deležev — nadomesti se s samodejnim skaliranjem po letih.",
     "unavailable": "(ni na voljo)",
@@ -475,7 +532,12 @@
     "theme_tax": "Davki",
     "theme_tourism": "Turizem",
     "theme_transport": "Promet",
-    "theme_wealth": "Premoženje"
+    "theme_wealth": "Premoženje",
+    "no_datasets_run_command": "Registriran še ni noben nabor podatkov — shramba statistike deluje, vendar začetni podatki niso naloženi. Zaženite {command}, da napolnite katalog.",
+    "pocket_name_default": "Zemljevid Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — zemljevidi evropske statistike na Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Odpri v Atlasu →",
     "atlas_map": "Zemljevid Atlas",
     "loading_map_data": "Nalaganje podatkov zemljevida…",
-    "no_data": "ni podatkov"
+    "no_data": "ni podatkov",
+    "dataset_required": "Gradnik Atlas: nabor podatkov je obvezen"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Naročnik",
+    "authority_not_found": "Naročnika ni mogoče najti",
+    "loading_authority_profile": "Nalaganje naročnika…",
+    "no_contracts": "Za tega naročnika še ni zabeleženih pogodb."
   },
   "balance": {
     "capital_structure": "Kapitalska struktura"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Po letu poročanja",
     "cdp_climate_disclosure": "CDP podnebno razkritje",
     "cdp_scores_and_climate_reporting_score_d": "CDP ocene in podnebno poročanje — porazdelitev ocen in leta poročanja",
-    "score_distribution": "Porazdelitev ocen"
+    "score_distribution": "Porazdelitev ocen",
+    "doc_title": "Kakovost podatkov CDP — Dargle",
+    "companies_with_score": "Podjetja z oceno CDP"
   },
   "chapter_rail": {
     "chapters": "Poglavja",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Kohezijske nepovratne pomoči EU",
-    "grant": "nepovratna pomoč",
-    "attained": "doseženo",
-    "eu_contribution": "Prispevek EU",
     "project": "Projekt",
     "fund": "Sklad",
     "programme": "Program",
     "eu_euro": "EU €",
-    "period": "Obdobje"
+    "period": "Obdobje",
+    "grants_attained": "ni prejetih nepovratnih sredstev | {count} prejeta nepovratna pomoč | Prejete nepovratne pomoči: {count}",
+    "eu_contribution_amount": "Prispevek EU: {amount}"
   },
   "company_profile": {
     "company_not_found": "Podjetje ni najdeno.",
@@ -595,7 +659,15 @@
     "mean": "Povprečje",
     "median": "Mediana",
     "min": "Min.",
-    "per_type_summary": "Povzetek po vrsti"
+    "per_type_summary": "Povzetek po vrsti",
+    "doc_title": "Povezanost grafa — Dargle",
+    "subtitle": "Kako dobro je vsaka vrsta entitete povezana s preostalim grafom. Izolirana = vozlišča brez kakršnih koli razmerij. Visoka izoliranost pri neki vrsti običajno pomeni, da je vir podatkov naložen, razreševanje entitet pa ga še ni dohitelo.",
+    "load_failed": "Povezanosti ni bilo mogoče naložiti",
+    "load_error": "Povezanosti ni bilo mogoče naložiti: {error}",
+    "total_nodes": "Vozlišča skupaj",
+    "snapshot_note": "Posnetek z dne {when} · osveženo vsako uro",
+    "p95": "p95",
+    "histogram_help": "Koliko vozlišč pade v vsak razred po številu povezav. Kup pri »0« pomeni veliko osamelih vozlišč te vrste; dolg desni rep pomeni, da prevladuje nekaj vozlišč z veliko povezavami."
   },
   "contract": {
     "supplier_not_disclosed": "Dobavitelj v obvestilu ni naveden",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Za to podjetje ni najdenih EU javnonaročniških podatkov.",
     "top_authority": "Glavni naročnik",
     "top_sector_cpv": "Glavni sektor (CPV)",
-    "type": "Vrsta"
+    "type": "Vrsta",
+    "pocket_name": "{name} — Pogodbe",
+    "contractor": "Izvajalec",
+    "authority": "Naročnik",
+    "ted_thresholds_note": "TED zajema pogodbe nad {services} (storitve) / {works} (gradnje) v {count} državah članicah EU.",
+    "date": "Datum",
+    "title": "Naslov",
+    "value": "Vrednost",
+    "open_contract_details": "Odpri podrobnosti pogodbe {id}",
+    "details_link": "Podrobnosti →",
+    "view_details_link": "Prikaži podrobnosti →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Vrednost pogodb skozi čas (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Delež naročil z enim ponudnikom in kazalniki tveganja po metodologiji EC Single Market Scoreboard / ECA CRI — kazalnik je poziv k pregledu, ne dokaz o nepravilnosti.",
     "ted_contracts": "TED pogodbe",
     "tender_integrity": "Integriteta razpisov",
-    "total_eur_by_country_top_15": "Skupaj EUR po državi (Top 15)"
+    "total_eur_by_country_top_15": "Skupaj EUR po državi (Top 15)",
+    "doc_title": "Kakovost podatkov o pogodbah TED — Dargle",
+    "field_value_eur": "Vrednost (EUR)",
+    "field_cpv": "Koda CPV",
+    "field_publication_date": "Datum objave",
+    "field_title": "Naslov",
+    "field_country": "Država",
+    "flag_single_bidder": "En sam ponudnik",
+    "flag_non_open": "Postopek, ki ni odprt",
+    "flag_no_call": "Brez povabila k oddaji ponudb",
+    "flag_price_only": "Samo najnižja cena",
+    "flag_count": "{count} kazalnik | Kazalniki: {count}",
+    "total_contracts": "Pogodbe skupaj",
+    "total_eur_value": "Skupna vrednost v EUR",
+    "countries": "Države",
+    "undisclosed_value": "Nerazkrita vrednost",
+    "single_bidder_rate": "Delež z enim ponudnikom",
+    "single_bidder_contracts": "Pogodbe z enim ponudnikom",
+    "bidder_count_coverage": "Pokritost števila ponudnikov",
+    "procedure_type_coverage": "Pokritost vrste postopka",
+    "eur_conversion_success": "Uspešnost pretvorbe v EUR",
+    "value_disclosed": "Razkrita vrednost",
+    "contracts": "Pogodbe"
   },
   "cookie_consent_banner": {
     "accept": "Sprejmi",
@@ -701,11 +805,11 @@
     "mild": "šibka",
     "moderate": "zmerna",
     "strong": "močna",
-    "inverse": "obratna",
     "self": "ista spremenljivka",
     "hint": "Za natančno vrednost se z miško pomaknite na celico ali se je dotaknite.",
     "pick_at_least_two_numeric_columns": "Za korelacijo izberite vsaj dva številska stolpca.",
-    "pearson_r": "Pearsonov r"
+    "pearson_r": "Pearsonov r",
+    "inverse_strength": "{strength} (obratna)"
   },
   "countries": {
     "title": "Države",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", uradna zbirka podatkov EU o javnih naročilih. Finančni podatki izvirajo iz",
     "company_identifiers_and": "(identifikatorji podjetij) in",
     "financial_statements": "(računovodski izkazi).",
-    "this_dashboard_shows_the_current_state": "Ta nadzorna plošča prikazuje trenutno stanje grafa znanja. Podatki se dnevno nalagajo iz TED in občasno osvežujejo iz GLEIF. Vsi zapisi so sledljivi do svojega vira prek ID-jev obvestil TED in številk LEI."
+    "this_dashboard_shows_the_current_state": "Ta nadzorna plošča prikazuje trenutno stanje grafa znanja. Podatki se dnevno nalagajo iz TED in občasno osvežujejo iz GLEIF. Vsi zapisi so sledljivi do svojega vira prek ID-jev obvestil TED in številk LEI.",
+    "filing_field_revenue": "Prihodki",
+    "filing_field_net_income": "Čisti dobiček",
+    "filing_field_total_assets": "Sredstva skupaj",
+    "filing_field_equity": "Kapital",
+    "filing_field_operating_cashflow": "Denarni tok iz poslovanja",
+    "financial_years": "Poslovna leta",
+    "filings": "Poročila",
+    "doc_title": "Kakovost podatkov — Dargle",
+    "date_range": "{from} do {to}",
+    "source_financials": "Finančni podatki {source}",
+    "years_count": "{count} leto | Leta: {count}",
+    "sources_note": "Vsi podatki o javnih naročilih izvirajo iz {ted}, uradne podatkovne zbirke javnih naročil EU. Finančni podatki izvirajo iz {gleif} (identifikatorji podjetij) ter {edgar} / {esef} (računovodski izkazi).",
+    "pending_review_same_as": "Čaka na pregled (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Svežina podatkov",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Sprotno stanje vsake trditve o kakovosti podatkov — prikazane so samo napake, z opisom in časom, odkar trajajo. Osveži se vsake 4 ure.",
     "dashboards": "Nadzorne plošče",
     "dashboards_sub": "Izberite nadzorno ploščo — eno na vsak podatkovni cevovod, ter pregled med viri.",
-    "overview": "Pregled"
+    "overview": "Pregled",
+    "doc_title": "Nadzorne plošče — Dargle"
   },
   "data_view_selector": {
     "data_view": "Pogled podatkov",
@@ -939,7 +1057,13 @@
     "use_the": "Uporabi",
     "reviewed": "Pregledano",
     "pending": "V teku",
-    "tool_to_review_pending_duplicates": "orodje za pregled dvojnikov, ki čakajo na obravnavo."
+    "tool_to_review_pending_duplicates": "orodje za pregled dvojnikov, ki čakajo na obravnavo.",
+    "doc_title": "Kakovost podatkov odstranjevanja dvojnikov — Dargle",
+    "pending_review": "Čaka na pregled",
+    "total_same_as": "SAME_AS skupaj",
+    "reviewed_share": "Pregledano ({pct})",
+    "pending_share": "V teku ({pct})",
+    "review_tool_note": "Za pregled dvojnikov, ki čakajo na obravnavo, uporabite orodje {tool}."
   },
   "communications": {
     "copy_link": "Kopiraj povezavo",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC računovodski izkazi — pokritost polj XBRL in trendi vlog",
-    "us_edgar_financials": "Finančni podatki US EDGAR"
+    "us_edgar_financials": "Finančni podatki US EDGAR",
+    "doc_title": "Kakovost podatkov EDGAR — Dargle",
+    "us_companies": "Podjetja iz ZDA"
   },
   "entity_mention": {
     "remove_mention": "Odstrani omembo"
@@ -1173,7 +1299,8 @@
     "your_name": "vaše ime"
   },
   "entity_side": {
-    "entity_details": "Podrobnosti entitete"
+    "entity_details": "Podrobnosti entitete",
+    "open_full_profile": "Odpri celoten profil →"
   },
   "errata": {
     "icon_title": "To naročilo je bilo spremenjeno — kliknite za ogled sprememb",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF finančni podatki",
     "european_financial_statements_xbrl_cover": "Evropski računovodski izkazi — XBRL pokritost in porazdelitev po državah",
-    "filings_by_country": "Vloge po državi"
+    "filings_by_country": "Vloge po državi",
+    "doc_title": "Kakovost podatkov ESEF — Dargle",
+    "eu_companies": "Podjetja iz EU"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Stanje:",
     "status_2": "Stanje",
     "success": "Uspeh",
-    "summary": "Povzetek"
+    "summary": "Povzetek",
+    "doc_title": "Zagoni ETL — Kakovost podatkov Dargle",
+    "subtitle": "Nedavni klici CronJob iz {table}. Nadomešča stare pinge Uptime-Kuma; ena vrstica na zagon nalagalnika.",
+    "load_error": "Nalaganje ni uspelo: {error}",
+    "runs_last_n": "Zagoni (zadnjih {count})",
+    "successful": "Uspešni",
+    "in_progress": "V teku",
+    "crashed_running_6h": "Zrušeno (teče >6 h)",
+    "status_crashed": "Zrušeno",
+    "no_runs": "Zagoni še niso zabeleženi. Opravila CronJob za ETL so še vedno začasno ustavljena ali pa tabela {table} še ni inicializirana — preverite zagonsko opravilo infrastrukture v gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Projekti kohezijske politike EU — financiranje, prejemniki in geografska porazdelitev",
     "eu_knowledge_graph": "EU graf znanja",
     "projects_by_country_top_15": "Projekti po državi (Top 15)",
-    "projects_by_fund_top_10": "Projekti po skladu (Top 10)"
+    "projects_by_fund_top_10": "Projekti po skladu (Top 10)",
+    "doc_title": "Kakovost podatkov grafa znanja EU — Dargle",
+    "total_projects": "Projekti skupaj",
+    "beneficiary_links": "Povezave z upravičenci",
+    "eu_contribution": "Prispevek EU"
   },
   "feed": {
     "all_briefings": "Vsa poročila",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Vrstni red velja samo za to skupino; ista poizvedba je lahko drugje na drugem mestu.",
     "move_down": "Premakni navzdol",
     "move_up": "Premakni navzgor",
-    "n_queries": "{n} poizvedb",
     "name": "Ime",
     "named_queries": "Poimenovane poizvedbe",
     "named_queries_intro": "Kurirane poizvedbe, na katere se naročajo viri. Predoglejte si, preverite glede na pogodbo vira in objavite.",
@@ -1284,13 +1425,24 @@
     "visibility": "Vidnost",
     "waiver_placeholder": "Zakaj ga ta poizvedba ne potrebuje",
     "waivers": "Izjeme",
-    "waivers_hint": "Manjkajoč parameter je mogoče oprostiti, a le s pisno utemeljitvijo, ki se shrani skupaj s sodbo."
+    "waivers_hint": "Manjkajoč parameter je mogoče oprostiti, a le s pisno utemeljitvijo, ki se shrani skupaj s sodbo.",
+    "queries_count": "ni poizvedb | 1 poizvedba | Poizvedbe: {count}",
+    "visibility_public": "javno",
+    "visibility_admin": "samo za skrbnike",
+    "status_draft": "osnutek",
+    "status_published": "objavljeno",
+    "status_retired": "umaknjeno"
   },
   "firds_d_q": {
     "by_instrument_type": "Po vrsti instrumenta",
     "esma_financial_instruments_reference_dat": "ESMA referenčni podatki finančnih instrumentov — pokritost ISIN, vrste instrumentov, trgovalna mesta",
     "firds_instruments": "FIRDS instrumenti",
-    "top_trading_venues_mic": "Glavna trgovalna mesta (MIC)"
+    "top_trading_venues_mic": "Glavna trgovalna mesta (MIC)",
+    "doc_title": "Kakovost podatkov FIRDS — Dargle",
+    "total_instruments_with_isin": "Instrumenti skupaj (z ISIN)",
+    "with_ticker": "S tickerjem",
+    "without_ticker": "Brez tickerja",
+    "ticker_coverage": "Pokritost tickerjev"
   },
   "flower_button": {
     "cap_tooltip": "Tej zgodbi si podaril maksimalno {max} cvetov",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Podjetja po državi (Top 30)",
     "gleif_companies": "GLEIF podjetja",
-    "global_lei_directory_entity_identificati": "Globalni LEI imenik — identifikacija entitet in korporativna struktura"
+    "global_lei_directory_entity_identificati": "Globalni LEI imenik — identifikacija entitet in korporativna struktura",
+    "doc_title": "Kakovost podatkov GLEIF — Dargle",
+    "total_companies": "Podjetja skupaj",
+    "with_lei": "Z LEI",
+    "subsidiary_links": "Povezave s hčerinskimi družbami",
+    "orphan_subsidiaries": "Osirotele hčerinske družbe",
+    "lei_coverage": "Pokritost LEI",
+    "active_companies": "Aktivna podjetja"
   },
   "grant": {
     "beneficiaries": "Prejemniki",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "pomočnik",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "v »{title}« ({state})",
     "loading": "Nalaganje zgodovine…",
     "n_added": "{n} dodanih",
     "n_changed": "{n} spremenjenih",
     "n_removed": "{n} odstranjenih",
     "no_change": "Ni vidnih sprememb",
     "no_revisions": "Ni še shranjenih različic.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Odpri pregled",
+    "published_via": "objavljeno prek »{title}«",
     "restore": "Obnovi",
     "restored": "Obnovljeno",
     "show_history": "Zgodovina",
     "title": "Zgodovina",
-    "unreviewed": "no second reader"
+    "unreviewed": "brez drugega bralca"
   },
   "home": {
     "overview": "Pregled",
@@ -1456,7 +1615,8 @@
     "procurement": "Javna naročila",
     "contracts": "Pogodbe",
     "business_map": "Poslovni zemljevid",
-    "discussions": "Razprave"
+    "discussions": "Razprave",
+    "no_financial_data": "Za to entiteto ni finančnih podatkov."
   },
   "income": {
     "revenue_amp_net_income": "Prihodki &amp; čisti dobiček"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Opiši težavo podrobno (Markdown podprt)",
     "entity_id": "ID entitete",
     "issue_type": "Vrsta težave",
-    "title": "Naslov"
+    "title": "Naslov",
+    "type_incorrect_data": "Napačni podatki",
+    "type_duplicate_entity": "Podvojena entiteta",
+    "type_missing_connection": "Manjkajoča povezava",
+    "type_missing_entity": "Manjkajoča entiteta",
+    "type_other": "Drugo"
   },
   "issue_create_modal": {
     "eg_company": "npr. podjetje",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Še ni komentarjev.",
     "post_comment": "Objavi komentar",
     "reject": "Zavrni",
-    "resolve": "Reši"
+    "resolve": "Reši",
+    "by_author": "avtor: {author}",
+    "comments_heading": "Komentarji ({count})"
   },
   "issues": {
     "loading_issues": "Nalaganje težav...",
     "no_issues_found": "Ni najdenih težav.",
     "all": "Vse",
     "open": "Odprto",
-    "resolved": "Rešeno"
+    "resolved": "Rešeno",
+    "comments_count": "ni komentarjev | 1 komentar | Komentarji: {count}",
+    "status_open": "odprta",
+    "status_resolved": "rešena",
+    "status_rejected": "zavrnjena",
+    "status_closed": "zaprta",
+    "vote_score": "Glasovi: {count} | {count} glas | Glasovi: {count}"
   },
   "legislative_d_q": {
     "title": "Zakonodaja EU",
@@ -1568,7 +1741,20 @@
     "by_year": "Akti po letih (od leta 2011)",
     "pipeline_ok": "Dnevna sinhronizacija zrcala je v redu — zadnji zagon",
     "pipeline_never": "Dnevna sinhronizacija zrcala se v tem okolju še ni nikoli izvedla.",
-    "pipeline_bad": "Težava z dnevno sinhronizacijo zrcala"
+    "pipeline_bad": "Težava z dnevno sinhronizacijo zrcala",
+    "doc_title": "Kakovost podatkov zakonodaje EU — Dargle",
+    "latest_act": "Najnovejši akt v zrcalu",
+    "legal_acts_works": "Pravni akti (dela)",
+    "language_versions": "Jezikovne različice",
+    "published_formats": "Objavljeni formati",
+    "mirror_triples": "Trojice v zrcalu",
+    "acts_with_eli": "Akti z identifikatorjem ELI",
+    "run_failed": "neuspešno",
+    "run_running": "v teku",
+    "pipeline_ok_at": "Dnevna sinhronizacija zrcala je v redu — zadnji zagon {when}",
+    "pipeline_bad_status": "Težava z dnevno sinhronizacijo zrcala: {status} ({when})",
+    "span_range": "Zajeto obdobje: {from} → {to}",
+    "named_graph": "Imenovani graf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Spremenil asistent od vašega zadnjega ogleda",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registranti, razrešeni v znano podjetje prek konsolidatorja (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Sestava kategorij registrantov",
     "top_declared_spenders": "Največji prijavljeni porabniki",
-    "by_declared_annual_lobbying_cost_ceiling": "Po prijavljeni zgornji meji letnih stroškov lobiranja."
+    "by_declared_annual_lobbying_cost_ceiling": "Po prijavljeni zgornji meji letnih stroškov lobiranja.",
+    "doc_title": "Kakovost podatkov o lobiranju — Dargle",
+    "lobbyists": "Lobisti",
+    "ep_pass_holders": "Imetniki prepustnic za EP",
+    "matched_to_company": "Povezani s podjetjem",
+    "company_match_rate": "Delež povezanih s podjetji",
+    "registrations": "Registracije"
   },
   "lobbyist": {
     "lobbyist": "Lobist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "ali nadaljujte z",
     "sign_in_with_token": "Prijava z žetonom",
     "paste_a_jwt_token": "Prilepite žeton JWT",
-    "go": "Pojdi"
+    "go": "Pojdi",
+    "manual_token_unsupported": "Prijava z ročno vnesenim žetonom ni več podprta. Uporabite e-pošto in geslo ali prijavo z Googlom."
   },
   "mcp_tokens": {
     "title": "Povežite svojega pomočnika UI",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Dnevnik moderiranja",
     "no_flagged_content": "Ni označene vsebine.",
     "no_moderation_actions_yet": "Še ni dejanj moderiranja.",
-    "review_flagged_content_and_moderation_hi": "Preglej označeno vsebino in zgodovino moderiranja"
+    "review_flagged_content_and_moderation_hi": "Preglej označeno vsebino in zgodovino moderiranja",
+    "no_reason_given": "Razlog ni naveden",
+    "flags_count": "ni oznak | 1 oznaka | Oznake: {count}",
+    "by_moderator": "moderator: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Ni serij za prikaz."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Še ni zgodb. Začni s prvo zgoraj.",
     "or_read_recent_public_stories": "Ali preberi nedavne javne zgodbe →",
     "start_a_new_story": "Začni novo zgodbo",
-    "story": "Zgodba"
+    "story": "Zgodba",
+    "dossiers": "Dosjeji",
+    "untitled_analysis": "Analiza brez naslova",
+    "untitled_dossier": "Dosje brez naslova"
   },
   "nav": {
     "account": "Račun",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "NUTS klasifikacija Eurostata — geografska pokritost podjetij in organov",
     "nuts_regions": "NUTS regije",
     "regions_by_level": "Regije po ravni",
-    "top_nuts_0_regions_by_company_count": "Glavne regije NUTS 0 po številu podjetij"
+    "top_nuts_0_regions_by_company_count": "Glavne regije NUTS 0 po številu podjetij",
+    "doc_title": "Kakovost podatkov regij NUTS — Dargle",
+    "total_regions": "Regije skupaj",
+    "companies_linked": "Povezana podjetja",
+    "authorities_linked": "Povezani naročniki",
+    "company_coverage": "Pokritost podjetij",
+    "level_n": "Raven {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI in investicijski skladi",
     "subtitle": "Obogatitev kotacij — vrste vrednostnih papirjev, operativne družbe v primerjavi z združenimi naložbenimi vozili",
     "by_security_type": "Kotacije po vrsti vrednostnega papirja",
-    "funds_by_type": "Skladi po vrsti naložbenega vozila"
+    "funds_by_type": "Skladi po vrsti naložbenega vozila",
+    "doc_title": "Kakovost podatkov OpenFIGI in skladov — Dargle",
+    "listings": "Kotacije",
+    "companies_with_listing": "Podjetja s kotacijo",
+    "investment_funds": "Investicijski skladi",
+    "fund_unit_listings": "Kotacije enot skladov",
+    "field_coverage": "Pokritost polja {field}",
+    "dual_label_alert": "⚠ {count} vozlišče ima HKRATI {company} in {fund} — invarianta preoznačevanja je kršena, zaženite {command}. | ⚠ Vozlišča, ki imajo HKRATI {company} in {fund}: {count} — invarianta preoznačevanja je kršena, zaženite {command}."
   },
   "overview_d_q": {
     "cohesion": "Kohezija",
@@ -1857,7 +2069,29 @@
     "projects": "projekti",
     "companies": "Podjetja",
     "companies_2": "podjetja",
-    "graph_totals": "Skupne vsote grafa"
+    "graph_totals": "Skupne vsote grafa",
+    "doc_title": "Pregled kakovosti podatkov — Dargle",
+    "overlap_contracts_cohesion": "Pogodbe + kohezija",
+    "overlap_contracts_lobby": "Pogodbe + lobiranje",
+    "overlap_listed_contracts": "Kotirana + pogodbe",
+    "sanctions_matched": "Povezane sankcije",
+    "alpha2_codes": "Kode alpha-2",
+    "alpha3_codes": "Kode alpha-3",
+    "other_format": "Druga oblika",
+    "no_country": "Brez države",
+    "alpha3_pct": "Delež alpha-3",
+    "alpha2_pct": "Delež alpha-2",
+    "companies_still_alpha_2": "{count} podjetje še vedno uporablja kodo države alpha-2 namesto ISO 3166-1 alpha-3. | Podjetja, ki še vedno uporabljajo kode držav alpha-2 namesto ISO 3166-1 alpha-3: {count}.",
+    "sanctions_heading": "Sankcije ({count} subjekt) | Sankcije (število: {count})",
+    "cohesion_projects_heading": "Kohezijski projekti ({count} projekt) | Kohezijski projekti (število: {count})",
+    "companies_heading": "Podjetja ({count} podjetje) | Podjetja (število: {count})",
+    "field_name": "Ime",
+    "field_sanction_regime": "Režim sankcij",
+    "field_start_date": "Datum začetka",
+    "field_nuts_code": "Koda NUTS",
+    "field_nuts_linked": "Povezava z NUTS",
+    "field_lei": "LEI",
+    "field_country": "Država"
   },
   "petitions": {
     "title": "Peticije",
@@ -1874,7 +2108,6 @@
     "legislation": "Zakonodaja",
     "organizers": "Organizatorji",
     "funding": "Financiranje",
-    "sponsors": "sponzorjev",
     "official_page": "Uradna stran peticije",
     "answer_documented": "Odgovor Komisije dokumentiran, še ni povezljiv",
     "no_legislation": "Še ni povezane zakonodaje.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Na kratko",
     "machine_summary": "Povzetek, ki ga je napisal stroj",
-    "not_in_language": "Register te pobude ne objavlja v vašem jeziku; prikazana je v angleščini."
+    "not_in_language": "Register te pobude ne objavlja v vašem jeziku; prikazana je v angleščini.",
+    "sponsors_count": "ni sponzorjev | {count} sponzor | Sponzorji: {count}"
   },
   "pocket_button": {
     "add_to_investigation": "Dodaj v preiskavo",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Cene delnic",
     "subtitle": "Sloj cen ob zaključku trgovanja — svežina indeksa pridobivanja v primerjavi z izvoženim naborom iz grafa",
-    "detail": "Podrobnosti pokritosti"
+    "detail": "Podrobnosti pokritosti",
+    "doc_title": "Kakovost podatkov o cenah delnic — Dargle",
+    "files_missing": "⚠ Datoteke cevovoda cen na NFS manjkajo (indeks: {index}, nabor: {universe}) — preverite {universe_job} (02:30) in {fetcher_job} (03:00).",
+    "file_ok": "v redu",
+    "file_missing": "MANJKA",
+    "tickers_tracked": "Spremljani tickerji",
+    "fresh_7d": "Sveže (≤7 dni)",
+    "stale_30d": "Zastarelo (>30 dni)",
+    "no_data_on_yahoo": "Ni podatkov na Yahoo",
+    "universe_backlog": "Zaostanek nabora",
+    "freshness_7d": "Svežina (7 dni)",
+    "graph_universe_coverage": "Pokritost nabora iz grafa",
+    "coverage_detail": "{symbols} simbol, ki ga zahteva graf (že spremljano: {covered}) · najnovejši zapis skupno: {latest} · nikoli pridobljeno: {never} | Simboli, ki jih zahteva graf: {symbols} (že spremljano: {covered}) · najnovejši zapis skupno: {latest} · nikoli pridobljeno: {never}"
   },
   "privacy": {
     "access": "Dostop",
@@ -1954,7 +2200,6 @@
     "port": "Prenosljivost",
     "privacy_policy": "Politika zasebnosti",
     "rectify": "Popravek",
-    "to_exercise_any_of_these_rights_contact_": "Za uveljavljanje katere koli od teh pravic nas kontaktiraj na",
     "under_the_gdpr_you_have_the_right_to": "V skladu z GDPR imaš pravico do:",
     "when_you_sign_in_we_collect_and_store": "Ko se prijaviš, zbiramo in shranjujemo:",
     "your": "Tvoji",
@@ -1996,7 +2241,8 @@
     "location": "5. Vaša približna lokacija",
     "location_estimate": "Da bi bili rezultati iskanja v vaši bližini prikazani najprej, iskalna stran vpraša naš strežnik, v kateri regiji ste verjetno. Strežnik poišče vaš naslov IP v podatkovni zbirki, shranjeni na naših lastnih strežnikih (IP to City Lite podjetja DB-IP, z licenco CC BY 4.0), zato ga ne prejme nobena zunanja storitev, in odgovori z regijo. Poizvedba se ne shrani.",
     "location_use": "Vaš brskalnik nato z vsakim iskanjem pošlje regijo: rezultati iz te regije se uvrstijo višje, nič pa ni izpuščeno. Regija se ne beleži v dnevnikih našega strežnika. Na iskalni strani lahko izberete drugo regijo ali to funkcijo izklopite; ta izbira ostane v vašem brskalniku.",
-    "location_basis": "zakoniti interes za prikazovanje ustreznih rezultatov (člen 6(1)(f) GDPR)."
+    "location_basis": "zakoniti interes za prikazovanje ustreznih rezultatov (člen 6(1)(f) GDPR).",
+    "exercise_rights_contact": "Za uveljavljanje katere koli od teh pravic nam pišite na {email}."
   },
   "procurement_theme": {
     "public_procurement": "Javna naročila",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Zmagovalci združeni do svojega končnega matičnega podjetja — tako \"Podjetje X je pridobilo 2 mio €\" postane \"Skupina Y je pridobila 400 mio € prek 30 hčerinskih podjetij\". Na voljo, ko bo dokončan ponovni uvoz grafa lastništva.",
     "source_and_pipeline": "Vir in cevovod",
     "ted_contracts_pipeline_health": "Naročila TED — stanje cevovoda",
-    "open_operational_ted_dashboard": "Odpri operativno nadzorno ploščo naročil TED →"
+    "open_operational_ted_dashboard": "Odpri operativno nadzorno ploščo naročil TED →",
+    "doc_title": "Javna naročila — Dargle",
+    "flag_no_awarded_value": "Brez vrednosti oddaje",
+    "flag_zero_value": "Ničelna vrednost",
+    "flag_concession_negative": "Negativna vrednost (koncesija)",
+    "flag_value_disagreement": "Vrednost oddaje se ne ujema z oceno",
+    "flag_implausible_magnitude": "Neverjeten red velikosti",
+    "flag_unverified_single_signal": "Nepreverjena posamezna vrednost",
+    "flagged_excluded": "{count} pogodba ({pct}) je označena in izključena iz zgornjih številk. | Pogodbe, označene in izključene iz zgornjih številk: {count} ({pct})."
   },
   "profile": {
     "account_settings": "Nastavitve računa",
@@ -2072,7 +2326,8 @@
     "byo_title": "Namesto tega uporabite svoj model",
     "byo_intro": "Neobvezno. S ključem od Anthropica, Mistrala ali OpenAI pomočnik namesto tega uporablja model tega ponudnika, ki vam ga zaračuna on.",
     "model_rate": "~{n} besed/s",
-    "model_short_context": "kratek spomin ({n} žetonov)"
+    "model_short_context": "kratek spomin ({n} žetonov)",
+    "enter_api_key": "Vnesite ključ API."
   },
   "public_spending": {
     "intro": "Išči EU podjetja, naročnike, lobiste in projekte, ki jih financira EU. Ali brskaj po tem, kar je veliko v tvoji državi.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Položaj v vrtiljaku",
-    "recently_published_data_stories": "Nedavno objavljene podatkovne zgodbe"
+    "recently_published_data_stories": "Nedavno objavljene podatkovne zgodbe",
+    "carousel": "vrtiljak",
+    "show_story_n_of_total": "Prikaži zgodbo {n} od {total}",
+    "story_n_of_total": "Zgodba {n} od {total}"
   },
   "region_input": {
     "placeholder": "Poiščite regijo ali državo",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Vse regije",
     "clear": "Počisti regijo",
     "no_match": "Nobena regija ne ustreza iskanju »{term}«",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Ime, po katerem je bila ta regija najdena"
   },
   "report": {
     "edit": "Uredi",
-    "reading_time": "{n} min branja"
+    "reading_time": "{n} min branja",
+    "language_switch_rate_limited": "Trenutno preveč zahtev — ta jezik poskusite znova čez trenutek."
   },
   "report_editor": {
     "brief_abstract": "Kratek povzetek...",
@@ -2152,7 +2411,15 @@
     "region_label": "Regija",
     "region_none": "brez",
     "region_eu": "Evropska unija",
-    "more_actions": "Več dejanj"
+    "more_actions": "Več dejanj",
+    "story_changed_elsewhere": "Ta zgodba je bila spremenjena drugje.",
+    "text_not_saved_nothing_overwritten": "Vaše besedilo ni bilo shranjeno in nič ni bilo prepisano.",
+    "translation_marked_up_to_date": "Prevod označen kot posodobljen",
+    "image_upload_failed": "Nalaganje slike ni uspelo: {error}",
+    "applied_locally_save_failed": "Sprememba je bila uporabljena lokalno, vendar shranjevanje ni uspelo: {error}",
+    "translation_saved": "Prevod shranjen",
+    "story_saved": "Zgodba shranjena",
+    "save_failed": "Shranjevanje ni uspelo: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Nastavite novo geslo",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Vaše geslo je bilo spremenjeno in vse seje odjavljene. Preusmerjamo vas na prijavo…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Komentiraj",
+    "asked_of_me": "namenjeni meni",
+    "back_to_editor": "Nazaj v urejevalnik",
+    "behind": "Objavljeno besedilo se je medtem spremenilo (nove različice: {n}). Pred objavo posodobite ta pregled.",
+    "behind_warning": "Objavljeno besedilo se je spremenilo, medtem ko je bil pregled odprt. Nič ni bilo prepisano.",
+    "comment": "Objavi",
+    "comment_placeholder": "Kaj pa ta del?",
+    "invite": "Povabi",
+    "invite_placeholder": "ID uporabnika",
+    "invite_reviewer": "Povabi pregledovalca",
+    "kind_article": "Pregled članka",
+    "kind_change": "Pregled sprememb",
+    "loading": "Nalaganje…",
+    "mark_done": "Označi kot končan",
+    "my_reviews": "Moji pregledi",
+    "n_open_comments": "Odprti komentarji: {n}",
+    "n_reviewers": "Pregledovalci: {n}",
+    "none_yet": "Pregledov še ni.",
+    "not_found": "Ta pregled ni na voljo.",
+    "nothing_to_review": "Ni česa pregledati — vaš osnutek se ujema z objavljenim besedilom.",
+    "publish": "Objavi",
+    "published": "Objavljeno",
+    "request_review": "Zahtevaj pregled",
+    "resolve": "Razreši",
+    "review": "Preglej",
+    "reviewer_invited": "Pregledovalec povabljen",
+    "start_self_review": "Začni samopregled",
+    "started_by_me": "ki sem jih začel-a",
+    "state_closed": "umaknjen",
+    "state_completed": "končan",
+    "state_merged": "objavljen",
+    "state_open": "odprt",
+    "withdraw": "Umakni"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sankcionirane entitete — osebe, organizacije, pokritost režima in ujemanje podjetij",
-    "top_sanction_regimes": "Glavni režimi sankcij"
+    "top_sanction_regimes": "Glavni režimi sankcij",
+    "doc_title": "Kakovost podatkov o sankcijah — Dargle",
+    "total_sanctioned_entities": "Sankcionirani subjekti skupaj",
+    "persons": "Osebe",
+    "organisations": "Organizacije",
+    "matched_to_companies": "Povezani s podjetji",
+    "company_match_rate": "Delež povezanih s podjetji"
   },
   "schema_panel": {
     "schema": "Shema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Metrike cevovoda niso na voljo.",
-    "no_events_recorded_in_the_window": "V oknu ni zabeleženih dogodkov."
+    "no_events_recorded_in_the_window": "V oknu ni zabeleženih dogodkov.",
+    "pipeline_health": "Stanje cevovoda",
+    "events": "Dogodki"
   },
   "sparql": {
-    "discoverable_json": "vrne isto dokumentacijo kot JSON.",
     "endpoint": "Končna točka",
     "endpoint_url": "URL končne točke",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Poizvedujte po odprtih zbirkah podatkov, ki jih Dargle zrcali — pravu EU iz EUR-Lex (CELLAR), tezavru EuroVoc in Wikipodatkih — neposredno iz brskalnika ali povežite končno točko z OpenRefine, zvezkom ali lastnimi orodji. Po Dargleovem lastnem grafu podjetij, pogodb in organov poizvedujete v Data Studiu.",
     "limits": "Omejitve",
     "method": "Metoda",
-    "post": "POST",
     "query_cap_note": "Omejitev poizvedbe 4 KB; samo branje (SELECT / ASK / CONSTRUCT / DESCRIBE). Ključne besede UPDATE so zavrnjene.",
     "query_failed": "Poizvedba ni uspela:",
     "response": "Odziv",
@@ -2294,11 +2566,8 @@
     "no_rows": "Poizvedba se je izvedla in ni našla ničesar.",
     "query_returned_no_projected_columns": "Poizvedba ni vrnila nobenih projiciranih stolpcev.",
     "example_queries": "Primeri poizvedb",
-    "click": "Kliknite",
     "use_this_query": "Uporabi to poizvedbo",
-    "drop_query_into_editor_hint": "da eno vstavite v zgornji urejevalnik.",
     "vocabularies_note": "Vsako zrcalo ohranja besednjak svojega vira: ontologijo CELLAR (cdm:) za pravo EU, SKOS za EuroVoc in lastne lastnosti Wikipodatkov.",
-    "row": "vrstica",
     "triple_store_inventory": "Popis shrambe trojčkov — vsak poimenovani graf",
     "sanity_check_store_data": "Preverjanje smiselnosti: prikazuje, kateri podatki so trenutno v shrambi.",
     "eu_act_by_celex": "Akt EU po številki CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Kaj Wikipodatki pravijo o Evropski komisiji",
     "wikidata_facts_hint": "Neposredne trditve iz zrcala Wikipodatkov. Zamenjajte Q8880 s katerim koli identifikatorjem Wikipodatkov.",
     "first_look": "Prvi pogled na shrambo",
-    "first_look_hint": "Deset trojčkov naravnost iz grafa — najhitrejša preverba, da vse deluje."
+    "first_look_hint": "Deset trojčkov naravnost iz grafa — najhitrejša preverba, da vse deluje.",
+    "method_details": "{post} s telesom vrste {type} {body}. {get} vrne isto dokumentacijo kot JSON.",
+    "rows_in_ms": "ni vrstic ({ms} ms) | {count} vrstica ({ms} ms) | Vrstice: {count} ({ms} ms)",
+    "use_this_query_hint": "Kliknite {button}, da primer vstavite v urejevalnik zgoraj."
   },
   "story_editor_toolbar": {
     "blockquote": "Blokovni navedek",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Prečrtano",
     "table": "Tabela",
     "underline_u": "Podčrtano (⌘U)",
-    "widget_from_pocket": "Pripomoček iz Pocketa"
+    "widget_from_pocket": "Pripomoček iz Pocketa",
+    "enter_url": "Vnesite URL",
+    "bold": "Krepko",
+    "italic": "Ležeče",
+    "underline": "Podčrtano",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Podatkovni studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Viri",
     "this_project_has_no_queries_yet": "Ta projekt še nima poizvedb.",
     "step_2_combine": "2 · Združi",
-    "duckdb_sql_over": "— DuckDB SQL nad",
     "your_sources": "vaši viri",
-    "runs_in_your_browser": "(izvaja se v vašem brskalniku)",
     "combining": "Združevanje…",
     "run_combine": "Zaženi in združi",
-    "rows": "vrstice",
     "step_3_plot": "3 · Graf",
     "chart": "Grafikon",
     "nuts_column": "Stolpec NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Črta",
     "correlation": "Korelacija",
     "stat": "Statistika",
-    "map": "Zemljevid"
+    "map": "Zemljevid",
+    "untitled_plot": "Grafikon brez naslova",
+    "edit_the_join_keys": "uredite ključe združevanja",
+    "pick_at_least_one_query": "Izberite vsaj eno poizvedbo za združevanje",
+    "plot_fallback_name": "grafikon",
+    "duckdb_sql_over_sources": "— DuckDB SQL nad viri {sources} (teče v vašem brskalniku)",
+    "rows_count": "ni vrstic | 1 vrstica | Vrstice: {count}"
   },
   "studio_project": {
     "studio": "Podatkovni studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Napišite svojo poizvedbo — Ctrl/Cmd+Enter za zagon",
     "running": "Izvajanje…",
     "run_query": "Zaženi poizvedbo",
-    "rows": "vrstice",
-    "cols": "stolpci",
     "query_ran_no_rows": "Poizvedba uspešno izvedena — ni vrnjenih vrstic.",
     "showing_first_100_of": "Prikaz prvih 100 od",
     "rows_2": "vrstic.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Sprejmi",
     "proposal_reject": "Zavrni",
     "proposal_applying": "Uporabljam…",
-    "proposal_error": "Spremembe ni bilo mogoče shraniti: {error}"
+    "proposal_error": "Spremembe ni bilo mogoče shraniti: {error}",
+    "rows_count": "ni vrstic | 1 vrstica | Vrstice: {count}",
+    "columns_count": "ni stolpcev | 1 stolpec | Stolpci: {count}"
   },
   "studio_share_modal": {
     "share": "Deli",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div. donos",
     "week_52_high": "52-t. najvišja",
     "week_52_low": "52-t. najnižja",
-    "all": "Vse"
+    "all": "Vse",
+    "period_months": "{n} mes.",
+    "period_years": "{n} l.",
+    "could_not_load_price_data": "Podatkov o cenah za {name} ni bilo mogoče naložiti.",
+    "no_price_data_in_period": "Za {name} v izbranem obdobju ni podatkov o cenah.",
+    "open": "Otvoritvena",
+    "open_short": "Otv.",
+    "high": "Najvišja",
+    "high_short": "Maks.",
+    "low": "Najnižja",
+    "low_short": "Min.",
+    "close": "Zaključna",
+    "close_short": "Zak.",
+    "could_not_load_price_data_unnamed": "Podatkov o cenah za to entiteto ni bilo mogoče naložiti.",
+    "no_price_data_in_period_unnamed": "Za to entiteto v izbranem obdobju ni podatkov o cenah."
   },
   "table_controls_overlay": {
     "add_row": "+ Vrstica",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Dodaj oznako…",
     "remove_tag_aria": "Odstrani oznako {tag}",
-    "tags": "Oznake"
+    "tags": "Oznake",
+    "max_tags_reached": "Dosežena je omejitev {count} oznake. Odstranite jo, če želite dodati drugo. | Dosežena je omejitev {count} oznake. Odstranite jo, če želite dodati drugo. | Dosežena je omejitev {count} oznak. Odstranite eno, če želite dodati drugo."
   },
   "theme": {
     "dark": "Temna",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Še ni namenske nadzorne plošče.",
     "deeper_insights": "Poglobljeni vpogledi",
     "coming_soon": "kmalu na voljo",
-    "no_configuration_yet": "Ta tema še nima konfiguracije."
+    "no_configuration_yet": "Ta tema še nima konfiguracije.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Odpri nadzorno ploščo {source} →"
   },
   "ticker_card": {
     "active": "Aktiven",
@@ -2521,13 +2822,10 @@
     "close_financials": "Zapri finance",
     "history": "Zgodovina",
     "taking_longer_than_expected": "Traja dlje, kot je bilo pričakovano…",
-    "data_as_of": "podatki na dan",
     "link_copied": "Povezava kopirana",
     "copy_link": "Kopiraj povezavo",
     "copied": "Kopirano!",
     "copy_link_to_this_view": "Kopiraj povezavo do tega pogleda",
-    "could_not_load_data_for": "Podatkov ni bilo mogoče naložiti za",
-    "this_entity": "ta subjekt",
     "annual_data": "Letni podatki",
     "metric": "Metrika",
     "averages": "Povprečja",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Povpr. donos FCF",
     "avg_div_yield": "Povpr. div. donos",
     "free_cashflow": "Prosti denarni tok",
-    "net_margin": "Čista marža"
+    "net_margin": "Čista marža",
+    "years_short": "{n} l.",
+    "entity_profile": "Profil entitete",
+    "view_financial_overview": "Finančni pregled",
+    "view_enterprise_valuation": "Vrednotenje podjetja",
+    "view_price_summary": "Povzetek cen",
+    "view_income_growth": "Prihodki in rast",
+    "view_cash_flow": "Denarni tokovi",
+    "view_balance_sheet": "Bilanca stanja",
+    "view_fundamentals": "Temeljni kazalniki",
+    "not_available": "ni pod.",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "podatki za leto {year}",
+    "could_not_load_data_for_name": "Podatkov za {name} ni bilo mogoče naložiti.",
+    "could_not_load_data_for_this_entity": "Podatkov za to entiteto ni bilo mogoče naložiti."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Ni najdenih tikerjev za &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Trgovinski odnosi organ-podjetje materializirani iz pogodb",
     "trade_edges": "Trgovinski robovi",
     "counts_derive_live": "Števila se izpeljejo v živo iz verige na naročilo",
-    "chain_no_materialised_cache": "veriga. Ni materializiranega predpomnilnika; številke vedno odražajo trenutni graf."
+    "chain_no_materialised_cache": "veriga. Ni materializiranega predpomnilnika; številke vedno odražajo trenutni graf.",
+    "doc_title": "Kakovost podatkov trgovinskih robov — Dargle",
+    "trade_pairs": "Trgovinski pari",
+    "total_eur_value": "Skupna vrednost v EUR",
+    "total_contracts": "Pogodbe skupaj",
+    "live_counts_note": "Števila se izpeljejo v živo iz verige {chain} na naročilo. Ni materializiranega predpomnilnika; številke vedno odražajo trenutni graf."
   },
   "translations": {
     "label": "Prevodi",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Statistike shrambe trojic ni bilo mogoče naložiti:",
     "this_environment_has_no_rdf_store": "To okolje nima povezane shrambe RDF — grafi RDF sankcij, prijav in drugi grafi faze 2 obstajajo samo tam, kjer je",
     "is_set_on_the_gmr_api_deployment": "nastavljeno na uvedbi fontem-api. Za žive številke preverite nadzorno ploščo staging ali prod.",
-    "assertions_in_this_graph": "trditev v tem grafu."
+    "assertions_in_this_graph": "trditev v tem grafu.",
+    "doc_title": "Shramba trojčkov — Dargle",
+    "subtitle": "Inventar RDF v shrambi Virtuoso — skupne vrednosti, števila po imenovanih grafih ter oblika razredov/predikatov vsakega grafa. Pridobljeno s SPARQL nad {graphs}.",
+    "load_error": "Statistike shrambe trojčkov ni bilo mogoče naložiti: {error}",
+    "no_rdf_store": "To okolje nima povezane shrambe RDF — grafi RDF sankcij, prijav in drugi grafi faze 2 obstajajo samo tam, kjer je na uvedbi fontem-api nastavljeno {setting}. Za žive številke preverite nadzorno ploščo staging ali prod.",
+    "total_triples": "Trojice skupaj",
+    "named_graphs": "Imenovani grafi",
+    "snapshot_taken": "Posnetek ustvarjen",
+    "no_type_assertions": "V tem grafu ni trditev {predicate}."
   },
   "user_profile": {
     "articles": "Članki",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Od kod ste",
     "home_region_hint": "Pustite prazno za uporabo zaznane lokacije:",
-    "home_detected": "(zaznano iz vaše lokacije)"
+    "home_detected": "(zaznano iz vaše lokacije)",
+    "ent_request": "zahtevo",
+    "ent_data_project": "projekt",
+    "ent_other": "drugo",
+    "activity_translated": "Prevedel-a {entity}",
+    "activity_post": "Poslal-a zahtevo {entity}",
+    "activity_put": "Poslal-a zahtevo {entity}",
+    "activity_patch": "Poslal-a zahtevo {entity}",
+    "activity_delete": "Poslal-a zahtevo {entity}",
+    "activity_query_added": "Dodal-a poizvedbo {entity}",
+    "activity_query_updated": "Posodobil-a poizvedbo {entity}",
+    "activity_query_deleted": "Izbrisal-a poizvedbo {entity}",
+    "activity_plot_added": "Dodal-a grafikon {entity}",
+    "activity_plot_updated": "Posodobil-a grafikon {entity}",
+    "activity_plot_deleted": "Izbrisal-a grafikon {entity}",
+    "activity_other": "Spremenil-a {entity}"
   },
   "valuation": {
     "averages": "Povprečja"
@@ -2738,7 +3080,8 @@
     "col_decision": "Odločitev",
     "corrected_placeholder": "Popravljena vrednost v €",
     "action_correct": "Popravi",
-    "action_bogus": "Neverodostojno"
+    "action_bogus": "Neverodostojno",
+    "decided_counts": "(popravljeno: {corrected} · potrjeno kot neverodostojno: {bogus})"
   },
   "verify_email": {
     "confirming_your_email": "Potrjevanje vašega e-poštnega naslova…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Nadaljuj v Dargle",
     "the_link_may_have_expired": "Povezava je morda potekla ali je bila že uporabljena. Prijavite se in zahtevajte novo potrditveno e-pošto iz pasice na vrhu.",
     "go_to_dargle": "Pojdi v Dargle",
-    "couldnt_confirm_your_email": "E-poštnega naslova ni bilo mogoče potrditi"
+    "couldnt_confirm_your_email": "E-poštnega naslova ni bilo mogoče potrditi",
+    "link_missing_token": "Tej povezavi manjka potrditveni žeton."
   },
   "wealth": {
     "load_error": "Podatkov o premoženju ni bilo mogoče naložiti.",
@@ -3071,5 +3415,138 @@
     "submit": "Vprašaj",
     "sign_in_first": "Najprej se prijavite",
     "visitor_notice": "Niste prijavljeni. Vaše vprašanje ostane zasebno za ta brskalnik in skrbnike Dargle, imate pa nekaj brezplačnih vprašanj. Prijavite se, da boste lahko spraševali brez omejitev in odgovore obdržali v svojem računu."
+  },
+  "source_health": {
+    "no_runs": "ni zagonov",
+    "just_now": "pravkar",
+    "dlq_pct": "{pct} v DLQ",
+    "run_running": "v teku",
+    "run_failed": "neuspešno",
+    "freshness_hint": "svežina: {age}",
+    "events_total": "skupaj ni dogodkov | skupaj {count} dogodek | Dogodki skupaj: {count}",
+    "last_30_days_unit": "30 dni",
+    "deadlettered_events": "ni dogodkov v DLQ | {count} dogodek v DLQ | Dogodki v DLQ: {count}"
+  },
+  "errors": {
+    "status": {
+      "400": "Ta zahteva ni bila sprejeta.",
+      "401": "Znova se prijavite.",
+      "403": "Za to nimate dovoljenja.",
+      "404": "Ni najdeno.",
+      "409": "Medtem se je nekaj spremenilo. Znova naložite stran in poskusite znova.",
+      "413": "Podatki za pošiljanje so preveliki.",
+      "422": "Del poslanih podatkov ni veljaven.",
+      "429": "Preveč zahtev. Počakajte trenutek in poskusite znova.",
+      "server": "Na naši strani je prišlo do napake. Poskusite znova pozneje.",
+      "other": "Zahteva ni uspela (napaka {status})."
+    },
+    "session_expired": "Seja je potekla. Znova se prijavite.",
+    "upload_failed": "Nalaganje ni uspelo. Poskusite znova.",
+    "verify_link_invalid": "Potrditvena povezava je neveljavna ali je potekla.",
+    "resend_failed": "Potrditvenega e-poštnega sporočila ni bilo mogoče znova poslati.",
+    "reset_link_invalid": "Povezava za ponastavitev gesla je neveljavna ali je potekla.",
+    "try_again": "Prišlo je do napake. Poskusite znova.",
+    "code": {
+      "account_banned": "Ta račun je bil prepovedan.",
+      "account_locked": "Preveč neuspešnih poskusov prijave. Poskusite znova čez {minutes} min.",
+      "invalid_credentials": "Napačen e-poštni naslov ali geslo.",
+      "email_registered": "Račun s tem e-poštnim naslovom že obstaja.",
+      "password_too_short": "Geslo mora imeti vsaj {min} znakov.",
+      "password_too_long": "Geslo je predolgo: največ {max} bajtov (manj znakov, če vsebuje znake s strešicami ali emodžije).",
+      "google_sign_in_failed": "Prijava z Googlom ni uspela. Poskusite znova.",
+      "google_email_unverified": "Google tega e-poštnega naslova ni potrdil.",
+      "verify_link_invalid": "Ta potrditvena povezava je neveljavna, je potekla ali je bila že uporabljena.",
+      "reset_link_invalid": "Ta povezava za ponastavitev gesla je neveljavna, je potekla ali je bila že uporabljena.",
+      "sign_in_required": "Za to se prijavite.",
+      "email_not_verified": "Najprej potrdite svoj e-poštni naslov.",
+      "account_restricted": "Vaš račun tega trenutno ne more storiti.",
+      "trust_level_new_user": "Vaš račun tega še ne more storiti.",
+      "trust_level_commenter": "Vaš račun tega še ne more storiti. To bo mogoče, ko boste sodelovali nekoliko dlje.",
+      "trust_level_contributor": "Za to potrebujete račun sodelavca.",
+      "trust_level_moderator": "To lahko storijo samo moderatorji.",
+      "trust_level_admin": "To lahko storijo samo skrbniki.",
+      "not_allowed": "Do tega nimate dostopa.",
+      "store_unavailable": "Podatkovna storitev ni dosegljiva. Poskusite znova čez trenutek.",
+      "ask_rate_limited": "Preveč vprašanj s tega naslova. Poskusite znova pozneje.",
+      "answer_owner_only": "To lahko stori samo oseba, ki je vprašala.",
+      "answer_being_written": "Ta odgovor se še piše. Poskusite znova, ko bo končan.",
+      "answer_no_text": "Ta odgovor še nima besedila.",
+      "changed_since_opened": "Od odprtja se je nekaj spremenilo. Znova naložite stran, da vidite najnovejšo različico.",
+      "review_behind": "Objavljeno besedilo se je spremenilo, odkar je bil ta predlog podan.",
+      "review_no_draft": "Nimate osnutka, ki bi ga lahko predlagali.",
+      "review_draft_unchanged": "Vaš osnutek je enak objavljenemu besedilu.",
+      "review_nothing_yet": "Ta članek še nima ničesar za pregled.",
+      "review_nothing_to_publish": "V tem pregledu ni ničesar za objavo.",
+      "review_closed": "Ta pregled je že zaprt.",
+      "comment_empty": "Komentar mora vsebovati besedilo.",
+      "name_required": "Vnesite ime.",
+      "owner_change_other": "Vloge drugega lastnika ne morete spremeniti. Spremeni jo lahko sam ali skrbnik.",
+      "owner_grant_owner_only": "Samo lastnik lahko nekoga določi za lastnika.",
+      "owner_last": "Vedno mora obstajati vsaj en lastnik. Najprej za lastnika določite drugega člana.",
+      "owner_remove_other": "Drugega lastnika ne morete odstraniti. Lahko odide sam ali pa ga odstrani skrbnik.",
+      "title_too_short": "Naslov je prekratek.",
+      "title_too_long": "Naslov je daljši od dovoljenega (največ {max} znakov).",
+      "text_too_short": "Besedilo je prekratko.",
+      "text_too_long": "Besedilo je daljše od dovoljenega (največ {max} znakov).",
+      "appeal_too_short": "Pritožba je prekratka.",
+      "appeal_too_long": "Pritožba je daljša od dovoljene (največ {max} znakov).",
+      "post_cooldown": "Po kratkem premoru lahko znova objavljate.",
+      "posts_pending": "Počakajte, da bodo vaši prejšnji prispevki preverjeni.",
+      "posts_hourly_limit": "V tej uri ste objavili veliko prispevkov. Poskusite znova pozneje.",
+      "discussion_not_open": "Ta razprava še ni odprta za komentarje.",
+      "own_discussion_voice": "Lastni razpravi ne morete dati glasu.",
+      "author_or_moderator_only": "To lahko stori samo avtor ali moderator.",
+      "own_post_report": "Lastnega prispevka ne morete prijaviti.",
+      "already_appealed": "Zoper ta prispevek je bila pritožba že vložena.",
+      "appeal_not_blocked": "Pritožiti se je mogoče samo zoper blokiran prispevek.",
+      "already_flagged": "To ste že prijavili.",
+      "photo_post_removed": "Fotografije je mogoče dodati samo prispevku, ki je še objavljen.",
+      "caption_too_long": "Napis je daljši od dovoljenega (največ {max} znakov).",
+      "too_many_photos": "Največje število fotografij v prispevku: {max}.",
+      "photos_daily_limit": "Danes ste dodali veliko fotografij. Poskusite znova jutri.",
+      "photo_type": "Fotografija mora biti slika JPEG, PNG ali WebP.",
+      "file_rejected": "Te datoteke ni mogoče uporabiti. Naložite sliko JPEG, PNG, WebP ali SVG primerne velikosti.",
+      "issue_closed": "Ta težava je zaprta za nove komentarje.",
+      "flower_cap": "Tej zgodbi ste že podarili največje število cvetov ({max}).",
+      "too_many_regions": "Največje število hkrati spremljanih regij: {max}.",
+      "too_many_watches": "Največje število hkratnih spremljanj: {max}. Najprej odstranite eno.",
+      "visitor_message_too_long": "To sporočilo ima {length} znakov; brez računa je omejitev {limit}. Za daljša vprašanja se prijavite.",
+      "visitor_rate_limited": "Preveč vprašanj pomočniku s tega naslova. Za nadaljevanje se prijavite ali poskusite znova pozneje.",
+      "assistant_failed": "Pri pomočniku je prišlo do napake. Poskusite znova.",
+      "assistant_unavailable": "Pomočnik trenutno ni na voljo. Poskusite znova pozneje.",
+      "turn_too_long": "Pomočnik je potreboval predolgo in je bil ustavljen. Vprašajte znova, morda v manjših korakih.",
+      "turn_restarted": "Pomočnika je prekinil ponovni zagon strežnika. Vprašajte znova.",
+      "turn_lost": "Pomočnik se je nehal odzivati, verjetno zaradi ponovnega zagona strežnika. Vprašajte znova.",
+      "turn_failed": "Pri pomočniku je prišlo do notranje napake in odgovor je bil prekinjen. Poskusite znova."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Potrdite svoj e-poštni naslov, da boste lahko objavljali, komentirali in spremljali teme. Povezavo boste našli v svojem e-poštnem predalu.",
+    "sent_check_inbox": "Poslano — preverite svoj e-poštni predal.",
+    "sending": "Pošiljanje…",
+    "resend_email": "Znova pošlji e-pošto"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Ta shranjeni grafikon uporablja staro vdelano obliko in ga ni več mogoče prikazati. Znova ga dodajte z nadzorne plošče kakovosti podatkov."
+  },
+  "user_avatar": {
+    "signed_in": "Prijavljeni"
+  },
+  "maplibre": {
+    "zoom_in": "Povečaj",
+    "zoom_out": "Pomanjšaj",
+    "reset_bearing": "Povlecite za vrtenje zemljevida, kliknite za ponastavitev proti severu",
+    "toggle_attribution": "Pokaži/skrij navedbo virov",
+    "map_feedback": "Povratne informacije o zemljevidu",
+    "map": "Zemljevid",
+    "map_marker": "Oznaka na zemljevidu",
+    "close_popup": "Zapri pojavno okno",
+    "osm_attribution": "© sodelavci {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Neznan grafikon"
+  },
+  "viz_embed": {
+    "unknown_type": "Neznana vrsta vizualizacije."
   }
 }

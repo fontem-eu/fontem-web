@@ -1,5 +1,6 @@
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 /**
  * One EU cohesion grant (a Kohesio project), keyed by its disclosure_id —
@@ -13,10 +14,7 @@ import { fetchRetrying } from './_retry.js'
 export async function getGrant(id) {
   const res = await fetchRetrying(withLang(`/api/cohesion-grants/${encodeURIComponent(id)}`))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    const err = new Error(`HTTP ${res.status}: ${text}`)
-    err.status = res.status
-    throw err
+    throw await apiError(res)
   }
   return res.json()
 }

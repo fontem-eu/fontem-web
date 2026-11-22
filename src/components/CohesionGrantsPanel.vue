@@ -48,9 +48,8 @@ const hasGrants = computed(() => (data.value?.grant_count || 0) > 0)
   >
     <h2>{{ $t('cohesion_grants_panel.eu_cohesion_grants') }}</h2>
     <p class="cg-sub" data-testid="cohesion-grants-summary">
-      {{ data.grant_count.toLocaleString() }}
-      {{ $t('cohesion_grants_panel.grant') }}{{ data.grant_count === 1 ? '' : 's' }} {{ $t('cohesion_grants_panel.attained') }}
-      · {{ fmtEur(data.total_eu_contribution) }} {{ $t('cohesion_grants_panel.eu_contribution') }}
+      {{ $t('cohesion_grants_panel.grants_attained', { count: data.grant_count.toLocaleString(uiLang || undefined) }, data.grant_count) }}
+      · {{ $t('cohesion_grants_panel.eu_contribution_amount', { amount: fmtEur(data.total_eu_contribution) }) }}
     </p>
     <div class="cg-scroll">
       <table class="cg-table">

@@ -1,10 +1,13 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, filingFieldBars, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'ESEF Data Quality — Dargle' })
+const { t } = useI18n()
+useDocTitle('esef_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -12,7 +15,7 @@ onMounted(async () => {
   loading.value = false
 })
 const countryBars = computed(() => (data.value?.by_country || []).map(c => ({ label: c.country, value: c.count })))
-const fieldBars = computed(() => Object.entries(data.value?.field_coverage || {}).map(([k, v]) => ({ label: k.replace(/_/g, ' '), value: v })))
+const fieldBars = computed(() => filingFieldBars(t, data.value?.field_coverage))
 </script>
 <template>
   <div class="dq"><header class="dq-hdr"><div><router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link><h1>{{ $t('esef_d_q.eu_esef_financials') }}</h1><p class="dq-sub">{{ $t('esef_d_q.european_financial_statements_xbrl_cover') }}</p></div><ThemeToggle /></header>
@@ -23,18 +26,18 @@ const fieldBars = computed(() => Object.entries(data.value?.field_coverage || {}
       <div class="dq-stats"><PocketableChart
         chart="stat"
         chart-key="esef_companies"
-        :chart-props="{ value: data.companies.toLocaleString(), label: 'EU Companies' }"
-        name="EU Companies"
+        :chart-props="{ value: fmtNum(data.companies), label: $t('esef_d_q.eu_companies') }"
+        :name="$t('esef_d_q.eu_companies')"
       /><PocketableChart
         chart="stat"
         chart-key="esef_financial_years"
-        :chart-props="{ value: data.financial_years.toLocaleString(), label: 'Financial Years' }"
-        name="Financial Years"
+        :chart-props="{ value: fmtNum(data.financial_years), label: $t('data_quality.financial_years') }"
+        :name="$t('data_quality.financial_years')"
       /></div>
       <section class="dq-section"><h2>{{ $t('app.filings_by_year') }}</h2><PocketableChart
         chart="ts_bar"
         chart-key="esef_by_year"
-        :chart-props="{ data: data.by_year, valueLabel: 'Filings' }"
+        :chart-props="{ data: data.by_year, valueLabel: $t('data_quality.filings') }"
         :name="$t('app.filings_by_year')"
       /></section>
       <section class="dq-section"><h2>{{ $t('esef_d_q.filings_by_country') }}</h2><PocketableChart

@@ -11,6 +11,10 @@ import { ref, onMounted } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { getAccessToken } from '../api/session.js'
 import { contractPath } from '../utils/contractPath.js'
+import { useI18n } from 'vue-i18n'
+import { currentLang } from '../composables/useLang.js'
+
+const { t } = useI18n()
 
 /**
  * These routes are restricted to platform data admins (fontem-api
@@ -24,7 +28,7 @@ function authHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
-onMounted(() => { document.title = 'Value Review — Dargle' })
+onMounted(() => { document.title = `${t('value_review.title')} — Dargle` })
 
 const items = ref([])
 const counts = ref({})
@@ -69,7 +73,7 @@ async function decide(item, action) {
 
 function fmt(v) {
   if (v == null) return '—'
-  return new Intl.NumberFormat('en', {
+  return new Intl.NumberFormat(currentLang() || undefined, {
     style: 'currency', currency: 'EUR', notation: 'compact',
     maximumFractionDigits: 1,
   }).format(v)
@@ -91,7 +95,7 @@ function fmt(v) {
     <div v-else-if="state === 'empty'" class="vr-muted" data-testid="vr-empty">
       {{ $t('value_review.empty') }}
       <span v-if="counts.corrected || counts.confirmed_bogus">
-        ({{ counts.corrected || 0 }} corrected · {{ counts.confirmed_bogus || 0 }} confirmed bogus)
+        {{ $t('value_review.decided_counts', { corrected: counts.corrected || 0, bogus: counts.confirmed_bogus || 0 }) }}
       </span>
     </div>
 

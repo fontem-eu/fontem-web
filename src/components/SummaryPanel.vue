@@ -2,11 +2,18 @@
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
 import { fetchPriceHistory, fetchFundamentals } from '../api/gmr.js'
+import { useI18n } from 'vue-i18n'
 import { fmtPrice, fmtUsd } from '../utils/format.js'
+import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
   symbol: { type: String, required: true },
 })
+
+const { t } = useI18n()
+// Dates and figures in the reader's language; the chart redraws on a switch.
+const { lang } = useLang()
+const locale = () => lang.value || undefined
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const isUuid = computed(() => UUID_RE.test(props.symbol || ''))
@@ -21,9 +28,11 @@ const companyName  = ref(null)
 const exchange     = ref(null)
 // What to call this entity in inline copy ("Could not load price for X").
 // Prefer the resolved company name; fall back to the bare symbol only
-// when it's a human-readable ticker, never when it's a raw UUID.
+// when it's a human-readable ticker, never when it's a raw UUID. With
+// neither, the message says "this entity" as a whole sentence of its own,
+// since a phrase dropped into another sentence cannot decline.
 const displayLabel = computed(
-  () => companyName.value || (isUuid.value ? 'this entity' : props.symbol),
+  () => companyName.value || (isUuid.value ? null : props.symbol),
 )
 const currentPrice = ref(null)
 const priceChange  = ref(null)
@@ -31,13 +40,14 @@ const pctChange    = ref(null)
 // tooltip shape: date, open, high, low, close, volume, svgX, isUp
 const tooltip      = ref(null)
 
+// "1M", "3Y": the letters abbreviate English words, so they are messages.
 const PERIODS = [
-  { key: '1m',  label: '1M'  },
-  { key: '6m',  label: '6M'  },
-  { key: '1y',  label: '1Y'  },
-  { key: '3y',  label: '3Y'  },
-  { key: '5y',  label: '5Y'  },
-  { key: '10y', label: '10Y' },
+  { key: '1m',  label: 'summary_panel.period_months', n: 1  },
+  { key: '6m',  label: 'summary_panel.period_months', n: 6  },
+  { key: '1y',  label: 'summary_panel.period_years',  n: 1  },
+  { key: '3y',  label: 'summary_panel.period_years',  n: 3  },
+  { key: '5y',  label: 'summary_panel.period_years',  n: 5  },
+  { key: '10y', label: 'summary_panel.period_years',  n: 10 },
   { key: 'all', label: 'summary_panel.all' },
 ]
 
@@ -64,9 +74,9 @@ const statsBar = computed(() => {
   if (!s) return []
   return [
     { label: 'summary_panel.mkt_cap',  value: fmtUsd(s.marketCap) },
-    { label: 'summary_panel.avg_pe',  value: s.pe       == null ? '—' : Number(s.pe).toFixed(1) },
-    { label: 'summary_panel.beta',     value: s.beta     == null ? '—' : Number(s.beta).toFixed(2) },
-    { label: 'summary_panel.div_yld',  value: s.divYield == null ? '—' : `${Number(s.divYield).toFixed(1)}%` },
+    { label: 'summary_panel.avg_pe',  value: s.pe       == null ? '—' : fmtNumber(Number(s.pe), 1) },
+    { label: 'summary_panel.beta',     value: s.beta     == null ? '—' : fmtNumber(Number(s.beta), 2) },
+    { label: 'summary_panel.div_yld',  value: s.divYield == null ? '—' : fmtPercent(s.divYield, 1) },
     { label: 'summary_panel.week_52_high', value: fmtPrice(s.high52) },
     { label: 'summary_panel.week_52_low',  value: fmtPrice(s.low52) },
   ]
@@ -195,7 +205,7 @@ function drawChart() {
     .call(
       d3.axisLeft(yPrice)
         .ticks(5)
-        .tickFormat((d) => `$${d3.format(',.0f')(d)}`)
+        .tickFormat((d) => `$${fmtNumber(d, 0)}`)
         .tickSize(0)
     )
     .call((g) => g.select('.domain').remove())
@@ -204,14 +214,17 @@ function drawChart() {
     )
 
   // ── X axis ──────────────────────────────────────────────────
-  let xTickFmt
+  // Month names in the reader's language, not d3's English ones.
+  let tickOpts
   if (data.length <= 35) {
-    xTickFmt = d3.timeFormat('%b %d')
+    tickOpts = { month: 'short', day: '2-digit' }
   } else if (data.length <= 200) {
-    xTickFmt = d3.timeFormat('%b %y')
+    tickOpts = { month: 'short', year: '2-digit' }
   } else {
-    xTickFmt = d3.timeFormat('%Y')
+    tickOpts = { year: 'numeric' }
   }
+  const tickDtf = new Intl.DateTimeFormat(locale(), tickOpts)
+  const xTickFmt = (d) => tickDtf.format(d)
   svg.append('g')
     .attr('transform', `translate(0,${M.top + MAIN_H + 4})`)
     .call(
@@ -263,7 +276,7 @@ function drawChart() {
     .attr('x', M.left - 4).attr('y', volTop - 3)
     .attr('text-anchor', 'end')
     .attr('fill', mutedCol).attr('font-size', 10)
-    .text('Vol')
+    .text(t('summary.vol'))
 
   svg.append('g').attr('class', 'volume')
     .selectAll('rect').data(data).join('rect')
@@ -335,6 +348,8 @@ const tooltipStyle = computed(() => {
 // ── Watchers ────────────────────────────────────────────────────
 
 watch(() => [props.symbol, period.value], loadData, { immediate: true })
+// The axes are drawn by d3, outside Vue: redraw them in the new language.
+watch(lang, () => { if (bars.value.length) drawChart() })
 
 // ── Responsive resize ───────────────────────────────────────────
 
@@ -352,29 +367,45 @@ onBeforeUnmount(() => {
 
 // ── Formatting helpers ──────────────────────────────────────────
 
+function fmtNumber(n, decimals) {
+  return new Intl.NumberFormat(locale(), {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+  }).format(n)
+}
+
+/** A percentage given as 3.5 (not 0.035), in the reader's language. */
+function fmtPercent(n, decimals, signed = false) {
+  return new Intl.NumberFormat(locale(), {
+    style: 'percent',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    signDisplay: signed ? 'exceptZero' : 'auto',
+  }).format(Number(n) / 100)
+}
+
 function fmtChange(n) {
   if (n == null) return ''
-  return `${n >= 0 ? '+' : ''}$${Math.abs(n).toFixed(2)}`
+  return `${n >= 0 ? '+' : '-'}$${fmtNumber(Math.abs(n), 2)}`
 }
 
 function fmtPct(n) {
   if (n == null) return ''
-  return `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`
+  return fmtPercent(n, 2, true)
 }
 
 function fmtVol(n) {
   if (n == null) return '—'
-  if (n >= 1e9) return `${(n / 1e9).toFixed(1)}B`
-  if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`
-  if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`
-  return String(Math.round(n))
+  return new Intl.NumberFormat(locale(), {
+    notation: 'compact', maximumFractionDigits: 1,
+  }).format(n)
 }
 
 function fmtDate(s) {
   if (!s) return ''
-  const [y, m, d] = s.split('-')
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-  return `${months[Number.parseInt(m, 10) - 1]} ${Number.parseInt(d, 10)}, ${y}`
+  const [y, m, d] = s.split('-').map((part) => Number.parseInt(part, 10))
+  return new Intl.DateTimeFormat(locale(), {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, d)))
 }
 </script>
 
@@ -426,7 +457,7 @@ function fmtDate(s) {
         :data-testid="`period-${p.key}`"
         @click="period = p.key"
       >
-        {{ $t(p.label) }}
+        {{ $t(p.label, { n: p.n }) }}
       </button>
     </div>
 
@@ -445,12 +476,12 @@ function fmtDate(s) {
 
     <!-- ── Error ─────────────────────────────────────────────── -->
     <div v-else-if="hasError" class="summary-state" data-testid="summary-error">
-      <span style="color: var(--negative)">Could not load price data for {{ displayLabel }}.</span>
+      <span style="color: var(--negative)">{{ displayLabel ? $t('summary_panel.could_not_load_price_data', { name: displayLabel }) : $t('summary_panel.could_not_load_price_data_unnamed') }}</span>
     </div>
 
     <!-- ── No data ───────────────────────────────────────────── -->
     <div v-else-if="!loading && bars.length === 0" class="summary-state" data-testid="summary-no-data">
-      <span style="color: var(--muted)">No price data available for {{ displayLabel }} in the selected period.</span>
+      <span style="color: var(--muted)">{{ displayLabel ? $t('summary_panel.no_price_data_in_period', { name: displayLabel }) : $t('summary_panel.no_price_data_in_period_unnamed') }}</span>
     </div>
 
     <!-- ── Chart ─────────────────────────────────────────────── -->
@@ -471,19 +502,19 @@ function fmtDate(s) {
       >
         <div class="tt-date" data-testid="tt-date">{{ fmtDate(tooltip.date) }}</div>
         <div class="tt-row">
-          <span class="tt-label">O</span>
+          <span class="tt-label" :title="$t('summary_panel.open')">{{ $t('summary_panel.open_short') }}</span>
           <span class="tt-val" data-testid="tt-open">{{ fmtPrice(tooltip.open) }}</span>
         </div>
         <div class="tt-row">
-          <span class="tt-label">H</span>
+          <span class="tt-label" :title="$t('summary_panel.high')">{{ $t('summary_panel.high_short') }}</span>
           <span class="tt-val tt-up" data-testid="tt-high">{{ fmtPrice(tooltip.high) }}</span>
         </div>
         <div class="tt-row">
-          <span class="tt-label">L</span>
+          <span class="tt-label" :title="$t('summary_panel.low')">{{ $t('summary_panel.low_short') }}</span>
           <span class="tt-val tt-down" data-testid="tt-low">{{ fmtPrice(tooltip.low) }}</span>
         </div>
         <div class="tt-row">
-          <span class="tt-label">C</span>
+          <span class="tt-label" :title="$t('summary_panel.close')">{{ $t('summary_panel.close_short') }}</span>
           <span
             class="tt-val"
             :class="tooltip.isUp ? 'tt-up' : 'tt-down'"

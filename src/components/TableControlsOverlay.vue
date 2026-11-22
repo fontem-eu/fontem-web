@@ -237,7 +237,7 @@ const visible = computed(() => tableEl.value && tableRect.value && colEdges.valu
       <button
         type="button"
         class="t-btn t-btn--add"
-        :title="i === 0 ? 'Insert column at start' : (i === colEdges.length - 1 ? 'Insert column at end' : 'Insert column here')"
+        :title="i === 0 ? $t('table_controls_overlay.insert_column_start') : (i === colEdges.length - 1 ? $t('table_controls_overlay.insert_column_end') : $t('table_controls_overlay.insert_column_here'))"
         :data-testid="`table-col-add-${i}`"
         @click="addColumnAt(i)"
       >+</button>
@@ -257,7 +257,7 @@ const visible = computed(() => tableEl.value && tableRect.value && colEdges.valu
       :key="`row-${i}`"
       type="button"
       class="t-btn t-btn--del row-del"
-      :title="rowRects.length === 1 ? 'Delete the table' : 'Delete this row'"
+      :title="rowRects.length === 1 ? $t('table_controls_overlay.delete_table') : $t('table_controls_overlay.delete_row')"
       :data-testid="`table-row-del-${i}`"
       :style="{ top: (row.top + row.height / 2 - 9) + 'px' }"
       @click="removeRow(i)"
@@ -270,7 +270,7 @@ const visible = computed(() => tableEl.value && tableRect.value && colEdges.valu
       data-testid="table-add-row"
       :style="{ top: (tableRect.height + 6) + 'px', width: tableRect.width + 'px' }"
       @click="addRow"
-    >+ Row</button>
+    >{{ $t('table_controls_overlay.add_row') }}</button>
   </div>
 </template>
 

@@ -10,6 +10,7 @@
 import { withLang } from './_lang.js'
 import { memoized } from './_memo.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 // One place to change if Atlas moves to its own host. Today the API
 // lives in the gmr-api image, fronted by the same nginx; flipping
@@ -20,8 +21,7 @@ const BASE = '/api/atlas'
 async function _load(url) {
   const res = await fetchRetrying(url)
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

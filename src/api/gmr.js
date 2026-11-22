@@ -1,5 +1,6 @@
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 /**
  * Fetch the GMR financial data for a ticker.
@@ -11,8 +12,7 @@ import { fetchRetrying } from './_retry.js'
 export async function fetchGmrData(ticker, years = 10) {
   const res = await fetchRetrying(withLang(`/api/${encodeURIComponent(ticker)}/gmr_data?years=${years}`))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }
@@ -27,8 +27,7 @@ export async function fetchGmrData(ticker, years = 10) {
 export async function fetchFundamentals(ticker, years = 10) {
   const res = await fetchRetrying(withLang(`/api/${encodeURIComponent(ticker)}/fundamentals?years=${years}`))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }
@@ -43,8 +42,7 @@ export async function fetchFundamentals(ticker, years = 10) {
 export async function fetchValuation(ticker, years = 10) {
   const res = await fetchRetrying(withLang(`/api/${encodeURIComponent(ticker)}/valuation?years=${years}`))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }
@@ -61,8 +59,7 @@ export async function fetchPriceHistory(ticker, period = '1y') {
     withLang(`/api/${encodeURIComponent(ticker)}/prices?period=${encodeURIComponent(period)}`),
   )
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

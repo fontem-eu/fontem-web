@@ -5,7 +5,13 @@
     "last_7_days": "Senaste 7 dagarna",
     "last_hour": "Senaste timmen",
     "input_tokens": "Indatatokens",
-    "output_tokens": "Utdatatokens"
+    "output_tokens": "Utdatatokens",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days} d",
+    "total_in": "Indata: {count}",
+    "total_out": "Utdata: {count}",
+    "load_failed": "Det gick inte att läsa in användningsdata"
   },
   "about": {
     "chip_company": "Sök ett företag: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Integritet & datapolicy",
     "theme": "Tema",
     "title": "Konto & inställningar",
-    "your_activity": "Din aktivitet"
+    "your_activity": "Din aktivitet",
+    "palette_auto": "automatisk",
+    "confirm_delete_account": "Vill du radera ditt konto och ALLA tillhörande data (berättelser, kommentarer, AI-samtal, profil) permanent? Detta kan inte ångras."
   },
   "achievements": {
     "badges": "Märken",
@@ -294,7 +302,9 @@
     "working": "Arbetar…",
     "xbrl_field_coverage": "Täckning av XBRL-fält (%)",
     "show_more": "Visa fler",
-    "loading_more": "Läser in fler…"
+    "loading_more": "Läser in fler…",
+    "public_open": "offentlig",
+    "public_auth": "inloggade användare"
   },
   "app_footer": {
     "about": "Om",
@@ -304,10 +314,11 @@
     "footer": "Sidfot",
     "help": "Hjälp",
     "independent": "Oberoende medborgarinitiativ. Inte knutet till Europeiska unionen.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-geolokalisering från {name}"
   },
   "article": {
-    "by": "av"
+    "by_author": "av {author}"
   },
   "article_quality": {
     "button": "Bedöm kvaliteten",
@@ -349,7 +360,21 @@
     "etl_runs": "Senaste ETL-körningar",
     "etl_runs_sub": "De fyra senaste körningarna av varje schemalagt jobb",
     "no_consumers": "Inga konsumenter är registrerade ännu.",
-    "no_etl_runs": "Inga ETL-körningar har registrerats ännu."
+    "no_etl_runs": "Inga ETL-körningar har registrerats ännu.",
+    "doc_title": "Assertionsövervakning — Dargle",
+    "passing": "Godkända",
+    "warnings": "Varningar",
+    "failing": "Misslyckade",
+    "refreshed_at": "Senaste uppdatering: {when}",
+    "severity_block": "blockerande",
+    "severity_warn": "varning",
+    "failing_since": "misslyckas sedan {when}",
+    "failing_for_days": "har misslyckats i {count} dag | har misslyckats i {count} dagar",
+    "lag_behind": "{count} efter",
+    "run_success": "Lyckad",
+    "run_failed": "Misslyckad",
+    "run_running": "Körs",
+    "run_stuck": "Fastnat"
   },
   "assist": {
     "untitled_chat": "Ny chatt",
@@ -408,7 +433,41 @@
     "still_working": "Arbetar fortfarande med ditt senaste meddelande…",
     "reconnecting": "Återansluter…",
     "connection_lost": "Anslutningen bröts. Assistenten kanske fortfarande arbetar: öppna samtalet igen senare för att se svaret.",
-    "turn_running": "Assistenten svarar fortfarande på ett tidigare meddelande i det här samtalet. Vänta tills den är klar, eller stoppa den."
+    "turn_running": "Assistenten svarar fortfarande på ett tidigare meddelande i det här samtalet. Vänta tills den är klar, eller stoppa den.",
+    "phase": {
+      "connecting": "Startar assistenten…",
+      "streaming": "Skriver svaret…",
+      "truncated": "Assistenten gav inget svar i den här omgången.",
+      "spent": "Assistenten kunde inte slutföra svaret inom det antal steg som en omgång tillåter. Fråga igen mer avgränsat, eller dela upp frågan."
+    },
+    "tool_label": {
+      "search_entities": "Söker entiteter",
+      "investigate_entity": "Undersöker",
+      "find_paths": "Söker samband",
+      "propose_edit": "Föreslår en ändring",
+      "read_document": "Läser berättelsen",
+      "list_stories": "Listar berättelser",
+      "create_story": "Skapar en berättelse",
+      "set_title": "Sätter titeln",
+      "set_abstract": "Sätter sammanfattningen",
+      "replace_body": "Skriver berättelsen",
+      "replace_part": "Redigerar ett stycke",
+      "insert_widget": "Lägger till en widget",
+      "insert_studio_plot": "Lägger till ett diagram",
+      "studio_propose_query": "Föreslår en fråga",
+      "query_graph": "Undersöker datalagret",
+      "calculate": "Räknar",
+      "ask_record_claims": "Noterar vad data visar för varje påstående",
+      "ask_log_gap": "Noterar saknade data",
+      "ask_add_chart": "Ritar diagrammet",
+      "get_company": "Slår upp ett företag",
+      "get_authority": "Slår upp en myndighet",
+      "get_contracts": "Hämtar kontrakt",
+      "explore_graph": "Utforskar grafen",
+      "other": "Arbetar"
+    },
+    "tool_step": "{label}: ”{subject}”",
+    "edit_failed": "Ändringen misslyckades: {error}"
   },
   "assist_panel": {
     "no_response": "Inget svar mottogs från assistenten."
@@ -435,8 +494,6 @@
     "updated": "Uppdaterad",
     "value_scale": "Värdeskala",
     "map_view_of_the_curated_eurostat_datasets": "Kartvy över de kurerade Eurostat-dataseten. Välj ett mått, en NUTS-nivå och ett år.",
-    "no_datasets_registered_yet": "Inga dataset registrerade ännu — statistiklagret är online men startdatan har inte laddats in. Kör",
-    "to_populate_the_catalog": "för att fylla katalogen.",
     "pick_a_dataset": "— välj ett dataset —",
     "backend_hasnt_computed_slice_stats": "Backend har ännu inte beräknat delstatistik för detta dataset — faller tillbaka på automatisk skalning per år.",
     "unavailable": "(otillgänglig)",
@@ -475,7 +532,12 @@
     "theme_tax": "Skatter",
     "theme_tourism": "Turism",
     "theme_transport": "Transporter",
-    "theme_wealth": "Förmögenhet"
+    "theme_wealth": "Förmögenhet",
+    "no_datasets_run_command": "Inga dataset har registrerats ännu — statistiklagret är online men startdata har inte lästs in. Kör {command} för att fylla katalogen.",
+    "pocket_name_default": "Atlaskarta",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Europeisk statistik på kartan i Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlasförklaring",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Öppna i Atlas →",
     "atlas_map": "Atlaskarta",
     "loading_map_data": "Laddar kartdata…",
-    "no_data": "ingen data"
+    "no_data": "ingen data",
+    "dataset_required": "Atlas-widget: dataset krävs"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Upphandlande myndighet",
+    "authority_not_found": "Myndigheten hittades inte",
+    "loading_authority_profile": "Laddar myndighet…",
+    "no_contracts": "Inga kontrakt har registrerats för den här myndigheten ännu."
   },
   "balance": {
     "capital_structure": "Kapitalstruktur"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Per rapporteringsår",
     "cdp_climate_disclosure": "CDP klimatupplysning",
     "cdp_scores_and_climate_reporting_score_d": "CDP-poäng och klimatrapportering — poängfördelning och rapporteringsår",
-    "score_distribution": "Poängfördelning"
+    "score_distribution": "Poängfördelning",
+    "doc_title": "Datakvalitet för CDP — Dargle",
+    "companies_with_score": "Företag med CDP-poäng"
   },
   "chapter_rail": {
     "chapters": "Kapitel",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU:s sammanhållningsbidrag",
-    "grant": "bidrag",
-    "attained": "uppnått",
-    "eu_contribution": "EU-bidrag",
     "project": "Projekt",
     "fund": "Fond",
     "programme": "Program",
     "eu_euro": "EU €",
-    "period": "Period"
+    "period": "Period",
+    "grants_attained": "inga beviljade bidrag | {count} beviljat bidrag | {count} beviljade bidrag",
+    "eu_contribution_amount": "{amount} i EU-bidrag"
   },
   "company_profile": {
     "company_not_found": "Företaget hittades inte.",
@@ -595,7 +659,15 @@
     "mean": "Medel",
     "median": "Median",
     "min": "Min",
-    "per_type_summary": "Sammanfattning per typ"
+    "per_type_summary": "Sammanfattning per typ",
+    "doc_title": "Grafens sammankoppling — Dargle",
+    "subtitle": "Hur väl varje entitetstyp är kopplad till resten av grafen. Isolerade = noder utan några relationer. Hög isolering för en typ betyder oftast att datakällan har lästs in men att entitetsupplösningen inte har hunnit ikapp än.",
+    "load_failed": "Det gick inte att läsa in sammankopplingen",
+    "load_error": "Kunde inte läsa in sammankopplingen: {error}",
+    "total_nodes": "Totalt antal noder",
+    "snapshot_note": "Ögonblicksbild från {when} · uppdateras varje timme",
+    "p95": "p95",
+    "histogram_help": "Hur många noder som hamnar i varje intervall för antal kopplingar. En hög som fastnat på ”0” betyder många isolerade noder för den typen; en lång svans åt höger betyder att några få nav dominerar."
   },
   "contract": {
     "supplier_not_disclosed": "Leverantören anges inte i meddelandet",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Inga EU-data för offentlig upphandling hittades för detta företag.",
     "top_authority": "Främsta myndighet",
     "top_sector_cpv": "Främsta sektor (CPV)",
-    "type": "Typ"
+    "type": "Typ",
+    "pocket_name": "{name} — Kontrakt",
+    "contractor": "Leverantör",
+    "authority": "Myndighet",
+    "ted_thresholds_note": "TED omfattar kontrakt över {services} (tjänster) / {works} (byggentreprenader) i {count} EU-medlemsstater.",
+    "date": "Datum",
+    "title": "Titel",
+    "value": "Värde",
+    "open_contract_details": "Öppna kontraktsdetaljer {id}",
+    "details_link": "Detaljer →",
+    "view_details_link": "Visa detaljer →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Kontraktsvärde över tid (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Andel med enda anbudsgivare och riskindikatorer enligt EC:s Single Market Scoreboard / ECA:s CRI-metodik — en indikator är en uppmaning att titta närmare, inte bevis på oegentligheter.",
     "ted_contracts": "TED-kontrakt",
     "tender_integrity": "Anbudsintegritet",
-    "total_eur_by_country_top_15": "Totalt EUR per land (Top 15)"
+    "total_eur_by_country_top_15": "Totalt EUR per land (Top 15)",
+    "doc_title": "Datakvalitet för TED-kontrakt — Dargle",
+    "field_value_eur": "Värde (EUR)",
+    "field_cpv": "CPV-kod",
+    "field_publication_date": "Publiceringsdatum",
+    "field_title": "Titel",
+    "field_country": "Land",
+    "flag_single_bidder": "En enda anbudsgivare",
+    "flag_non_open": "Icke-öppet förfarande",
+    "flag_no_call": "Ingen anbudsinfordran",
+    "flag_price_only": "Endast lägsta pris",
+    "flag_count": "{count} flagga | {count} flaggor",
+    "total_contracts": "Totalt antal kontrakt",
+    "total_eur_value": "Totalt värde i EUR",
+    "countries": "Länder",
+    "undisclosed_value": "Ej angivet värde",
+    "single_bidder_rate": "Andel med en enda anbudsgivare",
+    "single_bidder_contracts": "Kontrakt med en enda anbudsgivare",
+    "bidder_count_coverage": "Täckning för antal anbudsgivare",
+    "procedure_type_coverage": "Täckning för förfarandetyp",
+    "eur_conversion_success": "Lyckad omräkning till EUR",
+    "value_disclosed": "Angivet värde",
+    "contracts": "Kontrakt"
   },
   "cookie_consent_banner": {
     "accept": "Acceptera",
@@ -701,11 +805,11 @@
     "mild": "svag",
     "moderate": "måttlig",
     "strong": "stark",
-    "inverse": "omvänd",
     "self": "samma variabel",
     "hint": "Hovra över eller tryck på en cell för det exakta värdet.",
     "pick_at_least_two_numeric_columns": "Välj minst två numeriska kolumner att korrelera.",
-    "pearson_r": "Pearsons r"
+    "pearson_r": "Pearsons r",
+    "inverse_strength": "{strength} (omvänd)"
   },
   "countries": {
     "title": "Länder",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", EU:s officiella databas för offentlig upphandling. Finansiell data kommer från",
     "company_identifiers_and": "(företagsidentifierare) och",
     "financial_statements": "(finansiella rapporter).",
-    "this_dashboard_shows_the_current_state": "Denna instrumentpanel visar kunskapsgrafens aktuella tillstånd. Data läses in dagligen från TED och uppdateras periodiskt från GLEIF. Alla poster är spårbara till sin källa via TED-meddelande-ID och LEI-nummer."
+    "this_dashboard_shows_the_current_state": "Denna instrumentpanel visar kunskapsgrafens aktuella tillstånd. Data läses in dagligen från TED och uppdateras periodiskt från GLEIF. Alla poster är spårbara till sin källa via TED-meddelande-ID och LEI-nummer.",
+    "filing_field_revenue": "Intäkter",
+    "filing_field_net_income": "Nettoresultat",
+    "filing_field_total_assets": "Summa tillgångar",
+    "filing_field_equity": "Eget kapital",
+    "filing_field_operating_cashflow": "Kassaflöde från den löpande verksamheten",
+    "financial_years": "Räkenskapsår",
+    "filings": "Inlämningar",
+    "doc_title": "Datakvalitet — Dargle",
+    "date_range": "{from} till {to}",
+    "source_financials": "Finansdata från {source}",
+    "years_count": "{count} år | {count} år",
+    "sources_note": "Alla upphandlingsdata kommer från {ted}, EU:s officiella databas för offentlig upphandling. Finansiella data kommer från {gleif} (företagsidentifierare) och {edgar} / {esef} (finansiella rapporter).",
+    "pending_review_same_as": "Väntar på granskning (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Datafräschhet",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Livestatus för varje datakvalitetsassertion — endast fel visas, med beskrivning och sedan när. Uppdateras var fjärde timme.",
     "dashboards": "Instrumentpaneler",
     "dashboards_sub": "Välj en instrumentpanel — en per datapipeline, plus en översikt över alla källor.",
-    "overview": "Översikt"
+    "overview": "Översikt",
+    "doc_title": "Instrumentpaneler — Dargle"
   },
   "data_view_selector": {
     "data_view": "Datavy",
@@ -939,7 +1057,13 @@
     "use_the": "Använd",
     "reviewed": "Granskade",
     "pending": "Väntande",
-    "tool_to_review_pending_duplicates": "verktyg för att granska väntande dubbletter."
+    "tool_to_review_pending_duplicates": "verktyg för att granska väntande dubbletter.",
+    "doc_title": "Datakvalitet för avduplicering — Dargle",
+    "pending_review": "Väntar på granskning",
+    "total_same_as": "Totalt SAME_AS",
+    "reviewed_share": "Granskade ({pct})",
+    "pending_share": "Väntande ({pct})",
+    "review_tool_note": "Använd verktyget {tool} för att granska väntande dubbletter."
   },
   "communications": {
     "copy_link": "Kopiera länk",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC-finansrapporter — XBRL-fältens täckning och inlämningstrender",
-    "us_edgar_financials": "USA EDGAR finansdata"
+    "us_edgar_financials": "USA EDGAR finansdata",
+    "doc_title": "Datakvalitet för EDGAR — Dargle",
+    "us_companies": "Amerikanska företag"
   },
   "entity_mention": {
     "remove_mention": "Ta bort omnämnande"
@@ -1173,7 +1299,8 @@
     "your_name": "ditt namn"
   },
   "entity_side": {
-    "entity_details": "Entitetsdetaljer"
+    "entity_details": "Entitetsdetaljer",
+    "open_full_profile": "Öppna fullständig profil →"
   },
   "errata": {
     "icon_title": "Detta kontrakt har ändrats — klicka för att se vad som ändrades",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF finansdata",
     "european_financial_statements_xbrl_cover": "Europeiska finansrapporter — XBRL-täckning och fördelning per land",
-    "filings_by_country": "Inlämningar per land"
+    "filings_by_country": "Inlämningar per land",
+    "doc_title": "Datakvalitet för ESEF — Dargle",
+    "eu_companies": "EU-företag"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Status:",
     "status_2": "Status",
     "success": "Framgång",
-    "summary": "Sammanfattning"
+    "summary": "Sammanfattning",
+    "doc_title": "ETL-körningar — Dargle datakvalitet",
+    "subtitle": "Senaste CronJob-anrop från {table}. Ersätter de gamla Uptime-Kuma-pingarna; en rad per laddarkörning.",
+    "load_error": "Det gick inte att läsa in: {error}",
+    "runs_last_n": "Körningar (senaste {count})",
+    "successful": "Lyckade",
+    "in_progress": "Pågår",
+    "crashed_running_6h": "Kraschade (körts >6 h)",
+    "status_crashed": "Kraschad",
+    "no_runs": "Inga körningar har registrerats ännu. ETL-cronjobben är fortfarande pausade, eller så har tabellen {table} inte initierats — kontrollera bootstrap-jobbet i gitops-infra."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU sammanhållningspolitiska projekt — finansiering, mottagare och geografisk fördelning",
     "eu_knowledge_graph": "EU kunskapsgraf",
     "projects_by_country_top_15": "Projekt per land (Top 15)",
-    "projects_by_fund_top_10": "Projekt per fond (Top 10)"
+    "projects_by_fund_top_10": "Projekt per fond (Top 10)",
+    "doc_title": "Datakvalitet för EU:s kunskapsgraf — Dargle",
+    "total_projects": "Totalt antal projekt",
+    "beneficiary_links": "Kopplingar till mottagare",
+    "eu_contribution": "EU-bidrag"
   },
   "feed": {
     "all_briefings": "Alla nyhetsbrev",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Ordningen gäller bara den här gruppen; samma fråga kan ligga annorlunda någon annanstans.",
     "move_down": "Flytta ned",
     "move_up": "Flytta upp",
-    "n_queries": "{n} frågor",
     "name": "Namn",
     "named_queries": "Namngivna frågor",
     "named_queries_intro": "Kurerade frågor som flöden prenumererar på. Förhandsgranska, validera mot flödeskontraktet och publicera.",
@@ -1284,13 +1425,24 @@
     "visibility": "Synlighet",
     "waiver_placeholder": "Varför den här frågan inte behöver den",
     "waivers": "Undantag",
-    "waivers_hint": "En saknad parameter kan undantas, men bara med ett skrivet skäl, som sparas tillsammans med utlåtandet."
+    "waivers_hint": "En saknad parameter kan undantas, men bara med ett skrivet skäl, som sparas tillsammans med utlåtandet.",
+    "queries_count": "inga frågor | 1 fråga | {count} frågor",
+    "visibility_public": "offentlig",
+    "visibility_admin": "administratör",
+    "status_draft": "utkast",
+    "status_published": "publicerad",
+    "status_retired": "avvecklad"
   },
   "firds_d_q": {
     "by_instrument_type": "Per instrumenttyp",
     "esma_financial_instruments_reference_dat": "ESMA referensdata för finansiella instrument — ISIN-täckning, instrumenttyper, handelsplatser",
     "firds_instruments": "FIRDS-instrument",
-    "top_trading_venues_mic": "Främsta handelsplatser (MIC)"
+    "top_trading_venues_mic": "Främsta handelsplatser (MIC)",
+    "doc_title": "Datakvalitet för FIRDS — Dargle",
+    "total_instruments_with_isin": "Totalt antal instrument (med ISIN)",
+    "with_ticker": "Med ticker",
+    "without_ticker": "Utan ticker",
+    "ticker_coverage": "Tickertäckning"
   },
   "flower_button": {
     "cap_tooltip": "Du har gett det maximala antalet {max} blommor till denna berättelse",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Företag per land (Top 30)",
     "gleif_companies": "GLEIF-företag",
-    "global_lei_directory_entity_identificati": "Global LEI-katalog — entitetsidentifiering och företagsstruktur"
+    "global_lei_directory_entity_identificati": "Global LEI-katalog — entitetsidentifiering och företagsstruktur",
+    "doc_title": "Datakvalitet för GLEIF — Dargle",
+    "total_companies": "Totalt antal företag",
+    "with_lei": "Med LEI",
+    "subsidiary_links": "Dotterbolagskopplingar",
+    "orphan_subsidiaries": "Dotterbolag utan moderbolag",
+    "lei_coverage": "LEI-täckning",
+    "active_companies": "Aktiva företag"
   },
   "grant": {
     "beneficiaries": "Mottagare",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "assistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "i ”{title}” ({state})",
     "loading": "Läser in historiken…",
     "n_added": "{n} tillagda",
     "n_changed": "{n} ändrade",
     "n_removed": "{n} borttagna",
     "no_change": "Ingen synlig ändring",
     "no_revisions": "Inga sparade versioner ännu.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Öppna granskningen",
+    "published_via": "publicerad via ”{title}”",
     "restore": "Återställ",
     "restored": "Återställd",
     "show_history": "Historik",
     "title": "Historik",
-    "unreviewed": "no second reader"
+    "unreviewed": "ingen andra läsare"
   },
   "home": {
     "overview": "Översikt",
@@ -1456,7 +1615,8 @@
     "procurement": "Upphandling",
     "contracts": "Kontrakt",
     "business_map": "Företagskarta",
-    "discussions": "Diskussioner"
+    "discussions": "Diskussioner",
+    "no_financial_data": "Inga finansiella data finns för den här entiteten."
   },
   "income": {
     "revenue_amp_net_income": "Intäkter &amp; nettoresultat"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Beskriv problemet i detalj (Markdown stöds)",
     "entity_id": "Entitets-ID",
     "issue_type": "Problemtyp",
-    "title": "Titel"
+    "title": "Titel",
+    "type_incorrect_data": "Felaktiga data",
+    "type_duplicate_entity": "Dubblerad entitet",
+    "type_missing_connection": "Saknad koppling",
+    "type_missing_entity": "Saknad entitet",
+    "type_other": "Annat"
   },
   "issue_create_modal": {
     "eg_company": "t.ex. företag",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Inga kommentarer än.",
     "post_comment": "Publicera kommentar",
     "reject": "Avvisa",
-    "resolve": "Lös"
+    "resolve": "Lös",
+    "by_author": "av {author}",
+    "comments_heading": "Kommentarer ({count})"
   },
   "issues": {
     "loading_issues": "Laddar problem...",
     "no_issues_found": "Inga problem hittades.",
     "all": "Alla",
     "open": "Öppna",
-    "resolved": "Lösta"
+    "resolved": "Lösta",
+    "comments_count": "inga kommentarer | 1 kommentar | {count} kommentarer",
+    "status_open": "öppet",
+    "status_resolved": "löst",
+    "status_rejected": "avvisat",
+    "status_closed": "stängt",
+    "vote_score": "{count} röster | {count} röst | {count} röster"
   },
   "legislative_d_q": {
     "title": "EU-lagstiftning",
@@ -1568,7 +1741,20 @@
     "by_year": "Rättsakter per år (sedan 2011)",
     "pipeline_ok": "Daglig spegelsynkronisering fungerar — senaste körning",
     "pipeline_never": "Den dagliga spegelsynkroniseringen har aldrig körts i den här miljön.",
-    "pipeline_bad": "Problem med den dagliga spegelsynkroniseringen"
+    "pipeline_bad": "Problem med den dagliga spegelsynkroniseringen",
+    "doc_title": "Datakvalitet för EU-lagstiftning — Dargle",
+    "latest_act": "Senaste rättsakt i spegeln",
+    "legal_acts_works": "Rättsakter (verk)",
+    "language_versions": "Språkversioner",
+    "published_formats": "Publicerade format",
+    "mirror_triples": "Tripplar i spegeln",
+    "acts_with_eli": "Rättsakter med ELI-identifierare",
+    "run_failed": "misslyckades",
+    "run_running": "körs",
+    "pipeline_ok_at": "Daglig spegelsynkronisering fungerar — senaste körning {when}",
+    "pipeline_bad_status": "Problem med den dagliga spegelsynkroniseringen: {status} ({when})",
+    "span_range": "Täckt period: {from} → {to}",
+    "named_graph": "Namngiven graf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Ändrad av assistenten sedan du senast tittade",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registranter som matchats till ett känt företag via konsolidatorn (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Kategorimix för registranter",
     "top_declared_spenders": "Främsta deklarerade utgiftsposter",
-    "by_declared_annual_lobbying_cost_ceiling": "Efter deklarerat årligt kostnadstak för lobbying."
+    "by_declared_annual_lobbying_cost_ceiling": "Efter deklarerat årligt kostnadstak för lobbying.",
+    "doc_title": "Datakvalitet för lobbying — Dargle",
+    "lobbyists": "Lobbyister",
+    "ep_pass_holders": "Innehavare av EP-passerkort",
+    "matched_to_company": "Matchade mot företag",
+    "company_match_rate": "Andel matchade mot företag",
+    "registrations": "Registreringar"
   },
   "lobbyist": {
     "lobbyist": "Lobbyist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "eller fortsätt med",
     "sign_in_with_token": "Logga in med token",
     "paste_a_jwt_token": "Klistra in en JWT-token",
-    "go": "Kör"
+    "go": "Kör",
+    "manual_token_unsupported": "Inloggning med manuell token stöds inte längre. Använd e-post + lösenord eller logga in med Google."
   },
   "mcp_tokens": {
     "title": "Anslut din AI-assistent",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Modereringslogg",
     "no_flagged_content": "Inget flaggat innehåll.",
     "no_moderation_actions_yet": "Inga modereringsåtgärder än.",
-    "review_flagged_content_and_moderation_hi": "Granska flaggat innehåll och modereringshistorik"
+    "review_flagged_content_and_moderation_hi": "Granska flaggat innehåll och modereringshistorik",
+    "no_reason_given": "Inget skäl angivet",
+    "flags_count": "inga flaggningar | 1 flaggning | {count} flaggningar",
+    "by_moderator": "av {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Inga serier att rita."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Inga historier än. Börja den första ovanför.",
     "or_read_recent_public_stories": "Eller läs senaste offentliga historier →",
     "start_a_new_story": "Starta en ny berättelse",
-    "story": "Berättelse"
+    "story": "Berättelse",
+    "dossiers": "Dossierer",
+    "untitled_analysis": "Namnlös analys",
+    "untitled_dossier": "Namnlös dossier"
   },
   "nav": {
     "account": "Konto",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-klassificering — geografisk täckning av företag och myndigheter",
     "nuts_regions": "NUTS-regioner",
     "regions_by_level": "Regioner per nivå",
-    "top_nuts_0_regions_by_company_count": "Främsta NUTS 0-regioner per företagsantal"
+    "top_nuts_0_regions_by_company_count": "Främsta NUTS 0-regioner per företagsantal",
+    "doc_title": "Datakvalitet för NUTS-regioner — Dargle",
+    "total_regions": "Totalt antal regioner",
+    "companies_linked": "Kopplade företag",
+    "authorities_linked": "Kopplade myndigheter",
+    "company_coverage": "Företagstäckning",
+    "level_n": "Nivå {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & investeringsfonder",
     "subtitle": "Berikning av noteringar — värdepapperstyper, rörelsedrivande bolag kontra sammanförda fondstrukturer",
     "by_security_type": "Noteringar efter värdepapperstyp",
-    "funds_by_type": "Fonder efter fondstruktur"
+    "funds_by_type": "Fonder efter fondstruktur",
+    "doc_title": "Datakvalitet för OpenFIGI & fonder — Dargle",
+    "listings": "Noteringar",
+    "companies_with_listing": "Företag med notering",
+    "investment_funds": "Investeringsfonder",
+    "fund_unit_listings": "Noteringar av fondandelar",
+    "field_coverage": "Täckning för {field}",
+    "dual_label_alert": "⚠ {count} nod har BÅDE {company} och {fund} — invarianten för ometikettering är bruten, kör {command}. | ⚠ {count} noder har BÅDE {company} och {fund} — invarianten för ometikettering är bruten, kör {command}."
   },
   "overview_d_q": {
     "cohesion": "Sammanhållning",
@@ -1857,7 +2069,29 @@
     "projects": "projekt",
     "companies": "Företag",
     "companies_2": "företag",
-    "graph_totals": "Grafsummor"
+    "graph_totals": "Grafsummor",
+    "doc_title": "Datakvalitetsöversikt — Dargle",
+    "overlap_contracts_cohesion": "Kontrakt + sammanhållning",
+    "overlap_contracts_lobby": "Kontrakt + lobbying",
+    "overlap_listed_contracts": "Noterade + kontrakt",
+    "sanctions_matched": "Matchade sanktioner",
+    "alpha2_codes": "Alfa-2-koder",
+    "alpha3_codes": "Alfa-3-koder",
+    "other_format": "Annat format",
+    "no_country": "Inget land",
+    "alpha3_pct": "Alfa-3 %",
+    "alpha2_pct": "Alfa-2 %",
+    "companies_still_alpha_2": "{count} företag använder fortfarande en alfa-2-landskod i stället för ISO 3166-1 alfa-3. | {count} företag använder fortfarande alfa-2-landskoder i stället för ISO 3166-1 alfa-3.",
+    "sanctions_heading": "Sanktioner ({count} entitet) | Sanktioner ({count} entiteter)",
+    "cohesion_projects_heading": "Sammanhållningsprojekt ({count} projekt) | Sammanhållningsprojekt ({count} projekt)",
+    "companies_heading": "Företag ({count} företag) | Företag ({count} företag)",
+    "field_name": "Namn",
+    "field_sanction_regime": "Sanktionsregim",
+    "field_start_date": "Startdatum",
+    "field_nuts_code": "NUTS-kod",
+    "field_nuts_linked": "Kopplad till NUTS",
+    "field_lei": "LEI",
+    "field_country": "Land"
   },
   "petitions": {
     "title": "Petitioner",
@@ -1874,7 +2108,6 @@
     "legislation": "Lagstiftning",
     "organizers": "Organisatörer",
     "funding": "Finansiering",
-    "sponsors": "sponsorer",
     "official_page": "Officiell petitionssida",
     "answer_documented": "Kommissionens svar dokumenterat, ännu inte länkbart",
     "no_legislation": "Ingen länkad lagstiftning ännu.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "I korthet",
     "machine_summary": "Maskinskriven sammanfattning",
-    "not_in_language": "Registret publicerar inte detta initiativ på ditt språk; det visas på engelska."
+    "not_in_language": "Registret publicerar inte detta initiativ på ditt språk; det visas på engelska.",
+    "sponsors_count": "inga sponsorer | {count} sponsor | {count} sponsorer"
   },
   "pocket_button": {
     "add_to_investigation": "Lägg till i granskning",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Aktiekurser",
     "subtitle": "EOD-prislager — aktualitet i hämtarindexet kontra det grafexporterade universumet",
-    "detail": "Täckningsdetaljer"
+    "detail": "Täckningsdetaljer",
+    "doc_title": "Datakvalitet för aktiekurser — Dargle",
+    "files_missing": "⚠ Filer för kurspipelinen saknas på NFS (index: {index}, universum: {universe}) — kontrollera {universe_job} (02:30) och {fetcher_job} (03:00).",
+    "file_ok": "ok",
+    "file_missing": "SAKNAS",
+    "tickers_tracked": "Bevakade tickers",
+    "fresh_7d": "Aktuella (≤7 d)",
+    "stale_30d": "Inaktuella (>30 d)",
+    "no_data_on_yahoo": "Inga data på Yahoo",
+    "universe_backlog": "Eftersläpning i universumet",
+    "freshness_7d": "Aktualitet (7 d)",
+    "graph_universe_coverage": "Täckning av grafuniversumet",
+    "coverage_detail": "{symbols} symbol efterfrågas av grafen ({covered} bevakas redan) · senaste stapel totalt: {latest} · aldrig hämtade: {never} | {symbols} symboler efterfrågas av grafen ({covered} bevakas redan) · senaste stapel totalt: {latest} · aldrig hämtade: {never}"
   },
   "privacy": {
     "access": "Tillgång",
@@ -1954,7 +2200,6 @@
     "port": "Portabilitet",
     "privacy_policy": "Integritetspolicy",
     "rectify": "Rättelse",
-    "to_exercise_any_of_these_rights_contact_": "För att utöva någon av dessa rättigheter, kontakta oss på",
     "under_the_gdpr_you_have_the_right_to": "Enligt GDPR har du rätt till:",
     "when_you_sign_in_we_collect_and_store": "När du loggar in samlar vi in och lagrar:",
     "your": "Dina",
@@ -1996,7 +2241,8 @@
     "location": "5. Din ungefärliga plats",
     "location_estimate": "För att visa sökresultat nära dig först frågar söksidan vår server vilken region du troligen befinner dig i. Servern slår upp din IP-adress i en databas som finns på våra egna servrar (DB-IP:s IP to City Lite, under CC BY 4.0), så att ingen extern tjänst tar emot den, och svarar med en region. Uppslaget sparas inte.",
     "location_use": "Din webbläsare skickar sedan med regionen vid varje sökning: resultat där rankas högre, och inget utelämnas. Regionen hålls utanför våra serverloggar. På söksidan kan du välja en annan region eller stänga av detta; det valet stannar i din webbläsare.",
-    "location_basis": "berättigat intresse av att visa dig relevanta resultat (art. 6.1 f i GDPR)."
+    "location_basis": "berättigat intresse av att visa dig relevanta resultat (art. 6.1 f i GDPR).",
+    "exercise_rights_contact": "Kontakta oss på {email} för att utöva någon av dessa rättigheter."
   },
   "procurement_theme": {
     "public_procurement": "Offentlig upphandling",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Vinnare aggregeras till sitt yttersta moderbolag — så att ”Företag X vann 2 MEUR” blir ”Koncern Y vann 400 MEUR över 30 dotterbolag”. Kommer när återinläsningen av ägargrafen är klar.",
     "source_and_pipeline": "Källa & pipeline",
     "ted_contracts_pipeline_health": "TED-kontrakt — pipelinestatus",
-    "open_operational_ted_dashboard": "Öppna den operativa instrumentpanelen för TED-kontrakt →"
+    "open_operational_ted_dashboard": "Öppna den operativa instrumentpanelen för TED-kontrakt →",
+    "doc_title": "Offentlig upphandling — Dargle",
+    "flag_no_awarded_value": "Inget tilldelat värde",
+    "flag_zero_value": "Nollvärde",
+    "flag_concession_negative": "Negativt värde (koncession)",
+    "flag_value_disagreement": "Tilldelningen avviker från uppskattningen",
+    "flag_implausible_magnitude": "Osannolik storleksordning",
+    "flag_unverified_single_signal": "Obekräftat enskilt värde",
+    "flagged_excluded": "{count} kontrakt ({pct}) är flaggat och undantaget från siffrorna ovan. | {count} kontrakt ({pct}) är flaggade och undantagna från siffrorna ovan."
   },
   "profile": {
     "account_settings": "Kontoinställningar",
@@ -2072,7 +2326,8 @@
     "byo_title": "Använd din egen modell i stället",
     "byo_intro": "Valfritt. Med en nyckel från Anthropic, Mistral eller OpenAI använder assistenten i stället den leverantörens modell, som de fakturerar dig för.",
     "model_rate": "~{n} ord/s",
-    "model_short_context": "kort minne ({n} tokens)"
+    "model_short_context": "kort minne ({n} tokens)",
+    "enter_api_key": "Ange en API-nyckel."
   },
   "public_spending": {
     "intro": "Sök EU-företag, upphandlande myndigheter, lobbyister och EU-finansierade projekt. Eller bläddra i vad som är stort i ditt land.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Karusellposition",
-    "recently_published_data_stories": "Nyligen publicerade datahistorier"
+    "recently_published_data_stories": "Nyligen publicerade datahistorier",
+    "carousel": "karusell",
+    "show_story_n_of_total": "Visa berättelse {n} av {total}",
+    "story_n_of_total": "Berättelse {n} av {total}"
   },
   "region_input": {
     "placeholder": "Sök efter en region eller ett land",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Alla regioner",
     "clear": "Rensa region",
     "no_match": "Ingen region matchar ”{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Namnet som regionen matchades på"
   },
   "report": {
     "edit": "Redigera",
-    "reading_time": "{n} min läsning"
+    "reading_time": "{n} min läsning",
+    "language_switch_rate_limited": "För många förfrågningar just nu — försök med det språket igen om en stund."
   },
   "report_editor": {
     "brief_abstract": "Kort sammanfattning...",
@@ -2152,7 +2411,15 @@
     "region_label": "Region",
     "region_none": "ingen",
     "region_eu": "Europeiska unionen",
-    "more_actions": "Fler åtgärder"
+    "more_actions": "Fler åtgärder",
+    "story_changed_elsewhere": "Den här berättelsen ändrades någon annanstans.",
+    "text_not_saved_nothing_overwritten": "Din text har inte sparats, och inget har skrivits över.",
+    "translation_marked_up_to_date": "Översättningen har markerats som aktuell",
+    "image_upload_failed": "Bilduppladdningen misslyckades: {error}",
+    "applied_locally_save_failed": "Ändringen tillämpades lokalt men kunde inte sparas: {error}",
+    "translation_saved": "Översättningen har sparats",
+    "story_saved": "Berättelsen har sparats",
+    "save_failed": "Det gick inte att spara: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Ange ett nytt lösenord",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Ditt lösenord har ändrats och alla sessioner har loggats ut. Omdirigerar dig till inloggningen…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Kommentera",
+    "asked_of_me": "riktade till mig",
+    "back_to_editor": "Tillbaka till editorn",
+    "behind": "Den publicerade texten har ändrats med {n} version(er). Uppdatera granskningen innan du publicerar.",
+    "behind_warning": "Den publicerade texten ändrades medan detta var öppet. Inget skrevs över.",
+    "comment": "Skicka",
+    "comment_placeholder": "Vad tycker du om den här delen?",
+    "invite": "Bjud in",
+    "invite_placeholder": "Användarens ID",
+    "invite_reviewer": "Bjud in en granskare",
+    "kind_article": "Granskning av artikel",
+    "kind_change": "Granskning av ändringar",
+    "loading": "Laddar…",
+    "mark_done": "Markera som klar",
+    "my_reviews": "Mina granskningar",
+    "n_open_comments": "Öppna kommentarer: {n}",
+    "n_reviewers": "{n} granskare",
+    "none_yet": "Inga granskningar ännu.",
+    "not_found": "Den här granskningen är inte tillgänglig.",
+    "nothing_to_review": "Inget att granska — ditt utkast stämmer med det som är publicerat.",
+    "publish": "Publicera",
+    "published": "Publicerad",
+    "request_review": "Begär en granskning",
+    "resolve": "Lös",
+    "review": "Granska",
+    "reviewer_invited": "Granskaren har bjudits in",
+    "start_self_review": "Starta en självgranskning",
+    "started_by_me": "startade av mig",
+    "state_closed": "tillbakadragen",
+    "state_completed": "klar",
+    "state_merged": "publicerad",
+    "state_open": "öppen",
+    "withdraw": "Dra tillbaka"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sanktionerade entiteter — personer, organisationer, regimtäckning och företagsmatchning",
-    "top_sanction_regimes": "Främsta sanktionsregimer"
+    "top_sanction_regimes": "Främsta sanktionsregimer",
+    "doc_title": "Datakvalitet för sanktioner — Dargle",
+    "total_sanctioned_entities": "Totalt antal sanktionerade entiteter",
+    "persons": "Personer",
+    "organisations": "Organisationer",
+    "matched_to_companies": "Matchade mot företag",
+    "company_match_rate": "Andel matchade mot företag"
   },
   "schema_panel": {
     "schema": "Schema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Pipelinemått otillgängliga.",
-    "no_events_recorded_in_the_window": "Inga händelser registrerade under tidsfönstret."
+    "no_events_recorded_in_the_window": "Inga händelser registrerade under tidsfönstret.",
+    "pipeline_health": "Pipelinestatus",
+    "events": "Händelser"
   },
   "sparql": {
-    "discoverable_json": "returnerar samma dokumentation som JSON.",
     "endpoint": "Ändpunkt",
     "endpoint_url": "Ändpunkts-URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Fråga de öppna datamängder som Dargle speglar — EU-rätt från EUR-Lex (CELLAR), tesaurusen EuroVoc och Wikidata — direkt från webbläsaren, eller koppla slutpunkten till OpenRefine, en notebook eller dina egna verktyg. Dargles egen graf över företag, kontrakt och myndigheter frågar du i Data Studio.",
     "limits": "Gränser",
     "method": "Metod",
-    "post": "POST",
     "query_cap_note": "4 KB frågetak; skrivskyddad (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE-nyckelord avvisas.",
     "query_failed": "Frågan misslyckades:",
     "response": "Svar",
@@ -2294,11 +2566,8 @@
     "no_rows": "Frågan kördes och hittade ingenting.",
     "query_returned_no_projected_columns": "Frågan returnerade inga projicerade kolumner.",
     "example_queries": "Exempelfrågor",
-    "click": "Klicka",
     "use_this_query": "Använd denna fråga",
-    "drop_query_into_editor_hint": "för att lägga in en i redigeraren ovan.",
     "vocabularies_note": "Varje spegel behåller sin källas vokabulär: CELLAR-ontologin (cdm:) för EU-rätt, SKOS för EuroVoc och Wikidatas egna egenskaper.",
-    "row": "rad",
     "triple_store_inventory": "Trippellagerinventering — varje namngiven graf",
     "sanity_check_store_data": "Rimlighetskontroll: visar vilka data som finns i lagret just nu.",
     "eu_act_by_celex": "En EU-rättsakt efter CELEX-nummer",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Vad Wikidata säger om Europeiska kommissionen",
     "wikidata_facts_hint": "Direkta påståenden från Wikidata-spegeln. Byt Q8880 mot valfritt Wikidata-id.",
     "first_look": "Första titten på lagret",
-    "first_look_hint": "Tio tripplar direkt från grafen — den snabbaste kontrollen att allt fungerar."
+    "first_look_hint": "Tio tripplar direkt från grafen — den snabbaste kontrollen att allt fungerar.",
+    "method_details": "{post} med en {type}-kropp {body}. {get} returnerar samma dokumentation som JSON.",
+    "rows_in_ms": "inga rader på {ms} ms | {count} rad på {ms} ms | {count} rader på {ms} ms",
+    "use_this_query_hint": "Klicka på {button} för att lägga in en i editorn ovan."
   },
   "story_editor_toolbar": {
     "blockquote": "Blockcitat",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Genomstruken",
     "table": "Tabell",
     "underline_u": "Understruken (⌘U)",
-    "widget_from_pocket": "Widget från Pocket"
+    "widget_from_pocket": "Widget från Pocket",
+    "enter_url": "Ange URL",
+    "bold": "Fet",
+    "italic": "Kursiv",
+    "underline": "Understruken",
+    "bold_letter": "F",
+    "italic_letter": "K",
+    "underline_letter": "U",
+    "strikethrough_letter": "G"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Källor",
     "this_project_has_no_queries_yet": "Det här projektet har inga frågor ännu.",
     "step_2_combine": "2 · Kombinera",
-    "duckdb_sql_over": "— DuckDB SQL över",
     "your_sources": "dina källor",
-    "runs_in_your_browser": "(körs i din webbläsare)",
     "combining": "Kombinerar…",
     "run_combine": "Kör & kombinera",
-    "rows": "rader",
     "step_3_plot": "3 · Diagram",
     "chart": "Diagram",
     "nuts_column": "NUTS-kolumn",
@@ -2402,7 +2679,13 @@
     "line": "Linje",
     "correlation": "Korrelation",
     "stat": "Statistik",
-    "map": "Karta"
+    "map": "Karta",
+    "untitled_plot": "Namnlöst diagram",
+    "edit_the_join_keys": "redigera kopplingsnycklarna",
+    "pick_at_least_one_query": "Välj minst en fråga att kombinera",
+    "plot_fallback_name": "diagram",
+    "duckdb_sql_over_sources": "— DuckDB-SQL över {sources} (körs i din webbläsare)",
+    "rows_count": "inga rader | 1 rad | {count} rader"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Skriv din fråga — Ctrl/Cmd+Enter för att köra",
     "running": "Kör…",
     "run_query": "Kör fråga",
-    "rows": "rader",
-    "cols": "kolumner",
     "query_ran_no_rows": "Frågan kördes utan problem — inga rader returnerades.",
     "showing_first_100_of": "Visar de första 100 av",
     "rows_2": "rader.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Acceptera",
     "proposal_reject": "Avvisa",
     "proposal_applying": "Tillämpar…",
-    "proposal_error": "Ändringen kunde inte sparas: {error}"
+    "proposal_error": "Ändringen kunde inte sparas: {error}",
+    "rows_count": "inga rader | 1 rad | {count} rader",
+    "columns_count": "inga kolumner | 1 kolumn | {count} kolumner"
   },
   "studio_share_modal": {
     "share": "Dela",
@@ -2477,7 +2760,21 @@
     "div_yld": "Dir.avkastn.",
     "week_52_high": "52v högsta",
     "week_52_low": "52v lägsta",
-    "all": "Alla"
+    "all": "Alla",
+    "period_months": "{n} mån",
+    "period_years": "{n} år",
+    "could_not_load_price_data": "Det gick inte att läsa in kursdata för {name}.",
+    "no_price_data_in_period": "Det finns inga kursdata för {name} under den valda perioden.",
+    "open": "Öppning",
+    "open_short": "Ö",
+    "high": "Högsta",
+    "high_short": "H",
+    "low": "Lägsta",
+    "low_short": "L",
+    "close": "Stängning",
+    "close_short": "S",
+    "could_not_load_price_data_unnamed": "Det gick inte att läsa in kursdata för den här entiteten.",
+    "no_price_data_in_period_unnamed": "Det finns inga kursdata för den här entiteten under den valda perioden."
   },
   "table_controls_overlay": {
     "add_row": "+ Rad",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Lägg till en tagg…",
     "remove_tag_aria": "Ta bort taggen {tag}",
-    "tags": "Etiketter"
+    "tags": "Etiketter",
+    "max_tags_reached": "Högst {count} tagg. Ta bort den för att lägga till en annan. | Högst {count} tagg. Ta bort den för att lägga till en annan. | Högst {count} taggar. Ta bort en för att lägga till en annan."
   },
   "theme": {
     "dark": "Mörk",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Ingen dedikerad instrumentpanel ännu.",
     "deeper_insights": "Djupare insikter",
     "coming_soon": "kommer snart",
-    "no_configuration_yet": "Detta tema har ingen konfiguration ännu."
+    "no_configuration_yet": "Detta tema har ingen konfiguration ännu.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Öppna instrumentpanelen för {source} →"
   },
   "ticker_card": {
     "active": "Aktiv",
@@ -2521,13 +2822,10 @@
     "close_financials": "Stäng finanser",
     "history": "Historik",
     "taking_longer_than_expected": "Tar längre tid än förväntat…",
-    "data_as_of": "data per",
     "link_copied": "Länk kopierad",
     "copy_link": "Kopiera länk",
     "copied": "Kopierad!",
     "copy_link_to_this_view": "Kopiera länk till denna vy",
-    "could_not_load_data_for": "Det gick inte att läsa in data för",
-    "this_entity": "denna enhet",
     "annual_data": "Årsdata",
     "metric": "Mått",
     "averages": "Genomsnitt",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Snitt FCF-avkastning",
     "avg_div_yield": "Snitt dir.avkastning",
     "free_cashflow": "Fritt kassaflöde",
-    "net_margin": "Nettomarginal"
+    "net_margin": "Nettomarginal",
+    "years_short": "{n} år",
+    "entity_profile": "Entitetsprofil",
+    "view_financial_overview": "Finansiell översikt",
+    "view_enterprise_valuation": "Företagsvärdering",
+    "view_price_summary": "Kurssammanfattning",
+    "view_income_growth": "Resultat & tillväxt",
+    "view_cash_flow": "Kassaflöde",
+    "view_balance_sheet": "Balansräkning",
+    "view_fundamentals": "Nyckeltal",
+    "not_available": "Saknas",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "data per {year}",
+    "could_not_load_data_for_name": "Det gick inte att läsa in data för {name}.",
+    "could_not_load_data_for_this_entity": "Det gick inte att läsa in data för den här entiteten."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Inga tickers hittades för &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Materialiserade myndighet-företag handelsrelationer från kontrakt",
     "trade_edges": "Handelskanter",
     "counts_derive_live": "Antalen härleds i realtid från kedjan per kontrakt",
-    "chain_no_materialised_cache": "kedjan. Ingen materialiserad cache; siffrorna återspeglar alltid den aktuella grafen."
+    "chain_no_materialised_cache": "kedjan. Ingen materialiserad cache; siffrorna återspeglar alltid den aktuella grafen.",
+    "doc_title": "Datakvalitet för handelskanter — Dargle",
+    "trade_pairs": "Handelspar",
+    "total_eur_value": "Totalt värde i EUR",
+    "total_contracts": "Totalt antal kontrakt",
+    "live_counts_note": "Antalen härleds direkt från kedjan {chain} per kontrakt. Ingen materialiserad cache; siffrorna speglar alltid den aktuella grafen."
   },
   "translations": {
     "label": "Översättningar",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Det gick inte att läsa in statistik för trippellagret:",
     "this_environment_has_no_rdf_store": "Denna miljö har inget RDF-lager kopplat — sanktions-, ansöknings- och andra RDF-grafer från fas 2 finns endast där",
     "is_set_on_the_gmr_api_deployment": "är satt i fontem-api-distributionen. Kontrollera instrumentpanelen för staging eller prod för aktuella siffror.",
-    "assertions_in_this_graph": "påståenden i denna graf."
+    "assertions_in_this_graph": "påståenden i denna graf.",
+    "doc_title": "Trippellager — Dargle",
+    "subtitle": "RDF-inventering i Virtuoso-lagret — totaler, antal per namngiven graf och klass-/predikatstrukturen i varje graf. Hämtas med SPARQL mot {graphs}.",
+    "load_error": "Det gick inte att läsa in statistik för trippellagret: {error}",
+    "no_rdf_store": "Den här miljön har inget anslutet RDF-lager — sanktioner, rapporter och övriga RDF-grafer från fas 2 finns bara där {setting} är satt i fontem-api-driftsättningen. Se instrumentpanelen i staging eller prod för aktuella siffror.",
+    "total_triples": "Totalt antal tripplar",
+    "named_graphs": "Namngivna grafer",
+    "snapshot_taken": "Ögonblicksbild tagen",
+    "no_type_assertions": "Inga {predicate}-påståenden i den här grafen."
   },
   "user_profile": {
     "articles": "Artiklar",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Var du kommer ifrån",
     "home_region_hint": "Lämna tomt för att använda din upptäckta plats:",
-    "home_detected": "(upptäckt från din plats)"
+    "home_detected": "(upptäckt från din plats)",
+    "ent_request": "en förfrågan",
+    "ent_data_project": "ett projekt",
+    "ent_other": "annat",
+    "activity_translated": "Översatte {entity}",
+    "activity_post": "Skickade begäran {entity}",
+    "activity_put": "Skickade begäran {entity}",
+    "activity_patch": "Skickade begäran {entity}",
+    "activity_delete": "Skickade begäran {entity}",
+    "activity_query_added": "Lade till frågan {entity}",
+    "activity_query_updated": "Uppdaterade frågan {entity}",
+    "activity_query_deleted": "Tog bort frågan {entity}",
+    "activity_plot_added": "Lade till diagrammet {entity}",
+    "activity_plot_updated": "Uppdaterade diagrammet {entity}",
+    "activity_plot_deleted": "Tog bort diagrammet {entity}",
+    "activity_other": "Ändrade {entity}"
   },
   "valuation": {
     "averages": "Genomsnitt"
@@ -2738,7 +3080,8 @@
     "col_decision": "Beslut",
     "corrected_placeholder": "Korrigerat €-värde",
     "action_correct": "Korrigera",
-    "action_bogus": "Felaktigt"
+    "action_bogus": "Felaktigt",
+    "decided_counts": "({corrected} korrigerade · {bogus} bekräftat felaktiga)"
   },
   "verify_email": {
     "confirming_your_email": "Bekräftar din e-postadress…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Fortsätt till Dargle",
     "the_link_may_have_expired": "Länken kan ha upphört att gälla eller redan ha använts. Logga in och begär ett nytt verifieringsmejl från bannern högst upp.",
     "go_to_dargle": "Gå till Dargle",
-    "couldnt_confirm_your_email": "Det gick inte att bekräfta din e-postadress"
+    "couldnt_confirm_your_email": "Det gick inte att bekräfta din e-postadress",
+    "link_missing_token": "Den här länken saknar verifieringstoken."
   },
   "wealth": {
     "load_error": "Förmögenhetssiffrorna kunde inte läsas in.",
@@ -3071,5 +3415,138 @@
     "submit": "Fråga",
     "sign_in_first": "Logga in först",
     "visitor_notice": "Du är inte inloggad. Din fråga förblir privat för den här webbläsaren och Dargles administratörer, och du har några kostnadsfria frågor. Logga in för att fråga utan gräns och behålla dina svar på ditt konto."
+  },
+  "source_health": {
+    "no_runs": "inga körningar",
+    "just_now": "nyss",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "körs",
+    "run_failed": "misslyckades",
+    "freshness_hint": "aktualitet: {age}",
+    "events_total": "inga händelser totalt | {count} händelse totalt | {count} händelser totalt",
+    "last_30_days_unit": "30 d",
+    "deadlettered_events": "inga obeställbara händelser | {count} obeställbar händelse | {count} obeställbara händelser"
+  },
+  "errors": {
+    "status": {
+      "400": "Begäran accepterades inte.",
+      "401": "Logga in igen.",
+      "403": "Du har inte behörighet att göra det.",
+      "404": "Hittades inte.",
+      "409": "Detta har ändrats under tiden. Ladda om och försök igen.",
+      "413": "Det är för stort för att skickas.",
+      "422": "En del av det som skickades är inte giltigt.",
+      "429": "För många förfrågningar. Vänta en stund och försök igen.",
+      "server": "Något gick fel hos oss. Försök igen senare.",
+      "other": "Begäran misslyckades (fel {status})."
+    },
+    "session_expired": "Sessionen har gått ut. Logga in igen.",
+    "upload_failed": "Uppladdningen misslyckades. Försök igen.",
+    "verify_link_invalid": "Verifieringslänken är ogiltig eller har gått ut.",
+    "resend_failed": "Det gick inte att skicka verifieringsmejlet igen.",
+    "reset_link_invalid": "Återställningslänken är ogiltig eller har gått ut.",
+    "try_again": "Något gick fel. Försök igen.",
+    "code": {
+      "account_banned": "Det här kontot har stängts av.",
+      "account_locked": "För många misslyckade inloggningsförsök. Försök igen om {minutes} minuter.",
+      "invalid_credentials": "Fel e-postadress eller lösenord.",
+      "email_registered": "Det finns redan ett konto med den här e-postadressen.",
+      "password_too_short": "Lösenordet måste ha minst {min} tecken.",
+      "password_too_long": "Lösenordet är för långt: högst {max} byte (färre tecken om det innehåller accenter eller emojier).",
+      "google_sign_in_failed": "Inloggningen med Google fungerade inte. Försök igen.",
+      "google_email_unverified": "Google har inte verifierat den här e-postadressen.",
+      "verify_link_invalid": "Den här verifieringslänken är ogiltig, har gått ut eller har redan använts.",
+      "reset_link_invalid": "Den här återställningslänken är ogiltig, har gått ut eller har redan använts.",
+      "sign_in_required": "Logga in för att göra detta.",
+      "email_not_verified": "Bekräfta din e-postadress först.",
+      "account_restricted": "Ditt konto kan inte göra detta just nu.",
+      "trust_level_new_user": "Ditt konto kan inte göra detta ännu.",
+      "trust_level_commenter": "Ditt konto kan inte göra detta ännu. Det går när du har deltagit lite längre.",
+      "trust_level_contributor": "Detta kräver ett bidragsgivarkonto.",
+      "trust_level_moderator": "Endast moderatorer kan göra detta.",
+      "trust_level_admin": "Endast administratörer kan göra detta.",
+      "not_allowed": "Du har inte åtkomst till detta.",
+      "store_unavailable": "Det gick inte att nå datatjänsten. Försök igen om en stund.",
+      "ask_rate_limited": "För många frågor från den här adressen. Försök igen senare.",
+      "answer_owner_only": "Endast den som ställde frågan kan göra detta.",
+      "answer_being_written": "Svaret skrivs fortfarande. Försök igen när det är klart.",
+      "answer_no_text": "Svaret har ingen text ännu.",
+      "changed_since_opened": "Detta har ändrats sedan du öppnade det. Ladda om för att se den senaste versionen.",
+      "review_behind": "Den publicerade texten har ändrats sedan detta föreslogs.",
+      "review_no_draft": "Du har inget utkast att föreslå.",
+      "review_draft_unchanged": "Ditt utkast är detsamma som den publicerade texten.",
+      "review_nothing_yet": "Den här artikeln har inget att granska ännu.",
+      "review_nothing_to_publish": "Det finns inget att publicera i den här granskningen.",
+      "review_closed": "Den här granskningen är redan stängd.",
+      "comment_empty": "En kommentar måste innehålla text.",
+      "name_required": "Ge den ett namn.",
+      "owner_change_other": "Du kan inte ändra en annan ägares roll. Ägaren kan ändra den själv, eller så kan en administratör göra det.",
+      "owner_grant_owner_only": "Endast en ägare kan göra någon till ägare.",
+      "owner_last": "Det måste alltid finnas minst en ägare. Gör först en annan medlem till ägare.",
+      "owner_remove_other": "Du kan inte ta bort en annan ägare. Ägaren kan själv lämna, eller så kan en administratör ta bort ägaren.",
+      "title_too_short": "Titeln är för kort.",
+      "title_too_long": "Titeln är längre än {max} tecken.",
+      "text_too_short": "Texten är för kort.",
+      "text_too_long": "Texten är längre än {max} tecken.",
+      "appeal_too_short": "Överklagandet är för kort.",
+      "appeal_too_long": "Överklagandet är längre än {max} tecken.",
+      "post_cooldown": "Du kan skriva igen efter en kort paus.",
+      "posts_pending": "Vänta tills dina tidigare inlägg har kontrollerats.",
+      "posts_hourly_limit": "Du har skrivit många inlägg den här timmen. Försök igen senare.",
+      "discussion_not_open": "Den här diskussionen är inte öppen för kommentarer ännu.",
+      "own_discussion_voice": "Du kan inte ge din egen diskussion din röst.",
+      "author_or_moderator_only": "Endast författaren eller en moderator kan göra detta.",
+      "own_post_report": "Du kan inte anmäla ditt eget inlägg.",
+      "already_appealed": "Det här inlägget har redan överklagats.",
+      "appeal_not_blocked": "Endast ett blockerat inlägg kan överklagas.",
+      "already_flagged": "Du har redan anmält detta.",
+      "photo_post_removed": "Foton kan bara läggas till i ett inlägg som fortfarande finns kvar.",
+      "caption_too_long": "Bildtexten är längre än {max} tecken.",
+      "too_many_photos": "Ett inlägg kan ha högst {max} foton.",
+      "photos_daily_limit": "Du har lagt till många foton i dag. Försök igen i morgon.",
+      "photo_type": "Ett foto måste vara en JPEG-, PNG- eller WebP-bild.",
+      "file_rejected": "Filen kunde inte användas. Ladda upp en JPEG-, PNG-, WebP- eller SVG-bild av rimlig storlek.",
+      "issue_closed": "Det här ärendet är stängt för nya kommentarer.",
+      "flower_cap": "Du har gett den här berättelsen alla dina {max} blommor.",
+      "too_many_regions": "Du kan bevaka högst {max} regioner samtidigt.",
+      "too_many_watches": "Du kan ha högst {max} bevakningar samtidigt. Ta bort en först.",
+      "visitor_message_too_long": "Meddelandet har {length} tecken; utan konto är gränsen {limit}. Logga in för att ställa längre frågor.",
+      "visitor_rate_limited": "För många frågor till assistenten från den här adressen. Logga in för att fortsätta, eller försök igen senare.",
+      "assistant_failed": "Assistenten stötte på ett fel. Försök igen.",
+      "assistant_unavailable": "Assistenten är inte tillgänglig just nu. Försök igen senare.",
+      "turn_too_long": "Assistenten tog för lång tid och stoppades. Fråga igen, kanske i mindre steg.",
+      "turn_restarted": "Assistenten avbröts av en omstart av servern. Fråga igen.",
+      "turn_lost": "Assistenten slutade svara, troligen för att en server startades om. Fråga igen.",
+      "turn_failed": "Assistenten stötte på ett internt fel och svaret avbröts. Försök igen."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Bekräfta din e-postadress för att kunna publicera, kommentera och följa ämnen. Länken finns i din inkorg.",
+    "sent_check_inbox": "Skickat — kolla din inkorg.",
+    "sending": "Skickar…",
+    "resend_email": "Skicka mejlet igen"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Det här sparade diagrammet använder det gamla inbäddade formatet och kan inte längre visas. Lägg till det igen från datakvalitetspanelen."
+  },
+  "user_avatar": {
+    "signed_in": "Inloggad"
+  },
+  "maplibre": {
+    "zoom_in": "Zooma in",
+    "zoom_out": "Zooma ut",
+    "reset_bearing": "Dra för att rotera kartan, klicka för att återställa norr",
+    "toggle_attribution": "Visa/dölj källhänvisning",
+    "map_feedback": "Synpunkter på kartan",
+    "map": "Karta",
+    "map_marker": "Kartmarkör",
+    "close_popup": "Stäng popupfönstret",
+    "osm_attribution": "© {name}-bidragsgivare"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Okänt diagram"
+  },
+  "viz_embed": {
+    "unknown_type": "Okänd visualiseringstyp."
   }
 }

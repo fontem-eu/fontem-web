@@ -65,7 +65,7 @@ describe('QueryGroupsView', () => {
     const w = await mountView()
     const text = w.find('[data-testid="group-list"]').text()
     expect(text).toContain('Public investment')
-    expect(text).toContain('1 queries')
+    expect(text).toContain('1 query')
     expect(text).toContain('admin')
   })
 

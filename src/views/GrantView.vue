@@ -104,7 +104,7 @@ onMounted(load)
 
       <p v-if="grant.kohesio_url" class="gr-note">
         {{ $t('grant.source') }}
-        <a :href="grant.kohesio_url" target="_blank" rel="noopener noreferrer" data-testid="grant-kohesio">Kohesio</a>
+        <a :href="grant.kohesio_url" target="_blank" rel="noopener noreferrer" data-testid="grant-kohesio" translate="no">{{ 'Kohesio' }}</a>
         · {{ grant.disclosure_id }}
       </p>
 

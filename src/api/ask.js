@@ -10,6 +10,7 @@
  * spent) throws an error carrying `status` and the server's `detail`.
  */
 import { request, streamRequest } from './community.js'
+import { apiError } from './apiError.js'
 
 export function routeQuery(query, quote = '') {
   return request('POST', '/ask/route', { query, quote })
@@ -40,12 +41,7 @@ export function parseSseBlock(block) {
  */
 export async function readEventStream(res, onEvent) {
   if (!res.ok) {
-    let detail = null
-    try { detail = (await res.json()).detail } catch { detail = null }
-    const err = new Error(typeof detail === 'string' ? detail : detail?.message || `HTTP ${res.status}`)
-    err.status = res.status
-    err.detail = detail
-    throw err
+    throw await apiError(res, { fallback: null })
   }
   const reader = res.body.getReader()
   const decoder = new TextDecoder()

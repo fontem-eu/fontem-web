@@ -5,7 +5,13 @@
     "last_7_days": "Últimos 7 dias",
     "last_hour": "Última hora",
     "input_tokens": "Tokens de entrada",
-    "output_tokens": "Tokens de saída"
+    "output_tokens": "Tokens de saída",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days} d",
+    "total_in": "Entrada: {count}",
+    "total_out": "Saída: {count}",
+    "load_failed": "Não foi possível carregar os dados de utilização"
   },
   "about": {
     "chip_company": "Procure uma empresa: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Política de privacidade e dados",
     "theme": "Tema",
     "title": "Conta e definições",
-    "your_activity": "A sua atividade"
+    "your_activity": "A sua atividade",
+    "palette_auto": "automática",
+    "confirm_delete_account": "Eliminar definitivamente a sua conta e TODOS os dados associados (histórias, comentários, conversas com a IA, perfil)? Esta ação não pode ser anulada."
   },
   "achievements": {
     "badges": "Distintivos",
@@ -294,7 +302,9 @@
     "working": "A trabalhar…",
     "xbrl_field_coverage": "Cobertura de campos XBRL (%)",
     "show_more": "Mostrar mais",
-    "loading_more": "A carregar mais…"
+    "loading_more": "A carregar mais…",
+    "public_open": "pública",
+    "public_auth": "utilizadores com sessão iniciada"
   },
   "app_footer": {
     "about": "Sobre",
@@ -304,10 +314,11 @@
     "footer": "Rodapé",
     "help": "Ajuda",
     "independent": "Iniciativa de cidadãos independente. Sem ligação à União Europeia.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Geolocalização IP por {name}"
   },
   "article": {
-    "by": "por"
+    "by_author": "por {author}"
   },
   "article_quality": {
     "button": "Avaliar a qualidade",
@@ -349,7 +360,21 @@
     "etl_runs": "Execuções ETL recentes",
     "etl_runs_sub": "As últimas quatro execuções de cada tarefa agendada",
     "no_consumers": "Ainda não há consumidores registados.",
-    "no_etl_runs": "Ainda não há execuções ETL registadas."
+    "no_etl_runs": "Ainda não há execuções ETL registadas.",
+    "doc_title": "Monitor de asserções — Dargle",
+    "passing": "Aprovadas",
+    "warnings": "Avisos",
+    "failing": "A falhar",
+    "refreshed_at": "Última atualização: {when}",
+    "severity_block": "bloqueante",
+    "severity_warn": "aviso",
+    "failing_since": "a falhar desde {when}",
+    "failing_for_days": "a falhar há {count} dia | a falhar há {count} dias",
+    "lag_behind": "{count} em atraso",
+    "run_success": "Concluída",
+    "run_failed": "Falhou",
+    "run_running": "Em execução",
+    "run_stuck": "Bloqueada"
   },
   "assist": {
     "untitled_chat": "Nova conversa",
@@ -408,7 +433,41 @@
     "still_working": "Ainda a trabalhar na sua última mensagem…",
     "reconnecting": "A restabelecer a ligação…",
     "connection_lost": "A ligação perdeu-se. O assistente pode continuar a trabalhar: volte a abrir esta conversa mais tarde para ver a resposta.",
-    "turn_running": "O assistente ainda está a responder a uma mensagem anterior desta conversa. Aguarde que termine ou pare-o."
+    "turn_running": "O assistente ainda está a responder a uma mensagem anterior desta conversa. Aguarde que termine ou pare-o.",
+    "phase": {
+      "connecting": "A iniciar o assistente…",
+      "streaming": "A escrever a resposta…",
+      "truncated": "O assistente não produziu nenhum resultado nesta ronda.",
+      "spent": "O assistente não conseguiu concluir esta resposta dentro dos passos permitidos numa ronda. Pergunte novamente de forma mais concreta ou divida a pergunta."
+    },
+    "tool_label": {
+      "search_entities": "A procurar entidades",
+      "investigate_entity": "A investigar",
+      "find_paths": "A procurar ligações",
+      "propose_edit": "A propor uma alteração",
+      "read_document": "A ler a história",
+      "list_stories": "A listar histórias",
+      "create_story": "A criar uma história",
+      "set_title": "A definir o título",
+      "set_abstract": "A definir o resumo",
+      "replace_body": "A escrever a história",
+      "replace_part": "A editar um excerto",
+      "insert_widget": "A adicionar um widget",
+      "insert_studio_plot": "A adicionar um gráfico",
+      "studio_propose_query": "A propor uma consulta",
+      "query_graph": "A consultar o repositório de dados",
+      "calculate": "A calcular",
+      "ask_record_claims": "A registar o que os dados mostram para cada afirmação",
+      "ask_log_gap": "A registar dados em falta",
+      "ask_add_chart": "A desenhar o gráfico",
+      "get_company": "A consultar uma empresa",
+      "get_authority": "A consultar uma entidade",
+      "get_contracts": "A obter contratos",
+      "explore_graph": "A explorar o grafo",
+      "other": "A trabalhar"
+    },
+    "tool_step": "{label}: «{subject}»",
+    "edit_failed": "A edição falhou: {error}"
   },
   "assist_panel": {
     "no_response": "Não foi recebida qualquer resposta do assistente."
@@ -435,8 +494,6 @@
     "updated": "Atualizado",
     "value_scale": "Escala de valores",
     "map_view_of_the_curated_eurostat_datasets": "Vista em mapa dos conjuntos de dados Eurostat selecionados. Escolha uma métrica, um nível NUTS e um ano.",
-    "no_datasets_registered_yet": "Ainda não há conjuntos de dados registados — o repositório de estatísticas está online, mas os dados iniciais ainda não foram carregados. Execute",
-    "to_populate_the_catalog": "para preencher o catálogo.",
     "pick_a_dataset": "— escolha um conjunto de dados —",
     "backend_hasnt_computed_slice_stats": "O backend ainda não calculou as estatísticas de fatia para este conjunto de dados — recorre a escala automática por ano.",
     "unavailable": "(indisponível)",
@@ -475,7 +532,12 @@
     "theme_tax": "Impostos",
     "theme_tourism": "Turismo",
     "theme_transport": "Transportes",
-    "theme_wealth": "Riqueza"
+    "theme_wealth": "Riqueza",
+    "no_datasets_run_command": "Ainda não há conjuntos de dados registados — o repositório de estatísticas está online, mas os dados iniciais não foram carregados. Execute {command} para preencher o catálogo.",
+    "pocket_name_default": "Mapa do Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Cartografar estatísticas europeias no Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Legenda do Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Abrir no Atlas →",
     "atlas_map": "Mapa do Atlas",
     "loading_map_data": "A carregar dados do mapa…",
-    "no_data": "sem dados"
+    "no_data": "sem dados",
+    "dataset_required": "Widget do Atlas: o conjunto de dados é obrigatório"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Entidade adjudicante",
+    "authority_not_found": "Entidade não encontrada",
+    "loading_authority_profile": "A carregar entidade…",
+    "no_contracts": "Ainda não há contratos registados para esta entidade."
   },
   "balance": {
     "capital_structure": "Estrutura de capital"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Por ano de reporte",
     "cdp_climate_disclosure": "Divulgação climática CDP",
     "cdp_scores_and_climate_reporting_score_d": "Pontuações CDP e reporte climático — distribuição da pontuação e anos de reporte",
-    "score_distribution": "Distribuição da pontuação"
+    "score_distribution": "Distribuição da pontuação",
+    "doc_title": "Qualidade dos dados CDP — Dargle",
+    "companies_with_score": "Empresas com pontuação CDP"
   },
   "chapter_rail": {
     "chapters": "Capítulos",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Subvenções de coesão da UE",
-    "grant": "subvenção",
-    "attained": "atingido",
-    "eu_contribution": "Contribuição da UE",
     "project": "Projeto",
     "fund": "Fundo",
     "programme": "Programa",
     "eu_euro": "UE €",
-    "period": "Período"
+    "period": "Período",
+    "grants_attained": "nenhuma subvenção obtida | {count} subvenção obtida | {count} subvenções obtidas",
+    "eu_contribution_amount": "{amount} de contribuição da UE"
   },
   "company_profile": {
     "company_not_found": "Empresa não encontrada.",
@@ -595,7 +659,15 @@
     "mean": "Média",
     "median": "Mediana",
     "min": "Mín.",
-    "per_type_summary": "Resumo por tipo"
+    "per_type_summary": "Resumo por tipo",
+    "doc_title": "Conectividade do grafo — Dargle",
+    "subtitle": "Até que ponto cada tipo de entidade está ligado ao resto do grafo. Isolados = nós sem nenhuma relação. Um isolamento elevado num tipo significa normalmente que a fonte de dados foi carregada, mas a resolução de entidades ainda não a acompanhou.",
+    "load_failed": "Não foi possível carregar a conectividade",
+    "load_error": "Não foi possível carregar a conectividade: {error}",
+    "total_nodes": "Total de nós",
+    "snapshot_note": "Instantâneo de {when} · atualizado de hora a hora",
+    "p95": "p95",
+    "histogram_help": "Quantos nós caem em cada intervalo de número de ligações. Uma acumulação em «0» significa muitos nós órfãos desse tipo; uma cauda longa à direita significa que alguns nós centrais dominam."
   },
   "contract": {
     "supplier_not_disclosed": "Fornecedor não divulgado no anúncio",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Não foram encontrados dados de contratação pública da UE para esta empresa.",
     "top_authority": "Entidade adjudicante principal",
     "top_sector_cpv": "Setor principal (CPV)",
-    "type": "Tipo"
+    "type": "Tipo",
+    "pocket_name": "{name} — Contratos",
+    "contractor": "Adjudicatário",
+    "authority": "Entidade adjudicante",
+    "ted_thresholds_note": "O TED abrange contratos acima de {services} (serviços) / {works} (obras) em {count} Estados-Membros da UE.",
+    "date": "Data",
+    "title": "Título",
+    "value": "Valor",
+    "open_contract_details": "Abrir os detalhes do contrato {id}",
+    "details_link": "Detalhes →",
+    "view_details_link": "Ver detalhes →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Valor dos contratos ao longo do tempo (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Taxa de proponente único e indicadores de risco segundo a metodologia do EC Single Market Scoreboard / ECA CRI — um indicador é um convite a analisar, não uma prova de irregularidade.",
     "ted_contracts": "Contratos TED",
     "tender_integrity": "Integridade dos concursos",
-    "total_eur_by_country_top_15": "Total EUR por país (Top 15)"
+    "total_eur_by_country_top_15": "Total EUR por país (Top 15)",
+    "doc_title": "Qualidade dos dados dos contratos TED — Dargle",
+    "field_value_eur": "Valor (EUR)",
+    "field_cpv": "Código CPV",
+    "field_publication_date": "Data de publicação",
+    "field_title": "Título",
+    "field_country": "País",
+    "flag_single_bidder": "Proponente único",
+    "flag_non_open": "Procedimento não aberto",
+    "flag_no_call": "Sem anúncio de concurso",
+    "flag_price_only": "Apenas o preço mais baixo",
+    "flag_count": "{count} indicador | {count} indicadores",
+    "total_contracts": "Total de contratos",
+    "total_eur_value": "Valor total em EUR",
+    "countries": "Países",
+    "undisclosed_value": "Valor não divulgado",
+    "single_bidder_rate": "Taxa de proponente único",
+    "single_bidder_contracts": "Contratos com proponente único",
+    "bidder_count_coverage": "Cobertura do número de proponentes",
+    "procedure_type_coverage": "Cobertura do tipo de procedimento",
+    "eur_conversion_success": "Conversão para EUR bem-sucedida",
+    "value_disclosed": "Valor divulgado",
+    "contracts": "Contratos"
   },
   "cookie_consent_banner": {
     "accept": "Aceitar",
@@ -701,11 +805,11 @@
     "mild": "fraca",
     "moderate": "moderada",
     "strong": "forte",
-    "inverse": "inversa",
     "self": "mesma variável",
     "hint": "Passe o cursor ou toque numa célula para ver o valor exato.",
     "pick_at_least_two_numeric_columns": "Escolha pelo menos duas colunas numéricas para correlacionar.",
-    "pearson_r": "r de Pearson"
+    "pearson_r": "r de Pearson",
+    "inverse_strength": "{strength} (inversa)"
   },
   "countries": {
     "title": "Países",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", a base de dados oficial de contratação pública da UE. Os dados financeiros provêm de",
     "company_identifiers_and": "(identificadores de empresas) e",
     "financial_statements": "(demonstrações financeiras).",
-    "this_dashboard_shows_the_current_state": "Este painel apresenta o estado atual do grafo de conhecimento. Os dados são carregados diariamente do TED e atualizados periodicamente a partir do GLEIF. Todos os registos são rastreáveis até à sua fonte através dos identificadores de anúncio TED e dos números LEI."
+    "this_dashboard_shows_the_current_state": "Este painel apresenta o estado atual do grafo de conhecimento. Os dados são carregados diariamente do TED e atualizados periodicamente a partir do GLEIF. Todos os registos são rastreáveis até à sua fonte através dos identificadores de anúncio TED e dos números LEI.",
+    "filing_field_revenue": "Receitas",
+    "filing_field_net_income": "Resultado líquido",
+    "filing_field_total_assets": "Ativo total",
+    "filing_field_equity": "Capital próprio",
+    "filing_field_operating_cashflow": "Fluxo de caixa operacional",
+    "financial_years": "Exercícios",
+    "filings": "Relatórios financeiros",
+    "doc_title": "Qualidade dos dados — Dargle",
+    "date_range": "{from} a {to}",
+    "source_financials": "Dados financeiros de {source}",
+    "years_count": "{count} ano | {count} anos",
+    "sources_note": "Todos os dados de contratação provêm de {ted}, a base de dados oficial da UE para a contratação pública. Os dados financeiros provêm de {gleif} (identificadores de empresas) e de {edgar} / {esef} (demonstrações financeiras).",
+    "pending_review_same_as": "A aguardar revisão (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Frescura dos dados",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Estado em tempo real de cada asserção de qualidade de dados — apenas as falhas são mostradas, com descrição e data de início. Atualizado de 4 em 4 horas.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Escolha um dashboard — um por cada pipeline de dados, mais uma visão geral entre fontes.",
-    "overview": "Visão geral"
+    "overview": "Visão geral",
+    "doc_title": "Painéis — Dargle"
   },
   "data_view_selector": {
     "data_view": "Vista de dados",
@@ -939,7 +1057,13 @@
     "use_the": "Use o",
     "reviewed": "Revisto",
     "pending": "Pendente",
-    "tool_to_review_pending_duplicates": "ferramenta para rever duplicados pendentes."
+    "tool_to_review_pending_duplicates": "ferramenta para rever duplicados pendentes.",
+    "doc_title": "Qualidade dos dados de desduplicação — Dargle",
+    "pending_review": "A aguardar revisão",
+    "total_same_as": "Total de SAME_AS",
+    "reviewed_share": "Revistos ({pct})",
+    "pending_share": "Pendentes ({pct})",
+    "review_tool_note": "Use a ferramenta {tool} para rever os duplicados pendentes."
   },
   "communications": {
     "copy_link": "Copiar ligação",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Demonstrações financeiras SEC — cobertura de campos XBRL e tendências de submissão",
-    "us_edgar_financials": "Financeiros US EDGAR"
+    "us_edgar_financials": "Financeiros US EDGAR",
+    "doc_title": "Qualidade dos dados EDGAR — Dargle",
+    "us_companies": "Empresas dos EUA"
   },
   "entity_mention": {
     "remove_mention": "Remover menção"
@@ -1173,7 +1299,8 @@
     "your_name": "o seu nome"
   },
   "entity_side": {
-    "entity_details": "Detalhes da entidade"
+    "entity_details": "Detalhes da entidade",
+    "open_full_profile": "Abrir o perfil completo →"
   },
   "errata": {
     "icon_title": "Este contrato foi alterado — clique para ver o que mudou",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Financeiros EU ESEF",
     "european_financial_statements_xbrl_cover": "Demonstrações financeiras europeias — cobertura XBRL e distribuição por país",
-    "filings_by_country": "Submissões por país"
+    "filings_by_country": "Submissões por país",
+    "doc_title": "Qualidade dos dados ESEF — Dargle",
+    "eu_companies": "Empresas da UE"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Estado:",
     "status_2": "Estado",
     "success": "Sucesso",
-    "summary": "Resumo"
+    "summary": "Resumo",
+    "doc_title": "Execuções de ETL — Qualidade dos dados do Dargle",
+    "subtitle": "Invocações recentes de CronJob a partir de {table}. Substitui os antigos pings do Uptime-Kuma; uma linha por execução do carregador.",
+    "load_error": "Falha ao carregar: {error}",
+    "runs_last_n": "Execuções (últimas {count})",
+    "successful": "Bem-sucedidas",
+    "in_progress": "Em curso",
+    "crashed_running_6h": "Falha grave (em execução há >6 h)",
+    "status_crashed": "Falha grave",
+    "no_runs": "Ainda não há execuções registadas. Os CronJobs de ETL continuam suspensos, ou a tabela {table} ainda não foi inicializada — verifique o job de bootstrap da infraestrutura gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Projetos da política de coesão da UE — financiamento, beneficiários e distribuição geográfica",
     "eu_knowledge_graph": "Grafo de conhecimento da UE",
     "projects_by_country_top_15": "Projetos por país (Top 15)",
-    "projects_by_fund_top_10": "Projetos por fundo (Top 10)"
+    "projects_by_fund_top_10": "Projetos por fundo (Top 10)",
+    "doc_title": "Qualidade dos dados do Grafo de Conhecimento da UE — Dargle",
+    "total_projects": "Total de projetos",
+    "beneficiary_links": "Ligações a beneficiários",
+    "eu_contribution": "Contribuição da UE"
   },
   "feed": {
     "all_briefings": "Todos os boletins",
@@ -1257,7 +1399,6 @@
     "membership_hint": "A ordem aplica-se só a este grupo; a mesma consulta pode estar noutro em posição diferente.",
     "move_down": "Descer",
     "move_up": "Subir",
-    "n_queries": "{n} consultas",
     "name": "Nome",
     "named_queries": "Consultas nomeadas",
     "named_queries_intro": "Consultas curadas a que os feeds subscrevem. Pré-visualize, valide face ao contrato de feed e publique.",
@@ -1284,13 +1425,24 @@
     "visibility": "Visibilidade",
     "waiver_placeholder": "Por que razão esta consulta não precisa dele",
     "waivers": "Dispensas",
-    "waivers_hint": "Um parâmetro em falta pode ser dispensado, mas apenas com uma justificação escrita, que fica guardada com o veredicto."
+    "waivers_hint": "Um parâmetro em falta pode ser dispensado, mas apenas com uma justificação escrita, que fica guardada com o veredicto.",
+    "queries_count": "nenhuma consulta | 1 consulta | {count} consultas",
+    "visibility_public": "público",
+    "visibility_admin": "administradores",
+    "status_draft": "rascunho",
+    "status_published": "publicado",
+    "status_retired": "retirado"
   },
   "firds_d_q": {
     "by_instrument_type": "Por tipo de instrumento",
     "esma_financial_instruments_reference_dat": "Dados de referência de instrumentos financeiros da ESMA — cobertura ISIN, tipos de instrumento, plataformas de negociação",
     "firds_instruments": "Instrumentos FIRDS",
-    "top_trading_venues_mic": "Principais plataformas de negociação (MIC)"
+    "top_trading_venues_mic": "Principais plataformas de negociação (MIC)",
+    "doc_title": "Qualidade dos dados FIRDS — Dargle",
+    "total_instruments_with_isin": "Total de instrumentos (com ISIN)",
+    "with_ticker": "Com ticker",
+    "without_ticker": "Sem ticker",
+    "ticker_coverage": "Cobertura de tickers"
   },
   "flower_button": {
     "cap_tooltip": "Já deste o máximo de {max} flores a esta história",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Empresas por país (Top 30)",
     "gleif_companies": "Empresas GLEIF",
-    "global_lei_directory_entity_identificati": "Diretório global LEI — identificação de entidades e estrutura empresarial"
+    "global_lei_directory_entity_identificati": "Diretório global LEI — identificação de entidades e estrutura empresarial",
+    "doc_title": "Qualidade dos dados GLEIF — Dargle",
+    "total_companies": "Total de empresas",
+    "with_lei": "Com LEI",
+    "subsidiary_links": "Ligações a filiais",
+    "orphan_subsidiaries": "Filiais órfãs",
+    "lei_coverage": "Cobertura LEI",
+    "active_companies": "Empresas ativas"
   },
   "grant": {
     "beneficiaries": "Recebido por",
@@ -1456,7 +1615,8 @@
     "procurement": "Contratação pública",
     "contracts": "Contratos",
     "business_map": "Mapa de negócios",
-    "discussions": "Discussões"
+    "discussions": "Discussões",
+    "no_financial_data": "Não há dados financeiros disponíveis para esta entidade."
   },
   "income": {
     "revenue_amp_net_income": "Receita &amp; lucro líquido"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Descreva o problema em detalhe (Markdown suportado)",
     "entity_id": "ID da entidade",
     "issue_type": "Tipo de problema",
-    "title": "Título"
+    "title": "Título",
+    "type_incorrect_data": "Dados incorretos",
+    "type_duplicate_entity": "Entidade duplicada",
+    "type_missing_connection": "Ligação em falta",
+    "type_missing_entity": "Entidade em falta",
+    "type_other": "Outro"
   },
   "issue_create_modal": {
     "eg_company": "por exemplo, empresa",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Ainda não há comentários.",
     "post_comment": "Publicar comentário",
     "reject": "Rejeitar",
-    "resolve": "Resolver"
+    "resolve": "Resolver",
+    "by_author": "por {author}",
+    "comments_heading": "Comentários ({count})"
   },
   "issues": {
     "loading_issues": "A carregar problemas...",
     "no_issues_found": "Não foram encontrados problemas.",
     "all": "Todas",
     "open": "Abertas",
-    "resolved": "Resolvidas"
+    "resolved": "Resolvidas",
+    "comments_count": "nenhum comentário | 1 comentário | {count} comentários",
+    "status_open": "aberto",
+    "status_resolved": "resolvido",
+    "status_rejected": "rejeitado",
+    "status_closed": "fechado",
+    "vote_score": "{count} votos | {count} voto | {count} votos"
   },
   "legislative_d_q": {
     "title": "Legislação da UE",
@@ -1568,7 +1741,20 @@
     "by_year": "Atos por ano (desde 2011)",
     "pipeline_ok": "Sincronização diária do espelho saudável — última execução",
     "pipeline_never": "A sincronização diária do espelho nunca foi executada neste ambiente.",
-    "pipeline_bad": "Problema na sincronização diária do espelho"
+    "pipeline_bad": "Problema na sincronização diária do espelho",
+    "doc_title": "Qualidade dos dados da legislação da UE — Dargle",
+    "latest_act": "Ato mais recente no espelho",
+    "legal_acts_works": "Atos jurídicos (obras)",
+    "language_versions": "Versões linguísticas",
+    "published_formats": "Formatos publicados",
+    "mirror_triples": "Triplos no espelho",
+    "acts_with_eli": "Atos com identificador ELI",
+    "run_failed": "falhou",
+    "run_running": "em execução",
+    "pipeline_ok_at": "Sincronização diária do espelho sem problemas — última execução {when}",
+    "pipeline_bad_status": "Problema na sincronização diária do espelho: {status} ({when})",
+    "span_range": "Período abrangido: {from} → {to}",
+    "named_graph": "Grafo nomeado: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Alterado pelo assistente desde a última vez que viu",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registantes resolvidos para uma empresa conhecida através do consolidador (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Distribuição por categoria de registante",
     "top_declared_spenders": "Maiores gastadores declarados",
-    "by_declared_annual_lobbying_cost_ceiling": "Pelo limite máximo anual declarado de custos de representação de interesses."
+    "by_declared_annual_lobbying_cost_ceiling": "Pelo limite máximo anual declarado de custos de representação de interesses.",
+    "doc_title": "Qualidade dos dados de lóbi — Dargle",
+    "lobbyists": "Lobistas",
+    "ep_pass_holders": "Titulares de cartão de acesso ao PE",
+    "matched_to_company": "Associados a uma empresa",
+    "company_match_rate": "Taxa de associação a empresas",
+    "registrations": "Registos"
   },
   "lobbyist": {
     "lobbyist": "Representante de interesses",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "ou continuar com",
     "sign_in_with_token": "Iniciar sessão com token",
     "paste_a_jwt_token": "Cole um token JWT",
-    "go": "Ir"
+    "go": "Ir",
+    "manual_token_unsupported": "O início de sessão com token manual já não é suportado. Use o e-mail e a palavra-passe ou o início de sessão com o Google."
   },
   "mcp_tokens": {
     "title": "Ligue o seu assistente de IA",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Registo de moderação",
     "no_flagged_content": "Sem conteúdo assinalado.",
     "no_moderation_actions_yet": "Ainda não há ações de moderação.",
-    "review_flagged_content_and_moderation_hi": "Rever conteúdo assinalado e histórico de moderação"
+    "review_flagged_content_and_moderation_hi": "Rever conteúdo assinalado e histórico de moderação",
+    "no_reason_given": "Nenhum motivo indicado",
+    "flags_count": "nenhuma denúncia | 1 denúncia | {count} denúncias",
+    "by_moderator": "por {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Nenhuma série para representar."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Ainda sem histórias. Comece a sua primeira acima.",
     "or_read_recent_public_stories": "Ou leia histórias públicas recentes →",
     "start_a_new_story": "Começa uma nova história",
-    "story": "História"
+    "story": "História",
+    "dossiers": "Dossiês",
+    "untitled_analysis": "Análise sem título",
+    "untitled_dossier": "Dossiê sem título"
   },
   "nav": {
     "account": "Conta",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Classificação NUTS do Eurostat — cobertura geográfica de empresas e autoridades",
     "nuts_regions": "Regiões NUTS",
     "regions_by_level": "Regiões por nível",
-    "top_nuts_0_regions_by_company_count": "Principais regiões NUTS 0 por número de empresas"
+    "top_nuts_0_regions_by_company_count": "Principais regiões NUTS 0 por número de empresas",
+    "doc_title": "Qualidade dos dados das regiões NUTS — Dargle",
+    "total_regions": "Total de regiões",
+    "companies_linked": "Empresas associadas",
+    "authorities_linked": "Autoridades associadas",
+    "company_coverage": "Cobertura de empresas",
+    "level_n": "Nível {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI e Fundos de Investimento",
     "subtitle": "Enriquecimento de cotações — tipos de valores mobiliários, sociedades operacionais vs veículos de investimento coletivo",
     "by_security_type": "Cotações por Tipo de Valor Mobiliário",
-    "funds_by_type": "Fundos por Tipo de Veículo"
+    "funds_by_type": "Fundos por Tipo de Veículo",
+    "doc_title": "Qualidade dos dados OpenFIGI e fundos — Dargle",
+    "listings": "Cotações",
+    "companies_with_listing": "Empresas cotadas",
+    "investment_funds": "Fundos de investimento",
+    "fund_unit_listings": "Cotações de unidades de participação",
+    "field_coverage": "Cobertura de {field}",
+    "dual_label_alert": "⚠ {count} nó tem SIMULTANEAMENTE {company} e {fund} — a invariante de reetiquetagem foi violada; execute {command}. | ⚠ {count} nós têm SIMULTANEAMENTE {company} e {fund} — a invariante de reetiquetagem foi violada; execute {command}."
   },
   "overview_d_q": {
     "cohesion": "Coesão",
@@ -1857,7 +2069,29 @@
     "projects": "projetos",
     "companies": "Empresas",
     "companies_2": "empresas",
-    "graph_totals": "Totais do grafo"
+    "graph_totals": "Totais do grafo",
+    "doc_title": "Visão geral da qualidade dos dados — Dargle",
+    "overlap_contracts_cohesion": "Contratos + coesão",
+    "overlap_contracts_lobby": "Contratos + lóbi",
+    "overlap_listed_contracts": "Cotadas + contratos",
+    "sanctions_matched": "Sanções associadas",
+    "alpha2_codes": "Códigos alfa-2",
+    "alpha3_codes": "Códigos alfa-3",
+    "other_format": "Outro formato",
+    "no_country": "Sem país",
+    "alpha3_pct": "% alfa-3",
+    "alpha2_pct": "% alfa-2",
+    "companies_still_alpha_2": "{count} empresa ainda usa um código de país alfa-2 em vez de ISO 3166-1 alfa-3. | {count} empresas ainda usam códigos de país alfa-2 em vez de ISO 3166-1 alfa-3.",
+    "sanctions_heading": "Sanções ({count} entidade) | Sanções ({count} entidades)",
+    "cohesion_projects_heading": "Projetos de coesão ({count} projeto) | Projetos de coesão ({count} projetos)",
+    "companies_heading": "Empresas ({count} empresa) | Empresas ({count} empresas)",
+    "field_name": "Nome",
+    "field_sanction_regime": "Regime de sanções",
+    "field_start_date": "Data de início",
+    "field_nuts_code": "Código NUTS",
+    "field_nuts_linked": "NUTS associado",
+    "field_lei": "LEI",
+    "field_country": "País"
   },
   "petitions": {
     "title": "Petições",
@@ -1874,7 +2108,6 @@
     "legislation": "Legislação",
     "organizers": "Organizadores",
     "funding": "Financiamento",
-    "sponsors": "patrocinadores",
     "official_page": "Página oficial da petição",
     "answer_documented": "Resposta da Comissão documentada, ainda sem ligação",
     "no_legislation": "Ainda não há legislação associada.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Em resumo",
     "machine_summary": "Resumo escrito por uma máquina",
-    "not_in_language": "O registo não publica esta iniciativa na sua língua; é apresentada em inglês."
+    "not_in_language": "O registo não publica esta iniciativa na sua língua; é apresentada em inglês.",
+    "sponsors_count": "nenhum patrocinador | {count} patrocinador | {count} patrocinadores"
   },
   "pocket_button": {
     "add_to_investigation": "Adicionar à investigação",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Cotações de Ações",
     "subtitle": "Camada de preços de fecho — atualidade do índice do coletor face ao universo exportado do grafo",
-    "detail": "Detalhe de Cobertura"
+    "detail": "Detalhe de Cobertura",
+    "doc_title": "Qualidade dos dados das cotações de ações — Dargle",
+    "files_missing": "⚠ Faltam ficheiros do pipeline de cotações no NFS (índice: {index}, universo: {universe}) — verifique {universe_job} (02:30) e {fetcher_job} (03:00).",
+    "file_ok": "presente",
+    "file_missing": "EM FALTA",
+    "tickers_tracked": "Tickers acompanhados",
+    "fresh_7d": "Atualizados (≤7 d)",
+    "stale_30d": "Desatualizados (>30 d)",
+    "no_data_on_yahoo": "Sem dados no Yahoo",
+    "universe_backlog": "Pendentes do universo",
+    "freshness_7d": "Frescura (7 d)",
+    "graph_universe_coverage": "Cobertura do universo do grafo",
+    "coverage_detail": "{symbols} símbolo pedido pelo grafo ({covered} já acompanhados) · última cotação: {latest} · nunca obtidos: {never} | {symbols} símbolos pedidos pelo grafo ({covered} já acompanhados) · última cotação: {latest} · nunca obtidos: {never}"
   },
   "privacy": {
     "access": "Acesso",
@@ -1954,7 +2200,6 @@
     "port": "Portabilidade",
     "privacy_policy": "Política de privacidade",
     "rectify": "Retificar",
-    "to_exercise_any_of_these_rights_contact_": "Para exercer estes direitos, contacte-nos em",
     "under_the_gdpr_you_have_the_right_to": "Ao abrigo do RGPD, tem o direito de:",
     "when_you_sign_in_we_collect_and_store": "Quando inicia sessão, recolhemos e armazenamos:",
     "your": "Os seus",
@@ -1996,7 +2241,8 @@
     "location": "5. A sua localização aproximada",
     "location_estimate": "Para mostrar primeiro os resultados de pesquisa perto de si, a página de pesquisa pergunta ao nosso servidor em que região é provável que se encontre. O servidor procura o seu endereço IP numa base de dados guardada nos nossos próprios servidores (IP to City Lite da DB-IP, sob a licença CC BY 4.0), pelo que nenhum serviço externo o recebe, e responde com uma região. A consulta não é guardada.",
     "location_use": "O seu navegador envia depois a região com cada pesquisa: os resultados dessa região ficam mais bem posicionados e nada é excluído. A região é mantida fora dos registos do nosso servidor. Na página de pesquisa, pode escolher outra região ou desativar esta funcionalidade; essa escolha fica no seu navegador.",
-    "location_basis": "interesse legítimo em mostrar-lhe resultados relevantes (art. 6.º, n.º 1, alínea f), do RGPD)."
+    "location_basis": "interesse legítimo em mostrar-lhe resultados relevantes (art. 6.º, n.º 1, alínea f), do RGPD).",
+    "exercise_rights_contact": "Para exercer qualquer um destes direitos, contacte-nos através de {email}."
   },
   "procurement_theme": {
     "public_procurement": "Contratação pública",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Adjudicatários consolidados na respetiva empresa-mãe última — assim, \"A Empresa X ganhou 2 M€\" torna-se \"O Grupo Y ganhou 400 M€ em 30 subsidiárias\". Chega quando a reingestão do grafo de propriedade estiver concluída.",
     "source_and_pipeline": "Fonte e pipeline",
     "ted_contracts_pipeline_health": "Contratos TED — saúde do pipeline",
-    "open_operational_ted_dashboard": "Abrir o painel operacional de Contratos TED →"
+    "open_operational_ted_dashboard": "Abrir o painel operacional de Contratos TED →",
+    "doc_title": "Contratação pública — Dargle",
+    "flag_no_awarded_value": "Sem valor adjudicado",
+    "flag_zero_value": "Valor zero",
+    "flag_concession_negative": "Valor negativo (concessão)",
+    "flag_value_disagreement": "Adjudicação diverge da estimativa",
+    "flag_implausible_magnitude": "Ordem de grandeza implausível",
+    "flag_unverified_single_signal": "Valor único não verificado",
+    "flagged_excluded": "{count} contrato ({pct}) está assinalado e excluído dos valores acima. | {count} contratos ({pct}) estão assinalados e excluídos dos valores acima."
   },
   "profile": {
     "account_settings": "Definições da conta",
@@ -2072,7 +2326,8 @@
     "byo_title": "Usar antes o seu próprio modelo",
     "byo_intro": "Opcional. Com uma chave da Anthropic, Mistral ou OpenAI, o assistente usa antes o modelo desse fornecedor, faturado a si por ele.",
     "model_rate": "~{n} palavras/s",
-    "model_short_context": "memória curta ({n} tokens)"
+    "model_short_context": "memória curta ({n} tokens)",
+    "enter_api_key": "Introduza uma chave de API."
   },
   "public_spending": {
     "intro": "Procura empresas da UE, entidades adjudicantes, lobistas e projetos financiados pela UE. Ou vê o que é grande no teu país.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Posição no carrossel",
-    "recently_published_data_stories": "Histórias com dados publicadas recentemente"
+    "recently_published_data_stories": "Histórias com dados publicadas recentemente",
+    "carousel": "carrossel",
+    "show_story_n_of_total": "Mostrar a história {n} de {total}",
+    "story_n_of_total": "História {n} de {total}"
   },
   "region_input": {
     "placeholder": "Procure uma região ou país",
@@ -2133,7 +2391,8 @@
   },
   "report": {
     "edit": "Editar",
-    "reading_time": "{n} min de leitura"
+    "reading_time": "{n} min de leitura",
+    "language_switch_rate_limited": "Demasiados pedidos neste momento — tente esse idioma novamente dentro de momentos."
   },
   "report_editor": {
     "brief_abstract": "Breve resumo...",
@@ -2152,7 +2411,15 @@
     "region_label": "Região",
     "region_none": "nenhuma",
     "region_eu": "União Europeia",
-    "more_actions": "Mais ações"
+    "more_actions": "Mais ações",
+    "story_changed_elsewhere": "Esta história foi alterada noutro local.",
+    "text_not_saved_nothing_overwritten": "O seu texto não foi guardado e nada foi substituído.",
+    "translation_marked_up_to_date": "Tradução marcada como atualizada",
+    "image_upload_failed": "Falha ao carregar a imagem: {error}",
+    "applied_locally_save_failed": "Aplicado localmente, mas não foi possível guardar: {error}",
+    "translation_saved": "Tradução guardada",
+    "story_saved": "História guardada",
+    "save_failed": "Falha ao guardar: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Definir uma nova palavra-passe",
@@ -2201,7 +2468,13 @@
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Entidades sancionadas — pessoas, organizações, cobertura de regimes e correspondência de empresas",
-    "top_sanction_regimes": "Principais regimes de sanções"
+    "top_sanction_regimes": "Principais regimes de sanções",
+    "doc_title": "Qualidade dos dados das sanções — Dargle",
+    "total_sanctioned_entities": "Total de entidades sancionadas",
+    "persons": "Pessoas",
+    "organisations": "Organizações",
+    "matched_to_companies": "Associadas a empresas",
+    "company_match_rate": "Taxa de associação a empresas"
   },
   "schema_panel": {
     "schema": "Esquema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Métricas do pipeline indisponíveis.",
-    "no_events_recorded_in_the_window": "Não foram registados eventos no intervalo."
+    "no_events_recorded_in_the_window": "Não foram registados eventos no intervalo.",
+    "pipeline_health": "Estado do pipeline",
+    "events": "Eventos"
   },
   "sparql": {
-    "discoverable_json": "devolve esta mesma documentação em JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "URL do endpoint",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Consulte os conjuntos de dados abertos que o Dargle espelha — o direito da UE do EUR-Lex (CELLAR), o tesauro EuroVoc e a Wikidata — diretamente do navegador, ou ligue o endpoint ao OpenRefine, a um notebook ou às suas ferramentas. O grafo próprio do Dargle, com empresas, contratos e autoridades, consulta-se no Data Studio.",
     "limits": "Limites",
     "method": "Método",
-    "post": "POST",
     "query_cap_note": "Limite de 4 KB por consulta; só leitura (SELECT / ASK / CONSTRUCT / DESCRIBE). As palavras UPDATE são rejeitadas.",
     "query_failed": "Consulta falhou:",
     "response": "Resposta",
@@ -2294,11 +2566,8 @@
     "no_rows": "A consulta foi executada e não encontrou correspondências.",
     "query_returned_no_projected_columns": "A consulta não devolveu colunas projetadas.",
     "example_queries": "Consultas de exemplo",
-    "click": "Clique em",
     "use_this_query": "Utilizar esta consulta",
-    "drop_query_into_editor_hint": "para inserir uma no editor acima.",
     "vocabularies_note": "Cada espelho mantém o vocabulário da sua fonte: a ontologia CELLAR (cdm:) para o direito da UE, SKOS para o EuroVoc e as propriedades próprias da Wikidata.",
-    "row": "linha",
     "triple_store_inventory": "Inventário do triple-store — todos os grafos nomeados",
     "sanity_check_store_data": "Verificação de sanidade: mostra que dados existem no momento no armazenamento.",
     "eu_act_by_celex": "Um ato da UE pelo número CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "O que a Wikidata diz sobre a Comissão Europeia",
     "wikidata_facts_hint": "Declarações diretas do espelho da Wikidata. Troque Q8880 por qualquer identificador da Wikidata.",
     "first_look": "Primeiro olhar sobre o repositório",
-    "first_look_hint": "Dez triplos diretamente do grafo — a verificação mais rápida de que está tudo a funcionar."
+    "first_look_hint": "Dez triplos diretamente do grafo — a verificação mais rápida de que está tudo a funcionar.",
+    "method_details": "{post} com um corpo {type} {body}. {get} devolve esta mesma documentação em JSON.",
+    "rows_in_ms": "nenhuma linha em {ms} ms | {count} linha em {ms} ms | {count} linhas em {ms} ms",
+    "use_this_query_hint": "Clique em {button} para inserir uma no editor acima."
   },
   "story_editor_toolbar": {
     "blockquote": "Citação",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Rasurado",
     "table": "Tabela",
     "underline_u": "Sublinhado (⌘U)",
-    "widget_from_pocket": "Widget do Pocket"
+    "widget_from_pocket": "Widget do Pocket",
+    "enter_url": "Introduza o URL",
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "underline": "Sublinhado",
+    "bold_letter": "N",
+    "italic_letter": "I",
+    "underline_letter": "S",
+    "strikethrough_letter": "R"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Fontes",
     "this_project_has_no_queries_yet": "Este projeto ainda não tem consultas.",
     "step_2_combine": "2 · Combinar",
-    "duckdb_sql_over": "— DuckDB SQL sobre",
     "your_sources": "as suas fontes",
-    "runs_in_your_browser": "(executa no seu navegador)",
     "combining": "A combinar…",
     "run_combine": "Executar e combinar",
-    "rows": "linhas",
     "step_3_plot": "3 · Gráfico",
     "chart": "Gráfico",
     "nuts_column": "Coluna NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Linhas",
     "correlation": "Correlação",
     "stat": "Estatística",
-    "map": "Mapa"
+    "map": "Mapa",
+    "untitled_plot": "Gráfico sem título",
+    "edit_the_join_keys": "editar as chaves de junção",
+    "pick_at_least_one_query": "Escolha pelo menos uma consulta para combinar",
+    "plot_fallback_name": "gráfico",
+    "duckdb_sql_over_sources": "— SQL do DuckDB sobre {sources} (executado no seu navegador)",
+    "rows_count": "nenhuma linha | 1 linha | {count} linhas"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Escreva a sua consulta — Ctrl/Cmd+Enter para executar",
     "running": "A executar…",
     "run_query": "Executar consulta",
-    "rows": "linhas",
-    "cols": "colunas",
     "query_ran_no_rows": "A consulta foi executada com sucesso — não foram devolvidas linhas.",
     "showing_first_100_of": "A mostrar as primeiras 100 de",
     "rows_2": "linhas.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Aceitar",
     "proposal_reject": "Rejeitar",
     "proposal_applying": "A aplicar…",
-    "proposal_error": "Não foi possível guardar a alteração: {error}"
+    "proposal_error": "Não foi possível guardar a alteração: {error}",
+    "rows_count": "nenhuma linha | 1 linha | {count} linhas",
+    "columns_count": "nenhuma coluna | 1 coluna | {count} colunas"
   },
   "studio_share_modal": {
     "share": "Partilhar",
@@ -2477,7 +2760,21 @@
     "div_yld": "Rend. Div.",
     "week_52_high": "Máx. 52 sem.",
     "week_52_low": "Mín. 52 sem.",
-    "all": "Tudo"
+    "all": "Tudo",
+    "period_months": "{n} M",
+    "period_years": "{n} A",
+    "could_not_load_price_data": "Não foi possível carregar as cotações de {name}.",
+    "no_price_data_in_period": "Não há cotações disponíveis para {name} no período selecionado.",
+    "open": "Abertura",
+    "open_short": "A",
+    "high": "Máximo",
+    "high_short": "Máx",
+    "low": "Mínimo",
+    "low_short": "Mín",
+    "close": "Fecho",
+    "close_short": "F",
+    "could_not_load_price_data_unnamed": "Não foi possível carregar as cotações desta entidade.",
+    "no_price_data_in_period_unnamed": "Não há cotações disponíveis para esta entidade no período selecionado."
   },
   "table_controls_overlay": {
     "add_row": "+ Linha",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Adicionar uma etiqueta…",
     "remove_tag_aria": "Remover etiqueta {tag}",
-    "tags": "Etiquetas"
+    "tags": "Etiquetas",
+    "max_tags_reached": "Atingiu o máximo de {count} etiqueta. Remova-a para adicionar outra. | Atingiu o máximo de {count} etiqueta. Remova-a para adicionar outra. | Atingiu o máximo de {count} etiquetas. Remova uma para adicionar outra."
   },
   "theme": {
     "dark": "Escuro",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Ainda não existe um painel dedicado.",
     "deeper_insights": "Análises mais aprofundadas",
     "coming_soon": "em breve",
-    "no_configuration_yet": "Este tema ainda não tem configuração."
+    "no_configuration_yet": "Este tema ainda não tem configuração.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Abrir o painel de {source} →"
   },
   "ticker_card": {
     "active": "Ativo",
@@ -2521,13 +2822,10 @@
     "close_financials": "Fechar dados financeiros",
     "history": "Histórico",
     "taking_longer_than_expected": "A demorar mais do que o esperado…",
-    "data_as_of": "dados a partir de",
     "link_copied": "Ligação copiada",
     "copy_link": "Copiar ligação",
     "copied": "Copiado!",
     "copy_link_to_this_view": "Copiar ligação para esta vista",
-    "could_not_load_data_for": "Não foi possível carregar dados para",
-    "this_entity": "esta entidade",
     "annual_data": "Dados anuais",
     "metric": "Métrica",
     "averages": "Médias",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Rendimento médio do FCF",
     "avg_div_yield": "Rendimento médio dos dividendos",
     "free_cashflow": "Fluxo de caixa livre",
-    "net_margin": "Margem líquida"
+    "net_margin": "Margem líquida",
+    "years_short": "{n} A",
+    "entity_profile": "Perfil da entidade",
+    "view_financial_overview": "Visão geral financeira",
+    "view_enterprise_valuation": "Avaliação da empresa",
+    "view_price_summary": "Resumo das cotações",
+    "view_income_growth": "Resultados e crescimento",
+    "view_cash_flow": "Fluxo de caixa",
+    "view_balance_sheet": "Balanço",
+    "view_fundamentals": "Fundamentais",
+    "not_available": "N/D",
+    "eps": "RPA",
+    "pe": "PER",
+    "roe": "ROE",
+    "data_as_of_year": "dados de {year}",
+    "could_not_load_data_for_name": "Não foi possível carregar os dados de {name}.",
+    "could_not_load_data_for_this_entity": "Não foi possível carregar os dados desta entidade."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Não foram encontrados tickers para &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Relações comerciais autoridade-empresa materializadas a partir dos contratos",
     "trade_edges": "Arestas comerciais",
     "counts_derive_live": "As contagens são calculadas em tempo real a partir da cadeia",
-    "chain_no_materialised_cache": "por contrato. Sem cache materializada; os números refletem sempre o grafo atual."
+    "chain_no_materialised_cache": "por contrato. Sem cache materializada; os números refletem sempre o grafo atual.",
+    "doc_title": "Qualidade dos dados das arestas comerciais — Dargle",
+    "trade_pairs": "Pares comerciais",
+    "total_eur_value": "Valor total em EUR",
+    "total_contracts": "Total de contratos",
+    "live_counts_note": "As contagens são calculadas em tempo real a partir da cadeia {chain} de cada contrato. Sem cache materializada; os números refletem sempre o grafo atual."
   },
   "translations": {
     "label": "Traduções",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Não foi possível carregar as estatísticas do repositório de triplos:",
     "this_environment_has_no_rdf_store": "Este ambiente não tem um repositório RDF configurado — os grafos RDF de sanções, registos e outros da Fase 2 só existem onde",
     "is_set_on_the_gmr_api_deployment": "está definido na implementação do fontem-api. Consulte o painel de staging ou de produção para obter números em tempo real.",
-    "assertions_in_this_graph": "asserções neste grafo."
+    "assertions_in_this_graph": "asserções neste grafo.",
+    "doc_title": "Repositório de triplos — Dargle",
+    "subtitle": "Inventário RDF no repositório Virtuoso — totais, contagens por grafo nomeado e a estrutura de classes/predicados de cada grafo. Obtido por SPARQL sobre {graphs}.",
+    "load_error": "Não foi possível carregar as estatísticas do repositório de triplos: {error}",
+    "no_rdf_store": "Este ambiente não tem nenhum repositório RDF ligado — os grafos RDF da fase 2 (sanções, relatórios financeiros, etc.) só existem onde {setting} está definido no deployment do fontem-api. Consulte o painel de staging ou de produção para ver os números atuais.",
+    "total_triples": "Total de triplos",
+    "named_graphs": "Grafos nomeados",
+    "snapshot_taken": "Instantâneo obtido",
+    "no_type_assertions": "Sem asserções {predicate} neste grafo."
   },
   "user_profile": {
     "articles": "Artigos",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "De onde é",
     "home_region_hint": "Deixe em branco para usar a sua localização detetada:",
-    "home_detected": "(detetada a partir da sua localização)"
+    "home_detected": "(detetada a partir da sua localização)",
+    "ent_request": "pedido",
+    "ent_data_project": "projeto",
+    "ent_other": "outro",
+    "activity_translated": "Traduziu {entity}",
+    "activity_post": "Enviou o pedido {entity}",
+    "activity_put": "Enviou o pedido {entity}",
+    "activity_patch": "Enviou o pedido {entity}",
+    "activity_delete": "Enviou o pedido {entity}",
+    "activity_query_added": "Adicionou a consulta {entity}",
+    "activity_query_updated": "Atualizou a consulta {entity}",
+    "activity_query_deleted": "Eliminou a consulta {entity}",
+    "activity_plot_added": "Adicionou o gráfico {entity}",
+    "activity_plot_updated": "Atualizou o gráfico {entity}",
+    "activity_plot_deleted": "Eliminou o gráfico {entity}",
+    "activity_other": "Alterou {entity}"
   },
   "valuation": {
     "averages": "Médias"
@@ -2738,7 +3080,8 @@
     "col_decision": "Decisão",
     "corrected_placeholder": "Valor € corrigido",
     "action_correct": "Corrigir",
-    "action_bogus": "Falso"
+    "action_bogus": "Falso",
+    "decided_counts": "({corrected} corrigidos · {bogus} confirmados como falsos)"
   },
   "verify_email": {
     "confirming_your_email": "A confirmar o seu e-mail…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Continuar para a Dargle",
     "the_link_may_have_expired": "A ligação pode ter expirado ou já ter sido utilizada. Inicie sessão e solicite um novo e-mail de verificação a partir do banner no topo.",
     "go_to_dargle": "Ir para a Dargle",
-    "couldnt_confirm_your_email": "Não foi possível confirmar o seu e-mail"
+    "couldnt_confirm_your_email": "Não foi possível confirmar o seu e-mail",
+    "link_missing_token": "Falta o token de verificação nesta ligação."
   },
   "wealth": {
     "load_error": "Não foi possível carregar os dados da riqueza.",
@@ -3071,5 +3415,138 @@
     "submit": "Perguntar",
     "sign_in_first": "Inicie sessão primeiro",
     "visitor_notice": "Não tem sessão iniciada. A sua pergunta fica privada para este navegador e para os administradores do Dargle, e tem algumas perguntas gratuitas. Inicie sessão para perguntar sem limite e guardar as respostas na sua conta."
+  },
+  "source_health": {
+    "no_runs": "sem execuções",
+    "just_now": "agora mesmo",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "em execução",
+    "run_failed": "falhou",
+    "freshness_hint": "frescura: {age}",
+    "events_total": "nenhum evento no total | {count} evento no total | {count} eventos no total",
+    "last_30_days_unit": "30 d",
+    "deadlettered_events": "nenhum evento na fila de mensagens não entregues | {count} evento na fila de mensagens não entregues | {count} eventos na fila de mensagens não entregues"
+  },
+  "errors": {
+    "status": {
+      "400": "Esse pedido não foi aceite.",
+      "401": "Inicie sessão novamente.",
+      "403": "Não tem permissão para fazer isso.",
+      "404": "Não encontrado.",
+      "409": "Isto foi alterado entretanto. Recarregue e tente novamente.",
+      "413": "É demasiado grande para enviar.",
+      "422": "Parte do que foi enviado não é válido.",
+      "429": "Demasiados pedidos. Aguarde um momento e tente novamente.",
+      "server": "Ocorreu um erro do nosso lado. Tente novamente mais tarde.",
+      "other": "O pedido falhou (erro {status})."
+    },
+    "session_expired": "A sessão expirou. Inicie sessão novamente.",
+    "upload_failed": "O carregamento falhou. Tente novamente.",
+    "verify_link_invalid": "A ligação de verificação é inválida ou expirou.",
+    "resend_failed": "Não foi possível reenviar o e-mail de verificação.",
+    "reset_link_invalid": "A ligação de reposição é inválida ou expirou.",
+    "try_again": "Algo correu mal. Tente novamente.",
+    "code": {
+      "account_banned": "Esta conta foi banida.",
+      "account_locked": "Demasiadas tentativas de início de sessão falhadas. Tente novamente dentro de {minutes} minutos.",
+      "invalid_credentials": "E-mail ou palavra-passe inválidos.",
+      "email_registered": "Já existe uma conta com este e-mail.",
+      "password_too_short": "A palavra-passe tem de ter pelo menos {min} caracteres.",
+      "password_too_long": "A palavra-passe é demasiado longa: no máximo {max} bytes (menos caracteres se tiver acentos ou emojis).",
+      "google_sign_in_failed": "Não foi possível iniciar sessão com o Google. Tente novamente.",
+      "google_email_unverified": "A Google não verificou este endereço de e-mail.",
+      "verify_link_invalid": "Esta ligação de verificação é inválida, expirou ou já foi utilizada.",
+      "reset_link_invalid": "Esta ligação de reposição é inválida, expirou ou já foi utilizada.",
+      "sign_in_required": "Inicie sessão para fazer isto.",
+      "email_not_verified": "Confirme primeiro o seu endereço de e-mail.",
+      "account_restricted": "A sua conta não pode fazer isto de momento.",
+      "trust_level_new_user": "A sua conta ainda não pode fazer isto.",
+      "trust_level_commenter": "A sua conta ainda não pode fazer isto. Poderá quando tiver participado durante mais algum tempo.",
+      "trust_level_contributor": "Isto requer uma conta de colaborador.",
+      "trust_level_moderator": "Só os moderadores podem fazer isto.",
+      "trust_level_admin": "Só os administradores podem fazer isto.",
+      "not_allowed": "Não tem acesso a isto.",
+      "store_unavailable": "Não foi possível contactar o serviço de dados. Tente novamente dentro de momentos.",
+      "ask_rate_limited": "Demasiadas perguntas a partir deste endereço. Tente novamente mais tarde.",
+      "answer_owner_only": "Só a pessoa que perguntou pode fazer isto.",
+      "answer_being_written": "Esta resposta ainda está a ser escrita. Tente novamente quando estiver concluída.",
+      "answer_no_text": "Esta resposta ainda não tem texto.",
+      "changed_since_opened": "Isto foi alterado desde que o abriu. Recarregue para ver a versão mais recente.",
+      "review_behind": "O texto publicado mudou desde que isto foi proposto.",
+      "review_no_draft": "Não tem nenhum rascunho para propor.",
+      "review_draft_unchanged": "O seu rascunho é igual ao texto publicado.",
+      "review_nothing_yet": "Este artigo ainda não tem nada para rever.",
+      "review_nothing_to_publish": "Não há nada para publicar nesta revisão.",
+      "review_closed": "Esta revisão já está fechada.",
+      "comment_empty": "Um comentário precisa de algum texto.",
+      "name_required": "Dê-lhe um nome.",
+      "owner_change_other": "Não pode alterar a função de outro proprietário. Pode fazê-lo a própria pessoa ou um administrador.",
+      "owner_grant_owner_only": "Só um proprietário pode tornar alguém proprietário.",
+      "owner_last": "Tem de haver sempre pelo menos um proprietário. Torne primeiro outro membro proprietário.",
+      "owner_remove_other": "Não pode remover outro proprietário. A própria pessoa pode sair, ou um administrador pode removê-la.",
+      "title_too_short": "O título é demasiado curto.",
+      "title_too_long": "O título tem mais de {max} caracteres.",
+      "text_too_short": "O texto é demasiado curto.",
+      "text_too_long": "O texto tem mais de {max} caracteres.",
+      "appeal_too_short": "O recurso é demasiado curto.",
+      "appeal_too_long": "O recurso tem mais de {max} caracteres.",
+      "post_cooldown": "Poderá publicar novamente após uma breve pausa.",
+      "posts_pending": "Aguarde até as suas mensagens anteriores serem verificadas.",
+      "posts_hourly_limit": "Já publicou bastante nesta hora. Tente novamente mais tarde.",
+      "discussion_not_open": "Esta discussão ainda não está aberta a comentários.",
+      "own_discussion_voice": "Não pode dar voz à sua própria discussão.",
+      "author_or_moderator_only": "Só o autor ou um moderador pode fazer isto.",
+      "own_post_report": "Não pode denunciar a sua própria mensagem.",
+      "already_appealed": "Já foi apresentado recurso desta mensagem.",
+      "appeal_not_blocked": "Só é possível recorrer de uma mensagem bloqueada.",
+      "already_flagged": "Já denunciou isto.",
+      "photo_post_removed": "Só é possível adicionar fotos a uma mensagem que ainda esteja publicada.",
+      "caption_too_long": "A legenda tem mais de {max} caracteres.",
+      "too_many_photos": "Uma mensagem pode ter no máximo {max} fotos.",
+      "photos_daily_limit": "Adicionou muitas fotos hoje. Tente novamente amanhã.",
+      "photo_type": "Uma foto tem de ser uma imagem JPEG, PNG ou WebP.",
+      "file_rejected": "Não foi possível usar este ficheiro. Carregue uma imagem JPEG, PNG, WebP ou SVG de tamanho razoável.",
+      "issue_closed": "Este problema está fechado a novos comentários.",
+      "flower_cap": "Já deu a esta história todas as suas {max} flores.",
+      "too_many_regions": "Pode seguir no máximo {max} regiões em simultâneo.",
+      "too_many_watches": "Pode ter no máximo {max} seguimentos ativos em simultâneo. Remova um primeiro.",
+      "visitor_message_too_long": "Esta mensagem tem {length} caracteres; sem conta, o limite é {limit}. Inicie sessão para fazer perguntas mais longas.",
+      "visitor_rate_limited": "Demasiadas perguntas ao assistente a partir deste endereço. Inicie sessão para continuar ou tente novamente mais tarde.",
+      "assistant_failed": "O assistente encontrou um erro. Tente novamente.",
+      "assistant_unavailable": "O assistente não está disponível de momento. Tente novamente mais tarde.",
+      "turn_too_long": "O assistente demorou demasiado e foi parado. Pergunte novamente, talvez em passos mais pequenos.",
+      "turn_restarted": "O assistente foi interrompido por um reinício do servidor. Pergunte novamente.",
+      "turn_lost": "O assistente deixou de responder, provavelmente porque um servidor reiniciou. Pergunte novamente.",
+      "turn_failed": "O assistente teve um erro interno e a resposta ficou incompleta. Tente novamente."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Confirme o seu e-mail para publicar, comentar e seguir tópicos. Procure a ligação na sua caixa de entrada.",
+    "sent_check_inbox": "Enviado — verifique a sua caixa de entrada.",
+    "sending": "A enviar…",
+    "resend_email": "Reenviar e-mail"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Este gráfico guardado usa o antigo formato incorporado e já não pode ser apresentado. Adicione-o novamente a partir do painel de qualidade dos dados."
+  },
+  "user_avatar": {
+    "signed_in": "Com sessão iniciada"
+  },
+  "maplibre": {
+    "zoom_in": "Ampliar",
+    "zoom_out": "Reduzir",
+    "reset_bearing": "Arraste para rodar o mapa; clique para repor o norte",
+    "toggle_attribution": "Mostrar/ocultar atribuição",
+    "map_feedback": "Comentários sobre o mapa",
+    "map": "Mapa",
+    "map_marker": "Marcador do mapa",
+    "close_popup": "Fechar janela pop-up",
+    "osm_attribution": "© colaboradores do {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Gráfico desconhecido"
+  },
+  "viz_embed": {
+    "unknown_type": "Tipo de visualização desconhecido."
   }
 }

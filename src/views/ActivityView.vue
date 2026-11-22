@@ -128,7 +128,7 @@ async function toggleContext(item) {
   <div class="activity-page" data-testid="activity-view">
     <header class="activity-header">
       <h1>{{ $t('app.activity') }}</h1>
-      <p v-if="user" class="activity-user">{{ user.name || user.email }}</p>
+      <p v-if="user" class="activity-user" translate="no">{{ user.name || user.email }}</p>
     </header>
 
     <!-- Not signed in -->

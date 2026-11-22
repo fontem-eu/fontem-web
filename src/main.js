@@ -7,8 +7,18 @@ import { createDargleApp } from './app.js'
 import { restoreSession } from './api/session.js'
 import { useAnalytics } from './composables/useAnalytics.js'
 import { useLang } from './composables/useLang.js'
+import { installI18nAudit } from './i18nAudit.js'
+import { setErrorTranslator } from './api/apiError.js'
 
 const { app, router, i18n } = createDargleApp(false)
+
+// The check for untranslated platform text, when this browser asked for it
+// (src/i18nAudit.js). It has to see every translation and every response, so
+// it goes in before anything translates or fetches.
+installI18nAudit(i18n)
+
+// Errors from the APIs are said in the reader's language (src/api/apiError.js).
+setErrorTranslator(i18n)
 
 // Settle the UI language before anything mounts. Every API call carries
 // it (withLang), and a page sends its first requests while mounting —

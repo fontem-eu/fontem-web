@@ -34,7 +34,7 @@ const isPrivileged = computed(() => privilegedUser(user.value))
     <p class="app-footer-sources">
       <router-link to="/sources" data-testid="footer-sources">{{ $t('app_footer.data_sources') }}</router-link>
       <span aria-hidden="true">&middot;</span>
-      <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
+      <a href="https://db-ip.com" target="_blank" rel="noopener">{{ $t('app_footer.ip_geolocation_by', { name: 'DB-IP' }) }}</a>
     </p>
     <!-- The .eu address and the blue invite the assumption that this is an
          official site, so every page says otherwise. -->

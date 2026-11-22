@@ -14,6 +14,7 @@
  * are decided by the parent.
  */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   user: { type: Object, default: null },
@@ -23,6 +24,7 @@ const props = defineProps({
   position: { type: String, default: '50% 50%' },
 })
 
+const { t } = useI18n()
 const imgFailed = ref(false)
 
 const avatarUrl = computed(() => {
@@ -76,12 +78,16 @@ function twoChars(s) {
 
 const initials = computed(() => deriveInitials(props.user?.name, props.user?.email))
 
+// The tooltip is the person's own name and email, which no translator
+// should touch, unless it is the translated "Signed in" fallback.
+const isIdentity = computed(() => !props.ariaLabel && Boolean((props.user?.name || props.user?.email || '').trim()))
+
 const tooltip = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   const name = (props.user?.name || '').trim()
   const email = (props.user?.email || '').trim()
   if (name && email) return `${name} (${email})`
-  return name || email || 'Signed in'
+  return name || email || t('user_avatar.signed_in')
 })
 
 defineExpose({ deriveInitials })
@@ -93,6 +99,7 @@ defineExpose({ deriveInitials })
     :style="{ width: size + 'px', height: size + 'px', fontSize: Math.round(size * 0.42) + 'px' }"
     :title="tooltip"
     :aria-label="tooltip"
+    :translate="isIdentity ? 'no' : null"
     data-testid="user-avatar"
   >
     <img
@@ -108,6 +115,7 @@ defineExpose({ deriveInitials })
       v-else-if="initials"
       class="avatar-initials"
       data-testid="user-avatar-initials"
+      translate="no"
     >{{ initials }}</span>
     <svg
       v-else

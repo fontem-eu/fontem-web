@@ -3,8 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'FIRDS Data Quality — Dargle' })
+useDocTitle('firds_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -25,28 +26,28 @@ const venueBars = computed(() => (data.value?.by_venue || []).map(v => ({ label:
         <PocketableChart
           chart="stat"
           chart-key="firds_total"
-          :chart-props="{ value: data.total.toLocaleString(), label: 'Total Instruments (with ISIN)' }"
-          name="Total Instruments (with ISIN)"
+          :chart-props="{ value: fmtNum(data.total), label: $t('firds_d_q.total_instruments_with_isin') }"
+          :name="$t('firds_d_q.total_instruments_with_isin')"
         />
         <PocketableChart
           chart="stat"
           chart-key="firds_with_ticker"
-          :chart-props="{ value: data.with_ticker.toLocaleString(), label: 'With Ticker' }"
-          name="With Ticker"
+          :chart-props="{ value: fmtNum(data.with_ticker), label: $t('firds_d_q.with_ticker') }"
+          :name="$t('firds_d_q.with_ticker')"
         />
         <PocketableChart
           chart="stat"
           chart-key="firds_without_ticker"
-          :chart-props="{ value: data.without_ticker.toLocaleString(), label: 'Without Ticker' }"
-          name="Without Ticker"
+          :chart-props="{ value: fmtNum(data.without_ticker), label: $t('firds_d_q.without_ticker') }"
+          :name="$t('firds_d_q.without_ticker')"
         />
       </div>
       <div class="dq-gauges">
         <PocketableChart
           chart="gauge"
           chart-key="firds_ticker_coverage"
-          :chart-props="{ value: tickerPct, label: 'Ticker Coverage' }"
-          name="Ticker Coverage"
+          :chart-props="{ value: tickerPct, label: $t('firds_d_q.ticker_coverage') }"
+          :name="$t('firds_d_q.ticker_coverage')"
         />
       </div>
       <section class="dq-section">

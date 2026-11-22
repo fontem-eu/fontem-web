@@ -1,9 +1,12 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtDateTime, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Assertion Monitor — Dargle' })
+const { t } = useI18n()
+useDocTitle('assertion_monitor.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -52,10 +55,28 @@ function runState(run) {
   const age = Date.now() - new Date(run.started_at).getTime()
   return age > STUCK_AFTER_MS ? 'stuck' : 'running'
 }
+// The run states above, by name; any other status is shown as sent.
+const RUN_STATE_KEYS = {
+  success: 'assertion_monitor.run_success',
+  failed: 'assertion_monitor.run_failed',
+  running: 'assertion_monitor.run_running',
+  stuck: 'assertion_monitor.run_stuck',
+}
+function runStateLabel(state) {
+  return RUN_STATE_KEYS[state] ? t(RUN_STATE_KEYS[state]) : String(state ?? '')
+}
 function runTitle(run) {
-  const when = String(run.started_at).slice(0, 16).replace('T', ' ')
-  const state = runState(run)
-  return `${state} · ${when}${run.summary ? ` · ${run.summary}` : ''}`
+  const parts = [runStateLabel(runState(run)), fmtDateTime(run.started_at)]
+  if (run.summary) parts.push(run.summary)
+  return parts.join(' · ')
+}
+// An assertion's severity as the monitor records it (block | warn).
+const SEVERITY_KEYS = {
+  block: 'assertion_monitor.severity_block',
+  warn: 'assertion_monitor.severity_warn',
+}
+function severityLabel(severity) {
+  return SEVERITY_KEYS[severity] ? t(SEVERITY_KEYS[severity]) : severity
 }
 function jobLevel(job) {
   const states = job.runs.map(runState)
@@ -72,9 +93,11 @@ const sortedJobs = computed(() => {
   )
 })
 function sinceLabel(f) {
-  if (!f.failing_since) return '—'
+  if (!f.failing_since) return t('assertion_monitor.failing_since', { when: '—' })
   const days = Math.floor((Date.now() - new Date(f.failing_since)) / 86400000)
-  return days === 0 ? new Date(f.failing_since).toISOString().slice(0, 16).replace('T', ' ') : `${days}d`
+  return days === 0
+    ? t('assertion_monitor.failing_since', { when: fmtDateTime(f.failing_since) })
+    : t('assertion_monitor.failing_for_days', { count: fmtNum(days) }, days)
 }
 </script>
 <template>
@@ -84,15 +107,15 @@ function sinceLabel(f) {
       <div class="dq-stats">
         <PocketableChart
 chart="stat" chart-key="am_pass"
-          :chart-props="{ value: (totals.pass || 0).toLocaleString(), label: 'Passing' }" name="Passing" />
+          :chart-props="{ value: fmtNum(totals.pass || 0), label: $t('assertion_monitor.passing') }" :name="$t('assertion_monitor.passing')" />
         <PocketableChart
 chart="stat" chart-key="am_warn"
-          :chart-props="{ value: (totals.warn || 0).toLocaleString(), label: 'Warnings' }" name="Warnings" />
+          :chart-props="{ value: fmtNum(totals.warn || 0), label: $t('assertion_monitor.warnings') }" :name="$t('assertion_monitor.warnings')" />
         <PocketableChart
 chart="stat" chart-key="am_fail"
-          :chart-props="{ value: ((totals.fail || 0) + (totals.error || 0)).toLocaleString(), label: 'Failing' }" name="Failing" />
+          :chart-props="{ value: fmtNum((totals.fail || 0) + (totals.error || 0)), label: $t('assertion_monitor.failing') }" :name="$t('assertion_monitor.failing')" />
       </div>
-      <p class="dq-sub">{{ $t('assertion_monitor.refreshed') }}: {{ data.run_at }}</p>
+      <p class="dq-sub">{{ $t('assertion_monitor.refreshed_at', { when: fmtDateTime(data.run_at) }) }}</p>
 
       <div v-if="allGreen" class="dq-section"><div class="dq-alert dq-alert-ok">✓ {{ $t('assertion_monitor.all_green') }}</div></div>
 
@@ -100,10 +123,10 @@ chart="stat" chart-key="am_fail"
         <h2>{{ $t('assertion_monitor.failing_now') }}</h2>
         <div v-for="f in failing" :key="f.id" class="am-row">
           <div class="am-head">
-            <span :class="['am-chip', f.severity === 'block' ? 'am-chip-block' : 'am-chip-warn']">{{ f.severity }}</span>
-            <span class="am-fam">{{ f.family }}</span>
+            <span :class="['am-chip', f.severity === 'block' ? 'am-chip-block' : 'am-chip-warn']">{{ severityLabel(f.severity) }}</span>
+            <span class="am-fam" translate="no">{{ f.family }}</span>
             <strong>{{ f.title }}</strong>
-            <span class="am-since">{{ $t('assertion_monitor.since') }} {{ sinceLabel(f) }}</span>
+            <span class="am-since">{{ sinceLabel(f) }}</span>
           </div>
           <p class="am-desc">{{ f.description }}</p>
           <code class="am-obs">{{ f.observed }}</code>
@@ -116,12 +139,12 @@ chart="stat" chart-key="am_fail"
         <div v-if="!lags.length" class="dq-loading">{{ $t('assertion_monitor.no_consumers') }}</div>
         <div v-for="l in lags" :key="l.consumer_name" class="am-lag">
           <div class="am-lag-head">
-            <strong>{{ l.consumer_name }}</strong>
+            <strong translate="no">{{ l.consumer_name }}</strong>
             <span v-if="!l.lag" class="am-chip am-chip-ok">{{ $t('assertion_monitor.caught_up') }}</span>
             <span v-else :class="['am-num', `am-num-${lagLevel(l)}`]">
-              {{ l.lag.toLocaleString() }} {{ $t('assertion_monitor.behind') }}
+              {{ $t('assertion_monitor.lag_behind', { count: fmtNum(l.lag) }) }}
             </span>
-            <span class="am-since">{{ String(l.updated_at || '').slice(0, 16).replace('T', ' ') }}</span>
+            <span class="am-since">{{ l.updated_at ? fmtDateTime(l.updated_at) : '' }}</span>
           </div>
           <div class="am-bar" role="presentation">
             <div :class="['am-bar-fill', `am-bar-${lagLevel(l)}`]" :style="{ width: pct(l) + '%' }"></div>
@@ -135,11 +158,11 @@ chart="stat" chart-key="am_fail"
         <div v-if="!sortedJobs.length" class="dq-loading">{{ $t('assertion_monitor.no_etl_runs') }}</div>
         <div v-for="job in sortedJobs" :key="job.cronjob_name" class="am-job">
           <span :class="['am-dot', `am-dot-${jobLevel(job)}`]" aria-hidden="true"></span>
-          <span class="am-job-name">{{ job.cronjob_name }}</span>
+          <span class="am-job-name" translate="no">{{ job.cronjob_name }}</span>
           <span class="am-runs">
             <span
 v-for="run in job.runs" :key="run.run_id"
-                  :class="['am-run', `am-run-${runState(run)}`]" :title="runTitle(run)">{{ runState(run).slice(0, 1).toUpperCase() }}</span>
+                  :class="['am-run', `am-run-${runState(run)}`]" :title="runTitle(run)">{{ runStateLabel(runState(run)).slice(0, 1).toUpperCase() }}</span>
           </span>
         </div>
       </div>

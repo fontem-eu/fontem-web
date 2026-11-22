@@ -2,8 +2,9 @@
 import { ref, onMounted, computed } from 'vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtDate, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Stock Prices Data Quality — Dargle' })
+useDocTitle('prices_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -19,43 +20,50 @@ const pipelineDown = computed(() => data.value && (!data.value.index_present || 
     <div v-if="loading" class="dq-loading">{{ $t('app.loading_2') }}</div>
     <template v-else-if="data">
       <div v-if="pipelineDown" class="dq-section">
-        <div class="dq-alert">⚠ Price pipeline files missing on NFS (index: {{ data.index_present ? 'ok' : 'MISSING' }}, universe: {{ data.universe_present ? 'ok' : 'MISSING' }}) — check etl-price-universe (02:30) and usa-stock-price-fetcher (03:00).</div>
+        <i18n-t keypath="prices_d_q.files_missing" tag="div" class="dq-alert">
+          <template #index>{{ data.index_present ? $t('prices_d_q.file_ok') : $t('prices_d_q.file_missing') }}</template>
+          <template #universe>{{ data.universe_present ? $t('prices_d_q.file_ok') : $t('prices_d_q.file_missing') }}</template>
+          <template #universe_job><code>{{ 'etl-price-universe' }}</code></template>
+          <template #fetcher_job><code>{{ 'usa-stock-price-fetcher' }}</code></template>
+        </i18n-t>
       </div>
 
       <div class="dq-stats">
         <PocketableChart
 chart="stat" chart-key="px_tracked"
-          :chart-props="{ value: data.tracked.toLocaleString(), label: 'Tickers Tracked' }" name="Tickers Tracked" />
+          :chart-props="{ value: fmtNum(data.tracked), label: $t('prices_d_q.tickers_tracked') }" :name="$t('prices_d_q.tickers_tracked')" />
         <PocketableChart
 chart="stat" chart-key="px_fresh"
-          :chart-props="{ value: data.fresh_7d.toLocaleString(), label: 'Fresh (≤7d)' }" name="Fresh (≤7d)" />
+          :chart-props="{ value: fmtNum(data.fresh_7d), label: $t('prices_d_q.fresh_7d') }" :name="$t('prices_d_q.fresh_7d')" />
         <PocketableChart
 chart="stat" chart-key="px_stale"
-          :chart-props="{ value: data.stale_30d.toLocaleString(), label: 'Stale (>30d)' }" name="Stale (>30d)" />
+          :chart-props="{ value: fmtNum(data.stale_30d), label: $t('prices_d_q.stale_30d') }" :name="$t('prices_d_q.stale_30d')" />
         <PocketableChart
 chart="stat" chart-key="px_nodata"
-          :chart-props="{ value: data.no_data.toLocaleString(), label: 'No Data on Yahoo' }" name="No Data on Yahoo" />
+          :chart-props="{ value: fmtNum(data.no_data), label: $t('prices_d_q.no_data_on_yahoo') }" :name="$t('prices_d_q.no_data_on_yahoo')" />
         <PocketableChart
 chart="stat" chart-key="px_backlog"
-          :chart-props="{ value: data.universe_backlog.toLocaleString(), label: 'Universe Backlog' }" name="Universe Backlog" />
+          :chart-props="{ value: fmtNum(data.universe_backlog), label: $t('prices_d_q.universe_backlog') }" :name="$t('prices_d_q.universe_backlog')" />
       </div>
 
       <div class="dq-gauges">
         <PocketableChart
 chart="gauge" chart-key="px_fresh_gauge"
-          :chart-props="{ value: freshPct, label: 'Freshness (7d)' }" name="Freshness (7d)" />
+          :chart-props="{ value: freshPct, label: $t('prices_d_q.freshness_7d') }" :name="$t('prices_d_q.freshness_7d')" />
         <PocketableChart
 chart="gauge" chart-key="px_coverage_gauge"
-          :chart-props="{ value: coveragePct, label: 'Graph-Universe Coverage' }" name="Graph-Universe Coverage" />
+          :chart-props="{ value: coveragePct, label: $t('prices_d_q.graph_universe_coverage') }" :name="$t('prices_d_q.graph_universe_coverage')" />
       </div>
 
       <div class="dq-section">
         <h2>{{ $t('prices_d_q.detail') }}</h2>
         <p class="dq-sub">
-          {{ data.universe_symbols.toLocaleString() }} symbols wanted by the graph
-          ({{ data.universe_covered.toLocaleString() }} already tracked) ·
-          latest bar overall: {{ data.latest_date_overall || '—' }} ·
-          never fetched: {{ data.never_fetched.toLocaleString() }}
+          {{ $t('prices_d_q.coverage_detail', {
+            symbols: fmtNum(data.universe_symbols),
+            covered: fmtNum(data.universe_covered),
+            latest: data.latest_date_overall ? fmtDate(data.latest_date_overall) : '—',
+            never: fmtNum(data.never_fetched),
+          }, data.universe_symbols) }}
         </p>
       </div>
     </template>

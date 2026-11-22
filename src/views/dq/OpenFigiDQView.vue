@@ -3,8 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'OpenFIGI & Funds Data Quality — Dargle' })
+useDocTitle('openfigi_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -25,35 +26,40 @@ const dualLabelOk = computed(() => (data.value?.funds?.dual_label_violations ?? 
       <div class="dq-stats">
         <PocketableChart
 chart="stat" chart-key="figi_listings"
-          :chart-props="{ value: data.total_listings.toLocaleString(), label: 'Listings' }" name="Listings" />
+          :chart-props="{ value: fmtNum(data.total_listings), label: $t('openfigi_d_q.listings') }" :name="$t('openfigi_d_q.listings')" />
         <PocketableChart
 chart="stat" chart-key="figi_companies_listed"
-          :chart-props="{ value: (data.companies_with_listing ?? 0).toLocaleString(), label: 'Companies with a Listing' }" name="Companies with a Listing" />
+          :chart-props="{ value: fmtNum(data.companies_with_listing ?? 0), label: $t('openfigi_d_q.companies_with_listing') }" :name="$t('openfigi_d_q.companies_with_listing')" />
         <PocketableChart
 chart="stat" chart-key="figi_funds"
-          :chart-props="{ value: (data.funds?.total ?? 0).toLocaleString(), label: 'Investment Funds' }" name="Investment Funds" />
+          :chart-props="{ value: fmtNum(data.funds?.total ?? 0), label: $t('openfigi_d_q.investment_funds') }" :name="$t('openfigi_d_q.investment_funds')" />
         <PocketableChart
 chart="stat" chart-key="figi_fund_units"
-          :chart-props="{ value: (data.funds?.unit_listings ?? 0).toLocaleString(), label: 'Fund Unit Listings' }" name="Fund Unit Listings" />
+          :chart-props="{ value: fmtNum(data.funds?.unit_listings ?? 0), label: $t('openfigi_d_q.fund_unit_listings') }" :name="$t('openfigi_d_q.fund_unit_listings')" />
       </div>
 
       <div class="dq-gauges">
         <PocketableChart
 chart="gauge" chart-key="figi_sectype_coverage"
-          :chart-props="{ value: secTypePct, label: 'security_type Coverage' }" name="security_type Coverage" />
+          :chart-props="{ value: secTypePct, label: $t('openfigi_d_q.field_coverage', { field: 'security_type' }) }" :name="$t('openfigi_d_q.field_coverage', { field: 'security_type' })" />
       </div>
 
       <div v-if="!dualLabelOk" class="dq-section">
-        <div class="dq-alert">⚠ {{ data.funds.dual_label_violations }} nodes carry BOTH :Company and :InvestmentFund — the relabel invariant is broken, run dq-assert.</div>
+        <i18n-t keypath="openfigi_d_q.dual_label_alert" :plural="data.funds.dual_label_violations" tag="div" class="dq-alert">
+          <template #count>{{ fmtNum(data.funds.dual_label_violations) }}</template>
+          <template #company><code>{{ ':Company' }}</code></template>
+          <template #fund><code>{{ ':InvestmentFund' }}</code></template>
+          <template #command><code>{{ 'dq-assert' }}</code></template>
+        </i18n-t>
       </div>
 
       <div v-if="secTypeBars.length" class="dq-section">
         <h2>{{ $t('openfigi_d_q.by_security_type') }}</h2>
-        <PocketableChart chart="bars" chart-key="figi_by_sectype" :chart-props="{ items: secTypeBars }" name="Listings by security type" />
+        <PocketableChart chart="bars" chart-key="figi_by_sectype" :chart-props="{ items: secTypeBars }" :name="$t('openfigi_d_q.by_security_type')" />
       </div>
       <div v-if="fundTypeBars.length" class="dq-section">
         <h2>{{ $t('openfigi_d_q.funds_by_type') }}</h2>
-        <PocketableChart chart="bars" chart-key="figi_funds_by_type" :chart-props="{ items: fundTypeBars }" name="Funds by vehicle type" />
+        <PocketableChart chart="bars" chart-key="figi_funds_by_type" :chart-props="{ items: fundTypeBars }" :name="$t('openfigi_d_q.funds_by_type')" />
       </div>
     </template>
   </div>

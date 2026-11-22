@@ -2,8 +2,9 @@
 import { ref, onMounted, computed } from 'vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtPct, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Deduplication Data Quality — Dargle' })
+useDocTitle('dedup_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -16,15 +17,15 @@ const pendingPct = computed(() => data.value && data.value.total > 0 ? Math.roun
   <div class="dq"><header class="dq-hdr"><div><router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link><h1>{{ $t('dedup_d_q.deduplication') }}</h1><p class="dq-sub">{{ $t('dedup_d_q.same_as_queue_duplicate_entity_resolutio') }}</p></div><ThemeToggle /></header>
     <div v-if="loading" class="dq-loading">{{ $t('app.loading_2') }}</div>
     <template v-else-if="data">
-      <div class="dq-stats"><PocketableChart chart-key="dedup_pending" chart="stat" :chart-props="{ value: data.pending, label: 'Pending Review', color: '#d97706' }" name="Pending Review" /><PocketableChart chart-key="dedup_reviewed" chart="stat" :chart-props="{ value: data.reviewed, label: 'Reviewed', color: '#16a34a' }" name="Reviewed" /><PocketableChart chart-key="dedup_total" chart="stat" :chart-props="{ value: data.total, label: 'Total SAME_AS' }" name="Total SAME_AS" /></div>
+      <div class="dq-stats"><PocketableChart chart-key="dedup_pending" chart="stat" :chart-props="{ value: fmtNum(data.pending), label: $t('dedup_d_q.pending_review'), color: '#d97706' }" :name="$t('dedup_d_q.pending_review')" /><PocketableChart chart-key="dedup_reviewed" chart="stat" :chart-props="{ value: fmtNum(data.reviewed), label: $t('dedup_d_q.reviewed'), color: '#16a34a' }" :name="$t('dedup_d_q.reviewed')" /><PocketableChart chart-key="dedup_total" chart="stat" :chart-props="{ value: fmtNum(data.total), label: $t('dedup_d_q.total_same_as') }" :name="$t('dedup_d_q.total_same_as')" /></div>
       <div class="dq-bar-wrap">
         <div class="dq-bar">
           <div class="dq-bar-fill dq-bar-reviewed" :style="{ width: (100 - pendingPct) + '%' }"></div>
           <div class="dq-bar-fill dq-bar-pending" :style="{ width: pendingPct + '%' }"></div>
         </div>
-        <div class="dq-bar-legend"><span class="dq-legend-dot" style="background:#16a34a"></span> {{ $t('dedup_d_q.reviewed') }} ({{ 100 - pendingPct }}%) <span class="dq-legend-dot" style="background:#d97706;margin-left:1rem"></span> {{ $t('dedup_d_q.pending') }} ({{ pendingPct }}%)</div>
+        <div class="dq-bar-legend"><span class="dq-legend-dot" style="background:#16a34a"></span> {{ $t('dedup_d_q.reviewed_share', { pct: fmtPct(100 - pendingPct, 0) }) }} <span class="dq-legend-dot" style="background:#d97706;margin-left:1rem"></span> {{ $t('dedup_d_q.pending_share', { pct: fmtPct(pendingPct, 0) }) }}</div>
       </div>
-      <p class="dq-note">{{ $t('dedup_d_q.use_the') }}<router-link to="/admin/entity-resolution">{{ $t('app.entity_resolution') }}</router-link> {{ $t('dedup_d_q.tool_to_review_pending_duplicates') }}</p>
+      <i18n-t keypath="dedup_d_q.review_tool_note" tag="p" class="dq-note"><template #tool><router-link to="/admin/entity-resolution">{{ $t('app.entity_resolution') }}</router-link></template></i18n-t>
     </template>
   </div>
 </template>

@@ -18,6 +18,7 @@
 import * as maplibregl from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { say } from '../api/apiError.js'
 
 // Guarded for SSR, where the module is evaluated but no map is ever created.
 if (globalThis.window) maplibregl.setWorkerUrl(workerUrl)
@@ -40,10 +41,45 @@ const styleReady = new WeakSet()
 export function createMap(options) {
   const map = new maplibregl.Map({
     ...options,
+    locale: { ...mapLocale(), ...options.locale },
+    // MapLibre's own credit, as it draws it by default, with its name marked
+    // as a name (translate="no", which its sanitiser keeps).
+    attributionControl: options.attributionControl ?? {
+      compact: true,
+      customAttribution: '<a href="https://maplibre.org/" target="_blank" translate="no">MapLibre</a>',
+    },
     canvasContextAttributes: { preserveDrawingBuffer: true, ...options.canvasContextAttributes },
   })
   map.once('style.load', () => styleReady.add(map))
   return map
+}
+
+/**
+ * MapLibre's own UI strings (the zoom buttons, the attribution toggle, the
+ * canvas's aria-label) in the reader's language. MapLibre ships English
+ * only and takes the rest as its `locale` option. Not a component, so the
+ * words come from the app's i18n instance through `say` (registered in
+ * main.js; English where none is, as in unit tests). A map keeps the
+ * language it was created in.
+ */
+const MAP_STRINGS = {
+  'NavigationControl.ZoomIn': 'maplibre.zoom_in',
+  'NavigationControl.ZoomOut': 'maplibre.zoom_out',
+  'NavigationControl.ResetBearing': 'maplibre.reset_bearing',
+  'AttributionControl.ToggleAttribution': 'maplibre.toggle_attribution',
+  'AttributionControl.MapFeedback': 'maplibre.map_feedback',
+  'Map.Title': 'maplibre.map',
+  'Marker.Title': 'maplibre.map_marker',
+  'Popup.Close': 'maplibre.close_popup',
+}
+
+export function mapLocale() {
+  return Object.fromEntries(Object.entries(MAP_STRINGS).map(([id, key]) => [id, say(key)]))
+}
+
+/** The OpenStreetMap credit for a raster `osm` source, in the reader's language. */
+export function osmAttribution() {
+  return say('maplibre.osm_attribution', { name: 'OpenStreetMap' })
 }
 
 /**

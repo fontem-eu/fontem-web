@@ -13,6 +13,7 @@
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
 import { request } from './community.js'
+import { apiError } from './apiError.js'
 
 // Build a query string, dropping empty/absent values and joining arrays with
 // commas (the `types` facet the graph endpoint expects).
@@ -67,8 +68,7 @@ export async function searchGraph({
   })
   const res = await fetchRetrying(withLang(`/api/search/results?${query}`))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return fromApi(await res.json())
 }
