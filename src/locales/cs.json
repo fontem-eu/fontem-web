@@ -5,7 +5,13 @@
     "last_7_days": "Posledních 7 dní",
     "last_hour": "Poslední hodina",
     "input_tokens": "Vstupní tokeny",
-    "output_tokens": "Výstupní tokeny"
+    "output_tokens": "Výstupní tokeny",
+    "tokens_unit": "tokeny",
+    "tokens_axis": "Tokeny",
+    "window_days": "{days} dní",
+    "total_in": "Vstup: {count}",
+    "total_out": "Výstup: {count}",
+    "load_failed": "Údaje o využití se nepodařilo načíst"
   },
   "about": {
     "chip_company": "Vyhledej firmu: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Zásady ochrany soukromí a dat",
     "theme": "Motiv",
     "title": "Účet a nastavení",
-    "your_activity": "Vaše aktivita"
+    "your_activity": "Vaše aktivita",
+    "palette_auto": "automatická",
+    "confirm_delete_account": "Trvale smazat váš účet a VŠECHNA související data (příběhy, komentáře, konverzace s AI, profil)? Tuto akci nelze vrátit zpět."
   },
   "achievements": {
     "badges": "Odznaky",
@@ -294,7 +302,9 @@
     "working": "Pracuji…",
     "xbrl_field_coverage": "Pokrytí polí XBRL (%)",
     "show_more": "Zobrazit další",
-    "loading_more": "Načítání dalších…"
+    "loading_more": "Načítání dalších…",
+    "public_open": "veřejné",
+    "public_auth": "přihlášení uživatelé"
   },
   "app_footer": {
     "about": "O projektu",
@@ -304,10 +314,11 @@
     "footer": "Patička",
     "help": "Nápověda",
     "independent": "Nezávislá občanská iniciativa. Není spojena s Evropskou unií.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Geolokace IP: {name}"
   },
   "article": {
-    "by": "od"
+    "by_author": "autor: {author}"
   },
   "article_quality": {
     "button": "Vyhodnotit kvalitu",
@@ -349,7 +360,21 @@
     "etl_runs": "Poslední běhy ETL",
     "etl_runs_sub": "Poslední čtyři běhy každé naplánované úlohy",
     "no_consumers": "Zatím nejsou registrováni žádní konzumenti.",
-    "no_etl_runs": "Zatím nebyly zaznamenány žádné běhy ETL."
+    "no_etl_runs": "Zatím nebyly zaznamenány žádné běhy ETL.",
+    "doc_title": "Monitor asercí — Dargle",
+    "passing": "Procházející",
+    "warnings": "Varování",
+    "failing": "Selhávající",
+    "refreshed_at": "Poslední aktualizace: {when}",
+    "severity_block": "blokující",
+    "severity_warn": "varování",
+    "failing_since": "selhává od {when}",
+    "failing_for_days": "selhává po dobu {count} dne | selhává po dobu {count} dnů",
+    "lag_behind": "{count} pozadu",
+    "run_success": "Úspěch",
+    "run_failed": "Selhalo",
+    "run_running": "Běží",
+    "run_stuck": "Zaseknuto"
   },
   "assist": {
     "untitled_chat": "Nový chat",
@@ -408,7 +433,41 @@
     "still_working": "Stále pracuje na vaší poslední zprávě…",
     "reconnecting": "Obnovuje se připojení…",
     "connection_lost": "Připojení bylo ztraceno. Asistent možná stále pracuje: otevřete tuto konverzaci později znovu a uvidíte jeho odpověď.",
-    "turn_running": "Asistent v této konverzaci ještě odpovídá na dřívější zprávu. Počkejte, až skončí, nebo ho zastavte."
+    "turn_running": "Asistent v této konverzaci ještě odpovídá na dřívější zprávu. Počkejte, až skončí, nebo ho zastavte.",
+    "phase": {
+      "connecting": "Spouštění asistenta…",
+      "streaming": "Psaní odpovědi…",
+      "truncated": "Asistent v tomto kole nevytvořil žádný výstup.",
+      "spent": "Asistent nestihl dokončit tuto odpověď v počtu kroků, který jedno kolo povoluje. Zeptejte se znovu konkrétněji, nebo otázku rozdělte."
+    },
+    "tool_label": {
+      "search_entities": "Vyhledávání entit",
+      "investigate_entity": "Zkoumání",
+      "find_paths": "Hledání propojení",
+      "propose_edit": "Navrhování úpravy",
+      "read_document": "Čtení příběhu",
+      "list_stories": "Výpis příběhů",
+      "create_story": "Vytváření příběhu",
+      "set_title": "Nastavování názvu",
+      "set_abstract": "Nastavování abstraktu",
+      "replace_body": "Psaní příběhu",
+      "replace_part": "Úprava pasáže",
+      "insert_widget": "Přidávání widgetu",
+      "insert_studio_plot": "Přidávání grafu",
+      "studio_propose_query": "Navrhování dotazu",
+      "query_graph": "Průzkum úložiště dat",
+      "calculate": "Počítání",
+      "ask_record_claims": "Zaznamenávání, co data ukazují ke každému tvrzení",
+      "ask_log_gap": "Zaznamenávání chybějících dat",
+      "ask_add_chart": "Kreslení grafu",
+      "get_company": "Vyhledávání společnosti",
+      "get_authority": "Vyhledávání zadavatele",
+      "get_contracts": "Načítání zakázek",
+      "explore_graph": "Procházení grafu",
+      "other": "Zpracování"
+    },
+    "tool_step": "{label}: „{subject}“",
+    "edit_failed": "Úprava se nezdařila: {error}"
   },
   "assist_panel": {
     "no_response": "Od asistenta nebyla přijata žádná odpověď."
@@ -435,8 +494,6 @@
     "updated": "Aktualizováno",
     "value_scale": "Hodnotová škála",
     "map_view_of_the_curated_eurostat_datasets": "Mapové zobrazení kurátorovaných datových sad Eurostatu. Vyberte metriku, úroveň NUTS a rok.",
-    "no_datasets_registered_yet": "Zatím nejsou registrovány žádné datové sady — úložiště statistik je online, ale nebyla nahrána počáteční data. Spusťte",
-    "to_populate_the_catalog": "pro naplnění katalogu.",
     "pick_a_dataset": "— vyberte datovou sadu —",
     "backend_hasnt_computed_slice_stats": "Backend pro tuto datovou sadu ještě nevypočítal statistiky výřezů — použije se náhradní automatické škálování po jednotlivých letech.",
     "unavailable": "(nedostupné)",
@@ -475,7 +532,12 @@
     "theme_tax": "Daně",
     "theme_tourism": "Cestovní ruch",
     "theme_transport": "Doprava",
-    "theme_wealth": "Bohatství"
+    "theme_wealth": "Bohatství",
+    "no_datasets_run_command": "Zatím nejsou registrované žádné datové sady — úložiště statistik je online, ale výchozí data nebyla načtena. Spusťte {command} a naplňte katalog.",
+    "pocket_name_default": "Mapa Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — mapy evropských statistik na Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Legenda Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Otevřít v Atlasu →",
     "atlas_map": "Mapa Atlas",
     "loading_map_data": "Načítání mapových dat…",
-    "no_data": "žádná data"
+    "no_data": "žádná data",
+    "dataset_required": "Widget Atlas: datová sada je povinná"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Zadavatel",
+    "authority_not_found": "Zadavatel nenalezen",
+    "loading_authority_profile": "Načítání zadavatele…",
+    "no_contracts": "Pro tohoto zadavatele zatím nejsou zaznamenány žádné zakázky."
   },
   "balance": {
     "capital_structure": "Kapitálová struktura"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Podle roku reportingu",
     "cdp_climate_disclosure": "Klimatické zveřejnění CDP",
     "cdp_scores_and_climate_reporting_score_d": "Skóre CDP a klimatický reporting — rozdělení skóre a roky reportingu",
-    "score_distribution": "Rozdělení skóre"
+    "score_distribution": "Rozdělení skóre",
+    "doc_title": "Kvalita dat CDP — Dargle",
+    "companies_with_score": "Společnosti se skóre CDP"
   },
   "chapter_rail": {
     "chapters": "Kapitoly",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Granty z politiky soudržnosti EU",
-    "grant": "grant",
-    "attained": "získáno",
-    "eu_contribution": "Příspěvek EU",
     "project": "Projekt",
     "fund": "Fond",
     "programme": "Program",
     "eu_euro": "EU €",
-    "period": "Období"
+    "period": "Období",
+    "grants_attained": "žádné získané granty | {count} získaný grant | Získané granty: {count}",
+    "eu_contribution_amount": "Příspěvek EU: {amount}"
   },
   "company_profile": {
     "company_not_found": "Společnost nenalezena.",
@@ -595,7 +659,15 @@
     "mean": "Průměr",
     "median": "Medián",
     "min": "Min",
-    "per_type_summary": "Souhrn podle typu"
+    "per_type_summary": "Souhrn podle typu",
+    "doc_title": "Propojenost grafu — Dargle",
+    "subtitle": "Jak dobře je každý typ entity napojen na zbytek grafu. Izolované = uzly bez jakýchkoli vztahů. Vysoká izolace u určitého typu obvykle znamená, že zdroj dat byl načten, ale rozřešení entit ho ještě nedohnalo.",
+    "load_failed": "Propojenost se nepodařilo načíst",
+    "load_error": "Propojenost se nepodařilo načíst: {error}",
+    "total_nodes": "Uzly celkem",
+    "snapshot_note": "Snímek z {when} · aktualizováno každou hodinu",
+    "p95": "p95",
+    "histogram_help": "Kolik uzlů spadá do každého intervalu počtu spojení. Hromada u „0“ znamená mnoho osamocených uzlů daného typu; dlouhý pravý chvost znamená, že převládá několik center."
   },
   "contract": {
     "supplier_not_disclosed": "Dodavatel v oznámení neuveden",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Pro tuto společnost nebyla nalezena žádná data o veřejných zakázkách EU.",
     "top_authority": "Hlavní zadavatel",
     "top_sector_cpv": "Hlavní sektor (CPV)",
-    "type": "Typ"
+    "type": "Typ",
+    "pocket_name": "{name} — Zakázky",
+    "contractor": "Dodavatel",
+    "authority": "Zadavatel",
+    "ted_thresholds_note": "TED pokrývá zakázky nad {services} (služby) / {works} (stavební práce) v {count} členských státech EU.",
+    "date": "Datum",
+    "title": "Název",
+    "value": "Hodnota",
+    "open_contract_details": "Otevřít podrobnosti zakázky {id}",
+    "details_link": "Podrobnosti →",
+    "view_details_link": "Zobrazit podrobnosti →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Hodnota zakázek v čase (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Míra řízení s jediným uchazečem a indikátory rizika podle metodiky EC Single Market Scoreboard / ECA CRI — indikátor je podnětem k prověření, nikoli důkazem pochybení.",
     "ted_contracts": "Zakázky TED",
     "tender_integrity": "Integrita zadávacího řízení",
-    "total_eur_by_country_top_15": "Celkem EUR podle země (Top 15)"
+    "total_eur_by_country_top_15": "Celkem EUR podle země (Top 15)",
+    "doc_title": "Kvalita dat zakázek TED — Dargle",
+    "field_value_eur": "Hodnota (EUR)",
+    "field_cpv": "Kód CPV",
+    "field_publication_date": "Datum zveřejnění",
+    "field_title": "Název",
+    "field_country": "Země",
+    "flag_single_bidder": "Jediný uchazeč",
+    "flag_non_open": "Jiné než otevřené řízení",
+    "flag_no_call": "Bez výzvy k podání nabídek",
+    "flag_price_only": "Pouze nejnižší cena",
+    "flag_count": "{count} indikátor | Indikátory: {count}",
+    "total_contracts": "Zakázky celkem",
+    "total_eur_value": "Celková hodnota v EUR",
+    "countries": "Země",
+    "undisclosed_value": "Nezveřejněná hodnota",
+    "single_bidder_rate": "Míra jediného uchazeče",
+    "single_bidder_contracts": "Zakázky s jediným uchazečem",
+    "bidder_count_coverage": "Pokrytí počtu uchazečů",
+    "procedure_type_coverage": "Pokrytí typu řízení",
+    "eur_conversion_success": "Úspěšnost převodu na EUR",
+    "value_disclosed": "Zveřejněná hodnota",
+    "contracts": "Zakázky"
   },
   "cookie_consent_banner": {
     "accept": "Přijmout",
@@ -701,11 +805,11 @@
     "mild": "slabá",
     "moderate": "střední",
     "strong": "silná",
-    "inverse": "inverzní",
     "self": "stejná proměnná",
     "hint": "Najetím nebo klepnutím na buňku zobrazíte přesnou hodnotu.",
     "pick_at_least_two_numeric_columns": "Pro korelaci vyberte alespoň dva číselné sloupce.",
-    "pearson_r": "Pearsonovo r"
+    "pearson_r": "Pearsonovo r",
+    "inverse_strength": "{strength} (nepřímá)"
   },
   "countries": {
     "title": "Země",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", oficiální databáze veřejných zakázek EU. Finanční data pocházejí z",
     "company_identifiers_and": "(identifikátory společností) a",
     "financial_statements": "(účetní závěrky).",
-    "this_dashboard_shows_the_current_state": "Tento přehled zobrazuje aktuální stav znalostního grafu. Data se načítají denně z TED a pravidelně se obnovují z GLEIF. Všechny záznamy lze dohledat k jejich zdroji prostřednictvím ID oznámení TED a čísel LEI."
+    "this_dashboard_shows_the_current_state": "Tento přehled zobrazuje aktuální stav znalostního grafu. Data se načítají denně z TED a pravidelně se obnovují z GLEIF. Všechny záznamy lze dohledat k jejich zdroji prostřednictvím ID oznámení TED a čísel LEI.",
+    "filing_field_revenue": "Tržby",
+    "filing_field_net_income": "Čistý zisk",
+    "filing_field_total_assets": "Aktiva celkem",
+    "filing_field_equity": "Vlastní kapitál",
+    "filing_field_operating_cashflow": "Provozní peněžní tok",
+    "financial_years": "Účetní roky",
+    "filings": "Podání",
+    "doc_title": "Kvalita dat — Dargle",
+    "date_range": "{from} až {to}",
+    "source_financials": "Finanční údaje {source}",
+    "years_count": "{count} rok | Roky: {count}",
+    "sources_note": "Všechna data o zakázkách pocházejí z {ted}, oficiální databáze veřejných zakázek EU. Finanční údaje pocházejí z {gleif} (identifikátory společností) a {edgar} / {esef} (účetní výkazy).",
+    "pending_review_same_as": "Čeká na revizi (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Aktuálnost dat",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Živý stav každé asercie kvality dat — zobrazují se pouze selhání, s popisem a datem začátku. Aktualizováno každé 4 hodiny.",
     "dashboards": "Dashboardy",
     "dashboards_sub": "Vyberte dashboard — jeden pro každou datovou pipeline, plus přehled napříč zdroji.",
-    "overview": "Přehled"
+    "overview": "Přehled",
+    "doc_title": "Dashboardy — Dargle"
   },
   "data_view_selector": {
     "data_view": "Zobrazení dat",
@@ -939,7 +1057,13 @@
     "use_the": "Použijte",
     "reviewed": "Zkontrolováno",
     "pending": "Čeká na vyřízení",
-    "tool_to_review_pending_duplicates": "nástroj pro kontrolu nevyřízených duplicit."
+    "tool_to_review_pending_duplicates": "nástroj pro kontrolu nevyřízených duplicit.",
+    "doc_title": "Kvalita dat deduplikace — Dargle",
+    "pending_review": "Čeká na kontrolu",
+    "total_same_as": "SAME_AS celkem",
+    "reviewed_share": "Zkontrolováno ({pct})",
+    "pending_share": "Čeká na vyřízení ({pct})",
+    "review_tool_note": "Ke kontrole nevyřízených duplicit použijte nástroj {tool}."
   },
   "communications": {
     "copy_link": "Kopírovat odkaz",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Účetní závěrky SEC — pokrytí polí XBRL a trendy podání",
-    "us_edgar_financials": "Finanční data US EDGAR"
+    "us_edgar_financials": "Finanční data US EDGAR",
+    "doc_title": "Kvalita dat EDGAR — Dargle",
+    "us_companies": "Společnosti z USA"
   },
   "entity_mention": {
     "remove_mention": "Odstranit zmínku"
@@ -1173,7 +1299,8 @@
     "your_name": "vaše jméno"
   },
   "entity_side": {
-    "entity_details": "Detaily entity"
+    "entity_details": "Detaily entity",
+    "open_full_profile": "Otevřít celý profil →"
   },
   "errata": {
     "icon_title": "Tato zakázka byla změněna — kliknutím zobrazíte, co se změnilo",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Finanční data EU ESEF",
     "european_financial_statements_xbrl_cover": "Evropské účetní závěrky — pokrytí XBRL a rozdělení podle zemí",
-    "filings_by_country": "Podání podle země"
+    "filings_by_country": "Podání podle země",
+    "doc_title": "Kvalita dat ESEF — Dargle",
+    "eu_companies": "Společnosti z EU"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Stav:",
     "status_2": "Stav",
     "success": "Úspěch",
-    "summary": "Souhrn"
+    "summary": "Souhrn",
+    "doc_title": "Běhy ETL — Kvalita dat Dargle",
+    "subtitle": "Nedávná spuštění CronJob z {table}. Nahrazuje starší pingy Uptime-Kuma; jeden řádek na běh zavaděče.",
+    "load_error": "Načtení se nezdařilo: {error}",
+    "runs_last_n": "Běhy (posledních {count})",
+    "successful": "Úspěšné",
+    "in_progress": "Probíhá",
+    "crashed_running_6h": "Zhrouceno (běží >6 h)",
+    "status_crashed": "Zhrouceno",
+    "no_runs": "Zatím nebyly zaznamenány žádné běhy. Úlohy CronJob pro ETL jsou stále pozastavené, nebo tabulka {table} nebyla inicializována — zkontrolujte bootstrap úlohu infrastruktury v gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Projekty politiky soudržnosti EU — financování, příjemci a geografické rozdělení",
     "eu_knowledge_graph": "Znalostní graf EU",
     "projects_by_country_top_15": "Projekty podle země (Top 15)",
-    "projects_by_fund_top_10": "Projekty podle fondu (Top 10)"
+    "projects_by_fund_top_10": "Projekty podle fondu (Top 10)",
+    "doc_title": "Kvalita dat znalostního grafu EU — Dargle",
+    "total_projects": "Projekty celkem",
+    "beneficiary_links": "Vazby na příjemce",
+    "eu_contribution": "Příspěvek EU"
   },
   "feed": {
     "all_briefings": "Všechny přehledy",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Pořadí platí jen pro tuto skupinu; tentýž dotaz může být jinde na jiné pozici.",
     "move_down": "Posunout dolů",
     "move_up": "Posunout nahoru",
-    "n_queries": "Dotazů: {n}",
     "name": "Název",
     "named_queries": "Pojmenované dotazy",
     "named_queries_intro": "Kurátorované dotazy, které odebírají kanály. Zobrazte náhled, ověřte proti smlouvě kanálu a publikujte.",
@@ -1284,13 +1425,24 @@
     "visibility": "Viditelnost",
     "waiver_placeholder": "Proč jej tento dotaz nepotřebuje",
     "waivers": "Výjimky",
-    "waivers_hint": "Chybějící parametr lze prominout, ale jen s písemným odůvodněním, které se uloží spolu s verdiktem."
+    "waivers_hint": "Chybějící parametr lze prominout, ale jen s písemným odůvodněním, které se uloží spolu s verdiktem.",
+    "queries_count": "žádné dotazy | 1 dotaz | Dotazy: {count}",
+    "visibility_public": "veřejný",
+    "visibility_admin": "jen pro správce",
+    "status_draft": "koncept",
+    "status_published": "publikováno",
+    "status_retired": "staženo"
   },
   "firds_d_q": {
     "by_instrument_type": "Podle typu nástroje",
     "esma_financial_instruments_reference_dat": "Referenční data finančních nástrojů ESMA — pokrytí ISIN, typy nástrojů, obchodní místa",
     "firds_instruments": "Nástroje FIRDS",
-    "top_trading_venues_mic": "Hlavní obchodní místa (MIC)"
+    "top_trading_venues_mic": "Hlavní obchodní místa (MIC)",
+    "doc_title": "Kvalita dat FIRDS — Dargle",
+    "total_instruments_with_isin": "Nástroje celkem (s ISIN)",
+    "with_ticker": "S tickerem",
+    "without_ticker": "Bez tickeru",
+    "ticker_coverage": "Pokrytí tickerů"
   },
   "flower_button": {
     "cap_tooltip": "Této historii jsi daroval(a) maximální počet {max} květin",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Společnosti podle země (Top 30)",
     "gleif_companies": "Společnosti GLEIF",
-    "global_lei_directory_entity_identificati": "Globální adresář LEI — identifikace entit a podniková struktura"
+    "global_lei_directory_entity_identificati": "Globální adresář LEI — identifikace entit a podniková struktura",
+    "doc_title": "Kvalita dat GLEIF — Dargle",
+    "total_companies": "Společnosti celkem",
+    "with_lei": "S LEI",
+    "subsidiary_links": "Vazby na dceřiné společnosti",
+    "orphan_subsidiaries": "Osiřelé dceřiné společnosti",
+    "lei_coverage": "Pokrytí LEI",
+    "active_companies": "Aktivní společnosti"
   },
   "grant": {
     "beneficiaries": "Příjemci",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "asistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "v „{title}“ ({state})",
     "loading": "Načítání historie…",
     "n_added": "{n} přidáno",
     "n_changed": "{n} změněno",
     "n_removed": "{n} odebráno",
     "no_change": "Žádná viditelná změna",
     "no_revisions": "Zatím žádné uložené verze.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Otevřít revizi",
+    "published_via": "zveřejněno prostřednictvím „{title}“",
     "restore": "Obnovit",
     "restored": "Obnoveno",
     "show_history": "Historie",
     "title": "Historie",
-    "unreviewed": "no second reader"
+    "unreviewed": "bez druhého čtenáře"
   },
   "home": {
     "overview": "Přehled",
@@ -1456,7 +1615,8 @@
     "procurement": "Veřejné zakázky",
     "contracts": "Zakázky",
     "business_map": "Mapa podniků",
-    "discussions": "Diskuse"
+    "discussions": "Diskuse",
+    "no_financial_data": "Pro tuto entitu nejsou k dispozici žádné finanční údaje."
   },
   "income": {
     "revenue_amp_net_income": "Tržby &amp; čistý zisk"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Popište problém podrobně (markdown podporován)",
     "entity_id": "ID entity",
     "issue_type": "Typ problému",
-    "title": "Název"
+    "title": "Název",
+    "type_incorrect_data": "Nesprávná data",
+    "type_duplicate_entity": "Duplicitní entita",
+    "type_missing_connection": "Chybějící propojení",
+    "type_missing_entity": "Chybějící entita",
+    "type_other": "Jiné"
   },
   "issue_create_modal": {
     "eg_company": "např. společnost",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Zatím žádné komentáře.",
     "post_comment": "Publikovat komentář",
     "reject": "Zamítnout",
-    "resolve": "Vyřešit"
+    "resolve": "Vyřešit",
+    "by_author": "autor: {author}",
+    "comments_heading": "Komentáře ({count})"
   },
   "issues": {
     "loading_issues": "Načítání problémů...",
     "no_issues_found": "Žádné problémy nenalezeny.",
     "all": "Vše",
     "open": "Otevřené",
-    "resolved": "Vyřešené"
+    "resolved": "Vyřešené",
+    "comments_count": "žádné komentáře | 1 komentář | Komentáře: {count}",
+    "status_open": "otevřený",
+    "status_resolved": "vyřešený",
+    "status_rejected": "zamítnutý",
+    "status_closed": "uzavřený",
+    "vote_score": "{count} hlasů | {count} hlas | Hlasy: {count}"
   },
   "legislative_d_q": {
     "title": "Legislativa EU",
@@ -1568,7 +1741,20 @@
     "by_year": "Akty podle roku (od roku 2011)",
     "pipeline_ok": "Denní synchronizace zrcadla je v pořádku — poslední běh",
     "pipeline_never": "Denní synchronizace zrcadla v tomto prostředí nikdy neproběhla.",
-    "pipeline_bad": "Problém s denní synchronizací zrcadla"
+    "pipeline_bad": "Problém s denní synchronizací zrcadla",
+    "doc_title": "Kvalita dat legislativy EU — Dargle",
+    "latest_act": "Nejnovější akt v zrcadle",
+    "legal_acts_works": "Právní akty (díla)",
+    "language_versions": "Jazykové verze",
+    "published_formats": "Publikované formáty",
+    "mirror_triples": "Trojice v zrcadle",
+    "acts_with_eli": "Akty s identifikátorem ELI",
+    "run_failed": "selhalo",
+    "run_running": "běží",
+    "pipeline_ok_at": "Denní synchronizace zrcadla je v pořádku — poslední běh {when}",
+    "pipeline_bad_status": "Problém s denní synchronizací zrcadla: {status} ({when})",
+    "span_range": "Pokryté období: {from} → {to}",
+    "named_graph": "Pojmenovaný graf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Změněno asistentem od vaší poslední návštěvy",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registranti napojení na známou společnost prostřednictvím konsolidátoru (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Skladba kategorií registrantů",
     "top_declared_spenders": "Nejvyšší deklarované výdaje",
-    "by_declared_annual_lobbying_cost_ceiling": "Podle deklarovaného ročního stropu nákladů na lobbing."
+    "by_declared_annual_lobbying_cost_ceiling": "Podle deklarovaného ročního stropu nákladů na lobbing.",
+    "doc_title": "Kvalita dat lobbingu — Dargle",
+    "lobbyists": "Lobbisté",
+    "ep_pass_holders": "Držitelé průkazů do EP",
+    "matched_to_company": "Spárováno se společností",
+    "company_match_rate": "Míra spárování se společnostmi",
+    "registrations": "Registrace"
   },
   "lobbyist": {
     "lobbyist": "Lobbista",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "nebo pokračujte pomocí",
     "sign_in_with_token": "Přihlásit se pomocí tokenu",
     "paste_a_jwt_token": "Vložte token JWT",
-    "go": "Přejít"
+    "go": "Přejít",
+    "manual_token_unsupported": "Přihlášení ručně zadaným tokenem již není podporováno. Použijte e-mail a heslo nebo přihlášení přes Google."
   },
   "mcp_tokens": {
     "title": "Připojte svého AI asistenta",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Záznam moderace",
     "no_flagged_content": "Žádný označený obsah.",
     "no_moderation_actions_yet": "Zatím žádné moderační akce.",
-    "review_flagged_content_and_moderation_hi": "Posouzení označeného obsahu a historie moderace"
+    "review_flagged_content_and_moderation_hi": "Posouzení označeného obsahu a historie moderace",
+    "no_reason_given": "Důvod nebyl uveden",
+    "flags_count": "žádná označení | 1 označení | Označení: {count}",
+    "by_moderator": "moderátor: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Žádné řady k vykreslení."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Zatím žádné příběhy. Začněte první výše.",
     "or_read_recent_public_stories": "Nebo si přečtěte nedávné veřejné příběhy →",
     "start_a_new_story": "Začít nový příběh",
-    "story": "Reportáž"
+    "story": "Reportáž",
+    "dossiers": "Dokumentace",
+    "untitled_analysis": "Analýza bez názvu",
+    "untitled_dossier": "Dokumentace bez názvu"
   },
   "nav": {
     "account": "Účet",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Klasifikace Eurostat NUTS — geografické pokrytí společností a úřadů",
     "nuts_regions": "Regiony NUTS",
     "regions_by_level": "Regiony podle úrovně",
-    "top_nuts_0_regions_by_company_count": "Hlavní regiony NUTS 0 podle počtu společností"
+    "top_nuts_0_regions_by_company_count": "Hlavní regiony NUTS 0 podle počtu společností",
+    "doc_title": "Kvalita dat regionů NUTS — Dargle",
+    "total_regions": "Regiony celkem",
+    "companies_linked": "Propojené společnosti",
+    "authorities_linked": "Propojení zadavatelé",
+    "company_coverage": "Pokrytí společností",
+    "level_n": "Úroveň {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI a investiční fondy",
     "subtitle": "Obohacení záznamů o cenné papíry — typy cenných papírů, provozní společnosti vs. sdružené fondy",
     "by_security_type": "Záznamy podle typu cenného papíru",
-    "funds_by_type": "Fondy podle typu nástroje"
+    "funds_by_type": "Fondy podle typu nástroje",
+    "doc_title": "Kvalita dat OpenFIGI a fondů — Dargle",
+    "listings": "Kotace",
+    "companies_with_listing": "Společnosti s kotací",
+    "investment_funds": "Investiční fondy",
+    "fund_unit_listings": "Kotace podílových jednotek",
+    "field_coverage": "Pokrytí pole {field}",
+    "dual_label_alert": "⚠ {count} uzel nese ZÁROVEŇ {company} i {fund} — invariant přeznačení je porušen, spusťte {command}. | ⚠ Uzly nesoucí ZÁROVEŇ {company} i {fund}: {count} — invariant přeznačení je porušen, spusťte {command}."
   },
   "overview_d_q": {
     "cohesion": "Soudržnost",
@@ -1857,7 +2069,29 @@
     "projects": "projekty",
     "companies": "Společnosti",
     "companies_2": "společnosti",
-    "graph_totals": "Součty grafu"
+    "graph_totals": "Součty grafu",
+    "doc_title": "Přehled kvality dat — Dargle",
+    "overlap_contracts_cohesion": "Zakázky + soudržnost",
+    "overlap_contracts_lobby": "Zakázky + lobbing",
+    "overlap_listed_contracts": "Kótované + zakázky",
+    "sanctions_matched": "Spárované sankce",
+    "alpha2_codes": "Kódy alpha-2",
+    "alpha3_codes": "Kódy alpha-3",
+    "other_format": "Jiný formát",
+    "no_country": "Bez země",
+    "alpha3_pct": "Podíl alpha-3",
+    "alpha2_pct": "Podíl alpha-2",
+    "companies_still_alpha_2": "{count} společnost stále používá kód země alpha-2 místo ISO 3166-1 alpha-3. | Společnosti, které stále používají kódy zemí alpha-2 místo ISO 3166-1 alpha-3: {count}.",
+    "sanctions_heading": "Sankce ({count} subjekt) | Sankce (počet: {count})",
+    "cohesion_projects_heading": "Projekty soudržnosti ({count} projekt) | Projekty soudržnosti (počet: {count})",
+    "companies_heading": "Společnosti ({count} společnost) | Společnosti (počet: {count})",
+    "field_name": "Název",
+    "field_sanction_regime": "Sankční režim",
+    "field_start_date": "Datum zahájení",
+    "field_nuts_code": "Kód NUTS",
+    "field_nuts_linked": "Propojení s NUTS",
+    "field_lei": "LEI",
+    "field_country": "Země"
   },
   "petitions": {
     "title": "Petice",
@@ -1874,7 +2108,6 @@
     "legislation": "Legislativa",
     "organizers": "Organizátoři",
     "funding": "Financování",
-    "sponsors": "sponzoři",
     "official_page": "Oficiální stránka petice",
     "answer_documented": "Odpověď Komise je zdokumentována, zatím ji nelze odkázat",
     "no_legislation": "Zatím žádná propojená legislativa.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Ve zkratce",
     "machine_summary": "Shrnutí napsané strojem",
-    "not_in_language": "Rejstřík tuto iniciativu ve vašem jazyce nezveřejňuje; zobrazuje se v angličtině."
+    "not_in_language": "Rejstřík tuto iniciativu ve vašem jazyce nezveřejňuje; zobrazuje se v angličtině.",
+    "sponsors_count": "žádní sponzoři | {count} sponzor | Sponzoři: {count}"
   },
   "pocket_button": {
     "add_to_investigation": "Přidat do vyšetřování",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Ceny akcií",
     "subtitle": "Vrstva závěrečných cen (EOD) — aktuálnost indexu stahovače vs. univerzum exportované z grafu",
-    "detail": "Podrobnosti o pokrytí"
+    "detail": "Podrobnosti o pokrytí",
+    "doc_title": "Kvalita dat cen akcií — Dargle",
+    "files_missing": "⚠ Soubory cenové pipeline na NFS chybí (index: {index}, univerzum: {universe}) — zkontrolujte {universe_job} (02:30) a {fetcher_job} (03:00).",
+    "file_ok": "v pořádku",
+    "file_missing": "CHYBÍ",
+    "tickers_tracked": "Sledované tickery",
+    "fresh_7d": "Aktuální (≤7 dní)",
+    "stale_30d": "Zastaralé (>30 dní)",
+    "no_data_on_yahoo": "Žádná data na Yahoo",
+    "universe_backlog": "Nevyřízené univerzum",
+    "freshness_7d": "Aktuálnost (7 dní)",
+    "graph_universe_coverage": "Pokrytí univerza grafu",
+    "coverage_detail": "{symbols} symbol požadovaný grafem (již sledováno: {covered}) · nejnovější záznam celkem: {latest} · nikdy nestaženo: {never} | Symboly požadované grafem: {symbols} (již sledováno: {covered}) · nejnovější záznam celkem: {latest} · nikdy nestaženo: {never}"
   },
   "privacy": {
     "access": "Přístup",
@@ -1954,7 +2200,6 @@
     "port": "Přenositelnost",
     "privacy_policy": "Zásady ochrany osobních údajů",
     "rectify": "Opravit",
-    "to_exercise_any_of_these_rights_contact_": "Pro uplatnění těchto práv nás kontaktujte na",
     "under_the_gdpr_you_have_the_right_to": "Podle GDPR máte právo:",
     "when_you_sign_in_we_collect_and_store": "Při přihlášení shromažďujeme a ukládáme:",
     "your": "Vaše",
@@ -1996,7 +2241,8 @@
     "location": "5. Vaše přibližná poloha",
     "location_estimate": "Aby se výsledky vyhledávání z vašeho okolí zobrazovaly jako první, stránka vyhledávání se našeho serveru zeptá, ve kterém regionu se pravděpodobně nacházíte. Server vyhledá vaši IP adresu v databázi uložené na našich vlastních serverech (IP to City Lite od DB-IP, pod licencí CC BY 4.0), takže ji žádná externí služba neobdrží, a odpoví regionem. Toto vyhledání se neukládá.",
     "location_use": "Váš prohlížeč pak region odesílá s každým vyhledáváním: výsledky z tohoto regionu se řadí výše a nic se nevynechává. Region se nezaznamenává do protokolů našeho serveru. Na stránce vyhledávání si můžete zvolit jiný region nebo tuto funkci vypnout; tato volba zůstává ve vašem prohlížeči.",
-    "location_basis": "oprávněný zájem na zobrazování relevantních výsledků (čl. 6 odst. 1 písm. f) GDPR)."
+    "location_basis": "oprávněný zájem na zobrazování relevantních výsledků (čl. 6 odst. 1 písm. f) GDPR).",
+    "exercise_rights_contact": "Chcete-li uplatnit kterékoli z těchto práv, kontaktujte nás na adrese {email}."
   },
   "procurement_theme": {
     "public_procurement": "Veřejné zakázky",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Vítězové jsou souhrnně přiřazeni ke své konečné mateřské společnosti — takže „Společnost X získala 2 mil. €“ se stane „Skupina Y získala 400 mil. € napříč 30 dceřinými společnostmi“. Bude k dispozici, jakmile proběhne opětovné načtení grafu vlastnictví.",
     "source_and_pipeline": "Zdroj a pipeline",
     "ted_contracts_pipeline_health": "TED Contracts — stav pipeline",
-    "open_operational_ted_dashboard": "Otevřít provozní přehled TED Contracts →"
+    "open_operational_ted_dashboard": "Otevřít provozní přehled TED Contracts →",
+    "doc_title": "Veřejné zakázky — Dargle",
+    "flag_no_awarded_value": "Bez hodnoty zadání",
+    "flag_zero_value": "Nulová hodnota",
+    "flag_concession_negative": "Záporná hodnota (koncese)",
+    "flag_value_disagreement": "Hodnota zadání nesouhlasí s odhadem",
+    "flag_implausible_magnitude": "Nevěrohodný řád hodnoty",
+    "flag_unverified_single_signal": "Neověřená jediná hodnota",
+    "flagged_excluded": "{count} zakázka ({pct}) je označena a vyloučena z výše uvedených čísel. | Zakázky označené a vyloučené z výše uvedených čísel: {count} ({pct})."
   },
   "profile": {
     "account_settings": "Nastavení účtu",
@@ -2072,7 +2326,8 @@
     "byo_title": "Použít místo toho vlastní model",
     "byo_intro": "Volitelné. S klíčem od Anthropicu, Mistralu nebo OpenAI asistent místo toho použije model daného poskytovatele, který vám účtuje on.",
     "model_rate": "~{n} slov/s",
-    "model_short_context": "krátká paměť ({n} tokenů)"
+    "model_short_context": "krátká paměť ({n} tokenů)",
+    "enter_api_key": "Zadejte klíč API."
   },
   "public_spending": {
     "intro": "Hledej firmy EU, zadavatele, lobbisty a projekty financované EU. Nebo si projdi, co je velké v tvojí zemi.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Pozice v karuselu",
-    "recently_published_data_stories": "Nedávno publikované datové příběhy"
+    "recently_published_data_stories": "Nedávno publikované datové příběhy",
+    "carousel": "karusel",
+    "show_story_n_of_total": "Zobrazit příběh {n} z {total}",
+    "story_n_of_total": "Příběh {n} z {total}"
   },
   "region_input": {
     "placeholder": "Vyhledat region nebo zemi",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Všechny regiony",
     "clear": "Vymazat region",
     "no_match": "Žádný region neodpovídá „{term}“",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Název, podle kterého byl tento region nalezen"
   },
   "report": {
     "edit": "Upravit",
-    "reading_time": "{n} min čtení"
+    "reading_time": "{n} min čtení",
+    "language_switch_rate_limited": "Příliš mnoho požadavků — zkuste tento jazyk znovu za chvíli."
   },
   "report_editor": {
     "brief_abstract": "Stručný abstrakt...",
@@ -2152,7 +2411,15 @@
     "region_label": "Region",
     "region_none": "žádný",
     "region_eu": "Evropská unie",
-    "more_actions": "Další akce"
+    "more_actions": "Další akce",
+    "story_changed_elsewhere": "Tento příběh byl změněn jinde.",
+    "text_not_saved_nothing_overwritten": "Váš text nebyl uložen a nic nebylo přepsáno.",
+    "translation_marked_up_to_date": "Překlad označen jako aktuální",
+    "image_upload_failed": "Nahrání obrázku se nezdařilo: {error}",
+    "applied_locally_save_failed": "Změna byla použita lokálně, ale uložení se nezdařilo: {error}",
+    "translation_saved": "Překlad uložen",
+    "story_saved": "Příběh uložen",
+    "save_failed": "Uložení se nezdařilo: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Nastavte nové heslo",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Vaše heslo bylo změněno a všechny relace byly odhlášeny. Přesměrováváme vás na přihlášení…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Komentovat",
+    "asked_of_me": "vyžádané ode mě",
+    "back_to_editor": "Zpět do editoru",
+    "behind": "Zveřejněný text se mezitím posunul (nové verze: {n}). Před zveřejněním tuto revizi aktualizujte.",
+    "behind_warning": "Zveřejněný text se změnil, zatímco byla revize otevřená. Nic nebylo přepsáno.",
+    "comment": "Odeslat",
+    "comment_placeholder": "Co k této části?",
+    "invite": "Pozvat",
+    "invite_placeholder": "ID uživatele",
+    "invite_reviewer": "Pozvat recenzenta",
+    "kind_article": "Revize článku",
+    "kind_change": "Revize změn",
+    "loading": "Načítání…",
+    "mark_done": "Označit jako dokončenou",
+    "my_reviews": "Moje revize",
+    "n_open_comments": "Otevřené komentáře: {n}",
+    "n_reviewers": "Recenzenti: {n}",
+    "none_yet": "Zatím žádné revize.",
+    "not_found": "Tato revize není k dispozici.",
+    "nothing_to_review": "Není co revidovat — váš koncept odpovídá zveřejněnému textu.",
+    "publish": "Zveřejnit",
+    "published": "Zveřejněno",
+    "request_review": "Požádat o revizi",
+    "resolve": "Vyřešit",
+    "review": "Revidovat",
+    "reviewer_invited": "Recenzent pozván",
+    "start_self_review": "Zahájit vlastní revizi",
+    "started_by_me": "zahájené mnou",
+    "state_closed": "stažená",
+    "state_completed": "dokončená",
+    "state_merged": "zveřejněná",
+    "state_open": "otevřená",
+    "withdraw": "Stáhnout"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sankcionované entity — osoby, organizace, pokrytí režimu a shoda společností",
-    "top_sanction_regimes": "Hlavní sankční režimy"
+    "top_sanction_regimes": "Hlavní sankční režimy",
+    "doc_title": "Kvalita dat sankcí — Dargle",
+    "total_sanctioned_entities": "Sankcionované subjekty celkem",
+    "persons": "Osoby",
+    "organisations": "Organizace",
+    "matched_to_companies": "Spárováno se společnostmi",
+    "company_match_rate": "Míra spárování se společnostmi"
   },
   "schema_panel": {
     "schema": "Schéma",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Metriky pipeline nejsou dostupné.",
-    "no_events_recorded_in_the_window": "V daném okně nebyly zaznamenány žádné události."
+    "no_events_recorded_in_the_window": "V daném okně nebyly zaznamenány žádné události.",
+    "pipeline_health": "Stav pipeline",
+    "events": "Události"
   },
   "sparql": {
-    "discoverable_json": "vrací tutéž dokumentaci jako JSON.",
     "endpoint": "Koncový bod",
     "endpoint_url": "URL endpointu",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Dotazujte se na otevřené datové sady, které Dargle zrcadlí — právo EU z EUR-Lex (CELLAR), tezaurus EuroVoc a Wikidata — přímo z prohlížeče, nebo připojte endpoint k OpenRefine, notebooku či vlastním nástrojům. Vlastní graf Dargle s firmami, zakázkami a úřady se dotazuje v Data Studiu.",
     "limits": "Limity",
     "method": "Metoda",
-    "post": "POST",
     "query_cap_note": "Limit 4 KB; pouze pro čtení (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE klíčová slova jsou odmítnuta.",
     "query_failed": "Dotaz selhal:",
     "response": "Odpověď",
@@ -2294,11 +2566,8 @@
     "no_rows": "Dotaz proběhl a nic nenašel.",
     "query_returned_no_projected_columns": "Dotaz nevrátil žádné projektované sloupce.",
     "example_queries": "Ukázkové dotazy",
-    "click": "Klikněte na",
     "use_this_query": "Použít tento dotaz",
-    "drop_query_into_editor_hint": "pro vložení jednoho do editoru výše.",
     "vocabularies_note": "Každé zrcadlo zachovává slovník svého zdroje: ontologii CELLAR (cdm:) pro právo EU, SKOS pro EuroVoc a vlastní vlastnosti Wikidat.",
-    "row": "řádek",
     "triple_store_inventory": "Inventář úložiště trojic — každý pojmenovaný graf",
     "sanity_check_store_data": "Kontrola správnosti: ukazuje, jaká data se právě teď nacházejí v úložišti.",
     "eu_act_by_celex": "Akt EU podle čísla CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Co Wikidata uvádějí o Evropské komisi",
     "wikidata_facts_hint": "Přímá tvrzení ze zrcadla Wikidat. Nahraďte Q8880 libovolným identifikátorem Wikidat.",
     "first_look": "První pohled do úložiště",
-    "first_look_hint": "Deset trojic přímo z grafu — nejrychlejší kontrola, že vše funguje."
+    "first_look_hint": "Deset trojic přímo z grafu — nejrychlejší kontrola, že vše funguje.",
+    "method_details": "{post} s tělem typu {type} {body}. {get} vrací tutéž dokumentaci jako JSON.",
+    "rows_in_ms": "žádné řádky ({ms} ms) | {count} řádek ({ms} ms) | Řádky: {count} ({ms} ms)",
+    "use_this_query_hint": "Kliknutím na {button} vložíte příklad do editoru výše."
   },
   "story_editor_toolbar": {
     "blockquote": "Citace",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Přeškrtnuto",
     "table": "Tabulka",
     "underline_u": "Podtrženo (⌘U)",
-    "widget_from_pocket": "Widget z Pocket"
+    "widget_from_pocket": "Widget z Pocket",
+    "enter_url": "Zadejte URL",
+    "bold": "Tučně",
+    "italic": "Kurzíva",
+    "underline": "Podtrženo",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Datové studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Zdroje",
     "this_project_has_no_queries_yet": "Tento projekt zatím nemá žádné dotazy.",
     "step_2_combine": "2 · Kombinovat",
-    "duckdb_sql_over": "— DuckDB SQL nad",
     "your_sources": "vašimi zdroji",
-    "runs_in_your_browser": "(běží ve vašem prohlížeči)",
     "combining": "Kombinuji…",
     "run_combine": "Spustit a kombinovat",
-    "rows": "řádky",
     "step_3_plot": "3 · Graf",
     "chart": "Graf",
     "nuts_column": "Sloupec NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Spojnicový",
     "correlation": "Korelace",
     "stat": "Statistika",
-    "map": "Mapa"
+    "map": "Mapa",
+    "untitled_plot": "Graf bez názvu",
+    "edit_the_join_keys": "upravte klíče spojení",
+    "pick_at_least_one_query": "Vyberte alespoň jeden dotaz ke kombinaci",
+    "plot_fallback_name": "graf",
+    "duckdb_sql_over_sources": "— DuckDB SQL nad zdroji {sources} (běží ve vašem prohlížeči)",
+    "rows_count": "žádné řádky | 1 řádek | Řádky: {count}"
   },
   "studio_project": {
     "studio": "Datové studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Napište svůj dotaz — Ctrl/Cmd+Enter pro spuštění",
     "running": "Spouštění…",
     "run_query": "Spustit dotaz",
-    "rows": "řádky",
-    "cols": "sloupce",
     "query_ran_no_rows": "Dotaz proběhl úspěšně — nebyly vráceny žádné řádky.",
     "showing_first_100_of": "Zobrazuji prvních 100 z",
     "rows_2": "řádků.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Přijmout",
     "proposal_reject": "Odmítnout",
     "proposal_applying": "Používá se…",
-    "proposal_error": "Změnu se nepodařilo uložit: {error}"
+    "proposal_error": "Změnu se nepodařilo uložit: {error}",
+    "rows_count": "žádné řádky | 1 řádek | Řádky: {count}",
+    "columns_count": "žádné sloupce | 1 sloupec | Sloupce: {count}"
   },
   "studio_share_modal": {
     "share": "Sdílet",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div. výnos",
     "week_52_high": "52t max.",
     "week_52_low": "52t min.",
-    "all": "Vše"
+    "all": "Vše",
+    "period_months": "{n} měs.",
+    "period_years": "{n} r.",
+    "could_not_load_price_data": "Cenová data pro {name} se nepodařilo načíst.",
+    "no_price_data_in_period": "Pro {name} nejsou ve zvoleném období k dispozici žádná cenová data.",
+    "open": "Otevírací",
+    "open_short": "Ot.",
+    "high": "Nejvyšší",
+    "high_short": "Max.",
+    "low": "Nejnižší",
+    "low_short": "Min.",
+    "close": "Závěrečná",
+    "close_short": "Záv.",
+    "could_not_load_price_data_unnamed": "Cenová data pro tuto entitu se nepodařilo načíst.",
+    "no_price_data_in_period_unnamed": "Pro tuto entitu nejsou ve zvoleném období k dispozici žádná cenová data."
   },
   "table_controls_overlay": {
     "add_row": "+ Řádek",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Přidat štítek…",
     "remove_tag_aria": "Odebrat štítek {tag}",
-    "tags": "Štítky"
+    "tags": "Štítky",
+    "max_tags_reached": "Dosažen limit {count} štítku. Chcete-li přidat jiný, odeberte ho. | Dosažen limit {count} štítku. Chcete-li přidat jiný, odeberte ho. | Dosažen limit {count} štítků. Chcete-li přidat další, jeden odeberte."
   },
   "theme": {
     "dark": "Tmavý",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Zatím žádný vyhrazený přehled.",
     "deeper_insights": "Hlubší poznatky",
     "coming_soon": "již brzy",
-    "no_configuration_yet": "Toto téma zatím nemá žádnou konfiguraci."
+    "no_configuration_yet": "Toto téma zatím nemá žádnou konfiguraci.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Téma — Dargle",
+    "open_dashboard": "Otevřít přehled {source} →"
   },
   "ticker_card": {
     "active": "Aktivní",
@@ -2521,13 +2822,10 @@
     "close_financials": "Zavřít finanční data",
     "history": "Historie",
     "taking_longer_than_expected": "Trvá to déle, než se očekávalo…",
-    "data_as_of": "data k",
     "link_copied": "Odkaz zkopírován",
     "copy_link": "Kopírovat odkaz",
     "copied": "Zkopírováno!",
     "copy_link_to_this_view": "Kopírovat odkaz na toto zobrazení",
-    "could_not_load_data_for": "Nepodařilo se načíst data pro",
-    "this_entity": "tento subjekt",
     "annual_data": "Roční data",
     "metric": "Metrika",
     "averages": "Průměry",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Prům. výnos FCF",
     "avg_div_yield": "Prům. div. výnos",
     "free_cashflow": "Volný peněžní tok",
-    "net_margin": "Čistá marže"
+    "net_margin": "Čistá marže",
+    "years_short": "{n} r.",
+    "entity_profile": "Profil entity",
+    "view_financial_overview": "Finanční přehled",
+    "view_enterprise_valuation": "Ocenění podniku",
+    "view_price_summary": "Přehled cen",
+    "view_income_growth": "Výnosy a růst",
+    "view_cash_flow": "Peněžní toky",
+    "view_balance_sheet": "Rozvaha",
+    "view_fundamentals": "Fundamenty",
+    "not_available": "nedost.",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "data k roku {year}",
+    "could_not_load_data_for_name": "Data pro {name} se nepodařilo načíst.",
+    "could_not_load_data_for_this_entity": "Data pro tuto entitu se nepodařilo načíst."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Pro &ldquo; nebyly nalezeny žádné tickery",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Materializované obchodní vztahy úřad-společnost ze zakázek",
     "trade_edges": "Obchodní hrany",
     "counts_derive_live": "Počty se odvozují živě z řetězce",
-    "chain_no_materialised_cache": "u jednotlivých zakázek. Žádná materializovaná mezipaměť; čísla vždy odrážejí aktuální graf."
+    "chain_no_materialised_cache": "u jednotlivých zakázek. Žádná materializovaná mezipaměť; čísla vždy odrážejí aktuální graf.",
+    "doc_title": "Kvalita dat obchodních hran — Dargle",
+    "trade_pairs": "Obchodní dvojice",
+    "total_eur_value": "Celková hodnota v EUR",
+    "total_contracts": "Zakázky celkem",
+    "live_counts_note": "Počty se odvozují živě z řetězce {chain} u jednotlivých zakázek. Žádná materializovaná mezipaměť; čísla vždy odrážejí aktuální graf."
   },
   "translations": {
     "label": "Překlady",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Nepodařilo se načíst statistiky triple store:",
     "this_environment_has_no_rdf_store": "Toto prostředí nemá zapojené žádné úložiště RDF — sankce, podání a další RDF grafy fáze 2 existují pouze tam, kde",
     "is_set_on_the_gmr_api_deployment": "je nastaveno v nasazení fontem-api. Aktuální čísla najdete v přehledu staging nebo prod.",
-    "assertions_in_this_graph": "tvrzení v tomto grafu."
+    "assertions_in_this_graph": "tvrzení v tomto grafu.",
+    "doc_title": "Úložiště trojic — Dargle",
+    "subtitle": "Inventář RDF v úložišti Virtuoso — souhrny, počty na pojmenovaný graf a struktura tříd/predikátů každého grafu. Zdroj přes SPARQL vůči {graphs}.",
+    "load_error": "Statistiky úložiště trojic se nepodařilo načíst: {error}",
+    "no_rdf_store": "Toto prostředí nemá zapojené žádné úložiště RDF — sankce, podání a další RDF grafy fáze 2 existují pouze tam, kde je v nasazení fontem-api nastaveno {setting}. Aktuální čísla najdete v přehledu staging nebo prod.",
+    "total_triples": "Trojice celkem",
+    "named_graphs": "Pojmenované grafy",
+    "snapshot_taken": "Snímek pořízen",
+    "no_type_assertions": "V tomto grafu nejsou žádná tvrzení {predicate}."
   },
   "user_profile": {
     "articles": "Články",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Odkud jste",
     "home_region_hint": "Ponechte prázdné, chcete-li použít zjištěnou polohu:",
-    "home_detected": "(zjištěno z vaší polohy)"
+    "home_detected": "(zjištěno z vaší polohy)",
+    "ent_request": "požadavek",
+    "ent_data_project": "projekt",
+    "ent_other": "jiné",
+    "activity_translated": "Přeloženo: {entity}",
+    "activity_post": "Odeslán požadavek: {entity}",
+    "activity_put": "Odeslán požadavek: {entity}",
+    "activity_patch": "Odeslán požadavek: {entity}",
+    "activity_delete": "Odeslán požadavek: {entity}",
+    "activity_query_added": "Přidán dotaz: {entity}",
+    "activity_query_updated": "Aktualizován dotaz: {entity}",
+    "activity_query_deleted": "Smazán dotaz: {entity}",
+    "activity_plot_added": "Přidán graf: {entity}",
+    "activity_plot_updated": "Aktualizován graf: {entity}",
+    "activity_plot_deleted": "Smazán graf: {entity}",
+    "activity_other": "Změněno: {entity}"
   },
   "valuation": {
     "averages": "Průměry"
@@ -2738,7 +3080,8 @@
     "col_decision": "Rozhodnutí",
     "corrected_placeholder": "Opravená hodnota v €",
     "action_correct": "Opravit",
-    "action_bogus": "Chybné"
+    "action_bogus": "Chybné",
+    "decided_counts": "(opraveno: {corrected} · potvrzeno jako chybné: {bogus})"
   },
   "verify_email": {
     "confirming_your_email": "Potvrzování vašeho e-mailu…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Pokračovat do Dargle",
     "the_link_may_have_expired": "Odkaz mohl vypršet nebo již byl použit. Přihlaste se a vyžádejte si nový ověřovací e-mail z banneru v horní části.",
     "go_to_dargle": "Přejít na Dargle",
-    "couldnt_confirm_your_email": "E-mail se nepodařilo potvrdit"
+    "couldnt_confirm_your_email": "E-mail se nepodařilo potvrdit",
+    "link_missing_token": "V tomto odkazu chybí ověřovací token."
   },
   "wealth": {
     "load_error": "Údaje o majetku se nepodařilo načíst.",
@@ -3071,5 +3415,138 @@
     "submit": "Zeptat se",
     "sign_in_first": "Nejdřív se přihlaste",
     "visitor_notice": "Nejste přihlášeni. Vaše otázka zůstává soukromá pro tento prohlížeč a správce Dargle a máte několik bezplatných otázek. Přihlaste se, abyste se mohli ptát bez omezení a odpovědi si uchovat ve svém účtu."
+  },
+  "source_health": {
+    "no_runs": "žádné běhy",
+    "just_now": "právě teď",
+    "dlq_pct": "{pct} v DLQ",
+    "run_running": "běží",
+    "run_failed": "selhalo",
+    "freshness_hint": "aktuálnost: {age}",
+    "events_total": "celkem žádné události | celkem {count} událost | Události celkem: {count}",
+    "last_30_days_unit": "30 dní",
+    "deadlettered_events": "žádné události v DLQ | {count} událost v DLQ | Události v DLQ: {count}"
+  },
+  "errors": {
+    "status": {
+      "400": "Tento požadavek nebyl přijat.",
+      "401": "Přihlaste se prosím znovu.",
+      "403": "K této akci nemáte oprávnění.",
+      "404": "Nenalezeno.",
+      "409": "Mezitím došlo ke změně. Načtěte stránku znovu a zkuste to znovu.",
+      "413": "Odesílaná data jsou příliš velká.",
+      "422": "Část odeslaných údajů není platná.",
+      "429": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
+      "server": "Na naší straně se něco pokazilo. Zkuste to později.",
+      "other": "Požadavek selhal (chyba {status})."
+    },
+    "session_expired": "Relace vypršela. Přihlaste se prosím znovu.",
+    "upload_failed": "Nahrávání se nezdařilo. Zkuste to znovu.",
+    "verify_link_invalid": "Ověřovací odkaz je neplatný nebo vypršel.",
+    "resend_failed": "Ověřovací e-mail se nepodařilo znovu odeslat.",
+    "reset_link_invalid": "Odkaz pro obnovení hesla je neplatný nebo vypršel.",
+    "try_again": "Něco se pokazilo. Zkuste to prosím znovu.",
+    "code": {
+      "account_banned": "Tento účet byl zablokován.",
+      "account_locked": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to znovu za {minutes} min.",
+      "invalid_credentials": "Neplatný e-mail nebo heslo.",
+      "email_registered": "Účet s tímto e-mailem již existuje.",
+      "password_too_short": "Heslo musí mít alespoň {min} znaků.",
+      "password_too_long": "Heslo je příliš dlouhé: nejvýše {max} bajtů (méně znaků, pokud obsahuje diakritiku nebo emoji).",
+      "google_sign_in_failed": "Přihlášení přes Google se nezdařilo. Zkuste to znovu.",
+      "google_email_unverified": "Google tuto e-mailovou adresu neověřil.",
+      "verify_link_invalid": "Tento ověřovací odkaz je neplatný, vypršel nebo už byl použit.",
+      "reset_link_invalid": "Tento odkaz pro obnovení hesla je neplatný, vypršel nebo už byl použit.",
+      "sign_in_required": "Pro tuto akci se přihlaste.",
+      "email_not_verified": "Nejprve potvrďte svou e-mailovou adresu.",
+      "account_restricted": "Váš účet to momentálně nemůže udělat.",
+      "trust_level_new_user": "Váš účet to zatím nemůže udělat.",
+      "trust_level_commenter": "Váš účet to zatím nemůže udělat. Bude moci, až se budete zapojovat o něco déle.",
+      "trust_level_contributor": "K tomu je potřeba účet přispěvatele.",
+      "trust_level_moderator": "To mohou udělat jen moderátoři.",
+      "trust_level_admin": "To mohou udělat jen správci.",
+      "not_allowed": "K tomuto nemáte přístup.",
+      "store_unavailable": "Datová služba není dostupná. Zkuste to za chvíli znovu.",
+      "ask_rate_limited": "Z této adresy přišlo příliš mnoho otázek. Zkuste to později.",
+      "answer_owner_only": "To může udělat jen ten, kdo se zeptal.",
+      "answer_being_written": "Tato odpověď se ještě píše. Zkuste to znovu, až bude hotová.",
+      "answer_no_text": "Tato odpověď zatím nemá žádný text.",
+      "changed_since_opened": "Od otevření došlo ke změně. Načtěte stránku znovu, abyste viděli nejnovější verzi.",
+      "review_behind": "Zveřejněný text se od navržení této změny změnil.",
+      "review_no_draft": "Nemáte žádný koncept, který byste mohli navrhnout.",
+      "review_draft_unchanged": "Váš koncept je stejný jako zveřejněný text.",
+      "review_nothing_yet": "Tento článek zatím nemá nic k revizi.",
+      "review_nothing_to_publish": "V této revizi není nic ke zveřejnění.",
+      "review_closed": "Tato revize je již uzavřena.",
+      "comment_empty": "Komentář musí obsahovat text.",
+      "name_required": "Zadejte název.",
+      "owner_change_other": "Roli jiného vlastníka změnit nemůžete. Může to udělat on sám nebo správce.",
+      "owner_grant_owner_only": "Jen vlastník může někoho učinit vlastníkem.",
+      "owner_last": "Vždy musí existovat alespoň jeden vlastník. Nejprve udělejte vlastníkem jiného člena.",
+      "owner_remove_other": "Jiného vlastníka odebrat nemůžete. Může odejít sám, nebo ho může odebrat správce.",
+      "title_too_short": "Název je příliš krátký.",
+      "title_too_long": "Název je delší než {max} znaků.",
+      "text_too_short": "Text je příliš krátký.",
+      "text_too_long": "Text je delší než {max} znaků.",
+      "appeal_too_short": "Odvolání je příliš krátké.",
+      "appeal_too_long": "Odvolání je delší než {max} znaků.",
+      "post_cooldown": "Po krátké pauze můžete znovu přispívat.",
+      "posts_pending": "Počkejte, až budou vaše předchozí příspěvky zkontrolovány.",
+      "posts_hourly_limit": "Za tuto hodinu jste přidali hodně příspěvků. Zkuste to později.",
+      "discussion_not_open": "Tato diskuse zatím není otevřena pro komentáře.",
+      "own_discussion_voice": "Vlastní diskusi nemůžete dát hlas.",
+      "author_or_moderator_only": "To může udělat jen autor nebo moderátor.",
+      "own_post_report": "Vlastní příspěvek nemůžete nahlásit.",
+      "already_appealed": "Proti tomuto příspěvku již bylo podáno odvolání.",
+      "appeal_not_blocked": "Odvolat se lze jen proti zablokovanému příspěvku.",
+      "already_flagged": "Tento obsah jste již nahlásili.",
+      "photo_post_removed": "Fotky lze přidat jen k příspěvku, který je stále zveřejněný.",
+      "caption_too_long": "Popisek je delší než {max} znaků.",
+      "too_many_photos": "Maximální počet fotek v příspěvku: {max}.",
+      "photos_daily_limit": "Dnes jste přidali hodně fotek. Zkuste to zítra.",
+      "photo_type": "Fotka musí být obrázek JPEG, PNG nebo WebP.",
+      "file_rejected": "Tento soubor nelze použít. Nahrajte obrázek JPEG, PNG, WebP nebo SVG přiměřené velikosti.",
+      "issue_closed": "Tento problém je uzavřen pro nové komentáře.",
+      "flower_cap": "Tomuto příběhu jste už dali maximální počet květin ({max}).",
+      "too_many_regions": "Maximální počet současně sledovaných regionů: {max}.",
+      "too_many_watches": "Maximální počet současných sledování: {max}. Nejprve jedno odeberte.",
+      "visitor_message_too_long": "Tato zpráva má {length} znaků; bez účtu je limit {limit}. Chcete-li klást delší otázky, přihlaste se.",
+      "visitor_rate_limited": "Z této adresy přišlo asistentovi příliš mnoho otázek. Chcete-li pokračovat, přihlaste se, nebo to zkuste později.",
+      "assistant_failed": "Asistent narazil na chybu. Zkuste to znovu.",
+      "assistant_unavailable": "Asistent momentálně není k dispozici. Zkuste to později.",
+      "turn_too_long": "Asistentovi to trvalo příliš dlouho, a byl proto zastaven. Zeptejte se znovu, třeba po menších krocích.",
+      "turn_restarted": "Asistent byl přerušen restartem serveru. Zeptejte se znovu.",
+      "turn_lost": "Asistent přestal odpovídat, pravděpodobně kvůli restartu serveru. Zeptejte se znovu.",
+      "turn_failed": "Asistent narazil na interní chybu a odpověď byla useknuta. Zkuste to znovu."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Potvrďte svůj e-mail, abyste mohli zveřejňovat, komentovat a sledovat témata. Odkaz najdete ve své schránce.",
+    "sent_check_inbox": "Odesláno — zkontrolujte svou schránku.",
+    "sending": "Odesílání…",
+    "resend_email": "Znovu odeslat e-mail"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Tento uložený graf používá starý vložený formát a už ho nelze zobrazit. Přidejte ho znovu z přehledu kvality dat."
+  },
+  "user_avatar": {
+    "signed_in": "Přihlášeno"
+  },
+  "maplibre": {
+    "zoom_in": "Přiblížit",
+    "zoom_out": "Oddálit",
+    "reset_bearing": "Tažením otočíte mapu, kliknutím obnovíte směr na sever",
+    "toggle_attribution": "Zobrazit/skrýt atribuci",
+    "map_feedback": "Zpětná vazba k mapě",
+    "map": "Mapa",
+    "map_marker": "Značka na mapě",
+    "close_popup": "Zavřít vyskakovací okno",
+    "osm_attribution": "© přispěvatelé {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Neznámý graf"
+  },
+  "viz_embed": {
+    "unknown_type": "Neznámý typ vizualizace."
   }
 }

@@ -5,7 +5,13 @@
     "last_7_days": "Viimeiset 7 päivää",
     "last_hour": "Viimeinen tunti",
     "input_tokens": "Syötetokenit",
-    "output_tokens": "Tulostetokenit"
+    "output_tokens": "Tulostetokenit",
+    "tokens_unit": "tokenia",
+    "tokens_axis": "Tokenit",
+    "window_days": "{days} pv",
+    "total_in": "Syöte: {count}",
+    "total_out": "Tuloste: {count}",
+    "load_failed": "Käyttötietojen lataaminen epäonnistui"
   },
   "about": {
     "chip_company": "Hae yritystä: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Yksityisyys- ja tietokäytäntö",
     "theme": "Teema",
     "title": "Tili ja asetukset",
-    "your_activity": "Oma toimintasi"
+    "your_activity": "Oma toimintasi",
+    "palette_auto": "automaattinen",
+    "confirm_delete_account": "Poistetaanko tilisi ja KAIKKI siihen liittyvät tiedot (tarinat, kommentit, tekoälykeskustelut, profiili) pysyvästi? Tätä ei voi perua."
   },
   "achievements": {
     "badges": "Merkit",
@@ -294,7 +302,9 @@
     "working": "Työskennellään…",
     "xbrl_field_coverage": "XBRL-kenttien kattavuus (%)",
     "show_more": "Näytä lisää",
-    "loading_more": "Ladataan lisää…"
+    "loading_more": "Ladataan lisää…",
+    "public_open": "julkinen",
+    "public_auth": "kirjautuneet käyttäjät"
   },
   "app_footer": {
     "about": "Tietoja",
@@ -304,10 +314,11 @@
     "footer": "Alatunniste",
     "help": "Ohje",
     "independent": "Riippumaton kansalaislähtöinen hanke. Ei sidoksissa Euroopan unioniin.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-paikannus: {name}"
   },
   "article": {
-    "by": "kirjoittanut"
+    "by_author": "kirjoittaja: {author}"
   },
   "article_quality": {
     "button": "Arvioi laatu",
@@ -349,7 +360,21 @@
     "etl_runs": "Viimeisimmät ETL-ajot",
     "etl_runs_sub": "Kunkin ajastetun työn neljä viimeisintä ajoa",
     "no_consumers": "Kuluttajia ei ole vielä rekisteröity.",
-    "no_etl_runs": "ETL-ajoja ei ole vielä tallennettu."
+    "no_etl_runs": "ETL-ajoja ei ole vielä tallennettu.",
+    "doc_title": "Väittämien valvonta — Dargle",
+    "passing": "Läpäisevät",
+    "warnings": "Varoitukset",
+    "failing": "Epäonnistuvat",
+    "refreshed_at": "Viimeisin päivitys: {when}",
+    "severity_block": "estävä",
+    "severity_warn": "varoitus",
+    "failing_since": "epäonnistunut {when} alkaen",
+    "failing_for_days": "epäonnistunut {count} päivän ajan | epäonnistunut {count} päivän ajan",
+    "lag_behind": "{count} jäljessä",
+    "run_success": "Onnistui",
+    "run_failed": "Epäonnistui",
+    "run_running": "Käynnissä",
+    "run_stuck": "Jumissa"
   },
   "assist": {
     "untitled_chat": "Uusi keskustelu",
@@ -408,7 +433,41 @@
     "still_working": "Työstää yhä viimeisintä viestiäsi…",
     "reconnecting": "Yhdistetään uudelleen…",
     "connection_lost": "Yhteys katkesi. Avustaja saattaa yhä työskennellä: avaa tämä keskustelu myöhemmin uudelleen nähdäksesi vastauksen.",
-    "turn_running": "Avustaja vastaa vielä aiempaan viestiin tässä keskustelussa. Odota, kunnes se on valmis, tai pysäytä se."
+    "turn_running": "Avustaja vastaa vielä aiempaan viestiin tässä keskustelussa. Odota, kunnes se on valmis, tai pysäytä se.",
+    "phase": {
+      "connecting": "Käynnistetään avustajaa…",
+      "streaming": "Kirjoitetaan vastausta…",
+      "truncated": "Avustaja ei tuottanut tällä vuorolla mitään.",
+      "spent": "Avustaja ei saanut vastausta valmiiksi yhden vuoron sallimissa vaiheissa. Kysy uudelleen rajatummin tai jaa kysymys osiin."
+    },
+    "tool_label": {
+      "search_entities": "Haetaan entiteettejä",
+      "investigate_entity": "Tutkitaan",
+      "find_paths": "Etsitään yhteyksiä",
+      "propose_edit": "Ehdotetaan muokkausta",
+      "read_document": "Luetaan tarinaa",
+      "list_stories": "Listataan tarinoita",
+      "create_story": "Luodaan tarinaa",
+      "set_title": "Asetetaan otsikkoa",
+      "set_abstract": "Asetetaan tiivistelmää",
+      "replace_body": "Kirjoitetaan tarinaa",
+      "replace_part": "Muokataan kohtaa",
+      "insert_widget": "Lisätään vimpainta",
+      "insert_studio_plot": "Lisätään kaaviota",
+      "studio_propose_query": "Ehdotetaan kyselyä",
+      "query_graph": "Tutkitaan tietovarastoa",
+      "calculate": "Lasketaan",
+      "ask_record_claims": "Kirjataan, mitä data näyttää kustakin väitteestä",
+      "ask_log_gap": "Kirjataan puuttuvaa dataa",
+      "ask_add_chart": "Piirretään kaaviota",
+      "get_company": "Haetaan yrityksen tietoja",
+      "get_authority": "Haetaan viranomaisen tietoja",
+      "get_contracts": "Haetaan sopimuksia",
+      "explore_graph": "Tutkitaan graafia",
+      "other": "Työskennellään"
+    },
+    "tool_step": "{label}: ”{subject}”",
+    "edit_failed": "Muokkaus epäonnistui: {error}"
   },
   "assist_panel": {
     "no_response": "Avustajalta ei saatu vastausta."
@@ -435,8 +494,6 @@
     "updated": "Päivitetty",
     "value_scale": "Arvoasteikko",
     "map_view_of_the_curated_eurostat_datasets": "Karttanäkymä kuratoiduista Eurostat-tietoaineistoista. Valitse mittari, NUTS-taso ja vuosi.",
-    "no_datasets_registered_yet": "Yhtään tietoaineistoa ei ole vielä rekisteröity — tilastovarasto on verkossa, mutta siemenaineistoa ei ole ladattu. Suorita",
-    "to_populate_the_catalog": "täyttääksesi luettelon.",
     "pick_a_dataset": "— valitse tietoaineisto —",
     "backend_hasnt_computed_slice_stats": "Taustajärjestelmä ei ole vielä laskenut osuustilastoja tälle tietoaineistolle — palataan vuosikohtaiseen automaattiseen skaalaukseen.",
     "unavailable": "(ei saatavilla)",
@@ -475,7 +532,12 @@
     "theme_tax": "Verot",
     "theme_tourism": "Matkailu",
     "theme_transport": "Liikenne",
-    "theme_wealth": "Varallisuus"
+    "theme_wealth": "Varallisuus",
+    "no_datasets_run_command": "Tietoaineistoja ei ole vielä rekisteröity — tilastovarasto on käytössä, mutta alkutietoja ei ole ladattu. Täytä luettelo suorittamalla {command}.",
+    "pocket_name_default": "Atlas-kartta",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Euroopan tilastot kartalla Darglessa"
   },
   "atlas_legend": {
     "atlas_legend": "Atlas-selite",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Avaa Atlasissa →",
     "atlas_map": "Atlas-kartta",
     "loading_map_data": "Ladataan karttatietoja…",
-    "no_data": "ei tietoja"
+    "no_data": "ei tietoja",
+    "dataset_required": "Atlas-vimpain: tietoaineisto vaaditaan"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Hankintayksikkö",
+    "authority_not_found": "Viranomaista ei löytynyt",
+    "loading_authority_profile": "Ladataan viranomaista…",
+    "no_contracts": "Tälle viranomaiselle ei ole vielä kirjattu sopimuksia."
   },
   "balance": {
     "capital_structure": "Pääomarakenne"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Raportointivuoden mukaan",
     "cdp_climate_disclosure": "CDP-ilmastoraportointi",
     "cdp_scores_and_climate_reporting_score_d": "CDP-pisteet ja ilmastoraportointi — pisteiden jakauma ja raportointivuodet",
-    "score_distribution": "Pisteiden jakauma"
+    "score_distribution": "Pisteiden jakauma",
+    "doc_title": "CDP-datan laatu — Dargle",
+    "companies_with_score": "Yritykset, joilla on CDP-pisteet"
   },
   "chapter_rail": {
     "chapters": "Luvut",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU:n koheesioavustukset",
-    "grant": "avustus",
-    "attained": "saavutettu",
-    "eu_contribution": "EU:n rahoitusosuus",
     "project": "Hanke",
     "fund": "Rahasto",
     "programme": "Ohjelma",
     "eu_euro": "EU €",
-    "period": "Kausi"
+    "period": "Kausi",
+    "grants_attained": "ei myönnettyjä avustuksia | {count} myönnetty avustus | {count} myönnettyä avustusta",
+    "eu_contribution_amount": "EU:n rahoitusosuus {amount}"
   },
   "company_profile": {
     "company_not_found": "Yritystä ei löytynyt.",
@@ -595,7 +659,15 @@
     "mean": "Keskiarvo",
     "median": "Mediaani",
     "min": "Min",
-    "per_type_summary": "Yhteenveto tyypeittäin"
+    "per_type_summary": "Yhteenveto tyypeittäin",
+    "doc_title": "Graafin yhtenäisyys — Dargle",
+    "subtitle": "Kuinka hyvin kukin entiteettityyppi on kytketty muuhun graafiin. Eristetty = solmut, joilla ei ole yhtään suhdetta. Tyypin suuri eristyneisyys tarkoittaa yleensä, että tietolähde on ladattu, mutta entiteettien yhdistäminen ei ole vielä ehtinyt perään.",
+    "load_failed": "Yhtenäisyystietojen lataaminen epäonnistui",
+    "load_error": "Yhtenäisyystietoja ei voitu ladata: {error}",
+    "total_nodes": "Solmuja yhteensä",
+    "snapshot_note": "Tilannekuva {when} · päivitetään tunneittain",
+    "p95": "p95",
+    "histogram_help": "Kuinka monta solmua osuu kuhunkin yhteysmääräluokkaan. Kasauma kohdassa ”0” tarkoittaa, että tyypillä on paljon orpoja solmuja; pitkä häntä oikealle tarkoittaa, että muutama keskitin hallitsee."
   },
   "contract": {
     "supplier_not_disclosed": "Toimittajaa ei ilmoitettu ilmoituksessa",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Tälle yritykselle ei löytynyt EU:n julkisten hankintojen tietoja.",
     "top_authority": "Päähankintayksikkö",
     "top_sector_cpv": "Pääsektori (CPV)",
-    "type": "Tyyppi"
+    "type": "Tyyppi",
+    "pocket_name": "{name} — Sopimukset",
+    "contractor": "Toimeksisaaja",
+    "authority": "Hankintayksikkö",
+    "ted_thresholds_note": "TED kattaa sopimukset, joiden arvo ylittää {services} (palvelut) / {works} (rakennusurakat), {count} EU-jäsenvaltiossa.",
+    "date": "Päivämäärä",
+    "title": "Otsikko",
+    "value": "Arvo",
+    "open_contract_details": "Avaa sopimuksen tiedot {id}",
+    "details_link": "Tiedot →",
+    "view_details_link": "Näytä tiedot →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Sopimusten arvo ajan kuluessa (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Yhden tarjoajan osuus ja riski-indikaattorit EC:n sisämarkkinatulostaulun / ECA:n CRI-menetelmän mukaisesti — indikaattori on kehotus tarkastella, ei todiste väärinkäytöksestä.",
     "ted_contracts": "TED-sopimukset",
     "tender_integrity": "Tarjouskilpailun eheys",
-    "total_eur_by_country_top_15": "Yhteensä EUR maittain (Top 15)"
+    "total_eur_by_country_top_15": "Yhteensä EUR maittain (Top 15)",
+    "doc_title": "TED-sopimusten datan laatu — Dargle",
+    "field_value_eur": "Arvo (EUR)",
+    "field_cpv": "CPV-koodi",
+    "field_publication_date": "Julkaisupäivä",
+    "field_title": "Otsikko",
+    "field_country": "Maa",
+    "flag_single_bidder": "Vain yksi tarjoaja",
+    "flag_non_open": "Muu kuin avoin menettely",
+    "flag_no_call": "Ei tarjouspyyntöä",
+    "flag_price_only": "Vain halvin hinta",
+    "flag_count": "{count} merkintä | {count} merkintää",
+    "total_contracts": "Sopimuksia yhteensä",
+    "total_eur_value": "Kokonaisarvo (EUR)",
+    "countries": "Maat",
+    "undisclosed_value": "Ilmoittamaton arvo",
+    "single_bidder_rate": "Yhden tarjoajan osuus",
+    "single_bidder_contracts": "Yhden tarjoajan sopimukset",
+    "bidder_count_coverage": "Tarjoajamäärän kattavuus",
+    "procedure_type_coverage": "Menettelytyypin kattavuus",
+    "eur_conversion_success": "Onnistuneet EUR-muunnokset",
+    "value_disclosed": "Arvo ilmoitettu",
+    "contracts": "Sopimukset"
   },
   "cookie_consent_banner": {
     "accept": "Hyväksy",
@@ -701,11 +805,11 @@
     "mild": "heikko",
     "moderate": "kohtalainen",
     "strong": "vahva",
-    "inverse": "käänteinen",
     "self": "sama muuttuja",
     "hint": "Näet tarkan arvon viemällä osoittimen soluun tai napauttamalla sitä.",
     "pick_at_least_two_numeric_columns": "Valitse vähintään kaksi numeerista saraketta korreloitavaksi.",
-    "pearson_r": "Pearsonin r"
+    "pearson_r": "Pearsonin r",
+    "inverse_strength": "{strength} (käänteinen)"
   },
   "countries": {
     "title": "Maat",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", EU:n virallinen julkisten hankintojen tietokanta. Taloustiedot ovat peräisin lähteestä",
     "company_identifiers_and": "(yritystunnisteet) ja",
     "financial_statements": "(tilinpäätökset).",
-    "this_dashboard_shows_the_current_state": "Tämä koontinäyttö näyttää tietämysgraafin nykytilan. Tiedot ladataan päivittäin TED:stä ja päivitetään ajoittain GLEIF:stä. Kaikki tietueet ovat jäljitettävissä lähteeseensä TED-ilmoitustunnisteiden ja LEI-numeroiden avulla."
+    "this_dashboard_shows_the_current_state": "Tämä koontinäyttö näyttää tietämysgraafin nykytilan. Tiedot ladataan päivittäin TED:stä ja päivitetään ajoittain GLEIF:stä. Kaikki tietueet ovat jäljitettävissä lähteeseensä TED-ilmoitustunnisteiden ja LEI-numeroiden avulla.",
+    "filing_field_revenue": "Liikevaihto",
+    "filing_field_net_income": "Nettotulos",
+    "filing_field_total_assets": "Varat yhteensä",
+    "filing_field_equity": "Oma pääoma",
+    "filing_field_operating_cashflow": "Liiketoiminnan rahavirta",
+    "financial_years": "Tilikaudet",
+    "filings": "Ilmoitukset",
+    "doc_title": "Datan laatu — Dargle",
+    "date_range": "{from} – {to}",
+    "source_financials": "Taloustiedot ({source})",
+    "years_count": "{count} vuosi | {count} vuotta",
+    "sources_note": "Kaikki hankintatiedot tulevat lähteestä {ted}, joka on EU:n virallinen julkisten hankintojen tietokanta. Taloustiedot tulevat lähteistä {gleif} (yritystunnisteet) ja {edgar} / {esef} (tilinpäätökset).",
+    "pending_review_same_as": "Odottaa tarkistusta (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Datan tuoreus",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Jokaisen datanlaatuväittämän tila reaaliajassa — vain epäonnistumiset näytetään, kuvauksineen ja alkamisajankohtineen. Päivitetään 4 tunnin välein.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Valitse dashboard — yksi kutakin dataputkea kohti sekä lähteiden välinen yleiskatsaus.",
-    "overview": "Yleiskatsaus"
+    "overview": "Yleiskatsaus",
+    "doc_title": "Koontinäytöt — Dargle"
   },
   "data_view_selector": {
     "data_view": "Datanäkymä",
@@ -939,7 +1057,13 @@
     "use_the": "Käytä",
     "reviewed": "Tarkastettu",
     "pending": "Odottaa",
-    "tool_to_review_pending_duplicates": "työkalu odottavien kaksoiskappaleiden tarkastamiseen."
+    "tool_to_review_pending_duplicates": "työkalu odottavien kaksoiskappaleiden tarkastamiseen.",
+    "doc_title": "Duplikaattien poiston datan laatu — Dargle",
+    "pending_review": "Odottaa tarkistusta",
+    "total_same_as": "SAME_AS yhteensä",
+    "reviewed_share": "Tarkistettu ({pct})",
+    "pending_share": "Odottaa ({pct})",
+    "review_tool_note": "Tarkista odottavat duplikaatit työkalulla {tool}."
   },
   "communications": {
     "copy_link": "Kopioi linkki",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC:n tilinpäätökset — XBRL-kenttien kattavuus ja ilmoitusten trendit",
-    "us_edgar_financials": "USA:n EDGAR-talousdata"
+    "us_edgar_financials": "USA:n EDGAR-talousdata",
+    "doc_title": "EDGAR-datan laatu — Dargle",
+    "us_companies": "Yhdysvaltalaiset yritykset"
   },
   "entity_mention": {
     "remove_mention": "Poista maininta"
@@ -1173,7 +1299,8 @@
     "your_name": "nimesi"
   },
   "entity_side": {
-    "entity_details": "Entiteetin tiedot"
+    "entity_details": "Entiteetin tiedot",
+    "open_full_profile": "Avaa koko profiili →"
   },
   "errata": {
     "icon_title": "Tätä sopimusta muutettiin — katso muutokset napsauttamalla",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU:n ESEF-talousdata",
     "european_financial_statements_xbrl_cover": "Eurooppalaiset tilinpäätökset — XBRL-kattavuus ja maajakauma",
-    "filings_by_country": "Ilmoitukset maittain"
+    "filings_by_country": "Ilmoitukset maittain",
+    "doc_title": "ESEF-datan laatu — Dargle",
+    "eu_companies": "EU-yritykset"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Tila:",
     "status_2": "Tila",
     "success": "Onnistui",
-    "summary": "Yhteenveto"
+    "summary": "Yhteenveto",
+    "doc_title": "ETL-ajot — Dargle datan laatu",
+    "subtitle": "Viimeisimmät CronJob-ajot taulusta {table}. Korvaa vanhat Uptime-Kuma-pingit; yksi rivi latausajoa kohden.",
+    "load_error": "Lataaminen epäonnistui: {error}",
+    "runs_last_n": "Ajot (viimeiset {count})",
+    "successful": "Onnistuneet",
+    "in_progress": "Käynnissä",
+    "crashed_running_6h": "Kaatuneet (käynnissä >6 t)",
+    "status_crashed": "Kaatunut",
+    "no_runs": "Ajoja ei ole vielä kirjattu. ETL-CronJobit ovat yhä keskeytettyinä, tai taulua {table} ei ole alustettu — tarkista gitops-infran alustustyö."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU:n koheesiopolitiikkahankkeet — rahoitus, edunsaajat ja maantieteellinen jakauma",
     "eu_knowledge_graph": "EU:n tietämysgraafi",
     "projects_by_country_top_15": "Hankkeet maittain (Top 15)",
-    "projects_by_fund_top_10": "Hankkeet rahastoittain (Top 10)"
+    "projects_by_fund_top_10": "Hankkeet rahastoittain (Top 10)",
+    "doc_title": "EU:n tietämysgraafin datan laatu — Dargle",
+    "total_projects": "Hankkeita yhteensä",
+    "beneficiary_links": "Edunsaajalinkit",
+    "eu_contribution": "EU:n rahoitusosuus"
   },
   "feed": {
     "all_briefings": "Kaikki katsaukset",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Järjestys koskee vain tätä ryhmää; sama kysely voi olla muualla eri kohdassa.",
     "move_down": "Siirrä alas",
     "move_up": "Siirrä ylös",
-    "n_queries": "{n} kyselyä",
     "name": "Nimi",
     "named_queries": "Nimetyt kyselyt",
     "named_queries_intro": "Kuratoituja kyselyitä, joita syötteet tilaavat. Esikatsele, tarkista syötesopimusta vasten ja julkaise.",
@@ -1284,13 +1425,24 @@
     "visibility": "Näkyvyys",
     "waiver_placeholder": "Miksi tämä kysely ei sitä tarvitse",
     "waivers": "Poikkeukset",
-    "waivers_hint": "Puuttuvasta parametrista voi myöntää poikkeuksen, mutta vain kirjallisella perustelulla, joka tallennetaan päätöksen kanssa."
+    "waivers_hint": "Puuttuvasta parametrista voi myöntää poikkeuksen, mutta vain kirjallisella perustelulla, joka tallennetaan päätöksen kanssa.",
+    "queries_count": "ei kyselyitä | 1 kysely | {count} kyselyä",
+    "visibility_public": "julkinen",
+    "visibility_admin": "ylläpitäjä",
+    "status_draft": "luonnos",
+    "status_published": "julkaistu",
+    "status_retired": "poistettu käytöstä"
   },
   "firds_d_q": {
     "by_instrument_type": "Instrumenttityypin mukaan",
     "esma_financial_instruments_reference_dat": "ESMA-rahoitusvälineiden viitetiedot — ISIN-kattavuus, instrumenttityypit, kauppapaikat",
     "firds_instruments": "FIRDS-instrumentit",
-    "top_trading_venues_mic": "Pääkauppapaikat (MIC)"
+    "top_trading_venues_mic": "Pääkauppapaikat (MIC)",
+    "doc_title": "FIRDS-datan laatu — Dargle",
+    "total_instruments_with_isin": "Instrumentteja yhteensä (ISIN-koodilla)",
+    "with_ticker": "Tikkerin kanssa",
+    "without_ticker": "Ilman tikkeriä",
+    "ticker_coverage": "Tikkerikattavuus"
   },
   "flower_button": {
     "cap_tooltip": "Olet antanut tälle tarinalle enimmäismäärän {max} kukkaa",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Yritykset maittain (Top 30)",
     "gleif_companies": "GLEIF-yritykset",
-    "global_lei_directory_entity_identificati": "Globaali LEI-hakemisto — entiteettien tunnistus ja yritysrakenne"
+    "global_lei_directory_entity_identificati": "Globaali LEI-hakemisto — entiteettien tunnistus ja yritysrakenne",
+    "doc_title": "GLEIF-datan laatu — Dargle",
+    "total_companies": "Yrityksiä yhteensä",
+    "with_lei": "LEI-tunnuksella",
+    "subsidiary_links": "Tytäryhtiölinkit",
+    "orphan_subsidiaries": "Orvot tytäryhtiöt",
+    "lei_coverage": "LEI-kattavuus",
+    "active_companies": "Aktiiviset yritykset"
   },
   "grant": {
     "beneficiaries": "Saajat",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "avustaja",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "tarkistuksessa ”{title}” ({state})",
     "loading": "Ladataan historiaa…",
     "n_added": "{n} lisätty",
     "n_changed": "{n} muutettu",
     "n_removed": "{n} poistettu",
     "no_change": "Ei näkyvää muutosta",
     "no_revisions": "Ei tallennettuja versioita.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Avaa tarkistus",
+    "published_via": "julkaistu tarkistuksen ”{title}” kautta",
     "restore": "Palauta",
     "restored": "Palautettu",
     "show_history": "Historia",
     "title": "Historia",
-    "unreviewed": "no second reader"
+    "unreviewed": "ei toista lukijaa"
   },
   "home": {
     "overview": "Yleiskatsaus",
@@ -1456,7 +1615,8 @@
     "procurement": "Hankinnat",
     "contracts": "Sopimukset",
     "business_map": "Yrityskartta",
-    "discussions": "Keskustelut"
+    "discussions": "Keskustelut",
+    "no_financial_data": "Tälle entiteetille ei ole saatavilla taloustietoja."
   },
   "income": {
     "revenue_amp_net_income": "Liikevaihto &amp; nettotulos"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Kuvaa ongelma yksityiskohtaisesti (Markdown tuettu)",
     "entity_id": "Entiteetin tunnus",
     "issue_type": "Ongelman tyyppi",
-    "title": "Otsikko"
+    "title": "Otsikko",
+    "type_incorrect_data": "Virheellinen tieto",
+    "type_duplicate_entity": "Päällekkäinen entiteetti",
+    "type_missing_connection": "Puuttuva yhteys",
+    "type_missing_entity": "Puuttuva entiteetti",
+    "type_other": "Muu"
   },
   "issue_create_modal": {
     "eg_company": "esim. yritys",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Ei kommentteja vielä.",
     "post_comment": "Julkaise kommentti",
     "reject": "Hylkää",
-    "resolve": "Ratkaise"
+    "resolve": "Ratkaise",
+    "by_author": "kirjoittaja: {author}",
+    "comments_heading": "Kommentit ({count})"
   },
   "issues": {
     "loading_issues": "Ladataan ongelmia...",
     "no_issues_found": "Ongelmia ei löytynyt.",
     "all": "Kaikki",
     "open": "Avoimet",
-    "resolved": "Ratkaistut"
+    "resolved": "Ratkaistut",
+    "comments_count": "ei kommentteja | 1 kommentti | {count} kommenttia",
+    "status_open": "avoin",
+    "status_resolved": "ratkaistu",
+    "status_rejected": "hylätty",
+    "status_closed": "suljettu",
+    "vote_score": "{count} ääntä | {count} ääni | {count} ääntä"
   },
   "legislative_d_q": {
     "title": "EU-lainsäädäntö",
@@ -1568,7 +1741,20 @@
     "by_year": "Säädökset vuosittain (vuodesta 2011)",
     "pipeline_ok": "Päivittäinen peilisynkronointi kunnossa — viimeisin ajo",
     "pipeline_never": "Päivittäistä peilisynkronointia ei ole koskaan ajettu tässä ympäristössä.",
-    "pipeline_bad": "Ongelma päivittäisessä peilisynkronoinnissa"
+    "pipeline_bad": "Ongelma päivittäisessä peilisynkronoinnissa",
+    "doc_title": "EU-lainsäädännön datan laatu — Dargle",
+    "latest_act": "Uusin säädös peilissä",
+    "legal_acts_works": "Säädökset (teokset)",
+    "language_versions": "Kieliversiot",
+    "published_formats": "Julkaisumuodot",
+    "mirror_triples": "Peilin kolmikot",
+    "acts_with_eli": "Säädökset, joilla on ELI-tunniste",
+    "run_failed": "epäonnistui",
+    "run_running": "käynnissä",
+    "pipeline_ok_at": "Päivittäinen peilisynkronointi kunnossa — viimeisin ajo {when}",
+    "pipeline_bad_status": "Ongelma päivittäisessä peilisynkronoinnissa: {status} ({when})",
+    "span_range": "Kattavuusjakso: {from} → {to}",
+    "named_graph": "Nimetty graafi: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Avustaja muutti tätä viime käyntisi jälkeen",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Rekisteröityneet, jotka on ratkaistu tunnetuksi yritykseksi konsolidaattorin kautta (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Rekisteröityneiden kategoriajakauma",
     "top_declared_spenders": "Suurimmat ilmoitetut kuluttajat",
-    "by_declared_annual_lobbying_cost_ceiling": "Ilmoitetun vuotuisen edunvalvontakustannusten enimmäismäärän mukaan."
+    "by_declared_annual_lobbying_cost_ceiling": "Ilmoitetun vuotuisen edunvalvontakustannusten enimmäismäärän mukaan.",
+    "doc_title": "Lobbausdatan laatu — Dargle",
+    "lobbyists": "Lobbarit",
+    "ep_pass_holders": "EP:n kulkuluvan haltijat",
+    "matched_to_company": "Yhdistetty yritykseen",
+    "company_match_rate": "Yritykseen yhdistettyjen osuus",
+    "registrations": "Rekisteröinnit"
   },
   "lobbyist": {
     "lobbyist": "Edunvalvoja",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "tai jatka palvelulla",
     "sign_in_with_token": "Kirjaudu tunnisteella",
     "paste_a_jwt_token": "Liitä JWT-tunniste",
-    "go": "Siirry"
+    "go": "Siirry",
+    "manual_token_unsupported": "Kirjautumista manuaalisella tunnisteella ei enää tueta. Käytä sähköpostia ja salasanaa tai Google-kirjautumista."
   },
   "mcp_tokens": {
     "title": "Yhdistä tekoälyavustajasi",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderointiloki",
     "no_flagged_content": "Ei merkittyä sisältöä.",
     "no_moderation_actions_yet": "Ei moderointitoimia vielä.",
-    "review_flagged_content_and_moderation_hi": "Tarkista merkitty sisältö ja moderointihistoria"
+    "review_flagged_content_and_moderation_hi": "Tarkista merkitty sisältö ja moderointihistoria",
+    "no_reason_given": "Syytä ei annettu",
+    "flags_count": "ei merkintöjä | 1 merkintä | {count} merkintää",
+    "by_moderator": "moderaattori: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Ei piirrettäviä sarjoja."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Ei tarinoita vielä. Aloita ensimmäinen ylhäältä.",
     "or_read_recent_public_stories": "Tai lue tuoreita julkisia tarinoita →",
     "start_a_new_story": "Aloita uusi tarina",
-    "story": "Juttu"
+    "story": "Juttu",
+    "dossiers": "Kansiot",
+    "untitled_analysis": "Nimetön analyysi",
+    "untitled_dossier": "Nimetön kansio"
   },
   "nav": {
     "account": "Tili",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostatin NUTS-luokitus — yritysten ja viranomaisten maantieteellinen kattavuus",
     "nuts_regions": "NUTS-alueet",
     "regions_by_level": "Alueet tasoittain",
-    "top_nuts_0_regions_by_company_count": "Suurimmat NUTS 0 -alueet yritysmäärän mukaan"
+    "top_nuts_0_regions_by_company_count": "Suurimmat NUTS 0 -alueet yritysmäärän mukaan",
+    "doc_title": "NUTS-alueiden datan laatu — Dargle",
+    "total_regions": "Alueita yhteensä",
+    "companies_linked": "Linkitetyt yritykset",
+    "authorities_linked": "Linkitetyt viranomaiset",
+    "company_coverage": "Yrityskattavuus",
+    "level_n": "Taso {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI ja sijoitusrahastot",
     "subtitle": "Listausten rikastus — arvopaperityypit, toimivat yhtiöt vs. yhteissijoitusvälineet",
     "by_security_type": "Listaukset arvopaperityypeittäin",
-    "funds_by_type": "Rahastot välinetyypeittäin"
+    "funds_by_type": "Rahastot välinetyypeittäin",
+    "doc_title": "OpenFIGI- ja rahastodatan laatu — Dargle",
+    "listings": "Listaukset",
+    "companies_with_listing": "Listatut yritykset",
+    "investment_funds": "Sijoitusrahastot",
+    "fund_unit_listings": "Rahasto-osuuksien listaukset",
+    "field_coverage": "Kentän {field} kattavuus",
+    "dual_label_alert": "⚠ {count} solmulla on SEKÄ {company} että {fund} — uudelleenmerkinnän invariantti on rikki, suorita {command}. | ⚠ {count} solmulla on SEKÄ {company} että {fund} — uudelleenmerkinnän invariantti on rikki, suorita {command}."
   },
   "overview_d_q": {
     "cohesion": "Koheesio",
@@ -1857,7 +2069,29 @@
     "projects": "hankkeet",
     "companies": "Yritykset",
     "companies_2": "yritykset",
-    "graph_totals": "Graafin summat"
+    "graph_totals": "Graafin summat",
+    "doc_title": "Datan laadun yleiskatsaus — Dargle",
+    "overlap_contracts_cohesion": "Sopimukset + koheesio",
+    "overlap_contracts_lobby": "Sopimukset + lobbaus",
+    "overlap_listed_contracts": "Listatut + sopimukset",
+    "sanctions_matched": "Yhdistetyt pakotteet",
+    "alpha2_codes": "Alfa-2-koodit",
+    "alpha3_codes": "Alfa-3-koodit",
+    "other_format": "Muu muoto",
+    "no_country": "Ei maata",
+    "alpha3_pct": "Alfa-3 %",
+    "alpha2_pct": "Alfa-2 %",
+    "companies_still_alpha_2": "{count} yritys käyttää yhä alfa-2-maakoodia ISO 3166-1 alfa-3:n sijaan. | {count} yritystä käyttää yhä alfa-2-maakoodeja ISO 3166-1 alfa-3:n sijaan.",
+    "sanctions_heading": "Pakotteet ({count} entiteetti) | Pakotteet ({count} entiteettiä)",
+    "cohesion_projects_heading": "Koheesiohankkeet ({count} hanke) | Koheesiohankkeet ({count} hanketta)",
+    "companies_heading": "Yritykset ({count} yritys) | Yritykset ({count} yritystä)",
+    "field_name": "Nimi",
+    "field_sanction_regime": "Pakotejärjestelmä",
+    "field_start_date": "Alkamispäivä",
+    "field_nuts_code": "NUTS-koodi",
+    "field_nuts_linked": "NUTS-linkitetty",
+    "field_lei": "LEI",
+    "field_country": "Maa"
   },
   "petitions": {
     "title": "Vetoomukset",
@@ -1874,7 +2108,6 @@
     "legislation": "Lainsäädäntö",
     "organizers": "Järjestäjät",
     "funding": "Rahoitus",
-    "sponsors": "sponsoria",
     "official_page": "Vetoomuksen virallinen sivu",
     "answer_documented": "Komission vastaus on dokumentoitu, mutta siihen ei voi vielä linkittää",
     "no_legislation": "Ei vielä linkitettyä lainsäädäntöä.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Lyhyesti",
     "machine_summary": "Koneen kirjoittama tiivistelmä",
-    "not_in_language": "Rekisteri ei julkaise tätä aloitetta kielelläsi; se näytetään englanniksi."
+    "not_in_language": "Rekisteri ei julkaise tätä aloitetta kielelläsi; se näytetään englanniksi.",
+    "sponsors_count": "ei sponsoreita | {count} sponsori | {count} sponsoria"
   },
   "pocket_button": {
     "add_to_investigation": "Lisää tutkintaan",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Osakekurssit",
     "subtitle": "Päivän päätöskurssikerros — hakuindeksin tuoreus vs. graafista viety universumi",
-    "detail": "Kattavuuden yksityiskohdat"
+    "detail": "Kattavuuden yksityiskohdat",
+    "doc_title": "Osakekurssien datan laatu — Dargle",
+    "files_missing": "⚠ Hintaputken tiedostoja puuttuu NFS:ltä (indeksi: {index}, universumi: {universe}) — tarkista {universe_job} (02:30) ja {fetcher_job} (03:00).",
+    "file_ok": "ok",
+    "file_missing": "PUUTTUU",
+    "tickers_tracked": "Seuratut tikkerit",
+    "fresh_7d": "Tuoreet (≤7 pv)",
+    "stale_30d": "Vanhentuneet (>30 pv)",
+    "no_data_on_yahoo": "Ei dataa Yahoossa",
+    "universe_backlog": "Universumin jono",
+    "freshness_7d": "Tuoreus (7 pv)",
+    "graph_universe_coverage": "Graafiuniversumin kattavuus",
+    "coverage_detail": "{symbols} symboli, jota graafi tarvitsee ({covered} jo seurannassa) · uusin palkki kaikkiaan: {latest} · ei koskaan haettu: {never} | {symbols} symbolia, joita graafi tarvitsee ({covered} jo seurannassa) · uusin palkki kaikkiaan: {latest} · ei koskaan haettu: {never}"
   },
   "privacy": {
     "access": "Pääsy",
@@ -1954,7 +2200,6 @@
     "port": "Siirrettävyys",
     "privacy_policy": "Tietosuojakäytäntö",
     "rectify": "Oikaisu",
-    "to_exercise_any_of_these_rights_contact_": "Käyttääksesi näitä oikeuksia, ota yhteyttä osoitteella",
     "under_the_gdpr_you_have_the_right_to": "GDPR:n nojalla sinulla on oikeus:",
     "when_you_sign_in_we_collect_and_store": "Kun kirjaudut sisään, keräämme ja tallennamme:",
     "your": "Sinun",
@@ -1996,7 +2241,8 @@
     "location": "5. Likimääräinen sijaintisi",
     "location_estimate": "Jotta lähelläsi olevat hakutulokset näytettäisiin ensin, hakusivu kysyy palvelimeltamme, millä alueella todennäköisesti olet. Palvelin hakee IP-osoitteesi omilla palvelimillamme säilytettävästä tietokannasta (DB-IP:n IP to City Lite, lisenssi CC BY 4.0), joten mikään ulkopuolinen palvelu ei saa sitä, ja palauttaa alueen. Tätä hakua ei tallenneta.",
     "location_use": "Selaimesi lähettää sitten alueen jokaisen haun mukana: sen alueen tulokset sijoittuvat korkeammalle, eikä mitään jätetä pois. Aluetta ei kirjata palvelimemme lokeihin. Hakusivulla voit valita toisen alueen tai poistaa tämän toiminnon käytöstä; valinta säilyy selaimessasi.",
-    "location_basis": "oikeutettu etu näyttää sinulle olennaisia tuloksia (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta)."
+    "location_basis": "oikeutettu etu näyttää sinulle olennaisia tuloksia (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).",
+    "exercise_rights_contact": "Jos haluat käyttää jotakin näistä oikeuksista, ota yhteyttä osoitteeseen {email}."
   },
   "procurement_theme": {
     "public_procurement": "Julkiset hankinnat",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Voittajat koottu perimmäiseen emoyhtiöönsä — jolloin \"Yritys X voitti 2 milj. €\" muuttuu muotoon \"Konserni Y voitti 400 milj. € 30 tytäryhtiön kesken\". Saapuu, kun omistusgraafin uudelleensyöttö valmistuu.",
     "source_and_pipeline": "Lähde ja putki",
     "ted_contracts_pipeline_health": "TED-sopimukset — putken kunto",
-    "open_operational_ted_dashboard": "Avaa operatiivinen TED-sopimusten koontinäyttö →"
+    "open_operational_ted_dashboard": "Avaa operatiivinen TED-sopimusten koontinäyttö →",
+    "doc_title": "Julkiset hankinnat — Dargle",
+    "flag_no_awarded_value": "Ei sopimusarvoa",
+    "flag_zero_value": "Nolla-arvo",
+    "flag_concession_negative": "Negatiivinen arvo (käyttöoikeussopimus)",
+    "flag_value_disagreement": "Sopimusarvo poikkeaa arviosta",
+    "flag_implausible_magnitude": "Epäuskottava suuruusluokka",
+    "flag_unverified_single_signal": "Vahvistamaton yksittäinen arvo",
+    "flagged_excluded": "{count} sopimus ({pct}) on merkitty ja jätetty pois yllä olevista luvuista. | {count} sopimusta ({pct}) on merkitty ja jätetty pois yllä olevista luvuista."
   },
   "profile": {
     "account_settings": "Tilin asetukset",
@@ -2072,7 +2326,8 @@
     "byo_title": "Käytä sen sijaan omaa malliasi",
     "byo_intro": "Valinnainen. Anthropicin, Mistralin tai OpenAI:n avaimella avustaja käyttää sen sijaan kyseisen palveluntarjoajan mallia, jonka he laskuttavat sinulta.",
     "model_rate": "~{n} sanaa/s",
-    "model_short_context": "lyhyt muisti ({n} tokenia)"
+    "model_short_context": "lyhyt muisti ({n} tokenia)",
+    "enter_api_key": "Anna API-avain."
   },
   "public_spending": {
     "intro": "Etsi EU-yrityksiä, hankintayksiköitä, lobbareita ja EU-rahoitteisia hankkeita. Tai selaa, mikä maassasi on suurta.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Karusellin sijainti",
-    "recently_published_data_stories": "Hiljattain julkaistut datatarinat"
+    "recently_published_data_stories": "Hiljattain julkaistut datatarinat",
+    "carousel": "karuselli",
+    "show_story_n_of_total": "Näytä tarina {n}/{total}",
+    "story_n_of_total": "Tarina {n}/{total}"
   },
   "region_input": {
     "placeholder": "Hae aluetta tai maata",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Kaikki alueet",
     "clear": "Tyhjennä alue",
     "no_match": "Mikään alue ei vastaa hakua ”{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Nimi, jolla tämä alue löytyi"
   },
   "report": {
     "edit": "Muokkaa",
-    "reading_time": "{n} min lukuaika"
+    "reading_time": "{n} min lukuaika",
+    "language_switch_rate_limited": "Liian monta pyyntöä juuri nyt — kokeile tätä kieltä uudelleen hetken kuluttua."
   },
   "report_editor": {
     "brief_abstract": "Lyhyt tiivistelmä...",
@@ -2152,7 +2411,15 @@
     "region_label": "Alue",
     "region_none": "ei mitään",
     "region_eu": "Euroopan unioni",
-    "more_actions": "Lisää toimintoja"
+    "more_actions": "Lisää toimintoja",
+    "story_changed_elsewhere": "Tätä tarinaa muutettiin muualla.",
+    "text_not_saved_nothing_overwritten": "Tekstiäsi ei ole tallennettu, eikä mitään ole korvattu.",
+    "translation_marked_up_to_date": "Käännös merkitty ajantasaiseksi",
+    "image_upload_failed": "Kuvan lataus epäonnistui: {error}",
+    "applied_locally_save_failed": "Muutos tehtiin paikallisesti, mutta tallennus epäonnistui: {error}",
+    "translation_saved": "Käännös tallennettu",
+    "story_saved": "Tarina tallennettu",
+    "save_failed": "Tallennus epäonnistui: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Aseta uusi salasana",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Salasanasi on vaihdettu ja kaikki istunnot kirjattu ulos. Ohjataan sinut kirjautumaan sisään…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Kommentoi",
+    "asked_of_me": "minulta pyydetyt",
+    "back_to_editor": "Takaisin editoriin",
+    "behind": "Julkaistu teksti on edennyt {n} version verran. Päivitä tämä tarkistus ennen julkaisemista.",
+    "behind_warning": "Julkaistu teksti muuttui, kun tämä oli auki. Mitään ei korvattu.",
+    "comment": "Lähetä",
+    "comment_placeholder": "Entä tämä kohta?",
+    "invite": "Kutsu",
+    "invite_placeholder": "Käyttäjän ID",
+    "invite_reviewer": "Kutsu tarkistaja",
+    "kind_article": "Artikkelin tarkistus",
+    "kind_change": "Muutosten tarkistus",
+    "loading": "Ladataan…",
+    "mark_done": "Merkitse valmiiksi",
+    "my_reviews": "Omat tarkistukseni",
+    "n_open_comments": "Avoimia kommentteja: {n}",
+    "n_reviewers": "Tarkistajia: {n}",
+    "none_yet": "Ei vielä tarkistuksia.",
+    "not_found": "Tämä tarkistus ei ole saatavilla.",
+    "nothing_to_review": "Ei tarkistettavaa — luonnoksesi vastaa julkaistua.",
+    "publish": "Julkaise",
+    "published": "Julkaistu",
+    "request_review": "Pyydä tarkistusta",
+    "resolve": "Ratkaise",
+    "review": "Tarkista",
+    "reviewer_invited": "Tarkistaja kutsuttu",
+    "start_self_review": "Aloita oma tarkistus",
+    "started_by_me": "minun aloittamani",
+    "state_closed": "peruttu",
+    "state_completed": "valmis",
+    "state_merged": "julkaistu",
+    "state_open": "avoin",
+    "withdraw": "Peru"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Pakotteiden alaiset entiteetit — henkilöt, organisaatiot, järjestelmän kattavuus ja yritysvastaavuudet",
-    "top_sanction_regimes": "Päät-pakotejärjestelmät"
+    "top_sanction_regimes": "Päät-pakotejärjestelmät",
+    "doc_title": "Pakotedatan laatu — Dargle",
+    "total_sanctioned_entities": "Pakotteiden kohteena olevia entiteettejä yhteensä",
+    "persons": "Henkilöt",
+    "organisations": "Organisaatiot",
+    "matched_to_companies": "Yhdistetty yrityksiin",
+    "company_match_rate": "Yrityksiin yhdistettyjen osuus"
   },
   "schema_panel": {
     "schema": "Skeema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Putkimittarit eivät ole saatavilla.",
-    "no_events_recorded_in_the_window": "Aikaikkunassa ei ole tallennettuja tapahtumia."
+    "no_events_recorded_in_the_window": "Aikaikkunassa ei ole tallennettuja tapahtumia.",
+    "pipeline_health": "Putken kunto",
+    "events": "Tapahtumat"
   },
   "sparql": {
-    "discoverable_json": "palauttaa saman dokumentaation JSON-muodossa.",
     "endpoint": "Päätepiste",
     "endpoint_url": "Päätepisteen URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Tee kyselyjä Darglen peilaamiin avoimiin aineistoihin — EU-oikeuteen EUR-Lexistä (CELLAR), EuroVoc-asiasanastoon ja Wikidataan — suoraan selaimesta, tai liitä päätepiste OpenRefineen, muistikirjaan tai omiin työkaluihisi. Darglen omaa yritysten, sopimusten ja viranomaisten graafia kysytään Data Studiossa.",
     "limits": "Rajat",
     "method": "Menetelmä",
-    "post": "POST",
     "query_cap_note": "4 KB kyselykatto; vain luku (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE-avainsanat hylätään.",
     "query_failed": "Kysely epäonnistui:",
     "response": "Vastaus",
@@ -2294,11 +2566,8 @@
     "no_rows": "Kysely suoritettiin eikä löytänyt osumia.",
     "query_returned_no_projected_columns": "Kysely ei palauttanut projisoituja sarakkeita.",
     "example_queries": "Esimerkkikyselyt",
-    "click": "Napsauta",
     "use_this_query": "Käytä tätä kyselyä",
-    "drop_query_into_editor_hint": "pudottaaksesi sellaisen yllä olevaan editoriin.",
     "vocabularies_note": "Kukin peili säilyttää lähteensä sanaston: CELLAR-ontologian (cdm:) EU-oikeudelle, SKOSin EuroVocille ja Wikidatan omat ominaisuudet.",
-    "row": "rivi",
     "triple_store_inventory": "Kolmikkovaraston inventaario — jokainen nimetty graafi",
     "sanity_check_store_data": "Tarkistus: näyttää, mitä dataa varastossa on juuri nyt.",
     "eu_act_by_celex": "EU-säädös CELEX-numeron perusteella",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Mitä Wikidata kertoo Euroopan komissiosta",
     "wikidata_facts_hint": "Suoria väitteitä Wikidata-peilistä. Vaihda Q8880 mihin tahansa Wikidata-tunnisteeseen.",
     "first_look": "Ensisilmäys tietovarastoon",
-    "first_look_hint": "Kymmenen kolmikkoa suoraan graafista — nopein tarkistus, että kaikki toimii."
+    "first_look_hint": "Kymmenen kolmikkoa suoraan graafista — nopein tarkistus, että kaikki toimii.",
+    "method_details": "{post}, runko tyyppiä {type}: {body}. {get} palauttaa saman dokumentaation JSON-muodossa.",
+    "rows_in_ms": "ei rivejä ({ms} ms) | {count} rivi ({ms} ms) | {count} riviä ({ms} ms)",
+    "use_this_query_hint": "Napsauta {button}, niin kysely siirtyy yllä olevaan editoriin."
   },
   "story_editor_toolbar": {
     "blockquote": "Lainaus",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Yliviivaus",
     "table": "Taulukko",
     "underline_u": "Alleviivaus (⌘U)",
-    "widget_from_pocket": "Vimpain Pocketista"
+    "widget_from_pocket": "Vimpain Pocketista",
+    "enter_url": "Anna URL-osoite",
+    "bold": "Lihavointi",
+    "italic": "Kursivointi",
+    "underline": "Alleviivaus",
+    "bold_letter": "L",
+    "italic_letter": "K",
+    "underline_letter": "A",
+    "strikethrough_letter": "Y"
   },
   "studio_home": {
     "data_studio": "Datastudio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Lähteet",
     "this_project_has_no_queries_yet": "Tässä projektissa ei ole vielä kyselyitä.",
     "step_2_combine": "2 · Yhdistä",
-    "duckdb_sql_over": "— DuckDB SQL yli",
     "your_sources": "lähteesi",
-    "runs_in_your_browser": "(suoritetaan selaimessasi)",
     "combining": "Yhdistetään…",
     "run_combine": "Suorita ja yhdistä",
-    "rows": "riviä",
     "step_3_plot": "3 · Kaavio",
     "chart": "Kaavio",
     "nuts_column": "NUTS-sarake",
@@ -2402,7 +2679,13 @@
     "line": "Viiva",
     "correlation": "Korrelaatio",
     "stat": "Tunnusluku",
-    "map": "Kartta"
+    "map": "Kartta",
+    "untitled_plot": "Nimetön kaavio",
+    "edit_the_join_keys": "muokkaa liitosavaimia",
+    "pick_at_least_one_query": "Valitse vähintään yksi yhdistettävä kysely",
+    "plot_fallback_name": "kaavio",
+    "duckdb_sql_over_sources": "— DuckDB-SQL lähteistä {sources} (suoritetaan selaimessasi)",
+    "rows_count": "ei rivejä | 1 rivi | {count} riviä"
   },
   "studio_project": {
     "studio": "Datastudio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Kirjoita kyselysi — Ctrl/Cmd+Enter suorittaa",
     "running": "Suoritetaan…",
     "run_query": "Suorita kysely",
-    "rows": "riviä",
-    "cols": "saraketta",
     "query_ran_no_rows": "Kysely suoritettiin onnistuneesti — ei palautettuja rivejä.",
     "showing_first_100_of": "Näytetään ensimmäiset 100 /",
     "rows_2": "riviä.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Hyväksy",
     "proposal_reject": "Hylkää",
     "proposal_applying": "Otetaan käyttöön…",
-    "proposal_error": "Muutosta ei voitu tallentaa: {error}"
+    "proposal_error": "Muutosta ei voitu tallentaa: {error}",
+    "rows_count": "ei rivejä | 1 rivi | {count} riviä",
+    "columns_count": "ei sarakkeita | 1 sarake | {count} saraketta"
   },
   "studio_share_modal": {
     "share": "Jaa",
@@ -2477,7 +2760,21 @@
     "div_yld": "Osinkotuotto",
     "week_52_high": "52 vk ylin",
     "week_52_low": "52 vk alin",
-    "all": "Kaikki"
+    "all": "Kaikki",
+    "period_months": "{n} kk",
+    "period_years": "{n} v",
+    "could_not_load_price_data": "Kohteen {name} hintatietoja ei voitu ladata.",
+    "no_price_data_in_period": "Kohteelle {name} ei ole hintatietoja valitulla jaksolla.",
+    "open": "Avaus",
+    "open_short": "Av",
+    "high": "Ylin",
+    "high_short": "Yl",
+    "low": "Alin",
+    "low_short": "Al",
+    "close": "Päätös",
+    "close_short": "Pä",
+    "could_not_load_price_data_unnamed": "Tämän entiteetin hintatietoja ei voitu ladata.",
+    "no_price_data_in_period_unnamed": "Tälle entiteetille ei ole hintatietoja valitulla jaksolla."
   },
   "table_controls_overlay": {
     "add_row": "+ Rivi",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Lisää tunniste…",
     "remove_tag_aria": "Poista tunniste {tag}",
-    "tags": "Tunnisteet"
+    "tags": "Tunnisteet",
+    "max_tags_reached": "Enintään {count} tunniste. Poista se lisätäksesi toisen. | Enintään {count} tunniste. Poista se lisätäksesi toisen. | Enintään {count} tunnistetta. Poista yksi lisätäksesi toisen."
   },
   "theme": {
     "dark": "Tumma",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Ei omistettua koontinäyttöä vielä.",
     "deeper_insights": "Syvemmät oivallukset",
     "coming_soon": "tulossa pian",
-    "no_configuration_yet": "Tällä teemalla ei ole vielä määrityksiä."
+    "no_configuration_yet": "Tällä teemalla ei ole vielä määrityksiä.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Teema — Dargle",
+    "open_dashboard": "Avaa lähteen {source} koontinäyttö →"
   },
   "ticker_card": {
     "active": "Aktiivinen",
@@ -2521,13 +2822,10 @@
     "close_financials": "Sulje taloustiedot",
     "history": "Historia",
     "taking_longer_than_expected": "Kestää odotettua kauemmin…",
-    "data_as_of": "tiedot päivämäärältä",
     "link_copied": "Linkki kopioitu",
     "copy_link": "Kopioi linkki",
     "copied": "Kopioitu!",
     "copy_link_to_this_view": "Kopioi linkki tähän näkymään",
-    "could_not_load_data_for": "Tietoja ei voitu ladata kohteelle",
-    "this_entity": "tämä taho",
     "annual_data": "Vuositiedot",
     "metric": "Mittari",
     "averages": "Keskiarvot",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Keskim. FCF-tuotto",
     "avg_div_yield": "Keskim. osinkotuotto",
     "free_cashflow": "Vapaa kassavirta",
-    "net_margin": "Nettomarginaali"
+    "net_margin": "Nettomarginaali",
+    "years_short": "{n} v",
+    "entity_profile": "Entiteetin profiili",
+    "view_financial_overview": "Talouden yleiskatsaus",
+    "view_enterprise_valuation": "Yritysarvo",
+    "view_price_summary": "Hintayhteenveto",
+    "view_income_growth": "Tulos ja kasvu",
+    "view_cash_flow": "Kassavirta",
+    "view_balance_sheet": "Tase",
+    "view_fundamentals": "Perustunnusluvut",
+    "not_available": "Ei tietoa",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "tiedot vuodelta {year}",
+    "could_not_load_data_for_name": "Kohteen {name} tietoja ei voitu ladata.",
+    "could_not_load_data_for_this_entity": "Tämän entiteetin tietoja ei voitu ladata."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Hakukohteelle ei löytynyt tikkereitä &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Sopimuksista materialisoidut viranomais-yritys-kauppasuhteet",
     "trade_edges": "Kauppakaaret",
     "counts_derive_live": "Lukumäärät johdetaan reaaliaikaisesti sopimuskohtaisesta",
-    "chain_no_materialised_cache": "ketjusta. Ei materialisoitua välimuistia; luvut heijastavat aina graafin nykytilaa."
+    "chain_no_materialised_cache": "ketjusta. Ei materialisoitua välimuistia; luvut heijastavat aina graafin nykytilaa.",
+    "doc_title": "Kaupankäyntikaarten datan laatu — Dargle",
+    "trade_pairs": "Kauppaparit",
+    "total_eur_value": "Kokonaisarvo (EUR)",
+    "total_contracts": "Sopimuksia yhteensä",
+    "live_counts_note": "Määrät johdetaan suoraan sopimuskohtaisesta ketjusta {chain}. Ei materialisoitua välimuistia; luvut vastaavat aina nykyistä graafia."
   },
   "translations": {
     "label": "Käännökset",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Kolmikkovaraston tilastoja ei voitu ladata:",
     "this_environment_has_no_rdf_store": "Tässä ympäristössä ei ole RDF-varastoa kytkettynä — pakotteiden, ilmoitusten ja muiden vaiheen 2 RDF-graafien osalta olemassa vain siellä, missä",
     "is_set_on_the_gmr_api_deployment": "on asetettu fontem-api-käyttöönotossa. Tarkista live-luvut staging- tai prod-koontinäytöstä.",
-    "assertions_in_this_graph": "väitettä tässä graafissa."
+    "assertions_in_this_graph": "väitettä tässä graafissa.",
+    "doc_title": "Kolmikkovarasto — Dargle",
+    "subtitle": "RDF-inventaario Virtuoso-varastossa — kokonaismäärät, määrät nimetyittäin graafeittain sekä kunkin graafin luokka- ja predikaattirakenne. Haettu SPARQL-kyselyillä kohteesta {graphs}.",
+    "load_error": "Kolmikkovaraston tilastoja ei voitu ladata: {error}",
+    "no_rdf_store": "Tähän ympäristöön ei ole kytketty RDF-varastoa — pakotteet, ilmoitukset ja muut vaiheen 2 RDF-graafit ovat olemassa vain siellä, missä {setting} on asetettu fontem-api-käyttöönotossa. Katso ajantasaiset luvut stagingin tai tuotannon koontinäytöltä.",
+    "total_triples": "Kolmikoita yhteensä",
+    "named_graphs": "Nimetyt graafit",
+    "snapshot_taken": "Tilannekuva otettu",
+    "no_type_assertions": "Tässä graafissa ei ole {predicate}-väitteitä."
   },
   "user_profile": {
     "articles": "Artikkelit",
@@ -2700,7 +3027,22 @@
     "email_address": "sinä{'@'}esimerkki.com",
     "home_region_heading": "Mistä olet kotoisin",
     "home_region_hint": "Jätä tyhjäksi käyttääksesi tunnistettua sijaintiasi:",
-    "home_detected": "(tunnistettu sijaintisi perusteella)"
+    "home_detected": "(tunnistettu sijaintisi perusteella)",
+    "ent_request": "pyyntö",
+    "ent_data_project": "projekti",
+    "ent_other": "muu",
+    "activity_translated": "Käänsi kohteen {entity}",
+    "activity_post": "Lähetti pyynnön {entity}",
+    "activity_put": "Lähetti pyynnön {entity}",
+    "activity_patch": "Lähetti pyynnön {entity}",
+    "activity_delete": "Lähetti pyynnön {entity}",
+    "activity_query_added": "Lisäsi kyselyn {entity}",
+    "activity_query_updated": "Päivitti kyselyn {entity}",
+    "activity_query_deleted": "Poisti kyselyn {entity}",
+    "activity_plot_added": "Lisäsi kaavion {entity}",
+    "activity_plot_updated": "Päivitti kaavion {entity}",
+    "activity_plot_deleted": "Poisti kaavion {entity}",
+    "activity_other": "Muutti kohdetta {entity}"
   },
   "valuation": {
     "averages": "Keskiarvot"
@@ -2738,7 +3080,8 @@
     "col_decision": "Päätös",
     "corrected_placeholder": "Korjattu € arvo",
     "action_correct": "Korjaa",
-    "action_bogus": "Virheellinen"
+    "action_bogus": "Virheellinen",
+    "decided_counts": "({corrected} korjattu · {bogus} vahvistettu virheelliseksi)"
   },
   "verify_email": {
     "confirming_your_email": "Vahvistetaan sähköpostiosoitettasi…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Jatka Dargle",
     "the_link_may_have_expired": "Linkki on saattanut vanhentua tai se on jo käytetty. Kirjaudu sisään ja pyydä uusi vahvistussähköposti yläreunan palkista.",
     "go_to_dargle": "Siirry Dargle",
-    "couldnt_confirm_your_email": "Sähköpostiosoitettasi ei voitu vahvistaa"
+    "couldnt_confirm_your_email": "Sähköpostiosoitettasi ei voitu vahvistaa",
+    "link_missing_token": "Tästä linkistä puuttuu vahvistustunniste."
   },
   "wealth": {
     "load_error": "Varallisuuslukuja ei voitu ladata.",
@@ -3071,5 +3415,138 @@
     "submit": "Kysy",
     "sign_in_first": "Kirjaudu ensin",
     "visitor_notice": "Et ole kirjautunut sisään. Kysymyksesi pysyy yksityisenä tälle selaimelle ja Darglen ylläpitäjille, ja sinulla on muutama ilmainen kysymys. Kirjaudu sisään, niin voit kysyä rajatta ja säilyttää vastaukset tililläsi."
+  },
+  "source_health": {
+    "no_runs": "ei ajoja",
+    "just_now": "juuri nyt",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "käynnissä",
+    "run_failed": "epäonnistui",
+    "freshness_hint": "tuoreus: {age}",
+    "events_total": "ei tapahtumia yhteensä | {count} tapahtuma yhteensä | {count} tapahtumaa yhteensä",
+    "last_30_days_unit": "30 pv",
+    "deadlettered_events": "ei toimittamattomia tapahtumia | {count} toimittamaton tapahtuma | {count} toimittamatonta tapahtumaa"
+  },
+  "errors": {
+    "status": {
+      "400": "Pyyntöä ei hyväksytty.",
+      "401": "Kirjaudu sisään uudelleen.",
+      "403": "Sinulla ei ole oikeutta tehdä tätä.",
+      "404": "Ei löytynyt.",
+      "409": "Tämä on muuttunut sillä välin. Lataa sivu uudelleen ja yritä uudelleen.",
+      "413": "Tämä on liian suuri lähetettäväksi.",
+      "422": "Osa lähetetyistä tiedoista ei ole kelvollisia.",
+      "429": "Liian monta pyyntöä. Odota hetki ja yritä uudelleen.",
+      "server": "Jokin meni vikaan meidän päässämme. Yritä myöhemmin uudelleen.",
+      "other": "Pyyntö epäonnistui (virhe {status})."
+    },
+    "session_expired": "Istunto on vanhentunut. Kirjaudu sisään uudelleen.",
+    "upload_failed": "Lataus epäonnistui. Yritä uudelleen.",
+    "verify_link_invalid": "Vahvistuslinkki on virheellinen tai vanhentunut.",
+    "resend_failed": "Vahvistussähköpostia ei voitu lähettää uudelleen.",
+    "reset_link_invalid": "Palautuslinkki on virheellinen tai vanhentunut.",
+    "try_again": "Jokin meni vikaan. Yritä uudelleen.",
+    "code": {
+      "account_banned": "Tämä tili on suljettu.",
+      "account_locked": "Liian monta epäonnistunutta kirjautumisyritystä. Yritä uudelleen {minutes} minuutin kuluttua.",
+      "invalid_credentials": "Virheellinen sähköpostiosoite tai salasana.",
+      "email_registered": "Tällä sähköpostiosoitteella on jo tili.",
+      "password_too_short": "Salasanassa on oltava vähintään {min} merkkiä.",
+      "password_too_long": "Salasana on liian pitkä: enintään {max} tavua (vähemmän merkkejä, jos siinä on aksentteja tai emojeja).",
+      "google_sign_in_failed": "Kirjautuminen Googlella ei onnistunut. Yritä uudelleen.",
+      "google_email_unverified": "Google ei ole vahvistanut tätä sähköpostiosoitetta.",
+      "verify_link_invalid": "Tämä vahvistuslinkki on virheellinen, vanhentunut tai jo käytetty.",
+      "reset_link_invalid": "Tämä palautuslinkki on virheellinen, vanhentunut tai jo käytetty.",
+      "sign_in_required": "Kirjaudu sisään tehdäksesi tämän.",
+      "email_not_verified": "Vahvista ensin sähköpostiosoitteesi.",
+      "account_restricted": "Tilisi ei voi tehdä tätä tällä hetkellä.",
+      "trust_level_new_user": "Tilisi ei voi vielä tehdä tätä.",
+      "trust_level_commenter": "Tilisi ei voi vielä tehdä tätä. Se onnistuu, kun olet osallistunut hieman pidempään.",
+      "trust_level_contributor": "Tähän tarvitaan sisällöntuottajan tili.",
+      "trust_level_moderator": "Vain moderaattorit voivat tehdä tämän.",
+      "trust_level_admin": "Vain ylläpitäjät voivat tehdä tämän.",
+      "not_allowed": "Sinulla ei ole pääsyä tähän.",
+      "store_unavailable": "Datapalveluun ei saatu yhteyttä. Yritä hetken kuluttua uudelleen.",
+      "ask_rate_limited": "Liian monta kysymystä tästä osoitteesta. Yritä myöhemmin uudelleen.",
+      "answer_owner_only": "Vain kysymyksen esittäjä voi tehdä tämän.",
+      "answer_being_written": "Tätä vastausta kirjoitetaan vielä. Yritä uudelleen, kun se on valmis.",
+      "answer_no_text": "Tässä vastauksessa ei ole vielä tekstiä.",
+      "changed_since_opened": "Tämä on muuttunut sen jälkeen, kun avasit sen. Lataa uudelleen nähdäksesi uusimman version.",
+      "review_behind": "Julkaistu teksti on muuttunut sen jälkeen, kun tätä ehdotettiin.",
+      "review_no_draft": "Sinulla ei ole luonnosta ehdotettavaksi.",
+      "review_draft_unchanged": "Luonnoksesi on sama kuin julkaistu teksti.",
+      "review_nothing_yet": "Tässä artikkelissa ei ole vielä mitään tarkistettavaa.",
+      "review_nothing_to_publish": "Tässä tarkistuksessa ei ole mitään julkaistavaa.",
+      "review_closed": "Tämä tarkistus on jo suljettu.",
+      "comment_empty": "Kommentissa on oltava tekstiä.",
+      "name_required": "Anna sille nimi.",
+      "owner_change_other": "Et voi muuttaa toisen omistajan roolia. Omistaja voi muuttaa sen itse, tai ylläpitäjä voi muuttaa sen.",
+      "owner_grant_owner_only": "Vain omistaja voi tehdä jostakusta omistajan.",
+      "owner_last": "Omistajia on aina oltava vähintään yksi. Tee ensin toisesta jäsenestä omistaja.",
+      "owner_remove_other": "Et voi poistaa toista omistajaa. Omistaja voi poistua itse, tai ylläpitäjä voi poistaa hänet.",
+      "title_too_short": "Otsikko on liian lyhyt.",
+      "title_too_long": "Otsikko on yli {max} merkkiä pitkä.",
+      "text_too_short": "Teksti on liian lyhyt.",
+      "text_too_long": "Teksti on yli {max} merkkiä pitkä.",
+      "appeal_too_short": "Valitus on liian lyhyt.",
+      "appeal_too_long": "Valitus on yli {max} merkkiä pitkä.",
+      "post_cooldown": "Voit kirjoittaa uudelleen lyhyen tauon jälkeen.",
+      "posts_pending": "Odota, kunnes aiemmat viestisi on tarkistettu.",
+      "posts_hourly_limit": "Olet kirjoittanut paljon viestejä tämän tunnin aikana. Yritä myöhemmin uudelleen.",
+      "discussion_not_open": "Tämä keskustelu ei ole vielä avoinna kommenteille.",
+      "own_discussion_voice": "Et voi antaa ääntäsi omalle keskustelullesi.",
+      "author_or_moderator_only": "Vain kirjoittaja tai moderaattori voi tehdä tämän.",
+      "own_post_report": "Et voi ilmoittaa omasta viestistäsi.",
+      "already_appealed": "Tästä viestistä on jo valitettu.",
+      "appeal_not_blocked": "Vain estetystä viestistä voi valittaa.",
+      "already_flagged": "Olet jo ilmoittanut tästä.",
+      "photo_post_removed": "Kuvia voi lisätä vain viestiin, joka on yhä näkyvissä.",
+      "caption_too_long": "Kuvateksti on yli {max} merkkiä pitkä.",
+      "too_many_photos": "Viestissä voi olla enintään {max} kuvaa.",
+      "photos_daily_limit": "Olet lisännyt tänään paljon kuvia. Yritä huomenna uudelleen.",
+      "photo_type": "Kuvan on oltava JPEG-, PNG- tai WebP-kuva.",
+      "file_rejected": "Tiedostoa ei voitu käyttää. Lataa kohtuullisen kokoinen JPEG-, PNG-, WebP- tai SVG-kuva.",
+      "issue_closed": "Tämä ongelma on suljettu uusilta kommenteilta.",
+      "flower_cap": "Olet antanut tälle tarinalle kaikki {max} kukkaasi.",
+      "too_many_regions": "Voit seurata enintään {max} aluetta kerrallaan.",
+      "too_many_watches": "Sinulla voi olla enintään {max} seurantaa kerrallaan. Poista ensin yksi.",
+      "visitor_message_too_long": "Tässä viestissä on {length} merkkiä; ilman tiliä raja on {limit}. Kirjaudu sisään esittääksesi pidempiä kysymyksiä.",
+      "visitor_rate_limited": "Liian monta kysymystä avustajalle tästä osoitteesta. Kirjaudu sisään jatkaaksesi tai yritä myöhemmin uudelleen.",
+      "assistant_failed": "Avustaja kohtasi virheen. Yritä uudelleen.",
+      "assistant_unavailable": "Avustaja ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.",
+      "turn_too_long": "Avustaja käytti liikaa aikaa ja pysäytettiin. Kysy uudelleen, ehkä pienemmissä osissa.",
+      "turn_restarted": "Palvelimen uudelleenkäynnistys keskeytti avustajan. Kysy uudelleen.",
+      "turn_lost": "Avustaja lakkasi vastaamasta, luultavasti koska palvelin käynnistettiin uudelleen. Kysy uudelleen.",
+      "turn_failed": "Avustaja kohtasi sisäisen virheen, ja vastaus jäi kesken. Yritä uudelleen."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Vahvista sähköpostiosoitteesi, jotta voit julkaista, kommentoida ja seurata aiheita. Linkki on saapuneissa viesteissäsi.",
+    "sent_check_inbox": "Lähetetty — tarkista saapuneet viestisi.",
+    "sending": "Lähetetään…",
+    "resend_email": "Lähetä sähköposti uudelleen"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Tämä tallennettu kaavio käyttää vanhaa upotettua muotoa, eikä sitä voi enää näyttää. Lisää se uudelleen datan laadun koontinäytöltä."
+  },
+  "user_avatar": {
+    "signed_in": "Kirjautunut"
+  },
+  "maplibre": {
+    "zoom_in": "Lähennä",
+    "zoom_out": "Loitonna",
+    "reset_bearing": "Kierrä karttaa vetämällä, palauta pohjoinen napsauttamalla",
+    "toggle_attribution": "Näytä tai piilota lähdetiedot",
+    "map_feedback": "Palaute kartasta",
+    "map": "Kartta",
+    "map_marker": "Karttamerkki",
+    "close_popup": "Sulje ponnahdusikkuna",
+    "osm_attribution": "© {name} -tekijät"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Tuntematon kaavio"
+  },
+  "viz_embed": {
+    "unknown_type": "Tuntematon visualisointityyppi."
   }
 }

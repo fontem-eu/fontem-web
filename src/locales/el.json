@@ -5,7 +5,13 @@
     "last_7_days": "Τελευταίες 7 ημέρες",
     "last_hour": "Τελευταία ώρα",
     "input_tokens": "Διακριτικά εισόδου",
-    "output_tokens": "Διακριτικά εξόδου"
+    "output_tokens": "Διακριτικά εξόδου",
+    "tokens_unit": "διακριτικά",
+    "tokens_axis": "Διακριτικά",
+    "window_days": "{days} ημ.",
+    "total_in": "Είσοδος: {count}",
+    "total_out": "Έξοδος: {count}",
+    "load_failed": "Αποτυχία φόρτωσης δεδομένων χρήσης"
   },
   "about": {
     "chip_company": "Ψάξε μια εταιρεία: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Πολιτική απορρήτου & δεδομένων",
     "theme": "Θέμα",
     "title": "Λογαριασμός & ρυθμίσεις",
-    "your_activity": "Η δραστηριότητά σας"
+    "your_activity": "Η δραστηριότητά σας",
+    "palette_auto": "αυτόματη",
+    "confirm_delete_account": "Οριστική διαγραφή του λογαριασμού σας και ΟΛΩΝ των σχετικών δεδομένων (ιστορίες, σχόλια, συνομιλίες με AI, προφίλ); Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
   },
   "achievements": {
     "badges": "Διακριτικά",
@@ -294,7 +302,9 @@
     "working": "Δουλεύει…",
     "xbrl_field_coverage": "Κάλυψη πεδίων XBRL (%)",
     "show_more": "Εμφάνιση περισσότερων",
-    "loading_more": "Φόρτωση περισσότερων…"
+    "loading_more": "Φόρτωση περισσότερων…",
+    "public_open": "δημόσιο",
+    "public_auth": "συνδεδεμένοι χρήστες"
   },
   "app_footer": {
     "about": "Σχετικά",
@@ -304,10 +314,11 @@
     "footer": "Υποσέλιδο",
     "help": "Βοήθεια",
     "independent": "Ανεξάρτητη πρωτοβουλία πολιτών. Δεν συνδέεται με την Ευρωπαϊκή Ένωση.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Γεωεντοπισμός IP από {name}"
   },
   "article": {
-    "by": "από"
+    "by_author": "από {author}"
   },
   "article_quality": {
     "button": "Αξιολόγηση ποιότητας",
@@ -349,7 +360,21 @@
     "etl_runs": "Πρόσφατες εκτελέσεις ETL",
     "etl_runs_sub": "Οι τελευταίες τέσσερις εκτελέσεις κάθε προγραμματισμένης εργασίας",
     "no_consumers": "Δεν έχουν καταχωριστεί ακόμη καταναλωτές.",
-    "no_etl_runs": "Δεν έχουν καταγραφεί ακόμη εκτελέσεις ETL."
+    "no_etl_runs": "Δεν έχουν καταγραφεί ακόμη εκτελέσεις ETL.",
+    "doc_title": "Παρακολούθηση ισχυρισμών — Dargle",
+    "passing": "Επιτυχείς",
+    "warnings": "Προειδοποιήσεις",
+    "failing": "Σε αποτυχία",
+    "refreshed_at": "Τελευταία ανανέωση: {when}",
+    "severity_block": "αποκλεισμός",
+    "severity_warn": "προειδοποίηση",
+    "failing_since": "σε αποτυχία από {when}",
+    "failing_for_days": "σε αποτυχία εδώ και {count} ημέρα | σε αποτυχία εδώ και {count} ημέρες",
+    "lag_behind": "{count} πίσω",
+    "run_success": "Επιτυχία",
+    "run_failed": "Αποτυχία",
+    "run_running": "Σε εξέλιξη",
+    "run_stuck": "Κολλημένη"
   },
   "assist": {
     "untitled_chat": "Νέα συνομιλία",
@@ -408,7 +433,41 @@
     "still_working": "Επεξεργάζεται ακόμη το τελευταίο σας μήνυμα…",
     "reconnecting": "Επανασύνδεση…",
     "connection_lost": "Η σύνδεση χάθηκε. Ο βοηθός μπορεί να εξακολουθεί να εργάζεται: ανοίξτε ξανά αυτή τη συνομιλία αργότερα για να δείτε την απάντησή του.",
-    "turn_running": "Ο βοηθός απαντά ακόμη σε προηγούμενο μήνυμα αυτής της συνομιλίας. Περιμένετε να ολοκληρώσει ή διακόψτε τον."
+    "turn_running": "Ο βοηθός απαντά ακόμη σε προηγούμενο μήνυμα αυτής της συνομιλίας. Περιμένετε να ολοκληρώσει ή διακόψτε τον.",
+    "phase": {
+      "connecting": "Εκκίνηση του βοηθού…",
+      "streaming": "Σύνταξη της απάντησης…",
+      "truncated": "Ο βοηθός δεν παρήγαγε καμία έξοδο σε αυτόν τον γύρο.",
+      "spent": "Ο βοηθός δεν μπόρεσε να ολοκληρώσει αυτή την απάντηση μέσα στα βήματα που επιτρέπει ένας γύρος. Ρωτήστε ξανά πιο στοχευμένα ή χωρίστε την ερώτηση."
+    },
+    "tool_label": {
+      "search_entities": "Αναζήτηση οντοτήτων",
+      "investigate_entity": "Διερεύνηση",
+      "find_paths": "Εύρεση συνδέσεων",
+      "propose_edit": "Πρόταση αλλαγής",
+      "read_document": "Ανάγνωση της ιστορίας",
+      "list_stories": "Καταγραφή ιστοριών",
+      "create_story": "Δημιουργία ιστορίας",
+      "set_title": "Ορισμός τίτλου",
+      "set_abstract": "Ορισμός περίληψης",
+      "replace_body": "Σύνταξη της ιστορίας",
+      "replace_part": "Επεξεργασία αποσπάσματος",
+      "insert_widget": "Προσθήκη widget",
+      "insert_studio_plot": "Προσθήκη γραφήματος",
+      "studio_propose_query": "Πρόταση ερωτήματος",
+      "query_graph": "Διερεύνηση της αποθήκης δεδομένων",
+      "calculate": "Υπολογισμός",
+      "ask_record_claims": "Καταγραφή του τι δείχνουν τα δεδομένα για κάθε ισχυρισμό",
+      "ask_log_gap": "Καταγραφή δεδομένων που λείπουν",
+      "ask_add_chart": "Σχεδίαση του γραφήματος",
+      "get_company": "Αναζήτηση εταιρείας",
+      "get_authority": "Αναζήτηση αρχής",
+      "get_contracts": "Ανάκτηση συμβάσεων",
+      "explore_graph": "Εξερεύνηση του γράφου",
+      "other": "Επεξεργασία"
+    },
+    "tool_step": "{label}: «{subject}»",
+    "edit_failed": "Η επεξεργασία απέτυχε: {error}"
   },
   "assist_panel": {
     "no_response": "Δεν ελήφθη απάντηση από τον βοηθό."
@@ -435,8 +494,6 @@
     "updated": "Ενημερώθηκε",
     "value_scale": "Κλίμακα αξίας",
     "map_view_of_the_curated_eurostat_datasets": "Προβολή χάρτη των επιμελημένων συνόλων δεδομένων Eurostat. Επιλέξτε μια μετρική, ένα επίπεδο NUTS και ένα έτος.",
-    "no_datasets_registered_yet": "Δεν έχουν καταχωριστεί ακόμη σύνολα δεδομένων — ο χώρος αποθήκευσης στατιστικών είναι σε λειτουργία, αλλά τα αρχικά δεδομένα δεν έχουν φορτωθεί. Εκτελέστε",
-    "to_populate_the_catalog": "για να συμπληρώσετε τον κατάλογο.",
     "pick_a_dataset": "— επιλέξτε ένα σύνολο δεδομένων —",
     "backend_hasnt_computed_slice_stats": "Το backend δεν έχει υπολογίσει ακόμη στατιστικά φέτας για αυτό το σύνολο δεδομένων — γίνεται επιστροφή σε αυτόματη κλιμάκωση ανά έτος.",
     "unavailable": "(μη διαθέσιμο)",
@@ -475,7 +532,12 @@
     "theme_tax": "Φόροι",
     "theme_tourism": "Τουρισμός",
     "theme_transport": "Μεταφορές",
-    "theme_wealth": "Πλούτος"
+    "theme_wealth": "Πλούτος",
+    "no_datasets_run_command": "Δεν έχουν καταχωριστεί ακόμη σύνολα δεδομένων — η αποθήκη στατιστικών λειτουργεί, αλλά τα αρχικά δεδομένα δεν έχουν φορτωθεί. Εκτελέστε {command} για να συμπληρωθεί ο κατάλογος.",
+    "pocket_name_default": "Χάρτης Atlas",
+    "pocket_name": "Άτλας — {dataset}",
+    "pocket_name_year": "Άτλας — {dataset} ({year})",
+    "document_title": "Άτλας — Ευρωπαϊκές στατιστικές στον χάρτη στο Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Υπόμνημα Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Άνοιγμα στον Άτλαντα →",
     "atlas_map": "Χάρτης Atlas",
     "loading_map_data": "Φόρτωση δεδομένων χάρτη…",
-    "no_data": "δεν υπάρχουν δεδομένα"
+    "no_data": "δεν υπάρχουν δεδομένα",
+    "dataset_required": "Widget Atlas: απαιτείται σύνολο δεδομένων"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Αναθέτουσα αρχή",
+    "authority_not_found": "Η αρχή δεν βρέθηκε",
+    "loading_authority_profile": "Φόρτωση αρχής…",
+    "no_contracts": "Δεν έχουν καταγραφεί ακόμη συμβάσεις για αυτή την αρχή."
   },
   "balance": {
     "capital_structure": "Κεφαλαιακή διάρθρωση"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Ανά έτος αναφοράς",
     "cdp_climate_disclosure": "Κλιματική κοινοποίηση CDP",
     "cdp_scores_and_climate_reporting_score_d": "Βαθμολογίες CDP και κλιματική αναφορά — κατανομή βαθμολογίας και έτη αναφοράς",
-    "score_distribution": "Κατανομή βαθμολογίας"
+    "score_distribution": "Κατανομή βαθμολογίας",
+    "doc_title": "Ποιότητα δεδομένων CDP — Dargle",
+    "companies_with_score": "Εταιρείες με βαθμολογία CDP"
   },
   "chapter_rail": {
     "chapters": "Κεφάλαια",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Επιχορηγήσεις Συνοχής ΕΕ",
-    "grant": "επιχορήγηση",
-    "attained": "επιτεύχθηκε",
-    "eu_contribution": "Συνεισφορά ΕΕ",
     "project": "Έργο",
     "fund": "Ταμείο",
     "programme": "Πρόγραμμα",
     "eu_euro": "ΕΕ €",
-    "period": "Περίοδος"
+    "period": "Περίοδος",
+    "grants_attained": "δεν ελήφθη καμία επιχορήγηση | ελήφθη {count} επιχορήγηση | ελήφθησαν {count} επιχορηγήσεις",
+    "eu_contribution_amount": "Συνεισφορά ΕΕ: {amount}"
   },
   "company_profile": {
     "company_not_found": "Η εταιρεία δεν βρέθηκε.",
@@ -595,7 +659,15 @@
     "mean": "Μ.Ο.",
     "median": "Διάμεσος",
     "min": "Ελάχ.",
-    "per_type_summary": "Σύνοψη ανά τύπο"
+    "per_type_summary": "Σύνοψη ανά τύπο",
+    "doc_title": "Συνδεσιμότητα γράφου — Dargle",
+    "subtitle": "Πόσο καλά συνδέεται κάθε τύπος οντότητας με τον υπόλοιπο γράφο. Απομονωμένοι = κόμβοι χωρίς καμία σχέση. Υψηλή απομόνωση σε έναν τύπο σημαίνει συνήθως ότι η πηγή δεδομένων φορτώθηκε, αλλά η επίλυση οντοτήτων δεν έχει ακόμη προλάβει.",
+    "load_failed": "Αποτυχία φόρτωσης συνδεσιμότητας",
+    "load_error": "Δεν ήταν δυνατή η φόρτωση της συνδεσιμότητας: {error}",
+    "total_nodes": "Σύνολο κόμβων",
+    "snapshot_note": "Στιγμιότυπο από {when} · ανανεώνεται κάθε ώρα",
+    "p95": "p95",
+    "histogram_help": "Πόσοι κόμβοι εμπίπτουν σε κάθε κλάση πλήθους συνδέσεων. Ένας σωρός στο «0» σημαίνει πολλούς ορφανούς κόμβους για αυτόν τον τύπο· μια μακριά ουρά προς τα δεξιά σημαίνει ότι κυριαρχούν λίγοι κομβικοί κόμβοι."
   },
   "contract": {
     "supplier_not_disclosed": "Ο προμηθευτής δεν αναφέρεται στην προκήρυξη",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Δεν βρέθηκαν δεδομένα δημόσιων συμβάσεων ΕΕ για αυτή την εταιρεία.",
     "top_authority": "Κύρια αναθέτουσα αρχή",
     "top_sector_cpv": "Κύριος τομέας (CPV)",
-    "type": "Τύπος"
+    "type": "Τύπος",
+    "pocket_name": "{name} — Συμβάσεις",
+    "contractor": "Ανάδοχος",
+    "authority": "Αρχή",
+    "ted_thresholds_note": "Το TED καλύπτει συμβάσεις άνω των {services} (υπηρεσίες) / {works} (έργα) σε {count} κράτη μέλη της ΕΕ.",
+    "date": "Ημερομηνία",
+    "title": "Τίτλος",
+    "value": "Αξία",
+    "open_contract_details": "Άνοιγμα λεπτομερειών της σύμβασης {id}",
+    "details_link": "Λεπτομέρειες →",
+    "view_details_link": "Προβολή λεπτομερειών →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Αξία σύμβασης στο χρόνο (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Ποσοστό μοναδικού προσφέροντος και δείκτες κινδύνου σύμφωνα με τη μεθοδολογία EC Single Market Scoreboard / ECA CRI — ένας δείκτης είναι μια προτροπή για διερεύνηση, όχι απόδειξη παρανομίας.",
     "ted_contracts": "Συμβάσεις TED",
     "tender_integrity": "Ακεραιότητα Διαγωνισμών",
-    "total_eur_by_country_top_15": "Σύνολο EUR ανά χώρα (Top 15)"
+    "total_eur_by_country_top_15": "Σύνολο EUR ανά χώρα (Top 15)",
+    "doc_title": "Ποιότητα δεδομένων συμβάσεων TED — Dargle",
+    "field_value_eur": "Αξία (EUR)",
+    "field_cpv": "Κωδικός CPV",
+    "field_publication_date": "Ημερομηνία δημοσίευσης",
+    "field_title": "Τίτλος",
+    "field_country": "Χώρα",
+    "flag_single_bidder": "Ένας προσφέρων",
+    "flag_non_open": "Μη ανοικτή διαδικασία",
+    "flag_no_call": "Χωρίς προκήρυξη διαγωνισμού",
+    "flag_price_only": "Μόνο χαμηλότερη τιμή",
+    "flag_count": "{count} επισήμανση | {count} επισημάνσεις",
+    "total_contracts": "Σύνολο συμβάσεων",
+    "total_eur_value": "Συνολική αξία σε EUR",
+    "countries": "Χώρες",
+    "undisclosed_value": "Μη γνωστοποιημένη αξία",
+    "single_bidder_rate": "Ποσοστό ενός προσφέροντος",
+    "single_bidder_contracts": "Συμβάσεις με έναν προσφέροντα",
+    "bidder_count_coverage": "Κάλυψη αριθμού προσφερόντων",
+    "procedure_type_coverage": "Κάλυψη τύπου διαδικασίας",
+    "eur_conversion_success": "Επιτυχής μετατροπή σε EUR",
+    "value_disclosed": "Γνωστοποιημένη αξία",
+    "contracts": "Συμβάσεις"
   },
   "cookie_consent_banner": {
     "accept": "Αποδοχή",
@@ -701,11 +805,11 @@
     "mild": "ασθενής",
     "moderate": "μέτρια",
     "strong": "ισχυρή",
-    "inverse": "αντίστροφη",
     "self": "ίδια μεταβλητή",
     "hint": "Περάστε τον δείκτη ή αγγίξτε ένα κελί για την ακριβή τιμή.",
     "pick_at_least_two_numeric_columns": "Επιλέξτε τουλάχιστον δύο αριθμητικές στήλες για συσχέτιση.",
-    "pearson_r": "Pearson r"
+    "pearson_r": "Pearson r",
+    "inverse_strength": "{strength} (αντίστροφη)"
   },
   "countries": {
     "title": "Χώρες",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", η επίσημη βάση δεδομένων δημόσιων συμβάσεων της ΕΕ. Τα χρηματοοικονομικά δεδομένα προέρχονται από",
     "company_identifiers_and": "(αναγνωριστικά εταιρειών) και",
     "financial_statements": "(χρηματοοικονομικές καταστάσεις).",
-    "this_dashboard_shows_the_current_state": "Αυτός ο πίνακας ελέγχου εμφανίζει την τρέχουσα κατάσταση του γράφου γνώσης. Τα δεδομένα φορτώνονται καθημερινά από το TED και ανανεώνονται περιοδικά από το GLEIF. Όλες οι εγγραφές είναι ιχνηλάσιμες στην πηγή τους μέσω των αναγνωριστικών προκηρύξεων TED και των αριθμών LEI."
+    "this_dashboard_shows_the_current_state": "Αυτός ο πίνακας ελέγχου εμφανίζει την τρέχουσα κατάσταση του γράφου γνώσης. Τα δεδομένα φορτώνονται καθημερινά από το TED και ανανεώνονται περιοδικά από το GLEIF. Όλες οι εγγραφές είναι ιχνηλάσιμες στην πηγή τους μέσω των αναγνωριστικών προκηρύξεων TED και των αριθμών LEI.",
+    "filing_field_revenue": "Έσοδα",
+    "filing_field_net_income": "Καθαρά κέρδη",
+    "filing_field_total_assets": "Σύνολο ενεργητικού",
+    "filing_field_equity": "Ίδια κεφάλαια",
+    "filing_field_operating_cashflow": "Λειτουργικές ταμειακές ροές",
+    "financial_years": "Οικονομικά έτη",
+    "filings": "Καταθέσεις",
+    "doc_title": "Ποιότητα δεδομένων — Dargle",
+    "date_range": "{from} έως {to}",
+    "source_financials": "Οικονομικά στοιχεία {source}",
+    "years_count": "{count} έτος | {count} έτη",
+    "sources_note": "Όλα τα δεδομένα δημόσιων συμβάσεων προέρχονται από το {ted}, την επίσημη βάση δεδομένων δημόσιων συμβάσεων της ΕΕ. Τα οικονομικά δεδομένα προέρχονται από το {gleif} (αναγνωριστικά εταιρειών) και το {edgar} / {esef} (οικονομικές καταστάσεις).",
+    "pending_review_same_as": "Εκκρεμεί έλεγχος (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Φρεσκάδα δεδομένων",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Ζωντανή κατάσταση κάθε ισχυρισμού ποιότητας δεδομένων — εμφανίζονται μόνο οι αποτυχίες, με περιγραφή και χρόνο έναρξης. Ανανεώνεται κάθε 4 ώρες.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Επιλέξτε ένα dashboard — ένα ανά ροή δεδομένων, συν μια συνολική επισκόπηση όλων των πηγών.",
-    "overview": "Επισκόπηση"
+    "overview": "Επισκόπηση",
+    "doc_title": "Πίνακες ελέγχου — Dargle"
   },
   "data_view_selector": {
     "data_view": "Προβολή δεδομένων",
@@ -939,7 +1057,13 @@
     "use_the": "Χρησιμοποιήστε το",
     "reviewed": "Αξιολογήθηκε",
     "pending": "Σε εκκρεμότητα",
-    "tool_to_review_pending_duplicates": "εργαλείο για την αξιολόγηση εκκρεμών διπλότυπων."
+    "tool_to_review_pending_duplicates": "εργαλείο για την αξιολόγηση εκκρεμών διπλότυπων.",
+    "doc_title": "Ποιότητα δεδομένων απαλοιφής διπλοτύπων — Dargle",
+    "pending_review": "Εκκρεμεί έλεγχος",
+    "total_same_as": "Σύνολο SAME_AS",
+    "reviewed_share": "Ελέγχθηκαν ({pct})",
+    "pending_share": "Εκκρεμούν ({pct})",
+    "review_tool_note": "Χρησιμοποιήστε το εργαλείο {tool} για να ελέγξετε τα εκκρεμή διπλότυπα."
   },
   "communications": {
     "copy_link": "Αντιγραφή συνδέσμου",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Οικονομικές καταστάσεις SEC — κάλυψη πεδίων XBRL και τάσεις υποβολών",
-    "us_edgar_financials": "Οικονομικά US EDGAR"
+    "us_edgar_financials": "Οικονομικά US EDGAR",
+    "doc_title": "Ποιότητα δεδομένων EDGAR — Dargle",
+    "us_companies": "Εταιρείες ΗΠΑ"
   },
   "entity_mention": {
     "remove_mention": "Αφαίρεση αναφοράς"
@@ -1173,7 +1299,8 @@
     "your_name": "το όνομά σας"
   },
   "entity_side": {
-    "entity_details": "Λεπτομέρειες οντότητας"
+    "entity_details": "Λεπτομέρειες οντότητας",
+    "open_full_profile": "Άνοιγμα πλήρους προφίλ →"
   },
   "errata": {
     "icon_title": "Αυτή η σύμβαση τροποποιήθηκε — κάντε κλικ για να δείτε τι άλλαξε",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Οικονομικά EU ESEF",
     "european_financial_statements_xbrl_cover": "Ευρωπαϊκές οικονομικές καταστάσεις — κάλυψη XBRL και κατανομή ανά χώρα",
-    "filings_by_country": "Υποβολές ανά χώρα"
+    "filings_by_country": "Υποβολές ανά χώρα",
+    "doc_title": "Ποιότητα δεδομένων ESEF — Dargle",
+    "eu_companies": "Εταιρείες ΕΕ"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Κατάσταση:",
     "status_2": "Κατάσταση",
     "success": "Επιτυχία",
-    "summary": "Σύνοψη"
+    "summary": "Σύνοψη",
+    "doc_title": "Εκτελέσεις ETL — Ποιότητα δεδομένων Dargle",
+    "subtitle": "Πρόσφατες κλήσεις CronJob από {table}. Αντικαθιστά τα παλιά pings του Uptime-Kuma· μία γραμμή ανά εκτέλεση φορτωτή.",
+    "load_error": "Αποτυχία φόρτωσης: {error}",
+    "runs_last_n": "Εκτελέσεις (τελευταίες {count})",
+    "successful": "Επιτυχείς",
+    "in_progress": "Σε εξέλιξη",
+    "crashed_running_6h": "Κατέρρευσαν (σε εκτέλεση >6 ώ)",
+    "status_crashed": "Κατέρρευσε",
+    "no_runs": "Δεν έχουν καταγραφεί ακόμη εκτελέσεις. Τα ETL CronJobs είναι ακόμη σε αναστολή ή ο πίνακας {table} δεν έχει αρχικοποιηθεί — ελέγξτε την εργασία bootstrap της υποδομής gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Έργα πολιτικής συνοχής ΕΕ — χρηματοδότηση, δικαιούχοι και γεωγραφική κατανομή",
     "eu_knowledge_graph": "Γράφος γνώσης ΕΕ",
     "projects_by_country_top_15": "Έργα ανά χώρα (Top 15)",
-    "projects_by_fund_top_10": "Έργα ανά ταμείο (Top 10)"
+    "projects_by_fund_top_10": "Έργα ανά ταμείο (Top 10)",
+    "doc_title": "Ποιότητα δεδομένων γράφου γνώσης ΕΕ — Dargle",
+    "total_projects": "Σύνολο έργων",
+    "beneficiary_links": "Συνδέσεις δικαιούχων",
+    "eu_contribution": "Συνεισφορά ΕΕ"
   },
   "feed": {
     "all_briefings": "Όλες οι ενημερώσεις",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Η σειρά ισχύει μόνο για αυτή την ομάδα· το ίδιο ερώτημα μπορεί να βρίσκεται αλλού σε άλλη θέση.",
     "move_down": "Μετακίνηση κάτω",
     "move_up": "Μετακίνηση πάνω",
-    "n_queries": "{n} ερωτήματα",
     "name": "Όνομα",
     "named_queries": "Επώνυμα ερωτήματα",
     "named_queries_intro": "Επιμελημένα ερωτήματα στα οποία εγγράφονται οι ροές. Κάντε προεπισκόπηση, επικυρώστε ως προς το συμβόλαιο ροής και δημοσιεύστε.",
@@ -1284,13 +1425,24 @@
     "visibility": "Ορατότητα",
     "waiver_placeholder": "Γιατί αυτό το ερώτημα δεν τη χρειάζεται",
     "waivers": "Εξαιρέσεις",
-    "waivers_hint": "Μια παράμετρος που λείπει μπορεί να εξαιρεθεί, αλλά μόνο με γραπτή αιτιολόγηση, η οποία αποθηκεύεται μαζί με την ετυμηγορία."
+    "waivers_hint": "Μια παράμετρος που λείπει μπορεί να εξαιρεθεί, αλλά μόνο με γραπτή αιτιολόγηση, η οποία αποθηκεύεται μαζί με την ετυμηγορία.",
+    "queries_count": "κανένα ερώτημα | 1 ερώτημα | {count} ερωτήματα",
+    "visibility_public": "δημόσιο",
+    "visibility_admin": "διαχειριστές",
+    "status_draft": "πρόχειρο",
+    "status_published": "δημοσιευμένο",
+    "status_retired": "αποσυρμένο"
   },
   "firds_d_q": {
     "by_instrument_type": "Ανά τύπο μέσου",
     "esma_financial_instruments_reference_dat": "Δεδομένα αναφοράς χρηματοπιστωτικών μέσων ESMA — κάλυψη ISIN, τύποι μέσων, τόποι διαπραγμάτευσης",
     "firds_instruments": "Μέσα FIRDS",
-    "top_trading_venues_mic": "Κορυφαίοι τόποι διαπραγμάτευσης (MIC)"
+    "top_trading_venues_mic": "Κορυφαίοι τόποι διαπραγμάτευσης (MIC)",
+    "doc_title": "Ποιότητα δεδομένων FIRDS — Dargle",
+    "total_instruments_with_isin": "Σύνολο μέσων (με ISIN)",
+    "with_ticker": "Με σύμβολο",
+    "without_ticker": "Χωρίς σύμβολο",
+    "ticker_coverage": "Κάλυψη συμβόλων"
   },
   "flower_button": {
     "cap_tooltip": "Έχεις δώσει το μέγιστο όριο των {max} λουλουδιών σε αυτή την ιστορία",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Εταιρείες ανά χώρα (Top 30)",
     "gleif_companies": "Εταιρείες GLEIF",
-    "global_lei_directory_entity_identificati": "Παγκόσμιος κατάλογος LEI — αναγνώριση οντοτήτων και εταιρική δομή"
+    "global_lei_directory_entity_identificati": "Παγκόσμιος κατάλογος LEI — αναγνώριση οντοτήτων και εταιρική δομή",
+    "doc_title": "Ποιότητα δεδομένων GLEIF — Dargle",
+    "total_companies": "Σύνολο εταιρειών",
+    "with_lei": "Με LEI",
+    "subsidiary_links": "Συνδέσεις θυγατρικών",
+    "orphan_subsidiaries": "Ορφανές θυγατρικές",
+    "lei_coverage": "Κάλυψη LEI",
+    "active_companies": "Ενεργές εταιρείες"
   },
   "grant": {
     "beneficiaries": "Δικαιούχοι",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "βοηθός",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "στο «{title}» ({state})",
     "loading": "Φόρτωση ιστορικού…",
     "n_added": "{n} προστέθηκαν",
     "n_changed": "{n} άλλαξαν",
     "n_removed": "{n} αφαιρέθηκαν",
     "no_change": "Καμία ορατή αλλαγή",
     "no_revisions": "Δεν υπάρχουν αποθηκευμένες εκδόσεις.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Άνοιγμα ελέγχου",
+    "published_via": "δημοσιεύτηκε μέσω «{title}»",
     "restore": "Επαναφορά",
     "restored": "Επαναφέρθηκε",
     "show_history": "Ιστορικό",
     "title": "Ιστορικό",
-    "unreviewed": "no second reader"
+    "unreviewed": "χωρίς δεύτερο αναγνώστη"
   },
   "home": {
     "overview": "Επισκόπηση",
@@ -1456,7 +1615,8 @@
     "procurement": "Δημόσιες συμβάσεις",
     "contracts": "Συμβάσεις",
     "business_map": "Επιχειρηματικός χάρτης",
-    "discussions": "Συζητήσεις"
+    "discussions": "Συζητήσεις",
+    "no_financial_data": "Δεν υπάρχουν διαθέσιμα οικονομικά δεδομένα για αυτή την οντότητα."
   },
   "income": {
     "revenue_amp_net_income": "Έσοδα &amp; καθαρό εισόδημα"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Περιγράψτε το πρόβλημα αναλυτικά (Markdown υποστηρίζεται)",
     "entity_id": "ID οντότητας",
     "issue_type": "Τύπος προβλήματος",
-    "title": "Τίτλος"
+    "title": "Τίτλος",
+    "type_incorrect_data": "Λανθασμένα δεδομένα",
+    "type_duplicate_entity": "Διπλή οντότητα",
+    "type_missing_connection": "Σύνδεση που λείπει",
+    "type_missing_entity": "Οντότητα που λείπει",
+    "type_other": "Άλλο"
   },
   "issue_create_modal": {
     "eg_company": "π.χ. εταιρεία",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Δεν υπάρχουν σχόλια ακόμα.",
     "post_comment": "Δημοσίευση σχολίου",
     "reject": "Απόρριψη",
-    "resolve": "Επίλυση"
+    "resolve": "Επίλυση",
+    "by_author": "από {author}",
+    "comments_heading": "Σχόλια ({count})"
   },
   "issues": {
     "loading_issues": "Φόρτωση προβλημάτων...",
     "no_issues_found": "Δεν βρέθηκαν προβλήματα.",
     "all": "Όλα",
     "open": "Ανοιχτά",
-    "resolved": "Επιλυμένα"
+    "resolved": "Επιλυμένα",
+    "comments_count": "κανένα σχόλιο | 1 σχόλιο | {count} σχόλια",
+    "status_open": "ανοιχτό",
+    "status_resolved": "επιλυμένο",
+    "status_rejected": "απορρίφθηκε",
+    "status_closed": "κλειστό",
+    "vote_score": "{count} ψήφοι | {count} ψήφος | {count} ψήφοι"
   },
   "legislative_d_q": {
     "title": "Νομοθεσία της ΕΕ",
@@ -1568,7 +1741,20 @@
     "by_year": "Πράξεις ανά έτος (από το 2011)",
     "pipeline_ok": "Ο ημερήσιος συγχρονισμός του κατόπτρου είναι υγιής — τελευταία εκτέλεση",
     "pipeline_never": "Ο ημερήσιος συγχρονισμός του κατόπτρου δεν έχει εκτελεστεί ποτέ σε αυτό το περιβάλλον.",
-    "pipeline_bad": "Πρόβλημα στον ημερήσιο συγχρονισμό του κατόπτρου"
+    "pipeline_bad": "Πρόβλημα στον ημερήσιο συγχρονισμό του κατόπτρου",
+    "doc_title": "Ποιότητα δεδομένων νομοθεσίας ΕΕ — Dargle",
+    "latest_act": "Πιο πρόσφατη πράξη στο κάτοπτρο",
+    "legal_acts_works": "Νομικές πράξεις (έργα)",
+    "language_versions": "Γλωσσικές εκδόσεις",
+    "published_formats": "Δημοσιευμένες μορφές",
+    "mirror_triples": "Τριάδες κατόπτρου",
+    "acts_with_eli": "Πράξεις με αναγνωριστικό ELI",
+    "run_failed": "απέτυχε",
+    "run_running": "σε εξέλιξη",
+    "pipeline_ok_at": "Ο ημερήσιος συγχρονισμός του κατόπτρου λειτουργεί κανονικά — τελευταία εκτέλεση {when}",
+    "pipeline_bad_status": "Πρόβλημα στον ημερήσιο συγχρονισμό του κατόπτρου: {status} ({when})",
+    "span_range": "Χρονική κάλυψη: {from} → {to}",
+    "named_graph": "Επώνυμος γράφος: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Αλλάχτηκε από τον βοηθό από την τελευταία σας επίσκεψη",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Εγγεγραμμένοι που αντιστοιχίστηκαν σε γνωστή εταιρεία μέσω του consolidator (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Σύνθεση κατηγοριών εγγεγραμμένων",
     "top_declared_spenders": "Κορυφαίοι δηλωμένοι δαπανητές",
-    "by_declared_annual_lobbying_cost_ceiling": "Βάσει του δηλωμένου ετήσιου ανώτατου ορίου κόστους άσκησης πίεσης."
+    "by_declared_annual_lobbying_cost_ceiling": "Βάσει του δηλωμένου ετήσιου ανώτατου ορίου κόστους άσκησης πίεσης.",
+    "doc_title": "Ποιότητα δεδομένων λόμπι — Dargle",
+    "lobbyists": "Λομπίστες",
+    "ep_pass_holders": "Κάτοχοι κάρτας πρόσβασης ΕΚ",
+    "matched_to_company": "Αντιστοιχισμένοι σε εταιρεία",
+    "company_match_rate": "Ποσοστό αντιστοίχισης σε εταιρείες",
+    "registrations": "Εγγραφές"
   },
   "lobbyist": {
     "lobbyist": "Εκπρόσωπος συμφερόντων",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "ή συνεχίστε με",
     "sign_in_with_token": "Σύνδεση με token",
     "paste_a_jwt_token": "Επικολλήστε ένα JWT token",
-    "go": "Μετάβαση"
+    "go": "Μετάβαση",
+    "manual_token_unsupported": "Η σύνδεση με χειροκίνητο διακριτικό δεν υποστηρίζεται πλέον. Χρησιμοποιήστε email και κωδικό πρόσβασης ή σύνδεση μέσω Google."
   },
   "mcp_tokens": {
     "title": "Συνδέστε τον βοηθό AI σας",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Αρχείο συντονισμού",
     "no_flagged_content": "Δεν υπάρχει επισημασμένο περιεχόμενο.",
     "no_moderation_actions_yet": "Δεν υπάρχουν ενέργειες συντονισμού ακόμα.",
-    "review_flagged_content_and_moderation_hi": "Έλεγχος επισημασμένου περιεχομένου και ιστορικού συντονισμού"
+    "review_flagged_content_and_moderation_hi": "Έλεγχος επισημασμένου περιεχομένου και ιστορικού συντονισμού",
+    "no_reason_given": "Δεν δόθηκε αιτιολογία",
+    "flags_count": "καμία επισήμανση | 1 επισήμανση | {count} επισημάνσεις",
+    "by_moderator": "από {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Δεν υπάρχουν σειρές για σχεδίαση."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Δεν υπάρχουν ιστορίες ακόμα. Ξεκινήστε την πρώτη παραπάνω.",
     "or_read_recent_public_stories": "Ή διαβάστε πρόσφατες δημόσιες ιστορίες →",
     "start_a_new_story": "Ξεκίνα νέα ιστορία",
-    "story": "Ρεπορτάζ"
+    "story": "Ρεπορτάζ",
+    "dossiers": "Φάκελοι",
+    "untitled_analysis": "Ανάλυση χωρίς τίτλο",
+    "untitled_dossier": "Φάκελος χωρίς τίτλο"
   },
   "nav": {
     "account": "Λογαριασμός",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Ταξινόμηση Eurostat NUTS — γεωγραφική κάλυψη εταιρειών και αρχών",
     "nuts_regions": "Περιφέρειες NUTS",
     "regions_by_level": "Περιφέρειες ανά επίπεδο",
-    "top_nuts_0_regions_by_company_count": "Κορυφαίες περιφέρειες NUTS 0 ανά αριθμό εταιρειών"
+    "top_nuts_0_regions_by_company_count": "Κορυφαίες περιφέρειες NUTS 0 ανά αριθμό εταιρειών",
+    "doc_title": "Ποιότητα δεδομένων περιφερειών NUTS — Dargle",
+    "total_regions": "Σύνολο περιφερειών",
+    "companies_linked": "Συνδεδεμένες εταιρείες",
+    "authorities_linked": "Συνδεδεμένες αρχές",
+    "company_coverage": "Κάλυψη εταιρειών",
+    "level_n": "Επίπεδο {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & Επενδυτικά Κεφάλαια",
     "subtitle": "Εμπλουτισμός εισαγωγών προς διαπραγμάτευση — τύποι τίτλων, λειτουργικές εταιρείες έναντι συλλογικών οχημάτων",
     "by_security_type": "Εισαγωγές ανά τύπο τίτλου",
-    "funds_by_type": "Κεφάλαια ανά τύπο οχήματος"
+    "funds_by_type": "Κεφάλαια ανά τύπο οχήματος",
+    "doc_title": "Ποιότητα δεδομένων OpenFIGI & κεφαλαίων — Dargle",
+    "listings": "Εισαγωγές",
+    "companies_with_listing": "Εταιρείες με εισαγωγή",
+    "investment_funds": "Επενδυτικά κεφάλαια",
+    "fund_unit_listings": "Εισαγωγές μεριδίων κεφαλαίων",
+    "field_coverage": "Κάλυψη {field}",
+    "dual_label_alert": "⚠ {count} κόμβος φέρει ΚΑΙ {company} ΚΑΙ {fund} — η αναλλοίωτη της επανασήμανσης παραβιάζεται, εκτελέστε {command}. | ⚠ {count} κόμβοι φέρουν ΚΑΙ {company} ΚΑΙ {fund} — η αναλλοίωτη της επανασήμανσης παραβιάζεται, εκτελέστε {command}."
   },
   "overview_d_q": {
     "cohesion": "Συνοχή",
@@ -1857,7 +2069,29 @@
     "projects": "έργα",
     "companies": "Εταιρείες",
     "companies_2": "εταιρείες",
-    "graph_totals": "Σύνολα γράφου"
+    "graph_totals": "Σύνολα γράφου",
+    "doc_title": "Επισκόπηση ποιότητας δεδομένων — Dargle",
+    "overlap_contracts_cohesion": "Συμβάσεις + Συνοχή",
+    "overlap_contracts_lobby": "Συμβάσεις + Λόμπι",
+    "overlap_listed_contracts": "Εισηγμένες + Συμβάσεις",
+    "sanctions_matched": "Αντιστοιχισμένες κυρώσεις",
+    "alpha2_codes": "Κωδικοί alpha-2",
+    "alpha3_codes": "Κωδικοί alpha-3",
+    "other_format": "Άλλη μορφή",
+    "no_country": "Χωρίς χώρα",
+    "alpha3_pct": "% alpha-3",
+    "alpha2_pct": "% alpha-2",
+    "companies_still_alpha_2": "{count} εταιρεία χρησιμοποιεί ακόμη κωδικό χώρας alpha-2 αντί για ISO 3166-1 alpha-3. | {count} εταιρείες χρησιμοποιούν ακόμη κωδικούς χωρών alpha-2 αντί για ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Κυρώσεις ({count} οντότητα) | Κυρώσεις ({count} οντότητες)",
+    "cohesion_projects_heading": "Έργα συνοχής ({count} έργο) | Έργα συνοχής ({count} έργα)",
+    "companies_heading": "Εταιρείες ({count} εταιρεία) | Εταιρείες ({count} εταιρείες)",
+    "field_name": "Όνομα",
+    "field_sanction_regime": "Καθεστώς κυρώσεων",
+    "field_start_date": "Ημερομηνία έναρξης",
+    "field_nuts_code": "Κωδικός NUTS",
+    "field_nuts_linked": "Συνδεδεμένο NUTS",
+    "field_lei": "LEI",
+    "field_country": "Χώρα"
   },
   "petitions": {
     "title": "Αναφορές",
@@ -1874,7 +2108,6 @@
     "legislation": "Νομοθεσία",
     "organizers": "Διοργανωτές",
     "funding": "Χρηματοδότηση",
-    "sponsors": "χορηγοί",
     "official_page": "Επίσημη σελίδα αναφοράς",
     "answer_documented": "Η απάντηση της Επιτροπής έχει καταγραφεί, δεν είναι ακόμη διαθέσιμος σύνδεσμος",
     "no_legislation": "Δεν υπάρχει ακόμη συνδεδεμένη νομοθεσία.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Με λίγα λόγια",
     "machine_summary": "Περίληψη γραμμένη από μηχανή",
-    "not_in_language": "Το μητρώο δεν δημοσιεύει αυτή την πρωτοβουλία στη γλώσσα σας· εμφανίζεται στα αγγλικά."
+    "not_in_language": "Το μητρώο δεν δημοσιεύει αυτή την πρωτοβουλία στη γλώσσα σας· εμφανίζεται στα αγγλικά.",
+    "sponsors_count": "κανένας χορηγός | {count} χορηγός | {count} χορηγοί"
   },
   "pocket_button": {
     "add_to_investigation": "Προσθήκη στην έρευνα",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Τιμές μετοχών",
     "subtitle": "Επίπεδο τιμών κλεισίματος — φρεσκάδα του ευρετηρίου άντλησης έναντι του σύμπαντος που εξήχθη από τον γράφο",
-    "detail": "Λεπτομέρειες κάλυψης"
+    "detail": "Λεπτομέρειες κάλυψης",
+    "doc_title": "Ποιότητα δεδομένων τιμών μετοχών — Dargle",
+    "files_missing": "⚠ Λείπουν αρχεία της ροής τιμών στο NFS (ευρετήριο: {index}, σύμπαν: {universe}) — ελέγξτε τα {universe_job} (02:30) και {fetcher_job} (03:00).",
+    "file_ok": "εντάξει",
+    "file_missing": "ΛΕΙΠΕΙ",
+    "tickers_tracked": "Παρακολουθούμενα σύμβολα",
+    "fresh_7d": "Πρόσφατα (≤7 ημ.)",
+    "stale_30d": "Παρωχημένα (>30 ημ.)",
+    "no_data_on_yahoo": "Χωρίς δεδομένα στο Yahoo",
+    "universe_backlog": "Εκκρεμότητες σύμπαντος",
+    "freshness_7d": "Επικαιρότητα (7 ημ.)",
+    "graph_universe_coverage": "Κάλυψη σύμπαντος γράφου",
+    "coverage_detail": "{symbols} σύμβολο ζητείται από τον γράφο ({covered} ήδη παρακολουθούνται) · πιο πρόσφατη τιμή συνολικά: {latest} · δεν ανακτήθηκαν ποτέ: {never} | {symbols} σύμβολα ζητούνται από τον γράφο ({covered} ήδη παρακολουθούνται) · πιο πρόσφατη τιμή συνολικά: {latest} · δεν ανακτήθηκαν ποτέ: {never}"
   },
   "privacy": {
     "access": "Πρόσβαση",
@@ -1954,7 +2200,6 @@
     "port": "Φορητότητα",
     "privacy_policy": "Πολιτική απορρήτου",
     "rectify": "Διόρθωση",
-    "to_exercise_any_of_these_rights_contact_": "Για την άσκηση αυτών των δικαιωμάτων επικοινωνήστε μαζί μας στο",
     "under_the_gdpr_you_have_the_right_to": "Υπό το GDPR έχετε δικαίωμα:",
     "when_you_sign_in_we_collect_and_store": "Όταν συνδέεστε, συλλέγουμε και αποθηκεύουμε:",
     "your": "Σας",
@@ -1996,7 +2241,8 @@
     "location": "5. Η κατά προσέγγιση τοποθεσία σας",
     "location_estimate": "Για να εμφανίζονται πρώτα τα αποτελέσματα αναζήτησης κοντά σας, η σελίδα αναζήτησης ρωτά τον διακομιστή μας σε ποια περιφέρεια πιθανότατα βρίσκεστε. Ο διακομιστής αναζητά τη διεύθυνση IP σας σε μια βάση δεδομένων που φυλάσσεται στους δικούς μας διακομιστές (IP to City Lite της DB-IP, υπό την άδεια CC BY 4.0), ώστε καμία εξωτερική υπηρεσία να μην τη λαμβάνει, και απαντά με μια περιφέρεια. Η αναζήτηση αυτή δεν αποθηκεύεται.",
     "location_use": "Στη συνέχεια, το πρόγραμμα περιήγησής σας στέλνει την περιφέρεια με κάθε αναζήτηση: τα αποτελέσματα από αυτήν κατατάσσονται υψηλότερα και τίποτα δεν παραλείπεται. Η περιφέρεια δεν καταγράφεται στα αρχεία καταγραφής του διακομιστή μας. Στη σελίδα αναζήτησης μπορείτε να επιλέξετε άλλη περιφέρεια ή να απενεργοποιήσετε αυτή τη λειτουργία· η επιλογή αυτή παραμένει στο πρόγραμμα περιήγησής σας.",
-    "location_basis": "έννομο συμφέρον για την εμφάνιση σχετικών αποτελεσμάτων (άρθρο 6 παρ. 1 στοιχ. στ) ΓΚΠΔ)."
+    "location_basis": "έννομο συμφέρον για την εμφάνιση σχετικών αποτελεσμάτων (άρθρο 6 παρ. 1 στοιχ. στ) ΓΚΠΔ).",
+    "exercise_rights_contact": "Για να ασκήσετε οποιοδήποτε από αυτά τα δικαιώματα, επικοινωνήστε μαζί μας στο {email}."
   },
   "procurement_theme": {
     "public_procurement": "Δημόσιες Συμβάσεις",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Οι νικητές συγκεντρώνονται στην τελική μητρική τους — έτσι το \"Η Εταιρεία X κέρδισε €2 εκατ.\" γίνεται \"Ο Όμιλος Y κέρδισε €400 εκατ. σε 30 θυγατρικές\". Φτάνει καθώς ολοκληρώνεται η εκ νέου εισαγωγή του γράφου ιδιοκτησίας.",
     "source_and_pipeline": "Πηγή & ροή",
     "ted_contracts_pipeline_health": "TED Contracts — υγεία ροής",
-    "open_operational_ted_dashboard": "Άνοιγμα του λειτουργικού πίνακα ελέγχου TED Contracts →"
+    "open_operational_ted_dashboard": "Άνοιγμα του λειτουργικού πίνακα ελέγχου TED Contracts →",
+    "doc_title": "Δημόσιες συμβάσεις — Dargle",
+    "flag_no_awarded_value": "Χωρίς αξία κατακύρωσης",
+    "flag_zero_value": "Μηδενική αξία",
+    "flag_concession_negative": "Αρνητική αξία (παραχώρηση)",
+    "flag_value_disagreement": "Η κατακύρωση αποκλίνει από την εκτίμηση",
+    "flag_implausible_magnitude": "Μη εύλογη τάξη μεγέθους",
+    "flag_unverified_single_signal": "Μη επαληθευμένη μεμονωμένη αξία",
+    "flagged_excluded": "{count} σύμβαση ({pct}) έχει επισημανθεί και εξαιρείται από τα παραπάνω στοιχεία. | {count} συμβάσεις ({pct}) έχουν επισημανθεί και εξαιρούνται από τα παραπάνω στοιχεία."
   },
   "profile": {
     "account_settings": "Ρυθμίσεις λογαριασμού",
@@ -2072,7 +2326,8 @@
     "byo_title": "Χρησιμοποιήστε το δικό σας μοντέλο",
     "byo_intro": "Προαιρετικό. Με κλειδί από Anthropic, Mistral ή OpenAI, ο βοηθός χρησιμοποιεί αντ’ αυτού το μοντέλο του αντίστοιχου παρόχου, με χρέωση από αυτόν.",
     "model_rate": "~{n} λέξεις/δευτ.",
-    "model_short_context": "σύντομη μνήμη ({n} tokens)"
+    "model_short_context": "σύντομη μνήμη ({n} tokens)",
+    "enter_api_key": "Εισαγάγετε ένα κλειδί API."
   },
   "public_spending": {
     "intro": "Αναζήτησε εταιρείες της ΕΕ, αναθέτουσες αρχές, εκπροσώπους και έργα χρηματοδοτούμενα από την ΕΕ. Ή δες τι είναι μεγάλο στη χώρα σου.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Θέση στο carousel",
-    "recently_published_data_stories": "Πρόσφατα δημοσιευμένες ιστορίες δεδομένων"
+    "recently_published_data_stories": "Πρόσφατα δημοσιευμένες ιστορίες δεδομένων",
+    "carousel": "καρουζέλ",
+    "show_story_n_of_total": "Εμφάνιση ιστορίας {n} από {total}",
+    "story_n_of_total": "Ιστορία {n} από {total}"
   },
   "region_input": {
     "placeholder": "Αναζητήστε περιοχή ή χώρα",
@@ -2133,7 +2391,8 @@
   },
   "report": {
     "edit": "Επεξεργασία",
-    "reading_time": "{n} λεπτά ανάγνωσης"
+    "reading_time": "{n} λεπτά ανάγνωσης",
+    "language_switch_rate_limited": "Πάρα πολλά αιτήματα αυτή τη στιγμή — δοκιμάστε ξανά αυτή τη γλώσσα σε λίγο."
   },
   "report_editor": {
     "brief_abstract": "Σύντομη περίληψη...",
@@ -2152,7 +2411,15 @@
     "region_label": "Περιοχή",
     "region_none": "καμία",
     "region_eu": "Ευρωπαϊκή Ένωση",
-    "more_actions": "Περισσότερες ενέργειες"
+    "more_actions": "Περισσότερες ενέργειες",
+    "story_changed_elsewhere": "Αυτή η ιστορία άλλαξε αλλού.",
+    "text_not_saved_nothing_overwritten": "Το κείμενό σας δεν αποθηκεύτηκε και τίποτα δεν αντικαταστάθηκε.",
+    "translation_marked_up_to_date": "Η μετάφραση επισημάνθηκε ως ενημερωμένη",
+    "image_upload_failed": "Η μεταφόρτωση της εικόνας απέτυχε: {error}",
+    "applied_locally_save_failed": "Εφαρμόστηκε τοπικά, αλλά η αποθήκευση απέτυχε: {error}",
+    "translation_saved": "Η μετάφραση αποθηκεύτηκε",
+    "story_saved": "Η ιστορία αποθηκεύτηκε",
+    "save_failed": "Η αποθήκευση απέτυχε: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Ορίστε νέο κωδικό πρόσβασης",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Ο κωδικός πρόσβασής σας άλλαξε και έγινε αποσύνδεση από όλες τις συνεδρίες. Ανακατεύθυνση στη σύνδεση…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Σχόλιο",
+    "asked_of_me": "ζητήθηκαν από εμένα",
+    "back_to_editor": "Επιστροφή στον επεξεργαστή",
+    "behind": "Στο μεταξύ το δημοσιευμένο κείμενο άλλαξε (νέες εκδόσεις: {n}). Ενημερώστε αυτόν τον έλεγχο πριν από τη δημοσίευση.",
+    "behind_warning": "Το δημοσιευμένο κείμενο άλλαξε όσο αυτό ήταν ανοιχτό. Τίποτα δεν αντικαταστάθηκε.",
+    "comment": "Αποστολή",
+    "comment_placeholder": "Τι λέτε για αυτό το σημείο;",
+    "invite": "Πρόσκληση",
+    "invite_placeholder": "Αναγνωριστικό χρήστη",
+    "invite_reviewer": "Πρόσκληση ελεγκτή",
+    "kind_article": "Έλεγχος άρθρου",
+    "kind_change": "Έλεγχος αλλαγών",
+    "loading": "Φόρτωση…",
+    "mark_done": "Σήμανση ως ολοκληρωμένου",
+    "my_reviews": "Οι έλεγχοί μου",
+    "n_open_comments": "Ανοιχτά σχόλια: {n}",
+    "n_reviewers": "Ελεγκτές: {n}",
+    "none_yet": "Δεν υπάρχουν ακόμη έλεγχοι.",
+    "not_found": "Αυτός ο έλεγχος δεν είναι διαθέσιμος.",
+    "nothing_to_review": "Τίποτα για έλεγχο — το προσχέδιό σας ταυτίζεται με το δημοσιευμένο.",
+    "publish": "Δημοσίευση",
+    "published": "Δημοσιεύτηκε",
+    "request_review": "Αίτημα ελέγχου",
+    "resolve": "Επίλυση",
+    "review": "Έλεγχος",
+    "reviewer_invited": "Ο ελεγκτής προσκλήθηκε",
+    "start_self_review": "Έναρξη αυτοελέγχου",
+    "started_by_me": "ξεκίνησαν από εμένα",
+    "state_closed": "αποσύρθηκε",
+    "state_completed": "ολοκληρώθηκε",
+    "state_merged": "δημοσιεύτηκε",
+    "state_open": "ανοιχτός",
+    "withdraw": "Απόσυρση"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Οντότητες υπό κυρώσεις — πρόσωπα, οργανισμοί, κάλυψη καθεστώτος και αντιστοίχιση εταιρειών",
-    "top_sanction_regimes": "Κορυφαία καθεστώτα κυρώσεων"
+    "top_sanction_regimes": "Κορυφαία καθεστώτα κυρώσεων",
+    "doc_title": "Ποιότητα δεδομένων κυρώσεων — Dargle",
+    "total_sanctioned_entities": "Σύνολο οντοτήτων υπό κυρώσεις",
+    "persons": "Πρόσωπα",
+    "organisations": "Οργανισμοί",
+    "matched_to_companies": "Αντιστοιχισμένες σε εταιρείες",
+    "company_match_rate": "Ποσοστό αντιστοίχισης σε εταιρείες"
   },
   "schema_panel": {
     "schema": "Σχήμα",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Οι μετρικές ροής δεν είναι διαθέσιμες.",
-    "no_events_recorded_in_the_window": "Δεν καταγράφηκαν συμβάντα στο παράθυρο."
+    "no_events_recorded_in_the_window": "Δεν καταγράφηκαν συμβάντα στο παράθυρο.",
+    "pipeline_health": "Υγεία ροής",
+    "events": "Συμβάντα"
   },
   "sparql": {
-    "discoverable_json": "επιστρέφει την ίδια τεκμηρίωση ως JSON.",
     "endpoint": "Τελικό σημείο",
     "endpoint_url": "URL endpoint",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Υποβάλετε ερωτήματα στα ανοικτά σύνολα δεδομένων που αντικατοπτρίζει το Dargle — το δίκαιο της ΕΕ από το EUR-Lex (CELLAR), τον θησαυρό EuroVoc και το Wikidata — απευθείας από το πρόγραμμα περιήγησης ή συνδέστε το endpoint με το OpenRefine, ένα notebook ή τα δικά σας εργαλεία. Ο γράφος του ίδιου του Dargle με εταιρείες, συμβάσεις και αρχές αναζητείται στο Data Studio.",
     "limits": "Όρια",
     "method": "Μέθοδος",
-    "post": "POST",
     "query_cap_note": "Όριο ερωτημάτων 4 KB· μόνο ανάγνωση (SELECT / ASK / CONSTRUCT / DESCRIBE). Οι λέξεις-κλειδιά UPDATE απορρίπτονται.",
     "query_failed": "Το ερώτημα απέτυχε:",
     "response": "Απόκριση",
@@ -2294,11 +2566,8 @@
     "no_rows": "Το ερώτημα εκτελέστηκε και δεν βρήκε αποτελέσματα.",
     "query_returned_no_projected_columns": "Το ερώτημα δεν επέστρεψε προβαλλόμενες στήλες.",
     "example_queries": "Παραδείγματα ερωτημάτων",
-    "click": "Κάντε κλικ",
     "use_this_query": "Χρήση αυτού του ερωτήματος",
-    "drop_query_into_editor_hint": "για να τοποθετήσετε ένα στον παραπάνω επεξεργαστή.",
     "vocabularies_note": "Κάθε κάτοπτρο διατηρεί το λεξιλόγιο της πηγής του: την οντολογία CELLAR (cdm:) για το δίκαιο της ΕΕ, το SKOS για το EuroVoc και τις ιδιότητες του Wikidata.",
-    "row": "γραμμή",
     "triple_store_inventory": "Απόθεμα αποθετηρίου τριάδων — κάθε επώνυμος γράφος",
     "sanity_check_store_data": "Έλεγχος ορθότητας: δείχνει ποια δεδομένα υπάρχουν αυτή τη στιγμή στο αποθετήριο.",
     "eu_act_by_celex": "Πράξη της ΕΕ βάσει αριθμού CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Τι λέει το Wikidata για την Ευρωπαϊκή Επιτροπή",
     "wikidata_facts_hint": "Άμεσες δηλώσεις από το κάτοπτρο του Wikidata. Αντικαταστήστε το Q8880 με οποιοδήποτε αναγνωριστικό Wikidata.",
     "first_look": "Πρώτη ματιά στον χώρο αποθήκευσης",
-    "first_look_hint": "Δέκα τριπλέτες απευθείας από τον γράφο — ο ταχύτερος έλεγχος ότι όλα λειτουργούν."
+    "first_look_hint": "Δέκα τριπλέτες απευθείας από τον γράφο — ο ταχύτερος έλεγχος ότι όλα λειτουργούν.",
+    "method_details": "{post} με σώμα {type} {body}. Το {get} επιστρέφει την ίδια τεκμηρίωση σε JSON.",
+    "rows_in_ms": "καμία γραμμή σε {ms} ms | {count} γραμμή σε {ms} ms | {count} γραμμές σε {ms} ms",
+    "use_this_query_hint": "Κάντε κλικ στο {button} για να εισαγάγετε ένα στον επεξεργαστή παραπάνω."
   },
   "story_editor_toolbar": {
     "blockquote": "Παράθεμα",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Διαγραμμένα",
     "table": "Πίνακας",
     "underline_u": "Υπογραμμισμένα (⌘U)",
-    "widget_from_pocket": "Widget από Pocket"
+    "widget_from_pocket": "Widget από Pocket",
+    "enter_url": "Εισαγωγή URL",
+    "bold": "Έντονα",
+    "italic": "Πλάγια",
+    "underline": "Υπογράμμιση",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Πηγές",
     "this_project_has_no_queries_yet": "Αυτό το έργο δεν έχει ακόμη ερωτήματα.",
     "step_2_combine": "2 · Συνδυασμός",
-    "duckdb_sql_over": "— DuckDB SQL πάνω σε",
     "your_sources": "τις πηγές σας",
-    "runs_in_your_browser": "(εκτελείται στο πρόγραμμα περιήγησής σας)",
     "combining": "Συνδυασμός…",
     "run_combine": "Εκτέλεση & συνδυασμός",
-    "rows": "γραμμές",
     "step_3_plot": "3 · Γράφημα",
     "chart": "Διάγραμμα",
     "nuts_column": "Στήλη NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Γραμμή",
     "correlation": "Συσχέτιση",
     "stat": "Στατιστικό",
-    "map": "Χάρτης"
+    "map": "Χάρτης",
+    "untitled_plot": "Γράφημα χωρίς τίτλο",
+    "edit_the_join_keys": "επεξεργαστείτε τα κλειδιά σύζευξης",
+    "pick_at_least_one_query": "Επιλέξτε τουλάχιστον ένα ερώτημα για συνδυασμό",
+    "plot_fallback_name": "γράφημα",
+    "duckdb_sql_over_sources": "— DuckDB SQL πάνω σε {sources} (εκτελείται στο πρόγραμμα περιήγησής σας)",
+    "rows_count": "καμία γραμμή | 1 γραμμή | {count} γραμμές"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Γράψτε το ερώτημά σας — Ctrl/Cmd+Enter για εκτέλεση",
     "running": "Εκτέλεση…",
     "run_query": "Εκτέλεση ερωτήματος",
-    "rows": "γραμμές",
-    "cols": "στήλες",
     "query_ran_no_rows": "Το ερώτημα εκτελέστηκε επιτυχώς — δεν επιστράφηκαν γραμμές.",
     "showing_first_100_of": "Εμφάνιση των πρώτων 100 από",
     "rows_2": "γραμμές.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Αποδοχή",
     "proposal_reject": "Απόρριψη",
     "proposal_applying": "Εφαρμογή…",
-    "proposal_error": "Η αλλαγή δεν αποθηκεύτηκε: {error}"
+    "proposal_error": "Η αλλαγή δεν αποθηκεύτηκε: {error}",
+    "rows_count": "καμία γραμμή | 1 γραμμή | {count} γραμμές",
+    "columns_count": "καμία στήλη | 1 στήλη | {count} στήλες"
   },
   "studio_share_modal": {
     "share": "Κοινοποίηση",
@@ -2477,7 +2760,21 @@
     "div_yld": "Μερισμ. Απόδ.",
     "week_52_high": "52ε Υψηλό",
     "week_52_low": "52ε Χαμηλό",
-    "all": "Όλα"
+    "all": "Όλα",
+    "period_months": "{n}Μ",
+    "period_years": "{n}Ε",
+    "could_not_load_price_data": "Δεν ήταν δυνατή η φόρτωση δεδομένων τιμών για {name}.",
+    "no_price_data_in_period": "Δεν υπάρχουν διαθέσιμα δεδομένα τιμών για {name} στην επιλεγμένη περίοδο.",
+    "open": "Άνοιγμα",
+    "open_short": "Α",
+    "high": "Υψηλό",
+    "high_short": "Υ",
+    "low": "Χαμηλό",
+    "low_short": "Χ",
+    "close": "Κλείσιμο",
+    "close_short": "Κ",
+    "could_not_load_price_data_unnamed": "Δεν ήταν δυνατή η φόρτωση δεδομένων τιμών για αυτή την οντότητα.",
+    "no_price_data_in_period_unnamed": "Δεν υπάρχουν διαθέσιμα δεδομένα τιμών για αυτή την οντότητα στην επιλεγμένη περίοδο."
   },
   "table_controls_overlay": {
     "add_row": "+ Σειρά",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Πρόσθεσε ετικέτα…",
     "remove_tag_aria": "Αφαίρεσε την ετικέτα {tag}",
-    "tags": "Ετικέτες"
+    "tags": "Ετικέτες",
+    "max_tags_reached": "Συμπληρώθηκε το μέγιστο: {count} ετικέτα. Αφαιρέστε την για να προσθέσετε άλλη. | Συμπληρώθηκε το μέγιστο: {count} ετικέτα. Αφαιρέστε την για να προσθέσετε άλλη. | Συμπληρώθηκε το μέγιστο: {count} ετικέτες. Αφαιρέστε μία για να προσθέσετε άλλη."
   },
   "theme": {
     "dark": "Σκούρο",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Δεν υπάρχει ακόμη ειδικός πίνακας ελέγχου.",
     "deeper_insights": "Βαθύτερες γνώσεις",
     "coming_soon": "προσεχώς",
-    "no_configuration_yet": "Αυτό το θέμα δεν έχει ακόμη διαμόρφωση."
+    "no_configuration_yet": "Αυτό το θέμα δεν έχει ακόμη διαμόρφωση.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Θέμα — Dargle",
+    "open_dashboard": "Άνοιγμα του πίνακα ελέγχου {source} →"
   },
   "ticker_card": {
     "active": "Ενεργό",
@@ -2521,13 +2822,10 @@
     "close_financials": "Κλείσιμο οικονομικών",
     "history": "Ιστορικό",
     "taking_longer_than_expected": "Διαρκεί περισσότερο από το αναμενόμενο…",
-    "data_as_of": "δεδομένα από",
     "link_copied": "Ο σύνδεσμος αντιγράφηκε",
     "copy_link": "Αντιγραφή συνδέσμου",
     "copied": "Αντιγράφηκε!",
     "copy_link_to_this_view": "Αντιγραφή συνδέσμου σε αυτήν την προβολή",
-    "could_not_load_data_for": "Δεν ήταν δυνατή η φόρτωση δεδομένων για",
-    "this_entity": "αυτήν την οντότητα",
     "annual_data": "Ετήσια Δεδομένα",
     "metric": "Μετρική",
     "averages": "Μέσοι όροι",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Μέση απόδοση FCF",
     "avg_div_yield": "Μέση μερισμ. απόδοση",
     "free_cashflow": "Ελεύθερες ταμ. ροές",
-    "net_margin": "Καθαρό περιθώριο"
+    "net_margin": "Καθαρό περιθώριο",
+    "years_short": "{n}Ε",
+    "entity_profile": "Προφίλ οντότητας",
+    "view_financial_overview": "Οικονομική επισκόπηση",
+    "view_enterprise_valuation": "Αποτίμηση επιχείρησης",
+    "view_price_summary": "Σύνοψη τιμών",
+    "view_income_growth": "Έσοδα & ανάπτυξη",
+    "view_cash_flow": "Ταμειακές ροές",
+    "view_balance_sheet": "Ισολογισμός",
+    "view_fundamentals": "Θεμελιώδη μεγέθη",
+    "not_available": "Μ/Δ",
+    "eps": "ΚΑΜ",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "δεδομένα του {year}",
+    "could_not_load_data_for_name": "Δεν ήταν δυνατή η φόρτωση δεδομένων για {name}.",
+    "could_not_load_data_for_this_entity": "Δεν ήταν δυνατή η φόρτωση δεδομένων για αυτή την οντότητα."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Δεν βρέθηκαν tickers για &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Υλοποιημένες εμπορικές σχέσεις αρχής-εταιρείας από συμβάσεις",
     "trade_edges": "Εμπορικές ακμές",
     "counts_derive_live": "Τα πλήθη προκύπτουν ζωντανά από την ανά σύμβαση",
-    "chain_no_materialised_cache": "αλυσίδα. Δεν υπάρχει υλοποιημένη προσωρινή μνήμη· οι αριθμοί αντικατοπτρίζουν πάντα τον τρέχοντα γράφο."
+    "chain_no_materialised_cache": "αλυσίδα. Δεν υπάρχει υλοποιημένη προσωρινή μνήμη· οι αριθμοί αντικατοπτρίζουν πάντα τον τρέχοντα γράφο.",
+    "doc_title": "Ποιότητα δεδομένων εμπορικών ακμών — Dargle",
+    "trade_pairs": "Εμπορικά ζεύγη",
+    "total_eur_value": "Συνολική αξία σε EUR",
+    "total_contracts": "Σύνολο συμβάσεων",
+    "live_counts_note": "Τα πλήθη προκύπτουν ζωντανά από την αλυσίδα {chain} ανά σύμβαση. Χωρίς υλοποιημένη κρυφή μνήμη· οι αριθμοί αντικατοπτρίζουν πάντα τον τρέχοντα γράφο."
   },
   "translations": {
     "label": "Μεταφράσεις",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Δεν ήταν δυνατή η φόρτωση στατιστικών του triple-store:",
     "this_environment_has_no_rdf_store": "Αυτό το περιβάλλον δεν έχει συνδεδεμένο χώρο αποθήκευσης RDF — οι γράφοι RDF Φάσης 2 για κυρώσεις, καταθέσεις και άλλα υπάρχουν μόνο όπου το",
     "is_set_on_the_gmr_api_deployment": "έχει οριστεί στην ανάπτυξη fontem-api. Ελέγξτε τον πίνακα ελέγχου staging ή prod για ζωντανούς αριθμούς.",
-    "assertions_in_this_graph": "ισχυρισμοί σε αυτόν τον γράφο."
+    "assertions_in_this_graph": "ισχυρισμοί σε αυτόν τον γράφο.",
+    "doc_title": "Αποθήκη τριάδων — Dargle",
+    "subtitle": "Απογραφή RDF στην αποθήκη Virtuoso — σύνολα, πλήθη ανά επώνυμο γράφο και η δομή κλάσεων και κατηγορημάτων κάθε γράφου. Προέρχεται από SPARQL πάνω σε {graphs}.",
+    "load_error": "Δεν ήταν δυνατή η φόρτωση των στατιστικών της αποθήκης τριάδων: {error}",
+    "no_rdf_store": "Αυτό το περιβάλλον δεν έχει συνδεδεμένη αποθήκη RDF — οι κυρώσεις, οι καταθέσεις και οι άλλοι γράφοι RDF της Φάσης 2 υπάρχουν μόνο όπου έχει οριστεί το {setting} στο deployment του fontem-api. Δείτε τον πίνακα ελέγχου του staging ή της παραγωγής για τρέχοντες αριθμούς.",
+    "total_triples": "Σύνολο τριάδων",
+    "named_graphs": "Επώνυμοι γράφοι",
+    "snapshot_taken": "Λήψη στιγμιοτύπου",
+    "no_type_assertions": "Δεν υπάρχουν δηλώσεις {predicate} σε αυτόν τον γράφο."
   },
   "user_profile": {
     "articles": "Άρθρα",
@@ -2700,7 +3027,22 @@
     "email_address": "esy{'@'}paradeigma.com",
     "home_region_heading": "Από πού είστε",
     "home_region_hint": "Αφήστε το κενό για να χρησιμοποιηθεί η εντοπισμένη τοποθεσία σας:",
-    "home_detected": "(εντοπίστηκε από την τοποθεσία σας)"
+    "home_detected": "(εντοπίστηκε από την τοποθεσία σας)",
+    "ent_request": "αίτημα",
+    "ent_data_project": "έργο",
+    "ent_other": "άλλο",
+    "activity_translated": "Μετέφρασε {entity}",
+    "activity_post": "Έστειλε το αίτημα {entity}",
+    "activity_put": "Έστειλε το αίτημα {entity}",
+    "activity_patch": "Έστειλε το αίτημα {entity}",
+    "activity_delete": "Έστειλε το αίτημα {entity}",
+    "activity_query_added": "Πρόσθεσε το ερώτημα {entity}",
+    "activity_query_updated": "Ενημέρωσε το ερώτημα {entity}",
+    "activity_query_deleted": "Διέγραψε το ερώτημα {entity}",
+    "activity_plot_added": "Πρόσθεσε το γράφημα {entity}",
+    "activity_plot_updated": "Ενημέρωσε το γράφημα {entity}",
+    "activity_plot_deleted": "Διέγραψε το γράφημα {entity}",
+    "activity_other": "Άλλαξε {entity}"
   },
   "valuation": {
     "averages": "Μέσοι όροι"
@@ -2738,7 +3080,8 @@
     "col_decision": "Απόφαση",
     "corrected_placeholder": "Διορθωμένη αξία €",
     "action_correct": "Διόρθωση",
-    "action_bogus": "Εσφαλμένη"
+    "action_bogus": "Εσφαλμένη",
+    "decided_counts": "({corrected} διορθώθηκαν · {bogus} επιβεβαιώθηκαν ως λανθασμένες)"
   },
   "verify_email": {
     "confirming_your_email": "Επιβεβαίωση του email σας…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Συνέχεια στο Dargle",
     "the_link_may_have_expired": "Ο σύνδεσμος μπορεί να έχει λήξει ή να έχει ήδη χρησιμοποιηθεί. Συνδεθείτε και ζητήστε ένα νέο email επαλήθευσης από το banner στην κορυφή.",
     "go_to_dargle": "Μετάβαση στο Dargle",
-    "couldnt_confirm_your_email": "Δεν ήταν δυνατή η επιβεβαίωση του email σας"
+    "couldnt_confirm_your_email": "Δεν ήταν δυνατή η επιβεβαίωση του email σας",
+    "link_missing_token": "Σε αυτόν τον σύνδεσμο λείπει το διακριτικό επαλήθευσης."
   },
   "wealth": {
     "load_error": "Δεν ήταν δυνατή η φόρτωση των στοιχείων για τον πλούτο.",
@@ -3071,5 +3415,138 @@
     "submit": "Ρωτήστε",
     "sign_in_first": "Συνδεθείτε πρώτα",
     "visitor_notice": "Δεν έχετε συνδεθεί. Η ερώτησή σας παραμένει ιδιωτική για αυτό το πρόγραμμα περιήγησης και τους διαχειριστές του Dargle και έχετε μερικές δωρεάν ερωτήσεις. Συνδεθείτε για να ρωτάτε χωρίς όριο και να κρατάτε τις απαντήσεις στον λογαριασμό σας."
+  },
+  "source_health": {
+    "no_runs": "καμία εκτέλεση",
+    "just_now": "μόλις τώρα",
+    "dlq_pct": "{pct} σε DLQ",
+    "run_running": "σε εξέλιξη",
+    "run_failed": "απέτυχε",
+    "freshness_hint": "επικαιρότητα: {age}",
+    "events_total": "κανένα συμβάν συνολικά | {count} συμβάν συνολικά | {count} συμβάντα συνολικά",
+    "last_30_days_unit": "30 ημ.",
+    "deadlettered_events": "κανένα απορριφθέν συμβάν (DLQ) | {count} απορριφθέν συμβάν (DLQ) | {count} απορριφθέντα συμβάντα (DLQ)"
+  },
+  "errors": {
+    "status": {
+      "400": "Το αίτημα δεν έγινε δεκτό.",
+      "401": "Συνδεθείτε ξανά.",
+      "403": "Δεν έχετε άδεια να το κάνετε αυτό.",
+      "404": "Δεν βρέθηκε.",
+      "409": "Κάτι άλλαξε στο μεταξύ. Επαναφορτώστε και δοκιμάστε ξανά.",
+      "413": "Είναι πολύ μεγάλο για να σταλεί.",
+      "422": "Μέρος όσων στάλθηκαν δεν είναι έγκυρο.",
+      "429": "Πάρα πολλά αιτήματα. Περιμένετε λίγο και δοκιμάστε ξανά.",
+      "server": "Κάτι πήγε στραβά από τη δική μας πλευρά. Δοκιμάστε ξανά αργότερα.",
+      "other": "Το αίτημα απέτυχε (σφάλμα {status})."
+    },
+    "session_expired": "Η συνεδρία έληξε. Συνδεθείτε ξανά.",
+    "upload_failed": "Η μεταφόρτωση απέτυχε. Δοκιμάστε ξανά.",
+    "verify_link_invalid": "Ο σύνδεσμος επαλήθευσης δεν είναι έγκυρος ή έχει λήξει.",
+    "resend_failed": "Δεν ήταν δυνατή η επαναποστολή του email επαλήθευσης.",
+    "reset_link_invalid": "Ο σύνδεσμος επαναφοράς δεν είναι έγκυρος ή έχει λήξει.",
+    "try_again": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+    "code": {
+      "account_banned": "Αυτός ο λογαριασμός έχει αποκλειστεί.",
+      "account_locked": "Πάρα πολλές αποτυχημένες προσπάθειες σύνδεσης. Δοκιμάστε ξανά σε {minutes} λεπτά.",
+      "invalid_credentials": "Μη έγκυρο email ή κωδικός πρόσβασης.",
+      "email_registered": "Υπάρχει ήδη λογαριασμός με αυτό το email.",
+      "password_too_short": "Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον {min} χαρακτήρες.",
+      "password_too_long": "Ο κωδικός πρόσβασης είναι πολύ μεγάλος: το πολύ {max} byte (λιγότεροι χαρακτήρες αν περιέχει τόνους ή emoji).",
+      "google_sign_in_failed": "Η σύνδεση μέσω Google δεν λειτούργησε. Δοκιμάστε ξανά.",
+      "google_email_unverified": "Η Google δεν έχει επαληθεύσει αυτή τη διεύθυνση email.",
+      "verify_link_invalid": "Αυτός ο σύνδεσμος επαλήθευσης δεν είναι έγκυρος, έχει λήξει ή έχει ήδη χρησιμοποιηθεί.",
+      "reset_link_invalid": "Αυτός ο σύνδεσμος επαναφοράς δεν είναι έγκυρος, έχει λήξει ή έχει ήδη χρησιμοποιηθεί.",
+      "sign_in_required": "Συνδεθείτε για να το κάνετε αυτό.",
+      "email_not_verified": "Επιβεβαιώστε πρώτα τη διεύθυνση email σας.",
+      "account_restricted": "Ο λογαριασμός σας δεν μπορεί να το κάνει αυτό αυτή τη στιγμή.",
+      "trust_level_new_user": "Ο λογαριασμός σας δεν μπορεί ακόμη να το κάνει αυτό.",
+      "trust_level_commenter": "Ο λογαριασμός σας δεν μπορεί ακόμη να το κάνει αυτό. Θα μπορεί όταν συμμετέχετε λίγο περισσότερο καιρό.",
+      "trust_level_contributor": "Απαιτείται λογαριασμός συνεισφέροντα.",
+      "trust_level_moderator": "Μόνο οι συντονιστές μπορούν να το κάνουν αυτό.",
+      "trust_level_admin": "Μόνο οι διαχειριστές μπορούν να το κάνουν αυτό.",
+      "not_allowed": "Δεν έχετε πρόσβαση σε αυτό.",
+      "store_unavailable": "Δεν ήταν δυνατή η πρόσβαση στην υπηρεσία δεδομένων. Δοκιμάστε ξανά σε λίγο.",
+      "ask_rate_limited": "Πάρα πολλές ερωτήσεις από αυτή τη διεύθυνση. Δοκιμάστε ξανά αργότερα.",
+      "answer_owner_only": "Μόνο όποιος έκανε την ερώτηση μπορεί να το κάνει αυτό.",
+      "answer_being_written": "Αυτή η απάντηση γράφεται ακόμη. Δοκιμάστε ξανά όταν ολοκληρωθεί.",
+      "answer_no_text": "Αυτή η απάντηση δεν έχει ακόμη κείμενο.",
+      "changed_since_opened": "Άλλαξε από τότε που το ανοίξατε. Επαναφορτώστε για να δείτε την πιο πρόσφατη έκδοση.",
+      "review_behind": "Το δημοσιευμένο κείμενο άλλαξε από τότε που έγινε αυτή η πρόταση.",
+      "review_no_draft": "Δεν έχετε προσχέδιο για να προτείνετε.",
+      "review_draft_unchanged": "Το προσχέδιό σας είναι ίδιο με το δημοσιευμένο κείμενο.",
+      "review_nothing_yet": "Αυτό το άρθρο δεν έχει ακόμη τίποτα για έλεγχο.",
+      "review_nothing_to_publish": "Δεν υπάρχει τίποτα για δημοσίευση σε αυτόν τον έλεγχο.",
+      "review_closed": "Αυτός ο έλεγχος έχει ήδη κλείσει.",
+      "comment_empty": "Ένα σχόλιο χρειάζεται κείμενο.",
+      "name_required": "Δώστε του ένα όνομα.",
+      "owner_change_other": "Δεν μπορείτε να αλλάξετε τον ρόλο άλλου ιδιοκτήτη. Μπορεί να τον αλλάξει ο ίδιος ή ένας διαχειριστής.",
+      "owner_grant_owner_only": "Μόνο ένας ιδιοκτήτης μπορεί να κάνει κάποιον ιδιοκτήτη.",
+      "owner_last": "Πρέπει πάντα να υπάρχει τουλάχιστον ένας ιδιοκτήτης. Ορίστε πρώτα ένα άλλο μέλος ως ιδιοκτήτη.",
+      "owner_remove_other": "Δεν μπορείτε να αφαιρέσετε άλλον ιδιοκτήτη. Μπορεί να αποχωρήσει ο ίδιος ή να τον αφαιρέσει ένας διαχειριστής.",
+      "title_too_short": "Ο τίτλος είναι πολύ σύντομος.",
+      "title_too_long": "Ο τίτλος υπερβαίνει τους {max} χαρακτήρες.",
+      "text_too_short": "Το κείμενο είναι πολύ σύντομο.",
+      "text_too_long": "Το κείμενο υπερβαίνει τους {max} χαρακτήρες.",
+      "appeal_too_short": "Η ένσταση είναι πολύ σύντομη.",
+      "appeal_too_long": "Η ένσταση υπερβαίνει τους {max} χαρακτήρες.",
+      "post_cooldown": "Μπορείτε να δημοσιεύσετε ξανά μετά από ένα σύντομο διάλειμμα.",
+      "posts_pending": "Περιμένετε μέχρι να ελεγχθούν οι προηγούμενες αναρτήσεις σας.",
+      "posts_hourly_limit": "Έχετε δημοσιεύσει πολλά μέσα σε αυτή την ώρα. Δοκιμάστε ξανά αργότερα.",
+      "discussion_not_open": "Αυτή η συζήτηση δεν είναι ακόμη ανοιχτή για σχόλια.",
+      "own_discussion_voice": "Δεν μπορείτε να δώσετε φωνή στη δική σας συζήτηση.",
+      "author_or_moderator_only": "Μόνο ο συντάκτης ή ένας συντονιστής μπορεί να το κάνει αυτό.",
+      "own_post_report": "Δεν μπορείτε να αναφέρετε τη δική σας ανάρτηση.",
+      "already_appealed": "Έχει ήδη υποβληθεί ένσταση για αυτή την ανάρτηση.",
+      "appeal_not_blocked": "Ένσταση μπορεί να υποβληθεί μόνο για αποκλεισμένη ανάρτηση.",
+      "already_flagged": "Το έχετε ήδη αναφέρει.",
+      "photo_post_removed": "Φωτογραφίες μπορούν να προστεθούν μόνο σε ανάρτηση που είναι ακόμη δημοσιευμένη.",
+      "caption_too_long": "Η λεζάντα υπερβαίνει τους {max} χαρακτήρες.",
+      "too_many_photos": "Μια ανάρτηση μπορεί να έχει το πολύ {max} φωτογραφίες.",
+      "photos_daily_limit": "Προσθέσατε πολλές φωτογραφίες σήμερα. Δοκιμάστε ξανά αύριο.",
+      "photo_type": "Μια φωτογραφία πρέπει να είναι εικόνα JPEG, PNG ή WebP.",
+      "file_rejected": "Αυτό το αρχείο δεν μπορεί να χρησιμοποιηθεί. Ανεβάστε μια εικόνα JPEG, PNG, WebP ή SVG λογικού μεγέθους.",
+      "issue_closed": "Αυτό το πρόβλημα είναι κλειστό για νέα σχόλια.",
+      "flower_cap": "Έχετε ήδη δώσει σε αυτή την ιστορία και τα {max} λουλούδια σας.",
+      "too_many_regions": "Μπορείτε να παρακολουθείτε έως {max} περιφέρειες ταυτόχρονα.",
+      "too_many_watches": "Μπορείτε να παρακολουθείτε έως {max} ενημερώσεις ταυτόχρονα. Σταματήστε πρώτα την παρακολούθηση μίας.",
+      "visitor_message_too_long": "Αυτό το μήνυμα έχει {length} χαρακτήρες· χωρίς λογαριασμό το όριο είναι {limit}. Συνδεθείτε για να κάνετε μεγαλύτερες ερωτήσεις.",
+      "visitor_rate_limited": "Πάρα πολλές ερωτήσεις προς τον βοηθό από αυτή τη διεύθυνση. Συνδεθείτε για να συνεχίσετε ή δοκιμάστε ξανά αργότερα.",
+      "assistant_failed": "Ο βοηθός αντιμετώπισε σφάλμα. Δοκιμάστε ξανά.",
+      "assistant_unavailable": "Ο βοηθός δεν είναι διαθέσιμος αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.",
+      "turn_too_long": "Ο βοηθός χρειάστηκε πολύ χρόνο και διακόπηκε. Ρωτήστε ξανά, ίσως σε μικρότερα βήματα.",
+      "turn_restarted": "Ο βοηθός διακόπηκε από επανεκκίνηση του διακομιστή. Ρωτήστε ξανά.",
+      "turn_lost": "Ο βοηθός σταμάτησε να απαντά, πιθανώς επειδή έγινε επανεκκίνηση ενός διακομιστή. Ρωτήστε ξανά.",
+      "turn_failed": "Ο βοηθός αντιμετώπισε εσωτερικό σφάλμα και η απάντηση διακόπηκε. Δοκιμάστε ξανά."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Επιβεβαιώστε το email σας για να δημοσιεύετε, να σχολιάζετε και να παρακολουθείτε θέματα. Θα βρείτε τον σύνδεσμο στα εισερχόμενά σας.",
+    "sent_check_inbox": "Στάλθηκε — ελέγξτε τα εισερχόμενά σας.",
+    "sending": "Αποστολή…",
+    "resend_email": "Επαναποστολή email"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Αυτό το αποθηκευμένο γράφημα χρησιμοποιεί την παλιά ενσωματωμένη μορφή και δεν μπορεί πλέον να εμφανιστεί. Προσθέστε το ξανά από τον πίνακα ελέγχου ποιότητας δεδομένων."
+  },
+  "user_avatar": {
+    "signed_in": "Συνδεδεμένος"
+  },
+  "maplibre": {
+    "zoom_in": "Μεγέθυνση",
+    "zoom_out": "Σμίκρυνση",
+    "reset_bearing": "Σύρετε για να περιστρέψετε τον χάρτη, κάντε κλικ για επαναφορά του βορρά",
+    "toggle_attribution": "Εμφάνιση/απόκρυψη αναφοράς πηγών",
+    "map_feedback": "Σχόλια για τον χάρτη",
+    "map": "Χάρτης",
+    "map_marker": "Δείκτης χάρτη",
+    "close_popup": "Κλείσιμο αναδυόμενου παραθύρου",
+    "osm_attribution": "© συντελεστές του {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Άγνωστο γράφημα"
+  },
+  "viz_embed": {
+    "unknown_type": "Άγνωστος τύπος οπτικοποίησης."
   }
 }

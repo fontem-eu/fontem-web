@@ -60,8 +60,11 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
       <li><strong>{{ $t('privacy.erase') }}</strong> {{ $t('privacy.your_data_right_to_be_forgotten') }}</li>
       <li><strong>{{ $t('privacy.port') }}</strong> {{ $t('privacy.your_data_to_another_service') }}</li>
     </ul>
-    <p>{{ $t('privacy.to_exercise_any_of_these_rights_contact_') }}<a href="mailto:privacy@dargle.eu">privacy@dargle.eu</a>.
-    </p>
+    <i18n-t keypath="privacy.exercise_rights_contact" tag="p">
+      <template #email>
+        <a href="mailto:privacy@dargle.eu" translate="no">{{ 'privacy@dargle.eu' }}</a>
+      </template>
+    </i18n-t>
     <p>{{ $t('privacy.you_also_have_the_right_to_lodge') }}</p>
 
     <h2>{{ $t('privacy.cookies') }}</h2>

@@ -29,10 +29,10 @@ const toasts = toast._toasts
         :data-toast-id="t.id"
         @click="toast.dismiss(t.id)"
       >
-        <span class="toast-icon" aria-hidden="true">
+        <span class="toast-icon" aria-hidden="true" translate="no">
           <template v-if="t.kind === 'success'">✓</template>
           <template v-else-if="t.kind === 'error'">✕</template>
-          <template v-else>i</template>
+          <template v-else>{{ 'i' }}</template>
         </span>
         <span class="toast-text">{{ t.text }}</span>
       </button>

@@ -2,8 +2,10 @@
 import { ref, onMounted, computed } from 'vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtDateTime, useDocTitle } from './dqFormat.js'
+import { apiError } from '../../api/apiError.js'
 
-onMounted(() => { document.title = 'Triple Store — Dargle' })
+useDocTitle('triples_d_q.doc_title')
 
 const data = ref(null)
 const loading = ref(true)
@@ -19,7 +21,7 @@ onMounted(async () => {
       // shows real content without a click.
       if (data.value.graphs?.length) selectedIri.value = data.value.graphs[0].iri
     } else {
-      error.value = `HTTP ${r.status}`
+      error.value = (await apiError(r)).message
     }
   } catch (e) {
     error.value = e.message
@@ -77,11 +79,7 @@ function shortenIri(iri) {
 
 const generatedAt = computed(() => {
   if (!data.value?.generated_at) return null
-  try {
-    return new Date(data.value.generated_at).toLocaleString()
-  } catch {
-    return data.value.generated_at
-  }
+  return fmtDateTime(data.value.generated_at)
 })
 </script>
 
@@ -91,10 +89,9 @@ const generatedAt = computed(() => {
       <div>
         <router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link>
         <h1>{{ $t('triples_d_q.triple_store') }}</h1>
-        <p class="dq-sub">
-          {{ $t('triples_d_q.rdf_inventory_in_the_virtuoso_store') }}
-          <code>http://data.fontem.eu/graph/*</code>.
-        </p>
+        <i18n-t keypath="triples_d_q.subtitle" tag="p" class="dq-sub">
+          <template #graphs><code>{{ 'http://data.fontem.eu/graph/*' }}</code></template>
+        </i18n-t>
       </div>
       <ThemeToggle />
     </header>
@@ -106,7 +103,7 @@ const generatedAt = computed(() => {
       class="dq-error"
       data-testid="triples-dq-error"
     >
-      {{ $t('triples_d_q.could_not_load_triple_store_stats') }} {{ error }}
+      {{ $t('triples_d_q.load_error', { error }) }}
     </div>
 
     <div
@@ -115,10 +112,9 @@ const generatedAt = computed(() => {
       data-testid="triples-dq-unconfigured"
     >
       <h2>{{ $t('triples_d_q.virtuoso_not_configured_in_this_environm') }}</h2>
-      <p>
-        {{ $t('triples_d_q.this_environment_has_no_rdf_store') }}
-        <code>{{ $t('triples_d_q.virtuoso_sparql_url') }}</code> {{ $t('triples_d_q.is_set_on_the_gmr_api_deployment') }}
-      </p>
+      <i18n-t keypath="triples_d_q.no_rdf_store" tag="p">
+        <template #setting><code>{{ 'VIRTUOSO_SPARQL_URL' }}</code></template>
+      </i18n-t>
     </div>
 
     <template v-else>
@@ -126,23 +122,23 @@ const generatedAt = computed(() => {
         <PocketableChart
 chart-key="triples_total"
           chart="stat"
-          :chart-props="{ value: totalTriples.toLocaleString(), label: 'Total triples' }"
-          name="Total triples"
+          :chart-props="{ value: fmtNum(totalTriples), label: $t('triples_d_q.total_triples') }"
+          :name="$t('triples_d_q.total_triples')"
           data-testid="triples-total"
         />
         <PocketableChart
 chart-key="triples_graphs"
           chart="stat"
-          :chart-props="{ value: graphCount.toLocaleString(), label: 'Named graphs' }"
-          name="Named graphs"
+          :chart-props="{ value: fmtNum(graphCount), label: $t('triples_d_q.named_graphs') }"
+          :name="$t('triples_d_q.named_graphs')"
           data-testid="triples-graph-count"
         />
         <PocketableChart
 v-if="generatedAt"
           chart-key="triples_snapshot"
           chart="stat"
-          :chart-props="{ value: generatedAt, label: 'Snapshot taken' }"
-          name="Snapshot taken"
+          :chart-props="{ value: generatedAt, label: $t('triples_d_q.snapshot_taken') }"
+          :name="$t('triples_d_q.snapshot_taken')"
         />
       </div>
 
@@ -161,8 +157,8 @@ v-if="generatedAt"
             @click="selectedIri = g.iri"
             @keydown.enter="selectedIri = g.iri"
           >
-            <span class="graph-row-label">{{ g.label }}</span>
-            <span class="graph-row-count">{{ g.triples.toLocaleString() }}</span>
+            <span class="graph-row-label" translate="no">{{ g.label }}</span>
+            <span class="graph-row-count">{{ fmtNum(g.triples) }}</span>
           </li>
         </ul>
         <details class="dq-collapsible">
@@ -177,7 +173,7 @@ v-if="generatedAt"
         class="dq-section"
         data-testid="triples-graph-detail"
       >
-        <h2>
+        <h2 translate="no">
           {{ selected.label }}
           <span class="graph-iri-suffix">— {{ selected.iri }}</span>
         </h2>
@@ -192,8 +188,9 @@ v-if="classBars.length" chart-key="triples_classes"
               :chart-props="{ data: classBars, maxBars: 15 }"
               :name="$t('triples_d_q.top_classes')"
             />
-            <p v-else class="dq-empty-inline">{{ $t('triples_d_q.no') }}<code>rdf:type</code> {{ $t('triples_d_q.assertions_in_this_graph') }}
-            </p>
+            <i18n-t v-else keypath="triples_d_q.no_type_assertions" tag="p" class="dq-empty-inline">
+              <template #predicate><code>{{ 'rdf:type' }}</code></template>
+            </i18n-t>
           </div>
           <div>
             <h3>{{ $t('triples_d_q.top_predicates') }}<span class="dq-count">({{ selected.top_predicates.length }})</span></h3>

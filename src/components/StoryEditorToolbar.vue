@@ -13,6 +13,8 @@
  * Children render as plain buttons with shared styling so a future
  * theme swap (token-only colours, dark mode, etc.) hits one place.
  */
+import { useI18n } from 'vue-i18n'
+
 const props = defineProps({
   editor: { type: Object, required: true },
 })
@@ -25,8 +27,10 @@ const emit = defineEmits(['upload-image', 'insert-widget'])
 // respectively — the names look similar so a comment is cheaper than
 // the inevitable follow-up bug report.
 
+const { t } = useI18n()
+
 function setLink() {
-  const url = globalThis.prompt('Enter URL')
+  const url = globalThis.prompt(t('story_editor_toolbar.enter_url'))
   if (url) props.editor.chain().focus().setLink({ href: url }).run()
 }
 </script>
@@ -40,33 +44,37 @@ function setLink() {
         class="tb-btn"
         :class="{ active: editor.isActive('bold') }"
         :title="$t('story_editor_toolbar.bold_b')"
+        :aria-label="$t('story_editor_toolbar.bold')"
         data-testid="tb-bold"
         @click="editor.chain().focus().toggleBold().run()"
-      ><b>B</b></button>
+      ><b>{{ $t('story_editor_toolbar.bold_letter') }}</b></button>
       <button
         type="button"
         class="tb-btn"
         :class="{ active: editor.isActive('italic') }"
         :title="$t('story_editor_toolbar.italic_i')"
+        :aria-label="$t('story_editor_toolbar.italic')"
         data-testid="tb-italic"
         @click="editor.chain().focus().toggleItalic().run()"
-      ><i>I</i></button>
+      ><i>{{ $t('story_editor_toolbar.italic_letter') }}</i></button>
       <button
         type="button"
         class="tb-btn"
         :class="{ active: editor.isActive('underline') }"
         :title="$t('story_editor_toolbar.underline_u')"
+        :aria-label="$t('story_editor_toolbar.underline')"
         data-testid="tb-underline"
         @click="editor.chain().focus().toggleUnderline().run()"
-      ><u>U</u></button>
+      ><u>{{ $t('story_editor_toolbar.underline_letter') }}</u></button>
       <button
         type="button"
         class="tb-btn"
         :class="{ active: editor.isActive('strike') }"
         :title="$t('story_editor_toolbar.strikethrough')"
+        :aria-label="$t('story_editor_toolbar.strikethrough')"
         data-testid="tb-strike"
         @click="editor.chain().focus().toggleStrike().run()"
-      ><s>S</s></button>
+      ><s>{{ $t('story_editor_toolbar.strikethrough_letter') }}</s></button>
       <button
         type="button"
         class="tb-btn"

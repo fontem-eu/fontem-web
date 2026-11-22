@@ -129,7 +129,7 @@ onMounted(() => {
           <tbody>
             <tr v-for="user in page.users" :key="user.id" :data-testid="`admin-users-row-${user.id}`">
               <td>
-                <div class="adu-name">{{ user.name || '—' }}</div>
+                <div class="adu-name" translate="no">{{ user.name || '—' }}</div>
                 <div class="adu-email">
                   {{ user.email }}
                   <span

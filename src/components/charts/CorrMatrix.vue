@@ -13,6 +13,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { divergingColor, inkFor, corrStrength } from '../../utils/vizPalette.js'
+import { useLang } from '../../composables/useLang.js'
 
 const props = defineProps({
   vars: { type: Array, default: () => [] },
@@ -20,6 +21,11 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
+// Decimals in the reader's language ("0,25").
+const { lang } = useLang()
+const fmtNum = (n, digits) => new Intl.NumberFormat(lang.value || undefined, {
+  minimumFractionDigits: digits, maximumFractionDigits: digits,
+}).format(n)
 
 const CELL = 46
 const LABEL = 96
@@ -35,7 +41,7 @@ const textColor = (r) => (r == null ? 'var(--text)' : inkFor(cellColor(r)))
 const fmtR = (r) => {
   if (r == null) return '—'
   const sign = r < 0 ? '−' : ''
-  return sign + Math.abs(r).toFixed(2)
+  return sign + fmtNum(Math.abs(r), 2)
 }
 
 // Cell label: plain-language strength; blank on the diagonal (self ×  self).
@@ -57,14 +63,17 @@ const readout = computed(() => {
   if (i === j) return { pair: props.vars[i], text: t('corr_matrix.self'), r: null }
   const s = corrStrength(r)
   let text = s ? t(`corr_matrix.${s}`) : '—'
-  if (s && s !== 'none' && r < 0) text += ` (${t('corr_matrix.inverse')})`
+  if (s && s !== 'none' && r < 0) text = t('corr_matrix.inverse_strength', { strength: text })
   return { pair: `${props.vars[i]} × ${props.vars[j]}`, text, r }
 })
 
 const legendStops = [-1, -0.5, 0, 0.5, 1]
-const thresholdHint = computed(() =>
-  `|r| < 0.2 ${t('corr_matrix.none')} · 0.2–0.4 ${t('corr_matrix.mild')} · `
-  + `0.4–0.7 ${t('corr_matrix.moderate')} · ≥ 0.7 ${t('corr_matrix.strong')}`)
+// A legend of four items, not a sentence: each item is its own label.
+const thresholdHint = computed(() => {
+  const [a, b, c] = [0.2, 0.4, 0.7].map((n) => fmtNum(n, 1))
+  return `|r| < ${a} ${t('corr_matrix.none')} · ${a}–${b} ${t('corr_matrix.mild')} · `
+    + `${b}–${c} ${t('corr_matrix.moderate')} · ≥ ${c} ${t('corr_matrix.strong')}`
+})
 </script>
 
 <template>
@@ -111,7 +120,7 @@ v-for="(r, j) in row" :key="'c' + i + '_' + j"
     </svg>
     <div v-if="readout" class="cm-readout" data-testid="cm-readout">
       <strong>{{ readout.pair }}</strong>: {{ readout.text }}
-      <span v-if="readout.r != null" class="cm-readout-r">r = {{ fmtR(readout.r) }}</span>
+      <span v-if="readout.r != null" class="cm-readout-r" translate="no">{{ `r = ${fmtR(readout.r)}` }}</span>
     </div>
     <div v-else-if="k >= 2" class="cm-readout cm-readout--hint" data-testid="cm-hint">
       {{ t('corr_matrix.hint') }}

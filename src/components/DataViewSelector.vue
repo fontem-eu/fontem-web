@@ -108,7 +108,7 @@ const currentLabel = computed(() => {
           <div
             class="dvs-dropdown-group"
             :class="{ 'dvs-dropdown-group--disabled': g.disabled }"
-          >{{ $t(g.label) }}{{ g.disabled ? ' (no data)' : '' }}</div>
+          >{{ $t(g.label) }}<template v-if="g.disabled"> {{ $t('app.no_data_paren') }}</template></div>
           <button
             v-for="v in g.views"
             :key="v.key"

@@ -3,8 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Lobbying Data Quality — Dargle' })
+useDocTitle('lobbying_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -28,28 +29,28 @@ const spenderBars = computed(() => (data.value?.top_spenders || []).map(s => ({ 
         <PocketableChart
           chart="stat"
           chart-key="lobbying_total"
-          :chart-props="{ value: data.total.toLocaleString(), label: 'Lobbyists' }"
-          name="Lobbyists"
+          :chart-props="{ value: fmtNum(data.total), label: $t('lobbying_d_q.lobbyists') }"
+          :name="$t('lobbying_d_q.lobbyists')"
         />
         <PocketableChart
           chart="stat"
           chart-key="lobbying_ep_passes"
-          :chart-props="{ value: data.with_ep_passes.toLocaleString(), label: 'EP Pass Holders' }"
-          name="EP Pass Holders"
+          :chart-props="{ value: fmtNum(data.with_ep_passes), label: $t('lobbying_d_q.ep_pass_holders') }"
+          :name="$t('lobbying_d_q.ep_pass_holders')"
         />
         <PocketableChart
           chart="stat"
           chart-key="lobbying_matched"
-          :chart-props="{ value: data.matched_to_company.toLocaleString(), label: 'Matched to Company' }"
-          name="Matched to Company"
+          :chart-props="{ value: fmtNum(data.matched_to_company), label: $t('lobbying_d_q.matched_to_company') }"
+          :name="$t('lobbying_d_q.matched_to_company')"
         />
       </div>
       <div class="dq-gauges">
         <PocketableChart
           chart="gauge"
           chart-key="lobbying_match_rate"
-          :chart-props="{ value: data.match_rate, label: 'Company Match Rate' }"
-          name="Company Match Rate"
+          :chart-props="{ value: data.match_rate, label: $t('lobbying_d_q.company_match_rate') }"
+          :name="$t('lobbying_d_q.company_match_rate')"
         />
       </div>
       <section class="dq-section">
@@ -57,7 +58,7 @@ const spenderBars = computed(() => (data.value?.top_spenders || []).map(s => ({ 
         <PocketableChart
           chart="ts_bar"
           chart-key="lobbying_registrations_timeline"
-          :chart-props="{ data: regTimeline, valueLabel: 'Registrations' }"
+          :chart-props="{ data: regTimeline, valueLabel: $t('lobbying_d_q.registrations') }"
           :name="$t('lobbying_d_q.registrations_over_time')"
         />
       </section>
@@ -86,7 +87,7 @@ const spenderBars = computed(() => (data.value?.top_spenders || []).map(s => ({ 
           chart="bar_h"
           chart-key="lobbying_top_companies"
           :chart-props="{ data: companyBars, maxBars: 20, color: '#0a66c2' }"
-          name="Most-represented companies"
+          :name="$t('lobbying_d_q.most_represented_companies')"
         />
       </section>
       <section v-if="categoryBars.length" class="dq-section">
@@ -95,7 +96,7 @@ const spenderBars = computed(() => (data.value?.top_spenders || []).map(s => ({ 
           chart="bar_h"
           chart-key="lobbying_by_category"
           :chart-props="{ data: categoryBars, maxBars: 15, color: '#7c3aed' }"
-          name="Registrant category mix"
+          :name="$t('lobbying_d_q.registrant_category_mix')"
         />
       </section>
       <section v-if="spenderBars.length" class="dq-section">
@@ -105,7 +106,7 @@ const spenderBars = computed(() => (data.value?.top_spenders || []).map(s => ({ 
           chart="bar_h"
           chart-key="lobbying_top_spenders"
           :chart-props="{ data: spenderBars, maxBars: 20, format: 'eur', color: '#16a34a' }"
-          name="Top declared spenders"
+          :name="$t('lobbying_d_q.top_declared_spenders')"
         />
       </section>
     </template>

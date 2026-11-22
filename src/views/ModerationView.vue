@@ -3,6 +3,11 @@ import { getAccessToken } from '../api/session.js'
 import { ref, onMounted } from 'vue'
 import { getModerationLog } from '../api/community.js'
 import DiscussionQueue from '../components/discussions/DiscussionQueue.vue'
+import { useI18n } from 'vue-i18n'
+import { currentLang } from '../composables/useLang.js'
+import { apiError } from '../api/apiError.js'
+
+const { t } = useI18n()
 
 const activeTab = ref('discussions')
 const flaggedItems = ref([])
@@ -11,7 +16,7 @@ const loading = ref(true)
 const error = ref(null)
 
 onMounted(async () => {
-  document.title = 'Moderation — Dargle'
+  document.title = `${t('moderation.moderation')} — Dargle`
   await fetchData()
 })
 
@@ -41,10 +46,7 @@ async function reviewFlag(flagId, action) {
       },
       body: JSON.stringify({ action }),
     })
-    if (!res.ok) {
-      const text = await res.text().catch(() => '')
-      throw new Error(`HTTP ${res.status}: ${text}`)
-    }
+    if (!res.ok) throw await apiError(res)
     await fetchData()
   } catch (err) {
     error.value = err.message
@@ -54,7 +56,7 @@ async function reviewFlag(flagId, action) {
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
+    return new Date(dateStr).toLocaleDateString(currentLang() || undefined, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -113,10 +115,10 @@ function formatDate(dateStr) {
         data-testid="moderation-flag-item"
       >
         <div class="mod-flag-top">
-          <span class="mod-flag-reason">{{ item.reason || 'No reason given' }}</span>
-          <span class="mod-flag-count">{{ item.flag_count ?? 1 }} flag(s)</span>
+          <span class="mod-flag-reason">{{ item.reason || $t('moderation.no_reason_given') }}</span>
+          <span class="mod-flag-count">{{ $t('moderation.flags_count', item.flag_count ?? 1, { count: item.flag_count ?? 1 }) }}</span>
         </div>
-        <div v-if="item.content_preview" class="mod-flag-preview">{{ item.content_preview }}</div>
+        <div v-if="item.content_preview" class="mod-flag-preview" data-i18n-content>{{ item.content_preview }}</div>
         <div class="mod-flag-actions">
           <button
             class="mod-action-btn mod-dismiss"
@@ -146,7 +148,7 @@ function formatDate(dateStr) {
           <span class="mod-log-date">{{ formatDate(entry.created_at) }}</span>
         </div>
         <div class="mod-log-detail">
-          <span v-if="entry.moderator" class="mod-log-by">by {{ entry.moderator }}</span>
+          <span v-if="entry.moderator" class="mod-log-by">{{ $t('moderation.by_moderator', { moderator: entry.moderator }) }}</span>
           <span v-if="entry.target" class="mod-log-target">{{ entry.target }}</span>
           <span v-if="entry.reason" class="mod-log-reason">— {{ entry.reason }}</span>
         </div>

@@ -29,6 +29,7 @@ import * as api from '../../src/api/countries.js'
 import CountryView from '../../src/views/CountryView.vue'
 import CountriesView from '../../src/views/CountriesView.vue'
 import StackedShareBars from '../../src/components/charts/StackedShareBars.vue'
+import { ApiError } from '../../src/api/apiError.js'
 
 const member = (code, iso2, label) => ({
   code, iso2, label, perspective: 'reporter', reporter: true,
@@ -93,7 +94,7 @@ beforeEach(() => {
   api.listCountries.mockResolvedValue({ countries: [] })
   api.getCountryWealth.mockImplementation(async (code) => {
     if (WEALTH[code]) return WEALTH[code]
-    throw new Error('HTTP 404: wealth data covers EU member states only')
+    throw new ApiError(404, 'wealth data covers EU member states only')
   })
   api.listCountryWealth.mockResolvedValue(COMPARISON)
 })

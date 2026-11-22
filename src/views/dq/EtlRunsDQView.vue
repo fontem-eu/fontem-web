@@ -1,12 +1,16 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
 import { fetchEtlRuns } from '../../api/atlas.js'
+import { currentLang } from '../../composables/useLang.js'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => {
-  document.title = 'ETL Runs — Dargle Data Quality'
-})
+const { t } = useI18n()
+useDocTitle('etl_runs_d_q.doc_title')
+
+const RUN_LIMIT = 100
 
 const loading = ref(true)
 const error = ref(null)
@@ -19,7 +23,7 @@ async function load() {
   try {
     const data = await fetchEtlRuns({
       status: statusFilter.value || undefined,
-      limit: 100,
+      limit: RUN_LIMIT,
     })
     runs.value = Array.isArray(data) ? data : []
   } catch (e) {
@@ -58,16 +62,23 @@ const stats = computed(() => {
   return t
 })
 
+// "850 ms", "42 s", "7 min", "1.5 h", with the units in the reader's language.
+function fmtUnit(value, unit, digits = 0) {
+  return new Intl.NumberFormat(currentLang() || undefined, {
+    style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: digits,
+  }).format(value)
+}
+
 function fmtDuration(run) {
   if (!run.finished_at) return run.status === 'running' ? '…' : '—'
   const ms = new Date(run.finished_at) - new Date(run.started_at)
   if (!Number.isFinite(ms) || ms < 0) return '—'
-  if (ms < 1000) return `${ms} ms`
+  if (ms < 1000) return fmtUnit(ms, 'millisecond')
   const sec = Math.round(ms / 1000)
-  if (sec < 60) return `${sec} s`
+  if (sec < 60) return fmtUnit(sec, 'second')
   const min = Math.round(sec / 60)
-  if (min < 60) return `${min} min`
-  return `${(min / 60).toFixed(1)} h`
+  if (min < 60) return fmtUnit(min, 'minute')
+  return fmtUnit(min / 60, 'hour', 1)
 }
 
 function fmtStarted(run) {
@@ -80,6 +91,18 @@ function rowStatus(run) {
   if (isCrashed(run)) return 'crashed'
   return run.status
 }
+
+// The statuses events.etl_run records (plus the derived "crashed"); any
+// other value is shown as sent.
+const STATUS_KEYS = {
+  success: 'etl_runs_d_q.success',
+  failed: 'etl_runs_d_q.failed',
+  running: 'etl_runs_d_q.running',
+  crashed: 'etl_runs_d_q.status_crashed',
+}
+function statusLabel(status) {
+  return STATUS_KEYS[status] ? t(STATUS_KEYS[status]) : status
+}
 </script>
 
 <template>
@@ -88,20 +111,22 @@ function rowStatus(run) {
       <div>
         <router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link>
         <h1>{{ $t('etl_runs_d_q.etl_runs') }}</h1>
-        <p class="dq-sub">{{ $t('etl_runs_d_q.recent_cronjob_invocations_from') }}<code>events.etl_run</code>. Replaces the legacy Uptime-Kuma pings; one row per loader run.</p>
+        <i18n-t keypath="etl_runs_d_q.subtitle" tag="p" class="dq-sub">
+          <template #table><code>{{ 'events.etl_run' }}</code></template>
+        </i18n-t>
       </div>
       <ThemeToggle />
     </header>
 
     <div v-if="loading" class="dq-loading">{{ $t('app.loading_2') }}</div>
-    <div v-else-if="error" class="dq-error">Failed to load: {{ error }}</div>
+    <div v-else-if="error" class="dq-error">{{ $t('etl_runs_d_q.load_error', { error }) }}</div>
     <template v-else>
       <div class="dq-stats">
-        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: stats.total.toLocaleString(), label: 'Runs (last 100)' }" name="Runs (last 100)" />
-        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: stats.success.toLocaleString(), label: 'Successful' }" name="Successful" />
-        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: stats.failed.toLocaleString(), label: 'Failed' }" name="Failed" />
-        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: stats.running.toLocaleString(), label: 'In progress' }" name="In progress" />
-        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: stats.crashed.toLocaleString(), label: 'Crashed (running >6h)' }" name="Crashed (running >6h)" />
+        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: fmtNum(stats.total), label: $t('etl_runs_d_q.runs_last_n', { count: fmtNum(RUN_LIMIT) }) }" :name="$t('etl_runs_d_q.runs_last_n', { count: fmtNum(RUN_LIMIT) })" />
+        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: fmtNum(stats.success), label: $t('etl_runs_d_q.successful') }" :name="$t('etl_runs_d_q.successful')" />
+        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: fmtNum(stats.failed), label: $t('etl_runs_d_q.failed') }" :name="$t('etl_runs_d_q.failed')" />
+        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: fmtNum(stats.running), label: $t('etl_runs_d_q.in_progress') }" :name="$t('etl_runs_d_q.in_progress')" />
+        <PocketableChart :savable="false" chart="stat" :chart-props="{ value: fmtNum(stats.crashed), label: $t('etl_runs_d_q.crashed_running_6h') }" :name="$t('etl_runs_d_q.crashed_running_6h')" />
       </div>
 
       <div class="dq-filters">
@@ -117,11 +142,9 @@ function rowStatus(run) {
 
       <section class="dq-section">
         <h2>{{ $t('etl_runs_d_q.recent_runs') }}</h2>
-        <div v-if="runs.length === 0" class="dq-empty">
-          No runs recorded yet. ETL CronJobs are still suspended, or the
-          events.etl_run table hasn't been bootstrapped — check the
-          gitops infra bootstrap job.
-        </div>
+        <i18n-t v-if="runs.length === 0" keypath="etl_runs_d_q.no_runs" tag="div" class="dq-empty">
+          <template #table><code>{{ 'events.etl_run' }}</code></template>
+        </i18n-t>
         <table v-else class="dq-table">
           <thead>
             <tr>
@@ -139,13 +162,13 @@ function rowStatus(run) {
               :key="r.run_id"
               :class="['row', `row-${rowStatus(r)}`]"
             >
-              <td class="mono">{{ r.cronjob_name }}</td>
+              <td class="mono" translate="no">{{ r.cronjob_name }}</td>
               <td class="mono">{{ fmtStarted(r) }}</td>
               <td>{{ fmtDuration(r) }}</td>
               <td>
-                <span :class="['pill', `pill-${rowStatus(r)}`]">{{ rowStatus(r) }}</span>
+                <span :class="['pill', `pill-${rowStatus(r)}`]">{{ statusLabel(rowStatus(r)) }}</span>
               </td>
-              <td class="mono">{{ r.image_tag || '—' }}</td>
+              <td class="mono" translate="no">{{ r.image_tag || '—' }}</td>
               <td class="summary">
                 <template v-if="r.status === 'failed' && r.error_message">
                   <details>

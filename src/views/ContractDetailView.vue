@@ -302,7 +302,7 @@ v-if="contract.contractor?.gmr_id"
           </details>
           <span v-else>—</span>
         </dd>
-        <dt>CPV</dt><dd>{{ contract.cpv_main || '—' }}</dd>
+        <dt>{{ $t('contracts.cpv') }}</dt><dd>{{ contract.cpv_main || '—' }}</dd>
         <dt>{{ $t('contract_detail.award_date') }}</dt><dd>{{ contract.award_date || '—' }}</dd>
       </dl>
 

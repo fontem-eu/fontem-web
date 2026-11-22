@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { currentLang } from '../composables/useLang.js'
 import { currentUser, setSessionAvatar, setSessionName } from '../api/session.js'
 import { getUserProfile, updateMyProfile, uploadAvatar } from '../api/community.js'
 import { fetchClientRegion } from '../api/geo.js'
@@ -11,6 +13,7 @@ import GettingStartedCard from '../components/GettingStartedCard.vue'
 import AchievementBadges from '../components/AchievementBadges.vue'
 
 const route = useRoute()
+const { t, te } = useI18n()
 const profile = ref(null)
 const loading = ref(true)
 const error = ref(null)
@@ -26,6 +29,18 @@ const ENTITY_ROUTE = {
   investigation: (id) => `/investigations/${id}`,
   dossier: (id) => `/dossiers/${id}`,
 }
+// The activity log's entity types and actions (fontem-community-api: the
+// services' ActivityService.record calls, plus the audit middleware's generic
+// "request" entries, whose action is the HTTP method). One added there
+// without a label here reads as a generic line, never as a raw key.
+function activityBadge(e) {
+  const key = `user_profile.ent_${e.entity_type}`
+  return te(key, 'en') ? t(key) : t('user_profile.ent_other')
+}
+function activityText(e) {
+  const key = `user_profile.activity_${e.action}`
+  return t(te(key, 'en') ? key : 'user_profile.activity_other', { entity: e.summary })
+}
 function activityLink(e) {
   if (e.action === 'deleted') return null
   const make = ENTITY_ROUTE[e.entity_type]
@@ -35,7 +50,7 @@ function activityLink(e) {
 function formatDate(v) {
   if (!v) return ''
   try {
-    return new Date(v).toLocaleDateString(undefined,
+    return new Date(v).toLocaleDateString(currentLang() || undefined,
       { year: 'numeric', month: 'long', day: 'numeric' })
   } catch { return '' }
 }
@@ -406,12 +421,12 @@ async function saveReposition() {
           <h2 class="profile-h2">{{ $t('user_profile.recent_activity') }}</h2>
           <ul v-if="profile.recent_activity.length" class="profile-activity" data-testid="profile-activity">
             <li v-for="(e, i) in profile.recent_activity" :key="i" class="profile-activity-item">
-              <span class="profile-activity-badge">{{ $t('user_profile.ent_' + e.entity_type) }}</span>
+              <span class="profile-activity-badge">{{ activityBadge(e) }}</span>
               <RouterLink v-if="activityLink(e)" :to="activityLink(e)" class="profile-activity-text">
-                {{ $t('user_profile.activity_' + e.action, { entity: e.summary }) }}
+                {{ activityText(e) }}
               </RouterLink>
               <span v-else class="profile-activity-text">
-                {{ $t('user_profile.activity_' + e.action, { entity: e.summary }) }}
+                {{ activityText(e) }}
               </span>
               <span v-if="e.created_at" class="profile-activity-date">{{ formatDate(e.created_at) }}</span>
             </li>

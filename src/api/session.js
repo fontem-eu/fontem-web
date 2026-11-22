@@ -25,6 +25,7 @@
  * call re-checks server-side. Reads here are tolerant of corruption.
  */
 import { reactive, computed } from 'vue'
+import { apiError } from './apiError.js'
 
 
 // In-memory only. Survives navigation (SPA), dies on tab close.
@@ -162,8 +163,7 @@ export async function login(email, password) {
     body: JSON.stringify({ email, password }),
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || `HTTP ${res.status}`)
+    throw await apiError(res, { fallback: null })
   }
   _accept(await res.json())
 }
@@ -177,8 +177,7 @@ export async function register(email, password, name) {
     body: JSON.stringify({ email, password, name }),
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || `HTTP ${res.status}`)
+    throw await apiError(res, { fallback: null })
   }
   _accept(await res.json())
 }
@@ -192,8 +191,7 @@ export async function loginWithGoogle(credential) {
     body: JSON.stringify({ credential }),
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || `HTTP ${res.status}`)
+    throw await apiError(res, { fallback: null })
   }
   _accept(await res.json())
 }
@@ -343,8 +341,7 @@ export async function verifyEmail(token) {
     body: JSON.stringify({ token }),
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || 'Verification link is invalid or expired.')
+    throw await apiError(res, { fallback: 'errors.verify_link_invalid' })
   }
   // Pull a fresh user object (now verified) into the store.
   await refresh()
@@ -359,8 +356,7 @@ export async function resendVerification() {
     headers: getAccessToken() ? { Authorization: `Bearer ${getAccessToken()}` } : {},
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || 'Could not resend the verification email.')
+    throw await apiError(res, { fallback: 'errors.resend_failed' })
   }
 }
 
@@ -376,7 +372,7 @@ export async function forgotPassword(email) {
   // The server always 200s; surface a generic error only on a true
   // transport/5xx failure so we never hint at account existence.
   if (!res.ok && res.status >= 500) {
-    throw new Error('Something went wrong. Please try again.')
+    throw await apiError(res, { fallback: 'errors.try_again' })
   }
 }
 
@@ -390,8 +386,7 @@ export async function resetPassword(token, newPassword) {
     body: JSON.stringify({ token, new_password: newPassword }),
   })
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}))
-    throw new Error(data.detail || 'Reset link is invalid or expired.')
+    throw await apiError(res, { fallback: 'errors.reset_link_invalid' })
   }
 }
 

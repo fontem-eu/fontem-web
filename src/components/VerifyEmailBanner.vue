@@ -35,11 +35,10 @@ async function onResend() {
     data-testid="verify-email-banner"
   >
     <span class="verify-banner-text">
-      Confirm your email to publish, comment, and follow topics. Check
-      your inbox for the link.
+      {{ $t('verify_email_banner.confirm_your_email') }}
     </span>
     <span v-if="sent" class="verify-banner-sent" data-testid="verify-banner-sent">
-      Sent — check your inbox.
+      {{ $t('verify_email_banner.sent_check_inbox') }}
     </span>
     <button
       v-else
@@ -48,7 +47,7 @@ async function onResend() {
       data-testid="verify-banner-resend"
       @click="onResend"
     >
-      {{ sending ? 'Sending…' : 'Resend email' }}
+      {{ sending ? $t('verify_email_banner.sending') : $t('verify_email_banner.resend_email') }}
     </button>
     <span v-if="error" class="verify-banner-error">{{ error }}</span>
   </output>

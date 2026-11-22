@@ -22,8 +22,10 @@ const props = defineProps({
   entityKind: { type: String, default: null },
 })
 
+const { t } = useI18n()
+
 const pocketConfig = computed(() => ({ entityId: props.symbol }))
-const pocketName = computed(() => `${props.symbol} — Contracts`)
+const pocketName = computed(() => t('contracts.pocket_name', { name: props.symbol }))
 const rootRef = ref(null)
 const captureTarget = () => rootRef.value
 
@@ -157,6 +159,11 @@ watch(() => props.symbol, (sym) => {
 
 // A new UI language means the titles in that language.
 const { lang: uiLang } = useLang()
+
+/** A count in the reader's language ("4.268" in German). */
+function fmtCount(n) {
+  return Number(n).toLocaleString(uiLang.value || undefined)
+}
 watch(uiLang, () => {
   if (resolved.value) reloadSorted()
   else if (props.symbol) loadContracts(props.symbol)
@@ -210,7 +217,7 @@ const isAuthorityView = computed(() => {
   return (data.value?.contracts || []).some((c) => 'contractor_gmr_id' in c)
 })
 const counterpartyHeader = computed(
-  () => isAuthorityView.value ? 'Contractor' : 'Authority',
+  () => isAuthorityView.value ? t('contracts.contractor') : t('contracts.authority'),
 )
 const counterpartySortKey = computed(
   () => isAuthorityView.value ? 'contractor' : 'authority',
@@ -244,8 +251,6 @@ function counterpartyFor(c) {
   }
 }
 
-const { t } = useI18n()
-
 /** On hover, the published name of a counterparty shown in translation. */
 function counterpartyHint(c) {
   const original = counterpartyFor(c).original
@@ -256,7 +261,7 @@ const topAuthority = computed(() => {
   if (!data.value?.contracts?.length) return null
   const counts = {}
   for (const c of data.value.contracts) {
-    const a = c.authority || 'Unknown'
+    const a = c.authority || t('app.unknown')
     counts[a] = (counts[a] || 0) + 1
   }
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0]
@@ -266,7 +271,7 @@ const topCpv = computed(() => {
   if (!data.value?.contracts?.length) return null
   const counts = {}
   for (const c of data.value.contracts) {
-    const cpv = c.cpv || 'Unknown'
+    const cpv = c.cpv || t('app.unknown')
     counts[cpv] = (counts[cpv] || 0) + 1
   }
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0]
@@ -285,7 +290,7 @@ const topCpv = computed(() => {
     <div v-else-if="state === 'empty'" class="contracts-msg" data-testid="contracts-empty">
       <p>{{ $t('contracts.no_eu_public_procurement_data_found_for_') }}</p>
       <p class="contracts-note">
-        TED covers contracts above &euro;140K (services) / &euro;5.4M (works) across 27 EU member states.
+        {{ $t('contracts.ted_thresholds_note', { services: fmtEur(140_000), works: fmtEur(5_400_000), count: 27 }) }}
       </p>
     </div>
 
@@ -302,7 +307,7 @@ const topCpv = computed(() => {
       </div>
       <div class="contracts-summary" data-testid="contracts-summary">
         <div class="cs-card">
-          <span class="cs-num">{{ data.contract_count.toLocaleString() }}</span>
+          <span class="cs-num">{{ fmtCount(data.contract_count) }}</span>
           <span class="cs-label">{{ $t('app.contracts') }}</span>
         </div>
         <div class="cs-card">
@@ -324,9 +329,9 @@ const topCpv = computed(() => {
         <table class="contracts-table" data-testid="contracts-table">
           <thead>
             <tr>
-              <th class="sortable" @click="sortBy('award_date')">Date{{ indicator('award_date') }}</th>
-              <th class="sortable" @click="sortBy('title')">Title{{ indicator('title') }}</th>
-              <th class="sortable" @click="sortBy('value_eur')">Value{{ indicator('value_eur') }}</th>
+              <th class="sortable" @click="sortBy('award_date')">{{ $t('contracts.date') }}{{ indicator('award_date') }}</th>
+              <th class="sortable" @click="sortBy('title')">{{ $t('contracts.title') }}{{ indicator('title') }}</th>
+              <th class="sortable" @click="sortBy('value_eur')">{{ $t('contracts.value') }}{{ indicator('value_eur') }}</th>
               <th
                 class="sortable"
                 @click="sortBy(counterpartySortKey)"
@@ -396,8 +401,8 @@ const topCpv = computed(() => {
                   :to="contractPath(c.ted_notice_id)"
                   class="ted-link"
                   :data-testid="`contract-details-link-${c.ted_notice_id}`"
-                  :title="`Open contract details ${c.ted_notice_id}`"
-                >Details →</RouterLink>
+                  :title="$t('contracts.open_contract_details', { id: c.ted_notice_id })"
+                >{{ $t('contracts.details_link') }}</RouterLink>
                 <span v-else class="ted-none">—</span>
               </td>
             </tr>
@@ -460,8 +465,8 @@ const topCpv = computed(() => {
             :to="contractPath(c.ted_notice_id)"
             class="cc-ted-link"
             :data-testid="`contract-card-details-link-${c.ted_notice_id}`"
-            :aria-label="`Open contract details ${c.ted_notice_id}`"
-          >View details →</RouterLink>
+            :aria-label="$t('contracts.open_contract_details', { id: c.ted_notice_id })"
+          >{{ $t('contracts.view_details_link') }}</RouterLink>
         </div>
       </div>
     </div>

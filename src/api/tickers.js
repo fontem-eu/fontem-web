@@ -1,5 +1,6 @@
 import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
+import { apiError } from './apiError.js'
 
 const BASE = '/api/tickers'
 
@@ -16,8 +17,7 @@ export async function searchTickers(query, limit = 10) {
   const url = `${BASE}/search?query=${encodeURIComponent(query.trim())}&limit=${limit}`
   const res = await fetchRetrying(withLang(url))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }
@@ -35,8 +35,7 @@ export async function searchAll(query, limit = 10) {
   const url = `/api/search?q=${encodeURIComponent(query.trim())}&limit=${limit}`
   const res = await fetchRetrying(withLang(url))
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(`HTTP ${res.status}: ${text}`)
+    throw await apiError(res)
   }
   return res.json()
 }

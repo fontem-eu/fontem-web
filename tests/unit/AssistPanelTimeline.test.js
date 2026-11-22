@@ -102,6 +102,31 @@ describe('the turn renders in the order it happened', () => {
     ])
   })
 
+  // The server's `detail` is English ("Searching entities: \"Siemens\"");
+  // the panel names a step from its tool and subject in the reader's
+  // language, and an error the stream names by its code (2026-11-22).
+  it('names a step from its tool and subject, not the server\'s English', async () => {
+    const w = await playTurn([
+      sse('status', { phase: 'tool_use', tool: 'mcp__gmr__search_entities', subject: 'Siemens',
+        detail: 'Searching entities: "Siemens"', elapsed: 0.1 }),
+      sse('status', { phase: 'tool_use', tool: 'mcp__gmr__not_yet_known', detail: 'not_yet_known', elapsed: 0.1 }),
+      say('Done.'),
+      sse('done', {}),
+    ])
+    const steps = w.findAll('.msg-tool .tool-name').map((n) => n.text())
+    expect(steps).toEqual(['Searching entities: “Siemens”', 'Working'])
+  })
+
+  it('says an error the stream names by its code', async () => {
+    const w = await playTurn([
+      say('Half'),
+      sse('error', { error: 'RuntimeError: boom', code: 'turn_failed' }),
+      sse('done', {}),
+    ])
+    expect(w.text()).toContain('The assistant hit an internal error and the answer was cut short.')
+    expect(w.text()).not.toContain('RuntimeError')
+  })
+
   it('keeps consecutive tool calls in their own order', async () => {
     const w = await playTurn([
       say('Checking a few things. '),
@@ -112,10 +137,10 @@ describe('the turn renders in the order it happened', () => {
       sse('done', {}),
     ])
     expect(order(w)).toEqual(['user', 'assistant', 'tool', 'tool', 'tool', 'assistant'])
-    const names = w.findAll('.msg-tool').map((n) => n.text())
-    expect(names[0]).toContain('search_entities')
-    expect(names[1]).toContain('query_graph')
-    expect(names[2]).toContain('calculate')
+    const names = w.findAll('.msg-tool .tool-head').map((n) => n.attributes('data-testid'))
+    expect(names).toEqual(['tool-call-mcp__gmr__search_entities', 'tool-call-mcp__gmr__query_graph', 'tool-call-mcp__gmr__calculate'])
+    // Each named in the reader's language, not by its code name.
+    expect(w.findAll('.msg-tool')[0].text()).toContain('Searching entities')
   })
 
   it('keeps reasoning between two tools where it happened', async () => {

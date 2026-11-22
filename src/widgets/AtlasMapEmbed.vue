@@ -12,8 +12,9 @@
  * shared into a util once we have a third consumer.
  */
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 // Always through the wrapper: it wires the web worker the region layers need.
-import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
+import { maplibregl, createMap, whenStyleReady, osmAttribution } from '../lib/maplibre.js'
 import { fetchDatasets, fetchSeries, fetchSliceStats } from '../api/atlas.js'
 import { fetchBoundaries } from '../api/geo.js'
 import AtlasLegend from './atlas/AtlasLegend.vue'
@@ -27,6 +28,8 @@ import {
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
 
 const { palette: atlasPalette } = useAtlasPalette()
+
+const { t } = useI18n()
 
 const props = defineProps({
   config: { type: Object, default: () => ({}) },
@@ -195,7 +198,7 @@ async function renderMap() {
 // ── Data fetching ──────────────────────────────────────────────────
 async function loadAll() {
   if (!dataset.value) {
-    error.value = 'Atlas widget: dataset is required'
+    error.value = t('atlas_map_embed.dataset_required')
     return
   }
   loading.value = true
@@ -254,7 +257,7 @@ onMounted(() => {
           type: 'raster',
           tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors',
+          attribution: osmAttribution(),
         },
       },
       layers: [{ id: 'osm', type: 'raster', source: 'osm' }],

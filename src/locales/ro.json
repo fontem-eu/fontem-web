@@ -5,7 +5,13 @@
     "last_7_days": "Ultimele 7 zile",
     "last_hour": "Ultima oră",
     "input_tokens": "Tokenuri de intrare",
-    "output_tokens": "Tokenuri de ieșire"
+    "output_tokens": "Tokenuri de ieșire",
+    "tokens_unit": "tokenuri",
+    "tokens_axis": "Tokenuri",
+    "window_days": "{days} z",
+    "total_in": "Intrare: {count}",
+    "total_out": "Ieșire: {count}",
+    "load_failed": "Datele de utilizare nu au putut fi încărcate"
   },
   "about": {
     "chip_company": "Caută o companie: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Politica de confidențialitate și date",
     "theme": "Temă",
     "title": "Cont și setări",
-    "your_activity": "Activitatea dvs."
+    "your_activity": "Activitatea dvs.",
+    "palette_auto": "automată",
+    "confirm_delete_account": "Ștergeți definitiv contul și TOATE datele asociate (povești, comentarii, conversații cu IA, profil)? Această acțiune nu poate fi anulată."
   },
   "achievements": {
     "badges": "Insigne",
@@ -294,7 +302,9 @@
     "working": "Lucrează…",
     "xbrl_field_coverage": "Acoperire câmpuri XBRL (%)",
     "show_more": "Afișează mai multe",
-    "loading_more": "Se încarcă mai multe…"
+    "loading_more": "Se încarcă mai multe…",
+    "public_open": "publică",
+    "public_auth": "utilizatori autentificați"
   },
   "app_footer": {
     "about": "Despre",
@@ -304,10 +314,11 @@
     "footer": "Subsol",
     "help": "Ajutor",
     "independent": "Inițiativă civică independentă. Nu este afiliată la Uniunea Europeană.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "Geolocalizare IP furnizată de {name}"
   },
   "article": {
-    "by": "de"
+    "by_author": "de {author}"
   },
   "article_quality": {
     "button": "Evaluează calitatea",
@@ -349,7 +360,21 @@
     "etl_runs": "Execuții ETL recente",
     "etl_runs_sub": "Ultimele patru execuții ale fiecărei sarcini programate",
     "no_consumers": "Niciun consumator înregistrat încă.",
-    "no_etl_runs": "Nicio execuție ETL înregistrată încă."
+    "no_etl_runs": "Nicio execuție ETL înregistrată încă.",
+    "doc_title": "Monitor de aserțiuni — Dargle",
+    "passing": "Reușite",
+    "warnings": "Avertismente",
+    "failing": "Eșuate",
+    "refreshed_at": "Ultima reîmprospătare: {when}",
+    "severity_block": "blocare",
+    "severity_warn": "avertizare",
+    "failing_since": "eșuează din {when}",
+    "failing_for_days": "eșuează de {count} zi | eșuează de {count} zile",
+    "lag_behind": "{count} în urmă",
+    "run_success": "Reușită",
+    "run_failed": "Eșuată",
+    "run_running": "În execuție",
+    "run_stuck": "Blocată"
   },
   "assist": {
     "untitled_chat": "Conversație nouă",
@@ -408,7 +433,41 @@
     "still_working": "Încă lucrează la ultimul dumneavoastră mesaj…",
     "reconnecting": "Se reconectează…",
     "connection_lost": "Conexiunea s-a pierdut. Este posibil ca asistentul să lucreze în continuare: redeschideți această conversație mai târziu pentru a vedea răspunsul.",
-    "turn_running": "Asistentul încă răspunde la un mesaj anterior din această conversație. Așteptați să termine sau opriți-l."
+    "turn_running": "Asistentul încă răspunde la un mesaj anterior din această conversație. Așteptați să termine sau opriți-l.",
+    "phase": {
+      "connecting": "Se pornește asistentul…",
+      "streaming": "Se scrie răspunsul…",
+      "truncated": "Asistentul nu a produs niciun rezultat în această tură.",
+      "spent": "Asistentul nu a putut termina acest răspuns în limita pașilor permiși într-o tură. Întrebați din nou, mai precis, sau împărțiți întrebarea."
+    },
+    "tool_label": {
+      "search_entities": "Se caută entități",
+      "investigate_entity": "Se investighează",
+      "find_paths": "Se caută legături",
+      "propose_edit": "Se propune o modificare",
+      "read_document": "Se citește povestea",
+      "list_stories": "Se listează poveștile",
+      "create_story": "Se creează o poveste",
+      "set_title": "Se setează titlul",
+      "set_abstract": "Se setează rezumatul",
+      "replace_body": "Se scrie povestea",
+      "replace_part": "Se editează un pasaj",
+      "insert_widget": "Se adaugă un widget",
+      "insert_studio_plot": "Se adaugă un grafic",
+      "studio_propose_query": "Se propune o interogare",
+      "query_graph": "Se interoghează depozitul de date",
+      "calculate": "Se calculează",
+      "ask_record_claims": "Se notează ce arată datele pentru fiecare afirmație",
+      "ask_log_gap": "Se notează datele lipsă",
+      "ask_add_chart": "Se desenează graficul",
+      "get_company": "Se caută o companie",
+      "get_authority": "Se caută o autoritate",
+      "get_contracts": "Se preiau contractele",
+      "explore_graph": "Se explorează graful",
+      "other": "Se lucrează"
+    },
+    "tool_step": "{label}: „{subject}”",
+    "edit_failed": "Editarea a eșuat: {error}"
   },
   "assist_panel": {
     "no_response": "Niciun răspuns primit de la asistent."
@@ -435,8 +494,6 @@
     "updated": "Actualizat",
     "value_scale": "Scală de valori",
     "map_view_of_the_curated_eurostat_datasets": "Vizualizare pe hartă a seturilor de date Eurostat selectate. Alegeți un indicator, un nivel NUTS și un an.",
-    "no_datasets_registered_yet": "Niciun set de date înregistrat încă — depozitul de statistici este online, dar datele inițiale nu au fost încărcate. Rulați",
-    "to_populate_the_catalog": "pentru a popula catalogul.",
     "pick_a_dataset": "— alegeți un set de date —",
     "backend_hasnt_computed_slice_stats": "Backendul nu a calculat încă statisticile secțiunilor pentru acest set de date — se revine la scalarea automată per an.",
     "unavailable": "(indisponibil)",
@@ -475,7 +532,12 @@
     "theme_tax": "Impozite",
     "theme_tourism": "Turism",
     "theme_transport": "Transport",
-    "theme_wealth": "Avere"
+    "theme_wealth": "Avere",
+    "no_datasets_run_command": "Niciun set de date înregistrat încă — depozitul de statistici este online, dar datele inițiale nu au fost încărcate. Rulați {command} pentru a popula catalogul.",
+    "pocket_name_default": "Hartă Atlas",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Statistici europene pe hartă, pe Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Legendă Atlas",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Deschide în Atlas →",
     "atlas_map": "Hartă Atlas",
     "loading_map_data": "Se încarcă datele hărții…",
-    "no_data": "fără date"
+    "no_data": "fără date",
+    "dataset_required": "Widget Atlas: setul de date este obligatoriu"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Autoritate contractantă",
+    "authority_not_found": "Autoritatea nu a fost găsită",
+    "loading_authority_profile": "Se încarcă autoritatea…",
+    "no_contracts": "Încă nu există contracte înregistrate pentru această autoritate."
   },
   "balance": {
     "capital_structure": "Structura capitalului"
@@ -563,7 +626,9 @@
     "by_reporting_year": "După anul de raportare",
     "cdp_climate_disclosure": "Raportare climatică CDP",
     "cdp_scores_and_climate_reporting_score_d": "Scoruri CDP și raportare climatică — distribuția scorurilor și anii de raportare",
-    "score_distribution": "Distribuția scorurilor"
+    "score_distribution": "Distribuția scorurilor",
+    "doc_title": "Calitatea datelor CDP — Dargle",
+    "companies_with_score": "Companii cu scor CDP"
   },
   "chapter_rail": {
     "chapters": "Capitole",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Granturi de coeziune UE",
-    "grant": "grant",
-    "attained": "atins",
-    "eu_contribution": "Contribuția UE",
     "project": "Proiect",
     "fund": "Fond",
     "programme": "Program",
     "eu_euro": "UE €",
-    "period": "Perioadă"
+    "period": "Perioadă",
+    "grants_attained": "niciun grant obținut | {count} grant obținut | {count} granturi obținute",
+    "eu_contribution_amount": "Contribuție UE: {amount}"
   },
   "company_profile": {
     "company_not_found": "Compania nu a fost găsită.",
@@ -595,7 +659,15 @@
     "mean": "Media",
     "median": "Mediana",
     "min": "Min",
-    "per_type_summary": "Rezumat pe tip"
+    "per_type_summary": "Rezumat pe tip",
+    "doc_title": "Conectivitatea grafului — Dargle",
+    "subtitle": "Cât de bine este conectat fiecare tip de entitate la restul grafului. Izolate = noduri fără nicio relație. O izolare mare pentru un tip înseamnă de obicei că sursa de date a fost încărcată, dar rezolvarea entităților nu a ținut încă pasul.",
+    "load_failed": "Conectivitatea nu a putut fi încărcată",
+    "load_error": "Nu s-a putut încărca conectivitatea: {error}",
+    "total_nodes": "Total noduri",
+    "snapshot_note": "Instantaneu din {when} · actualizat orar",
+    "p95": "p95",
+    "histogram_help": "Câte noduri se încadrează în fiecare interval de număr de conexiuni. O grămadă la „0” înseamnă multe noduri orfane pentru acel tip; o coadă lungă spre dreapta înseamnă că domină câteva noduri centrale."
   },
   "contract": {
     "supplier_not_disclosed": "Furnizorul nu este indicat în anunț",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Nu s-au găsit date privind achizițiile publice UE pentru această companie.",
     "top_authority": "Autoritatea contractantă principală",
     "top_sector_cpv": "Sectorul principal (CPV)",
-    "type": "Tip"
+    "type": "Tip",
+    "pocket_name": "{name} — Contracte",
+    "contractor": "Contractant",
+    "authority": "Autoritate",
+    "ted_thresholds_note": "TED acoperă contractele peste {services} (servicii) / {works} (lucrări) din {count} state membre ale UE.",
+    "date": "Dată",
+    "title": "Titlu",
+    "value": "Valoare",
+    "open_contract_details": "Deschide detaliile contractului {id}",
+    "details_link": "Detalii →",
+    "view_details_link": "Vezi detaliile →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Valoarea contractelor în timp (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Rata de ofertant unic și indicatorii de risc conform metodologiei EC Single Market Scoreboard / ECA CRI — un indicator este un motiv de verificare, nu o dovadă a unei nereguli.",
     "ted_contracts": "Contracte TED",
     "tender_integrity": "Integritatea licitațiilor",
-    "total_eur_by_country_top_15": "Total EUR pe țară (Top 15)"
+    "total_eur_by_country_top_15": "Total EUR pe țară (Top 15)",
+    "doc_title": "Calitatea datelor contractelor TED — Dargle",
+    "field_value_eur": "Valoare (EUR)",
+    "field_cpv": "Cod CPV",
+    "field_publication_date": "Data publicării",
+    "field_title": "Titlu",
+    "field_country": "Țară",
+    "flag_single_bidder": "Ofertant unic",
+    "flag_non_open": "Procedură nedeschisă",
+    "flag_no_call": "Fără anunț de participare",
+    "flag_price_only": "Doar prețul cel mai mic",
+    "flag_count": "{count} semnal | {count} semnale",
+    "total_contracts": "Total contracte",
+    "total_eur_value": "Valoare totală în EUR",
+    "countries": "Țări",
+    "undisclosed_value": "Valoare nedezvăluită",
+    "single_bidder_rate": "Rata ofertantului unic",
+    "single_bidder_contracts": "Contracte cu ofertant unic",
+    "bidder_count_coverage": "Acoperirea numărului de ofertanți",
+    "procedure_type_coverage": "Acoperirea tipului de procedură",
+    "eur_conversion_success": "Conversie în EUR reușită",
+    "value_disclosed": "Valoare dezvăluită",
+    "contracts": "Contracte"
   },
   "cookie_consent_banner": {
     "accept": "Acceptă",
@@ -701,11 +805,11 @@
     "mild": "slabă",
     "moderate": "moderată",
     "strong": "puternică",
-    "inverse": "inversă",
     "self": "aceeași variabilă",
     "hint": "Treceți cursorul sau atingeți o celulă pentru valoarea exactă.",
     "pick_at_least_two_numeric_columns": "Alegeți cel puțin două coloane numerice pentru a le corela.",
-    "pearson_r": "r Pearson"
+    "pearson_r": "r Pearson",
+    "inverse_strength": "{strength} (inversă)"
   },
   "countries": {
     "title": "Țări",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", baza de date oficială a UE privind achizițiile publice. Datele financiare provin de la",
     "company_identifiers_and": "(identificatori de companii) și",
     "financial_statements": "(situații financiare).",
-    "this_dashboard_shows_the_current_state": "Acest tablou de bord prezintă starea actuală a grafului de cunoștințe. Datele sunt încărcate zilnic din TED și reîmprospătate periodic din GLEIF. Toate înregistrările pot fi urmărite până la sursa lor prin ID-urile de anunț TED și numerele LEI."
+    "this_dashboard_shows_the_current_state": "Acest tablou de bord prezintă starea actuală a grafului de cunoștințe. Datele sunt încărcate zilnic din TED și reîmprospătate periodic din GLEIF. Toate înregistrările pot fi urmărite până la sursa lor prin ID-urile de anunț TED și numerele LEI.",
+    "filing_field_revenue": "Venituri",
+    "filing_field_net_income": "Profit net",
+    "filing_field_total_assets": "Total active",
+    "filing_field_equity": "Capitaluri proprii",
+    "filing_field_operating_cashflow": "Flux de numerar din exploatare",
+    "financial_years": "Exerciții financiare",
+    "filings": "Depuneri",
+    "doc_title": "Calitatea datelor — Dargle",
+    "date_range": "de la {from} până la {to}",
+    "source_financials": "Date financiare {source}",
+    "years_count": "{count} an | {count} ani",
+    "sources_note": "Toate datele privind achizițiile provin din {ted}, baza de date oficială a UE pentru achiziții publice. Datele financiare provin din {gleif} (identificatori de companii) și din {edgar} / {esef} (situații financiare).",
+    "pending_review_same_as": "În așteptarea verificării (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Prospețimea datelor",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Starea în timp real a fiecărei aserțiuni de calitate a datelor — se afișează doar eșecurile, cu descriere și momentul de la care eșuează. Reîmprospătat la fiecare 4 ore.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Alegeți un dashboard — unul pentru fiecare flux de date, plus o prezentare generală între surse.",
-    "overview": "Prezentare generală"
+    "overview": "Prezentare generală",
+    "doc_title": "Tablouri de bord — Dargle"
   },
   "data_view_selector": {
     "data_view": "Vizualizare date",
@@ -939,7 +1057,13 @@
     "use_the": "Folosește",
     "reviewed": "Evaluate",
     "pending": "În așteptare",
-    "tool_to_review_pending_duplicates": "instrument pentru evaluarea duplicatelor în așteptare."
+    "tool_to_review_pending_duplicates": "instrument pentru evaluarea duplicatelor în așteptare.",
+    "doc_title": "Calitatea datelor de deduplicare — Dargle",
+    "pending_review": "În așteptarea verificării",
+    "total_same_as": "Total SAME_AS",
+    "reviewed_share": "Evaluate ({pct})",
+    "pending_share": "În așteptare ({pct})",
+    "review_tool_note": "Folosiți instrumentul {tool} pentru a verifica duplicatele în așteptare."
   },
   "communications": {
     "copy_link": "Copiază linkul",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Situații financiare SEC — acoperirea câmpurilor XBRL și tendințele depunerilor",
-    "us_edgar_financials": "Date financiare US EDGAR"
+    "us_edgar_financials": "Date financiare US EDGAR",
+    "doc_title": "Calitatea datelor EDGAR — Dargle",
+    "us_companies": "Companii din SUA"
   },
   "entity_mention": {
     "remove_mention": "Elimină mențiunea"
@@ -1173,7 +1299,8 @@
     "your_name": "numele dumneavoastră"
   },
   "entity_side": {
-    "entity_details": "Detalii entitate"
+    "entity_details": "Detalii entitate",
+    "open_full_profile": "Deschide profilul complet →"
   },
   "errata": {
     "icon_title": "Acest contract a fost modificat — faceți clic pentru a vedea ce s-a schimbat",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Date financiare EU ESEF",
     "european_financial_statements_xbrl_cover": "Situații financiare europene — acoperire XBRL și distribuție pe țări",
-    "filings_by_country": "Depuneri pe țară"
+    "filings_by_country": "Depuneri pe țară",
+    "doc_title": "Calitatea datelor ESEF — Dargle",
+    "eu_companies": "Companii din UE"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Stare:",
     "status_2": "Stare",
     "success": "Reușită",
-    "summary": "Rezumat"
+    "summary": "Rezumat",
+    "doc_title": "Execuții ETL — Calitatea datelor Dargle",
+    "subtitle": "Invocări CronJob recente din {table}. Înlocuiește vechile ping-uri Uptime-Kuma; un rând pentru fiecare execuție a loaderului.",
+    "load_error": "Încărcarea a eșuat: {error}",
+    "runs_last_n": "Execuții (ultimele {count})",
+    "successful": "Reușite",
+    "in_progress": "În desfășurare",
+    "crashed_running_6h": "Prăbușite (rulează de >6 h)",
+    "status_crashed": "Prăbușită",
+    "no_runs": "Nicio execuție înregistrată încă. CronJob-urile ETL sunt încă suspendate sau tabelul {table} nu a fost inițializat — verificați jobul de bootstrap al infrastructurii gitops."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Proiecte ale politicii de coeziune UE — finanțare, beneficiari și distribuție geografică",
     "eu_knowledge_graph": "Graf de cunoștințe UE",
     "projects_by_country_top_15": "Proiecte pe țară (Top 15)",
-    "projects_by_fund_top_10": "Proiecte pe fond (Top 10)"
+    "projects_by_fund_top_10": "Proiecte pe fond (Top 10)",
+    "doc_title": "Calitatea datelor grafului de cunoștințe UE — Dargle",
+    "total_projects": "Total proiecte",
+    "beneficiary_links": "Legături cu beneficiarii",
+    "eu_contribution": "Contribuție UE"
   },
   "feed": {
     "all_briefings": "Toate buletinele",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Ordinea se aplică doar acestui grup; aceeași interogare poate sta altundeva pe altă poziție.",
     "move_down": "Mută în jos",
     "move_up": "Mută în sus",
-    "n_queries": "{n} interogări",
     "name": "Nume",
     "named_queries": "Interogări denumite",
     "named_queries_intro": "Interogări curatoriate la care se abonează fluxurile. Previzualizați, validați față de contractul de flux și publicați.",
@@ -1284,13 +1425,24 @@
     "visibility": "Vizibilitate",
     "waiver_placeholder": "De ce nu are nevoie de el această interogare",
     "waivers": "Derogări",
-    "waivers_hint": "Un parametru lipsă poate primi derogare, dar numai cu o motivare scrisă, păstrată alături de verdict."
+    "waivers_hint": "Un parametru lipsă poate primi derogare, dar numai cu o motivare scrisă, păstrată alături de verdict.",
+    "queries_count": "nicio interogare | 1 interogare | {count} interogări",
+    "visibility_public": "publică",
+    "visibility_admin": "administratori",
+    "status_draft": "ciornă",
+    "status_published": "publicată",
+    "status_retired": "retrasă"
   },
   "firds_d_q": {
     "by_instrument_type": "După tipul instrumentului",
     "esma_financial_instruments_reference_dat": "Date de referință pentru instrumente financiare ESMA — acoperire ISIN, tipuri de instrumente, locuri de tranzacționare",
     "firds_instruments": "Instrumente FIRDS",
-    "top_trading_venues_mic": "Principalele locuri de tranzacționare (MIC)"
+    "top_trading_venues_mic": "Principalele locuri de tranzacționare (MIC)",
+    "doc_title": "Calitatea datelor FIRDS — Dargle",
+    "total_instruments_with_isin": "Total instrumente (cu ISIN)",
+    "with_ticker": "Cu simbol bursier",
+    "without_ticker": "Fără simbol bursier",
+    "ticker_coverage": "Acoperirea simbolurilor bursiere"
   },
   "flower_button": {
     "cap_tooltip": "Ai oferit maximul de {max} flori acestei povești",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Companii pe țară (Top 30)",
     "gleif_companies": "Companii GLEIF",
-    "global_lei_directory_entity_identificati": "Director global LEI — identificarea entităților și structura corporativă"
+    "global_lei_directory_entity_identificati": "Director global LEI — identificarea entităților și structura corporativă",
+    "doc_title": "Calitatea datelor GLEIF — Dargle",
+    "total_companies": "Total companii",
+    "with_lei": "Cu LEI",
+    "subsidiary_links": "Legături cu filialele",
+    "orphan_subsidiaries": "Filiale orfane",
+    "lei_coverage": "Acoperire LEI",
+    "active_companies": "Companii active"
   },
   "grant": {
     "beneficiaries": "Beneficiari",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "asistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "în „{title}” ({state})",
     "loading": "Se încarcă istoricul…",
     "n_added": "{n} adăugate",
     "n_changed": "{n} modificate",
     "n_removed": "{n} eliminate",
     "no_change": "Nicio modificare vizibilă",
     "no_revisions": "Încă nu există versiuni salvate.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Deschide revizuirea",
+    "published_via": "publicat prin „{title}”",
     "restore": "Restaurează",
     "restored": "Restaurat",
     "show_history": "Istoric",
     "title": "Istoric",
-    "unreviewed": "no second reader"
+    "unreviewed": "fără un al doilea cititor"
   },
   "home": {
     "overview": "Prezentare generală",
@@ -1456,7 +1615,8 @@
     "procurement": "Achiziții publice",
     "contracts": "Contracte",
     "business_map": "Hartă de afaceri",
-    "discussions": "Discuții"
+    "discussions": "Discuții",
+    "no_financial_data": "Nu există date financiare disponibile pentru această entitate."
   },
   "income": {
     "revenue_amp_net_income": "Venituri &amp; profit net"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Descrie problema în detaliu (Markdown acceptat)",
     "entity_id": "ID entitate",
     "issue_type": "Tip problemă",
-    "title": "Titlu"
+    "title": "Titlu",
+    "type_incorrect_data": "Date incorecte",
+    "type_duplicate_entity": "Entitate duplicată",
+    "type_missing_connection": "Legătură lipsă",
+    "type_missing_entity": "Entitate lipsă",
+    "type_other": "Altele"
   },
   "issue_create_modal": {
     "eg_company": "de ex. companie",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Niciun comentariu încă.",
     "post_comment": "Publică comentariul",
     "reject": "Respinge",
-    "resolve": "Rezolvă"
+    "resolve": "Rezolvă",
+    "by_author": "de {author}",
+    "comments_heading": "Comentarii ({count})"
   },
   "issues": {
     "loading_issues": "Se încarcă problemele...",
     "no_issues_found": "Nu s-au găsit probleme.",
     "all": "Toate",
     "open": "Deschise",
-    "resolved": "Rezolvate"
+    "resolved": "Rezolvate",
+    "comments_count": "niciun comentariu | 1 comentariu | {count} comentarii",
+    "status_open": "deschisă",
+    "status_resolved": "rezolvată",
+    "status_rejected": "respinsă",
+    "status_closed": "închisă",
+    "vote_score": "{count} voturi | {count} vot | {count} voturi"
   },
   "legislative_d_q": {
     "title": "Legislația UE",
@@ -1568,7 +1741,20 @@
     "by_year": "Acte pe an (din 2011)",
     "pipeline_ok": "Sincronizarea zilnică a oglinzii este sănătoasă — ultima rulare",
     "pipeline_never": "Sincronizarea zilnică a oglinzii nu a rulat niciodată în acest mediu.",
-    "pipeline_bad": "Problemă la sincronizarea zilnică a oglinzii"
+    "pipeline_bad": "Problemă la sincronizarea zilnică a oglinzii",
+    "doc_title": "Calitatea datelor legislației UE — Dargle",
+    "latest_act": "Cel mai recent act din oglindă",
+    "legal_acts_works": "Acte juridice (opere)",
+    "language_versions": "Versiuni lingvistice",
+    "published_formats": "Formate publicate",
+    "mirror_triples": "Triplete în oglindă",
+    "acts_with_eli": "Acte cu identificator ELI",
+    "run_failed": "eșuată",
+    "run_running": "în execuție",
+    "pipeline_ok_at": "Sincronizarea zilnică a oglinzii funcționează — ultima execuție {when}",
+    "pipeline_bad_status": "Problemă la sincronizarea zilnică a oglinzii: {status} ({when})",
+    "span_range": "Perioadă acoperită: {from} → {to}",
+    "named_graph": "Graf denumit: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Modificat de asistent de la ultima vizită",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Înregistranți asociați unei companii cunoscute prin consolidator (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Distribuția categoriilor de înregistranți",
     "top_declared_spenders": "Principalii cheltuitori declarați",
-    "by_declared_annual_lobbying_cost_ceiling": "După plafonul anual declarat al costurilor de lobby."
+    "by_declared_annual_lobbying_cost_ceiling": "După plafonul anual declarat al costurilor de lobby.",
+    "doc_title": "Calitatea datelor de lobby — Dargle",
+    "lobbyists": "Lobbyiști",
+    "ep_pass_holders": "Titulari de permis de acces PE",
+    "matched_to_company": "Asociați cu o companie",
+    "company_match_rate": "Rata de asociere cu companii",
+    "registrations": "Înregistrări"
   },
   "lobbyist": {
     "lobbyist": "Reprezentant de interese",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "sau continuați cu",
     "sign_in_with_token": "Autentificare cu token",
     "paste_a_jwt_token": "Lipiți un token JWT",
-    "go": "Mergi"
+    "go": "Mergi",
+    "manual_token_unsupported": "Autentificarea cu token manual nu mai este acceptată. Folosiți e-mail și parolă sau autentificarea cu Google."
   },
   "mcp_tokens": {
     "title": "Conectați-vă asistentul AI",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Jurnal de moderare",
     "no_flagged_content": "Niciun conținut marcat.",
     "no_moderation_actions_yet": "Nicio acțiune de moderare încă.",
-    "review_flagged_content_and_moderation_hi": "Revizuiește conținutul marcat și istoricul de moderare"
+    "review_flagged_content_and_moderation_hi": "Revizuiește conținutul marcat și istoricul de moderare",
+    "no_reason_given": "Niciun motiv indicat",
+    "flags_count": "niciun marcaj | 1 marcaj | {count} marcaje",
+    "by_moderator": "de {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Nicio serie de reprezentat grafic."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Încă nicio poveste. Începe-o pe prima mai sus.",
     "or_read_recent_public_stories": "Sau citește poveștile publice recente →",
     "start_a_new_story": "Începe o nouă poveste",
-    "story": "Poveste"
+    "story": "Poveste",
+    "dossiers": "Dosare",
+    "untitled_analysis": "Analiză fără titlu",
+    "untitled_dossier": "Dosar fără titlu"
   },
   "nav": {
     "account": "Cont",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Clasificarea NUTS a Eurostat — acoperire geografică a companiilor și autorităților",
     "nuts_regions": "Regiuni NUTS",
     "regions_by_level": "Regiuni pe nivel",
-    "top_nuts_0_regions_by_company_count": "Principalele regiuni NUTS 0 după numărul de companii"
+    "top_nuts_0_regions_by_company_count": "Principalele regiuni NUTS 0 după numărul de companii",
+    "doc_title": "Calitatea datelor regiunilor NUTS — Dargle",
+    "total_regions": "Total regiuni",
+    "companies_linked": "Companii asociate",
+    "authorities_linked": "Autorități asociate",
+    "company_coverage": "Acoperirea companiilor",
+    "level_n": "Nivelul {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI și fonduri de investiții",
     "subtitle": "Îmbogățirea listărilor — tipuri de valori mobiliare, societăți operaționale vs. vehicule colective",
     "by_security_type": "Listări după tipul valorii mobiliare",
-    "funds_by_type": "Fonduri după tipul de vehicul"
+    "funds_by_type": "Fonduri după tipul de vehicul",
+    "doc_title": "Calitatea datelor OpenFIGI și fonduri — Dargle",
+    "listings": "Listări",
+    "companies_with_listing": "Companii cu o listare",
+    "investment_funds": "Fonduri de investiții",
+    "fund_unit_listings": "Listări de unități de fond",
+    "field_coverage": "Acoperire {field}",
+    "dual_label_alert": "⚠ {count} nod are ATÂT {company}, CÂT ȘI {fund} — invariantul de reetichetare este încălcat, rulați {command}. | ⚠ {count} noduri au ATÂT {company}, CÂT ȘI {fund} — invariantul de reetichetare este încălcat, rulați {command}."
   },
   "overview_d_q": {
     "cohesion": "Coeziune",
@@ -1857,7 +2069,29 @@
     "projects": "proiecte",
     "companies": "Companii",
     "companies_2": "companii",
-    "graph_totals": "Totaluri graf"
+    "graph_totals": "Totaluri graf",
+    "doc_title": "Prezentare generală a calității datelor — Dargle",
+    "overlap_contracts_cohesion": "Contracte + coeziune",
+    "overlap_contracts_lobby": "Contracte + lobby",
+    "overlap_listed_contracts": "Listate + contracte",
+    "sanctions_matched": "Sancțiuni asociate",
+    "alpha2_codes": "Coduri alpha-2",
+    "alpha3_codes": "Coduri alpha-3",
+    "other_format": "Alt format",
+    "no_country": "Fără țară",
+    "alpha3_pct": "% alpha-3",
+    "alpha2_pct": "% alpha-2",
+    "companies_still_alpha_2": "{count} companie folosește încă un cod de țară alpha-2 în loc de ISO 3166-1 alpha-3. | {count} companii folosesc încă coduri de țară alpha-2 în loc de ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Sancțiuni ({count} entitate) | Sancțiuni ({count} entități)",
+    "cohesion_projects_heading": "Proiecte de coeziune ({count} proiect) | Proiecte de coeziune ({count} proiecte)",
+    "companies_heading": "Companii ({count} companie) | Companii ({count} companii)",
+    "field_name": "Nume",
+    "field_sanction_regime": "Regim de sancțiuni",
+    "field_start_date": "Data de început",
+    "field_nuts_code": "Cod NUTS",
+    "field_nuts_linked": "NUTS asociat",
+    "field_lei": "LEI",
+    "field_country": "Țară"
   },
   "petitions": {
     "title": "Petiții",
@@ -1874,7 +2108,6 @@
     "legislation": "Legislație",
     "organizers": "Organizatori",
     "funding": "Finanțare",
-    "sponsors": "sponsori",
     "official_page": "Pagina oficială a petiției",
     "answer_documented": "Răspunsul Comisiei este documentat, încă fără link",
     "no_legislation": "Încă nu există legislație asociată.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Pe scurt",
     "machine_summary": "Rezumat scris de o mașină",
-    "not_in_language": "Registrul nu publică această inițiativă în limba dumneavoastră; este afișată în engleză."
+    "not_in_language": "Registrul nu publică această inițiativă în limba dumneavoastră; este afișată în engleză.",
+    "sponsors_count": "niciun sponsor | {count} sponsor | {count} sponsori"
   },
   "pocket_button": {
     "add_to_investigation": "Adaugă la investigație",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Cotații bursiere",
     "subtitle": "Nivel de prețuri EOD — prospețimea indexului de preluare vs. universul exportat din graf",
-    "detail": "Detaliu de acoperire"
+    "detail": "Detaliu de acoperire",
+    "doc_title": "Calitatea datelor cotațiilor bursiere — Dargle",
+    "files_missing": "⚠ Lipsesc fișiere ale pipeline-ului de prețuri pe NFS (index: {index}, univers: {universe}) — verificați {universe_job} (02:30) și {fetcher_job} (03:00).",
+    "file_ok": "în regulă",
+    "file_missing": "LIPSĂ",
+    "tickers_tracked": "Simboluri urmărite",
+    "fresh_7d": "Actuale (≤7 z)",
+    "stale_30d": "Învechite (>30 z)",
+    "no_data_on_yahoo": "Fără date pe Yahoo",
+    "universe_backlog": "Restanțe în univers",
+    "freshness_7d": "Prospețime (7 z)",
+    "graph_universe_coverage": "Acoperirea universului grafului",
+    "coverage_detail": "{symbols} simbol cerut de graf ({covered} deja urmărite) · cea mai recentă cotație: {latest} · niciodată preluate: {never} | {symbols} simboluri cerute de graf ({covered} deja urmărite) · cea mai recentă cotație: {latest} · niciodată preluate: {never}"
   },
   "privacy": {
     "access": "Acces",
@@ -1954,7 +2200,6 @@
     "port": "Portabilitate",
     "privacy_policy": "Politica de confidențialitate",
     "rectify": "Rectificare",
-    "to_exercise_any_of_these_rights_contact_": "Pentru a-ți exercita aceste drepturi, contactează-ne la",
     "under_the_gdpr_you_have_the_right_to": "Conform GDPR ai dreptul:",
     "when_you_sign_in_we_collect_and_store": "Când te autentifici, colectăm și stocăm:",
     "your": "Ale tale",
@@ -1996,7 +2241,8 @@
     "location": "5. Locația dvs. aproximativă",
     "location_estimate": "Pentru a afișa mai întâi rezultatele căutării din apropierea dvs., pagina de căutare întreabă serverul nostru în ce regiune vă aflați probabil. Serverul caută adresa dvs. IP într-o bază de date păstrată pe propriile noastre servere (IP to City Lite de la DB-IP, sub licența CC BY 4.0), astfel încât niciun serviciu extern nu o primește, și răspunde cu o regiune. Această interogare nu este salvată.",
     "location_use": "Apoi browserul dvs. trimite regiunea odată cu fiecare căutare: rezultatele din acea regiune sunt clasate mai sus și nu este omis nimic. Regiunea nu este înregistrată în jurnalele serverului nostru. Pe pagina de căutare puteți alege o altă regiune sau puteți dezactiva această funcție; alegerea rămâne în browserul dvs.",
-    "location_basis": "interesul legitim de a vă afișa rezultate relevante (art. 6 alin. (1) lit. (f) din RGPD)."
+    "location_basis": "interesul legitim de a vă afișa rezultate relevante (art. 6 alin. (1) lit. (f) din RGPD).",
+    "exercise_rights_contact": "Pentru a exercita oricare dintre aceste drepturi, contactați-ne la {email}."
   },
   "procurement_theme": {
     "public_procurement": "Achiziții publice",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Câștigătorii consolidați la societatea-mamă finală — astfel „Compania X a câștigat 2 mil. €” devine „Grupul Y a câștigat 400 mil. € prin 30 de filiale”. Va fi disponibil odată cu reintegrarea grafului de proprietate.",
     "source_and_pipeline": "Sursă și pipeline",
     "ted_contracts_pipeline_health": "Contracte TED — starea pipeline-ului",
-    "open_operational_ted_dashboard": "Deschide tabloul de bord operațional pentru Contractele TED →"
+    "open_operational_ted_dashboard": "Deschide tabloul de bord operațional pentru Contractele TED →",
+    "doc_title": "Achiziții publice — Dargle",
+    "flag_no_awarded_value": "Nicio valoare atribuită",
+    "flag_zero_value": "Valoare zero",
+    "flag_concession_negative": "Valoare negativă (concesiune)",
+    "flag_value_disagreement": "Atribuirea diferă de estimare",
+    "flag_implausible_magnitude": "Ordin de mărime neplauzibil",
+    "flag_unverified_single_signal": "Valoare unică neverificată",
+    "flagged_excluded": "{count} contract ({pct}) este marcat și exclus din cifrele de mai sus. | {count} contracte ({pct}) sunt marcate și excluse din cifrele de mai sus."
   },
   "profile": {
     "account_settings": "Setări cont",
@@ -2072,7 +2326,8 @@
     "byo_title": "Folosiți în schimb propriul model",
     "byo_intro": "Opțional. Cu o cheie de la Anthropic, Mistral sau OpenAI, asistentul folosește în schimb modelul acelui furnizor, facturat de acesta.",
     "model_rate": "~{n} cuvinte/s",
-    "model_short_context": "memorie scurtă ({n} tokenuri)"
+    "model_short_context": "memorie scurtă ({n} tokenuri)",
+    "enter_api_key": "Introduceți o cheie API."
   },
   "public_spending": {
     "intro": "Caută companii UE, autorități contractante, lobbyiști și proiecte finanțate de UE. Sau răsfoiește ce e mare în țara ta.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Poziția în carusel",
-    "recently_published_data_stories": "Povești de date publicate recent"
+    "recently_published_data_stories": "Povești de date publicate recent",
+    "carousel": "carusel",
+    "show_story_n_of_total": "Arată povestea {n} din {total}",
+    "story_n_of_total": "Povestea {n} din {total}"
   },
   "region_input": {
     "placeholder": "Caută o regiune sau o țară",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Toate regiunile",
     "clear": "Șterge regiunea",
     "no_match": "Nicio regiune nu corespunde cu „{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Numele după care a fost găsită această regiune"
   },
   "report": {
     "edit": "Editează",
-    "reading_time": "{n} min de citit"
+    "reading_time": "{n} min de citit",
+    "language_switch_rate_limited": "Prea multe cereri chiar acum — încercați din nou limba respectivă peste câteva clipe."
   },
   "report_editor": {
     "brief_abstract": "Rezumat scurt...",
@@ -2152,7 +2411,15 @@
     "region_label": "Regiune",
     "region_none": "niciuna",
     "region_eu": "Uniunea Europeană",
-    "more_actions": "Mai multe acțiuni"
+    "more_actions": "Mai multe acțiuni",
+    "story_changed_elsewhere": "Această poveste a fost modificată în altă parte.",
+    "text_not_saved_nothing_overwritten": "Textul dumneavoastră nu a fost salvat și nimic nu a fost suprascris.",
+    "translation_marked_up_to_date": "Traducerea a fost marcată ca actualizată",
+    "image_upload_failed": "Încărcarea imaginii a eșuat: {error}",
+    "applied_locally_save_failed": "Aplicat local, dar salvarea a eșuat: {error}",
+    "translation_saved": "Traducere salvată",
+    "story_saved": "Poveste salvată",
+    "save_failed": "Salvarea a eșuat: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Setați o parolă nouă",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Parola dumneavoastră a fost schimbată și toate sesiunile au fost deconectate. Sunteți redirecționat către autentificare…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Comentează",
+    "asked_of_me": "cerute mie",
+    "back_to_editor": "Înapoi la editor",
+    "behind": "Între timp, textul publicat s-a schimbat (versiuni noi: {n}). Actualizați această revizuire înainte de publicare.",
+    "behind_warning": "Textul publicat s-a schimbat cât timp aceasta era deschisă. Nimic nu a fost suprascris.",
+    "comment": "Trimite",
+    "comment_placeholder": "Ce părere aveți despre această parte?",
+    "invite": "Invită",
+    "invite_placeholder": "ID-ul utilizatorului",
+    "invite_reviewer": "Invită un revizor",
+    "kind_article": "Revizuirea articolului",
+    "kind_change": "Revizuirea modificărilor",
+    "loading": "Se încarcă…",
+    "mark_done": "Marchează ca finalizată",
+    "my_reviews": "Revizuirile mele",
+    "n_open_comments": "Comentarii deschise: {n}",
+    "n_reviewers": "Revizori: {n}",
+    "none_yet": "Încă nicio revizuire.",
+    "not_found": "Această revizuire nu este disponibilă.",
+    "nothing_to_review": "Nimic de revizuit — ciorna dumneavoastră corespunde cu ce este publicat.",
+    "publish": "Publică",
+    "published": "Publicat",
+    "request_review": "Solicită o revizuire",
+    "resolve": "Rezolvă",
+    "review": "Revizuiește",
+    "reviewer_invited": "Revizor invitat",
+    "start_self_review": "Începe o autorevizuire",
+    "started_by_me": "începute de mine",
+    "state_closed": "retrasă",
+    "state_completed": "finalizată",
+    "state_merged": "publicată",
+    "state_open": "deschisă",
+    "withdraw": "Retrage"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Entități sancționate — persoane, organizații, acoperirea regimului și potrivirea companiilor",
-    "top_sanction_regimes": "Principalele regimuri de sancțiuni"
+    "top_sanction_regimes": "Principalele regimuri de sancțiuni",
+    "doc_title": "Calitatea datelor privind sancțiunile — Dargle",
+    "total_sanctioned_entities": "Total entități sancționate",
+    "persons": "Persoane",
+    "organisations": "Organizații",
+    "matched_to_companies": "Asociate cu companii",
+    "company_match_rate": "Rata de asociere cu companii"
   },
   "schema_panel": {
     "schema": "Schemă",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Indicatorii pipeline-ului sunt indisponibili.",
-    "no_events_recorded_in_the_window": "Niciun eveniment înregistrat în interval."
+    "no_events_recorded_in_the_window": "Niciun eveniment înregistrat în interval.",
+    "pipeline_health": "Starea pipeline-ului",
+    "events": "Evenimente"
   },
   "sparql": {
-    "discoverable_json": "returnează aceeași documentație ca JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "URL endpoint",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Interogați seturile de date deschise pe care Dargle le oglindește — dreptul UE din EUR-Lex (CELLAR), tezaurul EuroVoc și Wikidata — direct din browser sau conectați endpointul la OpenRefine, un notebook sau propriile instrumente. Graful propriu Dargle, cu companii, contracte și autorități, se interoghează în Data Studio.",
     "limits": "Limite",
     "method": "Metodă",
-    "post": "POST",
     "query_cap_note": "Limită interogare 4 KB; doar citire (SELECT / ASK / CONSTRUCT / DESCRIBE). Cuvintele UPDATE sunt respinse.",
     "query_failed": "Interogarea a eșuat:",
     "response": "Răspuns",
@@ -2294,11 +2566,8 @@
     "no_rows": "Interogarea a rulat și nu a găsit nimic.",
     "query_returned_no_projected_columns": "Interogarea nu a returnat nicio coloană proiectată.",
     "example_queries": "Interogări exemplu",
-    "click": "Faceți clic pe",
     "use_this_query": "Folosește această interogare",
-    "drop_query_into_editor_hint": "pentru a insera una în editorul de mai sus.",
     "vocabularies_note": "Fiecare oglindă păstrează vocabularul sursei sale: ontologia CELLAR (cdm:) pentru dreptul UE, SKOS pentru EuroVoc și proprietățile proprii Wikidata.",
-    "row": "rând",
     "triple_store_inventory": "Inventarul depozitului de triplete — fiecare graf numit",
     "sanity_check_store_data": "Verificare de bază: arată ce date se află în depozit chiar acum.",
     "eu_act_by_celex": "Un act al UE după numărul CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Ce spune Wikidata despre Comisia Europeană",
     "wikidata_facts_hint": "Afirmații directe din oglinda Wikidata. Înlocuiți Q8880 cu orice identificator Wikidata.",
     "first_look": "O primă privire asupra depozitului",
-    "first_look_hint": "Zece triplete direct din graf — cea mai rapidă verificare că totul funcționează."
+    "first_look_hint": "Zece triplete direct din graf — cea mai rapidă verificare că totul funcționează.",
+    "method_details": "{post} cu un corp {type} {body}. {get} returnează aceeași documentație în format JSON.",
+    "rows_in_ms": "niciun rând în {ms} ms | {count} rând în {ms} ms | {count} rânduri în {ms} ms",
+    "use_this_query_hint": "Apăsați {button} pentru a insera una în editorul de mai sus."
   },
   "story_editor_toolbar": {
     "blockquote": "Citat",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Tăiat",
     "table": "Tabel",
     "underline_u": "Subliniat (⌘U)",
-    "widget_from_pocket": "Widget din Pocket"
+    "widget_from_pocket": "Widget din Pocket",
+    "enter_url": "Introduceți URL-ul",
+    "bold": "Aldin",
+    "italic": "Cursiv",
+    "underline": "Subliniat",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Surse",
     "this_project_has_no_queries_yet": "Acest proiect nu are încă nicio interogare.",
     "step_2_combine": "2 · Combinare",
-    "duckdb_sql_over": "— DuckDB SQL peste",
     "your_sources": "sursele dumneavoastră",
-    "runs_in_your_browser": "(rulează în browserul dumneavoastră)",
     "combining": "Se combină…",
     "run_combine": "Rulează și combină",
-    "rows": "rânduri",
     "step_3_plot": "3 · Grafic",
     "chart": "Diagramă",
     "nuts_column": "Coloană NUTS",
@@ -2402,7 +2679,13 @@
     "line": "Linie",
     "correlation": "Corelație",
     "stat": "Statistică",
-    "map": "Hartă"
+    "map": "Hartă",
+    "untitled_plot": "Grafic fără titlu",
+    "edit_the_join_keys": "editați cheile de asociere",
+    "pick_at_least_one_query": "Alegeți cel puțin o interogare de combinat",
+    "plot_fallback_name": "grafic",
+    "duckdb_sql_over_sources": "— SQL DuckDB peste {sources} (rulează în browserul dumneavoastră)",
+    "rows_count": "niciun rând | 1 rând | {count} rânduri"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Scrieți interogarea — Ctrl/Cmd+Enter pentru a rula",
     "running": "Se rulează…",
     "run_query": "Rulează interogarea",
-    "rows": "rânduri",
-    "cols": "coloane",
     "query_ran_no_rows": "Interogarea a rulat cu succes — niciun rând returnat.",
     "showing_first_100_of": "Se afișează primele 100 din",
     "rows_2": "rânduri.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Acceptă",
     "proposal_reject": "Respinge",
     "proposal_applying": "Se aplică…",
-    "proposal_error": "Modificarea nu a putut fi salvată: {error}"
+    "proposal_error": "Modificarea nu a putut fi salvată: {error}",
+    "rows_count": "niciun rând | 1 rând | {count} rânduri",
+    "columns_count": "nicio coloană | 1 coloană | {count} coloane"
   },
   "studio_share_modal": {
     "share": "Distribuie",
@@ -2477,7 +2760,21 @@
     "div_yld": "Randament div.",
     "week_52_high": "Maxim 52s",
     "week_52_low": "Minim 52s",
-    "all": "Toate"
+    "all": "Toate",
+    "period_months": "{n}L",
+    "period_years": "{n}A",
+    "could_not_load_price_data": "Nu s-au putut încărca datele de preț pentru {name}.",
+    "no_price_data_in_period": "Nu există date de preț pentru {name} în perioada selectată.",
+    "open": "Deschidere",
+    "open_short": "D",
+    "high": "Maxim",
+    "high_short": "Max",
+    "low": "Minim",
+    "low_short": "Min",
+    "close": "Închidere",
+    "close_short": "Î",
+    "could_not_load_price_data_unnamed": "Nu s-au putut încărca datele de preț pentru această entitate.",
+    "no_price_data_in_period_unnamed": "Nu există date de preț pentru această entitate în perioada selectată."
   },
   "table_controls_overlay": {
     "add_row": "+ Rând",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Adaugă o etichetă…",
     "remove_tag_aria": "Elimină eticheta {tag}",
-    "tags": "Etichete"
+    "tags": "Etichete",
+    "max_tags_reached": "Ați atins maximul de {count} etichetă. Eliminați-o pentru a adăuga alta. | Ați atins maximul de {count} etichetă. Eliminați-o pentru a adăuga alta. | Ați atins maximul de {count} etichete. Eliminați una pentru a adăuga alta."
   },
   "theme": {
     "dark": "Întunecat",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Încă nu există un tablou de bord dedicat.",
     "deeper_insights": "Analize aprofundate",
     "coming_soon": "în curând",
-    "no_configuration_yet": "Această temă nu are încă nicio configurație."
+    "no_configuration_yet": "Această temă nu are încă nicio configurație.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Temă — Dargle",
+    "open_dashboard": "Deschide tabloul de bord {source} →"
   },
   "ticker_card": {
     "active": "Activ",
@@ -2521,13 +2822,10 @@
     "close_financials": "Închide datele financiare",
     "history": "Istoric",
     "taking_longer_than_expected": "Durează mai mult decât era prevăzut…",
-    "data_as_of": "date valabile la",
     "link_copied": "Link copiat",
     "copy_link": "Copiază linkul",
     "copied": "Copiat!",
     "copy_link_to_this_view": "Copiază linkul către această vizualizare",
-    "could_not_load_data_for": "Nu s-au putut încărca datele pentru",
-    "this_entity": "această entitate",
     "annual_data": "Date anuale",
     "metric": "Indicator",
     "averages": "Medii",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Randament FCF mediu",
     "avg_div_yield": "Randament div. mediu",
     "free_cashflow": "Flux de numerar liber",
-    "net_margin": "Marjă netă"
+    "net_margin": "Marjă netă",
+    "years_short": "{n}A",
+    "entity_profile": "Profilul entității",
+    "view_financial_overview": "Prezentare financiară",
+    "view_enterprise_valuation": "Valoarea întreprinderii",
+    "view_price_summary": "Rezumatul prețurilor",
+    "view_income_growth": "Venituri și creștere",
+    "view_cash_flow": "Flux de numerar",
+    "view_balance_sheet": "Bilanț",
+    "view_fundamentals": "Indicatori fundamentali",
+    "not_available": "N/D",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "date din {year}",
+    "could_not_load_data_for_name": "Nu s-au putut încărca datele pentru {name}.",
+    "could_not_load_data_for_this_entity": "Nu s-au putut încărca datele pentru această entitate."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Nu s-au găsit tickere pentru &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Relații comerciale autoritate-companie materializate din contracte",
     "trade_edges": "Muchii comerciale",
     "counts_derive_live": "Numărătorile derivă în timp real din",
-    "chain_no_materialised_cache": "lanțul per contract. Fără cache materializat; cifrele reflectă întotdeauna graful curent."
+    "chain_no_materialised_cache": "lanțul per contract. Fără cache materializat; cifrele reflectă întotdeauna graful curent.",
+    "doc_title": "Calitatea datelor muchiilor comerciale — Dargle",
+    "trade_pairs": "Perechi comerciale",
+    "total_eur_value": "Valoare totală în EUR",
+    "total_contracts": "Total contracte",
+    "live_counts_note": "Numărătorile derivă în timp real din lanțul {chain} per contract. Fără cache materializat; cifrele reflectă întotdeauna graful curent."
   },
   "translations": {
     "label": "Traduceri",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Nu s-au putut încărca statisticile depozitului de triplete:",
     "this_environment_has_no_rdf_store": "Acest mediu nu are un depozit RDF conectat — grafurile RDF de sancțiuni, depuneri și alte grafuri din Faza 2 există doar acolo unde",
     "is_set_on_the_gmr_api_deployment": "este setat pe implementarea fontem-api. Verificați tabloul de bord de staging sau de producție pentru cifre în timp real.",
-    "assertions_in_this_graph": "aserțiuni în acest graf."
+    "assertions_in_this_graph": "aserțiuni în acest graf.",
+    "doc_title": "Depozit de triplete — Dargle",
+    "subtitle": "Inventarul RDF din depozitul Virtuoso — totaluri, numărători pe graf denumit și structura pe clase și predicate a fiecărui graf. Obținut prin SPARQL din {graphs}.",
+    "load_error": "Nu s-au putut încărca statisticile depozitului de triplete: {error}",
+    "no_rdf_store": "Acest mediu nu are un depozit RDF conectat — sancțiunile, depunerile și celelalte grafuri RDF din Faza 2 există doar acolo unde {setting} este setat în deploymentul fontem-api. Consultați tabloul de bord din staging sau din producție pentru cifre în timp real.",
+    "total_triples": "Total triplete",
+    "named_graphs": "Grafuri denumite",
+    "snapshot_taken": "Instantaneu realizat",
+    "no_type_assertions": "Nu există aserțiuni {predicate} în acest graf."
   },
   "user_profile": {
     "articles": "Articole",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "De unde sunteți",
     "home_region_hint": "Lăsați necompletat pentru a folosi locația detectată:",
-    "home_detected": "(detectată din locația dumneavoastră)"
+    "home_detected": "(detectată din locația dumneavoastră)",
+    "ent_request": "o cerere",
+    "ent_data_project": "un proiect",
+    "ent_other": "altceva",
+    "activity_translated": "A tradus {entity}",
+    "activity_post": "A trimis cererea {entity}",
+    "activity_put": "A trimis cererea {entity}",
+    "activity_patch": "A trimis cererea {entity}",
+    "activity_delete": "A trimis cererea {entity}",
+    "activity_query_added": "A adăugat interogarea {entity}",
+    "activity_query_updated": "A actualizat interogarea {entity}",
+    "activity_query_deleted": "A șters interogarea {entity}",
+    "activity_plot_added": "A adăugat graficul {entity}",
+    "activity_plot_updated": "A actualizat graficul {entity}",
+    "activity_plot_deleted": "A șters graficul {entity}",
+    "activity_other": "A modificat {entity}"
   },
   "valuation": {
     "averages": "Medii"
@@ -2738,7 +3080,8 @@
     "col_decision": "Decizie",
     "corrected_placeholder": "Valoare € corectată",
     "action_correct": "Corectează",
-    "action_bogus": "Eronată"
+    "action_bogus": "Eronată",
+    "decided_counts": "({corrected} corectate · {bogus} confirmate ca eronate)"
   },
   "verify_email": {
     "confirming_your_email": "Se confirmă adresa de e-mail…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Continuă către Dargle",
     "the_link_may_have_expired": "Este posibil ca linkul să fi expirat sau să fi fost deja utilizat. Autentificați-vă și solicitați un nou e-mail de verificare din bannerul din partea de sus.",
     "go_to_dargle": "Mergi la Dargle",
-    "couldnt_confirm_your_email": "Nu s-a putut confirma adresa de e-mail"
+    "couldnt_confirm_your_email": "Nu s-a putut confirma adresa de e-mail",
+    "link_missing_token": "Acestui link îi lipsește tokenul de verificare."
   },
   "wealth": {
     "load_error": "Datele despre avere nu au putut fi încărcate.",
@@ -3071,5 +3415,138 @@
     "submit": "Întreabă",
     "sign_in_first": "Autentifică-te mai întâi",
     "visitor_notice": "Nu sunteți conectat. Întrebarea dumneavoastră rămâne privată pentru acest browser și administratorii Dargle, iar aveți câteva întrebări gratuite. Conectați-vă pentru a întreba fără limită și a păstra răspunsurile în contul dumneavoastră."
+  },
+  "source_health": {
+    "no_runs": "nicio execuție",
+    "just_now": "chiar acum",
+    "dlq_pct": "{pct} în DLQ",
+    "run_running": "în execuție",
+    "run_failed": "eșuată",
+    "freshness_hint": "prospețime: {age}",
+    "events_total": "niciun eveniment în total | {count} eveniment în total | {count} evenimente în total",
+    "last_30_days_unit": "30 z",
+    "deadlettered_events": "niciun eveniment respins (DLQ) | {count} eveniment respins (DLQ) | {count} evenimente respinse (DLQ)"
+  },
+  "errors": {
+    "status": {
+      "400": "Cererea nu a fost acceptată.",
+      "401": "Vă rugăm să vă autentificați din nou.",
+      "403": "Nu aveți permisiunea de a face acest lucru.",
+      "404": "Nu a fost găsit.",
+      "409": "Ceva s-a schimbat între timp. Reîncărcați și încercați din nou.",
+      "413": "Este prea mare pentru a fi trimis.",
+      "422": "O parte din ce a fost trimis nu este validă.",
+      "429": "Prea multe cereri. Așteptați puțin și încercați din nou.",
+      "server": "Ceva nu a funcționat la noi. Încercați din nou mai târziu.",
+      "other": "Cererea a eșuat (eroare {status})."
+    },
+    "session_expired": "Sesiunea a expirat. Vă rugăm să vă autentificați din nou.",
+    "upload_failed": "Încărcarea a eșuat. Încercați din nou.",
+    "verify_link_invalid": "Linkul de verificare este invalid sau a expirat.",
+    "resend_failed": "E-mailul de verificare nu a putut fi retrimis.",
+    "reset_link_invalid": "Linkul de resetare este invalid sau a expirat.",
+    "try_again": "Ceva nu a funcționat. Vă rugăm să încercați din nou.",
+    "code": {
+      "account_banned": "Acest cont a fost blocat permanent.",
+      "account_locked": "Prea multe încercări de autentificare eșuate. Încercați din nou peste {minutes} minute.",
+      "invalid_credentials": "E-mail sau parolă incorecte.",
+      "email_registered": "Există deja un cont cu acest e-mail.",
+      "password_too_short": "Parola trebuie să aibă cel puțin {min} caractere.",
+      "password_too_long": "Parola este prea lungă: cel mult {max} octeți (mai puține caractere dacă are diacritice sau emoji).",
+      "google_sign_in_failed": "Autentificarea cu Google nu a funcționat. Încercați din nou.",
+      "google_email_unverified": "Google nu a verificat această adresă de e-mail.",
+      "verify_link_invalid": "Acest link de verificare este invalid, a expirat sau a fost deja folosit.",
+      "reset_link_invalid": "Acest link de resetare este invalid, a expirat sau a fost deja folosit.",
+      "sign_in_required": "Autentificați-vă pentru a face acest lucru.",
+      "email_not_verified": "Confirmați mai întâi adresa de e-mail.",
+      "account_restricted": "Contul dumneavoastră nu poate face acest lucru momentan.",
+      "trust_level_new_user": "Contul dumneavoastră nu poate face încă acest lucru.",
+      "trust_level_commenter": "Contul dumneavoastră nu poate face încă acest lucru. Va putea după ce veți participa ceva mai mult timp.",
+      "trust_level_contributor": "Pentru aceasta este nevoie de un cont de contribuitor.",
+      "trust_level_moderator": "Doar moderatorii pot face acest lucru.",
+      "trust_level_admin": "Doar administratorii pot face acest lucru.",
+      "not_allowed": "Nu aveți acces la acest conținut.",
+      "store_unavailable": "Serviciul de date nu a putut fi contactat. Încercați din nou peste câteva momente.",
+      "ask_rate_limited": "Prea multe întrebări de la această adresă. Încercați din nou mai târziu.",
+      "answer_owner_only": "Doar persoana care a pus întrebarea poate face acest lucru.",
+      "answer_being_written": "Acest răspuns este încă în curs de scriere. Încercați din nou când este gata.",
+      "answer_no_text": "Acest răspuns nu are încă text.",
+      "changed_since_opened": "S-a modificat de când l-ați deschis. Reîncărcați pentru a vedea cea mai recentă versiune.",
+      "review_behind": "Textul publicat s-a schimbat de când a fost făcută această propunere.",
+      "review_no_draft": "Nu aveți nicio ciornă de propus.",
+      "review_draft_unchanged": "Ciorna dumneavoastră este identică cu textul publicat.",
+      "review_nothing_yet": "Acest articol nu are încă nimic de revizuit.",
+      "review_nothing_to_publish": "Nu există nimic de publicat în această revizuire.",
+      "review_closed": "Această revizuire este deja închisă.",
+      "comment_empty": "Un comentariu trebuie să conțină text.",
+      "name_required": "Dați-i un nume.",
+      "owner_change_other": "Nu puteți schimba rolul altui proprietar. Îl poate schimba chiar el sau un administrator.",
+      "owner_grant_owner_only": "Doar un proprietar poate face pe cineva proprietar.",
+      "owner_last": "Trebuie să existe întotdeauna cel puțin un proprietar. Faceți mai întâi alt membru proprietar.",
+      "owner_remove_other": "Nu puteți elimina alt proprietar. Poate pleca singur sau îl poate elimina un administrator.",
+      "title_too_short": "Titlul este prea scurt.",
+      "title_too_long": "Titlul depășește {max} caractere.",
+      "text_too_short": "Textul este prea scurt.",
+      "text_too_long": "Textul depășește {max} caractere.",
+      "appeal_too_short": "Contestația este prea scurtă.",
+      "appeal_too_long": "Contestația depășește {max} caractere.",
+      "post_cooldown": "Puteți posta din nou după o scurtă pauză.",
+      "posts_pending": "Așteptați până când postările anterioare sunt verificate.",
+      "posts_hourly_limit": "Ați postat mult în această oră. Încercați din nou mai târziu.",
+      "discussion_not_open": "Această discuție nu este încă deschisă pentru comentarii.",
+      "own_discussion_voice": "Nu vă puteți da vocea propriei discuții.",
+      "author_or_moderator_only": "Doar autorul sau un moderator poate face acest lucru.",
+      "own_post_report": "Nu vă puteți raporta propria postare.",
+      "already_appealed": "Această postare a fost deja contestată.",
+      "appeal_not_blocked": "Doar o postare blocată poate fi contestată.",
+      "already_flagged": "Ați raportat deja acest conținut.",
+      "photo_post_removed": "Fotografiile pot fi adăugate doar la o postare care este încă publicată.",
+      "caption_too_long": "Legenda depășește {max} caractere.",
+      "too_many_photos": "O postare poate avea cel mult {max} fotografii.",
+      "photos_daily_limit": "Ați adăugat multe fotografii astăzi. Încercați din nou mâine.",
+      "photo_type": "O fotografie trebuie să fie o imagine JPEG, PNG sau WebP.",
+      "file_rejected": "Acest fișier nu poate fi folosit. Încărcați o imagine JPEG, PNG, WebP sau SVG de dimensiune rezonabilă.",
+      "issue_closed": "Această problemă este închisă pentru comentarii noi.",
+      "flower_cap": "Ați dat deja acestei povești toate cele {max} flori ale dumneavoastră.",
+      "too_many_regions": "Puteți urmări cel mult {max} regiuni în același timp.",
+      "too_many_watches": "Puteți urmări cel mult {max} buletine în același timp. Renunțați mai întâi la unul.",
+      "visitor_message_too_long": "Acest mesaj are {length} caractere; fără cont, limita este {limit}. Autentificați-vă pentru a pune întrebări mai lungi.",
+      "visitor_rate_limited": "Prea multe întrebări adresate asistentului de la această adresă. Autentificați-vă pentru a continua sau încercați din nou mai târziu.",
+      "assistant_failed": "Asistentul a întâmpinat o eroare. Încercați din nou.",
+      "assistant_unavailable": "Asistentul nu este disponibil momentan. Încercați din nou mai târziu.",
+      "turn_too_long": "Asistentul a durat prea mult și a fost oprit. Întrebați din nou, eventual în pași mai mici.",
+      "turn_restarted": "Asistentul a fost întrerupt de o repornire a serverului. Întrebați din nou.",
+      "turn_lost": "Asistentul a încetat să răspundă, probabil pentru că un server a repornit. Întrebați din nou.",
+      "turn_failed": "Asistentul a întâmpinat o eroare internă, iar răspunsul a fost întrerupt. Încercați din nou."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Confirmați adresa de e-mail pentru a publica, a comenta și a urmări subiecte. Căutați linkul în căsuța de e-mail.",
+    "sent_check_inbox": "Trimis — verificați căsuța de e-mail.",
+    "sending": "Se trimite…",
+    "resend_email": "Retrimite e-mailul"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Acest grafic salvat folosește vechiul format inline și nu mai poate fi afișat. Adăugați-l din nou din tabloul de bord privind calitatea datelor."
+  },
+  "user_avatar": {
+    "signed_in": "Autentificat"
+  },
+  "maplibre": {
+    "zoom_in": "Mărește",
+    "zoom_out": "Micșorează",
+    "reset_bearing": "Trageți pentru a roti harta, faceți clic pentru a readuce nordul",
+    "toggle_attribution": "Afișează/ascunde atribuirea",
+    "map_feedback": "Feedback despre hartă",
+    "map": "Hartă",
+    "map_marker": "Marcaj pe hartă",
+    "close_popup": "Închide fereastra pop-up",
+    "osm_attribution": "© contribuitorii {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Grafic necunoscut"
+  },
+  "viz_embed": {
+    "unknown_type": "Tip de vizualizare necunoscut."
   }
 }

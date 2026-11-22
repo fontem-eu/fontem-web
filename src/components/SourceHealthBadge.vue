@@ -12,10 +12,17 @@
  * } | null
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
   health: { type: Object, default: null },
 })
+
+const { t } = useI18n()
+// Numbers and ages in the reader's language ("vor 3 Std.", "3,5 %").
+const { lang } = useLang()
+const locale = computed(() => lang.value || undefined)
 
 // Worst-wins severity: red = stale or a failed run or a lossy DLQ;
 // amber = running / aging / a trickle of dead-letters; green = healthy.
@@ -30,42 +37,60 @@ const level = computed(() => {
 
 const freshnessText = computed(() => {
   const h = props.health
-  if (!h || h.age_hours == null) return 'no runs'
+  if (!h || h.age_hours == null) return t('source_health.no_runs')
   const hrs = h.age_hours
-  if (hrs < 1) return 'just now'
-  if (hrs < 48) return `${Math.round(hrs)}h ago`
-  return `${Math.round(hrs / 24)}d ago`
+  if (hrs < 1) return t('source_health.just_now')
+  const ago = new Intl.RelativeTimeFormat(locale.value, { style: 'narrow' })
+  if (hrs < 48) return ago.format(-Math.round(hrs), 'hour')
+  return ago.format(-Math.round(hrs / 24), 'day')
 })
 
 function fmt(n) {
   if (n == null) return '—'
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`
-  return String(n)
+  return new Intl.NumberFormat(locale.value, {
+    notation: 'compact', maximumFractionDigits: 1,
+  }).format(n)
+}
+
+function exact(n) {
+  return new Intl.NumberFormat(locale.value).format(n ?? 0)
 }
 
 const dlqText = computed(() => {
   const h = props.health
   if (!h || !h.deadletter) return null
-  return `${h.deadletter_pct}% DLQ`
+  const pct = new Intl.NumberFormat(locale.value, {
+    style: 'percent', maximumFractionDigits: 2,
+  }).format(h.deadletter_pct / 100)
+  return t('source_health.dlq_pct', { pct })
+})
+
+// running | success | failed (atlas_api.schemas); anything else as sent.
+const RUN_STATUS_KEYS = {
+  running: 'source_health.run_running',
+  failed: 'source_health.run_failed',
+}
+const runStatusText = computed(() => {
+  const status = props.health?.last_run_status
+  return RUN_STATUS_KEYS[status] ? t(RUN_STATUS_KEYS[status]) : status
 })
 </script>
 
 <template>
   <div v-if="health" class="shb" :class="`shb--${level}`" data-testid="source-health">
-    <span class="shb-dot" :title="`freshness: ${freshnessText}`" aria-hidden="true" />
+    <span class="shb-dot" :title="$t('source_health.freshness_hint', { age: freshnessText })" aria-hidden="true" />
     <span class="shb-fresh">{{ freshnessText }}</span>
     <span class="shb-sep">·</span>
-    <span class="shb-events" :title="`${health.events_total} events total`">
-      {{ fmt(health.events_30d) }} <span class="shb-unit">30d</span>
+    <span class="shb-events" :title="$t('source_health.events_total', { count: exact(health.events_total) }, health.events_total)">
+      {{ fmt(health.events_30d) }} <span class="shb-unit">{{ $t('source_health.last_30_days_unit') }}</span>
     </span>
-    <span v-if="dlqText" class="shb-dlq" :title="`${health.deadletter} dead-lettered events`">
+    <span v-if="dlqText" class="shb-dlq" :title="$t('source_health.deadlettered_events', { count: exact(health.deadletter) }, health.deadletter)">
       {{ dlqText }}
     </span>
     <span
 v-if="health.last_run_status && health.last_run_status !== 'success'"
           class="shb-run" :class="`shb-run--${health.last_run_status}`">
-      {{ health.last_run_status }}
+      {{ runStatusText }}
     </span>
   </div>
 </template>

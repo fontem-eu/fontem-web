@@ -3,19 +3,16 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtEurCompact, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'EU Knowledge Graph Data Quality — Dargle' })
+useDocTitle('eu_knowledge_graph_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
   try { const r = await fetch('/api/data-quality/eu-knowledge-graph'); if (r.ok) data.value = await r.json() } catch { /* */ }
   loading.value = false
 })
-const euContributionLabel = computed(() => {
-  if (!data.value) return '0'
-  const billions = data.value.total_eu_contribution / 1_000_000_000
-  return `\u20AC${billions.toFixed(2)}B`
-})
+const euContributionLabel = computed(() => (data.value ? fmtEurCompact(data.value.total_eu_contribution) : '0'))
 const fundBars = computed(() => (data.value?.by_fund || []).map(f => ({ label: f.fund, value: f.n })))
 const countryBars = computed(() => (data.value?.by_country || []).map(c => ({ label: c.country, value: c.n })))
 </script>
@@ -28,18 +25,18 @@ const countryBars = computed(() => (data.value?.by_country || []).map(c => ({ la
       <div class="dq-stats"><PocketableChart
         chart="stat"
         chart-key="eukg_total_projects"
-        :chart-props="{ value: data.total_projects.toLocaleString(), label: 'Total Projects' }"
-        name="Total Projects"
+        :chart-props="{ value: fmtNum(data.total_projects), label: $t('eu_knowledge_graph_d_q.total_projects') }"
+        :name="$t('eu_knowledge_graph_d_q.total_projects')"
       /><PocketableChart
         chart="stat"
         chart-key="eukg_beneficiary_links"
-        :chart-props="{ value: data.beneficiary_links.toLocaleString(), label: 'Beneficiary Links' }"
-        name="Beneficiary Links"
+        :chart-props="{ value: fmtNum(data.beneficiary_links), label: $t('eu_knowledge_graph_d_q.beneficiary_links') }"
+        :name="$t('eu_knowledge_graph_d_q.beneficiary_links')"
       /><PocketableChart
         chart="stat"
         chart-key="eukg_eu_contribution"
-        :chart-props="{ value: euContributionLabel, label: 'EU Contribution' }"
-        name="EU Contribution"
+        :chart-props="{ value: euContributionLabel, label: $t('eu_knowledge_graph_d_q.eu_contribution') }"
+        :name="$t('eu_knowledge_graph_d_q.eu_contribution')"
       /></div>
       <section class="dq-section"><h2>{{ $t('eu_knowledge_graph_d_q.projects_by_fund_top_10') }}</h2><PocketableChart
         chart="bar_h"

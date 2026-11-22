@@ -5,7 +5,13 @@
     "last_7_days": "Последните 7 дни",
     "last_hour": "Последният час",
     "input_tokens": "Входни токени",
-    "output_tokens": "Изходни токени"
+    "output_tokens": "Изходни токени",
+    "tokens_unit": "токена",
+    "tokens_axis": "Токени",
+    "window_days": "{days} д",
+    "total_in": "Вход: {count}",
+    "total_out": "Изход: {count}",
+    "load_failed": "Неуспешно зареждане на данните за използването"
   },
   "about": {
     "chip_company": "Потърси компания: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Политика за поверителност и данни",
     "theme": "Тема",
     "title": "Профил и настройки",
-    "your_activity": "Вашата активност"
+    "your_activity": "Вашата активност",
+    "palette_auto": "автоматична",
+    "confirm_delete_account": "Да се изтрие ли окончателно вашият акаунт и ВСИЧКИ свързани данни (истории, коментари, разговори с ИИ, профил)? Това действие е необратимо."
   },
   "achievements": {
     "badges": "Значки",
@@ -294,7 +302,9 @@
     "working": "Работи…",
     "xbrl_field_coverage": "Покритие на XBRL полета (%)",
     "show_more": "Покажи още",
-    "loading_more": "Зареждане на още…"
+    "loading_more": "Зареждане на още…",
+    "public_open": "публично",
+    "public_auth": "влезли потребители"
   },
   "app_footer": {
     "about": "За нас",
@@ -304,10 +314,11 @@
     "footer": "Долен колонтитул",
     "help": "Помощ",
     "independent": "Независима гражданска инициатива. Не е свързана с Европейския съюз.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP геолокация от {name}"
   },
   "article": {
-    "by": "от"
+    "by_author": "от {author}"
   },
   "article_quality": {
     "button": "Оцени качеството",
@@ -349,7 +360,21 @@
     "etl_runs": "Последни ETL изпълнения",
     "etl_runs_sub": "Последните четири изпълнения на всяка планирана задача",
     "no_consumers": "Все още няма регистрирани консуматори.",
-    "no_etl_runs": "Все още няма записани ETL изпълнения."
+    "no_etl_runs": "Все още няма записани ETL изпълнения.",
+    "doc_title": "Монитор на твърденията — Dargle",
+    "passing": "Преминават",
+    "warnings": "Предупреждения",
+    "failing": "Неуспешни",
+    "refreshed_at": "Последно обновяване: {when}",
+    "severity_block": "блокира",
+    "severity_warn": "предупреждава",
+    "failing_since": "неуспешно от {when}",
+    "failing_for_days": "неуспешно от {count} ден | неуспешно от {count} дни",
+    "lag_behind": "{count} назад",
+    "run_success": "Успех",
+    "run_failed": "Неуспех",
+    "run_running": "Изпълнява се",
+    "run_stuck": "Блокирано"
   },
   "assist": {
     "untitled_chat": "Нов чат",
@@ -408,7 +433,41 @@
     "still_working": "Все още работи по последното Ви съобщение…",
     "reconnecting": "Повторно свързване…",
     "connection_lost": "Връзката е прекъсната. Асистентът може все още да работи: отворете отново този разговор по-късно, за да видите отговора му.",
-    "turn_running": "Асистентът все още отговаря на предишно съобщение в този разговор. Изчакайте го или го спрете."
+    "turn_running": "Асистентът все още отговаря на предишно съобщение в този разговор. Изчакайте го или го спрете.",
+    "phase": {
+      "connecting": "Стартиране на асистента…",
+      "streaming": "Писане на отговора…",
+      "truncated": "Асистентът не върна резултат този път.",
+      "spent": "Асистентът не успя да завърши този отговор в рамките на стъпките, позволени за един ход. Попитайте отново по-конкретно или разделете въпроса."
+    },
+    "tool_label": {
+      "search_entities": "Търсене на обекти",
+      "investigate_entity": "Проучване",
+      "find_paths": "Търсене на връзки",
+      "propose_edit": "Предлагане на редакция",
+      "read_document": "Четене на историята",
+      "list_stories": "Преглед на списъка с истории",
+      "create_story": "Създаване на история",
+      "set_title": "Задаване на заглавие",
+      "set_abstract": "Задаване на резюме",
+      "replace_body": "Писане на историята",
+      "replace_part": "Редактиране на откъс",
+      "insert_widget": "Добавяне на джаджа",
+      "insert_studio_plot": "Добавяне на графика",
+      "studio_propose_query": "Предлагане на заявка",
+      "query_graph": "Проверка на хранилището с данни",
+      "calculate": "Изчисляване",
+      "ask_record_claims": "Записване какво показват данните за всяко твърдение",
+      "ask_log_gap": "Отбелязване на липсващи данни",
+      "ask_add_chart": "Начертаване на графиката",
+      "get_company": "Търсене на компания",
+      "get_authority": "Търсене на публичен орган",
+      "get_contracts": "Извличане на договори",
+      "explore_graph": "Проучване на графа",
+      "other": "Работи"
+    },
+    "tool_step": "{label}: „{subject}“",
+    "edit_failed": "Редакцията не бе успешна: {error}"
   },
   "assist_panel": {
     "no_response": "Не е получен отговор от асистента."
@@ -435,8 +494,6 @@
     "updated": "Актуализирано",
     "value_scale": "Скала на стойностите",
     "map_view_of_the_curated_eurostat_datasets": "Изглед на карта на подбраните набори данни на Eurostat. Изберете показател, ниво по NUTS и година.",
-    "no_datasets_registered_yet": "Все още няма регистрирани набори данни — хранилището за статистики е онлайн, но първоначалните данни не са заредени. Изпълнете",
-    "to_populate_the_catalog": "за да попълните каталога.",
     "pick_a_dataset": "— изберете набор данни —",
     "backend_hasnt_computed_slice_stats": "Бекендът все още не е изчислил статистики за сегментите на този набор данни — връща се към автоматично мащабиране за всяка година.",
     "unavailable": "(недостъпно)",
@@ -475,7 +532,12 @@
     "theme_tax": "Данъци",
     "theme_tourism": "Туризъм",
     "theme_transport": "Транспорт",
-    "theme_wealth": "Богатство"
+    "theme_wealth": "Богатство",
+    "no_datasets_run_command": "Все още няма регистрирани набори от данни — хранилището за статистика работи, но началните данни не са заредени. Изпълнете {command}, за да попълните каталога.",
+    "pocket_name_default": "Карта на атласа",
+    "pocket_name": "Атлас — {dataset}",
+    "pocket_name_year": "Атлас — {dataset} ({year} г.)",
+    "document_title": "Атлас — Европейска статистика на картата в Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Легенда на атласа",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Отвори в Атлас →",
     "atlas_map": "Карта на атласа",
     "loading_map_data": "Зареждане на данните за картата…",
-    "no_data": "няма данни"
+    "no_data": "няма данни",
+    "dataset_required": "Джаджа „Атлас“: наборът от данни е задължителен"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Възложител",
+    "authority_not_found": "Публичният орган не е намерен",
+    "loading_authority_profile": "Зареждане на публичния орган…",
+    "no_contracts": "Все още няма записани договори за този публичен орган."
   },
   "balance": {
     "capital_structure": "Капиталова структура"
@@ -563,7 +626,9 @@
     "by_reporting_year": "По година на отчитане",
     "cdp_climate_disclosure": "CDP климатично оповестяване",
     "cdp_scores_and_climate_reporting_score_d": "CDP резултати и климатично отчитане — разпределение и години на отчитане",
-    "score_distribution": "Разпределение на резултати"
+    "score_distribution": "Разпределение на резултати",
+    "doc_title": "Качество на данните CDP — Dargle",
+    "companies_with_score": "Компании с CDP резултат"
   },
   "chapter_rail": {
     "chapters": "Глави",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "Безвъзмездни средства по политиката на сближаване на ЕС",
-    "grant": "безвъзмездни средства",
-    "attained": "усвоени",
-    "eu_contribution": "Принос на ЕС",
     "project": "Проект",
     "fund": "Фонд",
     "programme": "Програма",
     "eu_euro": "ЕС €",
-    "period": "Период"
+    "period": "Период",
+    "grants_attained": "няма получени помощи | {count} получена помощ | {count} получени помощи",
+    "eu_contribution_amount": "{amount} принос от ЕС"
   },
   "company_profile": {
     "company_not_found": "Компанията не е намерена.",
@@ -595,7 +659,15 @@
     "mean": "Средна",
     "median": "Медиана",
     "min": "Мин.",
-    "per_type_summary": "Резюме по тип"
+    "per_type_summary": "Резюме по тип",
+    "doc_title": "Свързаност на графа — Dargle",
+    "subtitle": "Колко добре всеки тип обект е свързан с останалата част от графа. Изолирани = възли без нито една връзка. Висока изолираност при даден тип обикновено означава, че източникът на данни е зареден, но разрешаването на обекти още не е наваксало.",
+    "load_failed": "Неуспешно зареждане на свързаността",
+    "load_error": "Свързаността не можа да бъде заредена: {error}",
+    "total_nodes": "Общо възли",
+    "snapshot_note": "Моментна снимка от {when} · обновява се всеки час",
+    "p95": "p95",
+    "histogram_help": "Колко възли попадат във всеки интервал по брой връзки. Натрупване при „0“ означава много изолирани възли от този тип; дълга дясна опашка означава, че доминират няколко централни възела."
   },
   "contract": {
     "supplier_not_disclosed": "Доставчикът не е посочен в обявлението",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Няма намерени данни за обществени поръчки на ЕС за тази компания.",
     "top_authority": "Основен възложител",
     "top_sector_cpv": "Основен сектор (CPV)",
-    "type": "Тип"
+    "type": "Тип",
+    "pocket_name": "{name} — Договори",
+    "contractor": "Изпълнител",
+    "authority": "Възложител",
+    "ted_thresholds_note": "TED обхваща договори над {services} (услуги) / {works} (строителство) в {count} държави членки на ЕС.",
+    "date": "Дата",
+    "title": "Заглавие",
+    "value": "Стойност",
+    "open_contract_details": "Отвори подробностите за договор {id}",
+    "details_link": "Подробности →",
+    "view_details_link": "Вижте подробностите →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Стойност на договорите във времето (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Дял на процедурите с един кандидат и индикатори за риск съгласно методологията на ЕК Single Market Scoreboard / ECA CRI — индикаторът е повод за проверка, а не доказателство за нарушение.",
     "ted_contracts": "Договори TED",
     "tender_integrity": "Почтеност на процедурите",
-    "total_eur_by_country_top_15": "Общо EUR по държава (Топ 15)"
+    "total_eur_by_country_top_15": "Общо EUR по държава (Топ 15)",
+    "doc_title": "Качество на данните за договори TED — Dargle",
+    "field_value_eur": "Стойност (EUR)",
+    "field_cpv": "CPV код",
+    "field_publication_date": "Дата на публикуване",
+    "field_title": "Заглавие",
+    "field_country": "Държава",
+    "flag_single_bidder": "Един участник",
+    "flag_non_open": "Неоткрита процедура",
+    "flag_no_call": "Без покана за участие",
+    "flag_price_only": "Само най-ниска цена",
+    "flag_count": "{count} индикатор | {count} индикатора",
+    "total_contracts": "Общо договори",
+    "total_eur_value": "Обща стойност в EUR",
+    "countries": "Държави",
+    "undisclosed_value": "Неоповестена стойност",
+    "single_bidder_rate": "Дял с един участник",
+    "single_bidder_contracts": "Договори с един участник",
+    "bidder_count_coverage": "Покритие на броя участници",
+    "procedure_type_coverage": "Покритие на вида процедура",
+    "eur_conversion_success": "Успешно превалутиране в EUR",
+    "value_disclosed": "Оповестена стойност",
+    "contracts": "Договори"
   },
   "cookie_consent_banner": {
     "accept": "Приеми",
@@ -701,11 +805,11 @@
     "mild": "слаба",
     "moderate": "умерена",
     "strong": "силна",
-    "inverse": "обратна",
     "self": "същата променлива",
     "hint": "Посочете или докоснете клетка за точната стойност.",
     "pick_at_least_two_numeric_columns": "Изберете поне две числови колони за корелация.",
-    "pearson_r": "Коефициент на Пиърсън r"
+    "pearson_r": "Коефициент на Пиърсън r",
+    "inverse_strength": "{strength} (обратна)"
   },
   "countries": {
     "title": "Държави",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", официалната база данни за обществени поръчки на ЕС. Финансовите данни идват от",
     "company_identifiers_and": "(идентификатори на дружества) и",
     "financial_statements": "(финансови отчети).",
-    "this_dashboard_shows_the_current_state": "Това табло показва текущото състояние на графа на знанието. Данните се зареждат ежедневно от TED и се обновяват периодично от GLEIF. Всички записи са проследими до техния източник чрез идентификаторите на обявления в TED и LEI номерата."
+    "this_dashboard_shows_the_current_state": "Това табло показва текущото състояние на графа на знанието. Данните се зареждат ежедневно от TED и се обновяват периодично от GLEIF. Всички записи са проследими до техния източник чрез идентификаторите на обявления в TED и LEI номерата.",
+    "filing_field_revenue": "Приходи",
+    "filing_field_net_income": "Нетна печалба",
+    "filing_field_total_assets": "Общо активи",
+    "filing_field_equity": "Собствен капитал",
+    "filing_field_operating_cashflow": "Оперативен паричен поток",
+    "financial_years": "Финансови години",
+    "filings": "Подавания",
+    "doc_title": "Качество на данните — Dargle",
+    "date_range": "от {from} до {to}",
+    "source_financials": "Финансови данни от {source}",
+    "years_count": "{count} година | {count} години",
+    "sources_note": "Всички данни за обществените поръчки идват от {ted} — официалната база данни на ЕС за обществени поръчки. Финансовите данни идват от {gleif} (идентификатори на компании) и {edgar} / {esef} (финансови отчети).",
+    "pending_review_same_as": "Очакват преглед (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Свежест на данните",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Актуално състояние на всяко твърдение за качество на данните — показват се само неуспехите, с описание и от кога са налице. Обновява се на всеки 4 часа.",
     "dashboards": "Табла",
     "dashboards_sub": "Изберете табло — по едно за всеки конвейер от данни, плюс общ преглед на всички източници.",
-    "overview": "Преглед"
+    "overview": "Преглед",
+    "doc_title": "Табла — Dargle"
   },
   "data_view_selector": {
     "data_view": "Изглед на данни",
@@ -939,7 +1057,13 @@
     "use_the": "Използвайте",
     "reviewed": "Прегледани",
     "pending": "В изчакване",
-    "tool_to_review_pending_duplicates": "инструмент за преглед на дубликати в изчакване."
+    "tool_to_review_pending_duplicates": "инструмент за преглед на дубликати в изчакване.",
+    "doc_title": "Качество на данните при дедупликацията — Dargle",
+    "pending_review": "Очакват преглед",
+    "total_same_as": "Общо SAME_AS",
+    "reviewed_share": "Прегледани ({pct})",
+    "pending_share": "В изчакване ({pct})",
+    "review_tool_note": "Използвайте инструмента {tool} за преглед на дубликатите в изчакване."
   },
   "communications": {
     "copy_link": "Копиране на връзката",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "Финансови отчети на SEC — покритие на XBRL полета и тенденции при подаване",
-    "us_edgar_financials": "Финансови данни US EDGAR"
+    "us_edgar_financials": "Финансови данни US EDGAR",
+    "doc_title": "Качество на данните EDGAR — Dargle",
+    "us_companies": "Компании от САЩ"
   },
   "entity_mention": {
     "remove_mention": "Премахни споменаване"
@@ -1173,7 +1299,8 @@
     "your_name": "Вашето име"
   },
   "entity_side": {
-    "entity_details": "Детайли за обекта"
+    "entity_details": "Детайли за обекта",
+    "open_full_profile": "Отвори пълния профил →"
   },
   "errata": {
     "icon_title": "Тази поръчка беше изменена — кликнете, за да видите какво се промени",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "Финансови данни EU ESEF",
     "european_financial_statements_xbrl_cover": "Европейски финансови отчети — покритие на XBRL и разпределение по държави",
-    "filings_by_country": "Подавания по държава"
+    "filings_by_country": "Подавания по държава",
+    "doc_title": "Качество на данните ESEF — Dargle",
+    "eu_companies": "Компании от ЕС"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Състояние:",
     "status_2": "Състояние",
     "success": "Успех",
-    "summary": "Резюме"
+    "summary": "Резюме",
+    "doc_title": "Изпълнения на ETL — Качество на данните на Dargle",
+    "subtitle": "Последни стартирания на CronJob от {table}. Заменят старите проверки на Uptime-Kuma; по един ред за всяко изпълнение на зареждаща задача.",
+    "load_error": "Неуспешно зареждане: {error}",
+    "runs_last_n": "Изпълнения (последните {count})",
+    "successful": "Успешни",
+    "in_progress": "В ход",
+    "crashed_running_6h": "Сринати (работят >6 ч)",
+    "status_crashed": "Сринато",
+    "no_runs": "Все още няма записани изпълнения. ETL задачите CronJob все още са спрени или таблицата {table} не е инициализирана — проверете задачата gitops infra bootstrap."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "Проекти на политиката на сближаване на ЕС — финансиране, бенефициенти и географско разпределение",
     "eu_knowledge_graph": "Граф на знанията на ЕС",
     "projects_by_country_top_15": "Проекти по държава (Топ 15)",
-    "projects_by_fund_top_10": "Проекти по фонд (Топ 10)"
+    "projects_by_fund_top_10": "Проекти по фонд (Топ 10)",
+    "doc_title": "Качество на данните в Графа на знанията на ЕС — Dargle",
+    "total_projects": "Общо проекти",
+    "beneficiary_links": "Връзки с бенефициенти",
+    "eu_contribution": "Принос от ЕС"
   },
   "feed": {
     "all_briefings": "Всички бюлетини",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Редът важи само за тази група; същата заявка може да е другаде на друга позиция.",
     "move_down": "Надолу",
     "move_up": "Нагоре",
-    "n_queries": "{n} заявки",
     "name": "Име",
     "named_queries": "Наименувани заявки",
     "named_queries_intro": "Подбрани заявки, за които се абонират емисиите. Прегледайте, проверете спрямо договора за емисия и публикувайте.",
@@ -1284,13 +1425,24 @@
     "visibility": "Видимост",
     "waiver_placeholder": "Защо тази заявка не се нуждае от него",
     "waivers": "Изключения",
-    "waivers_hint": "Липсващ параметър може да бъде освободен, но само с писмена обосновка, която се запазва заедно с решението."
+    "waivers_hint": "Липсващ параметър може да бъде освободен, но само с писмена обосновка, която се запазва заедно с решението.",
+    "queries_count": "няма заявки | 1 заявка | {count} заявки",
+    "visibility_public": "публична",
+    "visibility_admin": "администратори",
+    "status_draft": "чернова",
+    "status_published": "публикувана",
+    "status_retired": "оттеглена"
   },
   "firds_d_q": {
     "by_instrument_type": "По тип инструмент",
     "esma_financial_instruments_reference_dat": "Референтни данни за финансови инструменти на ESMA — покритие на ISIN, типове инструменти, места за търговия",
     "firds_instruments": "Инструменти FIRDS",
-    "top_trading_venues_mic": "Топ места за търговия (MIC)"
+    "top_trading_venues_mic": "Топ места за търговия (MIC)",
+    "doc_title": "Качество на данните FIRDS — Dargle",
+    "total_instruments_with_isin": "Общо инструменти (с ISIN)",
+    "with_ticker": "С тикер",
+    "without_ticker": "Без тикер",
+    "ticker_coverage": "Покритие с тикери"
   },
   "flower_button": {
     "cap_tooltip": "Подари максималния брой от {max} цветя на тази история",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Компании по държава (Топ 30)",
     "gleif_companies": "Компании GLEIF",
-    "global_lei_directory_entity_identificati": "Глобален LEI указател — идентификация на обекти и корпоративна структура"
+    "global_lei_directory_entity_identificati": "Глобален LEI указател — идентификация на обекти и корпоративна структура",
+    "doc_title": "Качество на данните GLEIF — Dargle",
+    "total_companies": "Общо компании",
+    "with_lei": "С LEI",
+    "subsidiary_links": "Връзки с дъщерни дружества",
+    "orphan_subsidiaries": "Дъщерни дружества без компания майка",
+    "lei_coverage": "Покритие с LEI",
+    "active_companies": "Активни компании"
   },
   "grant": {
     "beneficiaries": "Получатели",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "асистент",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "в рецензия „{title}“ ({state})",
     "loading": "Зареждане на историята…",
     "n_added": "{n} добавени",
     "n_changed": "{n} променени",
     "n_removed": "{n} премахнати",
     "no_change": "Няма видима промяна",
     "no_revisions": "Все още няма запазени версии.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Отвори рецензията",
+    "published_via": "публикувано чрез „{title}“",
     "restore": "Възстанови",
     "restored": "Възстановено",
     "show_history": "История",
     "title": "История",
-    "unreviewed": "no second reader"
+    "unreviewed": "без втори читател"
   },
   "home": {
     "overview": "Преглед",
@@ -1456,7 +1615,8 @@
     "procurement": "Обществени поръчки",
     "contracts": "Договори",
     "business_map": "Бизнес карта",
-    "discussions": "Дискусии"
+    "discussions": "Дискусии",
+    "no_financial_data": "Няма налични финансови данни за този обект."
   },
   "income": {
     "revenue_amp_net_income": "Приходи &amp; нетен доход"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Опишете проблема подробно (Markdown поддържан)",
     "entity_id": "ID на обект",
     "issue_type": "Тип проблем",
-    "title": "Заглавие"
+    "title": "Заглавие",
+    "type_incorrect_data": "Неверни данни",
+    "type_duplicate_entity": "Дублиран обект",
+    "type_missing_connection": "Липсваща връзка",
+    "type_missing_entity": "Липсващ обект",
+    "type_other": "Друго"
   },
   "issue_create_modal": {
     "eg_company": "напр. дружество",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Все още няма коментари.",
     "post_comment": "Публикувай коментар",
     "reject": "Отхвърли",
-    "resolve": "Реши"
+    "resolve": "Реши",
+    "by_author": "от {author}",
+    "comments_heading": "Коментари ({count})"
   },
   "issues": {
     "loading_issues": "Зареждане на проблеми...",
     "no_issues_found": "Не са намерени проблеми.",
     "all": "Всички",
     "open": "Отворени",
-    "resolved": "Разрешени"
+    "resolved": "Разрешени",
+    "comments_count": "няма коментари | 1 коментар | {count} коментара",
+    "status_open": "отворен",
+    "status_resolved": "разрешен",
+    "status_rejected": "отхвърлен",
+    "status_closed": "затворен",
+    "vote_score": "{count} гласа | {count} глас | {count} гласа"
   },
   "legislative_d_q": {
     "title": "Законодателство на ЕС",
@@ -1568,7 +1741,20 @@
     "by_year": "Актове по години (от 2011 г.)",
     "pipeline_ok": "Ежедневната синхронизация на огледалото е изправна — последно изпълнение",
     "pipeline_never": "Ежедневната синхронизация на огледалото никога не е била изпълнявана в тази среда.",
-    "pipeline_bad": "Проблем с ежедневната синхронизация на огледалото"
+    "pipeline_bad": "Проблем с ежедневната синхронизация на огледалото",
+    "doc_title": "Качество на данните за законодателството на ЕС — Dargle",
+    "latest_act": "Последен акт в огледалото",
+    "legal_acts_works": "Правни актове (произведения)",
+    "language_versions": "Езикови версии",
+    "published_formats": "Публикувани формати",
+    "mirror_triples": "Тройки в огледалото",
+    "acts_with_eli": "Актове с идентификатор ELI",
+    "run_failed": "неуспешно",
+    "run_running": "изпълнява се",
+    "pipeline_ok_at": "Ежедневната синхронизация на огледалото е изправна — последно изпълнение {when}",
+    "pipeline_bad_status": "Проблем с ежедневната синхронизация на огледалото: {status} ({when})",
+    "span_range": "Обхванат период: {from} → {to}",
+    "named_graph": "Именуван граф: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Променено от асистента след последното ви посещение",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Регистранти, съотнесени към известно дружество чрез консолидатора (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Разпределение по категории регистранти",
     "top_declared_spenders": "Водещи по декларирани разходи",
-    "by_declared_annual_lobbying_cost_ceiling": "По деклариран годишен таван на разходите за лобиране."
+    "by_declared_annual_lobbying_cost_ceiling": "По деклариран годишен таван на разходите за лобиране.",
+    "doc_title": "Качество на данните за лобирането — Dargle",
+    "lobbyists": "Лобисти",
+    "ep_pass_holders": "Притежатели на пропуск за ЕП",
+    "matched_to_company": "Свързани с компания",
+    "company_match_rate": "Дял на съответствие с компании",
+    "registrations": "Регистрации"
   },
   "lobbyist": {
     "lobbyist": "Лобист",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "или продължете с",
     "sign_in_with_token": "Вход с токен",
     "paste_a_jwt_token": "Поставете JWT токен",
-    "go": "Напред"
+    "go": "Напред",
+    "manual_token_unsupported": "Влизането с ръчно въведен токен вече не се поддържа. Използвайте имейл и парола или вход с Google."
   },
   "mcp_tokens": {
     "title": "Свържете своя AI асистент",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Лог на модерация",
     "no_flagged_content": "Няма маркирано съдържание.",
     "no_moderation_actions_yet": "Все още няма действия по модерация.",
-    "review_flagged_content_and_moderation_hi": "Преглед на маркирано съдържание и история на модерация"
+    "review_flagged_content_and_moderation_hi": "Преглед на маркирано съдържание и история на модерация",
+    "no_reason_given": "Не е посочена причина",
+    "flags_count": "няма сигнали | 1 сигнал | {count} сигнала",
+    "by_moderator": "от {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Няма серии за нанасяне."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Все още няма истории. Започнете първата отгоре.",
     "or_read_recent_public_stories": "Или прочетете последни публични истории →",
     "start_a_new_story": "Започни нова история",
-    "story": "Материал"
+    "story": "Материал",
+    "dossiers": "Досиета",
+    "untitled_analysis": "Анализ без заглавие",
+    "untitled_dossier": "Досие без заглавие"
   },
   "nav": {
     "account": "Профил",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Класификация NUTS на Евростат — географско покритие на компании и органи",
     "nuts_regions": "NUTS региони",
     "regions_by_level": "Региони по ниво",
-    "top_nuts_0_regions_by_company_count": "Топ NUTS 0 региони по брой компании"
+    "top_nuts_0_regions_by_company_count": "Топ NUTS 0 региони по брой компании",
+    "doc_title": "Качество на данните за NUTS региони — Dargle",
+    "total_regions": "Общо региони",
+    "companies_linked": "Свързани компании",
+    "authorities_linked": "Свързани органи",
+    "company_coverage": "Покритие на компании",
+    "level_n": "Ниво {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI и инвестиционни фондове",
     "subtitle": "Обогатяване на листвания — видове ценни книжа, оперативни дружества спрямо колективни схеми",
     "by_security_type": "Листвания по вид ценна книга",
-    "funds_by_type": "Фондове по вид схема"
+    "funds_by_type": "Фондове по вид схема",
+    "doc_title": "Качество на данните OpenFIGI и фондове — Dargle",
+    "listings": "Листвания",
+    "companies_with_listing": "Компании с листване",
+    "investment_funds": "Инвестиционни фондове",
+    "fund_unit_listings": "Листвания на дялове от фондове",
+    "field_coverage": "Покритие на {field}",
+    "dual_label_alert": "⚠ {count} възел носи ЕДНОВРЕМЕННО {company} и {fund} — инвариантът за преетикетиране е нарушен, изпълнете {command}. | ⚠ {count} възела носят ЕДНОВРЕМЕННО {company} и {fund} — инвариантът за преетикетиране е нарушен, изпълнете {command}."
   },
   "overview_d_q": {
     "cohesion": "Сближаване",
@@ -1857,7 +2069,29 @@
     "projects": "проекти",
     "companies": "Дружества",
     "companies_2": "дружества",
-    "graph_totals": "Общо за графа"
+    "graph_totals": "Общо за графа",
+    "doc_title": "Преглед на качеството на данните — Dargle",
+    "overlap_contracts_cohesion": "Договори + сближаване",
+    "overlap_contracts_lobby": "Договори + лоби",
+    "overlap_listed_contracts": "Листвани + договори",
+    "sanctions_matched": "Съпоставени санкции",
+    "alpha2_codes": "Кодове Alpha-2",
+    "alpha3_codes": "Кодове Alpha-3",
+    "other_format": "Друг формат",
+    "no_country": "Без държава",
+    "alpha3_pct": "Alpha-3 %",
+    "alpha2_pct": "Alpha-2 %",
+    "companies_still_alpha_2": "{count} компания все още използва код на държава alpha-2 вместо ISO 3166-1 alpha-3. | {count} компании все още използват кодове на държави alpha-2 вместо ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Санкции ({count} субект) | Санкции ({count} субекта)",
+    "cohesion_projects_heading": "Проекти за сближаване ({count} проект) | Проекти за сближаване ({count} проекта)",
+    "companies_heading": "Компании ({count} компания) | Компании ({count} компании)",
+    "field_name": "Име",
+    "field_sanction_regime": "Санкционен режим",
+    "field_start_date": "Начална дата",
+    "field_nuts_code": "NUTS код",
+    "field_nuts_linked": "Свързан с NUTS",
+    "field_lei": "LEI",
+    "field_country": "Държава"
   },
   "petitions": {
     "title": "Петиции",
@@ -1874,7 +2108,6 @@
     "legislation": "Законодателство",
     "organizers": "Организатори",
     "funding": "Финансиране",
-    "sponsors": "спонсори",
     "official_page": "Официална страница на петицията",
     "answer_documented": "Отговорът на Комисията е документиран, но все още не може да се свърже",
     "no_legislation": "Все още няма свързано законодателство.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Накратко",
     "machine_summary": "Резюме, написано от машина",
-    "not_in_language": "Регистърът не публикува тази инициатива на вашия език; показана е на английски."
+    "not_in_language": "Регистърът не публикува тази инициатива на вашия език; показана е на английски.",
+    "sponsors_count": "няма спонсори | {count} спонсор | {count} спонсора"
   },
   "pocket_button": {
     "add_to_investigation": "Добави към разследване",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Борсови котировки",
     "subtitle": "Слой с котировки в края на деня — актуалност на индекса на извличане спрямо експортираната от графа съвкупност",
-    "detail": "Детайли за покритието"
+    "detail": "Детайли за покритието",
+    "doc_title": "Качество на данните за борсови котировки — Dargle",
+    "files_missing": "⚠ Липсват файлове на конвейера за котировки в NFS (индекс: {index}, съвкупност: {universe}) — проверете {universe_job} (02:30) и {fetcher_job} (03:00).",
+    "file_ok": "наред",
+    "file_missing": "ЛИПСВА",
+    "tickers_tracked": "Следени тикери",
+    "fresh_7d": "Актуални (≤7 д)",
+    "stale_30d": "Остарели (>30 д)",
+    "no_data_on_yahoo": "Няма данни в Yahoo",
+    "universe_backlog": "Изоставане на съвкупността",
+    "freshness_7d": "Актуалност (7 д)",
+    "graph_universe_coverage": "Покритие на графовата съвкупност",
+    "coverage_detail": "{symbols} символ, изискван от графа ({covered} вече се следят) · последна котировка общо: {latest} · никога не извличани: {never} | {symbols} символа, изисквани от графа ({covered} вече се следят) · последна котировка общо: {latest} · никога не извличани: {never}"
   },
   "privacy": {
     "access": "Достъп",
@@ -1954,7 +2200,6 @@
     "port": "Преносимост",
     "privacy_policy": "Политика за поверителност",
     "rectify": "Корекция",
-    "to_exercise_any_of_these_rights_contact_": "За упражняване на тези права се свържете с нас на",
     "under_the_gdpr_you_have_the_right_to": "Съгласно GDPR имате право:",
     "when_you_sign_in_we_collect_and_store": "При вход събираме и съхраняваме:",
     "your": "Вашите",
@@ -1996,7 +2241,8 @@
     "location": "5. Вашето приблизително местоположение",
     "location_estimate": "За да се показват първо резултатите от търсенето близо до вас, страницата за търсене пита нашия сървър в кой регион вероятно се намирате. Сървърът проверява вашия IP адрес в база данни, съхранявана на собствените ни сървъри (IP to City Lite на DB-IP, под лиценз CC BY 4.0), така че никоя външна услуга не го получава, и отговаря с регион. Тази справка не се запазва.",
     "location_use": "След това браузърът ви изпраща региона с всяко търсене: резултатите от него се класират по-високо и нищо не се изключва. Регионът не се записва в журналите на нашия сървър. На страницата за търсене можете да изберете друг регион или да изключите тази функция; този избор остава във вашия браузър.",
-    "location_basis": "законен интерес за показване на подходящи за вас резултати (чл. 6, пар. 1, буква е) от ОРЗД)."
+    "location_basis": "законен интерес за показване на подходящи за вас резултати (чл. 6, пар. 1, буква е) от ОРЗД).",
+    "exercise_rights_contact": "За да упражните някое от тези права, свържете се с нас на {email}."
   },
   "procurement_theme": {
     "public_procurement": "Обществени поръчки",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Победителите се обобщават до крайното им дружество майка — така „Дружество X спечели 2 млн. €“ става „Група Y спечели 400 млн. € чрез 30 дъщерни дружества“. Появява се с новото зареждане на графа на собствеността.",
     "source_and_pipeline": "Източник и конвейер",
     "ted_contracts_pipeline_health": "TED договори — състояние на конвейера",
-    "open_operational_ted_dashboard": "Отваряне на оперативното табло за TED договори →"
+    "open_operational_ted_dashboard": "Отваряне на оперативното табло за TED договори →",
+    "doc_title": "Обществени поръчки — Dargle",
+    "flag_no_awarded_value": "Няма възложена стойност",
+    "flag_zero_value": "Нулева стойност",
+    "flag_concession_negative": "Отрицателна стойност (концесия)",
+    "flag_value_disagreement": "Възлагането се разминава с прогнозата",
+    "flag_implausible_magnitude": "Неправдоподобен порядък",
+    "flag_unverified_single_signal": "Непотвърдена единична стойност",
+    "flagged_excluded": "{count} договор ({pct}) е маркиран и изключен от горните стойности. | {count} договора ({pct}) са маркирани и изключени от горните стойности."
   },
   "profile": {
     "account_settings": "Настройки на профила",
@@ -2072,7 +2326,8 @@
     "byo_title": "Използвайте вместо това свой модел",
     "byo_intro": "По избор. С ключ от Anthropic, Mistral или OpenAI асистентът използва вместо това модела на съответния доставчик, таксуван от тях.",
     "model_rate": "~{n} думи/сек",
-    "model_short_context": "къса памет ({n} токена)"
+    "model_short_context": "къса памет ({n} токена)",
+    "enter_api_key": "Въведете API ключ."
   },
   "public_spending": {
     "intro": "Търси компании от ЕС, възлагащи органи, лобисти и проекти, финансирани от ЕС. Или разгледай какво е голямо в твоята страна.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Позиция в карусел",
-    "recently_published_data_stories": "Наскоро публикувани истории с данни"
+    "recently_published_data_stories": "Наскоро публикувани истории с данни",
+    "carousel": "карусел",
+    "show_story_n_of_total": "Покажи история {n} от {total}",
+    "story_n_of_total": "История {n} от {total}"
   },
   "region_input": {
     "placeholder": "Търсене на регион или държава",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Всички региони",
     "clear": "Изчистване на региона",
     "no_match": "Няма регион, който да съответства на „{term}“",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Името, по което е открит този регион"
   },
   "report": {
     "edit": "Редактирай",
-    "reading_time": "{n} мин четене"
+    "reading_time": "{n} мин четене",
+    "language_switch_rate_limited": "Твърде много заявки в момента — опитайте отново този език след малко."
   },
   "report_editor": {
     "brief_abstract": "Кратко резюме...",
@@ -2152,7 +2411,15 @@
     "region_label": "Регион",
     "region_none": "няма",
     "region_eu": "Европейски съюз",
-    "more_actions": "Още действия"
+    "more_actions": "Още действия",
+    "story_changed_elsewhere": "Тази история е променена от другаде.",
+    "text_not_saved_nothing_overwritten": "Вашият текст не е запазен и нищо не е презаписано.",
+    "translation_marked_up_to_date": "Преводът е отбелязан като актуален",
+    "image_upload_failed": "Неуспешно качване на изображение: {error}",
+    "applied_locally_save_failed": "Приложено локално, но запазването не бе успешно: {error}",
+    "translation_saved": "Преводът е запазен",
+    "story_saved": "Историята е запазена",
+    "save_failed": "Неуспешно запазване: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Задаване на нова парола",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Вашата парола беше променена и всички сесии бяха прекратени. Пренасочваме Ви към входа…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Коментирай",
+    "asked_of_me": "поискани от мен",
+    "back_to_editor": "Обратно към редактора",
+    "behind": "Публикуваният текст междувременно се е променил (нови версии: {n}). Актуализирайте тази рецензия преди публикуване.",
+    "behind_warning": "Публикуваният текст се промени, докато това беше отворено. Нищо не е презаписано.",
+    "comment": "Публикувай",
+    "comment_placeholder": "Какво ще кажете за тази част?",
+    "invite": "Покани",
+    "invite_placeholder": "Потребителски ID",
+    "invite_reviewer": "Покани рецензент",
+    "kind_article": "Рецензия на статията",
+    "kind_change": "Рецензия на промените",
+    "loading": "Зареждане…",
+    "mark_done": "Отбележи като завършена",
+    "my_reviews": "Моите рецензии",
+    "n_open_comments": "Отворени коментари: {n}",
+    "n_reviewers": "Рецензенти: {n}",
+    "none_yet": "Все още няма рецензии.",
+    "not_found": "Тази рецензия не е налична.",
+    "nothing_to_review": "Няма какво да се рецензира — черновата ви съвпада с публикувания текст.",
+    "publish": "Публикувай",
+    "published": "Публикувано",
+    "request_review": "Поискай рецензия",
+    "resolve": "Разреши",
+    "review": "Рецензирай",
+    "reviewer_invited": "Рецензентът е поканен",
+    "start_self_review": "Започни саморецензия",
+    "started_by_me": "започнати от мен",
+    "state_closed": "оттеглена",
+    "state_completed": "завършена",
+    "state_merged": "публикувана",
+    "state_open": "отворена",
+    "withdraw": "Оттегли"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Санкционирани обекти — лица, организации, покритие на режима и съответствие на компании",
-    "top_sanction_regimes": "Топ санкционни режими"
+    "top_sanction_regimes": "Топ санкционни режими",
+    "doc_title": "Качество на данните за санкции — Dargle",
+    "total_sanctioned_entities": "Общо санкционирани субекти",
+    "persons": "Лица",
+    "organisations": "Организации",
+    "matched_to_companies": "Свързани с компании",
+    "company_match_rate": "Дял на съответствие с компании"
   },
   "schema_panel": {
     "schema": "Схема",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Показателите за конвейера са недостъпни.",
-    "no_events_recorded_in_the_window": "Няма записани събития в интервала."
+    "no_events_recorded_in_the_window": "Няма записани събития в интервала.",
+    "pipeline_health": "Състояние на конвейера",
+    "events": "Събития"
   },
   "sparql": {
-    "discoverable_json": "връща същата документация като JSON.",
     "endpoint": "Крайна точка",
     "endpoint_url": "URL на крайната точка",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Правете заявки към отворените набори от данни, които Dargle огледално поддържа — правото на ЕС от EUR-Lex (CELLAR), тезауруса EuroVoc и Wikidata — от браузъра или свържете крайната точка с OpenRefine, бележник или собствените си инструменти. Собственият граф на Dargle с дружества, договори и органи се заявява в Data Studio.",
     "limits": "Лимити",
     "method": "Метод",
-    "post": "POST",
     "query_cap_note": "Ограничение от 4 KB; само за четене (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE ключовите думи се отхвърлят.",
     "query_failed": "Заявката не успя:",
     "response": "Отговор",
@@ -2294,11 +2566,8 @@
     "no_rows": "Заявката беше изпълнена и не откри съвпадения.",
     "query_returned_no_projected_columns": "Заявката не върна проектирани колони.",
     "example_queries": "Примерни заявки",
-    "click": "Кликнете",
     "use_this_query": "Използване на тази заявка",
-    "drop_query_into_editor_hint": "за да поставите такава в редактора по-горе.",
     "vocabularies_note": "Всяко огледало запазва речника на своя източник: онтологията CELLAR (cdm:) за правото на ЕС, SKOS за EuroVoc и собствените свойства на Wikidata.",
-    "row": "ред",
     "triple_store_inventory": "Инвентар на хранилището на тройки — всеки именуван граф",
     "sanity_check_store_data": "Проверка за изправност: показва какви данни се съдържат в хранилището в момента.",
     "eu_act_by_celex": "Акт на ЕС по номер CELEX",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Какво казва Wikidata за Европейската комисия",
     "wikidata_facts_hint": "Преки твърдения от огледалото на Wikidata. Заменете Q8880 с всеки друг идентификатор от Wikidata.",
     "first_look": "Първи поглед към хранилището",
-    "first_look_hint": "Десет тройки директно от графа — най-бързата проверка, че всичко работи."
+    "first_look_hint": "Десет тройки директно от графа — най-бързата проверка, че всичко работи.",
+    "method_details": "{post} с тяло от тип {type} {body}. {get} връща същата документация като JSON.",
+    "rows_in_ms": "няма редове за {ms} ms | {count} ред за {ms} ms | {count} реда за {ms} ms",
+    "use_this_query_hint": "Щракнете върху {button}, за да поставите една в редактора по-горе."
   },
   "story_editor_toolbar": {
     "blockquote": "Блок цитат",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Зачертано",
     "table": "Таблица",
     "underline_u": "Подчертано (⌘U)",
-    "widget_from_pocket": "Уиджет от Pocket"
+    "widget_from_pocket": "Уиджет от Pocket",
+    "enter_url": "Въведете URL",
+    "bold": "Удебелено",
+    "italic": "Курсив",
+    "underline": "Подчертано",
+    "bold_letter": "У",
+    "italic_letter": "К",
+    "underline_letter": "П",
+    "strikethrough_letter": "З"
   },
   "studio_home": {
     "data_studio": "Студио за данни",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Източници",
     "this_project_has_no_queries_yet": "Този проект все още няма заявки.",
     "step_2_combine": "2 · Комбиниране",
-    "duckdb_sql_over": "— DuckDB SQL върху",
     "your_sources": "Вашите източници",
-    "runs_in_your_browser": "(изпълнява се във Вашия браузър)",
     "combining": "Комбиниране…",
     "run_combine": "Изпълнение и комбиниране",
-    "rows": "реда",
     "step_3_plot": "3 · Графика",
     "chart": "Диаграма",
     "nuts_column": "NUTS колона",
@@ -2402,7 +2679,13 @@
     "line": "Линейна",
     "correlation": "Корелация",
     "stat": "Показател",
-    "map": "Карта"
+    "map": "Карта",
+    "untitled_plot": "Графика без заглавие",
+    "edit_the_join_keys": "редактирайте ключовете за свързване",
+    "pick_at_least_one_query": "Изберете поне една заявка за комбиниране",
+    "plot_fallback_name": "графика",
+    "duckdb_sql_over_sources": "— DuckDB SQL върху {sources} (изпълнява се в браузъра ви)",
+    "rows_count": "няма редове | 1 ред | {count} реда"
   },
   "studio_project": {
     "studio": "Студио за данни",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Напишете заявката си — Ctrl/Cmd+Enter за изпълнение",
     "running": "Изпълнение…",
     "run_query": "Изпълнение на заявката",
-    "rows": "реда",
-    "cols": "колони",
     "query_ran_no_rows": "Заявката се изпълни успешно — не са върнати редове.",
     "showing_first_100_of": "Показване на първите 100 от",
     "rows_2": "реда.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Приемане",
     "proposal_reject": "Отхвърляне",
     "proposal_applying": "Прилагане…",
-    "proposal_error": "Промяната не можа да бъде записана: {error}"
+    "proposal_error": "Промяната не можа да бъде записана: {error}",
+    "rows_count": "няма редове | 1 ред | {count} реда",
+    "columns_count": "няма колони | 1 колона | {count} колони"
   },
   "studio_share_modal": {
     "share": "Споделяне",
@@ -2477,7 +2760,21 @@
     "div_yld": "Див. доходност",
     "week_52_high": "52с макс.",
     "week_52_low": "52с мин.",
-    "all": "Всички"
+    "all": "Всички",
+    "period_months": "{n} м.",
+    "period_years": "{n} г.",
+    "could_not_load_price_data": "Данните за цените на {name} не можаха да бъдат заредени.",
+    "no_price_data_in_period": "Няма данни за цените на {name} за избрания период.",
+    "open": "Отваряне",
+    "open_short": "Отв.",
+    "high": "Най-висока",
+    "high_short": "Макс.",
+    "low": "Най-ниска",
+    "low_short": "Мин.",
+    "close": "Затваряне",
+    "close_short": "Затв.",
+    "could_not_load_price_data_unnamed": "Данните за цените на този обект не можаха да бъдат заредени.",
+    "no_price_data_in_period_unnamed": "Няма данни за цените на този обект за избрания период."
   },
   "table_controls_overlay": {
     "add_row": "+ Ред",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Добави етикет…",
     "remove_tag_aria": "Премахни етикет {tag}",
-    "tags": "Етикети"
+    "tags": "Етикети",
+    "max_tags_reached": "Достигнат е максимумът от {count} етикет. Премахнете го, за да добавите друг. | Достигнат е максимумът от {count} етикет. Премахнете го, за да добавите друг. | Достигнат е максимумът от {count} етикета. Премахнете един, за да добавите друг."
   },
   "theme": {
     "dark": "Тъмна",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Все още няма специално табло.",
     "deeper_insights": "По-задълбочени изводи",
     "coming_soon": "очаквайте скоро",
-    "no_configuration_yet": "Тази тема все още няма конфигурация."
+    "no_configuration_yet": "Тази тема все още няма конфигурация.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Тема — Dargle",
+    "open_dashboard": "Отвори таблото {source} →"
   },
   "ticker_card": {
     "active": "Активен",
@@ -2521,13 +2822,10 @@
     "close_financials": "Затвори финансовите данни",
     "history": "История",
     "taking_longer_than_expected": "Отнема повече време от очакваното…",
-    "data_as_of": "данни към",
     "link_copied": "Връзката е копирана",
     "copy_link": "Копиране на връзката",
     "copied": "Копирано!",
     "copy_link_to_this_view": "Копиране на връзка към този изглед",
-    "could_not_load_data_for": "Данните не можаха да бъдат заредени за",
-    "this_entity": "този субект",
     "annual_data": "Годишни данни",
     "metric": "Показател",
     "averages": "Средни стойности",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Ср. доходност на СПП",
     "avg_div_yield": "Ср. див. доходност",
     "free_cashflow": "Свободен паричен поток",
-    "net_margin": "Нетен марж"
+    "net_margin": "Нетен марж",
+    "years_short": "{n} г.",
+    "entity_profile": "Профил на обекта",
+    "view_financial_overview": "Финансов преглед",
+    "view_enterprise_valuation": "Оценка на предприятието",
+    "view_price_summary": "Обобщение на цените",
+    "view_income_growth": "Приходи и растеж",
+    "view_cash_flow": "Паричен поток",
+    "view_balance_sheet": "Счетоводен баланс",
+    "view_fundamentals": "Основни показатели",
+    "not_available": "Н/Д",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "данни към {year} г.",
+    "could_not_load_data_for_name": "Данните за {name} не можаха да бъдат заредени.",
+    "could_not_load_data_for_this_entity": "Данните за този обект не можаха да бъдат заредени."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Не са намерени тикери за &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Материализирани търговски отношения власт-компания от договори",
     "trade_edges": "Търговски ребра",
     "counts_derive_live": "Стойностите се извличат в реално време от веригата за всеки договор",
-    "chain_no_materialised_cache": "верига. Няма материализиран кеш; числата винаги отразяват текущия граф."
+    "chain_no_materialised_cache": "верига. Няма материализиран кеш; числата винаги отразяват текущия граф.",
+    "doc_title": "Качество на данните за търговски ребра — Dargle",
+    "trade_pairs": "Търговски двойки",
+    "total_eur_value": "Обща стойност в EUR",
+    "total_contracts": "Общо договори",
+    "live_counts_note": "Стойностите се извличат в реално време от веригата {chain} за всеки договор. Няма материализиран кеш; числата винаги отразяват текущия граф."
   },
   "translations": {
     "label": "Преводи",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Статистиките за хранилището на тройки не можаха да бъдат заредени:",
     "this_environment_has_no_rdf_store": "Тази среда няма свързано RDF хранилище — графите на санкциите, декларациите и другите RDF графи от Фаза 2 съществуват само там, където",
     "is_set_on_the_gmr_api_deployment": "е зададено при разгръщането на fontem-api. Проверете таблото за staging или prod за актуални стойности.",
-    "assertions_in_this_graph": "твърдения в този граф."
+    "assertions_in_this_graph": "твърдения в този граф.",
+    "doc_title": "Хранилище на тройки — Dargle",
+    "subtitle": "RDF инвентар в хранилището Virtuoso — общи суми, брой по именуван граф и структура на класовете и предикатите на всеки граф. Данните са получени чрез SPARQL върху {graphs}.",
+    "load_error": "Статистиката на хранилището на тройки не можа да бъде заредена: {error}",
+    "no_rdf_store": "В тази среда няма свързано RDF хранилище — графите за санкции, подавания и другите RDF графи от фаза 2 съществуват само там, където {setting} е зададено в разгръщането на fontem-api. Вижте таблото на staging или prod за актуални стойности.",
+    "total_triples": "Общо тройки",
+    "named_graphs": "Именувани графи",
+    "snapshot_taken": "Моментна снимка",
+    "no_type_assertions": "Няма твърдения {predicate} в този граф."
   },
   "user_profile": {
     "articles": "Статии",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Откъде сте",
     "home_region_hint": "Оставете празно, за да се използва установеното ви местоположение:",
-    "home_detected": "(установено от местоположението ви)"
+    "home_detected": "(установено от местоположението ви)",
+    "ent_request": "заявка",
+    "ent_data_project": "проект",
+    "ent_other": "друго",
+    "activity_translated": "Преведе {entity}",
+    "activity_post": "Изпрати заявка {entity}",
+    "activity_put": "Изпрати заявка {entity}",
+    "activity_patch": "Изпрати заявка {entity}",
+    "activity_delete": "Изпрати заявка {entity}",
+    "activity_query_added": "Добави заявка {entity}",
+    "activity_query_updated": "Актуализира заявка {entity}",
+    "activity_query_deleted": "Изтри заявка {entity}",
+    "activity_plot_added": "Добави графика {entity}",
+    "activity_plot_updated": "Актуализира графика {entity}",
+    "activity_plot_deleted": "Изтри графика {entity}",
+    "activity_other": "Промени {entity}"
   },
   "valuation": {
     "averages": "Средни стойности"
@@ -2738,7 +3080,8 @@
     "col_decision": "Решение",
     "corrected_placeholder": "Коригирана стойност в €",
     "action_correct": "Коригирай",
-    "action_bogus": "Невалидна"
+    "action_bogus": "Невалидна",
+    "decided_counts": "({corrected} коригирани · {bogus} потвърдени като невалидни)"
   },
   "verify_email": {
     "confirming_your_email": "Потвърждаване на Вашия имейл…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Продължаване към Dargle",
     "the_link_may_have_expired": "Възможно е връзката да е изтекла или вече да е използвана. Влезте и заявете нов имейл за потвърждение от банера в горната част.",
     "go_to_dargle": "Към Dargle",
-    "couldnt_confirm_your_email": "Имейлът не можа да бъде потвърден"
+    "couldnt_confirm_your_email": "Имейлът не можа да бъде потвърден",
+    "link_missing_token": "В тази връзка липсва токенът за потвърждение."
   },
   "wealth": {
     "load_error": "Данните за богатството не можаха да бъдат заредени.",
@@ -3071,5 +3415,138 @@
     "submit": "Попитай",
     "sign_in_first": "Първо влезте",
     "visitor_notice": "Не сте влезли. Въпросът ви остава личен за този браузър и администраторите на Dargle и разполагате с няколко безплатни въпроса. Влезте, за да питате без ограничение и да пазите отговорите си в профила си."
+  },
+  "source_health": {
+    "no_runs": "няма изпълнения",
+    "just_now": "току-що",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "изпълнява се",
+    "run_failed": "неуспешно",
+    "freshness_hint": "актуалност: {age}",
+    "events_total": "общо няма събития | общо {count} събитие | общо {count} събития",
+    "last_30_days_unit": "30 д",
+    "deadlettered_events": "няма недоставени събития | {count} недоставено събитие | {count} недоставени събития"
+  },
+  "errors": {
+    "status": {
+      "400": "Заявката не беше приета.",
+      "401": "Моля, влезте отново.",
+      "403": "Нямате разрешение за това.",
+      "404": "Не е намерено.",
+      "409": "Това се промени междувременно. Презаредете и опитайте отново.",
+      "413": "Това е твърде голямо за изпращане.",
+      "422": "Част от изпратеното не е валидно.",
+      "429": "Твърде много заявки. Изчакайте малко и опитайте отново.",
+      "server": "Нещо се обърка от наша страна. Опитайте отново по-късно.",
+      "other": "Заявката не бе успешна (грешка {status})."
+    },
+    "session_expired": "Сесията изтече. Моля, влезте отново.",
+    "upload_failed": "Качването не бе успешно. Опитайте отново.",
+    "verify_link_invalid": "Връзката за потвърждение е невалидна или е изтекла.",
+    "resend_failed": "Имейлът за потвърждение не можа да бъде изпратен отново.",
+    "reset_link_invalid": "Връзката за нулиране е невалидна или е изтекла.",
+    "try_again": "Нещо се обърка. Моля, опитайте отново.",
+    "code": {
+      "account_banned": "Този акаунт е блокиран.",
+      "account_locked": "Твърде много неуспешни опити за вход. Опитайте отново след {minutes} минути.",
+      "invalid_credentials": "Невалиден имейл или парола.",
+      "email_registered": "Вече съществува акаунт с този имейл.",
+      "password_too_short": "Паролата трябва да е поне {min} знака.",
+      "password_too_long": "Паролата е твърде дълга: най-много {max} байта (по-малко знаци, ако съдържа кирилица, диакритични знаци или емоджи).",
+      "google_sign_in_failed": "Влизането с Google не успя. Опитайте отново.",
+      "google_email_unverified": "Google не е потвърдил този имейл адрес.",
+      "verify_link_invalid": "Тази връзка за потвърждение е невалидна, изтекла или вече използвана.",
+      "reset_link_invalid": "Тази връзка за нулиране е невалидна, изтекла или вече използвана.",
+      "sign_in_required": "Влезте, за да направите това.",
+      "email_not_verified": "Първо потвърдете имейл адреса си.",
+      "account_restricted": "Вашият акаунт не може да направи това в момента.",
+      "trust_level_new_user": "Вашият акаунт все още не може да направи това.",
+      "trust_level_commenter": "Вашият акаунт все още не може да направи това. Ще може, след като участвате малко по-дълго.",
+      "trust_level_contributor": "За това е необходим акаунт на сътрудник.",
+      "trust_level_moderator": "Само модераторите могат да направят това.",
+      "trust_level_admin": "Само администраторите могат да направят това.",
+      "not_allowed": "Нямате достъп до това.",
+      "store_unavailable": "Услугата за данни е недостъпна. Опитайте отново след малко.",
+      "ask_rate_limited": "Твърде много въпроси от този адрес. Опитайте отново по-късно.",
+      "answer_owner_only": "Само човекът, който е задал въпроса, може да направи това.",
+      "answer_being_written": "Този отговор все още се пише. Опитайте отново, когато е готов.",
+      "answer_no_text": "Този отговор все още няма текст.",
+      "changed_since_opened": "Това се промени, откакто го отворихте. Презаредете, за да видите най-новата версия.",
+      "review_behind": "Публикуваният текст се промени, откакто това беше предложено.",
+      "review_no_draft": "Нямате чернова, която да предложите.",
+      "review_draft_unchanged": "Черновата ви е същата като публикувания текст.",
+      "review_nothing_yet": "В тази статия все още няма какво да се рецензира.",
+      "review_nothing_to_publish": "В тази рецензия няма нищо за публикуване.",
+      "review_closed": "Тази рецензия вече е затворена.",
+      "comment_empty": "Коментарът трябва да съдържа текст.",
+      "name_required": "Дайте му име.",
+      "owner_change_other": "Не можете да промените ролята на друг собственик. Той може да я промени сам или това може да направи администратор.",
+      "owner_grant_owner_only": "Само собственик може да направи някого собственик.",
+      "owner_last": "Винаги трябва да има поне един собственик. Първо направете друг член собственик.",
+      "owner_remove_other": "Не можете да премахнете друг собственик. Той може да напусне сам или администратор може да го премахне.",
+      "title_too_short": "Заглавието е твърде кратко.",
+      "title_too_long": "Заглавието е по-дълго от {max} знака.",
+      "text_too_short": "Текстът е твърде кратък.",
+      "text_too_long": "Текстът е по-дълъг от {max} знака.",
+      "appeal_too_short": "Обжалването е твърде кратко.",
+      "appeal_too_long": "Обжалването е по-дълго от {max} знака.",
+      "post_cooldown": "Можете да публикувате отново след кратка пауза.",
+      "posts_pending": "Изчакайте, докато по-ранните ви публикации бъдат проверени.",
+      "posts_hourly_limit": "Публикувахте много през този час. Опитайте отново по-късно.",
+      "discussion_not_open": "Тази дискусия все още не е отворена за коментари.",
+      "own_discussion_voice": "Не можете да дадете глас на собствената си дискусия.",
+      "author_or_moderator_only": "Само авторът или модератор могат да направят това.",
+      "own_post_report": "Не можете да подадете сигнал за собствената си публикация.",
+      "already_appealed": "Тази публикация вече е обжалвана.",
+      "appeal_not_blocked": "Може да се обжалва само блокирана публикация.",
+      "already_flagged": "Вече сте подали сигнал за това.",
+      "photo_post_removed": "Снимки могат да се добавят само към публикация, която все още е налична.",
+      "caption_too_long": "Надписът е по-дълъг от {max} знака.",
+      "too_many_photos": "Една публикация може да има най-много {max} снимки.",
+      "photos_daily_limit": "Днес добавихте много снимки. Опитайте отново утре.",
+      "photo_type": "Снимката трябва да е изображение във формат JPEG, PNG или WebP.",
+      "file_rejected": "Този файл не може да бъде използван. Качете изображение JPEG, PNG, WebP или SVG с разумен размер.",
+      "issue_closed": "Този проблем е затворен за нови коментари.",
+      "flower_cap": "Дадохте на тази история всичките си {max} цветя.",
+      "too_many_regions": "Можете да следите най-много {max} региона едновременно.",
+      "too_many_watches": "Можете да следите най-много {max} неща едновременно. Първо премахнете едно.",
+      "visitor_message_too_long": "Това съобщение има {length} знака; без акаунт ограничението е {limit}. Влезте, за да задавате по-дълги въпроси.",
+      "visitor_rate_limited": "Твърде много въпроси към асистента от този адрес. Влезте, за да продължите, или опитайте отново по-късно.",
+      "assistant_failed": "Асистентът срещна грешка. Опитайте отново.",
+      "assistant_unavailable": "Асистентът не е достъпен в момента. Опитайте отново по-късно.",
+      "turn_too_long": "Асистентът работи твърде дълго и беше спрян. Попитайте отново, може би на по-малки стъпки.",
+      "turn_restarted": "Асистентът беше прекъснат от рестартиране на сървъра. Попитайте отново.",
+      "turn_lost": "Асистентът спря да отговаря, вероятно заради рестартиране на сървъра. Попитайте отново.",
+      "turn_failed": "Асистентът срещна вътрешна грешка и отговорът беше прекъснат. Опитайте отново."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Потвърдете имейла си, за да публикувате, коментирате и следите теми. Потърсете връзката във входящата си поща.",
+    "sent_check_inbox": "Изпратено — проверете входящата си поща.",
+    "sending": "Изпращане…",
+    "resend_email": "Изпрати имейла отново"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Тази запазена графика използва стария вграден формат и вече не може да бъде показана. Добавете я отново от таблото за качество на данните."
+  },
+  "user_avatar": {
+    "signed_in": "Влезли сте"
+  },
+  "maplibre": {
+    "zoom_in": "Увеличи",
+    "zoom_out": "Намали",
+    "reset_bearing": "Плъзнете, за да завъртите картата; щракнете, за да я върнете на север",
+    "toggle_attribution": "Показване/скриване на източниците",
+    "map_feedback": "Обратна връзка за картата",
+    "map": "Карта",
+    "map_marker": "Маркер на картата",
+    "close_popup": "Затвори изскачащия прозорец",
+    "osm_attribution": "© сътрудници на {name}"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Непозната графика"
+  },
+  "viz_embed": {
+    "unknown_type": "Непознат тип визуализация."
   }
 }

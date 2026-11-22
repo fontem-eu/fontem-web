@@ -59,4 +59,48 @@ describe('locale parity', () => {
     const identical = long.filter((k) => loc[k] === en[k])
     expect(identical.length / long.length).toBeLessThan(0.2)
   })
+
+  // The same check, a key at a time. A whole section can be left in English
+  // and still pass the one above: on 2026-11-22 the review screens were
+  // English in 19 languages and the authority page in all 23. A value that
+  // reads exactly as in English in at least half the other locales was not
+  // translated, unless it is the same in every language: a name, an acronym,
+  // a unit, a format. A word that happens to match in a few languages
+  // ("Region" in German, "Partner" in Dutch) stays under the bar.
+  const SAME_EVERYWHERE = new Set([
+    // Names of sources, products and the brand.
+    'app.esef', 'app.gleif', 'app.ted', 'app_footer.sparql', 'data_quality.sec_edgar',
+    'data_quality.ted_tenders_electronic_daily', 'data_quality_hub.us_edgar', 'data_quality_hub.eu_esef',
+    'help.claude_desktop', 'help.claude_code', 'help.chatgpt', 'privacy.kohesio', 'search.type.wikidata',
+    'wordmark.name', 'atlas.atlas', 'nav.atlas', 'pocket_button.pocket', 'atlas.pocket_name',
+    'atlas.pocket_name_year', 'theme_scaffold.doc_title',
+    // The brand line stays in English in every language, and the titles that carry it.
+    'wordmark.tagline', 'meta.title.home', 'meta.title.sparql',
+    // Formats, protocols, identifiers.
+    'contracts.cpv', 'graph_explorer.json', 'graph_explorer.png', 'graph_explorer.svg',
+    'triples_d_q.virtuoso_sparql_url', 'user_profile.link_url',
+    'user_profile.email_address', 'etl_runs_d_q.cronjob',
+    // Units, ratios and terms of the trade written the same way across the EU.
+    'admin.ai_ms', 'admin.ai_minutes', 'article_quality.minutes', 'atlas_legend.log',
+    'valuation_panel.ev_ebitda', 'valuation_panel.ev_ebit', 'valuation_panel.ev_fcf',
+    'summary_panel.beta', 'ticker_financials.beta', 'cashflow_panel.capex', 'connectedness_d_q.min',
+    'overview_d_q.field_lei', 'ticker_financials.eps', 'ticker_financials.roe', 'source_health.dlq_pct',
+    // Words most EU languages share.
+    'public_spending.malta', 'lobbyist.interest_values.sport', 'country.partner',
+    'discussions.category.spam', 'discussions.report_reasons.spam',
+  ])
+  const locales = Object.fromEntries(others.map((f) => [f, flatten(read(f))]))
+
+  it('no value is left in English across the languages', () => {
+    const untranslated = Object.keys(en).filter((k) => {
+      if (SAME_EVERYWHERE.has(k) || typeof en[k] !== 'string' || !/\p{L}{2}/u.test(en[k])) return false
+      const same = others.filter((f) => locales[f][k] === en[k]).length
+      return same >= others.length / 2
+    })
+    expect(untranslated).toEqual([])
+  })
+
+  it('every key said to be the same everywhere exists', () => {
+    expect([...SAME_EVERYWHERE].filter((k) => !(k in en))).toEqual([])
+  })
 })

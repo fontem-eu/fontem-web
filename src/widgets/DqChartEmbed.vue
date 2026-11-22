@@ -6,10 +6,13 @@
  * It never reads inline data, so a forged blob in the document is inert.
  */
 import { ref, computed, watch, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ChartSpec from '../components/charts/ChartSpec.vue'
 import { dqChart } from './dqCharts.js'
+import { apiError } from '../api/apiError.js'
 
 const props = defineProps({ config: { type: Object, default: () => ({}) } })
+const { t } = useI18n()
 
 const dataParams = computed(() => props.config.data_params || {})
 const chartKey = computed(() => dataParams.value.chart_key || '')
@@ -21,11 +24,11 @@ const loading = ref(true)
 
 async function load() {
   const s = spec.value
-  if (!s) { error.value = 'Unknown chart'; loading.value = false; return }
+  if (!s) { error.value = t('dq_chart_embed.unknown_chart'); loading.value = false; return }
   loading.value = true; error.value = null
   try {
     const res = await fetch(`/api/data-quality/${s.source}`)
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    if (!res.ok) throw await apiError(res)
     payload.value = await res.json()
   } catch (e) { error.value = e.message } finally { loading.value = false }
 }

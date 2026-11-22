@@ -13,8 +13,7 @@ defineExpose({ storeState, widgetType: 'chart_snapshot' })
 <template>
   <div class="chart-snapshot-legacy" data-testid="widget-chart-snapshot">
     <span class="csl-icon">⚠</span>
-    This saved chart uses the old inline format and can no longer be displayed.
-    Re-add it from the data-quality dashboard.
+    {{ $t('chart_snapshot_embed.legacy_notice') }}
   </div>
 </template>
 

@@ -303,7 +303,7 @@ onMounted(() => {
                 <dl class="aia-facts">
                   <template v-if="detail.user">
                     <dt>{{ $t('admin.ai_filter_asker') }}</dt>
-                    <dd>{{ detail.user.name }} · {{ detail.user.email }}</dd>
+                    <dd translate="no">{{ detail.user.name }} · {{ detail.user.email }}</dd>
                   </template>
                   <template v-if="detail.model">
                     <dt>{{ $t('admin.ai_col_model') }}</dt>

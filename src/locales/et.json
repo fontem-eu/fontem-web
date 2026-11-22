@@ -5,7 +5,13 @@
     "last_7_days": "Viimased 7 päeva",
     "last_hour": "Viimane tund",
     "input_tokens": "Sisendtokenid",
-    "output_tokens": "Väljundtokenid"
+    "output_tokens": "Väljundtokenid",
+    "tokens_unit": "tokenit",
+    "tokens_axis": "Tokenid",
+    "window_days": "{days} p",
+    "total_in": "Sisend: {count}",
+    "total_out": "Väljund: {count}",
+    "load_failed": "Kasutusandmete laadimine ebaõnnestus"
   },
   "about": {
     "chip_company": "Otsi ettevõtet: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privaatsus ja andmepoliitika",
     "theme": "Kujundus",
     "title": "Konto ja seaded",
-    "your_activity": "Sinu tegevus"
+    "your_activity": "Sinu tegevus",
+    "palette_auto": "automaatne",
+    "confirm_delete_account": "Kas kustutada teie konto ja KÕIK sellega seotud andmed (lood, kommentaarid, AI-vestlused, profiil) jäädavalt? Seda ei saa tagasi võtta."
   },
   "achievements": {
     "badges": "Märgid",
@@ -294,7 +302,9 @@
     "working": "Töötab…",
     "xbrl_field_coverage": "XBRL-väljade kaetus (%)",
     "show_more": "Näita rohkem",
-    "loading_more": "Laadin veel…"
+    "loading_more": "Laadin veel…",
+    "public_open": "avalik",
+    "public_auth": "sisselogitud kasutajad"
   },
   "app_footer": {
     "about": "Info",
@@ -304,10 +314,11 @@
     "footer": "Jalus",
     "help": "Abi",
     "independent": "Sõltumatu kodanikualgatus. Ei ole seotud Euroopa Liiduga.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-geolokatsioon: {name}"
   },
   "article": {
-    "by": "autor:"
+    "by_author": "autor: {author}"
   },
   "article_quality": {
     "button": "Hinda kvaliteeti",
@@ -349,7 +360,21 @@
     "etl_runs": "Hiljutised ETL-käivitused",
     "etl_runs_sub": "Iga ajastatud töö neli viimast käivitust",
     "no_consumers": "Ühtegi tarbijat pole veel registreeritud.",
-    "no_etl_runs": "Ühtegi ETL-käivitust pole veel salvestatud."
+    "no_etl_runs": "Ühtegi ETL-käivitust pole veel salvestatud.",
+    "doc_title": "Väidete jälgija — Dargle",
+    "passing": "Korras",
+    "warnings": "Hoiatused",
+    "failing": "Tõrkuvad",
+    "refreshed_at": "Viimane värskendus: {when}",
+    "severity_block": "blokeeriv",
+    "severity_warn": "hoiatus",
+    "failing_since": "tõrkub alates {when}",
+    "failing_for_days": "tõrkub juba {count} päev | tõrkub juba {count} päeva",
+    "lag_behind": "{count} maas",
+    "run_success": "Õnnestus",
+    "run_failed": "Ebaõnnestus",
+    "run_running": "Käib",
+    "run_stuck": "Kinni jäänud"
   },
   "assist": {
     "untitled_chat": "Uus vestlus",
@@ -408,7 +433,41 @@
     "still_working": "Töötab endiselt teie viimase sõnumi kallal…",
     "reconnecting": "Ühendan uuesti…",
     "connection_lost": "Ühendus katkes. Assistent võib veel töötada: avage see vestlus hiljem uuesti, et tema vastust näha.",
-    "turn_running": "Assistent vastab selles vestluses veel varasemale sõnumile. Oodake, kuni ta lõpetab, või peatage ta."
+    "turn_running": "Assistent vastab selles vestluses veel varasemale sõnumile. Oodake, kuni ta lõpetab, või peatage ta.",
+    "phase": {
+      "connecting": "Assistendi käivitamine…",
+      "streaming": "Vastuse kirjutamine…",
+      "truncated": "Assistent ei andnud selles voorus väljundit.",
+      "spent": "Assistent ei jõudnud vastust ühe vooru lubatud sammude jooksul lõpetada. Küsige uuesti kitsamalt või jagage küsimus osadeks."
+    },
+    "tool_label": {
+      "search_entities": "Olemite otsimine",
+      "investigate_entity": "Uurimine",
+      "find_paths": "Seoste leidmine",
+      "propose_edit": "Muudatuse pakkumine",
+      "read_document": "Loo lugemine",
+      "list_stories": "Lugude loetlemine",
+      "create_story": "Loo loomine",
+      "set_title": "Pealkirja määramine",
+      "set_abstract": "Kokkuvõtte määramine",
+      "replace_body": "Loo kirjutamine",
+      "replace_part": "Lõigu muutmine",
+      "insert_widget": "Vidina lisamine",
+      "insert_studio_plot": "Diagrammi lisamine",
+      "studio_propose_query": "Päringu pakkumine",
+      "query_graph": "Andmehoidla uurimine",
+      "calculate": "Arvutamine",
+      "ask_record_claims": "Iga väite kohta andmete näidu märkimine",
+      "ask_log_gap": "Puuduvate andmete märkimine",
+      "ask_add_chart": "Diagrammi joonistamine",
+      "get_company": "Ettevõtte otsimine",
+      "get_authority": "Asutuse otsimine",
+      "get_contracts": "Lepingute toomine",
+      "explore_graph": "Graafi sirvimine",
+      "other": "Töö käib"
+    },
+    "tool_step": "{label}: „{subject}“",
+    "edit_failed": "Muutmine ebaõnnestus: {error}"
   },
   "assist_panel": {
     "no_response": "Assistendilt ei saadud vastust."
@@ -435,8 +494,6 @@
     "updated": "Uuendatud",
     "value_scale": "Väärtuste skaala",
     "map_view_of_the_curated_eurostat_datasets": "Kureeritud Eurostati andmestike kaardivaade. Valige mõõdik, NUTS tase ja aasta.",
-    "no_datasets_registered_yet": "Ühtki andmestikku pole veel registreeritud — statistikahoidla on võrgus, kuid algandmed on laadimata. Käivitage",
-    "to_populate_the_catalog": "kataloogi täitmiseks.",
     "pick_a_dataset": "— valige andmestik —",
     "backend_hasnt_computed_slice_stats": "Taustsüsteem pole selle andmestiku lõikude statistikat veel arvutanud — tagasilangus aastapõhisele automaatskaleerimisele.",
     "unavailable": "(pole saadaval)",
@@ -475,7 +532,12 @@
     "theme_tax": "Maksud",
     "theme_tourism": "Turism",
     "theme_transport": "Transport",
-    "theme_wealth": "Jõukus"
+    "theme_wealth": "Jõukus",
+    "no_datasets_run_command": "Andmestikke pole veel registreeritud — statistikahoidla töötab, kuid algandmeid pole laaditud. Kataloogi täitmiseks käivitage {command}.",
+    "pocket_name_default": "Atlase kaart",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Euroopa statistika kaardil Dargle'is"
   },
   "atlas_legend": {
     "atlas_legend": "Atlase legend",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Ava Atlases →",
     "atlas_map": "Atlase kaart",
     "loading_map_data": "Kaardiandmete laadimine…",
-    "no_data": "andmed puuduvad"
+    "no_data": "andmed puuduvad",
+    "dataset_required": "Atlase vidin: andmestik on nõutav"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Hankiv asutus",
+    "authority_not_found": "Asutust ei leitud",
+    "loading_authority_profile": "Asutuse laadimine…",
+    "no_contracts": "Selle asutuse kohta pole veel lepinguid registreeritud."
   },
   "balance": {
     "capital_structure": "Kapitali struktuur"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Aruandeaasta järgi",
     "cdp_climate_disclosure": "CDP kliimaandmete avalikustamine",
     "cdp_scores_and_climate_reporting_score_d": "CDP hinded ja kliimaaruandlus — hinnete jaotus ja aruandeaastad",
-    "score_distribution": "Hinnete jaotus"
+    "score_distribution": "Hinnete jaotus",
+    "doc_title": "CDP andmekvaliteet — Dargle",
+    "companies_with_score": "CDP-skooriga ettevõtted"
   },
   "chapter_rail": {
     "chapters": "Peatükid",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "ELi ühtekuuluvustoetused",
-    "grant": "toetus",
-    "attained": "saavutatud",
-    "eu_contribution": "ELi panus",
     "project": "Projekt",
     "fund": "Fond",
     "programme": "Programm",
     "eu_euro": "EL €",
-    "period": "Periood"
+    "period": "Periood",
+    "grants_attained": "saadud toetusi pole | {count} saadud toetus | {count} saadud toetust",
+    "eu_contribution_amount": "ELi panus {amount}"
   },
   "company_profile": {
     "company_not_found": "Ettevõtet ei leitud.",
@@ -595,7 +659,15 @@
     "mean": "Keskmine",
     "median": "Mediaan",
     "min": "Min",
-    "per_type_summary": "Kokkuvõte tüüpide kaupa"
+    "per_type_summary": "Kokkuvõte tüüpide kaupa",
+    "doc_title": "Graafi seotus — Dargle",
+    "subtitle": "Kui hästi on iga olemitüüp ülejäänud graafiga seotud. Isoleeritud = sõlmed, millel pole ühtegi seost. Tüübi suur isoleeritus tähendab tavaliselt, et andmeallikas on laaditud, kuid olemite ühildamine pole veel järele jõudnud.",
+    "load_failed": "Seotuse laadimine ebaõnnestus",
+    "load_error": "Seotust ei õnnestunud laadida: {error}",
+    "total_nodes": "Sõlmi kokku",
+    "snapshot_note": "Hetktõmmis seisuga {when} · värskendatakse iga tund",
+    "p95": "p95",
+    "histogram_help": "Mitu sõlme jääb igasse seoste arvu vahemikku. Kuhi kohal „0“ tähendab, et sellel tüübil on palju orbsõlmi; pikk saba paremale tähendab, et domineerivad mõned üksikud sõlmpunktid."
   },
   "contract": {
     "supplier_not_disclosed": "Tarnijat pole teates avaldatud",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Selle ettevõtte kohta ei leitud EL riigihangete andmeid.",
     "top_authority": "Põhihankija",
     "top_sector_cpv": "Põhisektor (CPV)",
-    "type": "Tüüp"
+    "type": "Tüüp",
+    "pocket_name": "{name} — Lepingud",
+    "contractor": "Töövõtja",
+    "authority": "Hankija",
+    "ted_thresholds_note": "TED hõlmab lepinguid, mille väärtus ületab {services} (teenused) / {works} (ehitustööd), {count} ELi liikmesriigis.",
+    "date": "Kuupäev",
+    "title": "Pealkiri",
+    "value": "Väärtus",
+    "open_contract_details": "Ava lepingu üksikasjad {id}",
+    "details_link": "Üksikasjad →",
+    "view_details_link": "Vaata üksikasju →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Lepingu väärtus aja jooksul (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Ühe pakkuja määr ja riskinäitajad vastavalt EK ühtse turu tulemustabeli / Euroopa Kontrollikoja CRI metoodikale — näitaja on ajend uurimiseks, mitte tõend väärteost.",
     "ted_contracts": "TED-lepingud",
     "tender_integrity": "Pakkumuse ausus",
-    "total_eur_by_country_top_15": "EUR kokku riigi järgi (Top 15)"
+    "total_eur_by_country_top_15": "EUR kokku riigi järgi (Top 15)",
+    "doc_title": "TED-lepingute andmekvaliteet — Dargle",
+    "field_value_eur": "Väärtus (EUR)",
+    "field_cpv": "CPV-kood",
+    "field_publication_date": "Avaldamise kuupäev",
+    "field_title": "Pealkiri",
+    "field_country": "Riik",
+    "flag_single_bidder": "Üksainus pakkuja",
+    "flag_non_open": "Mitteavatud menetlus",
+    "flag_no_call": "Pakkumiskutset ei olnud",
+    "flag_price_only": "Ainult madalaim hind",
+    "flag_count": "{count} märge | {count} märget",
+    "total_contracts": "Lepinguid kokku",
+    "total_eur_value": "Koguväärtus eurodes",
+    "countries": "Riigid",
+    "undisclosed_value": "Avaldamata väärtus",
+    "single_bidder_rate": "Ühe pakkujaga lepingute osakaal",
+    "single_bidder_contracts": "Ühe pakkujaga lepingud",
+    "bidder_count_coverage": "Pakkujate arvu katvus",
+    "procedure_type_coverage": "Menetlusliigi katvus",
+    "eur_conversion_success": "Edukad konverteerimised eurodesse",
+    "value_disclosed": "Avaldatud väärtus",
+    "contracts": "Lepingud"
   },
   "cookie_consent_banner": {
     "accept": "Aktsepteeri",
@@ -701,11 +805,11 @@
     "mild": "nõrk",
     "moderate": "mõõdukas",
     "strong": "tugev",
-    "inverse": "pöördvõrdeline",
     "self": "sama muutuja",
     "hint": "Täpse väärtuse nägemiseks liigu hiirega või puuduta lahtrit.",
     "pick_at_least_two_numeric_columns": "Korreleerimiseks valige vähemalt kaks arvulist veergu.",
-    "pearson_r": "Pearsoni r"
+    "pearson_r": "Pearsoni r",
+    "inverse_strength": "{strength} (pöördvõrdeline)"
   },
   "countries": {
     "title": "Riigid",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", ELi ametlik riigihangete andmebaas. Finantsandmed pärinevad allikast",
     "company_identifiers_and": "(ettevõtete identifikaatorid) ja",
     "financial_statements": "(finantsaruanded).",
-    "this_dashboard_shows_the_current_state": "See töölaud kuvab teadmusgraafi praeguse seisu. Andmed laaditakse iga päev TEDist ja värskendatakse perioodiliselt GLEIFist. Kõik kirjed on jälgitavad nende algallikani TED-i teate ID-de ja LEI-numbrite kaudu."
+    "this_dashboard_shows_the_current_state": "See töölaud kuvab teadmusgraafi praeguse seisu. Andmed laaditakse iga päev TEDist ja värskendatakse perioodiliselt GLEIFist. Kõik kirjed on jälgitavad nende algallikani TED-i teate ID-de ja LEI-numbrite kaudu.",
+    "filing_field_revenue": "Tulu",
+    "filing_field_net_income": "Puhaskasum",
+    "filing_field_total_assets": "Koguvara",
+    "filing_field_equity": "Omakapital",
+    "filing_field_operating_cashflow": "Äritegevuse rahavoog",
+    "financial_years": "Majandusaastad",
+    "filings": "Esitused",
+    "doc_title": "Andmekvaliteet — Dargle",
+    "date_range": "{from} kuni {to}",
+    "source_financials": "Finantsandmed: {source}",
+    "years_count": "{count} aasta | {count} aastat",
+    "sources_note": "Kõik hankeandmed pärinevad allikast {ted}, mis on ELi ametlik riigihangete andmebaas. Finantsandmed pärinevad allikatest {gleif} (ettevõtete identifikaatorid) ning {edgar} / {esef} (finantsaruanded).",
+    "pending_review_same_as": "Ootab läbivaatamist (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Andmete värskus",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Iga andmekvaliteedi väite reaalajas olek — kuvatakse ainult tõrked koos kirjelduse ja alguse ajaga. Värskendatakse iga 4 tunni järel.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Valige dashboard — üks iga andmekonveieri kohta, pluss allikateülene ülevaade.",
-    "overview": "Ülevaade"
+    "overview": "Ülevaade",
+    "doc_title": "Töölauad — Dargle"
   },
   "data_view_selector": {
     "data_view": "Andmevaade",
@@ -939,7 +1057,13 @@
     "use_the": "Kasuta",
     "reviewed": "Läbi vaadatud",
     "pending": "Ootel",
-    "tool_to_review_pending_duplicates": "tööriist ootel duplikaatide läbivaatamiseks."
+    "tool_to_review_pending_duplicates": "tööriist ootel duplikaatide läbivaatamiseks.",
+    "doc_title": "Duplikaatide eemaldamise andmekvaliteet — Dargle",
+    "pending_review": "Ootab läbivaatamist",
+    "total_same_as": "SAME_AS kokku",
+    "reviewed_share": "Läbi vaadatud ({pct})",
+    "pending_share": "Ootel ({pct})",
+    "review_tool_note": "Ootel duplikaatide läbivaatamiseks kasutage tööriista {tool}."
   },
   "communications": {
     "copy_link": "Kopeeri link",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC finantsaruanded — XBRL-väljade kaetus ja esituste trendid",
-    "us_edgar_financials": "USA EDGAR finantsandmed"
+    "us_edgar_financials": "USA EDGAR finantsandmed",
+    "doc_title": "EDGARi andmekvaliteet — Dargle",
+    "us_companies": "USA ettevõtted"
   },
   "entity_mention": {
     "remove_mention": "Eemalda mainimine"
@@ -1173,7 +1299,8 @@
     "your_name": "teie nimi"
   },
   "entity_side": {
-    "entity_details": "Olemi üksikasjad"
+    "entity_details": "Olemi üksikasjad",
+    "open_full_profile": "Ava täielik profiil →"
   },
   "errata": {
     "icon_title": "Seda lepingut on muudetud — klõpsa, et näha muudatusi",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EL ESEF finantsandmed",
     "european_financial_statements_xbrl_cover": "Euroopa finantsaruanded — XBRL-kaetus ja riikide jaotus",
-    "filings_by_country": "Esitused riigi järgi"
+    "filings_by_country": "Esitused riigi järgi",
+    "doc_title": "ESEFi andmekvaliteet — Dargle",
+    "eu_companies": "ELi ettevõtted"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Olek:",
     "status_2": "Olek",
     "success": "Õnnestus",
-    "summary": "Kokkuvõte"
+    "summary": "Kokkuvõte",
+    "doc_title": "ETL-käivitused — Dargle andmekvaliteet",
+    "subtitle": "Hiljutised CronJobi käivitused tabelist {table}. Asendab vanad Uptime-Kuma pingid; üks rida iga laadija käivituse kohta.",
+    "load_error": "Laadimine ebaõnnestus: {error}",
+    "runs_last_n": "Käivitused (viimased {count})",
+    "successful": "Õnnestunud",
+    "in_progress": "Käimas",
+    "crashed_running_6h": "Kokku jooksnud (töötanud >6 t)",
+    "status_crashed": "Kokku jooksnud",
+    "no_runs": "Käivitusi pole veel registreeritud. ETL-i CronJobid on endiselt peatatud või tabelit {table} pole lähtestatud — kontrollige gitopsi infra lähtestustööd."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EL ühtekuuluvuspoliitika projektid — rahastamine, soodustatud isikud ja geograafiline jaotus",
     "eu_knowledge_graph": "EL teadmusgraaf",
     "projects_by_country_top_15": "Projektid riigi järgi (Top 15)",
-    "projects_by_fund_top_10": "Projektid fondi järgi (Top 10)"
+    "projects_by_fund_top_10": "Projektid fondi järgi (Top 10)",
+    "doc_title": "ELi teadmusgraafi andmekvaliteet — Dargle",
+    "total_projects": "Projekte kokku",
+    "beneficiary_links": "Kasusaajate seosed",
+    "eu_contribution": "ELi panus"
   },
   "feed": {
     "all_briefings": "Kõik ülevaated",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Järjestus kehtib ainult selles rühmas; sama päring võib mujal olla teises kohas.",
     "move_down": "Liiguta alla",
     "move_up": "Liiguta üles",
-    "n_queries": "{n} päringut",
     "name": "Nimi",
     "named_queries": "Nimega päringud",
     "named_queries_intro": "Kureeritud päringud, mida vood tellivad. Vaadake eelvaadet, kontrollige voolepingu suhtes ja avaldage.",
@@ -1284,13 +1425,24 @@
     "visibility": "Nähtavus",
     "waiver_placeholder": "Miks see päring seda ei vaja",
     "waivers": "Erandid",
-    "waivers_hint": "Puuduva parameetri võib välja jätta, kuid ainult kirjaliku põhjendusega, mis salvestatakse koos otsusega."
+    "waivers_hint": "Puuduva parameetri võib välja jätta, kuid ainult kirjaliku põhjendusega, mis salvestatakse koos otsusega.",
+    "queries_count": "päringuid pole | 1 päring | {count} päringut",
+    "visibility_public": "avalik",
+    "visibility_admin": "administraator",
+    "status_draft": "mustand",
+    "status_published": "avaldatud",
+    "status_retired": "kasutuselt kõrvaldatud"
   },
   "firds_d_q": {
     "by_instrument_type": "Instrumendi tüübi järgi",
     "esma_financial_instruments_reference_dat": "ESMA finantsinstrumentide võrdlusandmed — ISIN-i kaetus, instrumenditüübid, kauplemiskohad",
     "firds_instruments": "FIRDS-i instrumendid",
-    "top_trading_venues_mic": "Tähtsamad kauplemiskohad (MIC)"
+    "top_trading_venues_mic": "Tähtsamad kauplemiskohad (MIC)",
+    "doc_title": "FIRDSi andmekvaliteet — Dargle",
+    "total_instruments_with_isin": "Instrumente kokku (ISIN-iga)",
+    "with_ticker": "Tikkeriga",
+    "without_ticker": "Tikkerita",
+    "ticker_coverage": "Tikkerite katvus"
   },
   "flower_button": {
     "cap_tooltip": "Oled kinkinud sellele loole maksimaalse {max} lille",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Ettevõtted riigi järgi (Top 30)",
     "gleif_companies": "GLEIF-ettevõtted",
-    "global_lei_directory_entity_identificati": "Ülemaailmne LEI-register — olemite tuvastamine ja ettevõttestruktuur"
+    "global_lei_directory_entity_identificati": "Ülemaailmne LEI-register — olemite tuvastamine ja ettevõttestruktuur",
+    "doc_title": "GLEIFi andmekvaliteet — Dargle",
+    "total_companies": "Ettevõtteid kokku",
+    "with_lei": "LEI-ga",
+    "subsidiary_links": "Tütarettevõtete seosed",
+    "orphan_subsidiaries": "Emaettevõtteta tütarettevõtted",
+    "lei_coverage": "LEI katvus",
+    "active_companies": "Tegutsevad ettevõtted"
   },
   "grant": {
     "beneficiaries": "Saajad",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "assistent",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "ülevaatuses „{title}“ ({state})",
     "loading": "Ajaloo laadimine…",
     "n_added": "{n} lisatud",
     "n_changed": "{n} muudetud",
     "n_removed": "{n} eemaldatud",
     "no_change": "Nähtavaid muudatusi pole",
     "no_revisions": "Salvestatud versioone veel pole.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Ava ülevaatus",
+    "published_via": "avaldatud ülevaatuse „{title}“ kaudu",
     "restore": "Taasta",
     "restored": "Taastatud",
     "show_history": "Ajalugu",
     "title": "Ajalugu",
-    "unreviewed": "no second reader"
+    "unreviewed": "teist lugejat polnud"
   },
   "home": {
     "overview": "Ülevaade",
@@ -1456,7 +1615,8 @@
     "procurement": "Hanked",
     "contracts": "Lepingud",
     "business_map": "Ettevõtluskaart",
-    "discussions": "Arutelud"
+    "discussions": "Arutelud",
+    "no_financial_data": "Selle olemi kohta finantsandmed puuduvad."
   },
   "income": {
     "revenue_amp_net_income": "Tulu &amp; puhaskasum"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Kirjelda probleemi üksikasjalikult (Markdown toetatud)",
     "entity_id": "Olemi ID",
     "issue_type": "Probleemi tüüp",
-    "title": "Pealkiri"
+    "title": "Pealkiri",
+    "type_incorrect_data": "Valed andmed",
+    "type_duplicate_entity": "Topeltolem",
+    "type_missing_connection": "Puuduv seos",
+    "type_missing_entity": "Puuduv olem",
+    "type_other": "Muu"
   },
   "issue_create_modal": {
     "eg_company": "nt ettevõte",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Kommentaare veel pole.",
     "post_comment": "Postita kommentaar",
     "reject": "Lükka tagasi",
-    "resolve": "Lahenda"
+    "resolve": "Lahenda",
+    "by_author": "autor: {author}",
+    "comments_heading": "Kommentaarid ({count})"
   },
   "issues": {
     "loading_issues": "Probleeme laaditakse...",
     "no_issues_found": "Probleeme ei leitud.",
     "all": "Kõik",
     "open": "Avatud",
-    "resolved": "Lahendatud"
+    "resolved": "Lahendatud",
+    "comments_count": "kommentaare pole | 1 kommentaar | {count} kommentaari",
+    "status_open": "avatud",
+    "status_resolved": "lahendatud",
+    "status_rejected": "tagasi lükatud",
+    "status_closed": "suletud",
+    "vote_score": "{count} häält | {count} hääl | {count} häält"
   },
   "legislative_d_q": {
     "title": "ELi õigusaktid",
@@ -1568,7 +1741,20 @@
     "by_year": "Aktid aastate kaupa (alates 2011)",
     "pipeline_ok": "Igapäevane peeglisünkroonimine on korras — viimane käivitus",
     "pipeline_never": "Igapäevast peeglisünkroonimist pole selles keskkonnas kunagi käivitatud.",
-    "pipeline_bad": "Igapäevase peeglisünkroonimise probleem"
+    "pipeline_bad": "Igapäevase peeglisünkroonimise probleem",
+    "doc_title": "ELi õigusaktide andmekvaliteet — Dargle",
+    "latest_act": "Viimane akt peeglis",
+    "legal_acts_works": "Õigusaktid (teosed)",
+    "language_versions": "Keeleversioonid",
+    "published_formats": "Avaldatud vormingud",
+    "mirror_triples": "Peegli kolmikud",
+    "acts_with_eli": "ELI-identifikaatoriga aktid",
+    "run_failed": "ebaõnnestus",
+    "run_running": "käib",
+    "pipeline_ok_at": "Igapäevane peeglisünkroonimine on korras — viimane käivitus {when}",
+    "pipeline_bad_status": "Igapäevase peeglisünkroonimise probleem: {status} ({when})",
+    "span_range": "Kaetud ajavahemik: {from} → {to}",
+    "named_graph": "Nimega graaf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Assistent muutis seda pärast teie viimast külastust",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registreerujad, kes on konsolideerija kaudu seotud tuntud ettevõttega (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Registreerujate kategooriate jaotus",
     "top_declared_spenders": "Suurimad deklareeritud kulutajad",
-    "by_declared_annual_lobbying_cost_ceiling": "Deklareeritud aastase lobitöökulude ülemmäära järgi."
+    "by_declared_annual_lobbying_cost_ceiling": "Deklareeritud aastase lobitöökulude ülemmäära järgi.",
+    "doc_title": "Lobitöö andmekvaliteet — Dargle",
+    "lobbyists": "Lobistid",
+    "ep_pass_holders": "EP läbipääsuloa omanikud",
+    "matched_to_company": "Ettevõttega seotud",
+    "company_match_rate": "Ettevõttega seotute osakaal",
+    "registrations": "Registreeringud"
   },
   "lobbyist": {
     "lobbyist": "Lobist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "või jätka teenusega",
     "sign_in_with_token": "Logi sisse tokeniga",
     "paste_a_jwt_token": "Kleebi JWT token",
-    "go": "Mine"
+    "go": "Mine",
+    "manual_token_unsupported": "Sisselogimist käsitsi sisestatud tokeniga enam ei toetata. Kasutage e-posti ja parooli või Google'i sisselogimist."
   },
   "mcp_tokens": {
     "title": "Ühendage oma AI-assistent",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Modereerimispäevik",
     "no_flagged_content": "Märgitud sisu pole.",
     "no_moderation_actions_yet": "Modereerimistoiminguid pole veel.",
-    "review_flagged_content_and_moderation_hi": "Vaata märgitud sisu ja modereerimisajalugu"
+    "review_flagged_content_and_moderation_hi": "Vaata märgitud sisu ja modereerimisajalugu",
+    "no_reason_given": "Põhjust pole antud",
+    "flags_count": "märkeid pole | 1 märge | {count} märget",
+    "by_moderator": "moderaator: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Puuduvad kuvatavad andmeread."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Lugusid veel pole. Alusta esimesega ülal.",
     "or_read_recent_public_stories": "Või loe viimaseid avalikke lugusid →",
     "start_a_new_story": "Alusta uut lugu",
-    "story": "Lugu"
+    "story": "Lugu",
+    "dossiers": "Toimikud",
+    "untitled_analysis": "Pealkirjata analüüs",
+    "untitled_dossier": "Pealkirjata toimik"
   },
   "nav": {
     "account": "Konto",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostati NUTS-klassifikatsioon — ettevõtete ja asutuste geograafiline kaetus",
     "nuts_regions": "NUTS-piirkonnad",
     "regions_by_level": "Piirkonnad tasemete järgi",
-    "top_nuts_0_regions_by_company_count": "Põhilised NUTS 0 piirkonnad ettevõtete arvu järgi"
+    "top_nuts_0_regions_by_company_count": "Põhilised NUTS 0 piirkonnad ettevõtete arvu järgi",
+    "doc_title": "NUTS-piirkondade andmekvaliteet — Dargle",
+    "total_regions": "Piirkondi kokku",
+    "companies_linked": "Seotud ettevõtted",
+    "authorities_linked": "Seotud asutused",
+    "company_coverage": "Ettevõtete katvus",
+    "level_n": "Tase {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI ja investeerimisfondid",
     "subtitle": "Noteeringute rikastamine — väärtpaberiliigid, tegutsevad ettevõtted vs ühisinvesteerimisvahendid",
     "by_security_type": "Noteeringud väärtpaberiliigi järgi",
-    "funds_by_type": "Fondid vahendi liigi järgi"
+    "funds_by_type": "Fondid vahendi liigi järgi",
+    "doc_title": "OpenFIGI ja fondide andmekvaliteet — Dargle",
+    "listings": "Noteeringud",
+    "companies_with_listing": "Noteeringuga ettevõtted",
+    "investment_funds": "Investeerimisfondid",
+    "fund_unit_listings": "Fondiosakute noteeringud",
+    "field_coverage": "Välja {field} katvus",
+    "dual_label_alert": "⚠ {count} sõlmel on NII {company} KUI KA {fund} — ümbermärgistamise invariant on rikutud, käivitage {command}. | ⚠ {count} sõlmel on NII {company} KUI KA {fund} — ümbermärgistamise invariant on rikutud, käivitage {command}."
   },
   "overview_d_q": {
     "cohesion": "Ühtekuuluvus",
@@ -1857,7 +2069,29 @@
     "projects": "projektid",
     "companies": "Ettevõtted",
     "companies_2": "ettevõtted",
-    "graph_totals": "Graafi kogusummad"
+    "graph_totals": "Graafi kogusummad",
+    "doc_title": "Andmekvaliteedi ülevaade — Dargle",
+    "overlap_contracts_cohesion": "Lepingud + ühtekuuluvus",
+    "overlap_contracts_lobby": "Lepingud + lobitöö",
+    "overlap_listed_contracts": "Noteeritud + lepingud",
+    "sanctions_matched": "Seotud sanktsioonid",
+    "alpha2_codes": "Alfa-2-koodid",
+    "alpha3_codes": "Alfa-3-koodid",
+    "other_format": "Muu vorming",
+    "no_country": "Riik puudub",
+    "alpha3_pct": "Alfa-3 %",
+    "alpha2_pct": "Alfa-2 %",
+    "companies_still_alpha_2": "{count} ettevõte kasutab endiselt alfa-2-riigikoodi, mitte ISO 3166-1 alfa-3-koodi. | {count} ettevõtet kasutab endiselt alfa-2-riigikoode, mitte ISO 3166-1 alfa-3-koode.",
+    "sanctions_heading": "Sanktsioonid ({count} olem) | Sanktsioonid ({count} olemit)",
+    "cohesion_projects_heading": "Ühtekuuluvusprojektid ({count} projekt) | Ühtekuuluvusprojektid ({count} projekti)",
+    "companies_heading": "Ettevõtted ({count} ettevõte) | Ettevõtted ({count} ettevõtet)",
+    "field_name": "Nimi",
+    "field_sanction_regime": "Sanktsioonirežiim",
+    "field_start_date": "Alguskuupäev",
+    "field_nuts_code": "NUTS-kood",
+    "field_nuts_linked": "NUTS-iga seotud",
+    "field_lei": "LEI",
+    "field_country": "Riik"
   },
   "petitions": {
     "title": "Petitsioonid",
@@ -1874,7 +2108,6 @@
     "legislation": "Õigusaktid",
     "organizers": "Korraldajad",
     "funding": "Rahastus",
-    "sponsors": "sponsorit",
     "official_page": "Petitsiooni ametlik leht",
     "answer_documented": "Komisjoni vastus on dokumenteeritud, kuid pole veel lingitav",
     "no_legislation": "Seotud õigusakte veel pole.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Lühidalt",
     "machine_summary": "Masina kirjutatud kokkuvõte",
-    "not_in_language": "Register ei avalda seda algatust teie keeles; see on näidatud inglise keeles."
+    "not_in_language": "Register ei avalda seda algatust teie keeles; see on näidatud inglise keeles.",
+    "sponsors_count": "sponsoreid pole | {count} sponsor | {count} sponsorit"
   },
   "pocket_button": {
     "add_to_investigation": "Lisa uurimisse",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Aktsiahinnad",
     "subtitle": "Päevalõpu hinnakiht — hankeindeksi värskus vs graafist eksporditud kogum",
-    "detail": "Katvuse üksikasjad"
+    "detail": "Katvuse üksikasjad",
+    "doc_title": "Aktsiahindade andmekvaliteet — Dargle",
+    "files_missing": "⚠ Hinnakonveieri failid NFS-is puuduvad (indeks: {index}, universum: {universe}) — kontrollige {universe_job} (02:30) ja {fetcher_job} (03:00).",
+    "file_ok": "korras",
+    "file_missing": "PUUDUB",
+    "tickers_tracked": "Jälgitavad tikkerid",
+    "fresh_7d": "Värsked (≤7 p)",
+    "stale_30d": "Aegunud (>30 p)",
+    "no_data_on_yahoo": "Yahoos andmed puuduvad",
+    "universe_backlog": "Universumi järjekord",
+    "freshness_7d": "Värskus (7 p)",
+    "graph_universe_coverage": "Graafiuniversumi katvus",
+    "coverage_detail": "{symbols} sümbol, mida graaf vajab ({covered} juba jälgitud) · viimane tulp kokku: {latest} · kunagi toomata: {never} | {symbols} sümbolit, mida graaf vajab ({covered} juba jälgitud) · viimane tulp kokku: {latest} · kunagi toomata: {never}"
   },
   "privacy": {
     "access": "Juurdepääs",
@@ -1954,7 +2200,6 @@
     "port": "Ülekantavus",
     "privacy_policy": "Privaatsuspoliitika",
     "rectify": "Parandamine",
-    "to_exercise_any_of_these_rights_contact_": "Nende õiguste kasutamiseks võta meiega ühendust aadressil",
     "under_the_gdpr_you_have_the_right_to": "GDPR-i alusel on sul õigus:",
     "when_you_sign_in_we_collect_and_store": "Sisselogimisel kogume ja salvestame:",
     "your": "Sinu",
@@ -1996,7 +2241,8 @@
     "location": "5. Teie ligikaudne asukoht",
     "location_estimate": "Et kuvada esmalt teie lähedal olevad otsingutulemused, küsib otsinguleht meie serverilt, millises piirkonnas te tõenäoliselt asute. Server otsib teie IP-aadressi andmebaasist, mida hoitakse meie enda serverites (DB-IP andmebaas IP to City Lite, litsentsiga CC BY 4.0), nii et ükski väline teenus seda ei saa, ja vastab piirkonnaga. Seda päringut ei salvestata.",
     "location_use": "Seejärel saadab teie brauser piirkonna iga otsinguga kaasa: sealsed tulemused on järjestuses eespool ja midagi ei jäeta välja. Piirkonda meie serveri logidesse ei salvestata. Otsingulehel saate valida teise piirkonna või selle funktsiooni välja lülitada; see valik jääb teie brauserisse.",
-    "location_basis": "õigustatud huvi näidata teile asjakohaseid tulemusi (IKÜM artikli 6 lõike 1 punkt f)."
+    "location_basis": "õigustatud huvi näidata teile asjakohaseid tulemusi (IKÜM artikli 6 lõike 1 punkt f).",
+    "exercise_rights_contact": "Nende õiguste kasutamiseks võtke meiega ühendust aadressil {email}."
   },
   "procurement_theme": {
     "public_procurement": "Riigihanked",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Võitjad on koondatud oma lõpliku emaettevõtte alla — nii saab \"Ettevõte X võitis 2 mln €\" asemel \"Kontsern Y võitis 400 mln € 30 tütarettevõtte peale\". Ilmub, kui omandigraafi taasimport valmib.",
     "source_and_pipeline": "Allikas ja konveier",
     "ted_contracts_pipeline_health": "TED-lepingud — konveieri seisund",
-    "open_operational_ted_dashboard": "Ava operatiivne TED-lepingute töölaud →"
+    "open_operational_ted_dashboard": "Ava operatiivne TED-lepingute töölaud →",
+    "doc_title": "Riigihanked — Dargle",
+    "flag_no_awarded_value": "Sõlmitud väärtus puudub",
+    "flag_zero_value": "Nullväärtus",
+    "flag_concession_negative": "Negatiivne väärtus (kontsessioon)",
+    "flag_value_disagreement": "Sõlmitud väärtus erineb hinnangust",
+    "flag_implausible_magnitude": "Ebausutav suurusjärk",
+    "flag_unverified_single_signal": "Kinnitamata üksikväärtus",
+    "flagged_excluded": "{count} leping ({pct}) on märgitud ja ülaltoodud arvudest välja jäetud. | {count} lepingut ({pct}) on märgitud ja ülaltoodud arvudest välja jäetud."
   },
   "profile": {
     "account_settings": "Konto seaded",
@@ -2072,7 +2326,8 @@
     "byo_title": "Kasuta selle asemel oma mudelit",
     "byo_intro": "Valikuline. Anthropicu, Mistrali või OpenAI võtmega kasutab assistent selle asemel vastava teenusepakkuja mudelit, mille eest esitab arve tema.",
     "model_rate": "~{n} sõna/s",
-    "model_short_context": "lühike mälu ({n} märki)"
+    "model_short_context": "lühike mälu ({n} märki)",
+    "enter_api_key": "Sisestage API-võti."
   },
   "public_spending": {
     "intro": "Otsi ELi ettevõtteid, hankivaid asutusi, lobiste ja EL-i rahastatud projekte. Või vaata, mis on sinu riigis suur.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Karusselli asukoht",
-    "recently_published_data_stories": "Hiljuti avaldatud andmelood"
+    "recently_published_data_stories": "Hiljuti avaldatud andmelood",
+    "carousel": "karussell",
+    "show_story_n_of_total": "Näita lugu {n}/{total}",
+    "story_n_of_total": "Lugu {n}/{total}"
   },
   "region_input": {
     "placeholder": "Otsi piirkonda või riiki",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Kõik piirkonnad",
     "clear": "Tühjenda piirkond",
     "no_match": "Ükski piirkond ei vasta otsingule „{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Nimi, mille järgi see piirkond leiti"
   },
   "report": {
     "edit": "Muuda",
-    "reading_time": "{n} min lugemist"
+    "reading_time": "{n} min lugemist",
+    "language_switch_rate_limited": "Praegu on liiga palju päringuid — proovige seda keelt hetke pärast uuesti."
   },
   "report_editor": {
     "brief_abstract": "Lühikokkuvõte...",
@@ -2152,7 +2411,15 @@
     "region_label": "Piirkond",
     "region_none": "puudub",
     "region_eu": "Euroopa Liit",
-    "more_actions": "Rohkem toiminguid"
+    "more_actions": "Rohkem toiminguid",
+    "story_changed_elsewhere": "Seda lugu muudeti mujal.",
+    "text_not_saved_nothing_overwritten": "Teie teksti ei salvestatud ja midagi ei kirjutatud üle.",
+    "translation_marked_up_to_date": "Tõlge märgiti ajakohaseks",
+    "image_upload_failed": "Pildi üleslaadimine ebaõnnestus: {error}",
+    "applied_locally_save_failed": "Muudatus rakendati kohapeal, kuid salvestamine ebaõnnestus: {error}",
+    "translation_saved": "Tõlge salvestatud",
+    "story_saved": "Lugu salvestatud",
+    "save_failed": "Salvestamine ebaõnnestus: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Määra uus parool",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Teie parool on muudetud ja kõik seansid välja logitud. Suuname teid sisselogimisse…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Kommenteeri",
+    "asked_of_me": "minult palutud",
+    "back_to_editor": "Tagasi redaktorisse",
+    "behind": "Avaldatud tekst on {n} versiooni võrra edasi läinud. Värskendage seda ülevaatust enne avaldamist.",
+    "behind_warning": "Avaldatud tekst muutus, kui see oli avatud. Midagi ei kirjutatud üle.",
+    "comment": "Saada",
+    "comment_placeholder": "Aga see osa?",
+    "invite": "Kutsu",
+    "invite_placeholder": "Kasutaja ID",
+    "invite_reviewer": "Kutsu ülevaataja",
+    "kind_article": "Artikli ülevaatus",
+    "kind_change": "Muudatuste ülevaatus",
+    "loading": "Laadimine…",
+    "mark_done": "Märgi tehtuks",
+    "my_reviews": "Minu ülevaatused",
+    "n_open_comments": "Avatud kommentaare: {n}",
+    "n_reviewers": "Ülevaatajaid: {n}",
+    "none_yet": "Ülevaatusi veel pole.",
+    "not_found": "See ülevaatus pole saadaval.",
+    "nothing_to_review": "Pole midagi üle vaadata — teie mustand vastab avaldatud tekstile.",
+    "publish": "Avalda",
+    "published": "Avaldatud",
+    "request_review": "Palu ülevaatust",
+    "resolve": "Lahenda",
+    "review": "Vaata üle",
+    "reviewer_invited": "Ülevaataja kutsutud",
+    "start_self_review": "Alusta enda ülevaatust",
+    "started_by_me": "minu alustatud",
+    "state_closed": "tagasi võetud",
+    "state_completed": "tehtud",
+    "state_merged": "avaldatud",
+    "state_open": "avatud",
+    "withdraw": "Võta tagasi"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sanktsioneeritud olemid — isikud, organisatsioonid, režiimi kaetus ja ettevõtete sobitamine",
-    "top_sanction_regimes": "Põhilised sanktsioonirežiimid"
+    "top_sanction_regimes": "Põhilised sanktsioonirežiimid",
+    "doc_title": "Sanktsioonide andmekvaliteet — Dargle",
+    "total_sanctioned_entities": "Sanktsioneeritud olemeid kokku",
+    "persons": "Isikud",
+    "organisations": "Organisatsioonid",
+    "matched_to_companies": "Ettevõtetega seotud",
+    "company_match_rate": "Ettevõtetega seotute osakaal"
   },
   "schema_panel": {
     "schema": "Skeem",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Konveieri mõõdikud pole saadaval.",
-    "no_events_recorded_in_the_window": "Aknas pole sündmusi salvestatud."
+    "no_events_recorded_in_the_window": "Aknas pole sündmusi salvestatud.",
+    "pipeline_health": "Konveieri seisund",
+    "events": "Sündmused"
   },
   "sparql": {
-    "discoverable_json": "tagastab sama dokumentatsiooni JSON-ina.",
     "endpoint": "Lõpp-punkt",
     "endpoint_url": "Lõpp-punkti URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Päri Dargle'i peegeldatud avaandmestikke — ELi õigust EUR-Lexist (CELLAR), tesaurust EuroVoc ja Wikidatat — otse brauserist või ühenda lõpp-punkt OpenRefine'i, märkmiku või oma tööriistadega. Dargle'i enda graafi ettevõtete, lepingute ja asutustega päritakse Data Studios.",
     "limits": "Piirangud",
     "method": "Meetod",
-    "post": "POST",
     "query_cap_note": "4 KB päringulimit; ainult lugemine (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE võtmesõnad lükatakse tagasi.",
     "query_failed": "Päring ebaõnnestus:",
     "response": "Vastus",
@@ -2294,11 +2566,8 @@
     "no_rows": "Päring käivitus ja ei leidnud midagi.",
     "query_returned_no_projected_columns": "Päring ei tagastanud ühtki projitseeritud veergu.",
     "example_queries": "Näidispäringud",
-    "click": "Klõpsake",
     "use_this_query": "Kasuta seda päringut",
-    "drop_query_into_editor_hint": "et lisada üks ülalolevasse redaktorisse.",
     "vocabularies_note": "Iga peegel säilitab oma allika sõnavara: CELLAR-i ontoloogia (cdm:) ELi õiguse jaoks, SKOS EuroVoci jaoks ja Wikidata enda omadused.",
-    "row": "rida",
     "triple_store_inventory": "Kolmikute hoidla inventuur — kõik nimega graafid",
     "sanity_check_store_data": "Kontroll: kuvab, millised andmed on praegu hoidlas.",
     "eu_act_by_celex": "ELi õigusakt CELEX-numbri järgi",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Mida Wikidata ütleb Euroopa Komisjoni kohta",
     "wikidata_facts_hint": "Otsesed väited Wikidata peeglist. Asenda Q8880 mis tahes Wikidata identifikaatoriga.",
     "first_look": "Esimene pilk hoidlale",
-    "first_look_hint": "Kümme kolmikut otse graafist — kiireim kontroll, et kõik toimib."
+    "first_look_hint": "Kümme kolmikut otse graafist — kiireim kontroll, et kõik toimib.",
+    "method_details": "{post}, mille keha tüüp on {type}: {body}. {get} tagastab sama dokumentatsiooni JSON-vormingus.",
+    "rows_in_ms": "ridu pole ({ms} ms) | {count} rida ({ms} ms) | {count} rida ({ms} ms)",
+    "use_this_query_hint": "Klõpsake {button}, et lisada see ülalolevasse redaktorisse."
   },
   "story_editor_toolbar": {
     "blockquote": "Plokktsitaat",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Läbikriipsutus",
     "table": "Tabel",
     "underline_u": "Allakriipsutus (⌘U)",
-    "widget_from_pocket": "Vidin Pocketist"
+    "widget_from_pocket": "Vidin Pocketist",
+    "enter_url": "Sisestage URL",
+    "bold": "Paks",
+    "italic": "Kursiiv",
+    "underline": "Allakriipsutus",
+    "bold_letter": "P",
+    "italic_letter": "K",
+    "underline_letter": "A",
+    "strikethrough_letter": "L"
   },
   "studio_home": {
     "data_studio": "Andmestuudio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Allikad",
     "this_project_has_no_queries_yet": "Sellel projektil pole veel päringuid.",
     "step_2_combine": "2 · Ühenda",
-    "duckdb_sql_over": "— DuckDB SQL üle",
     "your_sources": "teie allikate",
-    "runs_in_your_browser": "(töötab teie brauseris)",
     "combining": "Ühendamine…",
     "run_combine": "Käivita ja ühenda",
-    "rows": "read",
     "step_3_plot": "3 · Graafik",
     "chart": "Diagramm",
     "nuts_column": "NUTS veerg",
@@ -2402,7 +2679,13 @@
     "line": "Joon",
     "correlation": "Korrelatsioon",
     "stat": "Statistika",
-    "map": "Kaart"
+    "map": "Kaart",
+    "untitled_plot": "Pealkirjata graafik",
+    "edit_the_join_keys": "muuda ühendusvõtmeid",
+    "pick_at_least_one_query": "Valige ühendamiseks vähemalt üks päring",
+    "plot_fallback_name": "graafik",
+    "duckdb_sql_over_sources": "— DuckDB SQL üle allikate {sources} (töötab teie brauseris)",
+    "rows_count": "ridu pole | 1 rida | {count} rida"
   },
   "studio_project": {
     "studio": "Andmestuudio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Kirjutage oma päring — käivitamiseks Ctrl/Cmd+Enter",
     "running": "Käivitamine…",
     "run_query": "Käivita päring",
-    "rows": "read",
-    "cols": "veerud",
     "query_ran_no_rows": "Päring õnnestus — ridu ei tagastatud.",
     "showing_first_100_of": "Kuvatakse esimesed 100 kokku",
     "rows_2": "reast.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Võta vastu",
     "proposal_reject": "Lükka tagasi",
     "proposal_applying": "Rakendamine…",
-    "proposal_error": "Muudatust ei õnnestunud salvestada: {error}"
+    "proposal_error": "Muudatust ei õnnestunud salvestada: {error}",
+    "rows_count": "ridu pole | 1 rida | {count} rida",
+    "columns_count": "veerge pole | 1 veerg | {count} veergu"
   },
   "studio_share_modal": {
     "share": "Jaga",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div. tootlus",
     "week_52_high": "52n tipp",
     "week_52_low": "52n põhi",
-    "all": "Kõik"
+    "all": "Kõik",
+    "period_months": "{n} k",
+    "period_years": "{n} a",
+    "could_not_load_price_data": "Olemi {name} hinnaandmeid ei õnnestunud laadida.",
+    "no_price_data_in_period": "Olemi {name} kohta pole valitud perioodil hinnaandmeid.",
+    "open": "Avamine",
+    "open_short": "A",
+    "high": "Kõrgeim",
+    "high_short": "K",
+    "low": "Madalaim",
+    "low_short": "M",
+    "close": "Sulgemine",
+    "close_short": "S",
+    "could_not_load_price_data_unnamed": "Selle olemi hinnaandmeid ei õnnestunud laadida.",
+    "no_price_data_in_period_unnamed": "Selle olemi kohta pole valitud perioodil hinnaandmeid."
   },
   "table_controls_overlay": {
     "add_row": "+ Rida",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Lisa silt…",
     "remove_tag_aria": "Eemalda silt {tag}",
-    "tags": "Sildid"
+    "tags": "Sildid",
+    "max_tags_reached": "Maksimaalselt {count} silt. Teise lisamiseks eemaldage see. | Maksimaalselt {count} silt. Teise lisamiseks eemaldage see. | Maksimaalselt {count} silti. Uue lisamiseks eemaldage üks."
   },
   "theme": {
     "dark": "Tume",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Pühendatud töölauda pole veel.",
     "deeper_insights": "Sügavamad ülevaated",
     "coming_soon": "tulekul",
-    "no_configuration_yet": "Sellel teemal pole veel konfiguratsiooni."
+    "no_configuration_yet": "Sellel teemal pole veel konfiguratsiooni.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Teema — Dargle",
+    "open_dashboard": "Ava allika {source} töölaud →"
   },
   "ticker_card": {
     "active": "Aktiivne",
@@ -2521,13 +2822,10 @@
     "close_financials": "Sulge finantsandmed",
     "history": "Ajalugu",
     "taking_longer_than_expected": "Võtab oodatust kauem aega…",
-    "data_as_of": "andmed seisuga",
     "link_copied": "Link kopeeritud",
     "copy_link": "Kopeeri link",
     "copied": "Kopeeritud!",
     "copy_link_to_this_view": "Kopeeri link sellele vaatele",
-    "could_not_load_data_for": "Andmeid ei õnnestunud laadida objektile",
-    "this_entity": "see üksus",
     "annual_data": "Aastaandmed",
     "metric": "Mõõdik",
     "averages": "Keskmised",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Keskm. FCF tootlus",
     "avg_div_yield": "Keskm. div. tootlus",
     "free_cashflow": "Vaba rahavoog",
-    "net_margin": "Puhaskasumimarginaal"
+    "net_margin": "Puhaskasumimarginaal",
+    "years_short": "{n} a",
+    "entity_profile": "Olemi profiil",
+    "view_financial_overview": "Finantsülevaade",
+    "view_enterprise_valuation": "Ettevõtte väärtus",
+    "view_price_summary": "Hinnakokkuvõte",
+    "view_income_growth": "Tulu ja kasv",
+    "view_cash_flow": "Rahavoog",
+    "view_balance_sheet": "Bilanss",
+    "view_fundamentals": "Põhinäitajad",
+    "not_available": "Puudub",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "andmed seisuga {year}",
+    "could_not_load_data_for_name": "Olemi {name} andmeid ei õnnestunud laadida.",
+    "could_not_load_data_for_this_entity": "Selle olemi andmeid ei õnnestunud laadida."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Tikkereid ei leitud otsingule &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Lepingutest materialiseeritud asutuse-ettevõtte kaubandussuhted",
     "trade_edges": "Kaubandusservad",
     "counts_derive_live": "Arvud tuletatakse reaalajas lepingupõhisest",
-    "chain_no_materialised_cache": "ahelast. Materialiseeritud vahemälu puudub; arvud kajastavad alati praegust graafi."
+    "chain_no_materialised_cache": "ahelast. Materialiseeritud vahemälu puudub; arvud kajastavad alati praegust graafi.",
+    "doc_title": "Kaubandusservade andmekvaliteet — Dargle",
+    "trade_pairs": "Kaubanduspaarid",
+    "total_eur_value": "Koguväärtus eurodes",
+    "total_contracts": "Lepinguid kokku",
+    "live_counts_note": "Arvud tuletatakse otse iga lepingu ahelast {chain}. Materialiseeritud vahemälu pole; arvud kajastavad alati graafi praegust seisu."
   },
   "translations": {
     "label": "Tõlked",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Kolmikhoidla statistikat ei õnnestunud laadida:",
     "this_environment_has_no_rdf_store": "Sellel keskkonnal pole RDF-hoidlat ühendatud — sanktsioonide, esitiste ja muud 2. faasi RDF-graafid eksisteerivad üksnes seal, kus",
     "is_set_on_the_gmr_api_deployment": "on fontem-api juurutuses määratud. Reaalajas arvude jaoks vaadake lava- või tootmiskeskkonna töölauda.",
-    "assertions_in_this_graph": "väidet selles graafis."
+    "assertions_in_this_graph": "väidet selles graafis.",
+    "doc_title": "Kolmikute hoidla — Dargle",
+    "subtitle": "RDF-inventuur Virtuoso hoidlas — koguarvud, arvud nimega graafide kaupa ning iga graafi klasside ja predikaatide struktuur. Päritud SPARQL-iga allikast {graphs}.",
+    "load_error": "Kolmikute hoidla statistikat ei õnnestunud laadida: {error}",
+    "no_rdf_store": "Selles keskkonnas pole RDF-hoidlat ühendatud — sanktsioonid, esitused ja muud 2. etapi RDF-graafid on olemas ainult seal, kus fontem-api juurutuses on määratud {setting}. Ajakohaseid arve vaadake stagingu või prodi töölaualt.",
+    "total_triples": "Kolmikuid kokku",
+    "named_graphs": "Nimega graafid",
+    "snapshot_taken": "Hetktõmmis tehtud",
+    "no_type_assertions": "Selles graafis pole {predicate}-väiteid."
   },
   "user_profile": {
     "articles": "Artiklid",
@@ -2700,7 +3027,22 @@
     "email_address": "teie{'@'}näide.ee",
     "home_region_heading": "Kust te pärit olete",
     "home_region_hint": "Jätke tühjaks, et kasutada tuvastatud asukohta:",
-    "home_detected": "(tuvastatud teie asukoha järgi)"
+    "home_detected": "(tuvastatud teie asukoha järgi)",
+    "ent_request": "päringu",
+    "ent_data_project": "projekti",
+    "ent_other": "muu",
+    "activity_translated": "Tõlkis {entity}",
+    "activity_post": "Saatis päringu {entity}",
+    "activity_put": "Saatis päringu {entity}",
+    "activity_patch": "Saatis päringu {entity}",
+    "activity_delete": "Saatis päringu {entity}",
+    "activity_query_added": "Lisas päringu {entity}",
+    "activity_query_updated": "Uuendas päringut {entity}",
+    "activity_query_deleted": "Kustutas päringu {entity}",
+    "activity_plot_added": "Lisas graafiku {entity}",
+    "activity_plot_updated": "Uuendas graafikut {entity}",
+    "activity_plot_deleted": "Kustutas graafiku {entity}",
+    "activity_other": "Muutis {entity}"
   },
   "valuation": {
     "averages": "Keskmised"
@@ -2738,7 +3080,8 @@
     "col_decision": "Otsus",
     "corrected_placeholder": "Parandatud € väärtus",
     "action_correct": "Paranda",
-    "action_bogus": "Ekslik"
+    "action_bogus": "Ekslik",
+    "decided_counts": "({corrected} parandatud · {bogus} kinnitatud ekslikuks)"
   },
   "verify_email": {
     "confirming_your_email": "Teie e-posti aadressi kinnitamine…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Jätka Dargle",
     "the_link_may_have_expired": "Link võib olla aegunud või juba kasutatud. Logige sisse ja taotlege ülal asuvalt ribalt uut kinnituskirja.",
     "go_to_dargle": "Mine Dargle",
-    "couldnt_confirm_your_email": "Teie e-posti aadressi ei õnnestunud kinnitada"
+    "couldnt_confirm_your_email": "Teie e-posti aadressi ei õnnestunud kinnitada",
+    "link_missing_token": "Sellel lingil puudub kinnitustõend."
   },
   "wealth": {
     "load_error": "Varaandmeid ei õnnestunud laadida.",
@@ -3071,5 +3415,138 @@
     "submit": "Küsi",
     "sign_in_first": "Logi kõigepealt sisse",
     "visitor_notice": "Te pole sisse logitud. Teie küsimus jääb privaatseks sellele brauserile ja Dargle'i administraatoritele ning teil on mõned tasuta küsimused. Logige sisse, et küsida piiranguteta ja hoida vastused oma kontol."
+  },
+  "source_health": {
+    "no_runs": "käivitusi pole",
+    "just_now": "just praegu",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "käib",
+    "run_failed": "ebaõnnestus",
+    "freshness_hint": "värskus: {age}",
+    "events_total": "sündmusi kokku pole | kokku {count} sündmus | kokku {count} sündmust",
+    "last_30_days_unit": "30 p",
+    "deadlettered_events": "kättetoimetamata sündmusi pole | {count} kättetoimetamata sündmus | {count} kättetoimetamata sündmust"
+  },
+  "errors": {
+    "status": {
+      "400": "Päringut ei aktsepteeritud.",
+      "401": "Logige uuesti sisse.",
+      "403": "Teil pole selleks õigust.",
+      "404": "Ei leitud.",
+      "409": "See on vahepeal muutunud. Laadige leht uuesti ja proovige uuesti.",
+      "413": "See on saatmiseks liiga suur.",
+      "422": "Osa saadetust pole kehtiv.",
+      "429": "Liiga palju päringuid. Oodake hetk ja proovige uuesti.",
+      "server": "Meie poolel läks midagi valesti. Proovige hiljem uuesti.",
+      "other": "Päring ebaõnnestus (viga {status})."
+    },
+    "session_expired": "Seanss on aegunud. Logige uuesti sisse.",
+    "upload_failed": "Üleslaadimine ebaõnnestus. Proovige uuesti.",
+    "verify_link_invalid": "Kinnituslink on vigane või aegunud.",
+    "resend_failed": "Kinnitusmeili uuesti saatmine ebaõnnestus.",
+    "reset_link_invalid": "Lähtestuslink on vigane või aegunud.",
+    "try_again": "Midagi läks valesti. Proovige uuesti.",
+    "code": {
+      "account_banned": "See konto on blokeeritud.",
+      "account_locked": "Liiga palju ebaõnnestunud sisselogimiskatseid. Proovige uuesti {minutes} minuti pärast.",
+      "invalid_credentials": "Vale e-posti aadress või parool.",
+      "email_registered": "Selle e-posti aadressiga konto on juba olemas.",
+      "password_too_short": "Paroolis peab olema vähemalt {min} märki.",
+      "password_too_long": "Parool on liiga pikk: kuni {max} baiti (vähem märke, kui selles on täppe või emotikone).",
+      "google_sign_in_failed": "Google'iga sisselogimine ei õnnestunud. Proovige uuesti.",
+      "google_email_unverified": "Google pole seda e-posti aadressi kinnitanud.",
+      "verify_link_invalid": "See kinnituslink on vigane, aegunud või juba kasutatud.",
+      "reset_link_invalid": "See lähtestuslink on vigane, aegunud või juba kasutatud.",
+      "sign_in_required": "Selleks logige sisse.",
+      "email_not_verified": "Kinnitage esmalt oma e-posti aadress.",
+      "account_restricted": "Teie konto ei saa seda praegu teha.",
+      "trust_level_new_user": "Teie konto ei saa seda veel teha.",
+      "trust_level_commenter": "Teie konto ei saa seda veel teha. See on võimalik, kui olete veidi kauem osalenud.",
+      "trust_level_contributor": "Selleks on vaja kaastöölise kontot.",
+      "trust_level_moderator": "Seda saavad teha ainult moderaatorid.",
+      "trust_level_admin": "Seda saavad teha ainult administraatorid.",
+      "not_allowed": "Teil pole sellele juurdepääsu.",
+      "store_unavailable": "Andmeteenusega ei saadud ühendust. Proovige hetke pärast uuesti.",
+      "ask_rate_limited": "Sellelt aadressilt on liiga palju küsimusi. Proovige hiljem uuesti.",
+      "answer_owner_only": "Seda saab teha ainult küsimuse esitaja.",
+      "answer_being_written": "Seda vastust alles kirjutatakse. Proovige uuesti, kui see on valmis.",
+      "answer_no_text": "Sellel vastusel pole veel teksti.",
+      "changed_since_opened": "See on pärast avamist muutunud. Uusima versiooni nägemiseks laadige leht uuesti.",
+      "review_behind": "Avaldatud tekst on pärast selle ettepaneku tegemist muutunud.",
+      "review_no_draft": "Teil pole mustandit, mida ette panna.",
+      "review_draft_unchanged": "Teie mustand on sama mis avaldatud tekst.",
+      "review_nothing_yet": "Selles artiklis pole veel midagi üle vaadata.",
+      "review_nothing_to_publish": "Selles ülevaatuses pole midagi avaldada.",
+      "review_closed": "See ülevaatus on juba suletud.",
+      "comment_empty": "Kommentaaris peab olema teksti.",
+      "name_required": "Andke sellele nimi.",
+      "owner_change_other": "Te ei saa muuta teise omaniku rolli. Omanik saab seda ise muuta või saab seda teha administraator.",
+      "owner_grant_owner_only": "Kedagi omanikuks saab teha ainult omanik.",
+      "owner_last": "Alati peab olema vähemalt üks omanik. Tehke esmalt mõni teine liige omanikuks.",
+      "owner_remove_other": "Te ei saa teist omanikku eemaldada. Omanik saab ise lahkuda või saab administraator tema eemaldada.",
+      "title_too_short": "Pealkiri on liiga lühike.",
+      "title_too_long": "Pealkiri on pikem kui {max} märki.",
+      "text_too_short": "Tekst on liiga lühike.",
+      "text_too_long": "Tekst on pikem kui {max} märki.",
+      "appeal_too_short": "Vaidlustus on liiga lühike.",
+      "appeal_too_long": "Vaidlustus on pikem kui {max} märki.",
+      "post_cooldown": "Saate pärast lühikest pausi uuesti postitada.",
+      "posts_pending": "Oodake, kuni teie varasemad postitused on kontrollitud.",
+      "posts_hourly_limit": "Olete selle tunni jooksul palju postitanud. Proovige hiljem uuesti.",
+      "discussion_not_open": "See arutelu pole veel kommentaarideks avatud.",
+      "own_discussion_voice": "Oma arutelule ei saa häält anda.",
+      "author_or_moderator_only": "Seda saab teha ainult autor või moderaator.",
+      "own_post_report": "Oma postitusest ei saa teatada.",
+      "already_appealed": "See postitus on juba vaidlustatud.",
+      "appeal_not_blocked": "Vaidlustada saab ainult blokeeritud postitust.",
+      "already_flagged": "Olete sellest juba teatanud.",
+      "photo_post_removed": "Fotosid saab lisada ainult postitusele, mis on endiselt nähtav.",
+      "caption_too_long": "Pildiallkiri on pikem kui {max} märki.",
+      "too_many_photos": "Postituses võib olla kuni {max} fotot.",
+      "photos_daily_limit": "Olete täna lisanud palju fotosid. Proovige homme uuesti.",
+      "photo_type": "Foto peab olema JPEG-, PNG- või WebP-pilt.",
+      "file_rejected": "Seda faili ei saanud kasutada. Laadige üles mõistliku suurusega JPEG-, PNG-, WebP- või SVG-pilt.",
+      "issue_closed": "See probleem on uutele kommentaaridele suletud.",
+      "flower_cap": "Olete andnud sellele loole kõik oma {max} lille.",
+      "too_many_regions": "Korraga saate jälgida kuni {max} piirkonda.",
+      "too_many_watches": "Korraga saab teil olla kuni {max} jälgimist. Eemaldage esmalt üks.",
+      "visitor_message_too_long": "Selles sõnumis on {length} märki; ilma kontota on piirang {limit}. Pikemate küsimuste esitamiseks logige sisse.",
+      "visitor_rate_limited": "Sellelt aadressilt on assistendile liiga palju küsimusi. Jätkamiseks logige sisse või proovige hiljem uuesti.",
+      "assistant_failed": "Assistent tabas vea. Proovige uuesti.",
+      "assistant_unavailable": "Assistent pole praegu saadaval. Proovige hiljem uuesti.",
+      "turn_too_long": "Assistendil läks liiga kaua aega ja ta peatati. Küsige uuesti, võib-olla väiksemate sammudena.",
+      "turn_restarted": "Serveri taaskäivitus katkestas assistendi töö. Küsige uuesti.",
+      "turn_lost": "Assistent lõpetas vastamise, tõenäoliselt serveri taaskäivituse tõttu. Küsige uuesti.",
+      "turn_failed": "Assistent tabas sisemise vea ja vastus jäi pooleli. Proovige uuesti."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Avaldamiseks, kommenteerimiseks ja teemade jälgimiseks kinnitage oma e-posti aadress. Link on teie postkastis.",
+    "sent_check_inbox": "Saadetud — vaadake oma postkasti.",
+    "sending": "Saatmine…",
+    "resend_email": "Saada e-kiri uuesti"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "See salvestatud diagramm kasutab vana manustatud vormingut ja seda ei saa enam kuvada. Lisage see uuesti andmekvaliteedi töölaualt."
+  },
+  "user_avatar": {
+    "signed_in": "Sisse logitud"
+  },
+  "maplibre": {
+    "zoom_in": "Suumi sisse",
+    "zoom_out": "Suumi välja",
+    "reset_bearing": "Lohistage kaardi pööramiseks, klõpsake põhjasuuna taastamiseks",
+    "toggle_attribution": "Näita/peida allikaviited",
+    "map_feedback": "Tagasiside kaardi kohta",
+    "map": "Kaart",
+    "map_marker": "Kaardimarker",
+    "close_popup": "Sulge hüpikaken",
+    "osm_attribution": "© {name} kaastöötajad"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Tundmatu diagramm"
+  },
+  "viz_embed": {
+    "unknown_type": "Tundmatu visualiseeringu tüüp."
   }
 }

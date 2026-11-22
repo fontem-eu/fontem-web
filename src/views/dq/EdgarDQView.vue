@@ -1,17 +1,20 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, filingFieldBars, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'EDGAR Data Quality — Dargle' })
+const { t } = useI18n()
+useDocTitle('edgar_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
   try { const r = await fetch('/api/data-quality/edgar'); if (r.ok) data.value = await r.json() } catch { /* */ }
   loading.value = false
 })
-const fieldBars = computed(() => Object.entries(data.value?.field_coverage || {}).map(([k, v]) => ({ label: k.replace(/_/g, ' '), value: v })))
+const fieldBars = computed(() => filingFieldBars(t, data.value?.field_coverage))
 </script>
 <template>
   <div class="dq"><header class="dq-hdr"><div><router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link><h1>{{ $t('edgar_d_q.us_edgar_financials') }}</h1><p class="dq-sub">{{ $t('edgar_d_q.sec_financial_statements_xbrl_field_cove') }}</p></div><ThemeToggle /></header>
@@ -22,18 +25,18 @@ const fieldBars = computed(() => Object.entries(data.value?.field_coverage || {}
       <div class="dq-stats"><PocketableChart
 chart-key="edgar_companies"
         chart="stat"
-        :chart-props="{ value: data.companies.toLocaleString(), label: 'US Companies' }"
-        name="US Companies"
+        :chart-props="{ value: fmtNum(data.companies), label: $t('edgar_d_q.us_companies') }"
+        :name="$t('edgar_d_q.us_companies')"
       /><PocketableChart
 chart-key="edgar_financial_years"
         chart="stat"
-        :chart-props="{ value: data.financial_years.toLocaleString(), label: 'Financial Years' }"
-        name="Financial Years"
+        :chart-props="{ value: fmtNum(data.financial_years), label: $t('data_quality.financial_years') }"
+        :name="$t('data_quality.financial_years')"
       /></div>
       <section class="dq-section"><h2>{{ $t('app.filings_by_year') }}</h2><PocketableChart
 chart-key="edgar_by_year"
         chart="ts_bar"
-        :chart-props="{ data: data.by_year, valueLabel: 'Filings' }"
+        :chart-props="{ data: data.by_year, valueLabel: $t('data_quality.filings') }"
         :name="$t('app.filings_by_year')"
       /></section>
       <section class="dq-section"><h2>{{ $t('app.xbrl_field_coverage') }}</h2><PocketableChart

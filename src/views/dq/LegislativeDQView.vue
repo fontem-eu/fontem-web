@@ -1,9 +1,13 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtDate, fmtDateTime, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'EU Legislation Data Quality — Dargle' })
+const { t } = useI18n()
+
+useDocTitle('legislative_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -19,6 +23,12 @@ const pipelineState = computed(() => {
   if (!lastRun.value) return 'never'
   return lastRun.value.status === 'success' ? 'ok' : lastRun.value.status
 })
+// A run's status as events.etl_run records it; any other value as sent.
+const RUN_STATUS_KEYS = {
+  failed: 'legislative_d_q.run_failed',
+  running: 'legislative_d_q.run_running',
+}
+const runStatusLabel = (status) => (RUN_STATUS_KEYS[status] ? t(RUN_STATUS_KEYS[status]) : status)
 </script>
 <template>
   <div class="dq"><header class="dq-hdr"><div><router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link><h1>{{ $t('legislative_d_q.title') }}</h1><p class="dq-sub">{{ $t('legislative_d_q.subtitle') }}</p></div><ThemeToggle /></header>
@@ -26,51 +36,56 @@ const pipelineState = computed(() => {
     <template v-else-if="data">
       <div v-if="pipelineState !== 'unknown'" class="dq-section">
         <div :class="['dq-alert', pipelineState === 'ok' ? 'dq-alert-ok' : '']">
-          <template v-if="pipelineState === 'ok'">✓ {{ $t('legislative_d_q.pipeline_ok') }} — {{ lastRun.finished_at || lastRun.started_at }}</template>
+          <template v-if="pipelineState === 'ok'">✓ {{ $t('legislative_d_q.pipeline_ok_at', { when: fmtDateTime(lastRun.finished_at || lastRun.started_at) }) }}</template>
           <template v-else-if="pipelineState === 'never'">⚠ {{ $t('legislative_d_q.pipeline_never') }}</template>
-          <template v-else>⚠ {{ $t('legislative_d_q.pipeline_bad') }}: {{ lastRun.status }} ({{ lastRun.started_at }})</template>
+          <template v-else>⚠ {{ $t('legislative_d_q.pipeline_bad_status', { status: runStatusLabel(lastRun.status), when: fmtDateTime(lastRun.started_at) }) }}</template>
         </div>
       </div>
 
       <div class="dq-stats">
         <PocketableChart
 chart="stat" chart-key="leg_latest"
-          :chart-props="{ value: data.latest_work_date || '—', label: 'Latest Act in Mirror' }" name="Latest Act in Mirror" />
+          :chart-props="{ value: data.latest_work_date ? fmtDate(data.latest_work_date) : '—', label: $t('legislative_d_q.latest_act') }" :name="$t('legislative_d_q.latest_act')" />
         <PocketableChart
 chart="stat" chart-key="leg_works"
-          :chart-props="{ value: data.works.toLocaleString(), label: 'Legal Acts (works)' }" name="Legal Acts (works)" />
+          :chart-props="{ value: fmtNum(data.works), label: $t('legislative_d_q.legal_acts_works') }" :name="$t('legislative_d_q.legal_acts_works')" />
         <PocketableChart
 chart="stat" chart-key="leg_expressions"
-          :chart-props="{ value: data.expressions.toLocaleString(), label: 'Language Versions' }" name="Language Versions" />
+          :chart-props="{ value: fmtNum(data.expressions), label: $t('legislative_d_q.language_versions') }" :name="$t('legislative_d_q.language_versions')" />
         <PocketableChart
 chart="stat" chart-key="leg_manifestations"
-          :chart-props="{ value: data.manifestations.toLocaleString(), label: 'Published Formats' }" name="Published Formats" />
+          :chart-props="{ value: fmtNum(data.manifestations), label: $t('legislative_d_q.published_formats') }" :name="$t('legislative_d_q.published_formats')" />
         <PocketableChart
 chart="stat" chart-key="leg_triples"
-          :chart-props="{ value: data.triples.toLocaleString(), label: 'Mirror Triples' }" name="Mirror Triples" />
+          :chart-props="{ value: fmtNum(data.triples), label: $t('legislative_d_q.mirror_triples') }" :name="$t('legislative_d_q.mirror_triples')" />
       </div>
 
       <div class="dq-gauges">
         <PocketableChart
 chart="gauge" chart-key="leg_eli_gauge"
-          :chart-props="{ value: eliPct, label: 'Acts with an ELI identifier' }" name="Acts with an ELI identifier" />
+          :chart-props="{ value: eliPct, label: $t('legislative_d_q.acts_with_eli') }" :name="$t('legislative_d_q.acts_with_eli')" />
       </div>
 
       <div v-if="decadeBars.length" class="dq-section">
         <h2>{{ $t('legislative_d_q.by_decade') }}</h2>
-        <PocketableChart chart="bars" chart-key="leg_by_decade" :chart-props="{ items: decadeBars }" name="Acts by decade" />
+        <PocketableChart chart="bars" chart-key="leg_by_decade" :chart-props="{ items: decadeBars }" :name="$t('legislative_d_q.by_decade')" />
       </div>
 
       <div v-if="yearBars.length" class="dq-section">
         <h2>{{ $t('legislative_d_q.by_year') }}</h2>
-        <PocketableChart chart="bars" chart-key="leg_by_year" :chart-props="{ items: yearBars }" name="Acts by year (recent)" />
+        <PocketableChart chart="bars" chart-key="leg_by_year" :chart-props="{ items: yearBars }" :name="$t('legislative_d_q.by_year')" />
       </div>
 
       <div class="dq-section">
         <h2>{{ $t('legislative_d_q.detail') }}</h2>
         <p class="dq-sub">
-          {{ $t('legislative_d_q.span') }}: {{ data.earliest_work_date || '—' }} → {{ data.latest_work_date || '—' }} ·
-          {{ $t('legislative_d_q.graph') }}: <code>{{ data.graph }}</code>
+          {{ $t('legislative_d_q.span_range', {
+            from: data.earliest_work_date ? fmtDate(data.earliest_work_date) : '—',
+            to: data.latest_work_date ? fmtDate(data.latest_work_date) : '—',
+          }) }} ·
+          <i18n-t keypath="legislative_d_q.named_graph" tag="span">
+            <template #graph><code>{{ data.graph }}</code></template>
+          </i18n-t>
         </p>
         <p class="dq-sub">{{ $t('legislative_d_q.eli_note') }}</p>
       </div>

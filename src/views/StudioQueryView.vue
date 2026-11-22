@@ -25,7 +25,8 @@ import { markEntitySeen } from '../composables/useUnseen.js'
 const route = useRoute()
 const router = useRouter()
 const studio = useStudio()
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const fmtCount = (n) => new Intl.NumberFormat(locale.value || undefined).format(n)
 const proposals = useStudioProposal()
 
 const draft = reactive({ name: '', lang: 'cypher', query: '' })
@@ -338,8 +339,8 @@ async function remove() {
           <button type="button" class="sbtn sbtn--primary" data-testid="query-run" :disabled="run.loading || !draft.query.trim() || !!proposalFor" @click="execute">
             {{ run.loading ? $t('studio_query.running') : $t('studio_query.run_query') }}
           </button>
-          <span class="qhint">Ctrl/Cmd+Enter</span>
-          <span v-if="run.result" class="qmeta" data-testid="query-meta">{{ run.result.rows.length }} {{ $t('studio_query.rows') }} · {{ run.result.columns.length }} {{ $t('studio_query.cols') }}</span>
+          <kbd class="qhint">{{ 'Ctrl/Cmd+Enter' }}</kbd>
+          <span v-if="run.result" class="qmeta" data-testid="query-meta">{{ $t('studio_query.rows_count', { count: fmtCount(run.result.rows.length) }, run.result.rows.length) }} · {{ $t('studio_query.columns_count', run.result.columns.length, { count: fmtCount(run.result.columns.length) }) }}</span>
           <span v-if="run.error" class="qerr" data-testid="query-error">{{ run.error }}</span>
           <button v-if="run.error && canEdit" type="button" class="sbtn" data-testid="query-assist-fix" @click="askToFix">{{ $t('studio_query.assist_fix') }}</button>
         </div>

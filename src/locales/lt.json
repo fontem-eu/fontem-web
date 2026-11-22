@@ -5,7 +5,13 @@
     "last_7_days": "Paskutinės 7 dienos",
     "last_hour": "Paskutinė valanda",
     "input_tokens": "Įvesties žetonai",
-    "output_tokens": "Išvesties žetonai"
+    "output_tokens": "Išvesties žetonai",
+    "tokens_unit": "žetonai",
+    "tokens_axis": "Žetonai",
+    "window_days": "{days} d.",
+    "total_in": "Įvestis: {count}",
+    "total_out": "Išvestis: {count}",
+    "load_failed": "Nepavyko įkelti naudojimo duomenų"
   },
   "about": {
     "chip_company": "Surask įmonę: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privatumo ir duomenų politika",
     "theme": "Tema",
     "title": "Paskyra ir nustatymai",
-    "your_activity": "Jūsų veikla"
+    "your_activity": "Jūsų veikla",
+    "palette_auto": "automatinė",
+    "confirm_delete_account": "Visam laikui ištrinti paskyrą ir VISUS susijusius duomenis (istorijas, komentarus, DI pokalbius, profilį)? Šio veiksmo atšaukti negalima."
   },
   "achievements": {
     "badges": "Ženkleliai",
@@ -294,7 +302,9 @@
     "working": "Vykdoma…",
     "xbrl_field_coverage": "XBRL laukų aprėptis (%)",
     "show_more": "Rodyti daugiau",
-    "loading_more": "Įkeliama daugiau…"
+    "loading_more": "Įkeliama daugiau…",
+    "public_open": "vieša",
+    "public_auth": "prisijungusiems naudotojams"
   },
   "app_footer": {
     "about": "Apie",
@@ -304,10 +314,11 @@
     "footer": "Poraštė",
     "help": "Pagalba",
     "independent": "Nepriklausoma pilietinė iniciatyva. Nesusijusi su Europos Sąjunga.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP geolokacija: {name}"
   },
   "article": {
-    "by": "autorius:"
+    "by_author": "autorius: {author}"
   },
   "article_quality": {
     "button": "Įvertinti kokybę",
@@ -349,7 +360,21 @@
     "etl_runs": "Naujausi ETL vykdymai",
     "etl_runs_sub": "Paskutiniai keturi kiekvienos suplanuotos užduoties vykdymai",
     "no_consumers": "Vartotojų dar neužregistruota.",
-    "no_etl_runs": "ETL vykdymų dar neužfiksuota."
+    "no_etl_runs": "ETL vykdymų dar neužfiksuota.",
+    "doc_title": "Teiginių stebėsena — Dargle",
+    "passing": "Sėkmingi",
+    "warnings": "Įspėjimai",
+    "failing": "Nepavykę",
+    "refreshed_at": "Paskutinis atnaujinimas: {when}",
+    "severity_block": "blokuoja",
+    "severity_warn": "įspėja",
+    "failing_since": "nepavyksta nuo {when}",
+    "failing_for_days": "nepavyksta {count} d. | nepavyksta {count} d.",
+    "lag_behind": "atsilieka {count}",
+    "run_success": "Sėkmingas",
+    "run_failed": "Nepavyko",
+    "run_running": "Vykdoma",
+    "run_stuck": "Įstrigo"
   },
   "assist": {
     "untitled_chat": "Naujas pokalbis",
@@ -408,7 +433,41 @@
     "still_working": "Vis dar dirba su jūsų paskutine žinute…",
     "reconnecting": "Jungiamasi iš naujo…",
     "connection_lost": "Ryšys nutrūko. Asistentas gali vis dar dirbti: vėliau vėl atidarykite šį pokalbį ir pamatysite jo atsakymą.",
-    "turn_running": "Asistentas šiame pokalbyje dar atsakinėja į ankstesnę žinutę. Palaukite, kol baigs, arba jį sustabdykite."
+    "turn_running": "Asistentas šiame pokalbyje dar atsakinėja į ankstesnę žinutę. Palaukite, kol baigs, arba jį sustabdykite.",
+    "phase": {
+      "connecting": "Paleidžiamas asistentas…",
+      "streaming": "Rašomas atsakymas…",
+      "truncated": "Šį kartą asistentas nieko nepateikė.",
+      "spent": "Asistentas nespėjo užbaigti šio atsakymo per vienam ėjimui leidžiamus žingsnius. Paklauskite siauriau arba išskaidykite klausimą."
+    },
+    "tool_label": {
+      "search_entities": "Ieškoma esybių",
+      "investigate_entity": "Tiriama",
+      "find_paths": "Ieškoma ryšių",
+      "propose_edit": "Siūlomas pakeitimas",
+      "read_document": "Skaitoma istorija",
+      "list_stories": "Sudaromas istorijų sąrašas",
+      "create_story": "Kuriama istorija",
+      "set_title": "Nustatomas pavadinimas",
+      "set_abstract": "Nustatoma santrauka",
+      "replace_body": "Rašoma istorija",
+      "replace_part": "Redaguojama ištrauka",
+      "insert_widget": "Pridedamas valdiklis",
+      "insert_studio_plot": "Pridedama diagrama",
+      "studio_propose_query": "Siūloma užklausa",
+      "query_graph": "Tikrinama duomenų saugykla",
+      "calculate": "Skaičiuojama",
+      "ask_record_claims": "Žymima, ką duomenys rodo apie kiekvieną teiginį",
+      "ask_log_gap": "Žymimi trūkstami duomenys",
+      "ask_add_chart": "Braižoma diagrama",
+      "get_company": "Ieškoma įmonės",
+      "get_authority": "Ieškoma institucijos",
+      "get_contracts": "Gaunamos sutartys",
+      "explore_graph": "Naršomas grafas",
+      "other": "Dirbama"
+    },
+    "tool_step": "{label}: „{subject}“",
+    "edit_failed": "Redaguoti nepavyko: {error}"
   },
   "assist_panel": {
     "no_response": "Iš asistento negautas joks atsakymas."
@@ -435,8 +494,6 @@
     "updated": "Atnaujinta",
     "value_scale": "Reikšmių skalė",
     "map_view_of_the_curated_eurostat_datasets": "Kuruotų Eurostato duomenų rinkinių žemėlapio rodinys. Pasirinkite rodiklį, NUTS lygį ir metus.",
-    "no_datasets_registered_yet": "Dar neįregistruota jokių duomenų rinkinių – statistikos saugykla veikia, bet pradiniai duomenys neįkelti. Paleiskite",
-    "to_populate_the_catalog": "katalogui užpildyti.",
     "pick_a_dataset": "— pasirinkite duomenų rinkinį —",
     "backend_hasnt_computed_slice_stats": "Serverio pusė dar neapskaičiavo šio duomenų rinkinio pjūvių statistikos – grįžtama prie automatinio mastelio pagal metus.",
     "unavailable": "(neprieinama)",
@@ -475,7 +532,12 @@
     "theme_tax": "Mokesčiai",
     "theme_tourism": "Turizmas",
     "theme_transport": "Transportas",
-    "theme_wealth": "Turtas"
+    "theme_wealth": "Turtas",
+    "no_datasets_run_command": "Duomenų rinkinių dar neužregistruota — statistikos saugykla veikia, bet pradiniai duomenys neįkelti. Paleiskite {command}, kad užpildytumėte katalogą.",
+    "pocket_name_default": "Atlaso žemėlapis",
+    "pocket_name": "Atlasas — {dataset}",
+    "pocket_name_year": "Atlasas — {dataset} ({year})",
+    "document_title": "Atlasas — Europos statistikos žemėlapiai Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlaso legenda",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Atidaryti Atlas →",
     "atlas_map": "Atlaso žemėlapis",
     "loading_map_data": "Įkeliami žemėlapio duomenys…",
-    "no_data": "nėra duomenų"
+    "no_data": "nėra duomenų",
+    "dataset_required": "Atlaso valdiklis: būtina nurodyti duomenų rinkinį"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Perkančioji institucija",
+    "authority_not_found": "Institucija nerasta",
+    "loading_authority_profile": "Įkeliama institucija…",
+    "no_contracts": "Šiai institucijai dar neužregistruota jokių sutarčių."
   },
   "balance": {
     "capital_structure": "Kapitalo struktūra"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Pagal ataskaitinius metus",
     "cdp_climate_disclosure": "CDP klimato atskleidimas",
     "cdp_scores_and_climate_reporting_score_d": "CDP balai ir klimato ataskaitos — balų pasiskirstymas ir ataskaitiniai metai",
-    "score_distribution": "Balų pasiskirstymas"
+    "score_distribution": "Balų pasiskirstymas",
+    "doc_title": "CDP duomenų kokybė — Dargle",
+    "companies_with_score": "Įmonės su CDP balu"
   },
   "chapter_rail": {
     "chapters": "Skyriai",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "ES sanglaudos dotacijos",
-    "grant": "dotacija",
-    "attained": "pasiekta",
-    "eu_contribution": "ES įnašas",
     "project": "Projektas",
     "fund": "Fondas",
     "programme": "Programa",
     "eu_euro": "ES €",
-    "period": "Laikotarpis"
+    "period": "Laikotarpis",
+    "grants_attained": "dotacijų negauta | gauta {count} dotacija | gauta dotacijų: {count}",
+    "eu_contribution_amount": "ES įnašas: {amount}"
   },
   "company_profile": {
     "company_not_found": "Įmonė nerasta.",
@@ -595,7 +659,15 @@
     "mean": "Vidurkis",
     "median": "Mediana",
     "min": "Min.",
-    "per_type_summary": "Santrauka pagal tipą"
+    "per_type_summary": "Santrauka pagal tipą",
+    "doc_title": "Grafo jungumas — Dargle",
+    "subtitle": "Kaip gerai kiekvieno tipo esybės sujungtos su likusiu grafu. Izoliuoti = mazgai be jokių ryšių. Didelė tipo izoliacija paprastai reiškia, kad duomenų šaltinis jau įkeltas, bet esybių sutaikymas dar nespėjo jo apdoroti.",
+    "load_failed": "Nepavyko įkelti jungumo duomenų",
+    "load_error": "Nepavyko įkelti jungumo duomenų: {error}",
+    "total_nodes": "Iš viso mazgų",
+    "snapshot_note": "Momentinė būsena: {when} · atnaujinama kas valandą",
+    "p95": "95 procentilis",
+    "histogram_help": "Kiek mazgų patenka į kiekvieną ryšių skaičiaus intervalą. Didelė sankaupa ties „0“ reiškia daug to tipo izoliuotų mazgų; ilga dešinė uodega rodo, kad dominuoja keli centriniai mazgai."
   },
   "contract": {
     "supplier_not_disclosed": "Tiekėjas skelbime nenurodytas",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Šiai įmonei nerasta ES viešųjų pirkimų duomenų.",
     "top_authority": "Pagrindinis perkantysis subjektas",
     "top_sector_cpv": "Pagrindinis sektorius (CPV)",
-    "type": "Tipas"
+    "type": "Tipas",
+    "pocket_name": "{name} — sutartys",
+    "contractor": "Rangovas",
+    "authority": "Institucija",
+    "ted_thresholds_note": "TED apima sutartis, viršijančias {services} (paslaugos) / {works} (darbai), {count} ES valstybėse narėse.",
+    "date": "Data",
+    "title": "Pavadinimas",
+    "value": "Vertė",
+    "open_contract_details": "Atidaryti sutarties informaciją {id}",
+    "details_link": "Išsamiau →",
+    "view_details_link": "Žiūrėti išsamiau →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Sutarčių vertė laikui bėgant (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Vieno dalyvio rodiklis ir rizikos rodikliai pagal EK bendrosios rinkos rezultatų suvestinės / EAR CRI metodiką – rodiklis yra paskata patikrinti, o ne pažeidimo įrodymas.",
     "ted_contracts": "TED sutartys",
     "tender_integrity": "Konkursų sąžiningumas",
-    "total_eur_by_country_top_15": "Iš viso EUR pagal šalį (Top 15)"
+    "total_eur_by_country_top_15": "Iš viso EUR pagal šalį (Top 15)",
+    "doc_title": "TED sutarčių duomenų kokybė — Dargle",
+    "field_value_eur": "Vertė (EUR)",
+    "field_cpv": "CPV kodas",
+    "field_publication_date": "Paskelbimo data",
+    "field_title": "Pavadinimas",
+    "field_country": "Šalis",
+    "flag_single_bidder": "Vienas dalyvis",
+    "flag_non_open": "Neatviroji procedūra",
+    "flag_no_call": "Be kvietimo teikti pasiūlymus",
+    "flag_price_only": "Tik mažiausia kaina",
+    "flag_count": "{count} rizikos rodiklis | Rizikos rodiklių: {count}",
+    "total_contracts": "Iš viso sutarčių",
+    "total_eur_value": "Bendra vertė EUR",
+    "countries": "Šalys",
+    "undisclosed_value": "Neatskleista vertė",
+    "single_bidder_rate": "Vieno dalyvio rodiklis",
+    "single_bidder_contracts": "Vieno dalyvio sutartys",
+    "bidder_count_coverage": "Dalyvių skaičiaus aprėptis",
+    "procedure_type_coverage": "Procedūros tipo aprėptis",
+    "eur_conversion_success": "Sėkmingas konvertavimas į EUR",
+    "value_disclosed": "Atskleista vertė",
+    "contracts": "Sutartys"
   },
   "cookie_consent_banner": {
     "accept": "Priimti",
@@ -701,11 +805,11 @@
     "mild": "silpna",
     "moderate": "vidutinė",
     "strong": "stipri",
-    "inverse": "atvirkštinė",
     "self": "tas pats kintamasis",
     "hint": "Užveskite pelę arba palieskite langelį, kad pamatytumėte tikslią reikšmę.",
     "pick_at_least_two_numeric_columns": "Pasirinkite bent du skaitinius stulpelius koreliacijai.",
-    "pearson_r": "Pirsono r"
+    "pearson_r": "Pirsono r",
+    "inverse_strength": "{strength} (atvirkštinė)"
   },
   "countries": {
     "title": "Šalys",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", oficialią ES viešųjų pirkimų duomenų bazę. Finansiniai duomenys gaunami iš",
     "company_identifiers_and": "(įmonių identifikatoriai) ir",
     "financial_statements": "(finansinės ataskaitos).",
-    "this_dashboard_shows_the_current_state": "Ši informacinė lenta rodo esamą žinių grafo būklę. Duomenys kasdien įkeliami iš TED ir periodiškai atnaujinami iš GLEIF. Visi įrašai atsekami iki jų šaltinio per TED skelbimų ID ir LEI numerius."
+    "this_dashboard_shows_the_current_state": "Ši informacinė lenta rodo esamą žinių grafo būklę. Duomenys kasdien įkeliami iš TED ir periodiškai atnaujinami iš GLEIF. Visi įrašai atsekami iki jų šaltinio per TED skelbimų ID ir LEI numerius.",
+    "filing_field_revenue": "Pajamos",
+    "filing_field_net_income": "Grynasis pelnas",
+    "filing_field_total_assets": "Visas turtas",
+    "filing_field_equity": "Nuosavas kapitalas",
+    "filing_field_operating_cashflow": "Pagrindinės veiklos pinigų srautai",
+    "financial_years": "Finansiniai metai",
+    "filings": "Ataskaitos",
+    "doc_title": "Duomenų kokybė — Dargle",
+    "date_range": "nuo {from} iki {to}",
+    "source_financials": "{source} finansiniai duomenys",
+    "years_count": "{count} m. | {count} m.",
+    "sources_note": "Visi pirkimų duomenys gaunami iš {ted} — oficialios ES viešųjų pirkimų duomenų bazės. Finansiniai duomenys gaunami iš {gleif} (įmonių identifikatoriai) ir {edgar} / {esef} (finansinės ataskaitos).",
+    "pending_review_same_as": "Laukia peržiūros (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Duomenų šviežumas",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Kiekvieno duomenų kokybės teiginio dabartinė būsena — rodomi tik nesėkmingi, su aprašymu ir nuo kada nepavyksta. Atnaujinama kas 4 valandas.",
     "dashboards": "Skydeliai",
     "dashboards_sub": "Pasirinkite skydelį — po vieną kiekvienam duomenų konvejeriui, plius apžvalgą tarp šaltinių.",
-    "overview": "Apžvalga"
+    "overview": "Apžvalga",
+    "doc_title": "Skydeliai — Dargle"
   },
   "data_view_selector": {
     "data_view": "Duomenų vaizdas",
@@ -939,7 +1057,13 @@
     "use_the": "Naudok",
     "reviewed": "Peržiūrėta",
     "pending": "Laukiama",
-    "tool_to_review_pending_duplicates": "įrankis laukiantiems dublikatams peržiūrėti."
+    "tool_to_review_pending_duplicates": "įrankis laukiantiems dublikatams peržiūrėti.",
+    "doc_title": "Dublikatų šalinimo duomenų kokybė — Dargle",
+    "pending_review": "Laukia peržiūros",
+    "total_same_as": "Iš viso SAME_AS",
+    "reviewed_share": "Peržiūrėta ({pct})",
+    "pending_share": "Laukiama ({pct})",
+    "review_tool_note": "Laukiantiems dublikatams peržiūrėti naudokite įrankį {tool}."
   },
   "communications": {
     "copy_link": "Kopijuoti nuorodą",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC finansinės ataskaitos — XBRL laukų aprėptis ir paraiškų tendencijos",
-    "us_edgar_financials": "JAV EDGAR finansiniai duomenys"
+    "us_edgar_financials": "JAV EDGAR finansiniai duomenys",
+    "doc_title": "EDGAR duomenų kokybė — Dargle",
+    "us_companies": "JAV įmonės"
   },
   "entity_mention": {
     "remove_mention": "Pašalinti paminėjimą"
@@ -1173,7 +1299,8 @@
     "your_name": "jūsų vardas"
   },
   "entity_side": {
-    "entity_details": "Esybės informacija"
+    "entity_details": "Esybės informacija",
+    "open_full_profile": "Atidaryti visą profilį →"
   },
   "errata": {
     "icon_title": "Ši sutartis buvo pakeista — spustelėkite, kad pamatytumėte, kas pasikeitė",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "ES ESEF finansiniai duomenys",
     "european_financial_statements_xbrl_cover": "Europos finansinės ataskaitos — XBRL aprėptis ir pasiskirstymas pagal šalis",
-    "filings_by_country": "Paraiškos pagal šalį"
+    "filings_by_country": "Paraiškos pagal šalį",
+    "doc_title": "ESEF duomenų kokybė — Dargle",
+    "eu_companies": "ES įmonės"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Būsena:",
     "status_2": "Būsena",
     "success": "Sėkmė",
-    "summary": "Santrauka"
+    "summary": "Santrauka",
+    "doc_title": "ETL vykdymai — Dargle duomenų kokybė",
+    "subtitle": "Naujausi CronJob paleidimai iš {table}. Pakeičia senuosius Uptime-Kuma signalus; viena eilutė kiekvienam įkėlimo paleidimui.",
+    "load_error": "Nepavyko įkelti: {error}",
+    "runs_last_n": "Vykdymai (paskutiniai {count})",
+    "successful": "Sėkmingi",
+    "in_progress": "Vykdomi",
+    "crashed_running_6h": "Žlugę (vykdomi >6 val.)",
+    "status_crashed": "Žlugo",
+    "no_runs": "Vykdymų dar neužfiksuota. ETL CronJob užduotys vis dar sustabdytos arba lentelė {table} neparuošta — patikrinkite gitops infra pradinio paruošimo užduotį."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "ES sanglaudos politikos projektai — finansavimas, gavėjai ir geografinis pasiskirstymas",
     "eu_knowledge_graph": "ES žinių grafas",
     "projects_by_country_top_15": "Projektai pagal šalį (Top 15)",
-    "projects_by_fund_top_10": "Projektai pagal fondą (Top 10)"
+    "projects_by_fund_top_10": "Projektai pagal fondą (Top 10)",
+    "doc_title": "ES žinių grafo duomenų kokybė — Dargle",
+    "total_projects": "Iš viso projektų",
+    "beneficiary_links": "Ryšiai su gavėjais",
+    "eu_contribution": "ES įnašas"
   },
   "feed": {
     "all_briefings": "Visos apžvalgos",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Eiliškumas galioja tik šiai grupei; ta pati užklausa kitur gali būti kitoje vietoje.",
     "move_down": "Žemyn",
     "move_up": "Aukštyn",
-    "n_queries": "Užklausų: {n}",
     "name": "Pavadinimas",
     "named_queries": "Įvardytos užklausos",
     "named_queries_intro": "Kuruojamos užklausos, kurias prenumeruoja srautai. Peržiūrėkite, patikrinkite pagal srauto sutartį ir paskelbkite.",
@@ -1284,13 +1425,24 @@
     "visibility": "Matomumas",
     "waiver_placeholder": "Kodėl šiai užklausai jo nereikia",
     "waivers": "Išimtys",
-    "waivers_hint": "Trūkstamam parametrui galima taikyti išimtį, bet tik su rašytiniu pagrindimu, kuris saugomas kartu su sprendimu."
+    "waivers_hint": "Trūkstamam parametrui galima taikyti išimtį, bet tik su rašytiniu pagrindimu, kuris saugomas kartu su sprendimu.",
+    "queries_count": "nėra užklausų | 1 užklausa | Užklausų: {count}",
+    "visibility_public": "vieša",
+    "visibility_admin": "administratoriams",
+    "status_draft": "juodraštis",
+    "status_published": "paskelbta",
+    "status_retired": "nebenaudojama"
   },
   "firds_d_q": {
     "by_instrument_type": "Pagal instrumento tipą",
     "esma_financial_instruments_reference_dat": "ESMA finansinių instrumentų atskaitos duomenys — ISIN aprėptis, instrumentų tipai, prekybos vietos",
     "firds_instruments": "FIRDS instrumentai",
-    "top_trading_venues_mic": "Pagrindinės prekybos vietos (MIC)"
+    "top_trading_venues_mic": "Pagrindinės prekybos vietos (MIC)",
+    "doc_title": "FIRDS duomenų kokybė — Dargle",
+    "total_instruments_with_isin": "Iš viso priemonių (su ISIN)",
+    "with_ticker": "Su žymekliu",
+    "without_ticker": "Be žymeklio",
+    "ticker_coverage": "Žymeklių aprėptis"
   },
   "flower_button": {
     "cap_tooltip": "Šiai istorijai padovanojai maksimumą {max} gėlių",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Įmonės pagal šalį (Top 30)",
     "gleif_companies": "GLEIF įmonės",
-    "global_lei_directory_entity_identificati": "Globalus LEI katalogas — esybių identifikavimas ir įmonės struktūra"
+    "global_lei_directory_entity_identificati": "Globalus LEI katalogas — esybių identifikavimas ir įmonės struktūra",
+    "doc_title": "GLEIF duomenų kokybė — Dargle",
+    "total_companies": "Iš viso įmonių",
+    "with_lei": "Su LEI",
+    "subsidiary_links": "Ryšiai su dukterinėmis įmonėmis",
+    "orphan_subsidiaries": "Dukterinės įmonės be patronuojančiosios",
+    "lei_coverage": "LEI aprėptis",
+    "active_companies": "Veikiančios įmonės"
   },
   "grant": {
     "beneficiaries": "Gavėjai",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "asistentas",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "peržiūroje „{title}“ ({state})",
     "loading": "Įkeliama istorija…",
     "n_added": "pridėta {n}",
     "n_changed": "pakeista {n}",
     "n_removed": "pašalinta {n}",
     "no_change": "Matomų pakeitimų nėra",
     "no_revisions": "Kol kas nėra išsaugotų versijų.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Atidaryti peržiūrą",
+    "published_via": "paskelbta per „{title}“",
     "restore": "Atkurti",
     "restored": "Atkurta",
     "show_history": "Istorija",
     "title": "Istorija",
-    "unreviewed": "no second reader"
+    "unreviewed": "be antrojo skaitytojo"
   },
   "home": {
     "overview": "Apžvalga",
@@ -1456,7 +1615,8 @@
     "procurement": "Viešieji pirkimai",
     "contracts": "Sutartys",
     "business_map": "Verslo žemėlapis",
-    "discussions": "Diskusijos"
+    "discussions": "Diskusijos",
+    "no_financial_data": "Šiai esybei finansinių duomenų nėra."
   },
   "income": {
     "revenue_amp_net_income": "Pajamos &amp; grynasis pelnas"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Aprašyk problemą išsamiai (palaikomas Markdown)",
     "entity_id": "Esybės ID",
     "issue_type": "Problemos tipas",
-    "title": "Pavadinimas"
+    "title": "Pavadinimas",
+    "type_incorrect_data": "Neteisingi duomenys",
+    "type_duplicate_entity": "Pasikartojanti esybė",
+    "type_missing_connection": "Trūkstamas ryšys",
+    "type_missing_entity": "Trūkstama esybė",
+    "type_other": "Kita"
   },
   "issue_create_modal": {
     "eg_company": "pvz., įmonė",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Komentarų dar nėra.",
     "post_comment": "Skelbti komentarą",
     "reject": "Atmesti",
-    "resolve": "Išspręsti"
+    "resolve": "Išspręsti",
+    "by_author": "autorius: {author}",
+    "comments_heading": "Komentarai ({count})"
   },
   "issues": {
     "loading_issues": "Įkeliamos problemos...",
     "no_issues_found": "Problemų nerasta.",
     "all": "Visi",
     "open": "Atviri",
-    "resolved": "Išspręsti"
+    "resolved": "Išspręsti",
+    "comments_count": "komentarų nėra | 1 komentaras | Komentarai: {count}",
+    "status_open": "atvira",
+    "status_resolved": "išspręsta",
+    "status_rejected": "atmesta",
+    "status_closed": "uždaryta",
+    "vote_score": "{count} balsų | {count} balsas | Balsai: {count}"
   },
   "legislative_d_q": {
     "title": "ES teisės aktai",
@@ -1568,7 +1741,20 @@
     "by_year": "Aktai pagal metus (nuo 2011 m.)",
     "pipeline_ok": "Kasdienis veidrodžio sinchronizavimas veikia — paskutinis paleidimas",
     "pipeline_never": "Kasdienis veidrodžio sinchronizavimas šioje aplinkoje niekada nebuvo paleistas.",
-    "pipeline_bad": "Kasdienio veidrodžio sinchronizavimo problema"
+    "pipeline_bad": "Kasdienio veidrodžio sinchronizavimo problema",
+    "doc_title": "ES teisės aktų duomenų kokybė — Dargle",
+    "latest_act": "Naujausias aktas veidrodyje",
+    "legal_acts_works": "Teisės aktai (kūriniai)",
+    "language_versions": "Kalbinės versijos",
+    "published_formats": "Paskelbti formatai",
+    "mirror_triples": "Veidrodžio trejetukai",
+    "acts_with_eli": "Aktai su ELI identifikatoriumi",
+    "run_failed": "nepavyko",
+    "run_running": "vykdoma",
+    "pipeline_ok_at": "Kasdienė veidrodžio sinchronizacija veikia — paskutinis paleidimas {when}",
+    "pipeline_bad_status": "Kasdienės veidrodžio sinchronizacijos problema: {status} ({when})",
+    "span_range": "Aprėpiamas laikotarpis: {from} → {to}",
+    "named_graph": "Pavadintas grafas: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Asistentas pakeitė nuo jūsų paskutinio apsilankymo",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registruotieji subjektai susieti su žinoma įmone per konsoliduotoją (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Registruotųjų subjektų kategorijų sudėtis",
     "top_declared_spenders": "Daugiausiai deklaravę subjektai",
-    "by_declared_annual_lobbying_cost_ceiling": "Pagal deklaruotą metinių lobizmo išlaidų viršutinę ribą."
+    "by_declared_annual_lobbying_cost_ceiling": "Pagal deklaruotą metinių lobizmo išlaidų viršutinę ribą.",
+    "doc_title": "Lobizmo duomenų kokybė — Dargle",
+    "lobbyists": "Lobistai",
+    "ep_pass_holders": "EP leidimų turėtojai",
+    "matched_to_company": "Susieta su įmone",
+    "company_match_rate": "Susiejimo su įmonėmis dalis",
+    "registrations": "Registracijos"
   },
   "lobbyist": {
     "lobbyist": "Lobistas",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "arba tęskite su",
     "sign_in_with_token": "Prisijungti su prieigos raktu",
     "paste_a_jwt_token": "Įklijuokite JWT prieigos raktą",
-    "go": "Pirmyn"
+    "go": "Pirmyn",
+    "manual_token_unsupported": "Prisijungimas rankiniu prieigos raktu nebepalaikomas. Naudokite el. paštą ir slaptažodį arba prisijungimą per Google."
   },
   "mcp_tokens": {
     "title": "Prijunkite savo DI asistentą",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderavimo žurnalas",
     "no_flagged_content": "Pažymėto turinio nėra.",
     "no_moderation_actions_yet": "Moderavimo veiksmų dar nėra.",
-    "review_flagged_content_and_moderation_hi": "Peržiūrėk pažymėtą turinį ir moderavimo istoriją"
+    "review_flagged_content_and_moderation_hi": "Peržiūrėk pažymėtą turinį ir moderavimo istoriją",
+    "no_reason_given": "Priežastis nenurodyta",
+    "flags_count": "pranešimų nėra | 1 pranešimas | Pranešimų: {count}",
+    "by_moderator": "moderatorius: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Nėra sekų braižymui."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Istorijų dar nėra. Pradėk pirmą viršuje.",
     "or_read_recent_public_stories": "Arba skaityk neseniai paskelbtas viešas istorijas →",
     "start_a_new_story": "Pradėk naują istoriją",
-    "story": "Istorija"
+    "story": "Istorija",
+    "dossiers": "Dosjė",
+    "untitled_analysis": "Analizė be pavadinimo",
+    "untitled_dossier": "Dosjė be pavadinimo"
   },
   "nav": {
     "account": "Paskyra",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostato NUTS klasifikacija — geografinė įmonių ir institucijų aprėptis",
     "nuts_regions": "NUTS regionai",
     "regions_by_level": "Regionai pagal lygį",
-    "top_nuts_0_regions_by_company_count": "Pagrindiniai NUTS 0 regionai pagal įmonių skaičių"
+    "top_nuts_0_regions_by_company_count": "Pagrindiniai NUTS 0 regionai pagal įmonių skaičių",
+    "doc_title": "NUTS regionų duomenų kokybė — Dargle",
+    "total_regions": "Iš viso regionų",
+    "companies_linked": "Susietos įmonės",
+    "authorities_linked": "Susietos institucijos",
+    "company_coverage": "Įmonių aprėptis",
+    "level_n": "{level} lygis"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI ir investiciniai fondai",
     "subtitle": "Listingų praturtinimas — vertybinių popierių tipai, veikiančios įmonės ir sutelktinio investavimo subjektai",
     "by_security_type": "Listingai pagal vertybinio popieriaus tipą",
-    "funds_by_type": "Fondai pagal subjekto tipą"
+    "funds_by_type": "Fondai pagal subjekto tipą",
+    "doc_title": "OpenFIGI ir fondų duomenų kokybė — Dargle",
+    "listings": "Kotiruotės",
+    "companies_with_listing": "Įmonės su kotiruote",
+    "investment_funds": "Investiciniai fondai",
+    "fund_unit_listings": "Fondų vienetų kotiruotės",
+    "field_coverage": "{field} aprėptis",
+    "dual_label_alert": "⚠ {count} mazgas turi IR {company}, IR {fund} — pažeistas perženklinimo invariantas, paleiskite {command}. | ⚠ Mazgų, turinčių IR {company}, IR {fund}: {count} — pažeistas perženklinimo invariantas, paleiskite {command}."
   },
   "overview_d_q": {
     "cohesion": "Sanglauda",
@@ -1857,7 +2069,29 @@
     "projects": "projektai",
     "companies": "Įmonės",
     "companies_2": "įmonės",
-    "graph_totals": "Grafo sumos"
+    "graph_totals": "Grafo sumos",
+    "doc_title": "Duomenų kokybės apžvalga — Dargle",
+    "overlap_contracts_cohesion": "Sutartys + sanglauda",
+    "overlap_contracts_lobby": "Sutartys + lobizmas",
+    "overlap_listed_contracts": "Kotiruojamos + sutartys",
+    "sanctions_matched": "Susietos sankcijos",
+    "alpha2_codes": "Alfa-2 kodai",
+    "alpha3_codes": "Alfa-3 kodai",
+    "other_format": "Kitas formatas",
+    "no_country": "Be šalies",
+    "alpha3_pct": "Alfa-3 %",
+    "alpha2_pct": "Alfa-2 %",
+    "companies_still_alpha_2": "{count} įmonė vis dar naudoja alfa-2 šalies kodą vietoj ISO 3166-1 alfa-3. | Įmonių, vis dar naudojančių alfa-2 šalies kodus vietoj ISO 3166-1 alfa-3: {count}.",
+    "sanctions_heading": "Sankcijos ({count} esybė) | Sankcijos (esybių: {count})",
+    "cohesion_projects_heading": "Sanglaudos projektai ({count} projektas) | Sanglaudos projektai (projektų: {count})",
+    "companies_heading": "Įmonės ({count} įmonė) | Įmonės (įmonių: {count})",
+    "field_name": "Pavadinimas",
+    "field_sanction_regime": "Sankcijų režimas",
+    "field_start_date": "Pradžios data",
+    "field_nuts_code": "NUTS kodas",
+    "field_nuts_linked": "Susieta su NUTS",
+    "field_lei": "LEI",
+    "field_country": "Šalis"
   },
   "petitions": {
     "title": "Peticijos",
@@ -1874,7 +2108,6 @@
     "legislation": "Teisės aktai",
     "organizers": "Organizatoriai",
     "funding": "Finansavimas",
-    "sponsors": "finansuotojai",
     "official_page": "Oficialus peticijos puslapis",
     "answer_documented": "Komisijos atsakymas užfiksuotas, dar negalima pateikti nuorodos",
     "no_legislation": "Kol kas nėra susietų teisės aktų.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Trumpai",
     "machine_summary": "Mašinos parašyta santrauka",
-    "not_in_language": "Registras neskelbia šios iniciatyvos jūsų kalba; ji rodoma anglų kalba."
+    "not_in_language": "Registras neskelbia šios iniciatyvos jūsų kalba; ji rodoma anglų kalba.",
+    "sponsors_count": "rėmėjų nėra | {count} rėmėjas | Rėmėjai: {count}"
   },
   "pocket_button": {
     "add_to_investigation": "Pridėti į tyrimą",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Akcijų kainos",
     "subtitle": "Dienos pabaigos kainų sluoksnis — surinkiklio indekso naujumas, palyginti su iš grafo eksportuota visuma",
-    "detail": "Aprėpties detalės"
+    "detail": "Aprėpties detalės",
+    "doc_title": "Akcijų kainų duomenų kokybė — Dargle",
+    "files_missing": "⚠ NFS trūksta kainų konvejerio failų (indeksas: {index}, visuma: {universe}) — patikrinkite {universe_job} (02:30) ir {fetcher_job} (03:00).",
+    "file_ok": "gerai",
+    "file_missing": "TRŪKSTA",
+    "tickers_tracked": "Stebimi žymekliai",
+    "fresh_7d": "Švieži (≤7 d.)",
+    "stale_30d": "Pasenę (>30 d.)",
+    "no_data_on_yahoo": "Yahoo neturi duomenų",
+    "universe_backlog": "Visumos eilė",
+    "freshness_7d": "Šviežumas (7 d.)",
+    "graph_universe_coverage": "Grafo visumos aprėptis",
+    "coverage_detail": "Grafui reikalingas {symbols} simbolis (jau stebima: {covered}) · naujausia juosta: {latest} · niekada negauta: {never} | Grafui reikalingų simbolių: {symbols} (jau stebima: {covered}) · naujausia juosta: {latest} · niekada negauta: {never}"
   },
   "privacy": {
     "access": "Prieiga",
@@ -1954,7 +2200,6 @@
     "port": "Perkeliamumas",
     "privacy_policy": "Privatumo politika",
     "rectify": "Ištaisymas",
-    "to_exercise_any_of_these_rights_contact_": "Norėdamas pasinaudoti bet kuria iš šių teisių, susisiek su mumis adresu",
     "under_the_gdpr_you_have_the_right_to": "Pagal BDAR turi teisę:",
     "when_you_sign_in_we_collect_and_store": "Kai prisijungi, mes renkame ir saugome:",
     "your": "Tavo",
@@ -1996,7 +2241,8 @@
     "location": "5. Jūsų apytikslė buvimo vieta",
     "location_estimate": "Kad pirmiausia būtų rodomi netoli jūsų esantys paieškos rezultatai, paieškos puslapis paklausia mūsų serverio, kuriame regione greičiausiai esate. Serveris suranda jūsų IP adresą duomenų bazėje, laikomoje mūsų pačių serveriuose (DB-IP duomenų bazė IP to City Lite, licencija CC BY 4.0), todėl jo negauna jokia išorinė paslauga, ir atsako nurodydamas regioną. Ši užklausa neišsaugoma.",
     "location_use": "Tada jūsų naršyklė su kiekviena paieška siunčia regioną: to regiono rezultatai reitinguojami aukščiau, ir nieko neatmetama. Regionas neįrašomas į mūsų serverio žurnalus. Paieškos puslapyje galite pasirinkti kitą regioną arba išjungti šią funkciją; šis pasirinkimas lieka jūsų naršyklėje.",
-    "location_basis": "teisėtas interesas rodyti jums aktualius rezultatus (BDAR 6 straipsnio 1 dalies f punktas)."
+    "location_basis": "teisėtas interesas rodyti jums aktualius rezultatus (BDAR 6 straipsnio 1 dalies f punktas).",
+    "exercise_rights_contact": "Norėdami pasinaudoti bet kuria iš šių teisių, susisiekite su mumis adresu {email}."
   },
   "procurement_theme": {
     "public_procurement": "Viešieji pirkimai",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Laimėtojai susumuoti iki jų galutinės patronuojančiosios įmonės – taigi „Įmonė X laimėjo 2 mln. €“ tampa „Grupė Y laimėjo 400 mln. € per 30 patronuojamųjų įmonių“. Pasirodys, kai bus iš naujo įkeltas nuosavybės grafas.",
     "source_and_pipeline": "Šaltinis ir konvejeris",
     "ted_contracts_pipeline_health": "TED sutartys – konvejerio būklė",
-    "open_operational_ted_dashboard": "Atverti operatyvinę TED sutarčių informacinę lentą →"
+    "open_operational_ted_dashboard": "Atverti operatyvinę TED sutarčių informacinę lentą →",
+    "doc_title": "Viešieji pirkimai — Dargle",
+    "flag_no_awarded_value": "Nėra sutarties vertės",
+    "flag_zero_value": "Nulinė vertė",
+    "flag_concession_negative": "Neigiama (koncesijos) vertė",
+    "flag_value_disagreement": "Sutarties vertė nesutampa su numatoma",
+    "flag_implausible_magnitude": "Neįtikėtinas dydis",
+    "flag_unverified_single_signal": "Nepatvirtinta pavienė vertė",
+    "flagged_excluded": "{count} sutartis ({pct}) pažymėta ir neįtraukta į aukščiau pateiktus skaičius. | Sutarčių, pažymėtų ir neįtrauktų į aukščiau pateiktus skaičius: {count} ({pct})."
   },
   "profile": {
     "account_settings": "Paskyros nustatymai",
@@ -2072,7 +2326,8 @@
     "byo_title": "Naudokite vietoj to savo modelį",
     "byo_intro": "Neprivaloma. Su „Anthropic“, „Mistral“ arba „OpenAI“ raktu asistentas vietoj to naudoja to teikėjo modelį, už kurį apmokestina jis.",
     "model_rate": "~{n} žodžiai/s",
-    "model_short_context": "trumpa atmintis ({n} žetonų)"
+    "model_short_context": "trumpa atmintis ({n} žetonų)",
+    "enter_api_key": "Įveskite API raktą."
   },
   "public_spending": {
     "intro": "Ieškok ES įmonių, perkančiųjų organizacijų, lobistų ir ES finansuojamų projektų. Arba peržiūrėk, kas didelis tavo šalyje.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Pozicija karuselėje",
-    "recently_published_data_stories": "Neseniai paskelbtos duomenų istorijos"
+    "recently_published_data_stories": "Neseniai paskelbtos duomenų istorijos",
+    "carousel": "karuselė",
+    "show_story_n_of_total": "Rodyti {n} istoriją iš {total}",
+    "story_n_of_total": "Istorija {n} iš {total}"
   },
   "region_input": {
     "placeholder": "Ieškoti regiono ar šalies",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Visi regionai",
     "clear": "Išvalyti regioną",
     "no_match": "Nė vienas regionas neatitinka „{term}“",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Pavadinimas, pagal kurį rastas šis regionas"
   },
   "report": {
     "edit": "Redaguoti",
-    "reading_time": "{n} min skaitymo"
+    "reading_time": "{n} min skaitymo",
+    "language_switch_rate_limited": "Šiuo metu per daug užklausų — netrukus pabandykite šią kalbą dar kartą."
   },
   "report_editor": {
     "brief_abstract": "Trumpa santrauka...",
@@ -2152,7 +2411,15 @@
     "region_label": "Regionas",
     "region_none": "nėra",
     "region_eu": "Europos Sąjunga",
-    "more_actions": "Daugiau veiksmų"
+    "more_actions": "Daugiau veiksmų",
+    "story_changed_elsewhere": "Ši istorija buvo pakeista kitur.",
+    "text_not_saved_nothing_overwritten": "Jūsų tekstas neišsaugotas, ir niekas nebuvo perrašyta.",
+    "translation_marked_up_to_date": "Vertimas pažymėtas kaip aktualus",
+    "image_upload_failed": "Nepavyko įkelti paveikslėlio: {error}",
+    "applied_locally_save_failed": "Pritaikyta vietoje, bet išsaugoti nepavyko: {error}",
+    "translation_saved": "Vertimas išsaugotas",
+    "story_saved": "Istorija išsaugota",
+    "save_failed": "Išsaugoti nepavyko: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Nustatykite naują slaptažodį",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Jūsų slaptažodis pakeistas ir visi seansai atjungti. Nukreipiama į prisijungimą…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Komentuoti",
+    "asked_of_me": "paprašyta manęs",
+    "back_to_editor": "Atgal į redaktorių",
+    "behind": "Paskelbtas tekstas pasikeitė (naujų versijų: {n}). Prieš skelbdami atnaujinkite šią peržiūrą.",
+    "behind_warning": "Kol tai buvo atidaryta, paskelbtas tekstas pasikeitė. Niekas nebuvo perrašyta.",
+    "comment": "Skelbti",
+    "comment_placeholder": "O kaip dėl šios dalies?",
+    "invite": "Pakviesti",
+    "invite_placeholder": "Naudotojo ID",
+    "invite_reviewer": "Pakviesti peržiūrėtoją",
+    "kind_article": "Straipsnio peržiūra",
+    "kind_change": "Pakeitimų peržiūra",
+    "loading": "Įkeliama…",
+    "mark_done": "Pažymėti kaip atliktą",
+    "my_reviews": "Mano peržiūros",
+    "n_open_comments": "Atvirų komentarų: {n}",
+    "n_reviewers": "Peržiūrėtojų: {n}",
+    "none_yet": "Peržiūrų dar nėra.",
+    "not_found": "Ši peržiūra nepasiekiama.",
+    "nothing_to_review": "Nėra ką peržiūrėti — jūsų juodraštis sutampa su paskelbtu tekstu.",
+    "publish": "Paskelbti",
+    "published": "Paskelbta",
+    "request_review": "Paprašyti peržiūros",
+    "resolve": "Išspręsti",
+    "review": "Peržiūrėti",
+    "reviewer_invited": "Peržiūrėtojas pakviestas",
+    "start_self_review": "Pradėti savarankišką peržiūrą",
+    "started_by_me": "pradėta mano",
+    "state_closed": "atsiimta",
+    "state_completed": "atlikta",
+    "state_merged": "paskelbta",
+    "state_open": "atvira",
+    "withdraw": "Atsiimti"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sankcionuotos esybės — asmenys, organizacijos, režimo aprėptis ir įmonių atitikmenys",
-    "top_sanction_regimes": "Pagrindiniai sankcijų režimai"
+    "top_sanction_regimes": "Pagrindiniai sankcijų režimai",
+    "doc_title": "Sankcijų duomenų kokybė — Dargle",
+    "total_sanctioned_entities": "Iš viso sankcionuotų esybių",
+    "persons": "Asmenys",
+    "organisations": "Organizacijos",
+    "matched_to_companies": "Susieta su įmonėmis",
+    "company_match_rate": "Susiejimo su įmonėmis dalis"
   },
   "schema_panel": {
     "schema": "Schema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Konvejerio rodikliai neprieinami.",
-    "no_events_recorded_in_the_window": "Per šį laikotarpį neužfiksuota jokių įvykių."
+    "no_events_recorded_in_the_window": "Per šį laikotarpį neužfiksuota jokių įvykių.",
+    "pipeline_health": "Konvejerio būklė",
+    "events": "Įvykiai"
   },
   "sparql": {
-    "discoverable_json": "grąžina tą pačią dokumentaciją kaip JSON.",
     "endpoint": "Galinis taškas",
     "endpoint_url": "Galinio taško URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Teikite užklausas atviriesiems duomenų rinkiniams, kurių kopijas laiko Dargle — ES teisei iš EUR-Lex (CELLAR), tezaurui EuroVoc ir Vikiduomenims — tiesiai iš naršyklės arba prijunkite galinį tašką prie OpenRefine, užrašų knygelės ar savo įrankių. Paties Dargle įmonių, sutarčių ir institucijų grafui užklausos teikiamos Data Studio.",
     "limits": "Ribos",
     "method": "Metodas",
-    "post": "POST",
     "query_cap_note": "4 KB užklausos riba; tik skaitymas (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE raktiniai žodžiai atmetami.",
     "query_failed": "Užklausa nepavyko:",
     "response": "Atsakymas",
@@ -2294,11 +2566,8 @@
     "no_rows": "Užklausa įvykdyta ir nieko nerado.",
     "query_returned_no_projected_columns": "Užklausa negrąžino jokių projektuojamų stulpelių.",
     "example_queries": "Užklausų pavyzdžiai",
-    "click": "Spustelėkite",
     "use_this_query": "Naudoti šią užklausą",
-    "drop_query_into_editor_hint": "kad įterptumėte vieną į redaktorių aukščiau.",
     "vocabularies_note": "Kiekviena kopija išlaiko savo šaltinio žodyną: CELLAR ontologiją (cdm:) ES teisei, SKOS – EuroVoc, o Vikiduomenys – savo savybes.",
-    "row": "eilutė",
     "triple_store_inventory": "Trejetų saugyklos inventorius — kiekvienas pavadintas grafas",
     "sanity_check_store_data": "Patikra: parodo, kokie duomenys šiuo metu yra saugykloje.",
     "eu_act_by_celex": "ES aktas pagal CELEX numerį",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Ką Vikiduomenys sako apie Europos Komisiją",
     "wikidata_facts_hint": "Tiesioginiai teiginiai iš Vikiduomenų kopijos. Pakeiskite Q8880 bet kuriuo Vikiduomenų identifikatoriumi.",
     "first_look": "Pirmas žvilgsnis į saugyklą",
-    "first_look_hint": "Dešimt trejetų tiesiai iš grafo — greičiausias patikrinimas, kad viskas veikia."
+    "first_look_hint": "Dešimt trejetų tiesiai iš grafo — greičiausias patikrinimas, kad viskas veikia.",
+    "method_details": "{post} su {type} turiniu {body}. {get} grąžina tą pačią dokumentaciją JSON formatu.",
+    "rows_in_ms": "nėra eilučių per {ms} ms | {count} eilutė per {ms} ms | Eilučių: {count} per {ms} ms",
+    "use_this_query_hint": "Spustelėkite {button}, kad įkeltumėte vieną iš jų į redaktorių aukščiau."
   },
   "story_editor_toolbar": {
     "blockquote": "Bloko citata",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Perbraukta",
     "table": "Lentelė",
     "underline_u": "Pabraukta (⌘U)",
-    "widget_from_pocket": "Valdiklis iš Pocket"
+    "widget_from_pocket": "Valdiklis iš Pocket",
+    "enter_url": "Įveskite URL",
+    "bold": "Pusjuodis",
+    "italic": "Kursyvas",
+    "underline": "Pabrauktas",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Duomenų studija",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Šaltiniai",
     "this_project_has_no_queries_yet": "Šis projektas dar neturi užklausų.",
     "step_2_combine": "2 · Sujungti",
-    "duckdb_sql_over": "— DuckDB SQL per",
     "your_sources": "jūsų šaltinius",
-    "runs_in_your_browser": "(vykdoma jūsų naršyklėje)",
     "combining": "Sujungiama…",
     "run_combine": "Vykdyti ir sujungti",
-    "rows": "eilutės",
     "step_3_plot": "3 · Diagrama",
     "chart": "Grafikas",
     "nuts_column": "NUTS stulpelis",
@@ -2402,7 +2679,13 @@
     "line": "Linijinė",
     "correlation": "Koreliacija",
     "stat": "Statistika",
-    "map": "Žemėlapis"
+    "map": "Žemėlapis",
+    "untitled_plot": "Diagrama be pavadinimo",
+    "edit_the_join_keys": "redaguokite sujungimo raktus",
+    "pick_at_least_one_query": "Pasirinkite bent vieną užklausą sujungimui",
+    "plot_fallback_name": "diagrama",
+    "duckdb_sql_over_sources": "— DuckDB SQL su {sources} (vykdoma jūsų naršyklėje)",
+    "rows_count": "nėra eilučių | 1 eilutė | Eilučių: {count}"
   },
   "studio_project": {
     "studio": "Duomenų studija",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Rašykite užklausą – Ctrl/Cmd+Enter paleisti",
     "running": "Vykdoma…",
     "run_query": "Vykdyti užklausą",
-    "rows": "eilutės",
-    "cols": "stulpeliai",
     "query_ran_no_rows": "Užklausa įvykdyta sėkmingai – negrąžinta jokių eilučių.",
     "showing_first_100_of": "Rodoma pirmosios 100 iš",
     "rows_2": "eilučių.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Priimti",
     "proposal_reject": "Atmesti",
     "proposal_applying": "Taikoma…",
-    "proposal_error": "Pakeitimo nepavyko išsaugoti: {error}"
+    "proposal_error": "Pakeitimo nepavyko išsaugoti: {error}",
+    "rows_count": "nėra eilučių | 1 eilutė | Eilučių: {count}",
+    "columns_count": "nėra stulpelių | 1 stulpelis | Stulpelių: {count}"
   },
   "studio_share_modal": {
     "share": "Dalytis",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div. pajam.",
     "week_52_high": "52 sav. maks.",
     "week_52_low": "52 sav. min.",
-    "all": "Visi"
+    "all": "Visi",
+    "period_months": "{n} mėn.",
+    "period_years": "{n} m.",
+    "could_not_load_price_data": "Nepavyko įkelti {name} kainų duomenų.",
+    "no_price_data_in_period": "Pasirinktu laikotarpiu {name} kainų duomenų nėra.",
+    "open": "Atidarymo kaina",
+    "open_short": "Atid.",
+    "high": "Didžiausia",
+    "high_short": "Maks.",
+    "low": "Mažiausia",
+    "low_short": "Min.",
+    "close": "Uždarymo kaina",
+    "close_short": "Uždar.",
+    "could_not_load_price_data_unnamed": "Nepavyko įkelti šios esybės kainų duomenų.",
+    "no_price_data_in_period_unnamed": "Pasirinktu laikotarpiu šios esybės kainų duomenų nėra."
   },
   "table_controls_overlay": {
     "add_row": "+ Eilutė",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Pridėti žymą…",
     "remove_tag_aria": "Pašalinti žymą {tag}",
-    "tags": "Žymos"
+    "tags": "Žymos",
+    "max_tags_reached": "Pasiektas didžiausias žymų skaičius: {count}. Pašalinkite ją, kad pridėtumėte kitą. | Pasiektas didžiausias žymų skaičius: {count}. Pašalinkite ją, kad pridėtumėte kitą. | Pasiektas didžiausias žymų skaičius: {count}. Pašalinkite vieną, kad pridėtumėte kitą."
   },
   "theme": {
     "dark": "Tamsi",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Dar nėra specialios informacinės lentos.",
     "deeper_insights": "Gilesnės įžvalgos",
     "coming_soon": "netrukus",
-    "no_configuration_yet": "Ši tema dar neturi konfigūracijos."
+    "no_configuration_yet": "Ši tema dar neturi konfigūracijos.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tema — Dargle",
+    "open_dashboard": "Atidaryti {source} skydelį →"
   },
   "ticker_card": {
     "active": "Aktyvus",
@@ -2521,13 +2822,10 @@
     "close_financials": "Uždaryti finansus",
     "history": "Istorija",
     "taking_longer_than_expected": "Užtrunka ilgiau nei tikėtasi…",
-    "data_as_of": "duomenys pagal būklę",
     "link_copied": "Nuoroda nukopijuota",
     "copy_link": "Kopijuoti nuorodą",
     "copied": "Nukopijuota!",
     "copy_link_to_this_view": "Kopijuoti nuorodą į šį rodinį",
-    "could_not_load_data_for": "Nepavyko įkelti duomenų apie",
-    "this_entity": "šį subjektą",
     "annual_data": "Metiniai duomenys",
     "metric": "Rodiklis",
     "averages": "Vidurkiai",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Vid. FCF pajamingumas",
     "avg_div_yield": "Vid. div. pajamingumas",
     "free_cashflow": "Laisvasis pinigų srautas",
-    "net_margin": "Grynasis pelningumas"
+    "net_margin": "Grynasis pelningumas",
+    "years_short": "{n} m.",
+    "entity_profile": "Esybės profilis",
+    "view_financial_overview": "Finansų apžvalga",
+    "view_enterprise_valuation": "Įmonės vertės vertinimas",
+    "view_price_summary": "Kainų suvestinė",
+    "view_income_growth": "Pajamos ir augimas",
+    "view_cash_flow": "Pinigų srautai",
+    "view_balance_sheet": "Balansas",
+    "view_fundamentals": "Pagrindiniai rodikliai",
+    "not_available": "Nėra",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "{year} m. duomenys",
+    "could_not_load_data_for_name": "Nepavyko įkelti {name} duomenų.",
+    "could_not_load_data_for_this_entity": "Nepavyko įkelti šios esybės duomenų."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Tikerių nerasta paieškai &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Iš sutarčių materializuoti institucijos-įmonės prekybos santykiai",
     "trade_edges": "Prekybos briaunos",
     "counts_derive_live": "Skaičiai apskaičiuojami tiesiogiai iš kiekvienos sutarties",
-    "chain_no_materialised_cache": "grandinės. Nėra materializuoto podėlio; skaičiai visada atspindi esamą grafą."
+    "chain_no_materialised_cache": "grandinės. Nėra materializuoto podėlio; skaičiai visada atspindi esamą grafą.",
+    "doc_title": "Prekybos ryšių duomenų kokybė — Dargle",
+    "trade_pairs": "Prekybos poros",
+    "total_eur_value": "Bendra vertė EUR",
+    "total_contracts": "Iš viso sutarčių",
+    "live_counts_note": "Skaičiai gaunami tiesiogiai iš kiekvienos sutarties {chain} grandinės. Materializuotos talpyklos nėra; skaičiai visada atspindi esamą grafą."
   },
   "translations": {
     "label": "Vertimai",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Nepavyko įkelti trijetų saugyklos statistikos:",
     "this_environment_has_no_rdf_store": "Ši aplinka neturi prijungtos RDF saugyklos – sankcijų, ataskaitų ir kitų 2 etapo RDF grafų yra tik ten, kur",
     "is_set_on_the_gmr_api_deployment": "yra nustatytas fontem-api diegime. Gyvų skaičių ieškokite staging arba prod informacinėje lentoje.",
-    "assertions_in_this_graph": "tvirtinimų šiame grafe."
+    "assertions_in_this_graph": "tvirtinimų šiame grafe.",
+    "doc_title": "Trejetukų saugykla — Dargle",
+    "subtitle": "RDF inventorius Virtuoso saugykloje — sumos, skaičiai pagal pavadintą grafą ir kiekvieno grafo klasių bei predikatų struktūra. Gaunama SPARQL užklausomis į {graphs}.",
+    "load_error": "Nepavyko įkelti trejetukų saugyklos statistikos: {error}",
+    "no_rdf_store": "Šioje aplinkoje neprijungta RDF saugykla — sankcijų, ataskaitų ir kiti 2 etapo RDF grafai yra tik ten, kur fontem-api diegime nustatytas {setting}. Tikrų skaičių ieškokite parengiamosios arba gamybinės aplinkos skydelyje.",
+    "total_triples": "Iš viso trejetukų",
+    "named_graphs": "Pavadinti grafai",
+    "snapshot_taken": "Momentinė būsena užfiksuota",
+    "no_type_assertions": "Šiame grafe nėra {predicate} teiginių."
   },
   "user_profile": {
     "articles": "Straipsniai",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Iš kur esate",
     "home_region_hint": "Palikite tuščią, kad būtų naudojama aptikta vieta:",
-    "home_detected": "(aptikta pagal jūsų vietą)"
+    "home_detected": "(aptikta pagal jūsų vietą)",
+    "ent_request": "užklausą",
+    "ent_data_project": "projektą",
+    "ent_other": "kitą objektą",
+    "activity_translated": "Išvertė {entity}",
+    "activity_post": "Išsiuntė užklausą {entity}",
+    "activity_put": "Išsiuntė užklausą {entity}",
+    "activity_patch": "Išsiuntė užklausą {entity}",
+    "activity_delete": "Išsiuntė užklausą {entity}",
+    "activity_query_added": "Pridėjo užklausą {entity}",
+    "activity_query_updated": "Atnaujino užklausą {entity}",
+    "activity_query_deleted": "Ištrynė užklausą {entity}",
+    "activity_plot_added": "Pridėjo diagramą {entity}",
+    "activity_plot_updated": "Atnaujino diagramą {entity}",
+    "activity_plot_deleted": "Ištrynė diagramą {entity}",
+    "activity_other": "Pakeitė {entity}"
   },
   "valuation": {
     "averages": "Vidurkiai"
@@ -2738,7 +3080,8 @@
     "col_decision": "Sprendimas",
     "corrected_placeholder": "Pataisyta € vertė",
     "action_correct": "Pataisyti",
-    "action_bogus": "Klaidinga"
+    "action_bogus": "Klaidinga",
+    "decided_counts": "(pataisyta: {corrected} · patvirtinta kaip klaidinga: {bogus})"
   },
   "verify_email": {
     "confirming_your_email": "Patvirtinamas jūsų el. paštas…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Tęsti į Dargle",
     "the_link_may_have_expired": "Nuoroda galėjo baigti galioti arba jau buvo panaudota. Prisijunkite ir viršuje esančioje juostoje užsisakykite naują patvirtinimo el. laišką.",
     "go_to_dargle": "Eiti į Dargle",
-    "couldnt_confirm_your_email": "Nepavyko patvirtinti jūsų el. pašto"
+    "couldnt_confirm_your_email": "Nepavyko patvirtinti jūsų el. pašto",
+    "link_missing_token": "Šioje nuorodoje trūksta patvirtinimo rakto."
   },
   "wealth": {
     "load_error": "Nepavyko įkelti turto duomenų.",
@@ -3071,5 +3415,138 @@
     "submit": "Klausti",
     "sign_in_first": "Pirmiausia prisijunkite",
     "visitor_notice": "Nesate prisijungę. Jūsų klausimas lieka privatus šiai naršyklei ir Dargle administratoriams, ir turite kelis nemokamus klausimus. Prisijunkite, kad klaustumėte be apribojimų ir atsakymus saugotumėte savo paskyroje."
+  },
+  "source_health": {
+    "no_runs": "vykdymų nėra",
+    "just_now": "ką tik",
+    "dlq_pct": "DLQ: {pct}",
+    "run_running": "vykdoma",
+    "run_failed": "nepavyko",
+    "freshness_hint": "šviežumas: {age}",
+    "events_total": "iš viso įvykių nėra | iš viso {count} įvykis | iš viso įvykių: {count}",
+    "last_30_days_unit": "30 d.",
+    "deadlettered_events": "nepristatytų įvykių nėra | {count} nepristatytas įvykis | nepristatytų įvykių: {count}"
+  },
+  "errors": {
+    "status": {
+      "400": "Ši užklausa nepriimta.",
+      "401": "Prisijunkite iš naujo.",
+      "403": "Neturite leidimo tai daryti.",
+      "404": "Nerasta.",
+      "409": "Per tą laiką tai pasikeitė. Įkelkite iš naujo ir bandykite dar kartą.",
+      "413": "Siunčiamas turinys per didelis.",
+      "422": "Dalis išsiųstų duomenų netinkama.",
+      "429": "Per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.",
+      "server": "Mūsų pusėje įvyko klaida. Bandykite vėliau.",
+      "other": "Užklausa nepavyko (klaida {status})."
+    },
+    "session_expired": "Seansas baigėsi. Prisijunkite iš naujo.",
+    "upload_failed": "Įkelti nepavyko. Bandykite dar kartą.",
+    "verify_link_invalid": "Patvirtinimo nuoroda netinkama arba nebegalioja.",
+    "resend_failed": "Nepavyko pakartotinai išsiųsti patvirtinimo laiško.",
+    "reset_link_invalid": "Atkūrimo nuoroda netinkama arba nebegalioja.",
+    "try_again": "Kažkas nepavyko. Bandykite dar kartą.",
+    "code": {
+      "account_banned": "Ši paskyra užblokuota.",
+      "account_locked": "Per daug nesėkmingų bandymų prisijungti. Bandykite dar kartą po {minutes} min.",
+      "invalid_credentials": "Neteisingas el. pašto adresas arba slaptažodis.",
+      "email_registered": "Paskyra su šiuo el. pašto adresu jau yra.",
+      "password_too_short": "Slaptažodis turi būti bent {min} simbolių ilgio.",
+      "password_too_long": "Slaptažodis per ilgas: leidžiama ne daugiau kaip {max} baitų (simbolių mažiau, jei jame yra diakritinių ženklų ar jaustukų).",
+      "google_sign_in_failed": "Nepavyko prisijungti per Google. Bandykite dar kartą.",
+      "google_email_unverified": "Google nepatvirtino šio el. pašto adreso.",
+      "verify_link_invalid": "Ši patvirtinimo nuoroda netinkama, nebegalioja arba jau panaudota.",
+      "reset_link_invalid": "Ši atkūrimo nuoroda netinkama, nebegalioja arba jau panaudota.",
+      "sign_in_required": "Prisijunkite, kad galėtumėte tai padaryti.",
+      "email_not_verified": "Pirmiausia patvirtinkite savo el. pašto adresą.",
+      "account_restricted": "Šiuo metu jūsų paskyra negali to daryti.",
+      "trust_level_new_user": "Jūsų paskyra kol kas negali to daryti.",
+      "trust_level_commenter": "Jūsų paskyra kol kas negali to daryti. Galės, kai šiek tiek ilgiau dalyvausite.",
+      "trust_level_contributor": "Tam reikia bendraautorio paskyros.",
+      "trust_level_moderator": "Tai gali daryti tik moderatoriai.",
+      "trust_level_admin": "Tai gali daryti tik administratoriai.",
+      "not_allowed": "Neturite prieigos prie šio turinio.",
+      "store_unavailable": "Nepavyko pasiekti duomenų paslaugos. Netrukus bandykite dar kartą.",
+      "ask_rate_limited": "Per daug klausimų iš šio adreso. Bandykite vėliau.",
+      "answer_owner_only": "Tai gali padaryti tik klausimą uždavęs asmuo.",
+      "answer_being_written": "Šis atsakymas dar rašomas. Bandykite dar kartą, kai jis bus baigtas.",
+      "answer_no_text": "Šis atsakymas dar neturi teksto.",
+      "changed_since_opened": "Tai pasikeitė nuo tada, kai atidarėte. Įkelkite iš naujo, kad pamatytumėte naujausią versiją.",
+      "review_behind": "Paskelbtas tekstas pasikeitė nuo tada, kai tai buvo pasiūlyta.",
+      "review_no_draft": "Neturite juodraščio, kurį galėtumėte pasiūlyti.",
+      "review_draft_unchanged": "Jūsų juodraštis sutampa su paskelbtu tekstu.",
+      "review_nothing_yet": "Šiame straipsnyje kol kas nėra ką peržiūrėti.",
+      "review_nothing_to_publish": "Šioje peržiūroje nėra ką paskelbti.",
+      "review_closed": "Ši peržiūra jau uždaryta.",
+      "comment_empty": "Komentare turi būti teksto.",
+      "name_required": "Suteikite pavadinimą.",
+      "owner_change_other": "Negalite keisti kito savininko vaidmens. Jis gali tai padaryti pats arba tai gali padaryti administratorius.",
+      "owner_grant_owner_only": "Tik savininkas gali paskirti kitą asmenį savininku.",
+      "owner_last": "Visada turi būti bent vienas savininkas. Pirmiausia paskirkite savininku kitą narį.",
+      "owner_remove_other": "Negalite pašalinti kito savininko. Jis gali išeiti pats arba jį gali pašalinti administratorius.",
+      "title_too_short": "Pavadinimas per trumpas.",
+      "title_too_long": "Pavadinimas ilgesnis nei {max} simbolių.",
+      "text_too_short": "Tekstas per trumpas.",
+      "text_too_long": "Tekstas ilgesnis nei {max} simbolių.",
+      "appeal_too_short": "Apeliacija per trumpa.",
+      "appeal_too_long": "Apeliacija ilgesnė nei {max} simbolių.",
+      "post_cooldown": "Vėl skelbti galėsite po trumpos pertraukos.",
+      "posts_pending": "Palaukite, kol bus patikrinti ankstesni jūsų įrašai.",
+      "posts_hourly_limit": "Šią valandą paskelbėte daug įrašų. Bandykite vėliau.",
+      "discussion_not_open": "Ši diskusija dar neatvira komentarams.",
+      "own_discussion_voice": "Negalite atiduoti balso už savo diskusiją.",
+      "author_or_moderator_only": "Tai gali padaryti tik autorius arba moderatorius.",
+      "own_post_report": "Negalite pranešti apie savo įrašą.",
+      "already_appealed": "Šis įrašas jau apskųstas.",
+      "appeal_not_blocked": "Apskųsti galima tik užblokuotą įrašą.",
+      "already_flagged": "Jau pranešėte apie tai.",
+      "photo_post_removed": "Nuotraukų galima pridėti tik prie nepašalinto įrašo.",
+      "caption_too_long": "Nuotraukos aprašas ilgesnis nei {max} simbolių.",
+      "too_many_photos": "Viename įraše gali būti ne daugiau kaip {max} nuotraukų.",
+      "photos_daily_limit": "Šiandien pridėjote daug nuotraukų. Bandykite rytoj.",
+      "photo_type": "Nuotrauka turi būti JPEG, PNG arba WebP paveikslėlis.",
+      "file_rejected": "Šio failo panaudoti nepavyko. Įkelkite tinkamo dydžio JPEG, PNG, WebP arba SVG paveikslėlį.",
+      "issue_closed": "Ši problema uždaryta naujiems komentarams.",
+      "flower_cap": "Šiai istorijai jau padovanojote visas savo gėles (didžiausias skaičius: {max}).",
+      "too_many_regions": "Vienu metu galima stebėti ne daugiau kaip {max} regionų.",
+      "too_many_watches": "Vienu metu galima turėti ne daugiau kaip {max} stebėjimų. Pirmiausia pašalinkite vieną.",
+      "visitor_message_too_long": "Pranešimo ilgis: {length} simb.; be paskyros riba yra {limit}. Prisijunkite, kad galėtumėte užduoti ilgesnius klausimus.",
+      "visitor_rate_limited": "Per daug klausimų asistentui iš šio adreso. Prisijunkite, kad galėtumėte tęsti, arba bandykite vėliau.",
+      "assistant_failed": "Asistentui įvyko klaida. Bandykite dar kartą.",
+      "assistant_unavailable": "Asistentas šiuo metu nepasiekiamas. Bandykite vėliau.",
+      "turn_too_long": "Asistentas užtruko per ilgai ir buvo sustabdytas. Paklauskite dar kartą, galbūt mažesniais žingsniais.",
+      "turn_restarted": "Asistentą nutraukė serverio paleidimas iš naujo. Paklauskite dar kartą.",
+      "turn_lost": "Asistentas nustojo atsakinėti, tikriausiai dėl serverio paleidimo iš naujo. Paklauskite dar kartą.",
+      "turn_failed": "Asistentui įvyko vidinė klaida, ir atsakymas nutrūko. Bandykite dar kartą."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Patvirtinkite el. pašto adresą, kad galėtumėte skelbti, komentuoti ir sekti temas. Nuorodos ieškokite savo pašto dėžutėje.",
+    "sent_check_inbox": "Išsiųsta — patikrinkite pašto dėžutę.",
+    "sending": "Siunčiama…",
+    "resend_email": "Siųsti laišką dar kartą"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Ši išsaugota diagrama naudoja seną įterptinį formatą, todėl jos nebegalima parodyti. Pridėkite ją iš naujo iš duomenų kokybės skydelio."
+  },
+  "user_avatar": {
+    "signed_in": "Prisijungta"
+  },
+  "maplibre": {
+    "zoom_in": "Priartinti",
+    "zoom_out": "Nutolinti",
+    "reset_bearing": "Vilkite, kad pasuktumėte žemėlapį, spustelėkite, kad atkurtumėte šiaurės kryptį",
+    "toggle_attribution": "Rodyti / slėpti šaltinius",
+    "map_feedback": "Atsiliepimai apie žemėlapį",
+    "map": "Žemėlapis",
+    "map_marker": "Žemėlapio žymeklis",
+    "close_popup": "Uždaryti iškylantįjį langą",
+    "osm_attribution": "© {name} bendradarbiai"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Nežinoma diagrama"
+  },
+  "viz_embed": {
+    "unknown_type": "Nežinomas vizualizacijos tipas."
   }
 }

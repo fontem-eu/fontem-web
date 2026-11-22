@@ -186,7 +186,7 @@ async function resolveOutdated() {
     await resolveTranslation(reportId, transLang.value)
     translations.value = translations.value.map((t) =>
       (t.lang === transLang.value ? { ...t, outdated: false } : t))
-    toast.success('Translation marked up to date')
+    toast.success(t('report_editor.translation_marked_up_to_date'))
   } catch (err) {
     error.value = err.message
   }
@@ -264,7 +264,7 @@ async function onFileSelected(event) {
     const result = await uploadImage(reportId, file)
     editor.chain().focus().setImage({ src: result.url }).run()
   } catch (err) {
-    error.value = `Image upload failed: ${err.message}`
+    error.value = t('report_editor.image_upload_failed', { error: err.message })
   }
   event.target.value = ''
 }
@@ -353,7 +353,7 @@ function onAssistInsert(text) {
 function onStaleSave(err) {
   staleWarning.value = {
     revision: err.body?.current_revision || null,
-    message: err.body?.detail || 'This story changed somewhere else.',
+    message: err.body?.detail || t('report_editor.story_changed_elsewhere'),
   }
 }
 
@@ -469,7 +469,7 @@ async function persistAssistantEdit() {
     // Don't unwind the editor change — the user can hit Save manually
     // to retry. Surface the error so they see why the persistence
     // didn't happen.
-    error.value = `Apply succeeded locally but save failed: ${err.message}`
+    error.value = t('report_editor.applied_locally_save_failed', { error: err.message })
   } finally {
     saving.value = false
   }
@@ -652,10 +652,10 @@ async function save({ quiet = false } = {}) {
         ? translations.value.map((t) => (t.lang === lang ? { ...t, outdated: false } : t))
         : [...translations.value, { lang, outdated: false }]
       draftCache.delete(lang)
-      toast.success('Translation saved')
+      toast.success(t('report_editor.translation_saved'))
     } catch (err) {
       error.value = err.message
-      toast.error(`Save failed: ${err.message}`, { durationMs: 0 })
+      toast.error(t('report_editor.save_failed', { error: err.message }), { durationMs: 0 })
     } finally {
       saving.value = false
     }
@@ -682,7 +682,7 @@ async function save({ quiet = false } = {}) {
     translations.value = translations.value.map((t) => ({ ...t, outdated: true }))
     draftCache.set('', { title: title.value, abstract: abstract.value, doc: editor.getJSON() })
     markSaved()
-    if (!quiet) toast.success('Story saved')
+    if (!quiet) toast.success(t('report_editor.story_saved'))
   } catch (err) {
     // A stale baseline is not a failure to report as an error — it is a
     // state to resolve, and the buffer must survive it untouched.
@@ -694,7 +694,7 @@ async function save({ quiet = false } = {}) {
     // Sticky error toast: the inline `.error-bar` still renders the
     // same message, but the toast is hard to miss even when the user
     // has scrolled down through a long story.
-    toast.error(`Save failed: ${err.message}`, { durationMs: 0 })
+    toast.error(t('report_editor.save_failed', { error: err.message }), { durationMs: 0 })
   } finally {
     saving.value = false
   }
@@ -803,8 +803,7 @@ async function save({ quiet = false } = {}) {
          it holds unsaved work — and nothing is overwritten until the
          author decides what to do. -->
     <div v-if="staleWarning" class="stale-bar" data-testid="editor-stale">
-      <span>{{ staleWarning.message }} Your text has not been saved, and
-        nothing was overwritten.</span>
+      <span>{{ staleWarning.message }} {{ $t('report_editor.text_not_saved_nothing_overwritten') }}</span>
       <button
         type="button"
         class="stale-reload"

@@ -14,7 +14,8 @@ import ZoomableBarChart from './charts/ZoomableBarChart.vue'
 
 const props = defineProps({
   sourceId: { type: String, required: true },
-  title: { type: String, default: 'Pipeline health' },
+  // Empty: the generic "Pipeline health" heading, in the UI language.
+  title: { type: String, default: '' },
 })
 
 const health = ref(null)
@@ -48,13 +49,13 @@ const hasTimeline = computed(() => timeline.value.length > 0)
 <template>
   <section class="spp" data-testid="source-pipeline-panel">
     <div class="spp-head">
-      <h2>{{ title }}</h2>
+      <h2>{{ title || $t('source_pipeline_panel.pipeline_health') }}</h2>
       <SourceHealthBadge :health="health" />
     </div>
     <ZoomableBarChart
       v-if="hasTimeline"
       :data="timeline"
-      value-label="Events"
+      :value-label="$t('source_pipeline_panel.events')"
       :height="200"
       color="#0a66c2"
     />

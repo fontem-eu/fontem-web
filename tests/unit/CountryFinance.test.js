@@ -33,6 +33,7 @@ vi.mock('../../src/utils/downloadViz.js', async (importOriginal) => ({
 import * as api from '../../src/api/countries.js'
 import { downloadElementAsImage } from '../../src/utils/downloadViz.js'
 import CountryView from '../../src/views/CountryView.vue'
+import { ApiError } from '../../src/api/apiError.js'
 
 const member = (code, iso2, label) => ({
   code, iso2, label, perspective: 'reporter', reporter: true,
@@ -128,7 +129,7 @@ beforeEach(() => {
   api.getCountryTrade.mockResolvedValue({ rows: [] })
   api.getCountryPublicFinance.mockImplementation(async (code) => {
     if (FINANCE[code]) return FINANCE[code]
-    throw new Error('HTTP 404: no public-finance data loaded for this country')
+    throw new ApiError(404, 'no public-finance data loaded for this country')
   })
 })
 

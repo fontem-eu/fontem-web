@@ -5,7 +5,13 @@
     "last_7_days": "Utolsó 7 nap",
     "last_hour": "Utolsó óra",
     "input_tokens": "Bemeneti tokenek",
-    "output_tokens": "Kimeneti tokenek"
+    "output_tokens": "Kimeneti tokenek",
+    "tokens_unit": "token",
+    "tokens_axis": "Tokenek",
+    "window_days": "{days} nap",
+    "total_in": "Bemenet: {count}",
+    "total_out": "Kimenet: {count}",
+    "load_failed": "Nem sikerült betölteni a használati adatokat"
   },
   "about": {
     "chip_company": "Keress egy céget: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Adatvédelmi és adatkezelési szabályzat",
     "theme": "Téma",
     "title": "Fiók és beállítások",
-    "your_activity": "Az Ön tevékenysége"
+    "your_activity": "Az Ön tevékenysége",
+    "palette_auto": "automatikus",
+    "confirm_delete_account": "Véglegesen törli fiókját és MINDEN kapcsolódó adatot (történetek, hozzászólások, MI-beszélgetések, profil)? Ez nem vonható vissza."
   },
   "achievements": {
     "badges": "Jelvények",
@@ -294,7 +302,9 @@
     "working": "Dolgozik…",
     "xbrl_field_coverage": "XBRL-mezők lefedettsége (%)",
     "show_more": "Több megjelenítése",
-    "loading_more": "További elemek betöltése…"
+    "loading_more": "További elemek betöltése…",
+    "public_open": "nyilvános",
+    "public_auth": "bejelentkezett felhasználók"
   },
   "app_footer": {
     "about": "Rólunk",
@@ -304,10 +314,11 @@
     "footer": "Lábléc",
     "help": "Súgó",
     "independent": "Független civil kezdeményezés. Nem kapcsolódik az Európai Unióhoz.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP-geolokáció: {name}"
   },
   "article": {
-    "by": "szerző:"
+    "by_author": "Szerző: {author}"
   },
   "article_quality": {
     "button": "Minőség értékelése",
@@ -349,7 +360,21 @@
     "etl_runs": "Legutóbbi ETL-futtatások",
     "etl_runs_sub": "Minden ütemezett feladat utolsó négy futtatása",
     "no_consumers": "Még nincs regisztrált fogyasztó.",
-    "no_etl_runs": "Még nincs rögzített ETL-futtatás."
+    "no_etl_runs": "Még nincs rögzített ETL-futtatás.",
+    "doc_title": "Állításfigyelő — Dargle",
+    "passing": "Teljesülő",
+    "warnings": "Figyelmeztetések",
+    "failing": "Hibázó",
+    "refreshed_at": "Utolsó frissítés: {when}",
+    "severity_block": "blokkoló",
+    "severity_warn": "figyelmeztető",
+    "failing_since": "{when} óta hibázik",
+    "failing_for_days": "{count} napja hibázik | {count} napja hibázik",
+    "lag_behind": "{count} lemaradás",
+    "run_success": "Sikeres",
+    "run_failed": "Sikertelen",
+    "run_running": "Fut",
+    "run_stuck": "Elakadt"
   },
   "assist": {
     "untitled_chat": "Új csevegés",
@@ -408,7 +433,41 @@
     "still_working": "Még dolgozik az utolsó üzenetén…",
     "reconnecting": "Újracsatlakozás…",
     "connection_lost": "Megszakadt a kapcsolat. Lehet, hogy az asszisztens még dolgozik: később nyissa meg újra ezt a beszélgetést a válasz megtekintéséhez.",
-    "turn_running": "Az asszisztens még egy korábbi üzenetre válaszol ebben a beszélgetésben. Várja meg, amíg végez, vagy állítsa le."
+    "turn_running": "Az asszisztens még egy korábbi üzenetre válaszol ebben a beszélgetésben. Várja meg, amíg végez, vagy állítsa le.",
+    "phase": {
+      "connecting": "Az asszisztens indítása…",
+      "streaming": "A válasz írása…",
+      "truncated": "Az asszisztens ebben a körben nem adott kimenetet.",
+      "spent": "Az asszisztens nem tudta befejezni ezt a választ az egy körben megengedett lépéseken belül. Kérdezzen újra szűkebben, vagy bontsa részekre a kérdést."
+    },
+    "tool_label": {
+      "search_entities": "Entitások keresése",
+      "investigate_entity": "Vizsgálat",
+      "find_paths": "Kapcsolatok keresése",
+      "propose_edit": "Szerkesztés javaslata",
+      "read_document": "A történet olvasása",
+      "list_stories": "Történetek listázása",
+      "create_story": "Történet létrehozása",
+      "set_title": "Cím beállítása",
+      "set_abstract": "Kivonat beállítása",
+      "replace_body": "A történet írása",
+      "replace_part": "Szakasz szerkesztése",
+      "insert_widget": "Widget hozzáadása",
+      "insert_studio_plot": "Diagram hozzáadása",
+      "studio_propose_query": "Lekérdezés javaslata",
+      "query_graph": "Az adattár lekérdezése",
+      "calculate": "Számolás",
+      "ask_record_claims": "Annak rögzítése, mit mutatnak az adatok az egyes állításokról",
+      "ask_log_gap": "Hiányzó adatok rögzítése",
+      "ask_add_chart": "A diagram megrajzolása",
+      "get_company": "Vállalat keresése",
+      "get_authority": "Hatóság keresése",
+      "get_contracts": "Szerződések lekérése",
+      "explore_graph": "A gráf bejárása",
+      "other": "Munka folyamatban"
+    },
+    "tool_step": "{label}: „{subject}”",
+    "edit_failed": "A szerkesztés nem sikerült: {error}"
   },
   "assist_panel": {
     "no_response": "Nem érkezett válasz az asszisztenstől."
@@ -435,8 +494,6 @@
     "updated": "Frissítve",
     "value_scale": "Értékskála",
     "map_view_of_the_curated_eurostat_datasets": "A gondozott Eurostat adathalmazok térképnézete. Válasszon egy mutatót, egy NUTS szintet és egy évet.",
-    "no_datasets_registered_yet": "Még nincs regisztrált adathalmaz — a statisztikai tár online, de a kezdőadatok nem lettek betöltve. Futtassa a következőt:",
-    "to_populate_the_catalog": "a katalógus feltöltéséhez.",
     "pick_a_dataset": "— válasszon adathalmazt —",
     "backend_hasnt_computed_slice_stats": "A háttérrendszer még nem számolta ki a szeletstatisztikát ehhez az adathalmazhoz — visszavált az évenkénti automatikus skálázásra.",
     "unavailable": "(nem elérhető)",
@@ -475,7 +532,12 @@
     "theme_tax": "Adók",
     "theme_tourism": "Turizmus",
     "theme_transport": "Közlekedés",
-    "theme_wealth": "Vagyon"
+    "theme_wealth": "Vagyon",
+    "no_datasets_run_command": "Még nincs regisztrált adatkészlet — a statisztikai tár működik, de a kezdeti adatok nincsenek betöltve. A katalógus feltöltéséhez futtassa ezt: {command}.",
+    "pocket_name_default": "Atlasz térkép",
+    "pocket_name": "Atlasz — {dataset}",
+    "pocket_name_year": "Atlasz — {dataset} ({year})",
+    "document_title": "Atlasz — Európai statisztikák térképen a Dargle-n"
   },
   "atlas_legend": {
     "atlas_legend": "Atlasz jelmagyarázat",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Megnyitás Atlasban →",
     "atlas_map": "Atlasz térkép",
     "loading_map_data": "Térképadatok betöltése…",
-    "no_data": "nincs adat"
+    "no_data": "nincs adat",
+    "dataset_required": "Atlasz widget: az adatkészlet megadása kötelező"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Ajánlatkérő",
+    "authority_not_found": "A hatóság nem található",
+    "loading_authority_profile": "Hatóság betöltése…",
+    "no_contracts": "Ehhez a hatósághoz még nincs rögzített szerződés."
   },
   "balance": {
     "capital_structure": "Tőkeszerkezet"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Jelentési év szerint",
     "cdp_climate_disclosure": "CDP klímajelentés",
     "cdp_scores_and_climate_reporting_score_d": "CDP-pontszámok és klímajelentések — pontszámok eloszlása és jelentési évek",
-    "score_distribution": "Pontszámok eloszlása"
+    "score_distribution": "Pontszámok eloszlása",
+    "doc_title": "CDP-adatminőség — Dargle",
+    "companies_with_score": "CDP-pontszámmal rendelkező vállalatok"
   },
   "chapter_rail": {
     "chapters": "Fejezetek",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU kohéziós támogatások",
-    "grant": "támogatás",
-    "attained": "elért",
-    "eu_contribution": "EU hozzájárulás",
     "project": "Projekt",
     "fund": "Alap",
     "programme": "Program",
     "eu_euro": "EU €",
-    "period": "Időszak"
+    "period": "Időszak",
+    "grants_attained": "nincs elnyert támogatás | {count} elnyert támogatás | {count} elnyert támogatás",
+    "eu_contribution_amount": "{amount} uniós hozzájárulás"
   },
   "company_profile": {
     "company_not_found": "A vállalat nem található.",
@@ -595,7 +659,15 @@
     "mean": "Átlag",
     "median": "Medián",
     "min": "Min",
-    "per_type_summary": "Összegzés típusonként"
+    "per_type_summary": "Összegzés típusonként",
+    "doc_title": "Gráfkapcsoltság — Dargle",
+    "subtitle": "Mennyire kapcsolódnak az egyes entitástípusok a gráf többi részéhez. Izolált = kapcsolat nélküli csomópontok. Ha egy típusnál magas az izoláltság, az általában azt jelenti, hogy az adatforrás betöltődött, de az entitásfeloldás még nem zárkózott fel.",
+    "load_failed": "Nem sikerült betölteni a kapcsoltsági adatokat",
+    "load_error": "A kapcsoltság nem tölthető be: {error}",
+    "total_nodes": "Összes csomópont",
+    "snapshot_note": "Pillanatkép: {when} · óránként frissül",
+    "p95": "p95",
+    "histogram_help": "Hány csomópont esik az egyes kapcsolatszám-sávokba. A „0”-nál felhalmozódó tömeg sok árva csomópontot jelent az adott típusnál; a hosszú jobb oldali farok azt, hogy néhány központi csomópont dominál."
   },
   "contract": {
     "supplier_not_disclosed": "A szállítót a hirdetmény nem nevezi meg",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Nem található EU közbeszerzési adat ehhez a vállalathoz.",
     "top_authority": "Fő ajánlatkérő",
     "top_sector_cpv": "Fő ágazat (CPV)",
-    "type": "Típus"
+    "type": "Típus",
+    "pocket_name": "{name} — Szerződések",
+    "contractor": "Szerződő fél",
+    "authority": "Ajánlatkérő",
+    "ted_thresholds_note": "A TED a {services} (szolgáltatások) / {works} (építési beruházások) feletti szerződéseket tartalmazza {count} uniós tagállamból.",
+    "date": "Dátum",
+    "title": "Cím",
+    "value": "Érték",
+    "open_contract_details": "A(z) {id} szerződés részleteinek megnyitása",
+    "details_link": "Részletek →",
+    "view_details_link": "Részletek megtekintése →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Szerződésérték az idő függvényében (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Az egyetlen ajánlattevős arány és a kockázati mutatók az EB Egységes Piaci Eredménytábla / ECA CRI módszertana szerint — egy mutató arra ösztönöz, hogy megvizsgálja az ügyet, nem pedig a jogsértés bizonyítéka.",
     "ted_contracts": "TED-szerződések",
     "tender_integrity": "Pályázati integritás",
-    "total_eur_by_country_top_15": "Összes EUR ország szerint (Top 15)"
+    "total_eur_by_country_top_15": "Összes EUR ország szerint (Top 15)",
+    "doc_title": "TED-szerződések adatminősége — Dargle",
+    "field_value_eur": "Érték (EUR)",
+    "field_cpv": "CPV-kód",
+    "field_publication_date": "Közzététel dátuma",
+    "field_title": "Cím",
+    "field_country": "Ország",
+    "flag_single_bidder": "Egyetlen ajánlattevő",
+    "flag_non_open": "Nem nyílt eljárás",
+    "flag_no_call": "Nincs ajánlattételi felhívás",
+    "flag_price_only": "Csak a legalacsonyabb ár",
+    "flag_count": "{count} jelzés | {count} jelzés",
+    "total_contracts": "Összes szerződés",
+    "total_eur_value": "Teljes érték EUR-ban",
+    "countries": "Országok",
+    "undisclosed_value": "Nem közölt érték",
+    "single_bidder_rate": "Egyajánlatos arány",
+    "single_bidder_contracts": "Egyajánlatos szerződések",
+    "bidder_count_coverage": "Ajánlattevők számának lefedettsége",
+    "procedure_type_coverage": "Eljárástípus lefedettsége",
+    "eur_conversion_success": "Sikeres EUR-átváltás",
+    "value_disclosed": "Közölt érték",
+    "contracts": "Szerződések"
   },
   "cookie_consent_banner": {
     "accept": "Elfogadás",
@@ -701,11 +805,11 @@
     "mild": "gyenge",
     "moderate": "közepes",
     "strong": "erős",
-    "inverse": "fordított",
     "self": "azonos változó",
     "hint": "A pontos értékhez vigye az egeret a cellára, vagy koppintson rá.",
     "pick_at_least_two_numeric_columns": "Válasszon legalább két numerikus oszlopot a korrelációhoz.",
-    "pearson_r": "Pearson-féle r"
+    "pearson_r": "Pearson-féle r",
+    "inverse_strength": "{strength} (fordított)"
   },
   "countries": {
     "title": "Országok",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", az EU hivatalos közbeszerzési adatbázisa. A pénzügyi adatok forrása:",
     "company_identifiers_and": "(cégazonosítók) és",
     "financial_statements": "(pénzügyi kimutatások).",
-    "this_dashboard_shows_the_current_state": "Ez az irányítópult a tudásgráf aktuális állapotát mutatja. Az adatok naponta töltődnek be a TED-ből, és rendszeresen frissülnek a GLEIF-ből. Minden rekord visszavezethető a forrására a TED hirdetményazonosítók és LEI-számok révén."
+    "this_dashboard_shows_the_current_state": "Ez az irányítópult a tudásgráf aktuális állapotát mutatja. Az adatok naponta töltődnek be a TED-ből, és rendszeresen frissülnek a GLEIF-ből. Minden rekord visszavezethető a forrására a TED hirdetményazonosítók és LEI-számok révén.",
+    "filing_field_revenue": "Árbevétel",
+    "filing_field_net_income": "Nettó eredmény",
+    "filing_field_total_assets": "Összes eszköz",
+    "filing_field_equity": "Saját tőke",
+    "filing_field_operating_cashflow": "Működési pénzáramlás",
+    "financial_years": "Pénzügyi évek",
+    "filings": "Beadványok",
+    "doc_title": "Adatminőség — Dargle",
+    "date_range": "{from} – {to}",
+    "source_financials": "{source} pénzügyi adatok",
+    "years_count": "{count} év | {count} év",
+    "sources_note": "Minden közbeszerzési adat forrása a(z) {ted}, az EU hivatalos közbeszerzési adatbázisa. A pénzügyi adatok forrása a(z) {gleif} (vállalatazonosítók), valamint a(z) {edgar} / {esef} (pénzügyi kimutatások).",
+    "pending_review_same_as": "Ellenőrzésre vár (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Adatfrissesség",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Minden adatminőségi állítás élő állapota — csak a hibák jelennek meg, leírással és a hiba kezdetével. Négyóránként frissül.",
     "dashboards": "Irányítópultok",
     "dashboards_sub": "Válasszon egy irányítópultot — egyet adatcsatornánként, valamint egy forrásokon átívelő áttekintést.",
-    "overview": "Áttekintés"
+    "overview": "Áttekintés",
+    "doc_title": "Irányítópultok — Dargle"
   },
   "data_view_selector": {
     "data_view": "Adatnézet",
@@ -939,7 +1057,13 @@
     "use_the": "Használd",
     "reviewed": "Ellenőrizve",
     "pending": "Függőben",
-    "tool_to_review_pending_duplicates": "eszköz a függőben lévő duplikátumok áttekintéséhez."
+    "tool_to_review_pending_duplicates": "eszköz a függőben lévő duplikátumok áttekintéséhez.",
+    "doc_title": "Deduplikálási adatminőség — Dargle",
+    "pending_review": "Ellenőrzésre vár",
+    "total_same_as": "Összes SAME_AS",
+    "reviewed_share": "Ellenőrizve ({pct})",
+    "pending_share": "Függőben ({pct})",
+    "review_tool_note": "A függőben lévő duplikátumok ellenőrzéséhez használja ezt az eszközt: {tool}."
   },
   "communications": {
     "copy_link": "Hivatkozás másolása",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC pénzügyi kimutatások — XBRL-mezők lefedettsége és beadvány-trendek",
-    "us_edgar_financials": "US EDGAR pénzügyi adatok"
+    "us_edgar_financials": "US EDGAR pénzügyi adatok",
+    "doc_title": "EDGAR-adatminőség — Dargle",
+    "us_companies": "USA-beli vállalatok"
   },
   "entity_mention": {
     "remove_mention": "Említés eltávolítása"
@@ -1173,7 +1299,8 @@
     "your_name": "az Ön neve"
   },
   "entity_side": {
-    "entity_details": "Entitás részletei"
+    "entity_details": "Entitás részletei",
+    "open_full_profile": "Teljes profil megnyitása →"
   },
   "errata": {
     "icon_title": "Ezt a szerződést módosították — kattintson a változások megtekintéséhez",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF pénzügyi adatok",
     "european_financial_statements_xbrl_cover": "Európai pénzügyi kimutatások — XBRL-lefedettség és országonkénti eloszlás",
-    "filings_by_country": "Beadványok ország szerint"
+    "filings_by_country": "Beadványok ország szerint",
+    "doc_title": "ESEF-adatminőség — Dargle",
+    "eu_companies": "Uniós vállalatok"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Állapot:",
     "status_2": "Állapot",
     "success": "Sikeres",
-    "summary": "Összegzés"
+    "summary": "Összegzés",
+    "doc_title": "ETL-futások — Dargle adatminőség",
+    "subtitle": "Legutóbbi CronJob-futások ebből a táblából: {table}. A korábbi Uptime-Kuma pingeket váltja fel; betöltőfutásonként egy sor.",
+    "load_error": "A betöltés nem sikerült: {error}",
+    "runs_last_n": "Futások (utolsó {count})",
+    "successful": "Sikeres",
+    "in_progress": "Folyamatban",
+    "crashed_running_6h": "Összeomlott (több mint 6 órája fut)",
+    "status_crashed": "Összeomlott",
+    "no_runs": "Még nincs rögzített futás. Az ETL CronJobok még fel vannak függesztve, vagy a(z) {table} tábla nincs inicializálva — ellenőrizze a gitops infra bootstrap jobot."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU kohéziós politikai projektek — finanszírozás, kedvezményezettek és földrajzi eloszlás",
     "eu_knowledge_graph": "EU tudásgráf",
     "projects_by_country_top_15": "Projektek ország szerint (Top 15)",
-    "projects_by_fund_top_10": "Projektek alap szerint (Top 10)"
+    "projects_by_fund_top_10": "Projektek alap szerint (Top 10)",
+    "doc_title": "EU tudásgráf adatminősége — Dargle",
+    "total_projects": "Összes projekt",
+    "beneficiary_links": "Kedvezményezetti kapcsolatok",
+    "eu_contribution": "Uniós hozzájárulás"
   },
   "feed": {
     "all_briefings": "Minden tájékoztató",
@@ -1257,7 +1399,6 @@
     "membership_hint": "A sorrend csak erre a csoportra vonatkozik; ugyanaz a lekérdezés máshol más helyen állhat.",
     "move_down": "Le",
     "move_up": "Fel",
-    "n_queries": "{n} lekérdezés",
     "name": "Név",
     "named_queries": "Elnevezett lekérdezések",
     "named_queries_intro": "Szerkesztett lekérdezések, amelyekre a hírcsatornák feliratkoznak. Előnézet, ellenőrzés a hírcsatorna-szerződés alapján, majd közzététel.",
@@ -1284,13 +1425,24 @@
     "visibility": "Láthatóság",
     "waiver_placeholder": "Miért nincs rá szüksége ennek a lekérdezésnek",
     "waivers": "Felmentések",
-    "waivers_hint": "A hiányzó paraméter alól adható felmentés, de csak írásos indoklással, amelyet az ítélettel együtt tárolunk."
+    "waivers_hint": "A hiányzó paraméter alól adható felmentés, de csak írásos indoklással, amelyet az ítélettel együtt tárolunk.",
+    "queries_count": "nincs lekérdezés | 1 lekérdezés | {count} lekérdezés",
+    "visibility_public": "nyilvános",
+    "visibility_admin": "adminisztrátori",
+    "status_draft": "piszkozat",
+    "status_published": "közzétett",
+    "status_retired": "kivezetett"
   },
   "firds_d_q": {
     "by_instrument_type": "Eszköztípus szerint",
     "esma_financial_instruments_reference_dat": "ESMA pénzügyi eszközök referenciaadatai — ISIN-lefedettség, eszköztípusok, kereskedési helyek",
     "firds_instruments": "FIRDS-eszközök",
-    "top_trading_venues_mic": "Fő kereskedési helyek (MIC)"
+    "top_trading_venues_mic": "Fő kereskedési helyek (MIC)",
+    "doc_title": "FIRDS-adatminőség — Dargle",
+    "total_instruments_with_isin": "Összes eszköz (ISIN-nel)",
+    "with_ticker": "Tickerrel",
+    "without_ticker": "Ticker nélkül",
+    "ticker_coverage": "Ticker-lefedettség"
   },
   "flower_button": {
     "cap_tooltip": "Már a maximum {max} virágot adtad ennek a sztorinak",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Vállalatok ország szerint (Top 30)",
     "gleif_companies": "GLEIF-vállalatok",
-    "global_lei_directory_entity_identificati": "Globális LEI-jegyzék — entitás-azonosítás és vállalati struktúra"
+    "global_lei_directory_entity_identificati": "Globális LEI-jegyzék — entitás-azonosítás és vállalati struktúra",
+    "doc_title": "GLEIF-adatminőség — Dargle",
+    "total_companies": "Összes vállalat",
+    "with_lei": "LEI-vel",
+    "subsidiary_links": "Leányvállalati kapcsolatok",
+    "orphan_subsidiaries": "Anyavállalat nélküli leányvállalatok",
+    "lei_coverage": "LEI-lefedettség",
+    "active_companies": "Aktív vállalatok"
   },
   "grant": {
     "beneficiaries": "Kedvezményezettek",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "asszisztens",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "értékelésben: „{title}” ({state})",
     "loading": "Előzmények betöltése…",
     "n_added": "{n} hozzáadva",
     "n_changed": "{n} módosítva",
     "n_removed": "{n} eltávolítva",
     "no_change": "Nincs látható változás",
     "no_revisions": "Még nincsenek mentett változatok.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Értékelés megnyitása",
+    "published_via": "közzétéve ezen keresztül: „{title}”",
     "restore": "Visszaállítás",
     "restored": "Visszaállítva",
     "show_history": "Előzmények",
     "title": "Előzmények",
-    "unreviewed": "no second reader"
+    "unreviewed": "nincs második olvasó"
   },
   "home": {
     "overview": "Áttekintés",
@@ -1456,7 +1615,8 @@
     "procurement": "Közbeszerzés",
     "contracts": "Szerződések",
     "business_map": "Üzleti térkép",
-    "discussions": "Beszélgetések"
+    "discussions": "Beszélgetések",
+    "no_financial_data": "Ehhez az entitáshoz nem érhetők el pénzügyi adatok."
   },
   "income": {
     "revenue_amp_net_income": "Árbevétel &amp; nettó jövedelem"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Írd le részletesen a problémát (Markdown támogatott)",
     "entity_id": "Entitás-azonosító",
     "issue_type": "Probléma típusa",
-    "title": "Cím"
+    "title": "Cím",
+    "type_incorrect_data": "Hibás adatok",
+    "type_duplicate_entity": "Duplikált entitás",
+    "type_missing_connection": "Hiányzó kapcsolat",
+    "type_missing_entity": "Hiányzó entitás",
+    "type_other": "Egyéb"
   },
   "issue_create_modal": {
     "eg_company": "pl. vállalat",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Még nincs hozzászólás.",
     "post_comment": "Hozzászólás közzététele",
     "reject": "Elutasítás",
-    "resolve": "Megoldás"
+    "resolve": "Megoldás",
+    "by_author": "Szerző: {author}",
+    "comments_heading": "Hozzászólások ({count})"
   },
   "issues": {
     "loading_issues": "Problémák betöltése...",
     "no_issues_found": "Nem található probléma.",
     "all": "Összes",
     "open": "Nyitott",
-    "resolved": "Megoldott"
+    "resolved": "Megoldott",
+    "comments_count": "nincs hozzászólás | 1 hozzászólás | {count} hozzászólás",
+    "status_open": "nyitott",
+    "status_resolved": "megoldott",
+    "status_rejected": "elutasított",
+    "status_closed": "lezárt",
+    "vote_score": "{count} szavazat | {count} szavazat | {count} szavazat"
   },
   "legislative_d_q": {
     "title": "Uniós jogszabályok",
@@ -1568,7 +1741,20 @@
     "by_year": "Jogi aktusok évenként (2011 óta)",
     "pipeline_ok": "A napi tükörszinkronizálás rendben — utolsó futás",
     "pipeline_never": "A napi tükörszinkronizálás ebben a környezetben még soha nem futott le.",
-    "pipeline_bad": "Hiba a napi tükörszinkronizálásban"
+    "pipeline_bad": "Hiba a napi tükörszinkronizálásban",
+    "doc_title": "Uniós jogszabályok adatminősége — Dargle",
+    "latest_act": "Legújabb jogi aktus a tükörben",
+    "legal_acts_works": "Jogi aktusok (művek)",
+    "language_versions": "Nyelvi változatok",
+    "published_formats": "Közzétett formátumok",
+    "mirror_triples": "Hármasok a tükörben",
+    "acts_with_eli": "ELI-azonosítóval rendelkező jogi aktusok",
+    "run_failed": "sikertelen",
+    "run_running": "fut",
+    "pipeline_ok_at": "A napi tükörszinkronizálás rendben — utolsó futás: {when}",
+    "pipeline_bad_status": "Hiba a napi tükörszinkronizálásban: {status} ({when})",
+    "span_range": "Lefedett időszak: {from} → {to}",
+    "named_graph": "Elnevezett gráf: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Az asszisztens módosította legutóbbi látogatása óta",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "A konszolidátor révén ismert vállalathoz kapcsolt nyilvántartottak (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Nyilvántartott-kategóriák megoszlása",
     "top_declared_spenders": "Legnagyobb bevallott költők",
-    "by_declared_annual_lobbying_cost_ceiling": "A bevallott éves lobbiköltség-felső határ szerint."
+    "by_declared_annual_lobbying_cost_ceiling": "A bevallott éves lobbiköltség-felső határ szerint.",
+    "doc_title": "Lobbiadatok minősége — Dargle",
+    "lobbyists": "Lobbisták",
+    "ep_pass_holders": "EP-belépővel rendelkezők",
+    "matched_to_company": "Vállalathoz rendelve",
+    "company_match_rate": "Vállalati egyezési arány",
+    "registrations": "Regisztrációk"
   },
   "lobbyist": {
     "lobbyist": "Érdekképviselő",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "vagy folytassa ezzel:",
     "sign_in_with_token": "Bejelentkezés tokennel",
     "paste_a_jwt_token": "Illesszen be egy JWT tokent",
-    "go": "Tovább"
+    "go": "Tovább",
+    "manual_token_unsupported": "A kézi tokenes bejelentkezés már nem támogatott. Használja az e-mail-címet és a jelszót, vagy a Google-bejelentkezést."
   },
   "mcp_tokens": {
     "title": "Csatlakoztassa AI-asszisztensét",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderálási napló",
     "no_flagged_content": "Nincs megjelölt tartalom.",
     "no_moderation_actions_yet": "Még nincs moderálási művelet.",
-    "review_flagged_content_and_moderation_hi": "Megjelölt tartalom és moderálási előzmények áttekintése"
+    "review_flagged_content_and_moderation_hi": "Megjelölt tartalom és moderálási előzmények áttekintése",
+    "no_reason_given": "Nincs megadott indok",
+    "flags_count": "nincs jelölés | 1 jelölés | {count} jelölés",
+    "by_moderator": "Moderátor: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Nincs ábrázolható adatsor."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Még nincs történet. Kezdd el az elsőt fent.",
     "or_read_recent_public_stories": "Vagy olvasd a friss nyilvános történeteket →",
     "start_a_new_story": "Új történet indítása",
-    "story": "Cikk"
+    "story": "Cikk",
+    "dossiers": "Dossziék",
+    "untitled_analysis": "Névtelen elemzés",
+    "untitled_dossier": "Névtelen dosszié"
   },
   "nav": {
     "account": "Fiók",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS-osztályozás — vállalatok és hatóságok földrajzi lefedettsége",
     "nuts_regions": "NUTS-régiók",
     "regions_by_level": "Régiók szint szerint",
-    "top_nuts_0_regions_by_company_count": "Fő NUTS 0 régiók vállalatok száma szerint"
+    "top_nuts_0_regions_by_company_count": "Fő NUTS 0 régiók vállalatok száma szerint",
+    "doc_title": "NUTS-régiók adatminősége — Dargle",
+    "total_regions": "Összes régió",
+    "companies_linked": "Kapcsolt vállalatok",
+    "authorities_linked": "Kapcsolt hatóságok",
+    "company_coverage": "Vállalati lefedettség",
+    "level_n": "{level}. szint"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI és befektetési alapok",
     "subtitle": "Tőzsdei bevezetések gazdagítása — értékpapírtípusok, működő vállalatok kontra közös befektetési eszközök",
     "by_security_type": "Bevezetések értékpapírtípus szerint",
-    "funds_by_type": "Alapok eszköztípus szerint"
+    "funds_by_type": "Alapok eszköztípus szerint",
+    "doc_title": "OpenFIGI és befektetési alapok adatminősége — Dargle",
+    "listings": "Tőzsdei jegyzések",
+    "companies_with_listing": "Tőzsdén jegyzett vállalatok",
+    "investment_funds": "Befektetési alapok",
+    "fund_unit_listings": "Befektetési jegyek jegyzései",
+    "field_coverage": "{field} lefedettsége",
+    "dual_label_alert": "⚠ {count} csomópont EGYSZERRE viseli a(z) {company} és a(z) {fund} címkét — az átcímkézési invariáns sérült, futtassa ezt: {command}. | ⚠ {count} csomópont EGYSZERRE viseli a(z) {company} és a(z) {fund} címkét — az átcímkézési invariáns sérült, futtassa ezt: {command}."
   },
   "overview_d_q": {
     "cohesion": "Kohézió",
@@ -1857,7 +2069,29 @@
     "projects": "projekt",
     "companies": "Vállalatok",
     "companies_2": "vállalat",
-    "graph_totals": "Gráf összesítései"
+    "graph_totals": "Gráf összesítései",
+    "doc_title": "Adatminőségi áttekintés — Dargle",
+    "overlap_contracts_cohesion": "Szerződések + kohézió",
+    "overlap_contracts_lobby": "Szerződések + lobbi",
+    "overlap_listed_contracts": "Tőzsdei + szerződések",
+    "sanctions_matched": "Egyeztetett szankciók",
+    "alpha2_codes": "Alpha-2 kódok",
+    "alpha3_codes": "Alpha-3 kódok",
+    "other_format": "Egyéb formátum",
+    "no_country": "Nincs ország",
+    "alpha3_pct": "Alpha-3 %",
+    "alpha2_pct": "Alpha-2 %",
+    "companies_still_alpha_2": "{count} vállalat még mindig alpha-2 országkódot használ ISO 3166-1 alpha-3 helyett. | {count} vállalat még mindig alpha-2 országkódot használ ISO 3166-1 alpha-3 helyett.",
+    "sanctions_heading": "Szankciók ({count} entitás) | Szankciók ({count} entitás)",
+    "cohesion_projects_heading": "Kohéziós projektek ({count} projekt) | Kohéziós projektek ({count} projekt)",
+    "companies_heading": "Vállalatok ({count} vállalat) | Vállalatok ({count} vállalat)",
+    "field_name": "Név",
+    "field_sanction_regime": "Szankciós rendszer",
+    "field_start_date": "Kezdő dátum",
+    "field_nuts_code": "NUTS-kód",
+    "field_nuts_linked": "NUTS-hoz kapcsolva",
+    "field_lei": "LEI",
+    "field_country": "Ország"
   },
   "petitions": {
     "title": "Petíciók",
@@ -1874,7 +2108,6 @@
     "legislation": "Jogszabály",
     "organizers": "Szervezők",
     "funding": "Finanszírozás",
-    "sponsors": "szponzorok",
     "official_page": "Hivatalos petíciós oldal",
     "answer_documented": "A Bizottság válasza dokumentálva, még nem hivatkozható",
     "no_legislation": "Még nincs kapcsolódó jogszabály.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Röviden",
     "machine_summary": "Gép által írt összefoglaló",
-    "not_in_language": "A nyilvántartás nem teszi közzé ezt a kezdeményezést az Ön nyelvén; angolul jelenik meg."
+    "not_in_language": "A nyilvántartás nem teszi közzé ezt a kezdeményezést az Ön nyelvén; angolul jelenik meg.",
+    "sponsors_count": "nincs szponzor | {count} szponzor | {count} szponzor"
   },
   "pocket_button": {
     "add_to_investigation": "Hozzáadás a vizsgálathoz",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Részvényárfolyamok",
     "subtitle": "Napi záró árfolyamréteg — a lekérő index frissessége a gráfból exportált univerzumhoz képest",
-    "detail": "Lefedettségi részletek"
+    "detail": "Lefedettségi részletek",
+    "doc_title": "Részvényárfolyamok adatminősége — Dargle",
+    "files_missing": "⚠ Hiányoznak az árfolyam-pipeline fájljai az NFS-en (index: {index}, univerzum: {universe}) — ellenőrizze: {universe_job} (02:30) és {fetcher_job} (03:00).",
+    "file_ok": "rendben",
+    "file_missing": "HIÁNYZIK",
+    "tickers_tracked": "Követett tickerek",
+    "fresh_7d": "Friss (≤7 nap)",
+    "stale_30d": "Elavult (>30 nap)",
+    "no_data_on_yahoo": "Nincs adat a Yahoon",
+    "universe_backlog": "Univerzum-lemaradás",
+    "freshness_7d": "Frissesség (7 nap)",
+    "graph_universe_coverage": "Gráfuniverzum-lefedettség",
+    "coverage_detail": "{symbols} szimbólumot igényel a gráf (ebből már követett: {covered}) · legutóbbi árfolyam összesen: {latest} · soha nem lekért: {never} | {symbols} szimbólumot igényel a gráf (ebből már követett: {covered}) · legutóbbi árfolyam összesen: {latest} · soha nem lekért: {never}"
   },
   "privacy": {
     "access": "Hozzáférés",
@@ -1954,7 +2200,6 @@
     "port": "Hordozhatóság",
     "privacy_policy": "Adatvédelmi szabályzat",
     "rectify": "Helyesbítés",
-    "to_exercise_any_of_these_rights_contact_": "E jogok bármelyikének gyakorlásához lépj kapcsolatba velünk itt:",
     "under_the_gdpr_you_have_the_right_to": "A GDPR alapján jogod van:",
     "when_you_sign_in_we_collect_and_store": "Amikor bejelentkezel, az alábbiakat gyűjtjük és tároljuk:",
     "your": "Saját",
@@ -1996,7 +2241,8 @@
     "location": "5. Az Ön hozzávetőleges tartózkodási helye",
     "location_estimate": "Annak érdekében, hogy az Önhöz közeli keresési találatok jelenjenek meg először, a keresőoldal megkérdezi a szerverünket, hogy Ön valószínűleg melyik régióban tartózkodik. A szerver az Ön IP-címét egy saját szervereinken tárolt adatbázisban keresi ki (a DB-IP IP to City Lite adatbázisa, CC BY 4.0 licenc alatt), így azt semmilyen külső szolgáltatás nem kapja meg, majd egy régióval válaszol. A lekérdezést nem mentjük el.",
     "location_use": "Ezt követően a böngészője minden kereséshez elküldi a régiót: az ottani találatok előrébb kerülnek a rangsorban, és semmi sem marad ki. A régió nem kerül be a szerverünk naplóiba. A keresőoldalon másik régiót választhat, vagy kikapcsolhatja ezt a funkciót; ez a választás a böngészőjében marad.",
-    "location_basis": "a releváns találatok megjelenítéséhez fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont)."
+    "location_basis": "a releváns találatok megjelenítéséhez fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont).",
+    "exercise_rights_contact": "E jogok bármelyikének gyakorlásához írjon nekünk: {email}."
   },
   "procurement_theme": {
     "public_procurement": "Közbeszerzés",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "A nyertesek a végső anyavállalatukhoz összesítve — így „az X vállalat 2 M€-t nyert” abból „az Y csoport 400 M€-t nyert 30 leányvállalaton keresztül” lesz. A tulajdonosi gráf újbóli betöltésével érkezik.",
     "source_and_pipeline": "Forrás és pipeline",
     "ted_contracts_pipeline_health": "TED szerződések — pipeline állapota",
-    "open_operational_ted_dashboard": "A működési TED szerződések irányítópult megnyitása →"
+    "open_operational_ted_dashboard": "A működési TED szerződések irányítópult megnyitása →",
+    "doc_title": "Közbeszerzés — Dargle",
+    "flag_no_awarded_value": "Nincs odaítélt érték",
+    "flag_zero_value": "Nulla érték",
+    "flag_concession_negative": "Negatív (koncessziós) érték",
+    "flag_value_disagreement": "Az odaítélt érték eltér a becsülttől",
+    "flag_implausible_magnitude": "Valószínűtlen nagyságrend",
+    "flag_unverified_single_signal": "Ellenőrizetlen egyedi érték",
+    "flagged_excluded": "{count} szerződés ({pct}) meg van jelölve, és kimarad a fenti számokból. | {count} szerződés ({pct}) meg van jelölve, és kimarad a fenti számokból."
   },
   "profile": {
     "account_settings": "Fiókbeállítások",
@@ -2072,7 +2326,8 @@
     "byo_title": "Használja inkább a saját modelljét",
     "byo_intro": "Nem kötelező. Egy Anthropic-, Mistral- vagy OpenAI-kulccsal az asszisztens ehelyett az adott szolgáltató modelljét használja, amelyet ők számláznak Önnek.",
     "model_rate": "~{n} szó/mp",
-    "model_short_context": "rövid memória ({n} token)"
+    "model_short_context": "rövid memória ({n} token)",
+    "enter_api_key": "Adjon meg egy API-kulcsot."
   },
   "public_spending": {
     "intro": "Keress EU vállalatokat, ajánlatkérőket, lobbistákat és EU-finanszírozású projekteket. Vagy nézd meg, mi a nagy a saját országodban.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Pozíció a karusszelben",
-    "recently_published_data_stories": "Nemrég közzétett adat-történetek"
+    "recently_published_data_stories": "Nemrég közzétett adat-történetek",
+    "carousel": "karusszel",
+    "show_story_n_of_total": "{n}. történet megjelenítése ({total} közül)",
+    "story_n_of_total": "{n}. történet ({total} közül)"
   },
   "region_input": {
     "placeholder": "Keressen régiót vagy országot",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Minden régió",
     "clear": "Régió törlése",
     "no_match": "Egyetlen régió sem felel meg ennek: „{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "A név, amely alapján ez a régió egyezett"
   },
   "report": {
     "edit": "Szerkesztés",
-    "reading_time": "{n} perc olvasás"
+    "reading_time": "{n} perc olvasás",
+    "language_switch_rate_limited": "Túl sok kérés érkezett — próbálja újra ezt a nyelvet egy kis idő múlva."
   },
   "report_editor": {
     "brief_abstract": "Rövid kivonat...",
@@ -2152,7 +2411,15 @@
     "region_label": "Régió",
     "region_none": "nincs",
     "region_eu": "Európai Unió",
-    "more_actions": "További műveletek"
+    "more_actions": "További műveletek",
+    "story_changed_elsewhere": "Ez a történet máshol megváltozott.",
+    "text_not_saved_nothing_overwritten": "A szöveg nincs mentve, és semmi sem lett felülírva.",
+    "translation_marked_up_to_date": "A fordítás naprakésznek jelölve",
+    "image_upload_failed": "A kép feltöltése nem sikerült: {error}",
+    "applied_locally_save_failed": "Helyben alkalmazva, de a mentés nem sikerült: {error}",
+    "translation_saved": "Fordítás mentve",
+    "story_saved": "Történet mentve",
+    "save_failed": "A mentés nem sikerült: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Új jelszó beállítása",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "A jelszavát módosítottuk, és minden munkamenetből kijelentkeztettük. Átirányítás a bejelentkezéshez…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Hozzászólás",
+    "asked_of_me": "tőlem kért",
+    "back_to_editor": "Vissza a szerkesztőhöz",
+    "behind": "A közzétett szöveg azóta megváltozott (új változatok: {n}). Közzététel előtt frissítse ezt az értékelést.",
+    "behind_warning": "A közzétett szöveg megváltozott, amíg ez nyitva volt. Semmi sem lett felülírva.",
+    "comment": "Küldés",
+    "comment_placeholder": "Mi a helyzet ezzel a résszel?",
+    "invite": "Meghívás",
+    "invite_placeholder": "Felhasználói azonosító",
+    "invite_reviewer": "Értékelő meghívása",
+    "kind_article": "Cikkértékelés",
+    "kind_change": "Módosítások értékelése",
+    "loading": "Betöltés…",
+    "mark_done": "Megjelölés készként",
+    "my_reviews": "Saját értékeléseim",
+    "n_open_comments": "{n} nyitott hozzászólás",
+    "n_reviewers": "{n} értékelő",
+    "none_yet": "Még nincs értékelés.",
+    "not_found": "Ez az értékelés nem érhető el.",
+    "nothing_to_review": "Nincs mit értékelni — a piszkozata megegyezik a közzétett szöveggel.",
+    "publish": "Közzététel",
+    "published": "Közzétéve",
+    "request_review": "Értékelés kérése",
+    "resolve": "Megoldás",
+    "review": "Értékelés",
+    "reviewer_invited": "Értékelő meghívva",
+    "start_self_review": "Önértékelés indítása",
+    "started_by_me": "általam indított",
+    "state_closed": "visszavonva",
+    "state_completed": "kész",
+    "state_merged": "közzétéve",
+    "state_open": "nyitott",
+    "withdraw": "Visszavonás"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Szankcionált entitások — személyek, szervezetek, rezsim-lefedettség és vállalati egyezések",
-    "top_sanction_regimes": "Fő szankcionálási rezsimek"
+    "top_sanction_regimes": "Fő szankcionálási rezsimek",
+    "doc_title": "Szankciós adatok minősége — Dargle",
+    "total_sanctioned_entities": "Összes szankcionált entitás",
+    "persons": "Személyek",
+    "organisations": "Szervezetek",
+    "matched_to_companies": "Vállalatokhoz rendelve",
+    "company_match_rate": "Vállalati egyezési arány"
   },
   "schema_panel": {
     "schema": "Séma",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "A pipeline-mutatók nem elérhetők.",
-    "no_events_recorded_in_the_window": "Nincs rögzített esemény az időablakban."
+    "no_events_recorded_in_the_window": "Nincs rögzített esemény az időablakban.",
+    "pipeline_health": "Pipeline állapota",
+    "events": "Események"
   },
   "sparql": {
-    "discoverable_json": "ugyanezt a dokumentációt adja vissza JSON-ként.",
     "endpoint": "Végpont",
     "endpoint_url": "Végpont URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Kérdezze le a Dargle által tükrözött nyílt adatkészleteket — az uniós jogot az EUR-Lexből (CELLAR), az EuroVoc tezauruszt és a Wikidatát — közvetlenül a böngészőből, vagy kösse a végpontot az OpenRefine-hoz, egy notebookhoz vagy saját eszközeihez. A Dargle saját, cégeket, szerződéseket és hatóságokat tartalmazó gráfját a Data Studióban lehet lekérdezni.",
     "limits": "Korlátok",
     "method": "Módszer",
-    "post": "POST",
     "query_cap_note": "4 KB-os lekérdezéskorlát; csak olvasható (SELECT / ASK / CONSTRUCT / DESCRIBE). Az UPDATE kulcsszavakat elutasítjuk.",
     "query_failed": "A lekérdezés nem sikerült:",
     "response": "Válasz",
@@ -2294,11 +2566,8 @@
     "no_rows": "A lekérdezés lefutott, és nem talált egyezést.",
     "query_returned_no_projected_columns": "A lekérdezés nem tért vissza projektált oszloppal.",
     "example_queries": "Példalekérdezések",
-    "click": "Kattintson a",
     "use_this_query": "Lekérdezés használata",
-    "drop_query_into_editor_hint": "gombra, hogy beillesszen egyet a fenti szerkesztőbe.",
     "vocabularies_note": "Minden tükör megőrzi forrása szókészletét: a CELLAR-ontológiát (cdm:) az uniós joghoz, a SKOS-t az EuroVochoz és a Wikidata saját tulajdonságait.",
-    "row": "sor",
     "triple_store_inventory": "Tripletároló-készlet — minden elnevezett gráf",
     "sanity_check_store_data": "Ellenőrzés: megmutatja, milyen adatok találhatók éppen a tárolóban.",
     "eu_act_by_celex": "Uniós jogi aktus CELEX-szám alapján",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Mit mond a Wikidata az Európai Bizottságról",
     "wikidata_facts_hint": "Közvetlen állítások a Wikidata tükréből. A Q8880 bármely Wikidata-azonosítóra lecserélhető.",
     "first_look": "Első pillantás a tárolóra",
-    "first_look_hint": "Tíz hármas közvetlenül a gráfból — a leggyorsabb ellenőrzés, hogy minden működik."
+    "first_look_hint": "Tíz hármas közvetlenül a gráfból — a leggyorsabb ellenőrzés, hogy minden működik.",
+    "method_details": "{post} {type} típusú törzzsel: {body}. A {get} ugyanezt a dokumentációt adja vissza JSON-ként.",
+    "rows_in_ms": "nincs sor ({ms} ms) | {count} sor ({ms} ms) | {count} sor ({ms} ms)",
+    "use_this_query_hint": "Kattintson erre: {button}, hogy egyet a fenti szerkesztőbe helyezzen."
   },
   "story_editor_toolbar": {
     "blockquote": "Blokk-idézet",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Áthúzott",
     "table": "Táblázat",
     "underline_u": "Aláhúzott (⌘U)",
-    "widget_from_pocket": "Widget Pocketből"
+    "widget_from_pocket": "Widget Pocketből",
+    "enter_url": "Adja meg az URL-t",
+    "bold": "Félkövér",
+    "italic": "Dőlt",
+    "underline": "Aláhúzott",
+    "bold_letter": "F",
+    "italic_letter": "D",
+    "underline_letter": "A",
+    "strikethrough_letter": "Á"
   },
   "studio_home": {
     "data_studio": "Adatstúdió",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Források",
     "this_project_has_no_queries_yet": "Ennek a projektnek még nincsenek lekérdezései.",
     "step_2_combine": "2 · Kombinálás",
-    "duckdb_sql_over": "— DuckDB SQL a következőn:",
     "your_sources": "az Ön forrásai",
-    "runs_in_your_browser": "(a böngészőjében fut)",
     "combining": "Kombinálás…",
     "run_combine": "Futtatás és kombinálás",
-    "rows": "sor",
     "step_3_plot": "3 · Ábrázolás",
     "chart": "Diagram",
     "nuts_column": "NUTS oszlop",
@@ -2402,7 +2679,13 @@
     "line": "Vonal",
     "correlation": "Korreláció",
     "stat": "Statisztika",
-    "map": "Térkép"
+    "map": "Térkép",
+    "untitled_plot": "Névtelen ábra",
+    "edit_the_join_keys": "szerkessze az összekapcsolási kulcsokat",
+    "pick_at_least_one_query": "Válasszon legalább egy lekérdezést a kombináláshoz",
+    "plot_fallback_name": "ábra",
+    "duckdb_sql_over_sources": "— DuckDB SQL ezeken: {sources} (a böngészőjében fut)",
+    "rows_count": "nincs sor | 1 sor | {count} sor"
   },
   "studio_project": {
     "studio": "Adatstúdió",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Írja meg a lekérdezését — Ctrl/Cmd+Enter a futtatáshoz",
     "running": "Futtatás…",
     "run_query": "Lekérdezés futtatása",
-    "rows": "sor",
-    "cols": "oszlop",
     "query_ran_no_rows": "A lekérdezés sikeresen lefutott — nem tért vissza sor.",
     "showing_first_100_of": "Az első 100 megjelenítése ennyiből:",
     "rows_2": "sor.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Elfogadás",
     "proposal_reject": "Elutasítás",
     "proposal_applying": "Alkalmazás…",
-    "proposal_error": "A módosítást nem sikerült menteni: {error}"
+    "proposal_error": "A módosítást nem sikerült menteni: {error}",
+    "rows_count": "nincs sor | 1 sor | {count} sor",
+    "columns_count": "nincs oszlop | 1 oszlop | {count} oszlop"
   },
   "studio_share_modal": {
     "share": "Megosztás",
@@ -2477,7 +2760,21 @@
     "div_yld": "Oszt. hoz.",
     "week_52_high": "52h csúcs",
     "week_52_low": "52h mély",
-    "all": "Összes"
+    "all": "Összes",
+    "period_months": "{n} hó",
+    "period_years": "{n} év",
+    "could_not_load_price_data": "{name}: nem sikerült betölteni az árfolyamadatokat.",
+    "no_price_data_in_period": "{name}: a kiválasztott időszakra nincs árfolyamadat.",
+    "open": "Nyitó",
+    "open_short": "Ny",
+    "high": "Legmagasabb",
+    "high_short": "Max",
+    "low": "Legalacsonyabb",
+    "low_short": "Min",
+    "close": "Záró",
+    "close_short": "Z",
+    "could_not_load_price_data_unnamed": "Nem sikerült betölteni ennek az entitásnak az árfolyamadatait.",
+    "no_price_data_in_period_unnamed": "Ehhez az entitáshoz a kiválasztott időszakra nincs árfolyamadat."
   },
   "table_controls_overlay": {
     "add_row": "+ Sor",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Címke hozzáadása…",
     "remove_tag_aria": "{tag} címke eltávolítása",
-    "tags": "Címkék"
+    "tags": "Címkék",
+    "max_tags_reached": "Elérte a legfeljebb {count} címkét. Távolítsa el, hogy újat adhasson hozzá. | Elérte a legfeljebb {count} címkét. Távolítsa el, hogy újat adhasson hozzá. | Elérte a legfeljebb {count} címkét. Távolítson el egyet, hogy újat adhasson hozzá."
   },
   "theme": {
     "dark": "Sötét",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Még nincs dedikált irányítópult.",
     "deeper_insights": "Mélyebb betekintés",
     "coming_soon": "hamarosan",
-    "no_configuration_yet": "Ennek a témának még nincs konfigurációja."
+    "no_configuration_yet": "Ennek a témának még nincs konfigurációja.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Téma — Dargle",
+    "open_dashboard": "A(z) {source} irányítópult megnyitása →"
   },
   "ticker_card": {
     "active": "Aktív",
@@ -2521,13 +2822,10 @@
     "close_financials": "Pénzügyek bezárása",
     "history": "Előzmények",
     "taking_longer_than_expected": "Tovább tart, mint vártuk…",
-    "data_as_of": "adatok eddig:",
     "link_copied": "Hivatkozás másolva",
     "copy_link": "Hivatkozás másolása",
     "copied": "Másolva!",
     "copy_link_to_this_view": "Hivatkozás másolása erre a nézetre",
-    "could_not_load_data_for": "Nem sikerült betölteni az adatokat ehhez:",
-    "this_entity": "ez az entitás",
     "annual_data": "Éves adatok",
     "metric": "Mutató",
     "averages": "Átlagok",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Átl. FCF-hozam",
     "avg_div_yield": "Átl. oszt. hozam",
     "free_cashflow": "Szabad pénzáramlás",
-    "net_margin": "Nettó árrés"
+    "net_margin": "Nettó árrés",
+    "years_short": "{n} év",
+    "entity_profile": "Entitásprofil",
+    "view_financial_overview": "Pénzügyi áttekintés",
+    "view_enterprise_valuation": "Vállalatértékelés",
+    "view_price_summary": "Árfolyam-összefoglaló",
+    "view_income_growth": "Eredmény és növekedés",
+    "view_cash_flow": "Pénzáramlás",
+    "view_balance_sheet": "Mérleg",
+    "view_fundamentals": "Alapmutatók",
+    "not_available": "n. a.",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "{year}. évi adatok",
+    "could_not_load_data_for_name": "Nem sikerült betölteni az adatokat: {name}.",
+    "could_not_load_data_for_this_entity": "Nem sikerült betölteni ennek az entitásnak az adatait."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Nem található ticker erre: &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Szerződésekből materializált hatóság-vállalat kereskedelmi kapcsolatok",
     "trade_edges": "Kereskedelmi élek",
     "counts_derive_live": "A darabszámok élőben származnak a szerződésenkénti",
-    "chain_no_materialised_cache": "láncból. Nincs materializált gyorsítótár; a számok mindig az aktuális gráfot tükrözik."
+    "chain_no_materialised_cache": "láncból. Nincs materializált gyorsítótár; a számok mindig az aktuális gráfot tükrözik.",
+    "doc_title": "Kereskedelmi élek adatminősége — Dargle",
+    "trade_pairs": "Kereskedelmi párok",
+    "total_eur_value": "Teljes érték EUR-ban",
+    "total_contracts": "Összes szerződés",
+    "live_counts_note": "A darabszámok élőben származnak a szerződésenkénti {chain} láncból. Nincs materializált gyorsítótár; a számok mindig az aktuális gráfot tükrözik."
   },
   "translations": {
     "label": "Fordítások",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Nem sikerült betölteni a hármastár statisztikáit:",
     "this_environment_has_no_rdf_store": "Ebben a környezetben nincs RDF-tár bekötve — a szankciós, beadványi és egyéb 2. fázisú RDF-gráfok csak ott léteznek, ahol a",
     "is_set_on_the_gmr_api_deployment": "be van állítva a fontem-api telepítésen. Az élő számokért nézze meg a staging vagy a prod irányítópultot.",
-    "assertions_in_this_graph": "állítás ebben a gráfban."
+    "assertions_in_this_graph": "állítás ebben a gráfban.",
+    "doc_title": "Hármastár — Dargle",
+    "subtitle": "RDF-leltár a Virtuoso tárban — összesítések, elnevezett gráfonkénti darabszámok, valamint az egyes gráfok osztály- és predikátumszerkezete. Forrás: SPARQL-lekérdezések ezeken: {graphs}.",
+    "load_error": "Nem sikerült betölteni a hármastár statisztikáit: {error}",
+    "no_rdf_store": "Ebben a környezetben nincs bekötött RDF-tár — a szankciós, beadványi és más 2. fázisú RDF-gráfok csak ott léteznek, ahol a(z) {setting} be van állítva a fontem-api telepítésen. Élő számokért nézze meg a staging vagy a prod irányítópultot.",
+    "total_triples": "Összes hármas",
+    "named_graphs": "Elnevezett gráfok",
+    "snapshot_taken": "Pillanatkép készült",
+    "no_type_assertions": "Ebben a gráfban nincs {predicate} állítás."
   },
   "user_profile": {
     "articles": "Cikkek",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Honnan származik",
     "home_region_hint": "Hagyja üresen az észlelt helyének használatához:",
-    "home_detected": "(az Ön helye alapján észlelve)"
+    "home_detected": "(az Ön helye alapján észlelve)",
+    "ent_request": "kérés",
+    "ent_data_project": "projekt",
+    "ent_other": "egyéb",
+    "activity_translated": "Lefordítva: {entity}",
+    "activity_post": "Kérés elküldve: {entity}",
+    "activity_put": "Kérés elküldve: {entity}",
+    "activity_patch": "Kérés elküldve: {entity}",
+    "activity_delete": "Kérés elküldve: {entity}",
+    "activity_query_added": "Lekérdezés hozzáadva: {entity}",
+    "activity_query_updated": "Lekérdezés frissítve: {entity}",
+    "activity_query_deleted": "Lekérdezés törölve: {entity}",
+    "activity_plot_added": "Ábra hozzáadva: {entity}",
+    "activity_plot_updated": "Ábra frissítve: {entity}",
+    "activity_plot_deleted": "Ábra törölve: {entity}",
+    "activity_other": "Módosítva: {entity}"
   },
   "valuation": {
     "averages": "Átlagok"
@@ -2738,7 +3080,8 @@
     "col_decision": "Döntés",
     "corrected_placeholder": "Javított € érték",
     "action_correct": "Javítás",
-    "action_bogus": "Hamis"
+    "action_bogus": "Hamis",
+    "decided_counts": "({corrected} javítva · {bogus} hamisnak megerősítve)"
   },
   "verify_email": {
     "confirming_your_email": "E-mail-cím megerősítése…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Tovább a Dargle",
     "the_link_may_have_expired": "Előfordulhat, hogy a hivatkozás lejárt, vagy már felhasználták. Jelentkezzen be, és kérjen új megerősítő e-mailt az oldal tetején lévő sávból.",
     "go_to_dargle": "Ugrás a Dargle",
-    "couldnt_confirm_your_email": "Nem sikerült megerősíteni az e-mail-címét"
+    "couldnt_confirm_your_email": "Nem sikerült megerősíteni az e-mail-címét",
+    "link_missing_token": "Ebből a hivatkozásból hiányzik a megerősítő token."
   },
   "wealth": {
     "load_error": "A vagyoni adatokat nem sikerült betölteni.",
@@ -3071,5 +3415,138 @@
     "submit": "Kérdezz",
     "sign_in_first": "Előbb jelentkezz be",
     "visitor_notice": "Nincs bejelentkezve. Kérdése privát marad, csak ez a böngésző és a Dargle adminisztrátorai látják, és van néhány ingyenes kérdése. Jelentkezzen be, hogy korlátlanul kérdezhessen, és a válaszait a fiókjában tarthassa."
+  },
+  "source_health": {
+    "no_runs": "nincs futás",
+    "just_now": "épp most",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "fut",
+    "run_failed": "sikertelen",
+    "freshness_hint": "frissesség: {age}",
+    "events_total": "összesen nincs esemény | összesen {count} esemény | összesen {count} esemény",
+    "last_30_days_unit": "30 nap",
+    "deadlettered_events": "nincs kézbesíthetetlen esemény | {count} kézbesíthetetlen esemény | {count} kézbesíthetetlen esemény"
+  },
+  "errors": {
+    "status": {
+      "400": "A kérést nem fogadtuk el.",
+      "401": "Kérjük, jelentkezzen be újra.",
+      "403": "Ehhez nincs jogosultsága.",
+      "404": "Nem található.",
+      "409": "Ez időközben megváltozott. Töltse újra az oldalt, és próbálja újra.",
+      "413": "Ez túl nagy a küldéshez.",
+      "422": "Az elküldött adatok egy része érvénytelen.",
+      "429": "Túl sok kérés. Várjon egy kicsit, és próbálja újra.",
+      "server": "Hiba történt nálunk. Próbálja újra később.",
+      "other": "A kérés sikertelen ({status} hiba)."
+    },
+    "session_expired": "A munkamenet lejárt. Kérjük, jelentkezzen be újra.",
+    "upload_failed": "A feltöltés nem sikerült. Próbálja újra.",
+    "verify_link_invalid": "A megerősítő hivatkozás érvénytelen vagy lejárt.",
+    "resend_failed": "Nem sikerült újraküldeni a megerősítő e-mailt.",
+    "reset_link_invalid": "A visszaállító hivatkozás érvénytelen vagy lejárt.",
+    "try_again": "Hiba történt. Kérjük, próbálja újra.",
+    "code": {
+      "account_banned": "Ezt a fiókot kitiltották.",
+      "account_locked": "Túl sok sikertelen bejelentkezési kísérlet. Próbálja újra {minutes} perc múlva.",
+      "invalid_credentials": "Érvénytelen e-mail-cím vagy jelszó.",
+      "email_registered": "Ezzel az e-mail-címmel már létezik fiók.",
+      "password_too_short": "A jelszónak legalább {min} karakterből kell állnia.",
+      "password_too_long": "A jelszó túl hosszú: legfeljebb {max} bájt lehet (ékezetes betűkkel vagy emojival kevesebb karakter).",
+      "google_sign_in_failed": "A Google-bejelentkezés nem sikerült. Próbálja újra.",
+      "google_email_unverified": "A Google nem erősítette meg ezt az e-mail-címet.",
+      "verify_link_invalid": "Ez a megerősítő hivatkozás érvénytelen, lejárt, vagy már felhasználták.",
+      "reset_link_invalid": "Ez a visszaállító hivatkozás érvénytelen, lejárt, vagy már felhasználták.",
+      "sign_in_required": "Ehhez jelentkezzen be.",
+      "email_not_verified": "Először erősítse meg az e-mail-címét.",
+      "account_restricted": "A fiókja ezt jelenleg nem teheti meg.",
+      "trust_level_new_user": "A fiókja ezt még nem teheti meg.",
+      "trust_level_commenter": "A fiókja ezt még nem teheti meg. Kicsit hosszabb részvétel után már megteheti.",
+      "trust_level_contributor": "Ehhez közreműködői fiók szükséges.",
+      "trust_level_moderator": "Ezt csak moderátorok tehetik meg.",
+      "trust_level_admin": "Ezt csak adminisztrátorok tehetik meg.",
+      "not_allowed": "Ehhez nincs hozzáférése.",
+      "store_unavailable": "Az adatszolgáltatás nem érhető el. Próbálja újra egy kis idő múlva.",
+      "ask_rate_limited": "Túl sok kérdés érkezett erről a címről. Próbálja újra később.",
+      "answer_owner_only": "Ezt csak a kérdező teheti meg.",
+      "answer_being_written": "Ez a válasz még készül. Próbálja újra, ha elkészült.",
+      "answer_no_text": "Ennek a válasznak még nincs szövege.",
+      "changed_since_opened": "Ez megváltozott, amióta megnyitotta. Töltse újra a legfrissebb változathoz.",
+      "review_behind": "A közzétett szöveg megváltozott, amióta ezt javasolták.",
+      "review_no_draft": "Nincs javasolható piszkozata.",
+      "review_draft_unchanged": "A piszkozata megegyezik a közzétett szöveggel.",
+      "review_nothing_yet": "Ebben a cikkben még nincs mit értékelni.",
+      "review_nothing_to_publish": "Ebben az értékelésben nincs mit közzétenni.",
+      "review_closed": "Ez az értékelés már le van zárva.",
+      "comment_empty": "A hozzászóláshoz szöveg szükséges.",
+      "name_required": "Adjon neki nevet.",
+      "owner_change_other": "Más tulajdonos szerepkörét nem módosíthatja. Ezt ő maga vagy egy adminisztrátor teheti meg.",
+      "owner_grant_owner_only": "Csak tulajdonos tehet valakit tulajdonossá.",
+      "owner_last": "Mindig lennie kell legalább egy tulajdonosnak. Előbb tegyen tulajdonossá egy másik tagot.",
+      "owner_remove_other": "Más tulajdonost nem távolíthat el. Ő maga kiléphet, vagy egy adminisztrátor eltávolíthatja.",
+      "title_too_short": "A cím túl rövid.",
+      "title_too_long": "A cím hosszabb {max} karakternél.",
+      "text_too_short": "A szöveg túl rövid.",
+      "text_too_long": "A szöveg hosszabb {max} karakternél.",
+      "appeal_too_short": "A fellebbezés túl rövid.",
+      "appeal_too_long": "A fellebbezés hosszabb {max} karakternél.",
+      "post_cooldown": "Rövid szünet után újra közzétehet bejegyzést.",
+      "posts_pending": "Várjon, amíg korábbi bejegyzéseit ellenőrizzük.",
+      "posts_hourly_limit": "Ebben az órában már sok bejegyzést tett közzé. Próbálja újra később.",
+      "discussion_not_open": "Ehhez a beszélgetéshez még nem lehet hozzászólni.",
+      "own_discussion_voice": "A saját beszélgetésének nem adhat hangot.",
+      "author_or_moderator_only": "Ezt csak a szerző vagy egy moderátor teheti meg.",
+      "own_post_report": "A saját bejegyzését nem jelentheti.",
+      "already_appealed": "Erre a bejegyzésre már fellebbeztek.",
+      "appeal_not_blocked": "Csak letiltott bejegyzés ellen lehet fellebbezni.",
+      "already_flagged": "Ezt már jelentette.",
+      "photo_post_removed": "Fényképet csak még elérhető bejegyzéshez lehet hozzáadni.",
+      "caption_too_long": "A képaláírás hosszabb {max} karakternél.",
+      "too_many_photos": "Egy bejegyzéshez legfeljebb {max} fénykép tartozhat.",
+      "photos_daily_limit": "Ma már sok fényképet adott hozzá. Próbálja újra holnap.",
+      "photo_type": "A fényképnek JPEG, PNG vagy WebP formátumú képnek kell lennie.",
+      "file_rejected": "Ez a fájl nem használható. Töltsön fel észszerű méretű JPEG, PNG, WebP vagy SVG képet.",
+      "issue_closed": "Ehhez a problémához már nem lehet új hozzászólást írni.",
+      "flower_cap": "Már mind a(z) {max} virágát odaadta ennek a történetnek.",
+      "too_many_regions": "Egyszerre legfeljebb {max} régiót követhet.",
+      "too_many_watches": "Egyszerre legfeljebb {max} követése lehet. Előbb távolítson el egyet.",
+      "visitor_message_too_long": "Ez az üzenet {length} karakteres; fiók nélkül a korlát {limit}. Hosszabb kérdésekhez jelentkezzen be.",
+      "visitor_rate_limited": "Túl sok kérdés érkezett az asszisztenshez erről a címről. A folytatáshoz jelentkezzen be, vagy próbálja újra később.",
+      "assistant_failed": "Az asszisztens hibába ütközött. Próbálja újra.",
+      "assistant_unavailable": "Az asszisztens jelenleg nem érhető el. Próbálja újra később.",
+      "turn_too_long": "Az asszisztens túl sokáig dolgozott, ezért leállt. Kérdezzen újra, esetleg kisebb lépésekben.",
+      "turn_restarted": "Az asszisztenst megszakította egy szerver-újraindítás. Kérdezzen újra.",
+      "turn_lost": "Az asszisztens abbahagyta a válaszadást, valószínűleg egy szerver-újraindítás miatt. Kérdezzen újra.",
+      "turn_failed": "Az asszisztens belső hibába ütközött, és a válasz félbeszakadt. Próbálja újra."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Erősítse meg e-mail-címét, hogy közzétehessen, hozzászólhasson és témákat követhessen. A hivatkozást a beérkező levelei között találja.",
+    "sent_check_inbox": "Elküldve — nézze meg a beérkező leveleit.",
+    "sending": "Küldés…",
+    "resend_email": "E-mail újraküldése"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Ez a mentett diagram a régi beágyazott formátumot használja, ezért már nem jeleníthető meg. Adja hozzá újra az adatminőségi irányítópultról."
+  },
+  "user_avatar": {
+    "signed_in": "Bejelentkezve"
+  },
+  "maplibre": {
+    "zoom_in": "Nagyítás",
+    "zoom_out": "Kicsinyítés",
+    "reset_bearing": "Húzza a térkép elforgatásához, kattintson az északi irány visszaállításához",
+    "toggle_attribution": "Forrásmegjelölés be/ki",
+    "map_feedback": "Visszajelzés a térképről",
+    "map": "Térkép",
+    "map_marker": "Térképjelölő",
+    "close_popup": "Felugró ablak bezárása",
+    "osm_attribution": "© {name} közreműködői"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Ismeretlen diagram"
+  },
+  "viz_embed": {
+    "unknown_type": "Ismeretlen vizualizációtípus."
   }
 }

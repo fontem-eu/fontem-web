@@ -3,8 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'GLEIF Data Quality — Dargle' })
+useDocTitle('gleif_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -25,40 +26,40 @@ const countryBars = computed(() => (data.value?.by_country || []).map(c => ({ la
         <PocketableChart
           chart="stat"
           chart-key="gleif_total"
-          :chart-props="{ value: data.total.toLocaleString(), label: 'Total Companies' }"
-          name="Total Companies"
+          :chart-props="{ value: fmtNum(data.total), label: $t('gleif_d_q.total_companies') }"
+          :name="$t('gleif_d_q.total_companies')"
         />
         <PocketableChart
           chart="stat"
           chart-key="gleif_with_lei"
-          :chart-props="{ value: data.with_lei.toLocaleString(), label: 'With LEI' }"
-          name="With LEI"
+          :chart-props="{ value: fmtNum(data.with_lei), label: $t('gleif_d_q.with_lei') }"
+          :name="$t('gleif_d_q.with_lei')"
         />
         <PocketableChart
           chart="stat"
           chart-key="gleif_subsidiary_links"
-          :chart-props="{ value: data.subsidiary_links.toLocaleString(), label: 'Subsidiary Links' }"
-          name="Subsidiary Links"
+          :chart-props="{ value: fmtNum(data.subsidiary_links), label: $t('gleif_d_q.subsidiary_links') }"
+          :name="$t('gleif_d_q.subsidiary_links')"
         />
         <PocketableChart
           chart="stat"
           chart-key="gleif_orphan_subsidiaries"
-          :chart-props="{ value: data.orphan_subsidiaries.toLocaleString(), label: 'Orphan Subsidiaries', color: '#d97706' }"
-          name="Orphan Subsidiaries"
+          :chart-props="{ value: fmtNum(data.orphan_subsidiaries), label: $t('gleif_d_q.orphan_subsidiaries'), color: '#d97706' }"
+          :name="$t('gleif_d_q.orphan_subsidiaries')"
         />
       </div>
       <div class="dq-gauges">
         <PocketableChart
           chart="gauge"
           chart-key="gleif_lei_coverage"
-          :chart-props="{ value: leiPct, label: 'LEI Coverage' }"
-          name="LEI Coverage"
+          :chart-props="{ value: leiPct, label: $t('gleif_d_q.lei_coverage') }"
+          :name="$t('gleif_d_q.lei_coverage')"
         />
         <PocketableChart
           chart="gauge"
           chart-key="gleif_active"
-          :chart-props="{ value: activePct, label: 'Active Companies' }"
-          name="Active Companies"
+          :chart-props="{ value: activePct, label: $t('gleif_d_q.active_companies') }"
+          :name="$t('gleif_d_q.active_companies')"
         />
       </div>
       <section class="dq-section">

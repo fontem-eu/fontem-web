@@ -23,7 +23,11 @@ import {
   deleteNamedQuery, validateNamedQuery, previewNamedQuery,
 } from '../api/community.js'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
+
+/** A query's status in the reader's language; one this page does not know
+ *  is shown as the server named it. */
+const statusLabel = (status) => (te(`feeds.status_${status}`, 'en') ? t(`feeds.status_${status}`) : status)
 
 const ENGINES = ['sql', 'cypher', 'sparql']
 // Mirrors src/services/feed_contract.py WAIVABLE. Everything else is
@@ -189,7 +193,7 @@ function fmtDate(iso) {
           >
             <span class="fq-item-name">{{ q.name || q.slug }}</span>
             <span class="fq-chips">
-              <span class="fq-chip" :class="`is-${q.status}`">{{ q.status }}</span>
+              <span class="fq-chip" :class="`is-${q.status}`">{{ statusLabel(q.status) }}</span>
               <span v-if="q.contract_ok" class="fq-chip is-ok" :title="$t('feeds.subscribable')">✓</span>
             </span>
             <code class="fq-item-slug">{{ q.slug }}</code>

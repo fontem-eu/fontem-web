@@ -2,6 +2,10 @@
 import { ref, onMounted } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { fmtMoney } from '../utils/format.js'
+import { fmtNum, useDocTitle } from './dq/dqFormat.js'
+import { apiError } from '../api/apiError.js'
+
+useDocTitle('data_quality.doc_title')
 
 const data = ref(null)
 const state = ref('loading')
@@ -9,18 +13,13 @@ const state = ref('loading')
 onMounted(async () => {
   try {
     const res = await fetch('/api/data-quality')
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    if (!res.ok) throw await apiError(res)
     data.value = await res.json()
     state.value = 'done'
-    document.title = 'Data Quality — Dargle'
   } catch {
     state.value = 'error'
   }
 })
-
-function fmtNum(n) {
-  return n != null ? n.toLocaleString() : '—'
-}
 </script>
 
 <template>
@@ -44,7 +43,8 @@ function fmtNum(n) {
         <div class="dq-stats">
           <div v-for="(count, label) in data.graph.nodes" :key="label" class="dq-stat">
             <span class="dq-stat__num">{{ fmtNum(count) }}</span>
-            <span class="dq-stat__label">{{ label }}</span>
+            <!-- A graph label (:Company, :Contract): an identifier. -->
+            <span class="dq-stat__label" translate="no">{{ label }}</span>
           </div>
           <div class="dq-stat">
             <span class="dq-stat__num">{{ fmtNum(data.graph.relationships) }}</span>
@@ -59,15 +59,15 @@ function fmtNum(n) {
         <div class="dq-kv">
           <div class="dq-kv__row">
             <span>{{ $t('data_quality.contract_date_range') }}</span>
-            <span>{{ data.freshness.contract_date_range?.earliest || '—' }} to {{ data.freshness.contract_date_range?.latest || '—' }}</span>
+            <span>{{ $t('data_quality.date_range', { from: data.freshness.contract_date_range?.earliest || '—', to: data.freshness.contract_date_range?.latest || '—' }) }}</span>
           </div>
           <div class="dq-kv__row">
             <span>{{ $t('data_quality.last_data_load') }}</span>
             <span>{{ data.freshness.latest_contract_load?.substring(0, 19) || '—' }}</span>
           </div>
           <div v-for="src in data.freshness.financial_sources" :key="src.source" class="dq-kv__row">
-            <span>{{ src.source }} financials</span>
-            <span>{{ fmtNum(src.n) }} years</span>
+            <span>{{ $t('data_quality.source_financials', { source: src.source }) }}</span>
+            <span>{{ $t('data_quality.years_count', { count: fmtNum(src.n) }, src.n ?? 0) }}</span>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ function fmtNum(n) {
           <div class="dq-stat" :class="{'dq-stat--warn': data.matching.same_as_pending > 0}">
             <router-link to="/admin/entity-resolution" style="text-decoration: none; color: inherit">
               <span class="dq-stat__num">{{ fmtNum(data.matching.same_as_pending) }}</span>
-              <span class="dq-stat__label">{{ $t('data_quality.pending_review_same_as_rarr') }}</span>
+              <span class="dq-stat__label">{{ $t('data_quality.pending_review_same_as') }}</span>
             </router-link>
           </div>
         </div>
@@ -148,7 +148,12 @@ function fmtNum(n) {
       <!-- ── Transparency note ── -->
       <section class="dq-section dq-section--wide dq-note">
         <h2>{{ $t('data_quality.about_this_data') }}</h2>
-        <p>{{ $t('data_quality.all_procurement_data_is_sourced_from') }}<a href="https://ted.europa.eu" target="_blank" rel="noopener">{{ $t('data_quality.ted_tenders_electronic_daily') }}</a>{{ $t('data_quality.the_eus_official_public_procurement_database_financial_data') }} <a href="https://www.gleif.org" target="_blank" rel="noopener">{{ $t('app.gleif') }}</a> {{ $t('data_quality.company_identifiers_and') }} <a href="https://www.sec.gov/edgar" target="_blank" rel="noopener">{{ $t('data_quality.sec_edgar') }}</a> / <a href="https://filings.xbrl.org" target="_blank" rel="noopener">{{ $t('app.esef') }}</a> {{ $t('data_quality.financial_statements') }}</p>
+        <i18n-t keypath="data_quality.sources_note" tag="p">
+          <template #ted><a href="https://ted.europa.eu" target="_blank" rel="noopener">{{ $t('data_quality.ted_tenders_electronic_daily') }}</a></template>
+          <template #gleif><a href="https://www.gleif.org" target="_blank" rel="noopener">{{ $t('app.gleif') }}</a></template>
+          <template #edgar><a href="https://www.sec.gov/edgar" target="_blank" rel="noopener">{{ $t('data_quality.sec_edgar') }}</a></template>
+          <template #esef><a href="https://filings.xbrl.org" target="_blank" rel="noopener">{{ $t('app.esef') }}</a></template>
+        </i18n-t>
         <p>{{ $t('data_quality.this_dashboard_shows_the_current_state') }}</p>
       </section>
     </div>

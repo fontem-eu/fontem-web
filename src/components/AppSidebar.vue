@@ -150,6 +150,7 @@ function isActive(path) {
         class="rail-item rail-account"
         data-testid="rail-account"
         :title="collapsed ? (authed ? (user?.name || user?.email) : $t('nav.log_in_settings')) : null"
+        :translate="collapsed && authed && (user?.name || user?.email) ? 'no' : null"
         @click="closeMobile"
       >
         <UserAvatar v-if="authed" :user="user" :size="24" class="rail-avatar" />
@@ -158,7 +159,7 @@ function isActive(path) {
              has theme, language and map palette for everyone, and on a
              phone it is where they live (the header gear is desktop-only,
              and the rail no longer carries a Preferences button). -->
-        <span class="rail-label">{{ authed ? (user?.name || $t('nav.account')) : $t('nav.log_in_settings') }}</span>
+        <span class="rail-label" :translate="authed && user?.name ? 'no' : null">{{ authed ? (user?.name || $t('nav.account')) : $t('nav.log_in_settings') }}</span>
       </router-link>
 
       <button

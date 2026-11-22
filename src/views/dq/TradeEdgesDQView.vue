@@ -2,11 +2,14 @@
 import { ref, onMounted } from 'vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, fmtEurWhole, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Trade Edges Data Quality — Dargle' })
+useDocTitle('trade_edges_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
-const fmtEur = (v) => v != null ? new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v) : '-'
+const fmtEur = (v) => fmtEurWhole(v, '-')
+// The relationship chain the counts walk: a Cypher pattern, not words.
+const CHAIN = '(:Authority)-[:AWARDED]->(:Contract)-[:AWARDED_TO]->(:Company)'
 onMounted(async () => {
   try { const r = await fetch('/api/data-quality/trade-edges'); if (r.ok) data.value = await r.json() } catch { /* */ }
   loading.value = false
@@ -16,8 +19,10 @@ onMounted(async () => {
   <div class="dq"><header class="dq-hdr"><div><router-link to="/data-quality" class="dq-back">{{ $t('nav.back_data_quality') }}</router-link><h1>{{ $t('trade_edges_d_q.trade_edges') }}</h1><p class="dq-sub">{{ $t('trade_edges_d_q.materialized_authority_company_trade_rel') }}</p></div><ThemeToggle /></header>
     <div v-if="loading" class="dq-loading">{{ $t('app.loading_2') }}</div>
     <template v-else-if="data">
-      <div class="dq-stats"><PocketableChart chart-key="trade_pairs" chart="stat" :chart-props="{ value: (data.trade_pairs || 0).toLocaleString(), label: 'Trade Pairs' }" name="Trade Pairs" /><PocketableChart chart-key="trade_total_eur" chart="stat" :chart-props="{ value: fmtEur(data.total_eur), label: 'Total EUR Value' }" name="Total EUR Value" /><PocketableChart chart-key="trade_total_contracts" chart="stat" :chart-props="{ value: (data.total_contracts || 0).toLocaleString(), label: 'Total Contracts' }" name="Total Contracts" /></div>
-      <p class="dq-note">{{ $t('trade_edges_d_q.counts_derive_live') }} <code>(:Authority)-[:AWARDED]-&gt;(:Contract)-[:AWARDED_TO]-&gt;(:Company)</code> {{ $t('trade_edges_d_q.chain_no_materialised_cache') }}</p>
+      <div class="dq-stats"><PocketableChart chart-key="trade_pairs" chart="stat" :chart-props="{ value: fmtNum(data.trade_pairs || 0), label: $t('trade_edges_d_q.trade_pairs') }" :name="$t('trade_edges_d_q.trade_pairs')" /><PocketableChart chart-key="trade_total_eur" chart="stat" :chart-props="{ value: fmtEur(data.total_eur), label: $t('trade_edges_d_q.total_eur_value') }" :name="$t('trade_edges_d_q.total_eur_value')" /><PocketableChart chart-key="trade_total_contracts" chart="stat" :chart-props="{ value: fmtNum(data.total_contracts || 0), label: $t('trade_edges_d_q.total_contracts') }" :name="$t('trade_edges_d_q.total_contracts')" /></div>
+      <i18n-t keypath="trade_edges_d_q.live_counts_note" tag="p" class="dq-note">
+        <template #chain><code>{{ CHAIN }}</code></template>
+      </i18n-t>
     </template>
   </div>
 </template>

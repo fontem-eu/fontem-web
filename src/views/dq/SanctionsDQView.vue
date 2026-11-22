@@ -3,8 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import SourcePipelinePanel from '../../components/SourcePipelinePanel.vue'
 import ThemeToggle from '../../components/ThemeToggle.vue'
 import PocketableChart from '../../components/charts/PocketableChart.vue'
+import { fmtNum, useDocTitle } from './dqFormat.js'
 
-onMounted(() => { document.title = 'Sanctions Data Quality — Dargle' })
+useDocTitle('sanctions_d_q.doc_title')
 const data = ref(null)
 const loading = ref(true)
 onMounted(async () => {
@@ -23,29 +24,29 @@ const regimeBars = computed(() => (data.value?.top_regimes || []).map(r => ({ la
       <div class="dq-stats"><PocketableChart
         chart="stat"
         chart-key="sanctions_total"
-        :chart-props="{ value: data.total.toLocaleString(), label: 'Total Sanctioned Entities' }"
-        name="Total Sanctioned Entities"
+        :chart-props="{ value: fmtNum(data.total), label: $t('sanctions_d_q.total_sanctioned_entities') }"
+        :name="$t('sanctions_d_q.total_sanctioned_entities')"
       /><PocketableChart
         chart="stat"
         chart-key="sanctions_persons"
-        :chart-props="{ value: data.persons.toLocaleString(), label: 'Persons' }"
-        name="Persons"
+        :chart-props="{ value: fmtNum(data.persons), label: $t('sanctions_d_q.persons') }"
+        :name="$t('sanctions_d_q.persons')"
       /><PocketableChart
         chart="stat"
         chart-key="sanctions_entities"
-        :chart-props="{ value: data.entities.toLocaleString(), label: 'Organisations' }"
-        name="Organisations"
+        :chart-props="{ value: fmtNum(data.entities), label: $t('sanctions_d_q.organisations') }"
+        :name="$t('sanctions_d_q.organisations')"
       /><PocketableChart
         chart="stat"
         chart-key="sanctions_matched"
-        :chart-props="{ value: data.matched_to_companies.toLocaleString(), label: 'Matched to Companies' }"
-        name="Matched to Companies"
+        :chart-props="{ value: fmtNum(data.matched_to_companies), label: $t('sanctions_d_q.matched_to_companies') }"
+        :name="$t('sanctions_d_q.matched_to_companies')"
       /></div>
       <div class="dq-gauges"><PocketableChart
         chart="gauge"
         chart-key="sanctions_match_rate"
-        :chart-props="{ value: matchPct, label: 'Company Match Rate' }"
-        name="Company Match Rate"
+        :chart-props="{ value: matchPct, label: $t('sanctions_d_q.company_match_rate') }"
+        :name="$t('sanctions_d_q.company_match_rate')"
       /></div>
       <section class="dq-section"><h2>{{ $t('sanctions_d_q.top_sanction_regimes') }}</h2><PocketableChart
         chart="bar_h"

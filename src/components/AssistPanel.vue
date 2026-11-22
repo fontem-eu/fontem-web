@@ -18,6 +18,7 @@ import {
   followAssistTurn,
   stopAssistTurn,
 } from '../api/community.js'
+import { apiError } from '../api/apiError.js'
 import { useAssistantContext } from '../composables/useAssistantContext.js'
 import { useStudioProposal } from '../composables/useStudioProposal.js'
 import { useSidebar } from '../composables/useSidebar.js'
@@ -86,7 +87,7 @@ function isNavigable(path) {
 
 // Script-scope translator. The template uses $t; the failure messages
 // below are set from script, so they need the composable form.
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 
 const reportContext = computed(() => props.reportContext ?? ctx.reportContext.value)
 const reportId = computed(() => props.reportId ?? ctx.reportId.value)
@@ -623,6 +624,10 @@ const streamPhase = ref(null)
 const streamDetail = ref('')
 const streamElapsed = ref(0)
 let elapsedTimer = null
+// "12s" / "12 s": the elapsed seconds as a unit in the UI language.
+const streamElapsedText = computed(() => new Intl.NumberFormat(locale.value || undefined, {
+  style: 'unit', unit: 'second', unitDisplay: 'narrow',
+}).format(streamElapsed.value))
 
 // Configure marked for safe rendering
 marked.setOptions({ breaks: true, gfm: true })
@@ -792,6 +797,7 @@ function toBubble(m) {
     ? {
         role: 'tool',
         name: m.content,
+        detail: toolStep(m.content),
         running: false,
         args: m.extras?.args || {},
         bytes: m.extras?.bytes || 0,
@@ -909,7 +915,7 @@ async function send(decisions) {
   loading.value = true
   error.value = null
   streamPhase.value = 'connecting'
-  streamDetail.value = 'Starting assistant...'
+  streamDetail.value = t('assist.phase.connecting')
   startElapsedTimer()
 
   await nextTick()
@@ -1191,14 +1197,14 @@ async function handleEvent(turn, eventType, eventData) {
   }
   if (eventType === 'stopped') {
     try { turn.stopped = JSON.parse(eventData) || {} } catch { turn.stopped = {} }
-    if (turn.stopped.reason === 'time' && turn.stopped.detail) error.value = turn.stopped.detail
+    if (turn.stopped.reason === 'time') error.value = codeText(turn.stopped.code, turn.stopped.detail)
     return
   }
   if (eventType === 'status' && eventData) {
     try {
       const status = JSON.parse(eventData)
       streamPhase.value = status.phase
-      streamDetail.value = status.detail || ''
+      streamDetail.value = phaseText(status)
       // Capture propose_edit proposals from tool_use events — and
       // surface them immediately. The card used to exist only after
       // the final merge at stream end, so nothing clickable appeared
@@ -1214,7 +1220,7 @@ async function handleEvent(turn, eventType, eventData) {
         turn.toolMsg = reactive({
           role: 'tool',
           name: status.tool,
-          detail: status.detail || status.tool,
+          detail: toolStep(status.tool, status.subject),
           elapsed: status.elapsed,
           running: true,
           expanded: false,
@@ -1283,7 +1289,7 @@ async function handleEvent(turn, eventType, eventData) {
       // written before a tool call lives in an earlier bubble.
       turn.turnText += chunkText
       streamPhase.value = 'streaming'
-      streamDetail.value = 'Writing response...'
+      streamDetail.value = t('assist.phase.streaming')
       await nextTick()
       scrollToBottom()
     } catch { /* skip malformed */ }
@@ -1294,8 +1300,7 @@ async function handleEvent(turn, eventType, eventData) {
     try {
       const meta = JSON.parse(eventData)
       if (meta.anonymous) {
-        signedOutNotice.value = meta.detail ||
-          'Signed-out assistant: read-only, no memory.'
+        signedOutNotice.value = t('assist.signed_out_notice')
       }
     } catch { /* skip malformed */ }
   } else if (eventType === 'navigate' && eventData) {
@@ -1352,7 +1357,10 @@ async function handleEvent(turn, eventType, eventData) {
       scrollToBottom()
     } catch { /* skip */ }
   } else if (eventType === 'error') {
-    try { error.value = JSON.parse(eventData).error } catch { /* skip */ }
+    try {
+      const failure = JSON.parse(eventData)
+      error.value = codeText(failure.code, failure.error)
+    } catch { /* skip */ }
   }
 }
 
@@ -1467,21 +1475,43 @@ async function stopTurn() {
 
 /** What to say when a turn is refused. A 429 explains itself: a spending cap
  *  says when it lifts; the daily cap shared by all signed-out visitors says
- *  that too, and that signing in is the other way on. The per-address limit
- *  sends its own words as a plain string. */
+ *  that too, and that signing in is the other way on. Anything else is said
+ *  by its code, in the reader's language (src/api/apiError.js). */
 async function refusalText(res) {
   // Another tab or device is waiting on a turn in this conversation.
   if (res.status === 409) return t('assist.turn_running')
-  if (res.status !== 429) return `HTTP ${res.status}`
-  let detail = null
-  try { detail = (await res.json()).detail } catch { detail = null }
-  if (detail?.reason === 'spend_cap') {
-    return t('ask.spend_cap', { date: allowanceDate(detail.reset_at, locale.value) })
+  const refusal = await apiError(res)
+  const reason = res.status === 429 ? refusal.detail?.reason : null
+  if (reason === 'spend_cap') {
+    return t('ask.spend_cap', { date: allowanceDate(refusal.detail.reset_at, locale.value) })
   }
-  if (detail?.reason === 'visitor_cap') {
-    return t('assist.visitor_cap', { date: allowanceDate(detail.reset_at, locale.value) })
+  if (reason === 'visitor_cap') {
+    return t('assist.visitor_cap', { date: allowanceDate(refusal.detail.reset_at, locale.value) })
   }
-  return typeof detail === 'string' ? detail : `HTTP ${res.status}`
+  return refusal.message
+}
+
+/** A tool call named in the reader's language: what the step does, and,
+ *  when the server says (`subject`), what it is about. The server's own
+ *  `detail` is the same in English. */
+function toolStep(name, subject) {
+  const key = `assist.tool_label.${String(name || '').split('__').pop()}`
+  const label = te(key, 'en') ? t(key) : t('assist.tool_label.other')
+  return subject ? t('assist.tool_step', { label, subject }) : label
+}
+
+/** The status line for a status event. */
+function phaseText(status) {
+  if (status.phase === 'tool_use') return toolStep(status.tool, status.subject)
+  const key = `assist.phase.${status.phase}`
+  return te(key, 'en') ? t(key) : ''
+}
+
+/** An error the stream named: its code's message, or, in English, the
+ *  server's own words; failing both, that the assistant ran into an error. */
+function codeText(code, english) {
+  if (code && te(`errors.code.${code}`, 'en')) return t(`errors.code.${code}`)
+  return locale.value === 'en' && english ? english : t('errors.code.assistant_failed')
 }
 
 function scrollToBottom() {
@@ -1650,7 +1680,7 @@ async function applyProposal(proposal, msgIndex, auto = false) {
     })
     decided(proposal, 'applied')
   } else {
-    error.value = `Edit failed: ${result.error}`
+    error.value = t('assist.edit_failed', { error: result.error })
   }
 }
 
@@ -2224,7 +2254,7 @@ defineExpose({ applyProposal, messages })
           </div>
           <div class="status-text">
             <span class="status-detail">{{ streamDetail || $t('app.working') }}</span>
-            <span v-if="streamElapsed > 0" class="status-elapsed">{{ streamElapsed }}s</span>
+            <span v-if="streamElapsed > 0" class="status-elapsed">{{ streamElapsedText }}</span>
           </div>
           <!-- Closing the tab no longer stops a turn, so this does. -->
           <button

@@ -5,7 +5,13 @@
     "last_7_days": "Last 7 days",
     "last_hour": "Last hour",
     "input_tokens": "Input tokens",
-    "output_tokens": "Output tokens"
+    "output_tokens": "Output tokens",
+    "tokens_unit": "tokens",
+    "tokens_axis": "Tokens",
+    "window_days": "{days}d",
+    "total_in": "In: {count}",
+    "total_out": "Out: {count}",
+    "load_failed": "Failed to load usage data"
   },
   "about": {
     "chip_company": "Search a company: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privacy & data policy",
     "theme": "Theme",
     "title": "Account & settings",
-    "your_activity": "Your activity"
+    "your_activity": "Your activity",
+    "palette_auto": "automatic",
+    "confirm_delete_account": "Permanently delete your account and ALL associated data (stories, comments, AI conversations, profile)? This cannot be undone."
   },
   "achievements": {
     "badges": "Badges",
@@ -294,7 +302,9 @@
     "working": "Working…",
     "xbrl_field_coverage": "XBRL Field Coverage (%)",
     "show_more": "Show more",
-    "loading_more": "Loading more…"
+    "loading_more": "Loading more…",
+    "public_open": "public",
+    "public_auth": "signed-in users"
   },
   "app_footer": {
     "about": "About",
@@ -304,10 +314,11 @@
     "footer": "Footer",
     "help": "Help",
     "independent": "Independent citizen initiative. Not affiliated with the European Union.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP Geolocation by {name}"
   },
   "article": {
-    "by": "by"
+    "by_author": "by {author}"
   },
   "article_quality": {
     "button": "Evaluate quality",
@@ -349,7 +360,21 @@
     "etl_runs": "Recent ETL Runs",
     "etl_runs_sub": "Last four runs of each scheduled job",
     "no_consumers": "No consumers registered yet.",
-    "no_etl_runs": "No ETL runs recorded yet."
+    "no_etl_runs": "No ETL runs recorded yet.",
+    "doc_title": "Assertion Monitor — Dargle",
+    "passing": "Passing",
+    "warnings": "Warnings",
+    "failing": "Failing",
+    "refreshed_at": "Last refresh: {when}",
+    "severity_block": "block",
+    "severity_warn": "warn",
+    "failing_since": "failing since {when}",
+    "failing_for_days": "failing for {count} day | failing for {count} days",
+    "lag_behind": "{count} behind",
+    "run_success": "Success",
+    "run_failed": "Failed",
+    "run_running": "Running",
+    "run_stuck": "Stuck"
   },
   "assist": {
     "untitled_chat": "New chat",
@@ -408,7 +433,41 @@
     "still_working": "Still working on your last message…",
     "reconnecting": "Reconnecting…",
     "connection_lost": "Lost the connection. The assistant may still be working: open this conversation again later to see its answer.",
-    "turn_running": "The assistant is still answering an earlier message in this conversation. Wait for it to finish, or stop it."
+    "turn_running": "The assistant is still answering an earlier message in this conversation. Wait for it to finish, or stop it.",
+    "phase": {
+      "connecting": "Starting the assistant…",
+      "streaming": "Writing the answer…",
+      "truncated": "The assistant produced no output this turn.",
+      "spent": "The assistant could not finish this answer within the steps one turn allows. Ask again more narrowly, or split the question."
+    },
+    "tool_label": {
+      "search_entities": "Searching entities",
+      "investigate_entity": "Investigating",
+      "find_paths": "Finding connections",
+      "propose_edit": "Proposing an edit",
+      "read_document": "Reading the story",
+      "list_stories": "Listing stories",
+      "create_story": "Creating a story",
+      "set_title": "Setting the title",
+      "set_abstract": "Setting the abstract",
+      "replace_body": "Writing the story",
+      "replace_part": "Editing a passage",
+      "insert_widget": "Adding a widget",
+      "insert_studio_plot": "Adding a chart",
+      "studio_propose_query": "Proposing a query",
+      "query_graph": "Probing the data store",
+      "calculate": "Calculating",
+      "ask_record_claims": "Noting what the data shows for each claim",
+      "ask_log_gap": "Noting missing data",
+      "ask_add_chart": "Drawing the chart",
+      "get_company": "Looking up a company",
+      "get_authority": "Looking up an authority",
+      "get_contracts": "Fetching contracts",
+      "explore_graph": "Exploring the graph",
+      "other": "Working"
+    },
+    "tool_step": "{label}: “{subject}”",
+    "edit_failed": "Edit failed: {error}"
   },
   "assist_panel": {
     "no_response": "No response received from assistant."
@@ -435,8 +494,6 @@
     "updated": "Updated",
     "value_scale": "Value scale",
     "map_view_of_the_curated_eurostat_datasets": "Map view of the curated Eurostat datasets. Pick a metric, a NUTS level, and a year.",
-    "no_datasets_registered_yet": "No datasets registered yet — the stats store is online but the seed hasn't been loaded. Run",
-    "to_populate_the_catalog": "to populate the catalog.",
     "pick_a_dataset": "— pick a dataset —",
     "backend_hasnt_computed_slice_stats": "Backend hasn't computed slice stats for this dataset yet — falls back to per-year auto-scale.",
     "unavailable": "(unavailable)",
@@ -475,7 +532,12 @@
     "theme_tax": "Taxes",
     "theme_tourism": "Tourism",
     "theme_transport": "Transport",
-    "theme_wealth": "Wealth"
+    "theme_wealth": "Wealth",
+    "no_datasets_run_command": "No datasets registered yet — the stats store is online but the seed hasn't been loaded. Run {command} to populate the catalog.",
+    "pocket_name_default": "Atlas map",
+    "pocket_name": "Atlas — {dataset}",
+    "pocket_name_year": "Atlas — {dataset} ({year})",
+    "document_title": "Atlas — Map European statistics on Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlas legend",
@@ -487,7 +549,8 @@
     "open_in_atlas": "Open in Atlas →",
     "atlas_map": "Atlas Map",
     "loading_map_data": "Loading map data…",
-    "no_data": "no data"
+    "no_data": "no data",
+    "dataset_required": "Atlas widget: dataset is required"
   },
   "authority_profile": {
     "authority_profile": "Contracting authority",
@@ -563,7 +626,9 @@
     "by_reporting_year": "By Reporting Year",
     "cdp_climate_disclosure": "CDP Climate Disclosure",
     "cdp_scores_and_climate_reporting_score_d": "CDP scores and climate reporting — score distribution and reporting years",
-    "score_distribution": "Score Distribution"
+    "score_distribution": "Score Distribution",
+    "doc_title": "CDP Data Quality — Dargle",
+    "companies_with_score": "Companies with CDP Score"
   },
   "chapter_rail": {
     "chapters": "Chapters",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "EU Cohesion Grants",
-    "grant": "grant",
-    "attained": "attained",
-    "eu_contribution": "EU contribution",
     "project": "Project",
     "fund": "Fund",
     "programme": "Programme",
     "eu_euro": "EU €",
-    "period": "Period"
+    "period": "Period",
+    "grants_attained": "no grants attained | {count} grant attained | {count} grants attained",
+    "eu_contribution_amount": "{amount} EU contribution"
   },
   "company_profile": {
     "company_not_found": "Company not found.",
@@ -595,7 +659,15 @@
     "mean": "Mean",
     "median": "Median",
     "min": "Min",
-    "per_type_summary": "Per-type summary"
+    "per_type_summary": "Per-type summary",
+    "doc_title": "Graph Connectedness — Dargle",
+    "subtitle": "How well each entity type is wired into the rest of the graph. Isolated = nodes with zero relationships. High isolation on a type usually means that data source landed but entity resolution hasn't caught up yet.",
+    "load_failed": "Failed to load connectedness",
+    "load_error": "Couldn't load connectedness: {error}",
+    "total_nodes": "Total Nodes",
+    "snapshot_note": "Snapshot from {when} · refreshed hourly",
+    "p95": "p95",
+    "histogram_help": "How many nodes fall in each connection-count bucket. A pile stuck on \"0\" means many orphans for that type; a long right tail means a few hubs dominate."
   },
   "contract": {
     "supplier_not_disclosed": "Supplier not disclosed in the notice",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "No EU public procurement data found for this company.",
     "top_authority": "Top Authority",
     "top_sector_cpv": "Top Sector (CPV)",
-    "type": "Type"
+    "type": "Type",
+    "pocket_name": "{name} — Contracts",
+    "contractor": "Contractor",
+    "authority": "Authority",
+    "ted_thresholds_note": "TED covers contracts above {services} (services) / {works} (works) across {count} EU member states.",
+    "date": "Date",
+    "title": "Title",
+    "value": "Value",
+    "open_contract_details": "Open contract details {id}",
+    "details_link": "Details →",
+    "view_details_link": "View details →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Contract Value Over Time (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Single-bidder rate and risk indicators per the EC Single Market Scoreboard / ECA CRI methodology — an indicator is a prompt to look, not proof of wrongdoing.",
     "ted_contracts": "TED Contracts",
     "tender_integrity": "Tender Integrity",
-    "total_eur_by_country_top_15": "Total EUR by Country (Top 15)"
+    "total_eur_by_country_top_15": "Total EUR by Country (Top 15)",
+    "doc_title": "TED Contracts Data Quality — Dargle",
+    "field_value_eur": "Value (EUR)",
+    "field_cpv": "CPV code",
+    "field_publication_date": "Publication date",
+    "field_title": "Title",
+    "field_country": "Country",
+    "flag_single_bidder": "Single bidder",
+    "flag_non_open": "Non-open procedure",
+    "flag_no_call": "No call for bids",
+    "flag_price_only": "Lowest-price only",
+    "flag_count": "{count} flag | {count} flags",
+    "total_contracts": "Total Contracts",
+    "total_eur_value": "Total EUR Value",
+    "countries": "Countries",
+    "undisclosed_value": "Undisclosed Value",
+    "single_bidder_rate": "Single-bidder rate",
+    "single_bidder_contracts": "Single-bidder contracts",
+    "bidder_count_coverage": "Bidder-count coverage",
+    "procedure_type_coverage": "Procedure-type coverage",
+    "eur_conversion_success": "EUR Conversion Success",
+    "value_disclosed": "Value Disclosed",
+    "contracts": "Contracts"
   },
   "cookie_consent_banner": {
     "accept": "Accept",
@@ -701,11 +805,11 @@
     "mild": "mild",
     "moderate": "moderate",
     "strong": "strong",
-    "inverse": "inverse",
     "self": "same variable",
     "hint": "Hover or tap a cell for the exact value.",
     "pick_at_least_two_numeric_columns": "Pick at least two numeric columns to correlate.",
-    "pearson_r": "Pearson r"
+    "pearson_r": "Pearson r",
+    "inverse_strength": "{strength} (inverse)"
   },
   "countries": {
     "title": "Countries",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", the EU's official public procurement database. Financial data comes from",
     "company_identifiers_and": "(company identifiers) and",
     "financial_statements": "(financial statements).",
-    "this_dashboard_shows_the_current_state": "This dashboard shows the current state of the knowledge graph. Data is loaded daily from TED and refreshed periodically from GLEIF. All records are traceable to their source via TED notice IDs and LEI numbers."
+    "this_dashboard_shows_the_current_state": "This dashboard shows the current state of the knowledge graph. Data is loaded daily from TED and refreshed periodically from GLEIF. All records are traceable to their source via TED notice IDs and LEI numbers.",
+    "filing_field_revenue": "Revenue",
+    "filing_field_net_income": "Net income",
+    "filing_field_total_assets": "Total assets",
+    "filing_field_equity": "Equity",
+    "filing_field_operating_cashflow": "Operating cash flow",
+    "financial_years": "Financial Years",
+    "filings": "Filings",
+    "doc_title": "Data Quality — Dargle",
+    "date_range": "{from} to {to}",
+    "source_financials": "{source} financials",
+    "years_count": "{count} year | {count} years",
+    "sources_note": "All procurement data is sourced from {ted}, the EU's official public procurement database. Financial data comes from {gleif} (company identifiers) and {edgar} / {esef} (financial statements).",
+    "pending_review_same_as": "Pending review (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Data freshness",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Live status of every data-quality assertion — only failures shown, with descriptions and failing-since. Refreshed every 4 hours.",
     "dashboards": "Dashboards",
     "dashboards_sub": "Pick a dashboard — one per data pipeline, plus a cross-source overview.",
-    "overview": "Overview"
+    "overview": "Overview",
+    "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
     "data_view": "Data view",
@@ -939,7 +1057,13 @@
     "use_the": "Use the",
     "reviewed": "Reviewed",
     "pending": "Pending",
-    "tool_to_review_pending_duplicates": "tool to review pending duplicates."
+    "tool_to_review_pending_duplicates": "tool to review pending duplicates.",
+    "doc_title": "Deduplication Data Quality — Dargle",
+    "pending_review": "Pending Review",
+    "total_same_as": "Total SAME_AS",
+    "reviewed_share": "Reviewed ({pct})",
+    "pending_share": "Pending ({pct})",
+    "review_tool_note": "Use the {tool} tool to review pending duplicates."
   },
   "communications": {
     "copy_link": "Copy link",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC financial statements — XBRL field coverage and filing trends",
-    "us_edgar_financials": "US EDGAR Financials"
+    "us_edgar_financials": "US EDGAR Financials",
+    "doc_title": "EDGAR Data Quality — Dargle",
+    "us_companies": "US Companies"
   },
   "entity_mention": {
     "remove_mention": "Remove mention"
@@ -1173,7 +1299,8 @@
     "your_name": "your name"
   },
   "entity_side": {
-    "entity_details": "Entity details"
+    "entity_details": "Entity details",
+    "open_full_profile": "Open full profile →"
   },
   "errata": {
     "icon_title": "This contract was modified — click to see what changed",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "EU ESEF Financials",
     "european_financial_statements_xbrl_cover": "European financial statements — XBRL coverage and country distribution",
-    "filings_by_country": "Filings by Country"
+    "filings_by_country": "Filings by Country",
+    "doc_title": "ESEF Data Quality — Dargle",
+    "eu_companies": "EU Companies"
   },
   "etl_runs_d_q": {
     "cronjob": "Cronjob",
@@ -1206,13 +1335,26 @@
     "status": "Status:",
     "status_2": "Status",
     "success": "Success",
-    "summary": "Summary"
+    "summary": "Summary",
+    "doc_title": "ETL Runs — Dargle Data Quality",
+    "subtitle": "Recent CronJob invocations from {table}. Replaces the legacy Uptime-Kuma pings; one row per loader run.",
+    "load_error": "Failed to load: {error}",
+    "runs_last_n": "Runs (last {count})",
+    "successful": "Successful",
+    "in_progress": "In progress",
+    "crashed_running_6h": "Crashed (running >6h)",
+    "status_crashed": "Crashed",
+    "no_runs": "No runs recorded yet. ETL CronJobs are still suspended, or the {table} table hasn't been bootstrapped — check the gitops infra bootstrap job."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "EU Cohesion Policy projects — funding, beneficiaries, and geographic distribution",
     "eu_knowledge_graph": "EU Knowledge Graph",
     "projects_by_country_top_15": "Projects by Country (Top 15)",
-    "projects_by_fund_top_10": "Projects by Fund (Top 10)"
+    "projects_by_fund_top_10": "Projects by Fund (Top 10)",
+    "doc_title": "EU Knowledge Graph Data Quality — Dargle",
+    "total_projects": "Total Projects",
+    "beneficiary_links": "Beneficiary Links",
+    "eu_contribution": "EU Contribution"
   },
   "feed": {
     "all_briefings": "All briefings",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Order applies to this group only; the same query can sit elsewhere at a different position.",
     "move_down": "Move down",
     "move_up": "Move up",
-    "n_queries": "{n} queries",
     "name": "Name",
     "named_queries": "Named queries",
     "named_queries_intro": "Curated queries that feeds subscribe to. Preview, validate against the feed contract, and publish.",
@@ -1284,13 +1425,24 @@
     "visibility": "Visibility",
     "waiver_placeholder": "Why this query does not need it",
     "waivers": "Waivers",
-    "waivers_hint": "A missing bind can be waived, but only with a written reason, which is stored with the verdict."
+    "waivers_hint": "A missing bind can be waived, but only with a written reason, which is stored with the verdict.",
+    "queries_count": "no queries | 1 query | {count} queries",
+    "visibility_public": "public",
+    "visibility_admin": "admin",
+    "status_draft": "draft",
+    "status_published": "published",
+    "status_retired": "retired"
   },
   "firds_d_q": {
     "by_instrument_type": "By Instrument Type",
     "esma_financial_instruments_reference_dat": "ESMA Financial Instruments Reference Data — ISIN coverage, instrument types, trading venues",
     "firds_instruments": "FIRDS Instruments",
-    "top_trading_venues_mic": "Top Trading Venues (MIC)"
+    "top_trading_venues_mic": "Top Trading Venues (MIC)",
+    "doc_title": "FIRDS Data Quality — Dargle",
+    "total_instruments_with_isin": "Total Instruments (with ISIN)",
+    "with_ticker": "With Ticker",
+    "without_ticker": "Without Ticker",
+    "ticker_coverage": "Ticker Coverage"
   },
   "flower_button": {
     "cap_tooltip": "You've given the maximum {max} flowers to this story",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Companies by Country (Top 30)",
     "gleif_companies": "GLEIF Companies",
-    "global_lei_directory_entity_identificati": "Global LEI directory — entity identification and corporate structure"
+    "global_lei_directory_entity_identificati": "Global LEI directory — entity identification and corporate structure",
+    "doc_title": "GLEIF Data Quality — Dargle",
+    "total_companies": "Total Companies",
+    "with_lei": "With LEI",
+    "subsidiary_links": "Subsidiary Links",
+    "orphan_subsidiaries": "Orphan Subsidiaries",
+    "lei_coverage": "LEI Coverage",
+    "active_companies": "Active Companies"
   },
   "grant": {
     "beneficiaries": "Received by",
@@ -1456,7 +1615,8 @@
     "procurement": "Procurement",
     "contracts": "Contracts",
     "business_map": "Business Map",
-    "discussions": "Discussions"
+    "discussions": "Discussions",
+    "no_financial_data": "No financial data available for this entity."
   },
   "income": {
     "revenue_amp_net_income": "Revenue &amp; Net Income"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Describe the issue in detail (markdown supported)",
     "entity_id": "Entity ID",
     "issue_type": "Issue type",
-    "title": "Title"
+    "title": "Title",
+    "type_incorrect_data": "Incorrect data",
+    "type_duplicate_entity": "Duplicate entity",
+    "type_missing_connection": "Missing connection",
+    "type_missing_entity": "Missing entity",
+    "type_other": "Other"
   },
   "issue_create_modal": {
     "eg_company": "e.g. company",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "No comments yet.",
     "post_comment": "Post Comment",
     "reject": "Reject",
-    "resolve": "Resolve"
+    "resolve": "Resolve",
+    "by_author": "by {author}",
+    "comments_heading": "Comments ({count})"
   },
   "issues": {
     "loading_issues": "Loading issues...",
     "no_issues_found": "No issues found.",
     "all": "All",
     "open": "Open",
-    "resolved": "Resolved"
+    "resolved": "Resolved",
+    "comments_count": "no comments | 1 comment | {count} comments",
+    "status_open": "open",
+    "status_resolved": "resolved",
+    "status_rejected": "rejected",
+    "status_closed": "closed",
+    "vote_score": "{count} votes | {count} vote | {count} votes"
   },
   "legislative_d_q": {
     "title": "EU Legislation",
@@ -1568,7 +1741,20 @@
     "by_year": "Acts by Year (since 2011)",
     "pipeline_ok": "Daily mirror sync healthy — last run",
     "pipeline_never": "Daily mirror sync has never run in this environment.",
-    "pipeline_bad": "Daily mirror sync problem"
+    "pipeline_bad": "Daily mirror sync problem",
+    "doc_title": "EU Legislation Data Quality — Dargle",
+    "latest_act": "Latest Act in Mirror",
+    "legal_acts_works": "Legal Acts (works)",
+    "language_versions": "Language Versions",
+    "published_formats": "Published Formats",
+    "mirror_triples": "Mirror Triples",
+    "acts_with_eli": "Acts with an ELI identifier",
+    "run_failed": "failed",
+    "run_running": "running",
+    "pipeline_ok_at": "Daily mirror sync healthy — last run {when}",
+    "pipeline_bad_status": "Daily mirror sync problem: {status} ({when})",
+    "span_range": "Coverage span: {from} → {to}",
+    "named_graph": "Named graph: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Changed by the assistant since you last looked",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Registrants resolved to a known company via the consolidator (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Registrant category mix",
     "top_declared_spenders": "Top declared spenders",
-    "by_declared_annual_lobbying_cost_ceiling": "By declared annual lobbying-cost ceiling."
+    "by_declared_annual_lobbying_cost_ceiling": "By declared annual lobbying-cost ceiling.",
+    "doc_title": "Lobbying Data Quality — Dargle",
+    "lobbyists": "Lobbyists",
+    "ep_pass_holders": "EP Pass Holders",
+    "matched_to_company": "Matched to Company",
+    "company_match_rate": "Company Match Rate",
+    "registrations": "Registrations"
   },
   "lobbyist": {
     "lobbyist": "Lobbyist",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "or continue with",
     "sign_in_with_token": "Sign in with token",
     "paste_a_jwt_token": "Paste a JWT token",
-    "go": "Go"
+    "go": "Go",
+    "manual_token_unsupported": "Manual-token sign-in is no longer supported. Use email + password or Google sign-in."
   },
   "mcp_tokens": {
     "title": "Connect your AI assistant",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderation Log",
     "no_flagged_content": "No flagged content.",
     "no_moderation_actions_yet": "No moderation actions yet.",
-    "review_flagged_content_and_moderation_hi": "Review flagged content and moderation history"
+    "review_flagged_content_and_moderation_hi": "Review flagged content and moderation history",
+    "no_reason_given": "No reason given",
+    "flags_count": "no flags | 1 flag | {count} flags",
+    "by_moderator": "by {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "No series to plot."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "No stories yet. Start your first one above.",
     "or_read_recent_public_stories": "Or read recent public stories →",
     "start_a_new_story": "Start a new story",
-    "story": "Story"
+    "story": "Story",
+    "dossiers": "Dossiers",
+    "untitled_analysis": "Untitled Analysis",
+    "untitled_dossier": "Untitled dossier"
   },
   "nav": {
     "account": "Account",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS classification — geographic coverage of companies and authorities",
     "nuts_regions": "NUTS Regions",
     "regions_by_level": "Regions by Level",
-    "top_nuts_0_regions_by_company_count": "Top NUTS 0 Regions by Company Count"
+    "top_nuts_0_regions_by_company_count": "Top NUTS 0 Regions by Company Count",
+    "doc_title": "NUTS Regions Data Quality — Dargle",
+    "total_regions": "Total Regions",
+    "companies_linked": "Companies Linked",
+    "authorities_linked": "Authorities Linked",
+    "company_coverage": "Company Coverage",
+    "level_n": "Level {level}"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI & Investment Funds",
     "subtitle": "Listings enrichment — security types, operating companies vs pooled vehicles",
     "by_security_type": "Listings by Security Type",
-    "funds_by_type": "Funds by Vehicle Type"
+    "funds_by_type": "Funds by Vehicle Type",
+    "doc_title": "OpenFIGI & Funds Data Quality — Dargle",
+    "listings": "Listings",
+    "companies_with_listing": "Companies with a Listing",
+    "investment_funds": "Investment Funds",
+    "fund_unit_listings": "Fund Unit Listings",
+    "field_coverage": "{field} Coverage",
+    "dual_label_alert": "⚠ {count} node carries BOTH {company} and {fund} — the relabel invariant is broken, run {command}. | ⚠ {count} nodes carry BOTH {company} and {fund} — the relabel invariant is broken, run {command}."
   },
   "overview_d_q": {
     "cohesion": "Cohesion",
@@ -1857,7 +2069,29 @@
     "projects": "projects",
     "companies": "Companies",
     "companies_2": "companies",
-    "graph_totals": "Graph totals"
+    "graph_totals": "Graph totals",
+    "doc_title": "Data Quality Overview — Dargle",
+    "overlap_contracts_cohesion": "Contracts + Cohesion",
+    "overlap_contracts_lobby": "Contracts + Lobby",
+    "overlap_listed_contracts": "Listed + Contracts",
+    "sanctions_matched": "Sanctions Matched",
+    "alpha2_codes": "Alpha-2 Codes",
+    "alpha3_codes": "Alpha-3 Codes",
+    "other_format": "Other Format",
+    "no_country": "No Country",
+    "alpha3_pct": "Alpha-3 %",
+    "alpha2_pct": "Alpha-2 %",
+    "companies_still_alpha_2": "{count} company still uses an alpha-2 country code instead of ISO 3166-1 alpha-3. | {count} companies still use alpha-2 country codes instead of ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Sanctions ({count} entity) | Sanctions ({count} entities)",
+    "cohesion_projects_heading": "Cohesion Projects ({count} project) | Cohesion Projects ({count} projects)",
+    "companies_heading": "Companies ({count} company) | Companies ({count} companies)",
+    "field_name": "Name",
+    "field_sanction_regime": "Sanction Regime",
+    "field_start_date": "Start Date",
+    "field_nuts_code": "NUTS Code",
+    "field_nuts_linked": "NUTS Linked",
+    "field_lei": "LEI",
+    "field_country": "Country"
   },
   "petitions": {
     "title": "Petitions",
@@ -1874,7 +2108,6 @@
     "legislation": "Legislation",
     "organizers": "Organizers",
     "funding": "Funding",
-    "sponsors": "sponsors",
     "official_page": "Official petition page",
     "answer_documented": "Commission answer documented, not yet linkable",
     "no_legislation": "No linked legislation yet.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "In short",
     "machine_summary": "Summary written by machine",
-    "not_in_language": "The register does not publish this initiative in your language; it is shown in English."
+    "not_in_language": "The register does not publish this initiative in your language; it is shown in English.",
+    "sponsors_count": "no sponsors | {count} sponsor | {count} sponsors"
   },
   "pocket_button": {
     "add_to_investigation": "Add to investigation",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Stock Prices",
     "subtitle": "EOD price layer — fetcher index freshness vs the graph-exported universe",
-    "detail": "Coverage Detail"
+    "detail": "Coverage Detail",
+    "doc_title": "Stock Prices Data Quality — Dargle",
+    "files_missing": "⚠ Price pipeline files missing on NFS (index: {index}, universe: {universe}) — check {universe_job} (02:30) and {fetcher_job} (03:00).",
+    "file_ok": "ok",
+    "file_missing": "MISSING",
+    "tickers_tracked": "Tickers Tracked",
+    "fresh_7d": "Fresh (≤7d)",
+    "stale_30d": "Stale (>30d)",
+    "no_data_on_yahoo": "No Data on Yahoo",
+    "universe_backlog": "Universe Backlog",
+    "freshness_7d": "Freshness (7d)",
+    "graph_universe_coverage": "Graph-Universe Coverage",
+    "coverage_detail": "{symbols} symbol wanted by the graph ({covered} already tracked) · latest bar overall: {latest} · never fetched: {never} | {symbols} symbols wanted by the graph ({covered} already tracked) · latest bar overall: {latest} · never fetched: {never}"
   },
   "privacy": {
     "access": "Access",
@@ -1954,7 +2200,6 @@
     "port": "Port",
     "privacy_policy": "Privacy Policy",
     "rectify": "Rectify",
-    "to_exercise_any_of_these_rights_contact_": "To exercise any of these rights, contact us at",
     "under_the_gdpr_you_have_the_right_to": "Under the GDPR, you have the right to:",
     "when_you_sign_in_we_collect_and_store": "When you sign in, we collect and store:",
     "your": "Your",
@@ -1996,7 +2241,8 @@
     "location": "5. Your approximate location",
     "location_estimate": "To put search results near you first, the search page asks our server which region you are probably in. The server looks up your IP address in a database kept on our own servers (DB-IP's IP to City Lite, under CC BY 4.0), so no outside service receives it, and answers with a region. The lookup is not saved.",
     "location_use": "Your browser then sends the region with each search: results there rank higher, and nothing is left out. The region is kept out of our server logs. On the search page you can pick another region or turn this off; that choice stays in your browser.",
-    "location_basis": "legitimate interest in showing you relevant results (Art. 6(1)(f) GDPR)."
+    "location_basis": "legitimate interest in showing you relevant results (Art. 6(1)(f) GDPR).",
+    "exercise_rights_contact": "To exercise any of these rights, contact us at {email}."
   },
   "procurement_theme": {
     "public_procurement": "Public Procurement",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Winners rolled up to their ultimate parent — so \"Company X won €2M\" becomes \"Group Y won €400M across 30 subsidiaries\". Arrives as the ownership graph re-ingest lands.",
     "source_and_pipeline": "Source & pipeline",
     "ted_contracts_pipeline_health": "TED Contracts — pipeline health",
-    "open_operational_ted_dashboard": "Open the operational TED Contracts dashboard →"
+    "open_operational_ted_dashboard": "Open the operational TED Contracts dashboard →",
+    "doc_title": "Public Procurement — Dargle",
+    "flag_no_awarded_value": "No awarded value",
+    "flag_zero_value": "Zero value",
+    "flag_concession_negative": "Negative (concession) value",
+    "flag_value_disagreement": "Award disagrees with estimate",
+    "flag_implausible_magnitude": "Implausible magnitude",
+    "flag_unverified_single_signal": "Unverified single value",
+    "flagged_excluded": "{count} contract ({pct}) is flagged and excluded from the figures above. | {count} contracts ({pct}) are flagged and excluded from the figures above."
   },
   "profile": {
     "account_settings": "Account settings",
@@ -2072,7 +2326,8 @@
     "byo_title": "Use your own model instead",
     "byo_intro": "Optional. With a key from Anthropic, Mistral or OpenAI, the assistant uses that provider's model instead, billed to you by them.",
     "model_rate": "~{n} words/sec",
-    "model_short_context": "short memory ({n} tokens)"
+    "model_short_context": "short memory ({n} tokens)",
+    "enter_api_key": "Enter an API key."
   },
   "public_spending": {
     "intro": "Search EU companies, contracting authorities, lobbyists and EU-funded projects. Or browse what's big in your country first.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Carousel position",
-    "recently_published_data_stories": "Recently published data stories"
+    "recently_published_data_stories": "Recently published data stories",
+    "carousel": "carousel",
+    "show_story_n_of_total": "Show story {n} of {total}",
+    "story_n_of_total": "Story {n} of {total}"
   },
   "region_input": {
     "placeholder": "Search for a region or country",
@@ -2133,7 +2391,8 @@
   },
   "report": {
     "edit": "Edit",
-    "reading_time": "{n} min read"
+    "reading_time": "{n} min read",
+    "language_switch_rate_limited": "Too many requests just now — try that language again in a moment."
   },
   "report_editor": {
     "brief_abstract": "Brief abstract...",
@@ -2152,7 +2411,15 @@
     "region_label": "Region",
     "region_none": "none",
     "region_eu": "European Union",
-    "more_actions": "More actions"
+    "more_actions": "More actions",
+    "story_changed_elsewhere": "This story changed somewhere else.",
+    "text_not_saved_nothing_overwritten": "Your text has not been saved, and nothing was overwritten.",
+    "translation_marked_up_to_date": "Translation marked up to date",
+    "image_upload_failed": "Image upload failed: {error}",
+    "applied_locally_save_failed": "Apply succeeded locally but save failed: {error}",
+    "translation_saved": "Translation saved",
+    "story_saved": "Story saved",
+    "save_failed": "Save failed: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Set a new password",
@@ -2201,7 +2468,13 @@
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sanctioned entities — persons, organisations, regime coverage and company matching",
-    "top_sanction_regimes": "Top Sanction Regimes"
+    "top_sanction_regimes": "Top Sanction Regimes",
+    "doc_title": "Sanctions Data Quality — Dargle",
+    "total_sanctioned_entities": "Total Sanctioned Entities",
+    "persons": "Persons",
+    "organisations": "Organisations",
+    "matched_to_companies": "Matched to Companies",
+    "company_match_rate": "Company Match Rate"
   },
   "schema_panel": {
     "schema": "Schema",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Pipeline metrics unavailable.",
-    "no_events_recorded_in_the_window": "No events recorded in the window."
+    "no_events_recorded_in_the_window": "No events recorded in the window.",
+    "pipeline_health": "Pipeline health",
+    "events": "Events"
   },
   "sparql": {
-    "discoverable_json": "returns this same documentation as JSON.",
     "endpoint": "Endpoint",
     "endpoint_url": "Endpoint URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Query the open datasets Dargle mirrors — EU law from EUR-Lex (CELLAR), the EuroVoc thesaurus and Wikidata — from the browser, or plug the endpoint into OpenRefine, a notebook or your own tools. Dargle's own graph of companies, contracts and authorities is queried in Data Studio.",
     "limits": "Limits",
     "method": "Method",
-    "post": "POST",
     "query_cap_note": "4 KB query cap; read-only (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE keywords are rejected.",
     "query_failed": "Query failed:",
     "response": "Response",
@@ -2294,11 +2566,8 @@
     "no_rows": "The query ran and matched nothing.",
     "query_returned_no_projected_columns": "Query returned no projected columns.",
     "example_queries": "Example queries",
-    "click": "Click",
     "use_this_query": "Use this query",
-    "drop_query_into_editor_hint": "to drop one into the editor above.",
     "vocabularies_note": "Each mirror keeps its source's vocabulary: the CELLAR ontology (cdm:) for EU law, SKOS for EuroVoc and Wikidata's own properties.",
-    "row": "row",
     "triple_store_inventory": "Triple-store inventory — every named graph",
     "sanity_check_store_data": "Sanity check: shows what data lives in the store right now.",
     "eu_act_by_celex": "An EU act by its CELEX number",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "What Wikidata says about the European Commission",
     "wikidata_facts_hint": "Direct statements from the Wikidata mirror. Swap Q8880 for any Wikidata id.",
     "first_look": "First look at the store",
-    "first_look_hint": "Ten triples, straight from the graph — the quickest check that everything is wired up."
+    "first_look_hint": "Ten triples, straight from the graph — the quickest check that everything is wired up.",
+    "method_details": "{post} with a {type} body {body}. {get} returns this same documentation as JSON.",
+    "rows_in_ms": "no rows in {ms} ms | {count} row in {ms} ms | {count} rows in {ms} ms",
+    "use_this_query_hint": "Click {button} to drop one into the editor above."
   },
   "story_editor_toolbar": {
     "blockquote": "Blockquote",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Strikethrough",
     "table": "Table",
     "underline_u": "Underline (⌘U)",
-    "widget_from_pocket": "Widget from pocket"
+    "widget_from_pocket": "Widget from pocket",
+    "enter_url": "Enter URL",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Data Studio",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Sources",
     "this_project_has_no_queries_yet": "This project has no queries yet.",
     "step_2_combine": "2 · Combine",
-    "duckdb_sql_over": "— DuckDB SQL over",
     "your_sources": "your sources",
-    "runs_in_your_browser": "(runs in your browser)",
     "combining": "Combining…",
     "run_combine": "Run & combine",
-    "rows": "rows",
     "step_3_plot": "3 · Plot",
     "chart": "Chart",
     "nuts_column": "NUTS column",
@@ -2402,7 +2679,13 @@
     "line": "Line",
     "correlation": "Correlation",
     "stat": "Stat",
-    "map": "Map"
+    "map": "Map",
+    "untitled_plot": "Untitled plot",
+    "edit_the_join_keys": "edit the join keys",
+    "pick_at_least_one_query": "Pick at least one query to combine",
+    "plot_fallback_name": "plot",
+    "duckdb_sql_over_sources": "— DuckDB SQL over {sources} (runs in your browser)",
+    "rows_count": "no rows | 1 row | {count} rows"
   },
   "studio_project": {
     "studio": "Data Studio",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Write your query — Ctrl/Cmd+Enter to run",
     "running": "Running…",
     "run_query": "Run query",
-    "rows": "rows",
-    "cols": "cols",
     "query_ran_no_rows": "Query ran successfully — no rows returned.",
     "showing_first_100_of": "Showing first 100 of",
     "rows_2": "rows.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Accept",
     "proposal_reject": "Reject",
     "proposal_applying": "Applying…",
-    "proposal_error": "The change could not be saved: {error}"
+    "proposal_error": "The change could not be saved: {error}",
+    "rows_count": "no rows | 1 row | {count} rows",
+    "columns_count": "no columns | 1 column | {count} columns"
   },
   "studio_share_modal": {
     "share": "Share",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div Yld",
     "week_52_high": "52w High",
     "week_52_low": "52w Low",
-    "all": "All"
+    "all": "All",
+    "period_months": "{n}M",
+    "period_years": "{n}Y",
+    "could_not_load_price_data": "Could not load price data for {name}.",
+    "no_price_data_in_period": "No price data available for {name} in the selected period.",
+    "open": "Open",
+    "open_short": "O",
+    "high": "High",
+    "high_short": "H",
+    "low": "Low",
+    "low_short": "L",
+    "close": "Close",
+    "close_short": "C",
+    "could_not_load_price_data_unnamed": "Could not load price data for this entity.",
+    "no_price_data_in_period_unnamed": "No price data available for this entity in the selected period."
   },
   "table_controls_overlay": {
     "add_row": "+ Row",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Add a tag…",
     "remove_tag_aria": "Remove tag {tag}",
-    "tags": "Tags"
+    "tags": "Tags",
+    "max_tags_reached": "Maximum {count} tag reached. Remove it to add another. | Maximum {count} tag reached. Remove it to add another. | Maximum {count} tags reached. Remove one to add another."
   },
   "theme": {
     "dark": "Dark",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "No dedicated dashboard yet.",
     "deeper_insights": "Deeper insights",
     "coming_soon": "coming soon",
-    "no_configuration_yet": "This theme has no configuration yet."
+    "no_configuration_yet": "This theme has no configuration yet.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Theme — Dargle",
+    "open_dashboard": "Open the {source} dashboard →"
   },
   "ticker_card": {
     "active": "Active",
@@ -2521,13 +2822,10 @@
     "close_financials": "Close financials",
     "history": "History",
     "taking_longer_than_expected": "Taking longer than expected…",
-    "data_as_of": "data as of",
     "link_copied": "Link copied",
     "copy_link": "Copy link",
     "copied": "Copied!",
     "copy_link_to_this_view": "Copy link to this view",
-    "could_not_load_data_for": "Could not load data for",
-    "this_entity": "this entity",
     "annual_data": "Annual Data",
     "metric": "Metric",
     "averages": "Averages",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Avg FCF Yield",
     "avg_div_yield": "Avg Div. Yield",
     "free_cashflow": "Free Cashflow",
-    "net_margin": "Net Margin"
+    "net_margin": "Net Margin",
+    "years_short": "{n}Y",
+    "entity_profile": "Entity profile",
+    "view_financial_overview": "Financial Overview",
+    "view_enterprise_valuation": "Enterprise Valuation",
+    "view_price_summary": "Price Summary",
+    "view_income_growth": "Income & Growth",
+    "view_cash_flow": "Cash Flow",
+    "view_balance_sheet": "Balance Sheet",
+    "view_fundamentals": "Fundamentals",
+    "not_available": "N/A",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "data as of {year}",
+    "could_not_load_data_for_name": "Could not load data for {name}.",
+    "could_not_load_data_for_this_entity": "Could not load data for this entity."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "No tickers found for &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "Materialized authority-company trade relationships from contracts",
     "trade_edges": "Trade Edges",
     "counts_derive_live": "Counts derive live from the per-contract",
-    "chain_no_materialised_cache": "chain. No materialised cache; numbers always reflect the current graph."
+    "chain_no_materialised_cache": "chain. No materialised cache; numbers always reflect the current graph.",
+    "doc_title": "Trade Edges Data Quality — Dargle",
+    "trade_pairs": "Trade Pairs",
+    "total_eur_value": "Total EUR Value",
+    "total_contracts": "Total Contracts",
+    "live_counts_note": "Counts derive live from the per-contract {chain} chain. No materialised cache; numbers always reflect the current graph."
   },
   "translations": {
     "label": "Translations",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Could not load triple-store stats:",
     "this_environment_has_no_rdf_store": "This environment has no RDF store wired up — the sanctions, filings, and other Phase 2 RDF graphs only exist where",
     "is_set_on_the_gmr_api_deployment": "is set on the fontem-api deployment. Check the staging or prod dashboard for live numbers.",
-    "assertions_in_this_graph": "assertions in this graph."
+    "assertions_in_this_graph": "assertions in this graph.",
+    "doc_title": "Triple Store — Dargle",
+    "subtitle": "RDF inventory in the Virtuoso store — totals, per-named-graph counts, and the class/predicate shape of each graph. Sourced by SPARQL against {graphs}.",
+    "load_error": "Could not load triple-store stats: {error}",
+    "no_rdf_store": "This environment has no RDF store wired up — the sanctions, filings, and other Phase 2 RDF graphs only exist where {setting} is set on the fontem-api deployment. Check the staging or prod dashboard for live numbers.",
+    "total_triples": "Total triples",
+    "named_graphs": "Named graphs",
+    "snapshot_taken": "Snapshot taken",
+    "no_type_assertions": "No {predicate} assertions in this graph."
   },
   "user_profile": {
     "articles": "Articles",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "Where you're from",
     "home_region_hint": "Leave blank to use your detected location:",
-    "home_detected": "(detected from your location)"
+    "home_detected": "(detected from your location)",
+    "ent_request": "request",
+    "ent_data_project": "project",
+    "ent_other": "other",
+    "activity_translated": "Translated {entity}",
+    "activity_post": "Sent request {entity}",
+    "activity_put": "Sent request {entity}",
+    "activity_patch": "Sent request {entity}",
+    "activity_delete": "Sent request {entity}",
+    "activity_query_added": "Added query {entity}",
+    "activity_query_updated": "Updated query {entity}",
+    "activity_query_deleted": "Deleted query {entity}",
+    "activity_plot_added": "Added plot {entity}",
+    "activity_plot_updated": "Updated plot {entity}",
+    "activity_plot_deleted": "Deleted plot {entity}",
+    "activity_other": "Changed {entity}"
   },
   "valuation": {
     "averages": "Averages"
@@ -2738,7 +3080,8 @@
     "col_decision": "Decision",
     "corrected_placeholder": "Corrected € value",
     "action_correct": "Correct",
-    "action_bogus": "Bogus"
+    "action_bogus": "Bogus",
+    "decided_counts": "({corrected} corrected · {bogus} confirmed bogus)"
   },
   "verify_email": {
     "confirming_your_email": "Confirming your email…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Continue to Dargle",
     "the_link_may_have_expired": "The link may have expired or already been used. Sign in and request a new verification email from the banner at the top.",
     "go_to_dargle": "Go to Dargle",
-    "couldnt_confirm_your_email": "Couldn't confirm your email"
+    "couldnt_confirm_your_email": "Couldn't confirm your email",
+    "link_missing_token": "This link is missing its verification token."
   },
   "wealth": {
     "load_error": "The wealth figures could not be loaded.",
@@ -3071,5 +3415,138 @@
     "submit": "Ask",
     "sign_in_first": "Sign in first",
     "visitor_notice": "You're not signed in. Your question stays private to this browser and Dargle's administrators, and you get a few free questions. Sign in to ask without a limit and keep your answers in your account."
+  },
+  "source_health": {
+    "no_runs": "no runs",
+    "just_now": "just now",
+    "dlq_pct": "{pct} DLQ",
+    "run_running": "running",
+    "run_failed": "failed",
+    "freshness_hint": "freshness: {age}",
+    "events_total": "no events in total | {count} event in total | {count} events in total",
+    "last_30_days_unit": "30d",
+    "deadlettered_events": "no dead-lettered events | {count} dead-lettered event | {count} dead-lettered events"
+  },
+  "errors": {
+    "status": {
+      "400": "That request was not accepted.",
+      "401": "Please sign in again.",
+      "403": "You do not have permission to do that.",
+      "404": "Not found.",
+      "409": "This changed in the meantime. Reload and try again.",
+      "413": "That is too large to send.",
+      "422": "Some of what was sent is not valid.",
+      "429": "Too many requests. Wait a moment and try again.",
+      "server": "Something went wrong on our side. Try again later.",
+      "other": "The request failed (error {status})."
+    },
+    "session_expired": "Session expired. Please sign in again.",
+    "upload_failed": "The upload failed. Try again.",
+    "verify_link_invalid": "Verification link is invalid or expired.",
+    "resend_failed": "Could not resend the verification email.",
+    "reset_link_invalid": "Reset link is invalid or expired.",
+    "try_again": "Something went wrong. Please try again.",
+    "code": {
+      "account_banned": "This account has been banned.",
+      "account_locked": "Too many failed sign-in attempts. Try again in {minutes} minutes.",
+      "invalid_credentials": "Invalid email or password.",
+      "email_registered": "An account with this email already exists.",
+      "password_too_short": "The password must have at least {min} characters.",
+      "password_too_long": "The password is too long: at most {max} bytes (fewer characters if it has accents or emoji).",
+      "google_sign_in_failed": "Signing in with Google did not work. Try again.",
+      "google_email_unverified": "Google has not verified this email address.",
+      "verify_link_invalid": "This verification link is invalid, expired or already used.",
+      "reset_link_invalid": "This reset link is invalid, expired or already used.",
+      "sign_in_required": "Sign in to do this.",
+      "email_not_verified": "Confirm your email address first.",
+      "account_restricted": "Your account cannot do this at the moment.",
+      "trust_level_new_user": "Your account cannot do this yet.",
+      "trust_level_commenter": "Your account cannot do this yet. It can once you have taken part a little longer.",
+      "trust_level_contributor": "This needs a contributor account.",
+      "trust_level_moderator": "Only moderators can do this.",
+      "trust_level_admin": "Only administrators can do this.",
+      "not_allowed": "You do not have access to this.",
+      "store_unavailable": "The data service could not be reached. Try again in a moment.",
+      "ask_rate_limited": "Too many questions from this address. Try again later.",
+      "answer_owner_only": "Only the person who asked can do this.",
+      "answer_being_written": "This answer is still being written. Try again when it is done.",
+      "answer_no_text": "This answer has no text yet.",
+      "changed_since_opened": "This changed since you opened it. Reload to see the latest version.",
+      "review_behind": "The published text has changed since this was proposed.",
+      "review_no_draft": "You have no draft to propose.",
+      "review_draft_unchanged": "Your draft is the same as the published text.",
+      "review_nothing_yet": "This article has nothing to review yet.",
+      "review_nothing_to_publish": "There is nothing to publish in this review.",
+      "review_closed": "This review is already closed.",
+      "comment_empty": "A comment needs some text.",
+      "name_required": "Give it a name.",
+      "owner_change_other": "You cannot change another owner's role. They can change it themselves, or an administrator can.",
+      "owner_grant_owner_only": "Only an owner can make someone an owner.",
+      "owner_last": "There must always be at least one owner. Make another member an owner first.",
+      "owner_remove_other": "You cannot remove another owner. They can leave themselves, or an administrator can remove them.",
+      "title_too_short": "The title is too short.",
+      "title_too_long": "The title is longer than {max} characters.",
+      "text_too_short": "The text is too short.",
+      "text_too_long": "The text is longer than {max} characters.",
+      "appeal_too_short": "The appeal is too short.",
+      "appeal_too_long": "The appeal is longer than {max} characters.",
+      "post_cooldown": "You can post again after a short pause.",
+      "posts_pending": "Wait until your earlier posts have been checked.",
+      "posts_hourly_limit": "You have posted a lot this hour. Try again later.",
+      "discussion_not_open": "This discussion is not open for comments yet.",
+      "own_discussion_voice": "You cannot give your own discussion a voice.",
+      "author_or_moderator_only": "Only the author or a moderator can do this.",
+      "own_post_report": "You cannot report your own post.",
+      "already_appealed": "This post has already been appealed.",
+      "appeal_not_blocked": "Only a blocked post can be appealed.",
+      "already_flagged": "You have already reported this.",
+      "photo_post_removed": "Photos can only be added to a post that is still up.",
+      "caption_too_long": "The caption is longer than {max} characters.",
+      "too_many_photos": "A post can have at most {max} photos.",
+      "photos_daily_limit": "You have added many photos today. Try again tomorrow.",
+      "photo_type": "A photo must be a JPEG, PNG or WebP image.",
+      "file_rejected": "This file could not be used. Upload a JPEG, PNG, WebP or SVG image of a reasonable size.",
+      "issue_closed": "This issue is closed to new comments.",
+      "flower_cap": "You have given this story all {max} of your flowers.",
+      "too_many_regions": "You can watch at most {max} regions at once.",
+      "too_many_watches": "You can keep at most {max} watches at once. Remove one first.",
+      "visitor_message_too_long": "This message has {length} characters; without an account the limit is {limit}. Sign in to ask longer questions.",
+      "visitor_rate_limited": "Too many questions to the assistant from this address. Sign in to continue, or try again later.",
+      "assistant_failed": "The assistant ran into an error. Try again.",
+      "assistant_unavailable": "The assistant is not available right now. Try again later.",
+      "turn_too_long": "The assistant took too long and was stopped. Ask again, perhaps in smaller steps.",
+      "turn_restarted": "The assistant was interrupted by a server restart. Ask again.",
+      "turn_lost": "The assistant stopped answering, probably because a server restarted. Ask again.",
+      "turn_failed": "The assistant hit an internal error and the answer was cut short. Try again."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Confirm your email to publish, comment, and follow topics. Check your inbox for the link.",
+    "sent_check_inbox": "Sent — check your inbox.",
+    "sending": "Sending…",
+    "resend_email": "Resend email"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "This saved chart uses the old inline format and can no longer be displayed. Re-add it from the data-quality dashboard."
+  },
+  "user_avatar": {
+    "signed_in": "Signed in"
+  },
+  "maplibre": {
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "reset_bearing": "Drag to rotate map, click to reset north",
+    "toggle_attribution": "Toggle attribution",
+    "map_feedback": "Map feedback",
+    "map": "Map",
+    "map_marker": "Map marker",
+    "close_popup": "Close popup",
+    "osm_attribution": "© {name} contributors"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Unknown chart"
+  },
+  "viz_embed": {
+    "unknown_type": "Unknown visualization type."
   }
 }

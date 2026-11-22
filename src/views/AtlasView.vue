@@ -18,7 +18,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 // Always through the wrapper: it wires the web worker the region layers need.
-import { maplibregl, createMap, whenStyleReady } from '../lib/maplibre.js'
+import { maplibregl, createMap, whenStyleReady, osmAttribution } from '../lib/maplibre.js'
 import {
   fetchAvailability,
   fetchDatasets,
@@ -243,9 +243,10 @@ const pocketConfig = computed(() => {
 })
 const pocketName = computed(() => {
   const d = selectedDataset.value
-  if (!d) return 'Atlas Map'
-  const yr = year.value != null ? ` (${year.value})` : ''
-  return `Atlas — ${d.label}${yr}`
+  if (!d) return t('atlas.pocket_name_default')
+  return year.value != null
+    ? t('atlas.pocket_name_year', { dataset: d.label, year: String(year.value) })
+    : t('atlas.pocket_name', { dataset: d.label })
 })
 
 const allowedLevels = computed(() => {
@@ -743,7 +744,7 @@ function _createMap() {
           type: 'raster',
           tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors',
+          attribution: osmAttribution(),
         },
       },
       layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
@@ -755,7 +756,7 @@ function _createMap() {
 }
 
 onMounted(async () => {
-  document.title = 'Atlas — Map European statistics on Dargle'
+  document.title = t('atlas.document_title')
   noteMilestone('explored_map')
   _readUrl()
   _lastDataset = selected.value
@@ -819,8 +820,11 @@ onBeforeUnmount(() => {
       class="atlas-empty"
       data-testid="atlas-empty"
     >
-      {{ $t('atlas.no_datasets_registered_yet') }} <code>python -m src.stats_etl register-seed</code>
-      {{ $t('atlas.to_populate_the_catalog') }}
+      <i18n-t keypath="atlas.no_datasets_run_command" tag="span">
+        <template #command>
+          <code>{{ 'python -m src.stats_etl register-seed' }}</code>
+        </template>
+      </i18n-t>
     </div>
 
     <div v-else class="atlas-body">

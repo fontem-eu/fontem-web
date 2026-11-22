@@ -1,11 +1,13 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
-import { useLang } from '../composables/useLang.js'
+import { useLang, currentLang } from '../composables/useLang.js'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { listReports, createReport, listDossiers, createDossier, openReview } from '../api/community.js'
 import UnseenDot from '../components/UnseenDot.vue'
 
 const router = useRouter()
+const { t } = useI18n()
 
 const { lang: uiLang } = useLang()
 const stories = ref([])
@@ -38,7 +40,7 @@ async function startNewStory() {
   creating.value = true
   error.value = null
   try {
-    const story = await createReport('Untitled Analysis', '')
+    const story = await createReport(t('my_reports.untitled_analysis'), '')
     if (story?.id) {
       router.push(`/stories/${story.id}/edit`)
     }
@@ -53,7 +55,7 @@ async function startNewDossier() {
   creatingDossier.value = true
   error.value = null
   try {
-    const d = await createDossier('Untitled dossier')
+    const d = await createDossier(t('my_reports.untitled_dossier'))
     if (d?.id) router.push(`/dossiers/${d.id}`)
   } catch (err) {
     error.value = err.message
@@ -65,7 +67,7 @@ async function startNewDossier() {
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
+    return new Date(dateStr).toLocaleDateString(currentLang() || undefined, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -138,7 +140,7 @@ function truncate(text, maxLen = 140) {
     </div>
 
     <div v-if="dossiers.length" class="dossier-section" data-testid="dossier-list">
-      <h2 class="section-sub">{{ $t('investigations.dossier') }}s</h2>
+      <h2 class="section-sub">{{ $t('my_reports.dossiers') }}</h2>
       <div class="report-cards">
         <div
           v-for="d in dossiers"
@@ -174,7 +176,7 @@ function truncate(text, maxLen = 140) {
             {{ s.visibility ? $t(`app.${s.visibility}`) : $t('app.private') }}
           </span>
         </div>
-        <p v-if="s.abstract" class="card-abstract">{{ truncate(s.abstract) }}</p>
+        <p v-if="s.abstract" class="card-abstract" data-i18n-content>{{ truncate(s.abstract) }}</p>
         <div class="card-meta">
           <span v-if="s.author">{{ s.author.name || s.author }}</span>
           <span v-if="s.updated_at">&middot; {{ formatDate(s.updated_at) }}</span>

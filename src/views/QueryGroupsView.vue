@@ -33,6 +33,14 @@ const error = ref(null)
 const available = computed(
   () => allQueries.value.filter((q) => !members.value.some((m) => m.id === q.id)),
 )
+// Labels for the values the server stores; one the UI does not know is shown as sent.
+const VISIBILITY_KEYS = { public: 'feeds.visibility_public', admin: 'feeds.visibility_admin' }
+const STATUS_KEYS = {
+  draft: 'feeds.status_draft', published: 'feeds.status_published', retired: 'feeds.status_retired',
+}
+const visibilityLabel = (v) => (VISIBILITY_KEYS[v] ? t(VISIBILITY_KEYS[v]) : v)
+const statusLabel = (s) => (STATUS_KEYS[s] ? t(STATUS_KEYS[s]) : s)
+
 const memberIds = computed(() => members.value.map((m) => m.id))
 const membershipDirty = computed(() => {
   if (!selected.value) return false
@@ -41,7 +49,7 @@ const membershipDirty = computed(() => {
 })
 
 onMounted(async () => {
-  document.title = 'Query groups — Dargle'
+  document.title = `${t('feeds.query_groups')} — Dargle`
   await load()
 })
 
@@ -162,8 +170,8 @@ function move(index, delta) {
           >
             <span class="qg-item-name">{{ g.name || g.slug }}</span>
             <span class="qg-meta">
-              <span class="qg-chip">{{ g.visibility }}</span>
-              <span class="qg-muted">{{ $t('feeds.n_queries', { n: (g.queries || []).length }) }}</span>
+              <span class="qg-chip">{{ visibilityLabel(g.visibility) }}</span>
+              <span class="qg-muted">{{ $t('feeds.queries_count', (g.queries || []).length, { count: (g.queries || []).length }) }}</span>
             </span>
           </button>
         </li>
@@ -185,8 +193,8 @@ function move(index, delta) {
           <label class="qg-field qg-narrow">
             <span>{{ $t('feeds.visibility') }}</span>
             <select v-model="draft.visibility" data-testid="field-visibility">
-              <option value="public">public</option>
-              <option value="admin">admin</option>
+              <option value="public">{{ visibilityLabel('public') }}</option>
+              <option value="admin">{{ visibilityLabel('admin') }}</option>
             </select>
           </label>
           <label class="qg-field qg-narrow">
@@ -218,7 +226,7 @@ class="qg-btn qg-primary" :disabled="busy === 'save'" data-testid="save"
           <ol class="qg-members" data-testid="members">
             <li v-for="(m, i) in members" :key="m.id">
               <span class="qg-member-name">{{ m.name || m.slug }}</span>
-              <span class="qg-chip" :class="`is-${m.status}`">{{ m.status }}</span>
+              <span class="qg-chip" :class="`is-${m.status}`">{{ statusLabel(m.status) }}</span>
               <span class="qg-member-actions">
                 <button
 class="qg-mini" :disabled="i === 0" :data-testid="`up-${m.id}`"

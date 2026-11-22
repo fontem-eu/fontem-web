@@ -51,7 +51,7 @@ async function load() {
     country.value = await getCountry(code.value)
     state.value = 'ready'
   } catch (err) {
-    state.value = /HTTP 404/.test(err.message) ? 'notfound' : 'error'
+    state.value = err?.status === 404 ? 'notfound' : 'error'
   }
 }
 watch(code, load, { immediate: true })

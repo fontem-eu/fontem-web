@@ -5,7 +5,13 @@
     "last_7_days": "Pēdējās 7 dienas",
     "last_hour": "Pēdējā stunda",
     "input_tokens": "Ievades marķieri",
-    "output_tokens": "Izvades marķieri"
+    "output_tokens": "Izvades marķieri",
+    "tokens_unit": "marķieri",
+    "tokens_axis": "Marķieri",
+    "window_days": "{days} d.",
+    "total_in": "Ievade: {count}",
+    "total_out": "Izvade: {count}",
+    "load_failed": "Neizdevās ielādēt lietojuma datus"
   },
   "about": {
     "chip_company": "Meklē uzņēmumu: Siemens",
@@ -54,7 +60,9 @@
     "privacy": "Privātuma un datu politika",
     "theme": "Motīvs",
     "title": "Konts un iestatījumi",
-    "your_activity": "Jūsu aktivitāte"
+    "your_activity": "Jūsu aktivitāte",
+    "palette_auto": "automātiska",
+    "confirm_delete_account": "Neatgriezeniski dzēst jūsu kontu un VISUS saistītos datus (stāstus, komentārus, MI sarunas, profilu)? To nevar atsaukt."
   },
   "achievements": {
     "badges": "Nozīmītes",
@@ -294,7 +302,9 @@
     "working": "Strādā…",
     "xbrl_field_coverage": "XBRL lauku pārklājums (%)",
     "show_more": "Rādīt vairāk",
-    "loading_more": "Ielādē vēl…"
+    "loading_more": "Ielādē vēl…",
+    "public_open": "publisks",
+    "public_auth": "pierakstītiem lietotājiem"
   },
   "app_footer": {
     "about": "Par",
@@ -304,10 +314,11 @@
     "footer": "Kājene",
     "help": "Palīdzība",
     "independent": "Neatkarīga pilsoniska iniciatīva. Nav saistīta ar Eiropas Savienību.",
-    "sparql": "SPARQL"
+    "sparql": "SPARQL",
+    "ip_geolocation_by": "IP ģeolokācija: {name}"
   },
   "article": {
-    "by": "autors:"
+    "by_author": "autors: {author}"
   },
   "article_quality": {
     "button": "Novērtēt kvalitāti",
@@ -349,7 +360,21 @@
     "etl_runs": "Nesenie ETL izpildījumi",
     "etl_runs_sub": "Pēdējie četri katra plānotā darba izpildījumi",
     "no_consumers": "Patērētāji vēl nav reģistrēti.",
-    "no_etl_runs": "ETL izpildījumi vēl nav reģistrēti."
+    "no_etl_runs": "ETL izpildījumi vēl nav reģistrēti.",
+    "doc_title": "Apgalvojumu uzraugs — Dargle",
+    "passing": "Izpildās",
+    "warnings": "Brīdinājumi",
+    "failing": "Neizdodas",
+    "refreshed_at": "Pēdējā atsvaidzināšana: {when}",
+    "severity_block": "bloķē",
+    "severity_warn": "brīdina",
+    "failing_since": "neizdodas kopš {when}",
+    "failing_for_days": "neizdodas {count} dienu | neizdodas {count} dienas",
+    "lag_behind": "atpaliek par {count}",
+    "run_success": "Izdevās",
+    "run_failed": "Neizdevās",
+    "run_running": "Darbojas",
+    "run_stuck": "Iestrēdzis"
   },
   "assist": {
     "untitled_chat": "Jauna saruna",
@@ -408,7 +433,41 @@
     "still_working": "Joprojām strādā pie jūsu pēdējā ziņojuma…",
     "reconnecting": "Atjauno savienojumu…",
     "connection_lost": "Savienojums tika zaudēts. Asistents, iespējams, joprojām strādā: vēlāk atkārtoti atveriet šo sarunu, lai redzētu tā atbildi.",
-    "turn_running": "Asistents šajā sarunā vēl atbild uz iepriekšēju ziņojumu. Uzgaidiet, līdz tas beidz, vai apturiet to."
+    "turn_running": "Asistents šajā sarunā vēl atbild uz iepriekšēju ziņojumu. Uzgaidiet, līdz tas beidz, vai apturiet to.",
+    "phase": {
+      "connecting": "Palaiž asistentu…",
+      "streaming": "Raksta atbildi…",
+      "truncated": "Šajā gājienā asistents neko neizvadīja.",
+      "spent": "Asistents nespēja pabeigt šo atbildi vienā gājienā atļautajos soļos. Jautājiet šaurāk vai sadaliet jautājumu."
+    },
+    "tool_label": {
+      "search_entities": "Meklē entītijas",
+      "investigate_entity": "Izpēta",
+      "find_paths": "Meklē saiknes",
+      "propose_edit": "Ierosina labojumu",
+      "read_document": "Lasa stāstu",
+      "list_stories": "Uzskaita stāstus",
+      "create_story": "Veido stāstu",
+      "set_title": "Iestata virsrakstu",
+      "set_abstract": "Iestata kopsavilkumu",
+      "replace_body": "Raksta stāstu",
+      "replace_part": "Rediģē fragmentu",
+      "insert_widget": "Pievieno logrīku",
+      "insert_studio_plot": "Pievieno diagrammu",
+      "studio_propose_query": "Ierosina vaicājumu",
+      "query_graph": "Pārbauda datu krātuvi",
+      "calculate": "Aprēķina",
+      "ask_record_claims": "Pieraksta, ko dati rāda par katru apgalvojumu",
+      "ask_log_gap": "Atzīmē trūkstošos datus",
+      "ask_add_chart": "Zīmē diagrammu",
+      "get_company": "Meklē uzņēmumu",
+      "get_authority": "Meklē iestādi",
+      "get_contracts": "Iegūst līgumus",
+      "explore_graph": "Pēta grafu",
+      "other": "Strādā"
+    },
+    "tool_step": "{label}: „{subject}”",
+    "edit_failed": "Labošana neizdevās: {error}"
   },
   "assist_panel": {
     "no_response": "No asistenta netika saņemta atbilde."
@@ -435,8 +494,6 @@
     "updated": "Atjaunināts",
     "value_scale": "Vērtību skala",
     "map_view_of_the_curated_eurostat_datasets": "Kurēto Eurostat datu kopu kartes skats. Izvēlieties metriku, NUTS līmeni un gadu.",
-    "no_datasets_registered_yet": "Vēl nav reģistrēta neviena datu kopa — statistikas krātuve ir tiešsaistē, bet sākotnējie dati vēl nav ielādēti. Palaidiet",
-    "to_populate_the_catalog": "lai aizpildītu katalogu.",
     "pick_a_dataset": "— izvēlieties datu kopu —",
     "backend_hasnt_computed_slice_stats": "Aizmugursistēma vēl nav aprēķinājusi šķēluma statistiku šai datu kopai — tiek izmantota automātiskā mērogošana pa gadiem.",
     "unavailable": "(nav pieejams)",
@@ -475,7 +532,12 @@
     "theme_tax": "Nodokļi",
     "theme_tourism": "Tūrisms",
     "theme_transport": "Transports",
-    "theme_wealth": "Bagātība"
+    "theme_wealth": "Bagātība",
+    "no_datasets_run_command": "Vēl nav reģistrēta neviena datu kopa — statistikas krātuve darbojas, bet sākotnējie dati nav ielādēti. Palaidiet {command}, lai aizpildītu katalogu.",
+    "pocket_name_default": "Atlanta karte",
+    "pocket_name": "Atlants — {dataset}",
+    "pocket_name_year": "Atlants — {dataset} ({year})",
+    "document_title": "Atlants — Eiropas statistikas kartes Dargle"
   },
   "atlas_legend": {
     "atlas_legend": "Atlanta apzīmējumi",
@@ -487,13 +549,14 @@
     "open_in_atlas": "Atvērt Atlas →",
     "atlas_map": "Atlanta karte",
     "loading_map_data": "Ielādē kartes datus…",
-    "no_data": "nav datu"
+    "no_data": "nav datu",
+    "dataset_required": "Atlanta logrīks: datu kopa ir obligāta"
   },
   "authority_profile": {
-    "authority_profile": "Contracting authority",
-    "authority_not_found": "Authority not found",
-    "loading_authority_profile": "Loading authority…",
-    "no_contracts": "No contracts recorded for this authority yet."
+    "authority_profile": "Līgumslēdzēja iestāde",
+    "authority_not_found": "Iestāde nav atrasta",
+    "loading_authority_profile": "Ielādē iestādi…",
+    "no_contracts": "Šai iestādei vēl nav reģistrētu līgumu."
   },
   "balance": {
     "capital_structure": "Kapitāla struktūra"
@@ -563,7 +626,9 @@
     "by_reporting_year": "Pēc pārskata gada",
     "cdp_climate_disclosure": "CDP klimata atklāšana",
     "cdp_scores_and_climate_reporting_score_d": "CDP novērtējumi un klimata ziņojumi — novērtējumu sadalījums un pārskata gadi",
-    "score_distribution": "Novērtējumu sadalījums"
+    "score_distribution": "Novērtējumu sadalījums",
+    "doc_title": "CDP datu kvalitāte — Dargle",
+    "companies_with_score": "Uzņēmumi ar CDP novērtējumu"
   },
   "chapter_rail": {
     "chapters": "Nodaļas",
@@ -571,14 +636,13 @@
   },
   "cohesion_grants_panel": {
     "eu_cohesion_grants": "ES kohēzijas dotācijas",
-    "grant": "dotācija",
-    "attained": "iegūts",
-    "eu_contribution": "ES ieguldījums",
     "project": "Projekts",
     "fund": "Fonds",
     "programme": "Programma",
     "eu_euro": "ES €",
-    "period": "Periods"
+    "period": "Periods",
+    "grants_attained": "nav saņemtu dotāciju | saņemta {count} dotācija | saņemtas {count} dotācijas",
+    "eu_contribution_amount": "ES ieguldījums: {amount}"
   },
   "company_profile": {
     "company_not_found": "Uzņēmums nav atrasts.",
@@ -595,7 +659,15 @@
     "mean": "Vidējais",
     "median": "Mediāna",
     "min": "Min.",
-    "per_type_summary": "Kopsavilkums pēc tipa"
+    "per_type_summary": "Kopsavilkums pēc tipa",
+    "doc_title": "Grafa savienojamība — Dargle",
+    "subtitle": "Cik labi katra tipa entītijas ir sasaistītas ar pārējo grafu. Izolēti = mezgli bez neviena savienojuma. Augsta izolētība kādam tipam parasti nozīmē, ka datu avots ir ielādēts, bet entītiju sasaiste to vēl nav apstrādājusi.",
+    "load_failed": "Neizdevās ielādēt savienojamības datus",
+    "load_error": "Neizdevās ielādēt savienojamības datus: {error}",
+    "total_nodes": "Mezgli kopā",
+    "snapshot_note": "Momentuzņēmums: {when} · atsvaidzina katru stundu",
+    "p95": "95. procentile",
+    "histogram_help": "Cik mezglu iekrīt katrā savienojumu skaita intervālā. Liels kopums pie „0” nozīmē daudz izolētu šā tipa mezglu; gara labā aste — ka dominē daži centrālie mezgli."
   },
   "contract": {
     "supplier_not_disclosed": "Piegādātājs paziņojumā nav norādīts",
@@ -669,7 +741,17 @@
     "no_eu_public_procurement_data_found_for_": "Šim uzņēmumam nav atrasti ES publiskā iepirkuma dati.",
     "top_authority": "Galvenā iepirkuma iestāde",
     "top_sector_cpv": "Galvenā nozare (CPV)",
-    "type": "Tips"
+    "type": "Tips",
+    "pocket_name": "{name} — līgumi",
+    "contractor": "Izpildītājs",
+    "authority": "Iestāde",
+    "ted_thresholds_note": "TED aptver līgumus virs {services} (pakalpojumi) / {works} (būvdarbi) {count} ES dalībvalstīs.",
+    "date": "Datums",
+    "title": "Nosaukums",
+    "value": "Vērtība",
+    "open_contract_details": "Atvērt līguma informāciju {id}",
+    "details_link": "Sīkāk →",
+    "view_details_link": "Skatīt sīkāk →"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Līgumu vērtība laikā (EUR)",
@@ -687,7 +769,29 @@
     "single_bidder_rate_and_red_flag_indicators": "Viena pretendenta īpatsvars un riska rādītāji saskaņā ar EK Vienotā tirgus rezultātu pārskata / ECA CRI metodoloģiju — rādītājs ir mudinājums izpētīt, nevis pārkāpuma pierādījums.",
     "ted_contracts": "TED līgumi",
     "tender_integrity": "Konkursa integritāte",
-    "total_eur_by_country_top_15": "Kopā EUR pa valstīm (Top 15)"
+    "total_eur_by_country_top_15": "Kopā EUR pa valstīm (Top 15)",
+    "doc_title": "TED līgumu datu kvalitāte — Dargle",
+    "field_value_eur": "Vērtība (EUR)",
+    "field_cpv": "CPV kods",
+    "field_publication_date": "Publicēšanas datums",
+    "field_title": "Nosaukums",
+    "field_country": "Valsts",
+    "flag_single_bidder": "Viens pretendents",
+    "flag_non_open": "Neatklāta procedūra",
+    "flag_no_call": "Bez uzaicinājuma iesniegt piedāvājumus",
+    "flag_price_only": "Tikai zemākā cena",
+    "flag_count": "{count} riska rādītājs | {count} riska rādītāji",
+    "total_contracts": "Līgumi kopā",
+    "total_eur_value": "Kopējā vērtība EUR",
+    "countries": "Valstis",
+    "undisclosed_value": "Neatklāta vērtība",
+    "single_bidder_rate": "Viena pretendenta īpatsvars",
+    "single_bidder_contracts": "Viena pretendenta līgumi",
+    "bidder_count_coverage": "Pretendentu skaita pārklājums",
+    "procedure_type_coverage": "Procedūras veida pārklājums",
+    "eur_conversion_success": "Veiksmīga konvertēšana uz EUR",
+    "value_disclosed": "Atklāta vērtība",
+    "contracts": "Līgumi"
   },
   "cookie_consent_banner": {
     "accept": "Piekrist",
@@ -701,11 +805,11 @@
     "mild": "vāja",
     "moderate": "mērena",
     "strong": "spēcīga",
-    "inverse": "apgriezta",
     "self": "tas pats mainīgais",
     "hint": "Norādiet ar peli vai pieskarieties šūnai, lai redzētu precīzu vērtību.",
     "pick_at_least_two_numeric_columns": "Korelēšanai izvēlieties vismaz divas skaitliskas kolonnas.",
-    "pearson_r": "Pīrsona r"
+    "pearson_r": "Pīrsona r",
+    "inverse_strength": "{strength} (apgriezta)"
   },
   "countries": {
     "title": "Valstis",
@@ -869,7 +973,20 @@
     "the_eus_official_public_procurement_database_financial_data": ", ES oficiālā publisko iepirkumu datubāze. Finanšu dati nāk no",
     "company_identifiers_and": "(uzņēmumu identifikatori) un",
     "financial_statements": "(finanšu pārskati).",
-    "this_dashboard_shows_the_current_state": "Šis informācijas panelis parāda zināšanu grafa pašreizējo stāvokli. Dati tiek ielādēti katru dienu no TED un periodiski atsvaidzināti no GLEIF. Visi ieraksti ir izsekojami līdz to avotam, izmantojot TED paziņojumu ID un LEI numurus."
+    "this_dashboard_shows_the_current_state": "Šis informācijas panelis parāda zināšanu grafa pašreizējo stāvokli. Dati tiek ielādēti katru dienu no TED un periodiski atsvaidzināti no GLEIF. Visi ieraksti ir izsekojami līdz to avotam, izmantojot TED paziņojumu ID un LEI numurus.",
+    "filing_field_revenue": "Ieņēmumi",
+    "filing_field_net_income": "Tīrā peļņa",
+    "filing_field_total_assets": "Kopējie aktīvi",
+    "filing_field_equity": "Pašu kapitāls",
+    "filing_field_operating_cashflow": "Pamatdarbības naudas plūsma",
+    "financial_years": "Finanšu gadi",
+    "filings": "Iesniegumi",
+    "doc_title": "Datu kvalitāte — Dargle",
+    "date_range": "no {from} līdz {to}",
+    "source_financials": "{source} finanšu dati",
+    "years_count": "{count} gads | {count} gadi",
+    "sources_note": "Visi iepirkumu dati iegūti no {ted} — ES oficiālās publisko iepirkumu datubāzes. Finanšu dati iegūti no {gleif} (uzņēmumu identifikatori) un {edgar} / {esef} (finanšu pārskati).",
+    "pending_review_same_as": "Gaida pārskatīšanu (SAME_AS) →"
   },
   "data_quality_hub": {
     "data_freshness": "Datu svaigums",
@@ -927,7 +1044,8 @@
     "assertions_desc": "Katra datu kvalitātes apgalvojuma pašreizējais statuss — tiek rādītas tikai neveiksmes ar aprakstu un laiku, kopš kura tās pastāv. Atsvaidzina ik pēc 4 stundām.",
     "dashboards": "Informācijas paneļi",
     "dashboards_sub": "Izvēlieties informācijas paneli — vienu katram datu konveijeram, plus pārskatu starp avotiem.",
-    "overview": "Pārskats"
+    "overview": "Pārskats",
+    "doc_title": "Informācijas paneļi — Dargle"
   },
   "data_view_selector": {
     "data_view": "Datu skats",
@@ -939,7 +1057,13 @@
     "use_the": "Izmanto",
     "reviewed": "Pārbaudīts",
     "pending": "Gaida",
-    "tool_to_review_pending_duplicates": "rīks gaidošo dublikātu pārbaudei."
+    "tool_to_review_pending_duplicates": "rīks gaidošo dublikātu pārbaudei.",
+    "doc_title": "Dublikātu novēršanas datu kvalitāte — Dargle",
+    "pending_review": "Gaida pārskatīšanu",
+    "total_same_as": "SAME_AS kopā",
+    "reviewed_share": "Pārbaudīti ({pct})",
+    "pending_share": "Gaida ({pct})",
+    "review_tool_note": "Lai pārbaudītu gaidošos dublikātus, izmantojiet rīku {tool}."
   },
   "communications": {
     "copy_link": "Kopēt saiti",
@@ -1128,7 +1252,9 @@
   },
   "edgar_d_q": {
     "sec_financial_statements_xbrl_field_cove": "SEC finanšu pārskati — XBRL lauku pārklājums un iesniegumu tendences",
-    "us_edgar_financials": "ASV EDGAR finanšu dati"
+    "us_edgar_financials": "ASV EDGAR finanšu dati",
+    "doc_title": "EDGAR datu kvalitāte — Dargle",
+    "us_companies": "ASV uzņēmumi"
   },
   "entity_mention": {
     "remove_mention": "Noņemt pieminējumu"
@@ -1173,7 +1299,8 @@
     "your_name": "jūsu vārds"
   },
   "entity_side": {
-    "entity_details": "Entītes informācija"
+    "entity_details": "Entītes informācija",
+    "open_full_profile": "Atvērt pilnu profilu →"
   },
   "errata": {
     "icon_title": "Šis līgums tika grozīts — noklikšķiniet, lai redzētu, kas mainījās",
@@ -1191,7 +1318,9 @@
   "esef_d_q": {
     "eu_esef_financials": "ES ESEF finanšu dati",
     "european_financial_statements_xbrl_cover": "Eiropas finanšu pārskati — XBRL pārklājums un sadalījums pa valstīm",
-    "filings_by_country": "Iesniegumi pa valstīm"
+    "filings_by_country": "Iesniegumi pa valstīm",
+    "doc_title": "ESEF datu kvalitāte — Dargle",
+    "eu_companies": "ES uzņēmumi"
   },
   "etl_runs_d_q": {
     "cronjob": "CronJob",
@@ -1206,13 +1335,26 @@
     "status": "Stāvoklis:",
     "status_2": "Stāvoklis",
     "success": "Veiksme",
-    "summary": "Kopsavilkums"
+    "summary": "Kopsavilkums",
+    "doc_title": "ETL palaišanas — Dargle datu kvalitāte",
+    "subtitle": "Nesenās CronJob izsaukšanas no {table}. Aizstāj vecos Uptime-Kuma signālus; viena rinda katrai ielādētāja palaišanai.",
+    "load_error": "Neizdevās ielādēt: {error}",
+    "runs_last_n": "Palaišanas (pēdējās {count})",
+    "successful": "Veiksmīgas",
+    "in_progress": "Notiek",
+    "crashed_running_6h": "Avarējušas (darbojas >6 h)",
+    "status_crashed": "Avarējusi",
+    "no_runs": "Vēl nav reģistrēta neviena palaišana. ETL CronJob uzdevumi joprojām ir apturēti vai tabula {table} nav inicializēta — pārbaudiet gitops infra sākotnējās sagatavošanas uzdevumu."
   },
   "eu_knowledge_graph_d_q": {
     "eu_cohesion_policy_projects_funding_bene": "ES kohēzijas politikas projekti — finansējums, saņēmēji un ģeogrāfiskais sadalījums",
     "eu_knowledge_graph": "ES zināšanu grafs",
     "projects_by_country_top_15": "Projekti pa valstīm (Top 15)",
-    "projects_by_fund_top_10": "Projekti pa fondiem (Top 10)"
+    "projects_by_fund_top_10": "Projekti pa fondiem (Top 10)",
+    "doc_title": "ES zināšanu grafa datu kvalitāte — Dargle",
+    "total_projects": "Projekti kopā",
+    "beneficiary_links": "Saiknes ar saņēmējiem",
+    "eu_contribution": "ES ieguldījums"
   },
   "feed": {
     "all_briefings": "Visi pārskati",
@@ -1257,7 +1399,6 @@
     "membership_hint": "Secība attiecas tikai uz šo grupu; tas pats vaicājums citur var būt citā vietā.",
     "move_down": "Pārvietot uz leju",
     "move_up": "Pārvietot uz augšu",
-    "n_queries": "{n} vaicājumi",
     "name": "Nosaukums",
     "named_queries": "Nosauktie vaicājumi",
     "named_queries_intro": "Kurēti vaicājumi, uz kuriem abonē plūsmas. Priekšskatiet, pārbaudiet atbilstoši plūsmas līgumam un publicējiet.",
@@ -1284,13 +1425,24 @@
     "visibility": "Redzamība",
     "waiver_placeholder": "Kāpēc šim vaicājumam tas nav vajadzīgs",
     "waivers": "Izņēmumi",
-    "waivers_hint": "Trūkstošam parametram var piešķirt izņēmumu, taču tikai ar rakstisku pamatojumu, ko saglabā kopā ar lēmumu."
+    "waivers_hint": "Trūkstošam parametram var piešķirt izņēmumu, taču tikai ar rakstisku pamatojumu, ko saglabā kopā ar lēmumu.",
+    "queries_count": "nav vaicājumu | 1 vaicājums | {count} vaicājumi",
+    "visibility_public": "publisks",
+    "visibility_admin": "administratoriem",
+    "status_draft": "melnraksts",
+    "status_published": "publicēts",
+    "status_retired": "vairs netiek lietots"
   },
   "firds_d_q": {
     "by_instrument_type": "Pēc instrumenta tipa",
     "esma_financial_instruments_reference_dat": "ESMA finanšu instrumentu atsauces dati — ISIN pārklājums, instrumentu tipi, tirdzniecības vietas",
     "firds_instruments": "FIRDS instrumenti",
-    "top_trading_venues_mic": "Galvenās tirdzniecības vietas (MIC)"
+    "top_trading_venues_mic": "Galvenās tirdzniecības vietas (MIC)",
+    "doc_title": "FIRDS datu kvalitāte — Dargle",
+    "total_instruments_with_isin": "Instrumenti kopā (ar ISIN)",
+    "with_ticker": "Ar tikeri",
+    "without_ticker": "Bez tikera",
+    "ticker_coverage": "Tikeru pārklājums"
   },
   "flower_button": {
     "cap_tooltip": "Esi uzdāvinājis maksimālo {max} ziedu skaitu šim stāstam",
@@ -1311,7 +1463,14 @@
   "gleif_d_q": {
     "companies_by_country_top_30": "Uzņēmumi pa valstīm (Top 30)",
     "gleif_companies": "GLEIF uzņēmumi",
-    "global_lei_directory_entity_identificati": "Globālais LEI katalogs — entīšu identifikācija un korporatīvā struktūra"
+    "global_lei_directory_entity_identificati": "Globālais LEI katalogs — entīšu identifikācija un korporatīvā struktūra",
+    "doc_title": "GLEIF datu kvalitāte — Dargle",
+    "total_companies": "Uzņēmumi kopā",
+    "with_lei": "Ar LEI",
+    "subsidiary_links": "Saiknes ar meitasuzņēmumiem",
+    "orphan_subsidiaries": "Meitasuzņēmumi bez mātesuzņēmuma",
+    "lei_coverage": "LEI pārklājums",
+    "active_companies": "Aktīvie uzņēmumi"
   },
   "grant": {
     "beneficiaries": "Saņēmēji",
@@ -1427,20 +1586,20 @@
   },
   "history": {
     "by_assistant": "asistents",
-    "in_review": "in “{title}” ({state})",
+    "in_review": "pārskatīšanā „{title}” ({state})",
     "loading": "Ielādē vēsturi…",
     "n_added": "{n} pievienoti",
     "n_changed": "{n} mainīti",
     "n_removed": "{n} noņemti",
     "no_change": "Nav redzamu izmaiņu",
     "no_revisions": "Vēl nav saglabātu versiju.",
-    "open_review": "Open review",
-    "published_via": "published via “{title}”",
+    "open_review": "Atvērt pārskatīšanu",
+    "published_via": "publicēts ar „{title}”",
     "restore": "Atjaunot",
     "restored": "Atjaunots",
     "show_history": "Vēsture",
     "title": "Vēsture",
-    "unreviewed": "no second reader"
+    "unreviewed": "bez otra lasītāja"
   },
   "home": {
     "overview": "Pārskats",
@@ -1456,7 +1615,8 @@
     "procurement": "Iepirkums",
     "contracts": "Līgumi",
     "business_map": "Uzņēmumu karte",
-    "discussions": "Diskusijas"
+    "discussions": "Diskusijas",
+    "no_financial_data": "Šai entītijai nav pieejamu finanšu datu."
   },
   "income": {
     "revenue_amp_net_income": "Ieņēmumi &amp; neto ienākumi"
@@ -1535,7 +1695,12 @@
     "describe_the_issue_in_detail_markdown_su": "Apraksti problēmu detalizēti (Markdown atbalstīts)",
     "entity_id": "Entītes ID",
     "issue_type": "Problēmas tips",
-    "title": "Virsraksts"
+    "title": "Virsraksts",
+    "type_incorrect_data": "Nepareizi dati",
+    "type_duplicate_entity": "Dublēta entītija",
+    "type_missing_connection": "Trūkstoša saikne",
+    "type_missing_entity": "Trūkstoša entītija",
+    "type_other": "Cits"
   },
   "issue_create_modal": {
     "eg_company": "piem., uzņēmums",
@@ -1547,14 +1712,22 @@
     "no_comments_yet": "Komentāru vēl nav.",
     "post_comment": "Publicēt komentāru",
     "reject": "Noraidīt",
-    "resolve": "Atrisināt"
+    "resolve": "Atrisināt",
+    "by_author": "autors: {author}",
+    "comments_heading": "Komentāri ({count})"
   },
   "issues": {
     "loading_issues": "Ielādē problēmas...",
     "no_issues_found": "Problēmas nav atrastas.",
     "all": "Visi",
     "open": "Atvērti",
-    "resolved": "Atrisināti"
+    "resolved": "Atrisināti",
+    "comments_count": "nav komentāru | 1 komentārs | {count} komentāri",
+    "status_open": "atvērta",
+    "status_resolved": "atrisināta",
+    "status_rejected": "noraidīta",
+    "status_closed": "slēgta",
+    "vote_score": "{count} balsu | {count} balss | {count} balsis"
   },
   "legislative_d_q": {
     "title": "ES tiesību akti",
@@ -1568,7 +1741,20 @@
     "by_year": "Akti pa gadiem (kopš 2011. gada)",
     "pipeline_ok": "Ikdienas spoguļa sinhronizācija ir kārtībā — pēdējā izpilde",
     "pipeline_never": "Ikdienas spoguļa sinhronizācija šajā vidē nekad nav izpildīta.",
-    "pipeline_bad": "Ikdienas spoguļa sinhronizācijas problēma"
+    "pipeline_bad": "Ikdienas spoguļa sinhronizācijas problēma",
+    "doc_title": "ES tiesību aktu datu kvalitāte — Dargle",
+    "latest_act": "Jaunākais akts spogulī",
+    "legal_acts_works": "Tiesību akti (darbi)",
+    "language_versions": "Valodu versijas",
+    "published_formats": "Publicētie formāti",
+    "mirror_triples": "Spoguļa trīši",
+    "acts_with_eli": "Akti ar ELI identifikatoru",
+    "run_failed": "neizdevās",
+    "run_running": "darbojas",
+    "pipeline_ok_at": "Ikdienas spoguļa sinhronizācija ir kārtībā — pēdējā izpilde {when}",
+    "pipeline_bad_status": "Ikdienas spoguļa sinhronizācijas problēma: {status} ({when})",
+    "span_range": "Aptvertais periods: {from} → {to}",
+    "named_graph": "Nosaukts grafs: {graph}"
   },
   "live": {
     "unseen_by_assistant": "Asistents mainīja kopš jūsu pēdējā apmeklējuma",
@@ -1600,7 +1786,13 @@
     "registrants_resolved_to_a_known_company": "Reģistrētāji, kas ar konsolidatora palīdzību sasaistīti ar zināmu uzņēmumu (Disclosure→FILED_BY→Company).",
     "registrant_category_mix": "Reģistrētāju kategoriju sadalījums",
     "top_declared_spenders": "Lielākie deklarētie tērētāji",
-    "by_declared_annual_lobbying_cost_ceiling": "Pēc deklarētā gada lobēšanas izmaksu maksimuma."
+    "by_declared_annual_lobbying_cost_ceiling": "Pēc deklarētā gada lobēšanas izmaksu maksimuma.",
+    "doc_title": "Lobēšanas datu kvalitāte — Dargle",
+    "lobbyists": "Lobisti",
+    "ep_pass_holders": "EP caurlaižu turētāji",
+    "matched_to_company": "Sasaistīti ar uzņēmumu",
+    "company_match_rate": "Sasaistes ar uzņēmumiem īpatsvars",
+    "registrations": "Reģistrācijas"
   },
   "lobbyist": {
     "lobbyist": "Lobētājs",
@@ -1703,7 +1895,8 @@
     "or_continue_with": "vai turpiniet ar",
     "sign_in_with_token": "Pierakstīties ar marķieri",
     "paste_a_jwt_token": "Ielīmējiet JWT marķieri",
-    "go": "Aiziet"
+    "go": "Aiziet",
+    "manual_token_unsupported": "Pierakstīšanās ar manuāli ievadītu piekļuves marķieri vairs netiek atbalstīta. Izmantojiet e-pastu un paroli vai pierakstīšanos ar Google."
   },
   "mcp_tokens": {
     "title": "Pievienojiet savu MI asistentu",
@@ -1758,7 +1951,10 @@
     "moderation_log": "Moderēšanas žurnāls",
     "no_flagged_content": "Nav atzīmēta satura.",
     "no_moderation_actions_yet": "Moderēšanas darbību vēl nav.",
-    "review_flagged_content_and_moderation_hi": "Pārskati atzīmēto saturu un moderēšanas vēsturi"
+    "review_flagged_content_and_moderation_hi": "Pārskati atzīmēto saturu un moderēšanas vēsturi",
+    "no_reason_given": "Iemesls nav norādīts",
+    "flags_count": "nav ziņojumu | 1 ziņojums | {count} ziņojumi",
+    "by_moderator": "moderators: {moderator}"
   },
   "multi_line_chart": {
     "no_series_to_plot": "Nav sēriju attēlošanai."
@@ -1773,7 +1969,10 @@
     "no_stories_yet_start_your_first_one_abov": "Stāstu vēl nav. Sāc pirmo augšā.",
     "or_read_recent_public_stories": "Vai lasi nesen publicētus publiskus stāstus →",
     "start_a_new_story": "Sākt jaunu stāstu",
-    "story": "Stāsts"
+    "story": "Stāsts",
+    "dossiers": "Dosjē",
+    "untitled_analysis": "Analīze bez nosaukuma",
+    "untitled_dossier": "Dosjē bez nosaukuma"
   },
   "nav": {
     "account": "Konts",
@@ -1830,13 +2029,26 @@
     "eurostat_nuts_classification_geographic_": "Eurostat NUTS klasifikācija — uzņēmumu un iestāžu ģeogrāfiskais pārklājums",
     "nuts_regions": "NUTS reģioni",
     "regions_by_level": "Reģioni pa līmeņiem",
-    "top_nuts_0_regions_by_company_count": "Galvenie NUTS 0 reģioni pēc uzņēmumu skaita"
+    "top_nuts_0_regions_by_company_count": "Galvenie NUTS 0 reģioni pēc uzņēmumu skaita",
+    "doc_title": "NUTS reģionu datu kvalitāte — Dargle",
+    "total_regions": "Reģioni kopā",
+    "companies_linked": "Sasaistītie uzņēmumi",
+    "authorities_linked": "Sasaistītās iestādes",
+    "company_coverage": "Uzņēmumu pārklājums",
+    "level_n": "{level}. līmenis"
   },
   "openfigi_d_q": {
     "title": "OpenFIGI un ieguldījumu fondi",
     "subtitle": "Iekļaušanas biržas sarakstā bagātināšana — vērtspapīru veidi, operējošie uzņēmumi pret apvienotajiem ieguldījumu instrumentiem",
     "by_security_type": "Biržas saraksti pēc vērtspapīra veida",
-    "funds_by_type": "Fondi pēc instrumenta veida"
+    "funds_by_type": "Fondi pēc instrumenta veida",
+    "doc_title": "OpenFIGI un fondu datu kvalitāte — Dargle",
+    "listings": "Kotēšanas",
+    "companies_with_listing": "Uzņēmumi ar kotēšanu",
+    "investment_funds": "Ieguldījumu fondi",
+    "fund_unit_listings": "Fondu daļu kotēšanas",
+    "field_coverage": "{field} pārklājums",
+    "dual_label_alert": "⚠ {count} mezglam ir GAN {company}, GAN {fund} — pārmarķēšanas invariants ir pārkāpts, palaidiet {command}. | ⚠ {count} mezgliem ir GAN {company}, GAN {fund} — pārmarķēšanas invariants ir pārkāpts, palaidiet {command}."
   },
   "overview_d_q": {
     "cohesion": "Kohēzija",
@@ -1857,7 +2069,29 @@
     "projects": "projekti",
     "companies": "Uzņēmumi",
     "companies_2": "uzņēmumi",
-    "graph_totals": "Grafa kopsummas"
+    "graph_totals": "Grafa kopsummas",
+    "doc_title": "Datu kvalitātes pārskats — Dargle",
+    "overlap_contracts_cohesion": "Līgumi + kohēzija",
+    "overlap_contracts_lobby": "Līgumi + lobēšana",
+    "overlap_listed_contracts": "Kotētie + līgumi",
+    "sanctions_matched": "Sasaistītās sankcijas",
+    "alpha2_codes": "Alpha-2 kodi",
+    "alpha3_codes": "Alpha-3 kodi",
+    "other_format": "Cits formāts",
+    "no_country": "Bez valsts",
+    "alpha3_pct": "Alpha-3 īpatsvars",
+    "alpha2_pct": "Alpha-2 īpatsvars",
+    "companies_still_alpha_2": "{count} uzņēmums joprojām izmanto alpha-2 valsts kodu, nevis ISO 3166-1 alpha-3. | {count} uzņēmumi joprojām izmanto alpha-2 valstu kodus, nevis ISO 3166-1 alpha-3.",
+    "sanctions_heading": "Sankcijas ({count} vienība) | Sankcijas ({count} vienības)",
+    "cohesion_projects_heading": "Kohēzijas projekti ({count} projekts) | Kohēzijas projekti ({count} projekti)",
+    "companies_heading": "Uzņēmumi ({count} uzņēmums) | Uzņēmumi ({count} uzņēmumi)",
+    "field_name": "Nosaukums",
+    "field_sanction_regime": "Sankciju režīms",
+    "field_start_date": "Sākuma datums",
+    "field_nuts_code": "NUTS kods",
+    "field_nuts_linked": "Sasaistīts ar NUTS",
+    "field_lei": "LEI",
+    "field_country": "Valsts"
   },
   "petitions": {
     "title": "Petīcijas",
@@ -1874,7 +2108,6 @@
     "legislation": "Tiesību akti",
     "organizers": "Organizatori",
     "funding": "Finansējums",
-    "sponsors": "sponsori",
     "official_page": "Oficiālā petīcijas lapa",
     "answer_documented": "Komisijas atbilde dokumentēta, vēl nav sasaistāma",
     "no_legislation": "Vēl nav saistīto tiesību aktu.",
@@ -1902,7 +2135,8 @@
     },
     "summary": "Īsumā",
     "machine_summary": "Mašīnas rakstīts kopsavilkums",
-    "not_in_language": "Reģistrs nepublicē šo iniciatīvu jūsu valodā; tā ir parādīta angļu valodā."
+    "not_in_language": "Reģistrs nepublicē šo iniciatīvu jūsu valodā; tā ir parādīta angļu valodā.",
+    "sponsors_count": "nav sponsoru | {count} sponsors | {count} sponsori"
   },
   "pocket_button": {
     "add_to_investigation": "Pievienot izmeklēšanai",
@@ -1934,7 +2168,19 @@
   "prices_d_q": {
     "title": "Akciju cenas",
     "subtitle": "Dienas beigu cenu slānis — ielādētāja indeksa aktualitāte pret grafā eksportēto kopumu",
-    "detail": "Pārklājuma detaļas"
+    "detail": "Pārklājuma detaļas",
+    "doc_title": "Akciju cenu datu kvalitāte — Dargle",
+    "files_missing": "⚠ NFS trūkst cenu konveijera failu (indekss: {index}, kopums: {universe}) — pārbaudiet {universe_job} (02:30) un {fetcher_job} (03:00).",
+    "file_ok": "kārtībā",
+    "file_missing": "TRŪKST",
+    "tickers_tracked": "Izsekotie tikeri",
+    "fresh_7d": "Svaigi (≤7 d.)",
+    "stale_30d": "Novecojuši (>30 d.)",
+    "no_data_on_yahoo": "Yahoo nav datu",
+    "universe_backlog": "Kopuma rinda",
+    "freshness_7d": "Svaigums (7 d.)",
+    "graph_universe_coverage": "Grafa kopuma pārklājums",
+    "coverage_detail": "Grafam vajadzīgs {symbols} simbols ({covered} jau izseko) · jaunākais stabiņš kopumā: {latest} · nekad nav iegūti: {never} | Grafam vajadzīgi {symbols} simboli ({covered} jau izseko) · jaunākais stabiņš kopumā: {latest} · nekad nav iegūti: {never}"
   },
   "privacy": {
     "access": "Piekļuve",
@@ -1954,7 +2200,6 @@
     "port": "Pārnesamība",
     "privacy_policy": "Privātuma politika",
     "rectify": "Labošana",
-    "to_exercise_any_of_these_rights_contact_": "Lai izmantotu jebkuru no šīm tiesībām, sazinies ar mums:",
     "under_the_gdpr_you_have_the_right_to": "Saskaņā ar GDPR tev ir tiesības:",
     "when_you_sign_in_we_collect_and_store": "Kad ielogojies, mēs apkopojam un glabājam:",
     "your": "Tavs",
@@ -1996,7 +2241,8 @@
     "location": "5. Jūsu aptuvenā atrašanās vieta",
     "location_estimate": "Lai meklēšanas rezultāti jūsu tuvumā tiktu rādīti vispirms, meklēšanas lapa jautā mūsu serverim, kurā reģionā jūs, visticamāk, atrodaties. Serveris meklē jūsu IP adresi datubāzē, kas tiek glabāta mūsu pašu serveros (DB-IP datubāze IP to City Lite, licence CC BY 4.0), tāpēc neviens ārējs pakalpojums to nesaņem, un atbild ar reģionu. Šis vaicājums netiek saglabāts.",
     "location_use": "Pēc tam jūsu pārlūkprogramma ar katru meklējumu nosūta reģionu: šī reģiona rezultāti tiek ierindoti augstāk, un nekas netiek izlaists. Reģions netiek ierakstīts mūsu servera žurnālos. Meklēšanas lapā varat izvēlēties citu reģionu vai izslēgt šo funkciju; šī izvēle paliek jūsu pārlūkprogrammā.",
-    "location_basis": "leģitīmas intereses rādīt jums atbilstošus rezultātus (VDAR 6. panta 1. punkta f) apakšpunkts)."
+    "location_basis": "leģitīmas intereses rādīt jums atbilstošus rezultātus (VDAR 6. panta 1. punkta f) apakšpunkts).",
+    "exercise_rights_contact": "Lai izmantotu jebkuru no šīm tiesībām, sazinieties ar mums: {email}."
   },
   "procurement_theme": {
     "public_procurement": "Publiskais iepirkums",
@@ -2016,7 +2262,15 @@
     "winners_rolled_up_to_parent": "Uzvarētāji apkopoti līdz to galīgajam mātesuzņēmumam — tā \"Uzņēmums X uzvarēja €2M\" kļūst par \"Grupa Y uzvarēja €400M 30 meitasuzņēmumos\". Parādīsies, kad tiks pabeigta īpašumtiesību grafa atkārtota ielāde.",
     "source_and_pipeline": "Avots un konveijers",
     "ted_contracts_pipeline_health": "TED līgumi — konveijera stāvoklis",
-    "open_operational_ted_dashboard": "Atvērt operatīvo TED līgumu informācijas paneli →"
+    "open_operational_ted_dashboard": "Atvērt operatīvo TED līgumu informācijas paneli →",
+    "doc_title": "Publiskais iepirkums — Dargle",
+    "flag_no_awarded_value": "Nav piešķirtās vērtības",
+    "flag_zero_value": "Nulles vērtība",
+    "flag_concession_negative": "Negatīva (koncesijas) vērtība",
+    "flag_value_disagreement": "Piešķirtā vērtība nesakrīt ar paredzamo",
+    "flag_implausible_magnitude": "Neticams lielums",
+    "flag_unverified_single_signal": "Nepārbaudīta atsevišķa vērtība",
+    "flagged_excluded": "{count} līgums ({pct}) ir atzīmēts un izslēgts no iepriekš minētajiem skaitļiem. | {count} līgumi ({pct}) ir atzīmēti un izslēgti no iepriekš minētajiem skaitļiem."
   },
   "profile": {
     "account_settings": "Konta iestatījumi",
@@ -2072,7 +2326,8 @@
     "byo_title": "Tā vietā izmantojiet savu modeli",
     "byo_intro": "Neobligāti. Ar Anthropic, Mistral vai OpenAI atslēgu asistents tā vietā izmanto šī pakalpojumu sniedzēja modeli, par ko rēķinu izraksta viņi.",
     "model_rate": "~{n} vārdi/s",
-    "model_short_context": "īsa atmiņa ({n} marķieri)"
+    "model_short_context": "īsa atmiņa ({n} marķieri)",
+    "enter_api_key": "Ievadiet API atslēgu."
   },
   "public_spending": {
     "intro": "Meklē ES uzņēmumus, līgumslēdzējus, lobistus un ES finansētus projektus. Vai pārlūko to, kas ir liels tavā valstī.",
@@ -2121,7 +2376,10 @@
   },
   "recently_published_carousel": {
     "carousel_position": "Pozīcija karuselī",
-    "recently_published_data_stories": "Nesen publicēti datu stāsti"
+    "recently_published_data_stories": "Nesen publicēti datu stāsti",
+    "carousel": "karuselis",
+    "show_story_n_of_total": "Rādīt {n}. stāstu no {total}",
+    "story_n_of_total": "{n}. stāsts no {total}"
   },
   "region_input": {
     "placeholder": "Meklēt reģionu vai valsti",
@@ -2129,11 +2387,12 @@
     "everywhere_hint": "Visi reģioni",
     "clear": "Notīrīt reģionu",
     "no_match": "Neviens reģions neatbilst “{term}”",
-    "matched_hint": "The name this region matched on"
+    "matched_hint": "Nosaukums, pēc kura atrasts šis reģions"
   },
   "report": {
     "edit": "Rediģēt",
-    "reading_time": "{n} min lasīšanas"
+    "reading_time": "{n} min lasīšanas",
+    "language_switch_rate_limited": "Pašlaik pārāk daudz pieprasījumu — pēc brīža mēģiniet šo valodu vēlreiz."
   },
   "report_editor": {
     "brief_abstract": "Īss kopsavilkums...",
@@ -2152,7 +2411,15 @@
     "region_label": "Reģions",
     "region_none": "nav",
     "region_eu": "Eiropas Savienība",
-    "more_actions": "Vairāk darbību"
+    "more_actions": "Vairāk darbību",
+    "story_changed_elsewhere": "Šis stāsts tika mainīts citur.",
+    "text_not_saved_nothing_overwritten": "Jūsu teksts nav saglabāts, un nekas netika pārrakstīts.",
+    "translation_marked_up_to_date": "Tulkojums atzīmēts kā aktuāls",
+    "image_upload_failed": "Attēla augšupielāde neizdevās: {error}",
+    "applied_locally_save_failed": "Lokāli piemērots, bet saglabāšana neizdevās: {error}",
+    "translation_saved": "Tulkojums saglabāts",
+    "story_saved": "Stāsts saglabāts",
+    "save_failed": "Saglabāšana neizdevās: {error}"
   },
   "reset_password": {
     "set_a_new_password": "Iestatīt jaunu paroli",
@@ -2165,43 +2432,49 @@
     "password_changed_redirecting": "Jūsu parole ir mainīta un visas sesijas ir izbeigtas. Novirza jūs uz pierakstīšanos…"
   },
   "review": {
-    "add_comment": "Comment",
-    "asked_of_me": "asked of me",
-    "back_to_editor": "Back to editor",
-    "behind": "The published text has moved on by {n} revision(s). Update this review before publishing.",
-    "behind_warning": "The published text moved on while this was open. Nothing was overwritten.",
-    "comment": "Post",
-    "comment_placeholder": "What about this part?",
-    "invite": "Invite",
-    "invite_placeholder": "Their user id",
-    "invite_reviewer": "Invite a reviewer",
-    "kind_article": "Article review",
-    "kind_change": "Change review",
-    "loading": "Loading…",
-    "mark_done": "Mark as done",
-    "my_reviews": "My reviews",
-    "n_open_comments": "{n} open comment(s)",
-    "n_reviewers": "{n} reviewer(s)",
-    "none_yet": "No reviews yet.",
-    "not_found": "This review is not available.",
-    "nothing_to_review": "Nothing to review — your draft matches what is published.",
-    "publish": "Publish",
-    "published": "Published",
-    "request_review": "Request a review",
-    "resolve": "Resolve",
-    "review": "Review",
-    "reviewer_invited": "Reviewer invited",
-    "start_self_review": "Start a self review",
-    "started_by_me": "started by me",
-    "state_closed": "withdrawn",
-    "state_completed": "done",
-    "state_merged": "published",
-    "state_open": "open",
-    "withdraw": "Withdraw"
+    "add_comment": "Komentēt",
+    "asked_of_me": "man pieprasītās",
+    "back_to_editor": "Atpakaļ uz redaktoru",
+    "behind": "Publicētais teksts kopš tam ir mainījies (jaunas versijas: {n}). Pirms publicēšanas atjauniniet šo pārskatīšanu.",
+    "behind_warning": "Kamēr šis bija atvērts, publicētais teksts mainījās. Nekas netika pārrakstīts.",
+    "comment": "Publicēt",
+    "comment_placeholder": "Kā ar šo daļu?",
+    "invite": "Uzaicināt",
+    "invite_placeholder": "Lietotāja ID",
+    "invite_reviewer": "Uzaicināt recenzentu",
+    "kind_article": "Raksta pārskatīšana",
+    "kind_change": "Izmaiņu pārskatīšana",
+    "loading": "Ielādē…",
+    "mark_done": "Atzīmēt kā pabeigtu",
+    "my_reviews": "Manas pārskatīšanas",
+    "n_open_comments": "Atvērti komentāri: {n}",
+    "n_reviewers": "Recenzenti: {n}",
+    "none_yet": "Pārskatīšanu vēl nav.",
+    "not_found": "Šī pārskatīšana nav pieejama.",
+    "nothing_to_review": "Nav ko pārskatīt — jūsu melnraksts sakrīt ar publicēto.",
+    "publish": "Publicēt",
+    "published": "Publicēts",
+    "request_review": "Lūgt pārskatīšanu",
+    "resolve": "Atrisināt",
+    "review": "Pārskatīt",
+    "reviewer_invited": "Recenzents uzaicināts",
+    "start_self_review": "Sākt pašpārskatīšanu",
+    "started_by_me": "manis sāktās",
+    "state_closed": "atsaukta",
+    "state_completed": "pabeigta",
+    "state_merged": "publicēta",
+    "state_open": "atvērta",
+    "withdraw": "Atsaukt"
   },
   "sanctions_d_q": {
     "sanctioned_entities_persons_organisation": "Sankcionētas entītes — personas, organizācijas, režīma pārklājums un uzņēmumu salāgojumi",
-    "top_sanction_regimes": "Galvenie sankciju režīmi"
+    "top_sanction_regimes": "Galvenie sankciju režīmi",
+    "doc_title": "Sankciju datu kvalitāte — Dargle",
+    "total_sanctioned_entities": "Sankcionētās entītijas kopā",
+    "persons": "Personas",
+    "organisations": "Organizācijas",
+    "matched_to_companies": "Sasaistītas ar uzņēmumiem",
+    "company_match_rate": "Sasaistes ar uzņēmumiem īpatsvars"
   },
   "schema_panel": {
     "schema": "Shēma",
@@ -2273,17 +2546,16 @@
   },
   "source_pipeline_panel": {
     "pipeline_metrics_unavailable": "Konveijera metrika nav pieejama.",
-    "no_events_recorded_in_the_window": "Šajā logā nav reģistrētu notikumu."
+    "no_events_recorded_in_the_window": "Šajā logā nav reģistrētu notikumu.",
+    "pipeline_health": "Konveijera stāvoklis",
+    "events": "Notikumi"
   },
   "sparql": {
-    "discoverable_json": "atgriež to pašu dokumentāciju kā JSON.",
     "endpoint": "Galapunkts",
     "endpoint_url": "Galapunkta URL",
-    "get_apisparql": "GET /api/sparql",
     "intro": "Veiciet vaicājumus atvērtajās datu kopās, kuru spoguļkopijas uztur Dargle, — ES tiesībās no EUR-Lex (CELLAR), tēzaurā EuroVoc un Vikidatos — tieši no pārlūka vai pieslēdziet galapunktu OpenRefine, piezīmju grāmatiņai vai saviem rīkiem. Dargle paša grafā ar uzņēmumiem, līgumiem un iestādēm vaicājumus veic Data Studio.",
     "limits": "Robežas",
     "method": "Metode",
-    "post": "POST",
     "query_cap_note": "4 KB vaicājumu robeža; tikai lasīšana (SELECT / ASK / CONSTRUCT / DESCRIBE). UPDATE atslēgvārdi tiek noraidīti.",
     "query_failed": "Vaicājums neizdevās:",
     "response": "Atbilde",
@@ -2294,11 +2566,8 @@
     "no_rows": "Vaicājums tika izpildīts un neko neatrada.",
     "query_returned_no_projected_columns": "Vaicājums neatgrieza projicētas kolonnas.",
     "example_queries": "Vaicājumu piemēri",
-    "click": "Noklikšķiniet",
     "use_this_query": "Izmantot šo vaicājumu",
-    "drop_query_into_editor_hint": "lai ievietotu to iepriekš redzamajā redaktorā.",
     "vocabularies_note": "Katra spoguļkopija saglabā sava avota vārdnīcu: CELLAR ontoloģiju (cdm:) ES tiesībām, SKOS — EuroVoc un Vikidatu pašu īpašības.",
-    "row": "rinda",
     "triple_store_inventory": "Tripletu krātuves inventārs — katrs nosauktais grafs",
     "sanity_check_store_data": "Pārbaude: rāda, kādi dati pašlaik atrodas krātuvē.",
     "eu_act_by_celex": "ES akts pēc CELEX numura",
@@ -2306,7 +2575,10 @@
     "wikidata_facts": "Ko Vikidati saka par Eiropas Komisiju",
     "wikidata_facts_hint": "Tieši apgalvojumi no Vikidatu spoguļkopijas. Aizstājiet Q8880 ar jebkuru Vikidatu identifikatoru.",
     "first_look": "Pirmais ieskats krātuvē",
-    "first_look_hint": "Desmit trijnieki tieši no grafa — ātrākā pārbaude, ka viss darbojas."
+    "first_look_hint": "Desmit trijnieki tieši no grafa — ātrākā pārbaude, ka viss darbojas.",
+    "method_details": "{post} ar {type} saturu {body}. {get} atgriež šo pašu dokumentāciju JSON formātā.",
+    "rows_in_ms": "nav rindu {ms} ms laikā | {count} rinda {ms} ms laikā | {count} rindas {ms} ms laikā",
+    "use_this_query_hint": "Noklikšķiniet uz {button}, lai ievietotu kādu no tiem redaktorā augstāk."
   },
   "story_editor_toolbar": {
     "blockquote": "Bloka citāts",
@@ -2327,7 +2599,15 @@
     "strikethrough": "Pārsvītrots",
     "table": "Tabula",
     "underline_u": "Pasvītrots (⌘U)",
-    "widget_from_pocket": "Logrīks no Pocket"
+    "widget_from_pocket": "Logrīks no Pocket",
+    "enter_url": "Ievadiet URL",
+    "bold": "Treknraksts",
+    "italic": "Slīpraksts",
+    "underline": "Pasvītrojums",
+    "bold_letter": "B",
+    "italic_letter": "I",
+    "underline_letter": "U",
+    "strikethrough_letter": "S"
   },
   "studio_home": {
     "data_studio": "Datu studija",
@@ -2373,12 +2653,9 @@
     "step_1_sources": "1 · Avoti",
     "this_project_has_no_queries_yet": "Šim projektam vēl nav vaicājumu.",
     "step_2_combine": "2 · Apvienot",
-    "duckdb_sql_over": "— DuckDB SQL pār",
     "your_sources": "jūsu avotiem",
-    "runs_in_your_browser": "(darbojas jūsu pārlūkā)",
     "combining": "Apvieno…",
     "run_combine": "Palaist un apvienot",
-    "rows": "rindas",
     "step_3_plot": "3 · Diagramma",
     "chart": "Diagramma",
     "nuts_column": "NUTS kolonna",
@@ -2402,7 +2679,13 @@
     "line": "Līniju",
     "correlation": "Korelācija",
     "stat": "Statistika",
-    "map": "Karte"
+    "map": "Karte",
+    "untitled_plot": "Diagramma bez nosaukuma",
+    "edit_the_join_keys": "rediģējiet savienošanas atslēgas",
+    "pick_at_least_one_query": "Izvēlieties vismaz vienu vaicājumu apvienošanai",
+    "plot_fallback_name": "diagramma",
+    "duckdb_sql_over_sources": "— DuckDB SQL pār {sources} (darbojas jūsu pārlūkā)",
+    "rows_count": "nav rindu | 1 rinda | {count} rindas"
   },
   "studio_project": {
     "studio": "Datu studija",
@@ -2428,8 +2711,6 @@
     "write_your_query_shortcut": "Rakstiet savu vaicājumu — Ctrl/Cmd+Enter, lai palaistu",
     "running": "Darbojas…",
     "run_query": "Palaist vaicājumu",
-    "rows": "rindas",
-    "cols": "kolonnas",
     "query_ran_no_rows": "Vaicājums veiksmīgi izpildīts — nav atgrieztu rindu.",
     "showing_first_100_of": "Rāda pirmās 100 no",
     "rows_2": "rindām.",
@@ -2444,7 +2725,9 @@
     "proposal_accept": "Pieņemt",
     "proposal_reject": "Noraidīt",
     "proposal_applying": "Piemēro…",
-    "proposal_error": "Izmaiņas neizdevās saglabāt: {error}"
+    "proposal_error": "Izmaiņas neizdevās saglabāt: {error}",
+    "rows_count": "nav rindu | 1 rinda | {count} rindas",
+    "columns_count": "nav kolonnu | 1 kolonna | {count} kolonnas"
   },
   "studio_share_modal": {
     "share": "Kopīgot",
@@ -2477,7 +2760,21 @@
     "div_yld": "Div. ienes.",
     "week_52_high": "52 ned. augstākā",
     "week_52_low": "52 ned. zemākā",
-    "all": "Visi"
+    "all": "Visi",
+    "period_months": "{n} mēn.",
+    "period_years": "{n} g.",
+    "could_not_load_price_data": "Neizdevās ielādēt {name} cenu datus.",
+    "no_price_data_in_period": "Izvēlētajā periodā {name} cenu dati nav pieejami.",
+    "open": "Atvēršanas cena",
+    "open_short": "Atv.",
+    "high": "Augstākā",
+    "high_short": "Augst.",
+    "low": "Zemākā",
+    "low_short": "Zem.",
+    "close": "Slēgšanas cena",
+    "close_short": "Slēg.",
+    "could_not_load_price_data_unnamed": "Neizdevās ielādēt šīs entītijas cenu datus.",
+    "no_price_data_in_period_unnamed": "Izvēlētajā periodā šai entītijai nav pieejamu cenu datu."
   },
   "table_controls_overlay": {
     "add_row": "+ Rinda",
@@ -2491,7 +2788,8 @@
   "tag_editor": {
     "add_tag_placeholder": "Pievieno birku…",
     "remove_tag_aria": "Noņemt birku {tag}",
-    "tags": "Birkas"
+    "tags": "Birkas",
+    "max_tags_reached": "Sasniegts maksimums: {count} birka. Noņemiet to, lai pievienotu citu. | Sasniegts maksimums: {count} birka. Noņemiet to, lai pievienotu citu. | Sasniegts maksimums: {count} birkas. Noņemiet vienu, lai pievienotu citu."
   },
   "theme": {
     "dark": "Tumšs",
@@ -2508,7 +2806,10 @@
     "no_dedicated_dashboard_yet": "Vēl nav īpaša informācijas paneļa.",
     "deeper_insights": "Dziļāki ieskati",
     "coming_soon": "drīzumā",
-    "no_configuration_yet": "Šai tēmai vēl nav konfigurācijas."
+    "no_configuration_yet": "Šai tēmai vēl nav konfigurācijas.",
+    "doc_title": "{theme} — Dargle",
+    "doc_title_unknown": "Tēma — Dargle",
+    "open_dashboard": "Atvērt {source} informācijas paneli →"
   },
   "ticker_card": {
     "active": "Aktīvs",
@@ -2521,13 +2822,10 @@
     "close_financials": "Aizvērt finanšu datus",
     "history": "Vēsture",
     "taking_longer_than_expected": "Ilgst ilgāk nekā gaidīts…",
-    "data_as_of": "dati uz",
     "link_copied": "Saite nokopēta",
     "copy_link": "Kopēt saiti",
     "copied": "Nokopēts!",
     "copy_link_to_this_view": "Kopēt saiti uz šo skatu",
-    "could_not_load_data_for": "Neizdevās ielādēt datus par",
-    "this_entity": "šo vienību",
     "annual_data": "Gada dati",
     "metric": "Metrika",
     "averages": "Vidējie rādītāji",
@@ -2561,7 +2859,23 @@
     "avg_fcf_yield": "Vid. FCF ienesīgums",
     "avg_div_yield": "Vid. div. ienesīgums",
     "free_cashflow": "Brīvā naudas plūsma",
-    "net_margin": "Neto marža"
+    "net_margin": "Neto marža",
+    "years_short": "{n} g.",
+    "entity_profile": "Entītijas profils",
+    "view_financial_overview": "Finanšu pārskats",
+    "view_enterprise_valuation": "Uzņēmuma vērtējums",
+    "view_price_summary": "Cenu kopsavilkums",
+    "view_income_growth": "Ienākumi un izaugsme",
+    "view_cash_flow": "Naudas plūsma",
+    "view_balance_sheet": "Bilance",
+    "view_fundamentals": "Pamatrādītāji",
+    "not_available": "Nav",
+    "eps": "EPS",
+    "pe": "P/E",
+    "roe": "ROE",
+    "data_as_of_year": "dati uz {year}. gadu",
+    "could_not_load_data_for_name": "Neizdevās ielādēt {name} datus.",
+    "could_not_load_data_for_this_entity": "Neizdevās ielādēt šīs entītijas datus."
   },
   "ticker_search": {
     "no_tickers_found_for_ldquo": "Tikeri nav atrasti meklējumam &ldquo;",
@@ -2634,7 +2948,12 @@
     "materialized_authority_company_trade_rel": "No līgumiem materializētās iestāžu-uzņēmumu tirdzniecības attiecības",
     "trade_edges": "Tirdzniecības šķautnes",
     "counts_derive_live": "Skaiti tiek iegūti reāllaikā no katra līguma",
-    "chain_no_materialised_cache": "ķēdes. Nav materializētas kešatmiņas; skaitļi vienmēr atspoguļo pašreizējo grafu."
+    "chain_no_materialised_cache": "ķēdes. Nav materializētas kešatmiņas; skaitļi vienmēr atspoguļo pašreizējo grafu.",
+    "doc_title": "Tirdzniecības šķautņu datu kvalitāte — Dargle",
+    "trade_pairs": "Tirdzniecības pāri",
+    "total_eur_value": "Kopējā vērtība EUR",
+    "total_contracts": "Līgumi kopā",
+    "live_counts_note": "Skaiti tiek iegūti tiešsaistē no katra līguma {chain} ķēdes. Nav materializētas kešatmiņas; skaitļi vienmēr atspoguļo pašreizējo grafu."
   },
   "translations": {
     "label": "Tulkojumi",
@@ -2664,7 +2983,15 @@
     "could_not_load_triple_store_stats": "Neizdevās ielādēt tripletu krātuves statistiku:",
     "this_environment_has_no_rdf_store": "Šai videi nav pieslēgta RDF krātuve — sankciju, iesniegumu un citi 2. fāzes RDF grafi pastāv tikai tur, kur",
     "is_set_on_the_gmr_api_deployment": "ir iestatīts fontem-api izvietojumā. Pārbaudiet iestudēšanas vai produkcijas informācijas paneli, lai iegūtu aktuālos skaitļus.",
-    "assertions_in_this_graph": "apgalvojumi šajā grafā."
+    "assertions_in_this_graph": "apgalvojumi šajā grafā.",
+    "doc_title": "Trīšu krātuve — Dargle",
+    "subtitle": "RDF inventārs Virtuoso krātuvē — kopsummas, skaiti katram nosauktajam grafam un katra grafa klašu un predikātu struktūra. Iegūts ar SPARQL vaicājumiem pret {graphs}.",
+    "load_error": "Neizdevās ielādēt trīšu krātuves statistiku: {error}",
+    "no_rdf_store": "Šajā vidē nav pieslēgtas RDF krātuves — sankciju, iesniegumu un citi 2. posma RDF grafi pastāv tikai tur, kur fontem-api izvietojumā ir iestatīts {setting}. Aktuālos skaitļus skatiet sagatavošanas vai ražošanas vides informācijas panelī.",
+    "total_triples": "Trīši kopā",
+    "named_graphs": "Nosauktie grafi",
+    "snapshot_taken": "Momentuzņēmums uzņemts",
+    "no_type_assertions": "Šajā grafā nav {predicate} apgalvojumu."
   },
   "user_profile": {
     "articles": "Raksti",
@@ -2700,7 +3027,22 @@
     "email_address": "you{'@'}example.com",
     "home_region_heading": "No kurienes esat",
     "home_region_hint": "Atstājiet tukšu, lai izmantotu noteikto atrašanās vietu:",
-    "home_detected": "(noteikts pēc jūsu atrašanās vietas)"
+    "home_detected": "(noteikts pēc jūsu atrašanās vietas)",
+    "ent_request": "pieprasījumu",
+    "ent_data_project": "projektu",
+    "ent_other": "citu objektu",
+    "activity_translated": "Iztulkoja {entity}",
+    "activity_post": "Nosūtīja pieprasījumu {entity}",
+    "activity_put": "Nosūtīja pieprasījumu {entity}",
+    "activity_patch": "Nosūtīja pieprasījumu {entity}",
+    "activity_delete": "Nosūtīja pieprasījumu {entity}",
+    "activity_query_added": "Pievienoja vaicājumu {entity}",
+    "activity_query_updated": "Atjaunināja vaicājumu {entity}",
+    "activity_query_deleted": "Dzēsa vaicājumu {entity}",
+    "activity_plot_added": "Pievienoja diagrammu {entity}",
+    "activity_plot_updated": "Atjaunināja diagrammu {entity}",
+    "activity_plot_deleted": "Dzēsa diagrammu {entity}",
+    "activity_other": "Mainīja {entity}"
   },
   "valuation": {
     "averages": "Vidējie"
@@ -2738,7 +3080,8 @@
     "col_decision": "Lēmums",
     "corrected_placeholder": "Labotā € vērtība",
     "action_correct": "Labot",
-    "action_bogus": "Kļūdains"
+    "action_bogus": "Kļūdains",
+    "decided_counts": "(labotas: {corrected} · apstiprinātas kā kļūdainas: {bogus})"
   },
   "verify_email": {
     "confirming_your_email": "Apstiprina jūsu e-pastu…",
@@ -2748,7 +3091,8 @@
     "continue_to_dargle": "Turpināt uz Dargle",
     "the_link_may_have_expired": "Saite, iespējams, ir beigusies vai jau izmantota. Pierakstieties un pieprasiet jaunu verifikācijas e-pastu no baneriem lapas augšpusē.",
     "go_to_dargle": "Doties uz Dargle",
-    "couldnt_confirm_your_email": "Neizdevās apstiprināt jūsu e-pastu"
+    "couldnt_confirm_your_email": "Neizdevās apstiprināt jūsu e-pastu",
+    "link_missing_token": "Šajā saitē trūkst verifikācijas marķiera."
   },
   "wealth": {
     "load_error": "Bagātības datus neizdevās ielādēt.",
@@ -3071,5 +3415,138 @@
     "submit": "Jautāt",
     "sign_in_first": "Vispirms piesakieties",
     "visitor_notice": "Jūs neesat pieteicies. Jūsu jautājums paliek privāts šim pārlūkam un Dargle administratoriem, un jums ir daži bezmaksas jautājumi. Piesakieties, lai jautātu bez ierobežojumiem un glabātu atbildes savā kontā."
+  },
+  "source_health": {
+    "no_runs": "nav palaišanu",
+    "just_now": "tikko",
+    "dlq_pct": "DLQ: {pct}",
+    "run_running": "darbojas",
+    "run_failed": "neizdevās",
+    "freshness_hint": "svaigums: {age}",
+    "events_total": "kopā nav notikumu | kopā {count} notikums | kopā {count} notikumi",
+    "last_30_days_unit": "30 d.",
+    "deadlettered_events": "nav nepiegādātu notikumu | {count} nepiegādāts notikums | {count} nepiegādāti notikumi"
+  },
+  "errors": {
+    "status": {
+      "400": "Šis pieprasījums netika pieņemts.",
+      "401": "Lūdzu, pierakstieties vēlreiz.",
+      "403": "Jums nav atļaujas to darīt.",
+      "404": "Nav atrasts.",
+      "409": "Pa to laiku tas ir mainījies. Pārlādējiet un mēģiniet vēlreiz.",
+      "413": "Tas ir pārāk liels, lai to nosūtītu.",
+      "422": "Daļa no nosūtītā nav derīga.",
+      "429": "Pārāk daudz pieprasījumu. Brīdi uzgaidiet un mēģiniet vēlreiz.",
+      "server": "Mūsu pusē radās kļūda. Mēģiniet vēlāk.",
+      "other": "Pieprasījums neizdevās (kļūda {status})."
+    },
+    "session_expired": "Sesija ir beigusies. Lūdzu, pierakstieties vēlreiz.",
+    "upload_failed": "Augšupielāde neizdevās. Mēģiniet vēlreiz.",
+    "verify_link_invalid": "Verifikācijas saite ir nederīga vai beigusies.",
+    "resend_failed": "Neizdevās atkārtoti nosūtīt verifikācijas e-pastu.",
+    "reset_link_invalid": "Atiestatīšanas saite ir nederīga vai beigusies.",
+    "try_again": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
+    "code": {
+      "account_banned": "Šis konts ir bloķēts.",
+      "account_locked": "Pārāk daudz neveiksmīgu pierakstīšanās mēģinājumu. Mēģiniet vēlreiz pēc {minutes} min.",
+      "invalid_credentials": "Nederīgs e-pasts vai parole.",
+      "email_registered": "Konts ar šo e-pastu jau pastāv.",
+      "password_too_short": "Parolē jābūt vismaz {min} rakstzīmēm.",
+      "password_too_long": "Parole ir pārāk gara: ne vairāk kā {max} baiti (mazāk rakstzīmju, ja tajā ir diakritiskās zīmes vai emocijzīmes).",
+      "google_sign_in_failed": "Pierakstīšanās ar Google neizdevās. Mēģiniet vēlreiz.",
+      "google_email_unverified": "Google nav verificējis šo e-pasta adresi.",
+      "verify_link_invalid": "Šī verifikācijas saite ir nederīga, beigusies vai jau izmantota.",
+      "reset_link_invalid": "Šī atiestatīšanas saite ir nederīga, beigusies vai jau izmantota.",
+      "sign_in_required": "Pierakstieties, lai to izdarītu.",
+      "email_not_verified": "Vispirms apstipriniet savu e-pasta adresi.",
+      "account_restricted": "Jūsu konts pašlaik to nevar darīt.",
+      "trust_level_new_user": "Jūsu konts to vēl nevar darīt.",
+      "trust_level_commenter": "Jūsu konts to vēl nevar darīt. Varēs, kad būsiet piedalījies nedaudz ilgāk.",
+      "trust_level_contributor": "Tam vajadzīgs līdzautora konts.",
+      "trust_level_moderator": "To var darīt tikai moderatori.",
+      "trust_level_admin": "To var darīt tikai administratori.",
+      "not_allowed": "Jums nav piekļuves šim saturam.",
+      "store_unavailable": "Neizdevās sasniegt datu pakalpojumu. Pēc brīža mēģiniet vēlreiz.",
+      "ask_rate_limited": "Pārāk daudz jautājumu no šīs adreses. Mēģiniet vēlāk.",
+      "answer_owner_only": "To var darīt tikai jautājuma uzdevējs.",
+      "answer_being_written": "Šī atbilde vēl tiek rakstīta. Mēģiniet vēlreiz, kad tā būs gatava.",
+      "answer_no_text": "Šai atbildei vēl nav teksta.",
+      "changed_since_opened": "Kopš atvēršanas tas ir mainījies. Pārlādējiet, lai redzētu jaunāko versiju.",
+      "review_behind": "Publicētais teksts ir mainījies kopš šī priekšlikuma iesniegšanas.",
+      "review_no_draft": "Jums nav melnraksta, ko ierosināt.",
+      "review_draft_unchanged": "Jūsu melnraksts sakrīt ar publicēto tekstu.",
+      "review_nothing_yet": "Šajā rakstā vēl nav ko pārskatīt.",
+      "review_nothing_to_publish": "Šajā pārskatīšanā nav ko publicēt.",
+      "review_closed": "Šī pārskatīšana jau ir slēgta.",
+      "comment_empty": "Komentāram vajadzīgs teksts.",
+      "name_required": "Piešķiriet nosaukumu.",
+      "owner_change_other": "Jūs nevarat mainīt cita īpašnieka lomu. Viņš to var izdarīt pats, vai to var izdarīt administrators.",
+      "owner_grant_owner_only": "Tikai īpašnieks var padarīt kādu par īpašnieku.",
+      "owner_last": "Vienmēr jābūt vismaz vienam īpašniekam. Vispirms padariet par īpašnieku citu dalībnieku.",
+      "owner_remove_other": "Jūs nevarat noņemt citu īpašnieku. Viņš var aiziet pats, vai viņu var noņemt administrators.",
+      "title_too_short": "Virsraksts ir pārāk īss.",
+      "title_too_long": "Virsraksts ir garāks par {max} rakstzīmēm.",
+      "text_too_short": "Teksts ir pārāk īss.",
+      "text_too_long": "Teksts ir garāks par {max} rakstzīmēm.",
+      "appeal_too_short": "Apelācija ir pārāk īsa.",
+      "appeal_too_long": "Apelācija ir garāka par {max} rakstzīmēm.",
+      "post_cooldown": "Atkal publicēt varēsiet pēc īsas pauzes.",
+      "posts_pending": "Uzgaidiet, līdz jūsu iepriekšējie ieraksti tiks pārbaudīti.",
+      "posts_hourly_limit": "Šajā stundā esat publicējis daudz. Mēģiniet vēlāk.",
+      "discussion_not_open": "Šī diskusija vēl nav atvērta komentāriem.",
+      "own_discussion_voice": "Par savu diskusiju balsi atdot nevarat.",
+      "author_or_moderator_only": "To var darīt tikai autors vai moderators.",
+      "own_post_report": "Jūs nevarat ziņot par savu ierakstu.",
+      "already_appealed": "Šis ieraksts jau ir pārsūdzēts.",
+      "appeal_not_blocked": "Pārsūdzēt var tikai bloķētu ierakstu.",
+      "already_flagged": "Jūs par to jau esat ziņojis.",
+      "photo_post_removed": "Fotoattēlus var pievienot tikai ierakstam, kas vēl nav noņemts.",
+      "caption_too_long": "Paraksts ir garāks par {max} rakstzīmēm.",
+      "too_many_photos": "Ierakstā var būt ne vairāk kā {max} fotoattēli.",
+      "photos_daily_limit": "Šodien esat pievienojis daudz fotoattēlu. Mēģiniet rīt.",
+      "photo_type": "Fotoattēlam jābūt JPEG, PNG vai WebP attēlam.",
+      "file_rejected": "Šo failu nevarēja izmantot. Augšupielādējiet saprātīga izmēra JPEG, PNG, WebP vai SVG attēlu.",
+      "issue_closed": "Šī problēma ir slēgta jauniem komentāriem.",
+      "flower_cap": "Jūs jau esat uzdāvinājis šim stāstam visus savus {max} ziedus.",
+      "too_many_regions": "Vienlaikus varat sekot ne vairāk kā {max} reģioniem.",
+      "too_many_watches": "Vienlaikus varat uzturēt ne vairāk kā {max} sekošanas. Vispirms noņemiet vienu.",
+      "visitor_message_too_long": "Šajā ziņojumā ir {length} rakstzīmes; bez konta ierobežojums ir {limit}. Pierakstieties, lai uzdotu garākus jautājumus.",
+      "visitor_rate_limited": "Pārāk daudz jautājumu asistentam no šīs adreses. Pierakstieties, lai turpinātu, vai mēģiniet vēlāk.",
+      "assistant_failed": "Asistentam radās kļūda. Mēģiniet vēlreiz.",
+      "assistant_unavailable": "Asistents pašlaik nav pieejams. Mēģiniet vēlāk.",
+      "turn_too_long": "Asistents strādāja pārāk ilgi un tika apturēts. Jautājiet vēlreiz, varbūt mazākiem soļiem.",
+      "turn_restarted": "Asistentu pārtrauca servera restartēšana. Jautājiet vēlreiz.",
+      "turn_lost": "Asistents pārstāja atbildēt, visticamāk, servera restartēšanas dēļ. Jautājiet vēlreiz.",
+      "turn_failed": "Asistentam radās iekšēja kļūda, un atbilde tika pārtraukta. Mēģiniet vēlreiz."
+    }
+  },
+  "verify_email_banner": {
+    "confirm_your_email": "Apstipriniet savu e-pastu, lai publicētu, komentētu un sekotu tēmām. Saiti meklējiet savā iesūtnē.",
+    "sent_check_inbox": "Nosūtīts — pārbaudiet iesūtni.",
+    "sending": "Sūta…",
+    "resend_email": "Nosūtīt e-pastu vēlreiz"
+  },
+  "chart_snapshot_embed": {
+    "legacy_notice": "Šī saglabātā diagramma izmanto veco iegulto formātu, un to vairs nevar parādīt. Pievienojiet to no jauna no datu kvalitātes informācijas paneļa."
+  },
+  "user_avatar": {
+    "signed_in": "Pierakstījies"
+  },
+  "maplibre": {
+    "zoom_in": "Tuvināt",
+    "zoom_out": "Tālināt",
+    "reset_bearing": "Velciet, lai pagrieztu karti, noklikšķiniet, lai atjaunotu ziemeļu virzienu",
+    "toggle_attribution": "Rādīt/slēpt atsauces",
+    "map_feedback": "Atsauksmes par karti",
+    "map": "Karte",
+    "map_marker": "Kartes marķieris",
+    "close_popup": "Aizvērt uznirstošo logu",
+    "osm_attribution": "© {name} līdzautori"
+  },
+  "dq_chart_embed": {
+    "unknown_chart": "Nezināma diagramma"
+  },
+  "viz_embed": {
+    "unknown_type": "Nezināms vizualizācijas veids."
   }
 }

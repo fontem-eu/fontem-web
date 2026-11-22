@@ -4,6 +4,8 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { getIssue, addComment, voteIssue } from '../api/community.js'
 import { sanitizeMarkdown } from '../utils/sanitize.js'
+import { currentLang } from '../composables/useLang.js'
+import { apiError } from '../api/apiError.js'
 
 const route = useRoute()
 const issueId = route.params.id
@@ -73,10 +75,7 @@ async function moderateAction(action) {
       },
       body: JSON.stringify({ status: action }),
     })
-    if (!res.ok) {
-      const text = await res.text().catch(() => '')
-      throw new Error(`HTTP ${res.status}: ${text}`)
-    }
+    if (!res.ok) throw await apiError(res)
     await fetchIssue()
   } catch (err) {
     error.value = err.message
@@ -88,10 +87,21 @@ function statusClass(status) {
   return map[status] || 'pill-closed'
 }
 
+// The status as a label in the UI language; one the UI does not know is shown as sent.
+const STATUS_KEYS = {
+  open: 'issues.status_open',
+  resolved: 'issues.status_resolved',
+  rejected: 'issues.status_rejected',
+  closed: 'issues.status_closed',
+}
+function issueStatusKey(status) {
+  return STATUS_KEYS[status] || ''
+}
+
 function formatDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return new Date(dateStr).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+    return new Date(dateStr).toLocaleDateString(currentLang() || undefined, { year: 'numeric', month: 'short', day: 'numeric' })
   } catch {
     return dateStr
   }
@@ -122,12 +132,12 @@ function renderMarkdown(text) {
     <template v-if="issue">
       <!-- Header -->
       <div class="issue-header" data-testid="issue-detail-header">
-        <h1>{{ issue.title }}</h1>
+        <h1 data-i18n-content>{{ issue.title }}</h1>
         <div class="issue-header-meta">
           <span class="issue-pill" :class="statusClass(issue.status)" data-testid="issue-detail-status">
-            {{ issue.status }}
+            {{ issueStatusKey(issue.status) ? $t(issueStatusKey(issue.status)) : issue.status }}
           </span>
-          <span v-if="issue.author" class="issue-author">by {{ issue.author }}</span>
+          <span v-if="issue.author" class="issue-author">{{ $t('issue_detail.by_author', { author: issue.author }) }}</span>
           <span class="issue-date">{{ formatDate(issue.created_at) }}</span>
           <router-link
             v-if="issue.entity_type && issue.entity_id"
@@ -146,6 +156,7 @@ function renderMarkdown(text) {
       <div
         class="issue-body"
         data-testid="issue-detail-body"
+        data-i18n-content
         v-html="renderMarkdown(issue.body)"
       />
       <!-- eslint-enable vue/no-v-html -->
@@ -176,7 +187,7 @@ function renderMarkdown(text) {
 
       <!-- Comments -->
       <div class="issue-comments" data-testid="issue-comments">
-        <h2>Comments ({{ (issue.comments || []).length }})</h2>
+        <h2>{{ $t('issue_detail.comments_heading', { count: (issue.comments || []).length }) }}</h2>
 
         <div v-if="!(issue.comments || []).length" class="issue-no-comments">{{ $t('issue_detail.no_comments_yet') }}</div>
 
@@ -191,7 +202,7 @@ function renderMarkdown(text) {
             <span class="comment-date">{{ formatDate(comment.created_at) }}</span>
           </div>
           <!-- eslint-disable-next-line vue/no-v-html -- content sanitized via DOMPurify in renderMarkdown -> sanitizeMarkdown (src/utils/sanitize.js) -->
-          <div class="comment-body" v-html="renderMarkdown(comment.body)" />
+          <div class="comment-body" data-i18n-content v-html="renderMarkdown(comment.body)" />
         </div>
 
         <!-- Add comment -->

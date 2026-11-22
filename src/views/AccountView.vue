@@ -5,6 +5,7 @@ import McpTokensCard from '../components/McpTokensCard.vue'
  * top-right profile menu. Consolidates profile, preferences, activity/usage
  * links, and the account/data (GDPR) actions. */
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { isAuthed, currentUser, logout, signOutEverywhere } from '../api/session.js'
 import { deleteAssistConversations, deleteCurrentUser } from '../api/community.js'
 import { useTheme } from '../composables/useTheme.js'
@@ -14,6 +15,7 @@ import { EU_LANGUAGES } from '../composables/eu-languages.js'
 import UserAvatar from '../components/UserAvatar.vue'
 import ReplayToursButton from '../components/ReplayToursButton.vue'
 
+const { t } = useI18n()
 const authed = computed(() => isAuthed.value)
 const user = computed(() => currentUser.value)
 const { isDark, toggle: toggleTheme } = useTheme()
@@ -24,15 +26,15 @@ const paletteKeys = computed(() => Object.keys(paletteCatalog || {}))
 const busy = ref('')
 async function doLogout() { await logout() }
 async function doSignOutAll() {
-  if (!confirm('Sign out of every device that has access to your account?')) return
+  if (!confirm(t('profile.confirm_sign_out_all'))) return
   busy.value = 'all'; try { await signOutEverywhere() } finally { busy.value = '' }
 }
 async function doClearAi() {
-  if (!confirm('Delete all of your AI assistant conversations?')) return
+  if (!confirm(t('profile.confirm_delete_ai'))) return
   busy.value = 'ai'; try { await deleteAssistConversations() } finally { busy.value = '' }
 }
 async function doDeleteAccount() {
-  if (!confirm('Permanently delete your account and ALL associated data (stories, comments, AI conversations, profile)? This cannot be undone.')) return
+  if (!confirm(t('account.confirm_delete_account'))) return
   busy.value = 'del'; try { await deleteCurrentUser(); await logout() } finally { busy.value = '' }
 }
 </script>
@@ -44,8 +46,9 @@ async function doDeleteAccount() {
     <section v-if="authed" class="av-card av-profile">
       <UserAvatar :user="user" :size="48" />
       <div class="av-who">
-        <div class="av-name">{{ user?.name || 'Account' }}</div>
-        <div v-if="user?.email" class="av-email">{{ user.email }}</div>
+        <div v-if="user?.name" class="av-name" translate="no">{{ user.name }}</div>
+        <div v-else class="av-name">{{ $t('nav.account') }}</div>
+        <div v-if="user?.email" class="av-email" translate="no">{{ user.email }}</div>
       </div>
     </section>
     <section v-else class="av-card">
@@ -64,7 +67,10 @@ async function doDeleteAccount() {
       </div>
       <div class="av-row"><span>{{ $t('account.map_palette') }}</span>
         <select class="av-select" :value="palette" @change="setPalette($event.target.value)">
-          <option v-for="k in paletteKeys" :key="k" :value="k">{{ k }}</option>
+          <!-- "auto" is ours to name; the rest are colour-map names (viridis, rdbu…). -->
+          <option v-for="k in paletteKeys" :key="k" :value="k" :translate="k === 'auto' ? undefined : 'no'">
+            {{ k === 'auto' ? $t('account.palette_auto') : k }}
+          </option>
         </select>
       </div>
     </section>
