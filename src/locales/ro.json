@@ -1052,8 +1052,7 @@
     "doc_title": "Tablouri de bord — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Vizualizare date",
-    "gmr_long_tooltip": "Long-Term Value evaluează o acțiune pentru investiția value pe termen lung folosind medii pe 5 ani: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, marja netă ≥ 15 %, D/E ≤ 1,5, randamentul dividendului ≥ 3,5 %. Dezvoltat de Gonçalo Martins Rato."
+    "data_view": "Vizualizare date"
   },
   "dedup_d_q": {
     "deduplication": "Deduplicare",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copiază linkul",
     "copied": "Copiat!",
     "copy_link_to_this_view": "Copiază linkul către această vizualizare",
-    "annual_data": "Date anuale",
     "metric": "Indicator",
     "averages": "Medii",
     "per_year": "Pe an",
     "all": "Toate",
     "price": "Preț",
     "avg_volume": "Volum mediu",
-    "total_debt": "Datorie totală",
     "equity": "Capital propriu",
     "shares": "Acțiuni",
-    "quick_ratio": "Rată rapidă",
     "last_dividend": "Ultimul dividend",
     "avg_price": "Preț mediu",
     "revenue": "Venituri",
     "net_income": "Profit net",
-    "cash_from_ops": "Numerar din operațiuni",
-    "capex_net": "CapEx (net)",
     "total_assets": "Active totale",
-    "liabilities": "Datorii",
     "market_cap": "Capitalizare bursieră",
     "shares_out": "Acțiuni în circulație",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Marjă netă",
     "years_short": "{n}A",
     "entity_profile": "Profilul entității",
-    "view_financial_overview": "Prezentare financiară",
     "view_enterprise_valuation": "Valoarea întreprinderii",
     "view_price_summary": "Rezumatul prețurilor",
     "view_income_growth": "Venituri și creștere",

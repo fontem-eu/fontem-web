@@ -21,13 +21,6 @@ function mock404() {
 }
 
 describe('gmr.js API', () => {
-  it('fetchGmrData calls correct endpoint', async () => {
-    mockFetch.mockResolvedValue(mockOk({ ticker: 'AAPL' }))
-    const data = await gmrApi.fetchGmrData('AAPL')
-    expect(mockFetch).toHaveBeenCalledWith('/api/AAPL/gmr_data?years=10')
-    expect(data.ticker).toBe('AAPL')
-  })
-
   it('fetchFundamentals calls correct endpoint with custom years', async () => {
     mockFetch.mockResolvedValue(mockOk({ ticker: 'MSFT' }))
     await gmrApi.fetchFundamentals('MSFT', 5)
@@ -48,7 +41,7 @@ describe('gmr.js API', () => {
 
   it('throws on non-ok response with body text', async () => {
     mockFetch.mockResolvedValue(mock404())
-    await expect(gmrApi.fetchGmrData('BAD')).rejects.toThrow('HTTP 404: Not Found')
+    await expect(gmrApi.fetchFundamentals('BAD')).rejects.toThrow('HTTP 404: Not Found')
   })
 
   it('fetchPriceHistory defaults to period 1y', async () => {
@@ -74,13 +67,13 @@ describe('gmr.js API', () => {
 
   it('error message includes empty string when res.text() rejects', async () => {
     mockFetch.mockResolvedValue({ ok: false, status: 500, text: () => Promise.reject(new Error('fail')) })
-    await expect(gmrApi.fetchGmrData('X')).rejects.toThrow('HTTP 500: ')
+    await expect(gmrApi.fetchFundamentals('X')).rejects.toThrow('HTTP 500: ')
   })
 
   it('encodes special characters in ticker', async () => {
     mockFetch.mockResolvedValue(mockOk({}))
-    await gmrApi.fetchGmrData('A&B')
-    expect(mockFetch).toHaveBeenCalledWith('/api/A%26B/gmr_data?years=10')
+    await gmrApi.fetchFundamentals('A&B')
+    expect(mockFetch).toHaveBeenCalledWith('/api/A%26B/fundamentals?years=10')
   })
 
   it('fetchPriceHistory falls back to empty text when res.text() rejects', async () => {

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fetchGmrData, fetchFundamentals, fetchValuation } from '../api/gmr.js'
+import { fetchFundamentals, fetchValuation } from '../api/gmr.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import { fmtUsd, fmtPrice } from '../utils/format.js'
@@ -18,7 +18,7 @@ import DiscussionsPanel from './discussions/DiscussionsPanel.vue'
 
 const props = defineProps({
   symbol: { type: String, required: true },
-  view: { type: String, default: 'fundamentals' }, // 'fundamentals' | 'gmr-long' | 'valuation' | 'summary'
+  view: { type: String, default: 'fundamentals' }, // 'fundamentals' | 'valuation' | 'summary' | …
   // 'authority' | 'company' when the URL already says which (null: find
   // out). An authority has no fundamentals and is no company, so neither
   // is asked for.
@@ -152,7 +152,6 @@ async function _fetchPanelResult(sym) {
 }
 
 async function _resolveResult(sym) {
-  if (props.view === 'gmr-long') return fetchGmrData(sym)
   if (props.view === 'valuation') return fetchValuation(sym)
   if (props.view === 'profile') return _fetchProfileResult(sym)
   if (['fundamentals', 'income', 'cashflow', 'balance'].includes(props.view)) {
@@ -253,7 +252,6 @@ watch(
 )
 
 const VIEW_LABELS = {
-  'gmr-long': 'ticker_financials.view_financial_overview',
   valuation: 'ticker_financials.view_enterprise_valuation',
   summary: 'ticker_financials.view_price_summary',
   income: 'ticker_financials.view_income_growth',
@@ -266,8 +264,8 @@ const viewLabel = computed(() => t(VIEW_LABELS[props.view] || 'ticker_financials
 // Shown as "Data as of YYYY" in the header for transparency.
 const dataAsOf = computed(() => {
   if (!data.value || state.value !== 'done') return null
-  // GMR-long and fundamentals/income/cashflow/balance share per_year / annual_data
-  const rows = data.value.per_year ?? data.value.annual_data ?? []
+  // fundamentals/income/cashflow/balance share per_year
+  const rows = data.value.per_year ?? []
   const withData = rows.filter((r) => r.revenue != null || r.net_income != null || r.earnings != null)
   if (!withData.length) return null
   return Math.max(...withData.map((r) => r.year))
@@ -297,68 +295,6 @@ function fmtRatio(n, decimals = 2) {
   return n == null ? '—' : new Intl.NumberFormat(numLocale(), {
     minimumFractionDigits: decimals, maximumFractionDigits: decimals,
   }).format(Number(n))
-}
-
-// ── GMR Long: snapshot & annual ─────────────────────────────
-const gmrSnapshot = computed(() => {
-  const s = data.value?.current_snapshot
-  if (!s) return []
-  const qr = s.current_liabilities
-    ? fmtRatio(
-        ((s.current_assets ?? 0) - (s.inventory ?? 0) - (s.prepaid_expenses ?? 0)) /
-        s.current_liabilities,
-      )
-    : '—'
-  return [
-    { label: 'ticker_financials.price', value: fmtPrice(s.price), testid: 'snap-price' },
-    { label: 'ticker_financials.avg_volume', value: fmtNum(s.avg_volume), testid: 'snap-volume' },
-    { label: 'ticker_financials.total_debt', value: fmtUsd(s.total_debt), testid: 'snap-debt' },
-    { label: 'ticker_financials.equity', value: fmtUsd(s.equity), testid: 'snap-equity' },
-    { label: 'ticker_financials.shares', value: fmtNum(s.shares), testid: 'snap-shares' },
-    { label: 'ticker_financials.quick_ratio', value: qr, testid: 'snap-qr' },
-    {
-      label: 'ticker_financials.last_dividend',
-      value:
-        s.last_dividend_amount != null && s.last_dividend_amount > 0
-          ? `${s.last_dividend_amount} (${s.last_dividend_date || t('ticker_financials.not_available')})`
-          : '—',
-      testid: 'snap-div',
-    },
-  ]
-})
-
-const gmrAnnualYears = computed(() => {
-  if (!data.value) return []
-  return [...data.value.annual_data]
-    .filter((d) => d.revenue != null || d.avg_price != null)
-    .sort((a, b) => b.year - a.year)
-    .slice(0, displayYears.value)
-    .map((d) => d.year)
-})
-
-const gmrAnnualMap = computed(() => {
-  if (!data.value) return {}
-  return Object.fromEntries(data.value.annual_data.map((d) => [d.year, d]))
-})
-
-const gmrAnnualRows = [
-  { key: 'avg_price', label: 'ticker_financials.avg_price', fmt: fmtPrice },
-  { key: 'revenue', label: 'ticker_financials.revenue', fmt: fmtUsd },
-  { key: 'earnings', label: 'ticker_financials.net_income', fmt: fmtUsd },
-  { key: 'cfo', label: 'ticker_financials.cash_from_ops', fmt: fmtUsd },
-  { key: 'delta_ppe', label: 'ticker_financials.capex_net', fmt: fmtUsd },
-  { key: 'total_assets', label: 'ticker_financials.total_assets', fmt: fmtUsd },
-  { key: 'liabilities', label: 'ticker_financials.liabilities', fmt: fmtUsd },
-  { key: 'equity', label: 'ticker_financials.equity', fmt: fmtUsd },
-]
-
-function gmrCellValue(year, row) {
-  return row.fmt(gmrAnnualMap.value[year]?.[row.key])
-}
-
-function isNegative(year, key) {
-  const v = gmrAnnualMap.value[year]?.[key]
-  return v != null && v < 0
 }
 
 // ── Fundamentals: market snapshot, ratios, per_year ─────────
@@ -586,46 +522,6 @@ function isFundNegative(year, key) {
     <!-- ── Summary (price chart) ────────────────────────── -->
     <template v-else-if="state === 'done' && view === 'summary'">
       <SummaryPanel :symbol="symbol" data-testid="summary-panel-wrap" />
-    </template>
-
-    <!-- ── GMR Long data ────────────────────────────────── -->
-    <template v-else-if="state === 'done' && data && view === 'gmr-long'">
-      <div class="gmr-snap" data-testid="snapshot-grid">
-        <div
-          v-for="item in gmrSnapshot"
-          :key="item.label"
-          class="gmr-snap__cell"
-          :data-testid="item.testid"
-        >
-          <div class="gmr-snap__label">{{ $t(item.label) }}</div>
-          <div class="gmr-snap__value">{{ item.value }}</div>
-        </div>
-      </div>
-
-      <div class="gmr-fin__section-label">{{ $t('ticker_financials.annual_data') }}</div>
-
-      <div class="gmr-ann-wrap" data-testid="annual-table">
-        <table class="gmr-ann">
-          <thead>
-            <tr>
-              <th>{{ $t('ticker_financials.metric') }}</th>
-              <th v-for="year in gmrAnnualYears" :key="year">{{ year }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in gmrAnnualRows" :key="row.key">
-              <td>{{ $t(row.label) }}</td>
-              <td
-                v-for="year in gmrAnnualYears"
-                :key="year"
-                :class="{ 'gmr-ann__neg': isNegative(year, row.key) }"
-              >
-                {{ gmrCellValue(year, row) }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </template>
 
     <!-- ── Valuation data ───────────────────────────────── -->

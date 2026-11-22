@@ -1052,8 +1052,7 @@
     "doc_title": "Πίνακες ελέγχου — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Προβολή δεδομένων",
-    "gmr_long_tooltip": "Το Long-Term Value αξιολογεί μια μετοχή για μακροπρόθεσμη value-επένδυση χρησιμοποιώντας μέσους όρους 5ετίας: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, καθαρό περιθώριο ≥ 15 %, D/E ≤ 1,5, μερισματική απόδοση ≥ 3,5 %. Αναπτύχθηκε από τον Gonçalo Martins Rato."
+    "data_view": "Προβολή δεδομένων"
   },
   "dedup_d_q": {
     "deduplication": "Απαλοιφή διπλοτύπων",
@@ -2833,25 +2832,19 @@
     "copy_link": "Αντιγραφή συνδέσμου",
     "copied": "Αντιγράφηκε!",
     "copy_link_to_this_view": "Αντιγραφή συνδέσμου σε αυτήν την προβολή",
-    "annual_data": "Ετήσια Δεδομένα",
     "metric": "Μετρική",
     "averages": "Μέσοι όροι",
     "per_year": "Ανά Έτος",
     "all": "Όλα",
     "price": "Τιμή",
     "avg_volume": "Μέσος όγκος",
-    "total_debt": "Συνολικό χρέος",
     "equity": "Ίδια κεφάλαια",
     "shares": "Μετοχές",
-    "quick_ratio": "Άμεση ρευστότητα",
     "last_dividend": "Τελευταίο μέρισμα",
     "avg_price": "Μέση τιμή",
     "revenue": "Έσοδα",
     "net_income": "Καθαρά κέρδη",
-    "cash_from_ops": "Ταμ. ροές εκμετάλλευσης",
-    "capex_net": "Κεφαλαιουχικές δαπάνες (καθ.)",
     "total_assets": "Σύνολο ενεργητικού",
-    "liabilities": "Υποχρεώσεις",
     "market_cap": "Κεφαλαιοποίηση αγοράς",
     "shares_out": "Μετοχές σε κυκλοφ.",
     "beta": "Βήτα",
@@ -2869,7 +2862,6 @@
     "net_margin": "Καθαρό περιθώριο",
     "years_short": "{n}Ε",
     "entity_profile": "Προφίλ οντότητας",
-    "view_financial_overview": "Οικονομική επισκόπηση",
     "view_enterprise_valuation": "Αποτίμηση επιχείρησης",
     "view_price_summary": "Σύνοψη τιμών",
     "view_income_growth": "Έσοδα & ανάπτυξη",

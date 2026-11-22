@@ -85,8 +85,11 @@ async function doSearch(q) {
     const companies = (data.companies || []).map((c) => ({
       ...c,
       _type: 'company',
-      // Use ticker if listed, otherwise gmr_id for navigation
-      _navKey: c.ticker || c.symbol || c.gmr_id,
+      // By gmr_id: a ticker names a listing, and the same ticker can be
+      // a different company on another exchange (AMP is Ameriprise in
+      // New York and Amplifon in Milan), so a ticker URL can land on the
+      // wrong one.
+      _navKey: c.gmr_id || c.ticker || c.symbol,
     }))
     const authorities = (data.authorities || []).map((a) => ({
       ...a,

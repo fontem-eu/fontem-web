@@ -81,13 +81,6 @@ const currentLabel = computed(() => {
           @click="$emit('update:modelValue', v.key)"
         >
           {{ $t(v.label) }}<span v-if="v.count" class="dvs-count" :data-testid="`dvs-count-${v.key}`">{{ v.count }}</span>
-          <span
-            v-if="v.key === 'gmr-long'"
-            class="dvs-info"
-            :title="$t('data_view_selector.gmr_long_tooltip')"
-            data-testid="gmr-long-info"
-            @click.stop
-          >ⓘ</span>
         </button>
       </div>
     </nav>
@@ -163,7 +156,6 @@ const currentLabel = computed(() => {
 .dvs-view:hover { background: var(--surface); color: var(--text); }
 .dvs-view--active { background: var(--surface); color: var(--accent); font-weight: 600; }
 
-.dvs-info { margin-left: 3px; font-size: 0.7rem; color: var(--muted); opacity: 0.7; cursor: help; }
 
 /* ── Mobile: dropdown ── */
 .dvs-mobile { display: block; }

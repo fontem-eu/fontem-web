@@ -1052,8 +1052,7 @@
     "doc_title": "Nadzorne ploče — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Prikaz podataka",
-    "gmr_long_tooltip": "Long-Term Value ocjenjuje dionicu za dugoročno vrijednosno ulaganje koristeći 5-godišnje prosjeke: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, neto marža ≥ 15 %, D/E ≤ 1,5, dividendni prinos ≥ 3,5 %. Razvio Gonçalo Martins Rato."
+    "data_view": "Prikaz podataka"
   },
   "dedup_d_q": {
     "deduplication": "Uklanjanje duplikata",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopiraj poveznicu",
     "copied": "Kopirano!",
     "copy_link_to_this_view": "Kopiraj poveznicu na ovaj prikaz",
-    "annual_data": "Godišnji podaci",
     "metric": "Mjera",
     "averages": "Prosjeci",
     "per_year": "Po godini",
     "all": "Sve",
     "price": "Cijena",
     "avg_volume": "Pros. obujam",
-    "total_debt": "Ukupni dug",
     "equity": "Kapital",
     "shares": "Dionice",
-    "quick_ratio": "Ubrzani koeficijent",
     "last_dividend": "Zadnja dividenda",
     "avg_price": "Pros. cijena",
     "revenue": "Prihod",
     "net_income": "Neto dobit",
-    "cash_from_ops": "Novac iz poslovanja",
-    "capex_net": "CapEx (neto)",
     "total_assets": "Ukupna imovina",
-    "liabilities": "Obveze",
     "market_cap": "Tržišna kapitalizacija",
     "shares_out": "Dionice u optjecaju",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Neto marža",
     "years_short": "{n} g.",
     "entity_profile": "Profil entiteta",
-    "view_financial_overview": "Financijski pregled",
     "view_enterprise_valuation": "Vrednovanje poduzeća",
     "view_price_summary": "Sažetak cijena",
     "view_income_growth": "Prihod i rast",

@@ -1052,8 +1052,7 @@
     "doc_title": "Instrumentpaneler — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Datavy",
-    "gmr_long_tooltip": "Long-Term Value bedömer en aktie för långsiktig värdeinvestering med 5-årsgenomsnitt: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, nettomarginal ≥ 15 %, D/E ≤ 1,5, direktavkastning ≥ 3,5 %. Utvecklad av Gonçalo Martins Rato."
+    "data_view": "Datavy"
   },
   "dedup_d_q": {
     "deduplication": "Avduplicering",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopiera länk",
     "copied": "Kopierad!",
     "copy_link_to_this_view": "Kopiera länk till denna vy",
-    "annual_data": "Årsdata",
     "metric": "Mått",
     "averages": "Genomsnitt",
     "per_year": "Per år",
     "all": "Alla",
     "price": "Kurs",
     "avg_volume": "Snittvolym",
-    "total_debt": "Total skuld",
     "equity": "Eget kapital",
     "shares": "Aktier",
-    "quick_ratio": "Kassalikviditet",
     "last_dividend": "Senaste utdelning",
     "avg_price": "Snittkurs",
     "revenue": "Intäkter",
     "net_income": "Nettoresultat",
-    "cash_from_ops": "Kassaflöde från verksamhet",
-    "capex_net": "Investeringar (netto)",
     "total_assets": "Summa tillgångar",
-    "liabilities": "Skulder",
     "market_cap": "Börsvärde",
     "shares_out": "Utestående aktier",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettomarginal",
     "years_short": "{n} år",
     "entity_profile": "Entitetsprofil",
-    "view_financial_overview": "Finansiell översikt",
     "view_enterprise_valuation": "Företagsvärdering",
     "view_price_summary": "Kurssammanfattning",
     "view_income_growth": "Resultat & tillväxt",

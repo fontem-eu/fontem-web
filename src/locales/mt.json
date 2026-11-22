@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Veduta tad-data",
-    "gmr_long_tooltip": "Long-Term Value jevalwa azzjoni għall-investiment ta' valur fit-tul billi juża medji ta' 5 snin: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, marġini nett ≥ 15 %, D/E ≤ 1,5, rendiment tad-dividendi ≥ 3,5 %. Żviluppat minn Gonçalo Martins Rato."
+    "data_view": "Veduta tad-data"
   },
   "dedup_d_q": {
     "deduplication": "Deduplikazzjoni",
@@ -2833,25 +2832,19 @@
     "copy_link": "Ikkopja l-link",
     "copied": "Ikkupjat!",
     "copy_link_to_this_view": "Ikkopja l-link għal din il-veduta",
-    "annual_data": "Data Annwali",
     "metric": "Metrika",
     "averages": "Medji",
     "per_year": "Kull Sena",
     "all": "Kollha",
     "price": "Prezz",
     "avg_volume": "Volum Medju",
-    "total_debt": "Dejn Totali",
     "equity": "Ekwità",
     "shares": "Ishma",
-    "quick_ratio": "Proporzjon Mgħaġġel",
     "last_dividend": "L-Aħħar Dividend",
     "avg_price": "Prezz Medju",
     "revenue": "Dħul",
     "net_income": "Dħul Nett",
-    "cash_from_ops": "Flus mill-Operazzjonijiet",
-    "capex_net": "CapEx (nett)",
     "total_assets": "Assi Totali",
-    "liabilities": "Obbligazzjonijiet",
     "market_cap": "Kapitalizzazzjoni tas-Suq",
     "shares_out": "Ishma Maħruġa",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Marġni Nett",
     "years_short": "{n} sn",
     "entity_profile": "Profil tal-entità",
-    "view_financial_overview": "Ħarsa ġenerali finanzjarja",
     "view_enterprise_valuation": "Valutazzjoni tal-intrapriża",
     "view_price_summary": "Sommarju tal-prezzijiet",
     "view_income_growth": "Dħul u tkabbir",

@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Datenansicht",
-    "gmr_long_tooltip": "Long-Term Value bewertet eine Aktie für langfristiges Value-Investing anhand 5-Jahres-Mittelwerte: KGV ≤ 15, KBV ≤ 1,5, EK-Rendite ≥ 15 %, Nettomarge ≥ 15 %, Verschuldungsgrad ≤ 1,5, Div.-Rendite ≥ 3,5 %. Entwickelt von Gonçalo Martins Rato."
+    "data_view": "Datenansicht"
   },
   "dedup_d_q": {
     "deduplication": "Deduplizierung",
@@ -2833,25 +2832,19 @@
     "copy_link": "Link kopieren",
     "copied": "Kopiert!",
     "copy_link_to_this_view": "Link zu dieser Ansicht kopieren",
-    "annual_data": "Jahresdaten",
     "metric": "Kennzahl",
     "averages": "Durchschnittswerte",
     "per_year": "Pro Jahr",
     "all": "Alle",
     "price": "Kurs",
     "avg_volume": "Ø Volumen",
-    "total_debt": "Gesamtverschuldung",
     "equity": "Eigenkapital",
     "shares": "Aktien",
-    "quick_ratio": "Liquidität 2. Grades",
     "last_dividend": "Letzte Dividende",
     "avg_price": "Ø Kurs",
     "revenue": "Umsatz",
     "net_income": "Jahresüberschuss",
-    "cash_from_ops": "Operativer Cashflow",
-    "capex_net": "Investitionen (netto)",
     "total_assets": "Bilanzsumme",
-    "liabilities": "Verbindlichkeiten",
     "market_cap": "Marktkapitalisierung",
     "shares_out": "Ausstehende Aktien",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettomarge",
     "years_short": "{n} J",
     "entity_profile": "Entitätsprofil",
-    "view_financial_overview": "Finanzübersicht",
     "view_enterprise_valuation": "Unternehmensbewertung",
     "view_price_summary": "Kursübersicht",
     "view_income_growth": "Ertrag & Wachstum",

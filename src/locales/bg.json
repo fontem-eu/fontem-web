@@ -1052,8 +1052,7 @@
     "doc_title": "Табла — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Изглед на данни",
-    "gmr_long_tooltip": "Long-Term Value оценява акция за дългосрочно стойностно инвестиране, използвайки 5-годишни средни стойности: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, нетен марж ≥ 15 %, D/E ≤ 1,5, див. доходност ≥ 3,5 %. Разработено от Gonçalo Martins Rato."
+    "data_view": "Изглед на данни"
   },
   "dedup_d_q": {
     "deduplication": "Дедупликация",
@@ -2833,25 +2832,19 @@
     "copy_link": "Копиране на връзката",
     "copied": "Копирано!",
     "copy_link_to_this_view": "Копиране на връзка към този изглед",
-    "annual_data": "Годишни данни",
     "metric": "Показател",
     "averages": "Средни стойности",
     "per_year": "Годишно",
     "all": "Всички",
     "price": "Цена",
     "avg_volume": "Ср. обем",
-    "total_debt": "Общ дълг",
     "equity": "Собствен капитал",
     "shares": "Акции",
-    "quick_ratio": "Бърза ликвидност",
     "last_dividend": "Последен дивидент",
     "avg_price": "Ср. цена",
     "revenue": "Приходи",
     "net_income": "Нетна печалба",
-    "cash_from_ops": "Парични потоци от дейност",
-    "capex_net": "Кап. разходи (нето)",
     "total_assets": "Общо активи",
-    "liabilities": "Пасиви",
     "market_cap": "Пазарна капитализация",
     "shares_out": "Акции в обращение",
     "beta": "Бета",
@@ -2869,7 +2862,6 @@
     "net_margin": "Нетен марж",
     "years_short": "{n} г.",
     "entity_profile": "Профил на обекта",
-    "view_financial_overview": "Финансов преглед",
     "view_enterprise_valuation": "Оценка на предприятието",
     "view_price_summary": "Обобщение на цените",
     "view_income_growth": "Приходи и растеж",

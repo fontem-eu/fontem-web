@@ -1052,8 +1052,7 @@
     "doc_title": "Skydeliai — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Duomenų vaizdas",
-    "gmr_long_tooltip": "Long-Term Value įvertina akciją ilgalaikiam vertės investavimui naudojant 5 metų vidurkius: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, grynoji marža ≥ 15 %, D/E ≤ 1,5, dividendų grąža ≥ 3,5 %. Sukurė Gonçalo Martins Rato."
+    "data_view": "Duomenų vaizdas"
   },
   "dedup_d_q": {
     "deduplication": "Dublikatų šalinimas",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopijuoti nuorodą",
     "copied": "Nukopijuota!",
     "copy_link_to_this_view": "Kopijuoti nuorodą į šį rodinį",
-    "annual_data": "Metiniai duomenys",
     "metric": "Rodiklis",
     "averages": "Vidurkiai",
     "per_year": "Per metus",
     "all": "Visi",
     "price": "Kaina",
     "avg_volume": "Vid. apimtis",
-    "total_debt": "Bendra skola",
     "equity": "Nuosavas kapitalas",
     "shares": "Akcijos",
-    "quick_ratio": "Skubaus padengimo rodiklis",
     "last_dividend": "Paskutinis dividendas",
     "avg_price": "Vid. kaina",
     "revenue": "Pajamos",
     "net_income": "Grynasis pelnas",
-    "cash_from_ops": "Pinigų srautai iš veiklos",
-    "capex_net": "Kapitalo išlaidos (grynosios)",
     "total_assets": "Visas turtas",
-    "liabilities": "Įsipareigojimai",
     "market_cap": "Rinkos kapitalizacija",
     "shares_out": "Apyvartoje esančios akcijos",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Grynasis pelningumas",
     "years_short": "{n} m.",
     "entity_profile": "Esybės profilis",
-    "view_financial_overview": "Finansų apžvalga",
     "view_enterprise_valuation": "Įmonės vertės vertinimas",
     "view_price_summary": "Kainų suvestinė",
     "view_income_growth": "Pajamos ir augimas",

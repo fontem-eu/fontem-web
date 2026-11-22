@@ -6,7 +6,7 @@
  * body is unreadable — surviving mutants here mean garbled error UI.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { fetchGmrData, fetchFundamentals, fetchValuation, fetchPriceHistory } from '../../src/api/gmr.js'
+import { fetchFundamentals, fetchValuation, fetchPriceHistory } from '../../src/api/gmr.js'
 import { searchTickers, searchAll } from '../../src/api/tickers.js'
 import { fetchSeries } from '../../src/api/atlas.js'
 
@@ -18,7 +18,6 @@ const unreadable = { ok: false, status: 500, text: async () => { throw new Error
 
 describe('unreadable error bodies produce an empty tail', () => {
   it.each([
-    ['fetchGmrData', () => fetchGmrData('SIE')],
     ['fetchFundamentals', () => fetchFundamentals('SIE')],
     ['fetchValuation', () => fetchValuation('SIE')],
     ['fetchPriceHistory', () => fetchPriceHistory('SIE')],
@@ -32,7 +31,7 @@ describe('unreadable error bodies produce an empty tail', () => {
 
   it('keeps the readable body in the message', async () => {
     globalThis.fetch.mockResolvedValue({ ok: false, status: 404, text: async () => 'no such ticker' })
-    await expect(fetchGmrData('NOPE')).rejects.toThrow('HTTP 404: no such ticker')
+    await expect(fetchFundamentals('NOPE')).rejects.toThrow('HTTP 404: no such ticker')
   })
 })
 

@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboard — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Vista dati",
-    "gmr_long_tooltip": "Long-Term Value valuta un titolo per l'investimento value a lungo termine usando medie a 5 anni: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, margine netto ≥ 15 %, D/E ≤ 1,5, rendimento dividendo ≥ 3,5 %. Sviluppato da Gonçalo Martins Rato."
+    "data_view": "Vista dati"
   },
   "dedup_d_q": {
     "deduplication": "Deduplicazione",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copia link",
     "copied": "Copiato!",
     "copy_link_to_this_view": "Copia il link a questa vista",
-    "annual_data": "Dati annuali",
     "metric": "Metrica",
     "averages": "Medie",
     "per_year": "Per anno",
     "all": "Tutto",
     "price": "Prezzo",
     "avg_volume": "Volume medio",
-    "total_debt": "Debito totale",
     "equity": "Patrimonio netto",
     "shares": "Azioni",
-    "quick_ratio": "Quick ratio",
     "last_dividend": "Ultimo dividendo",
     "avg_price": "Prezzo medio",
     "revenue": "Ricavi",
     "net_income": "Utile netto",
-    "cash_from_ops": "Cassa operativa",
-    "capex_net": "CapEx (netto)",
     "total_assets": "Attività totali",
-    "liabilities": "Passività",
     "market_cap": "Capitalizzazione di mercato",
     "shares_out": "Azioni in circ.",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Margine netto",
     "years_short": "{n}A",
     "entity_profile": "Profilo dell'entità",
-    "view_financial_overview": "Panoramica finanziaria",
     "view_enterprise_valuation": "Valutazione d'impresa",
     "view_price_summary": "Riepilogo dei prezzi",
     "view_income_growth": "Reddito e crescita",

@@ -1052,8 +1052,7 @@
     "doc_title": "Tableaux de bord — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Vue de données",
-    "gmr_long_tooltip": "Long-Term Value évalue une action pour l'investissement value à long terme en utilisant des moyennes sur 5 ans : P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, marge nette ≥ 15 %, D/E ≤ 1,5, rendement du dividende ≥ 3,5 %. Développé par Gonçalo Martins Rato."
+    "data_view": "Vue de données"
   },
   "dedup_d_q": {
     "deduplication": "Déduplication",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copier le lien",
     "copied": "Copié !",
     "copy_link_to_this_view": "Copier le lien vers cette vue",
-    "annual_data": "Données annuelles",
     "metric": "Métrique",
     "averages": "Moyennes",
     "per_year": "Par an",
     "all": "Tout",
     "price": "Cours",
     "avg_volume": "Volume moyen",
-    "total_debt": "Dette totale",
     "equity": "Capitaux propres",
     "shares": "Actions",
-    "quick_ratio": "Ratio de liquidité réduite",
     "last_dividend": "Dernier dividende",
     "avg_price": "Cours moyen",
     "revenue": "Chiffre d'affaires",
     "net_income": "Résultat net",
-    "cash_from_ops": "Flux d'exploitation",
-    "capex_net": "CapEx (net)",
     "total_assets": "Actif total",
-    "liabilities": "Passif",
     "market_cap": "Capitalisation boursière",
     "shares_out": "Actions en circ.",
     "beta": "Bêta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Marge nette",
     "years_short": "{n} A",
     "entity_profile": "Profil de l'entité",
-    "view_financial_overview": "Aperçu financier",
     "view_enterprise_valuation": "Valorisation de l'entreprise",
     "view_price_summary": "Synthèse des cours",
     "view_income_growth": "Résultats et croissance",

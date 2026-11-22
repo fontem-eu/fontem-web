@@ -1052,8 +1052,7 @@
     "doc_title": "Pulpity — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Widok danych",
-    "gmr_long_tooltip": "Long-Term Value ocenia akcję pod kątem długoterminowych inwestycji value przy użyciu średnich 5-letnich: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, marża netto ≥ 15 %, D/E ≤ 1,5, stopa dywidendy ≥ 3,5 %. Opracowane przez Gonçalo Martinsa Rato."
+    "data_view": "Widok danych"
   },
   "dedup_d_q": {
     "deduplication": "Deduplikacja",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopiuj link",
     "copied": "Skopiowano!",
     "copy_link_to_this_view": "Kopiuj link do tego widoku",
-    "annual_data": "Dane roczne",
     "metric": "Metryka",
     "averages": "Średnie",
     "per_year": "Na rok",
     "all": "Wszystko",
     "price": "Cena",
     "avg_volume": "Śr. wolumen",
-    "total_debt": "Zadłużenie ogółem",
     "equity": "Kapitał własny",
     "shares": "Akcje",
-    "quick_ratio": "Wskaźnik płynności szybkiej",
     "last_dividend": "Ostatnia dywidenda",
     "avg_price": "Śr. cena",
     "revenue": "Przychody",
     "net_income": "Zysk netto",
-    "cash_from_ops": "Przepływy z działalności oper.",
-    "capex_net": "CapEx (netto)",
     "total_assets": "Aktywa ogółem",
-    "liabilities": "Zobowiązania",
     "market_cap": "Kapitalizacja rynkowa",
     "shares_out": "Akcje w obrocie",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Marża netto",
     "years_short": "{n} r.",
     "entity_profile": "Profil podmiotu",
-    "view_financial_overview": "Przegląd finansowy",
     "view_enterprise_valuation": "Wycena przedsiębiorstwa",
     "view_price_summary": "Podsumowanie cen",
     "view_income_growth": "Dochody i wzrost",

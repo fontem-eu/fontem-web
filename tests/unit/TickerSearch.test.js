@@ -170,6 +170,33 @@ describe('TickerSearch component', () => {
     expect(wrapper.emitted('select')[0]).toEqual(['AAPL'])
   })
 
+  it('selects a company by gmr_id when it has one, not by its ticker', async () => {
+    // AMP is Ameriprise in New York and Amplifon in Milan: a ticker URL
+    // can open the other company.
+    const gmrId = '5f0c1b2a-0000-4000-8000-00000000a3f1'
+    vi.spyOn(tickersApi, 'searchAll').mockResolvedValue({
+      query: 'amplifon',
+      companies: [makeTicker({ symbol: 'AMP', ticker: 'AMP', name: 'Amplifon S.p.A.', gmr_id: gmrId })],
+      authorities: [],
+    })
+
+    const wrapper = mount(TickerSearch)
+    await wrapper.find('input').setValue('amplifon')
+    await nextTick()
+    vi.advanceTimersByTime(300)
+    await flushPromises()
+
+    await wrapper.find('button.gmr-card').trigger('click')
+    await wrapper.find('input').setValue('amplifon')
+    await nextTick()
+    vi.advanceTimersByTime(300)
+    await flushPromises()
+    await wrapper.find('input').trigger('keydown', { key: 'ArrowDown' })
+    await wrapper.find('input').trigger('keydown', { key: 'Enter' })
+
+    expect(wrapper.emitted('select')).toEqual([[gmrId], [gmrId]])
+  })
+
   it('clears the query and results when selectedSymbol prop changes to a new ticker', async () => {
     vi.spyOn(tickersApi, 'searchAll').mockResolvedValue({
       query: 'aapl',

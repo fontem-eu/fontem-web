@@ -1052,8 +1052,7 @@
     "doc_title": "Deaiseanna — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Amharc sonraí",
-    "gmr_long_tooltip": "Long-Term Value a mheasann stoc le haghaidh infheistíocht luach fadtéarmach ag baint úsáide as meánaibh 5 bliana: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, corrlach glan ≥ 15 %, D/E ≤ 1,5, toradh díbhinne ≥ 3,5 %. Forbartha ag Gonçalo Martins Rato."
+    "data_view": "Amharc sonraí"
   },
   "dedup_d_q": {
     "deduplication": "Dí-dhúblú",
@@ -2833,25 +2832,19 @@
     "copy_link": "Cóipeáil an nasc",
     "copied": "Cóipeáilte!",
     "copy_link_to_this_view": "Cóipeáil nasc chuig an amharc seo",
-    "annual_data": "Sonraí Bliantúla",
     "metric": "Méadrach",
     "averages": "Meáin",
     "per_year": "In Aghaidh na Bliana",
     "all": "Uile",
     "price": "Praghas",
     "avg_volume": "Toirt Mheán",
-    "total_debt": "Fiachas Iomlán",
     "equity": "Cothromas",
     "shares": "Scaireanna",
-    "quick_ratio": "Cóimheas Tapa",
     "last_dividend": "Díbhinn Dheireanach",
     "avg_price": "Praghas Meán",
     "revenue": "Ioncam",
     "net_income": "Glanioncam",
-    "cash_from_ops": "Airgead ó Oibríochtaí",
-    "capex_net": "CapEx (glan)",
     "total_assets": "Sócmhainní Iomlána",
-    "liabilities": "Dliteanais",
     "market_cap": "Caipitliú Margaidh",
     "shares_out": "Scaireanna ar Fáil",
     "beta": "Béite",
@@ -2869,7 +2862,6 @@
     "net_margin": "Glanchorrlach",
     "years_short": "{n} bl.",
     "entity_profile": "Próifíl an aonáin",
-    "view_financial_overview": "Forléargas airgeadais",
     "view_enterprise_valuation": "Luacháil fiontair",
     "view_price_summary": "Achoimre praghais",
     "view_income_growth": "Ioncam agus fás",

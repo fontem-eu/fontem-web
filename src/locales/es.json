@@ -1052,8 +1052,7 @@
     "doc_title": "Paneles — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Vista de datos",
-    "gmr_long_tooltip": "Long-Term Value puntúa una acción para inversión value a largo plazo usando promedios de 5 años: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, margen neto ≥ 15 %, D/E ≤ 1,5, rentabilidad por dividendo ≥ 3,5 %. Desarrollado por Gonçalo Martins Rato."
+    "data_view": "Vista de datos"
   },
   "dedup_d_q": {
     "deduplication": "Deduplicación",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copiar enlace",
     "copied": "¡Copiado!",
     "copy_link_to_this_view": "Copiar el enlace a esta vista",
-    "annual_data": "Datos anuales",
     "metric": "Métrica",
     "averages": "Medias",
     "per_year": "Por año",
     "all": "Todo",
     "price": "Precio",
     "avg_volume": "Volumen medio",
-    "total_debt": "Deuda total",
     "equity": "Patrimonio neto",
     "shares": "Acciones",
-    "quick_ratio": "Ratio de liquidez inmediata",
     "last_dividend": "Último dividendo",
     "avg_price": "Precio medio",
     "revenue": "Ingresos",
     "net_income": "Beneficio neto",
-    "cash_from_ops": "Flujo de explotación",
-    "capex_net": "CapEx (neto)",
     "total_assets": "Activos totales",
-    "liabilities": "Pasivos",
     "market_cap": "Capitalización bursátil",
     "shares_out": "Acciones en circ.",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Margen neto",
     "years_short": "{n} A",
     "entity_profile": "Perfil de la entidad",
-    "view_financial_overview": "Resumen financiero",
     "view_enterprise_valuation": "Valoración de la empresa",
     "view_price_summary": "Resumen de cotizaciones",
     "view_income_growth": "Resultados y crecimiento",
