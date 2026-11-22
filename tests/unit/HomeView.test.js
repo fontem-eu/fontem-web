@@ -298,4 +298,32 @@ describe('HomeView (ticker-detail host)', () => {
     await flushPromises()
     expect(pushSpy).toHaveBeenCalledWith('/c/AUTH/profile')
   })
+  // A company record that is one public body with an authority (SAME_AS
+  // across the labels) reads as the authority: fontem/gitops#765.
+  it('sends a company that is one body with an authority to the authority page', async () => {
+    const { wrapper, router } = await mountAt('/company/c-1/contracts')
+    await wrapper
+      .findComponent({ name: 'TickerFinancials' })
+      .vm.$emit('company-resolved', { kind: 'company', name: 'Region X', id: 'c-1', authority_id: 'a-1' })
+    await flushPromises()
+    expect(router.currentRoute.value.path).toBe('/authority/a-1/contracts')
+  })
+
+  it('lands a twin on the authority profile, not a financials tab', async () => {
+    const { wrapper, router } = await mountAt('/company/c-1/summary')
+    await wrapper
+      .findComponent({ name: 'TickerFinancials' })
+      .vm.$emit('company-resolved', { kind: 'company', name: 'Region X', id: 'c-1', authority_id: 'a-1' })
+    await flushPromises()
+    expect(router.currentRoute.value.path).toBe('/authority/a-1/profile')
+  })
+
+  it('keeps an ordinary company, and a late answer for another id, where they are', async () => {
+    const { wrapper, router } = await mountAt('/company/c-1/profile')
+    const fin = wrapper.findComponent({ name: 'TickerFinancials' })
+    await fin.vm.$emit('company-resolved', { kind: 'company', name: 'Acme', id: 'c-1', authority_id: null })
+    await fin.vm.$emit('company-resolved', { kind: 'company', name: 'Old', id: 'c-0', authority_id: 'a-9' })
+    await flushPromises()
+    expect(router.currentRoute.value.path).toBe('/company/c-1/profile')
+  })
 })

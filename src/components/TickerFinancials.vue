@@ -105,6 +105,7 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
       ? {
           gmr_id: sym, company_name: companyInfo.company_name, ticker: sym,
           wikidata_qid: companyInfo.wikidata_qid || null, _entityType: 'company',
+          authority_id: companyInfo.authority_id || null,
           // The whole /api/companies/<id> answer, so the profile panel
           // shows it rather than asking the same URL a second time.
           profile: companyInfo,
@@ -171,6 +172,10 @@ function _emitResolved(sym, result) {
     // 'company' when the resolver couldn't decide so existing flows
     // keep working unchanged.
     kind: result._entityType || 'company',
+    // Set when this company record is one public body with an authority
+    // (SAME_AS across the labels): the pair reads as the authority, so the
+    // parent sends the reader to its page (fontem/gitops#765).
+    authority_id: result.authority_id || result.profile?.authority_id || null,
   })
 }
 

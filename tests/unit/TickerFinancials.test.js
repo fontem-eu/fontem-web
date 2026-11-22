@@ -845,6 +845,32 @@ describe('TickerFinancials — authority UUID resolves via the authority endpoin
   })
 })
 
+// ── A company that is one body with an authority ─────────────────────
+describe('TickerFinancials — authority twin', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('passes the authority_id of a company that is one body with an authority', async () => {
+    const id = '867f66f4-4aa4-5737-9bed-d51e2746a729'
+    globalThis.fetch = vi.fn().mockImplementation(async (url) => {
+      if (url.includes('/api/companies/')) {
+        return {
+          ok: true,
+          json: async () => ({ gmr_id: id, company_name: 'Region Auvergne-Rhône-Alpes',
+            country: 'FRA', authority_id: 'a-1' }),
+        }
+      }
+      return { ok: false, status: 404, text: async () => '' }
+    })
+    const wrapper = mount(TickerFinancials, { props: { symbol: id, view: 'summary' } })
+    await flushPromises()
+    const events = wrapper.emitted('company-resolved') || []
+    expect(events[events.length - 1][0].authority_id).toBe('a-1')
+  })
+})
+
 // ── The company page asks for the company once ──────────────────────
 describe('TickerFinancials — company profile requests', () => {
   const COMPANY_UUID = 'c18b9045-8d0b-5f43-9fc4-3dcea71fb4d7'

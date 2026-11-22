@@ -187,6 +187,15 @@ const computedViewGroups = computed(() => VIEW_GROUPS.map(withCounts).flatMap((g
 }))
 
 function onCompanyResolved(info) {
+  // A company record that is one public body with an authority reads as
+  // the authority (owner's model, fontem/gitops#765): the Recovery Fund
+  // lists a region as a company, TED as a buyer. Its page is the
+  // authority's, on the same tab; a Financials tab falls back to Profile.
+  if (info?.authority_id && route.params.gmr_id && info.id === route.params.gmr_id) {
+    const view = FINANCIAL_VIEW_KEYS.has(selectedView.value) ? 'profile' : selectedView.value
+    router.replace(`/authority/${info.authority_id}/${view}`)
+    return
+  }
   if (info?.kind === 'company' || info?.kind === 'authority') {
     entityKind.value = info.kind
   }
