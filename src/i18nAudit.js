@@ -114,6 +114,93 @@ function truncatedKnown(lowPiece, ctx) {
   return ctx.translated.some((t) => t.startsWith(start)) || ctx.data.some((d) => d.startsWith(start))
 }
 
+/**
+ * The words left in `text` once `first` is struck from the whole of it,
+ * pieces found in the data are set aside, and `second` is struck from the
+ * pieces that remain.
+ */
+function leftOver(text, low, first, second, ctx) {
+  const gone = new Array(low.length).fill(false)
+  strikeAll(low, first, gone)
+  const left = []
+  for (const piece of remaining(text, gone)) {
+    const pieceLow = piece.toLowerCase()
+    const trimmed = pieceLow.trim()
+    if (!LETTER.test(trimmed) || ctx.corpus.includes(trimmed) || truncatedKnown(trimmed, ctx)) continue
+    const struck = new Array(piece.length).fill(false)
+    strikeAll(pieceLow, second, struck)
+    for (const rest of remaining(piece, struck)) {
+      for (const w of wordsOf(rest)) if (!neutral(w, ctx.words)) left.push(w)
+    }
+  }
+  return left
+}
+
+/**
+ * The words in `text` that came from neither vue-i18n nor the data.
+ * Matching ignores case; the words are reported as they are shown.
+ */
+function untranslated(text, ctx) {
+  let display = String(text).replace(/\s+/g, ' ').trim()
+  if (!LETTER.test(display)) return []
+  const low = display.toLowerCase()
+  // A rare letter that changes length when lower-cased: match on the
+  // lower-cased text and report it that way.
+  if (low.length !== display.length) display = low
+  const left = leftOver(display, low, ctx.translated, ctx.data, ctx)
+  if (!left.length) return left
+  // Translations first splits data that contains a translated word
+  // ("12 countries checked" from the API, after a translated "Success");
+  // data first splits a translation that contains a name. Text that one
+  // order leaves unexplained is read the other way too.
+  const other = leftOver(display, low, ctx.data, ctx.translated, ctx)
+  return other.length < left.length ? other : left
+}
+
+/** Collects findings, one per element, attribute and text. */
+function reporter(ctx, highlight) {
+  const findings = []
+  const seen = new Set()
+  const report = (el, text, attr) => {
+    const words = untranslated(text, ctx)
+    if (!words.length) return
+    const where = el ? describe(el) : 'document.title'
+    const key = `${where}|${attr || ''}|${text}`
+    if (seen.has(key)) return
+    seen.add(key)
+    const finding = { text: String(text).replace(/\s+/g, ' ').trim().slice(0, 200), words, where }
+    if (attr) finding.attr = attr
+    const testid = el?.closest?.('[data-testid]')?.dataset.testid
+    if (testid) finding.testid = testid
+    findings.push(finding)
+    if (highlight && el?.style) {
+      el.setAttribute(HIGHLIGHT, '')
+      el.style.outline = '2px dashed #d00'
+    }
+  }
+  return { findings, report }
+}
+
+/** Report every visible text node under `root` that could be platform text. */
+function scanText(root, report) {
+  const walker = (root.ownerDocument || root).createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement
+    if (el && LETTER.test(node.nodeValue) && !el.closest(TYPED) && !skipped(el) && shown(el)) {
+      report(el, node.nodeValue)
+    }
+  }
+}
+
+/** Report the attributes people read or hear, and the labels of buttons. */
+function scanAttributes(root, report) {
+  for (const el of root.querySelectorAll(WITH_TEXT)) {
+    if (skipped(el) || !shown(el)) continue
+    for (const attr of ATTRS) if (el.hasAttribute(attr)) report(el, el.getAttribute(attr), attr)
+    if (el.matches(BUTTONS)) report(el, el.value, 'value')
+  }
+}
+
 /** Take away the outlines scan({ highlight: true }) drew. */
 function clearHighlight(root = globalThis.document) {
   for (const el of root.querySelectorAll(`[${HIGHLIGHT}]`)) {
@@ -310,73 +397,6 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
   }
 
   /**
-   * The words left in `shown` once `first` is struck from the whole of it,
-   * pieces found in the data are set aside, and `second` is struck from the
-   * pieces that remain.
-   */
-  function leftOver(shown, low, first, second, ctx) {
-    const gone = new Array(low.length).fill(false)
-    strikeAll(low, first, gone)
-    const left = []
-    for (const piece of remaining(shown, gone)) {
-      const pieceLow = piece.toLowerCase()
-      const trimmed = pieceLow.trim()
-      if (!LETTER.test(trimmed) || ctx.corpus.includes(trimmed) || truncatedKnown(trimmed, ctx)) continue
-      const struck = new Array(piece.length).fill(false)
-      strikeAll(pieceLow, second, struck)
-      for (const rest of remaining(piece, struck)) {
-        for (const w of wordsOf(rest)) if (!neutral(w, ctx.words)) left.push(w)
-      }
-    }
-    return left
-  }
-
-  /**
-   * The words in `text` that came from neither vue-i18n nor the data.
-   * Matching ignores case; the words are reported as they are shown.
-   */
-  function untranslated(text, ctx) {
-    let shown = String(text).replace(/\s+/g, ' ').trim()
-    if (!LETTER.test(shown)) return []
-    const low = shown.toLowerCase()
-    // A rare letter that changes length when lower-cased: match on the
-    // lower-cased text and report it that way.
-    if (low.length !== shown.length) shown = low
-    const left = leftOver(shown, low, ctx.translated, ctx.data, ctx)
-    if (!left.length) return left
-    // Translations first splits data that contains a translated word
-    // ("12 countries checked" from the API, after a translated "Success");
-    // data first splits a translation that contains a name. Text that one
-    // order leaves unexplained is read the other way too.
-    const other = leftOver(shown, low, ctx.data, ctx.translated, ctx)
-    return other.length < left.length ? other : left
-  }
-
-  /** Collects findings, one per element, attribute and text. */
-  function reporter(ctx, highlight) {
-    const findings = []
-    const seen = new Set()
-    const report = (el, text, attr) => {
-      const words = untranslated(text, ctx)
-      if (!words.length) return
-      const where = el ? describe(el) : 'document.title'
-      const key = `${where}|${attr || ''}|${text}`
-      if (seen.has(key)) return
-      seen.add(key)
-      const finding = { text: String(text).replace(/\s+/g, ' ').trim().slice(0, 200), words, where }
-      if (attr) finding.attr = attr
-      const testid = el?.closest?.('[data-testid]')?.dataset.testid
-      if (testid) finding.testid = testid
-      findings.push(finding)
-      if (highlight && el?.style) {
-        el.setAttribute(HIGHLIGHT, '')
-        el.style.outline = '2px dashed #d00'
-      }
-    }
-    return { findings, report }
-  }
-
-  /**
    * The platform text on screen that did not come through vue-i18n.
    * Each finding: { text, words, where, testid, attr? }.
    */
@@ -390,18 +410,9 @@ export function createAudit({ lang = () => globalThis.document?.documentElement?
     }
     const { findings, report } = reporter(ctx, highlight)
     if (!root) return findings
+    scanText(root, report)
+    scanAttributes(root, report)
     const doc = root.ownerDocument || root
-    const walker = doc.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */)
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const el = node.parentElement
-      if (!el || !LETTER.test(node.nodeValue) || el.closest(TYPED) || skipped(el) || !shown(el)) continue
-      report(el, node.nodeValue)
-    }
-    for (const el of root.querySelectorAll(WITH_TEXT)) {
-      if (skipped(el) || !shown(el)) continue
-      for (const attr of ATTRS) if (el.hasAttribute(attr)) report(el, el.getAttribute(attr), attr)
-      if (el.matches(BUTTONS)) report(el, el.value, 'value')
-    }
     if (doc.title && root === doc.body) report(null, doc.title, 'title')
     return findings
   }
