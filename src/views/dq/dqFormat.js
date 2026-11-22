@@ -41,7 +41,10 @@ export function fmtEurWhole(n, empty = '—') {
 export function fmtEurCompact(n, digits = 2) {
   if (missing(n)) return '—'
   return new Intl.NumberFormat(locale(), {
-    style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: digits,
+    // Both bounds: without the minimum, some ICU versions drop a trailing
+    // zero ("€8B" where another gives "€8.0B"), as the old toFixed() never did.
+    style: 'currency', currency: 'EUR', notation: 'compact',
+    minimumFractionDigits: digits, maximumFractionDigits: digits,
   }).format(Number(n))
 }
 
