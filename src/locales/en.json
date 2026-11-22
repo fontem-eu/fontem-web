@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Data view",
-    "gmr_long_tooltip": "Long-Term Value scores a stock for long-term value investing using 5-year averages: P/E ≤ 15, P/B ≤ 1.5, ROE ≥ 15%, Net Margin ≥ 15%, D/E ≤ 1.5, Div. Yield ≥ 3.5%. Developed by Gonçalo Martins Rato."
+    "data_view": "Data view"
   },
   "dedup_d_q": {
     "deduplication": "Deduplication",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copy link",
     "copied": "Copied!",
     "copy_link_to_this_view": "Copy link to this view",
-    "annual_data": "Annual Data",
     "metric": "Metric",
     "averages": "Averages",
     "per_year": "Per Year",
     "all": "All",
     "price": "Price",
     "avg_volume": "Avg Volume",
-    "total_debt": "Total Debt",
     "equity": "Equity",
     "shares": "Shares",
-    "quick_ratio": "Quick Ratio",
     "last_dividend": "Last Dividend",
     "avg_price": "Avg Price",
     "revenue": "Revenue",
     "net_income": "Net Income",
-    "cash_from_ops": "Cash from Ops",
-    "capex_net": "CapEx (net)",
     "total_assets": "Total Assets",
-    "liabilities": "Liabilities",
     "market_cap": "Market Cap",
     "shares_out": "Shares Out.",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Net Margin",
     "years_short": "{n}Y",
     "entity_profile": "Entity profile",
-    "view_financial_overview": "Financial Overview",
     "view_enterprise_valuation": "Enterprise Valuation",
     "view_price_summary": "Price Summary",
     "view_income_growth": "Income & Growth",

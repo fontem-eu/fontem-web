@@ -77,11 +77,6 @@ const VIEW_GROUPS = [
       { key: 'entity-nuts-map', label: 'home.business_map' },
     ],
   },
-  // The "Analysis" group (formerly: Long-Term Value via /api/:ticker/gmr_data)
-  // was removed from the profile UI on 2026-05-31 — the panel wasn't
-  // pulling its weight against the Financials surfaces. The underlying
-  // /api/:ticker/gmr_data endpoint and the `fetchGmrData()` client stay
-  // in tree because at least one external embed consumes them.
 ]
 
 // One host, three URLs. `/c/:ticker` is the historical ticker route;

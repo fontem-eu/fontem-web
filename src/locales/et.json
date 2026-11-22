@@ -1052,8 +1052,7 @@
     "doc_title": "Töölauad — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Andmevaade",
-    "gmr_long_tooltip": "Long-Term Value hindab aktsiat pikaajaliste väärtusinvesteeringute jaoks 5-aasta keskmiste abil: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, netomarginaal ≥ 15 %, D/E ≤ 1,5, dividenditootlus ≥ 3,5 %. Välja töötanud Gonçalo Martins Rato."
+    "data_view": "Andmevaade"
   },
   "dedup_d_q": {
     "deduplication": "Duplikaatide eemaldamine",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopeeri link",
     "copied": "Kopeeritud!",
     "copy_link_to_this_view": "Kopeeri link sellele vaatele",
-    "annual_data": "Aastaandmed",
     "metric": "Mõõdik",
     "averages": "Keskmised",
     "per_year": "Aastas",
     "all": "Kõik",
     "price": "Hind",
     "avg_volume": "Keskm. maht",
-    "total_debt": "Koguvõlg",
     "equity": "Omakapital",
     "shares": "Aktsiad",
-    "quick_ratio": "Kiirlikviidsuse kordaja",
     "last_dividend": "Viimane dividend",
     "avg_price": "Keskm. hind",
     "revenue": "Tulu",
     "net_income": "Puhaskasum",
-    "cash_from_ops": "Raha äritegevusest",
-    "capex_net": "CapEx (neto)",
     "total_assets": "Koguvara",
-    "liabilities": "Kohustused",
     "market_cap": "Turukapitalisatsioon",
     "shares_out": "Aktsiaid ringl.",
     "beta": "Beeta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Puhaskasumimarginaal",
     "years_short": "{n} a",
     "entity_profile": "Olemi profiil",
-    "view_financial_overview": "Finantsülevaade",
     "view_enterprise_valuation": "Ettevõtte väärtus",
     "view_price_summary": "Hinnakokkuvõte",
     "view_income_growth": "Tulu ja kasv",

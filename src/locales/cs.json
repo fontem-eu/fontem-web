@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboardy — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Zobrazení dat",
-    "gmr_long_tooltip": "Long-Term Value hodnotí akcii pro dlouhodobé hodnotové investování pomocí 5letých průměrů: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, čistá marže ≥ 15 %, D/E ≤ 1,5, div. výnos ≥ 3,5 %. Vyvinul Gonçalo Martins Rato."
+    "data_view": "Zobrazení dat"
   },
   "dedup_d_q": {
     "deduplication": "Deduplikace",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopírovat odkaz",
     "copied": "Zkopírováno!",
     "copy_link_to_this_view": "Kopírovat odkaz na toto zobrazení",
-    "annual_data": "Roční data",
     "metric": "Metrika",
     "averages": "Průměry",
     "per_year": "Za rok",
     "all": "Vše",
     "price": "Cena",
     "avg_volume": "Prům. objem",
-    "total_debt": "Celkový dluh",
     "equity": "Vlastní kapitál",
     "shares": "Akcie",
-    "quick_ratio": "Pohotová likvidita",
     "last_dividend": "Poslední dividenda",
     "avg_price": "Prům. cena",
     "revenue": "Tržby",
     "net_income": "Čistý zisk",
-    "cash_from_ops": "Peněžní tok z provozu",
-    "capex_net": "CapEx (netto)",
     "total_assets": "Celková aktiva",
-    "liabilities": "Závazky",
     "market_cap": "Tržní kapitalizace",
     "shares_out": "Akcie v oběhu",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Čistá marže",
     "years_short": "{n} r.",
     "entity_profile": "Profil entity",
-    "view_financial_overview": "Finanční přehled",
     "view_enterprise_valuation": "Ocenění podniku",
     "view_price_summary": "Přehled cen",
     "view_income_growth": "Výnosy a růst",

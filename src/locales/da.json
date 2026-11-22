@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Datavisning",
-    "gmr_long_tooltip": "Long-Term Value vurderer en aktie til langsigtet value-investering med 5-års gennemsnit: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, nettomargin ≥ 15 %, D/E ≤ 1,5, udbytteafkast ≥ 3,5 %. Udviklet af Gonçalo Martins Rato."
+    "data_view": "Datavisning"
   },
   "dedup_d_q": {
     "deduplication": "Deduplikering",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopiér link",
     "copied": "Kopieret!",
     "copy_link_to_this_view": "Kopiér link til denne visning",
-    "annual_data": "Årlige data",
     "metric": "Måling",
     "averages": "Gennemsnit",
     "per_year": "Pr. år",
     "all": "Alle",
     "price": "Kurs",
     "avg_volume": "Gns. volumen",
-    "total_debt": "Samlet gæld",
     "equity": "Egenkapital",
     "shares": "Aktier",
-    "quick_ratio": "Quick ratio",
     "last_dividend": "Seneste udbytte",
     "avg_price": "Gns. kurs",
     "revenue": "Omsætning",
     "net_income": "Nettoresultat",
-    "cash_from_ops": "Pengestrøm fra drift",
-    "capex_net": "CapEx (netto)",
     "total_assets": "Samlede aktiver",
-    "liabilities": "Forpligtelser",
     "market_cap": "Markedsværdi",
     "shares_out": "Aktier i omløb",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettomargin",
     "years_short": "{n} år",
     "entity_profile": "Entitetsprofil",
-    "view_financial_overview": "Finansiel oversigt",
     "view_enterprise_valuation": "Virksomhedsværdi",
     "view_price_summary": "Kursoversigt",
     "view_income_growth": "Indtjening & vækst",

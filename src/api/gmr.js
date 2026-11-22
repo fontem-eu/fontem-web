@@ -3,21 +3,6 @@ import { fetchRetrying } from './_retry.js'
 import { apiError } from './apiError.js'
 
 /**
- * Fetch the GMR financial data for a ticker.
- * Endpoint: GET /api/<ticker>/gmr_data
- *
- * @param {string} ticker
- * @param {number} years  — number of historical fiscal years (default 10)
- */
-export async function fetchGmrData(ticker, years = 10) {
-  const res = await fetchRetrying(withLang(`/api/${encodeURIComponent(ticker)}/gmr_data?years=${years}`))
-  if (!res.ok) {
-    throw await apiError(res)
-  }
-  return res.json()
-}
-
-/**
  * Fetch the fundamentals data for a ticker.
  * Endpoint: GET /api/<ticker>/fundamentals
  *

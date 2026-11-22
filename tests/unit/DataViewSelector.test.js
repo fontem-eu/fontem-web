@@ -75,11 +75,6 @@ describe('DataViewSelector — grouped navigation', () => {
     expect(wrapper.find('[data-testid="view-opt-income"]').attributes('aria-current')).toBeUndefined()
   })
 
-  it('renders the GMR Long info icon', () => {
-    const wrapper = mountSelector('gmr-long')
-    expect(wrapper.find('[data-testid="gmr-long-info"]').exists()).toBe(true)
-  })
-
   it('renders mobile dropdown button', () => {
     const wrapper = mountSelector()
     expect(wrapper.find('[data-testid="view-dropdown-btn"]').exists()).toBe(true)

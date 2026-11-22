@@ -74,9 +74,9 @@ describe('AppHeader (bezel bar)', () => {
     expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(false)
   })
   it('preserves current view when selecting a ticker', async () => {
-    const { wrapper, router } = await mountAt('/c/AAPL/gmr-long')
+    const { wrapper, router } = await mountAt('/c/AAPL/income')
     const pushSpy = vi.spyOn(router, 'push')
     await wrapper.findComponent({ name: 'TickerSearch' }).vm.$emit('select', 'MSFT')
-    expect(pushSpy).toHaveBeenCalledWith('/c/MSFT/gmr-long')
+    expect(pushSpy).toHaveBeenCalledWith('/c/MSFT/income')
   })
 })

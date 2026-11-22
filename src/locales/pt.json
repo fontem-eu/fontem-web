@@ -1052,8 +1052,7 @@
     "doc_title": "Painéis — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Vista de dados",
-    "gmr_long_tooltip": "Long-Term Value pontua uma ação para investimento em valor a longo prazo, usando médias a 5 anos: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, margem líquida ≥ 15 %, D/E ≤ 1,5, yield de dividendo ≥ 3,5 %. Desenvolvido por Gonçalo Martins Rato."
+    "data_view": "Vista de dados"
   },
   "dedup_d_q": {
     "deduplication": "Deduplicação",
@@ -2833,25 +2832,19 @@
     "copy_link": "Copiar ligação",
     "copied": "Copiado!",
     "copy_link_to_this_view": "Copiar ligação para esta vista",
-    "annual_data": "Dados anuais",
     "metric": "Métrica",
     "averages": "Médias",
     "per_year": "Por ano",
     "all": "Tudo",
     "price": "Preço",
     "avg_volume": "Volume médio",
-    "total_debt": "Dívida total",
     "equity": "Capital próprio",
     "shares": "Ações",
-    "quick_ratio": "Rácio de liquidez reduzida",
     "last_dividend": "Último dividendo",
     "avg_price": "Preço médio",
     "revenue": "Receitas",
     "net_income": "Resultado líquido",
-    "cash_from_ops": "Caixa das operações",
-    "capex_net": "CapEx (líquido)",
     "total_assets": "Ativo total",
-    "liabilities": "Passivo",
     "market_cap": "Capitalização bolsista",
     "shares_out": "Ações em circulação",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Margem líquida",
     "years_short": "{n} A",
     "entity_profile": "Perfil da entidade",
-    "view_financial_overview": "Visão geral financeira",
     "view_enterprise_valuation": "Avaliação da empresa",
     "view_price_summary": "Resumo das cotações",
     "view_income_growth": "Resultados e crescimento",

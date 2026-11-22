@@ -1052,8 +1052,7 @@
     "doc_title": "Irányítópultok — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Adatnézet",
-    "gmr_long_tooltip": "Long-Term Value egy részvényt értékel hosszú távú értékbefektetéshez 5 éves átlagok alapján: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, nettó haszonkulcs ≥ 15 %, D/E ≤ 1,5, osztalékhozam ≥ 3,5 %. Fejlesztette Gonçalo Martins Rato."
+    "data_view": "Adatnézet"
   },
   "dedup_d_q": {
     "deduplication": "Deduplikálás",
@@ -2833,25 +2832,19 @@
     "copy_link": "Hivatkozás másolása",
     "copied": "Másolva!",
     "copy_link_to_this_view": "Hivatkozás másolása erre a nézetre",
-    "annual_data": "Éves adatok",
     "metric": "Mutató",
     "averages": "Átlagok",
     "per_year": "Évenként",
     "all": "Összes",
     "price": "Árfolyam",
     "avg_volume": "Átl. forgalom",
-    "total_debt": "Összes adósság",
     "equity": "Saját tőke",
     "shares": "Részvények",
-    "quick_ratio": "Gyorsráta",
     "last_dividend": "Utolsó osztalék",
     "avg_price": "Átl. árfolyam",
     "revenue": "Árbevétel",
     "net_income": "Nettó eredmény",
-    "cash_from_ops": "Működési pénzáramlás",
-    "capex_net": "Beruházás (nettó)",
     "total_assets": "Összes eszköz",
-    "liabilities": "Kötelezettségek",
     "market_cap": "Piaci kapitalizáció",
     "shares_out": "Kibocsátott részv.",
     "beta": "Béta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettó árrés",
     "years_short": "{n} év",
     "entity_profile": "Entitásprofil",
-    "view_financial_overview": "Pénzügyi áttekintés",
     "view_enterprise_valuation": "Vállalatértékelés",
     "view_price_summary": "Árfolyam-összefoglaló",
     "view_income_growth": "Eredmény és növekedés",

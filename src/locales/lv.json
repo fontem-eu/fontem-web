@@ -1052,8 +1052,7 @@
     "doc_title": "Informācijas paneļi — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Datu skats",
-    "gmr_long_tooltip": "Long-Term Value novērtē akciju ilgtermiņa vērtības ieguldījumam, izmantojot 5 gadu vidējos rādītājus: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, neto marža ≥ 15 %, D/E ≤ 1,5, dividenžu ienesīgums ≥ 3,5 %. Izstrādājis Gonçalo Martins Rato."
+    "data_view": "Datu skats"
   },
   "dedup_d_q": {
     "deduplication": "Dublikātu novēršana",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopēt saiti",
     "copied": "Nokopēts!",
     "copy_link_to_this_view": "Kopēt saiti uz šo skatu",
-    "annual_data": "Gada dati",
     "metric": "Metrika",
     "averages": "Vidējie rādītāji",
     "per_year": "Gadā",
     "all": "Visi",
     "price": "Cena",
     "avg_volume": "Vid. apjoms",
-    "total_debt": "Kopējais parāds",
     "equity": "Pašu kapitāls",
     "shares": "Akcijas",
-    "quick_ratio": "Ātrās likviditātes rādītājs",
     "last_dividend": "Pēdējā dividende",
     "avg_price": "Vid. cena",
     "revenue": "Ieņēmumi",
     "net_income": "Neto ienākumi",
-    "cash_from_ops": "Naudas plūsma no darbības",
-    "capex_net": "CapEx (neto)",
     "total_assets": "Kopējie aktīvi",
-    "liabilities": "Saistības",
     "market_cap": "Tirgus kapitalizācija",
     "shares_out": "Apgrozībā esošās akcijas",
     "beta": "Beta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Neto marža",
     "years_short": "{n} g.",
     "entity_profile": "Entītijas profils",
-    "view_financial_overview": "Finanšu pārskats",
     "view_enterprise_valuation": "Uzņēmuma vērtējums",
     "view_price_summary": "Cenu kopsavilkums",
     "view_income_growth": "Ienākumi un izaugsme",

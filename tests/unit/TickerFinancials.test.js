@@ -3,60 +3,6 @@ import { mount, flushPromises } from '@vue/test-utils'
 import TickerFinancials from '../../src/components/TickerFinancials.vue'
 import * as gmrApi from '../../src/api/gmr.js'
 
-// ── GMR Long fixture ─────────────────────────────────────────
-const GMR_FIXTURE = {
-  ticker: 'MSFT',
-  current_snapshot: {
-    price: 403.54,
-    avg_volume: 34005827,
-    current_assets: 180190000000,
-    inventory: 1059000000,
-    prepaid_expenses: 33134000000,
-    current_liabilities: 130005000000,
-    total_debt: 57607000000,
-    equity: 390875000000,
-    shares: 7425629076,
-    last_dividend_date: '2026-02-19',
-    last_dividend_amount: 0.91,
-    last_split_year: 2003,
-    last_split_ratio: 2,
-  },
-  annual_data: [
-    {
-      year: 2024,
-      avg_price: 414.73,
-      revenue: 245122000000,
-      earnings: 88136000000,
-      total_assets: 512163000000,
-      liabilities: 243686000000,
-      equity: 268477000000,
-      current_assets: 159734000000,
-      inventory: 1246000000,
-      prepaid_expenses: 26021000000,
-      current_liabilities: 125286000000,
-      cfo: 118548000000,
-      delta_ppe: -44477000000,
-      splits: 0,
-    },
-    {
-      year: 2025,
-      avg_price: 461.78,
-      revenue: 281724000000,
-      earnings: 101832000000,
-      total_assets: 619003000000,
-      liabilities: 275524000000,
-      equity: 343479000000,
-      current_assets: 191131000000,
-      inventory: 938000000,
-      prepaid_expenses: 25723000000,
-      current_liabilities: 141218000000,
-      cfo: 136162000000,
-      delta_ppe: -64551000000,
-      splits: 0,
-    },
-  ],
-}
-
 // ── Fundamentals fixture (updated with all new fields) ────────
 const FUND_FIXTURE = {
   ticker: 'MSFT',
@@ -220,198 +166,6 @@ const VALUATION_FIXTURE = {
   ],
 }
 
-// ── GMR Long view tests ───────────────────────────────────────
-describe('TickerFinancials — gmr-long view', () => {
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
-
-  it('shows a loading state while the API call is in flight', () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockReturnValue(new Promise(() => {}))
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    expect(wrapper.find('[data-testid="fin-loading"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="snapshot-grid"]').exists()).toBe(false)
-  })
-
-  it('renders the snapshot grid with the current price', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="snapshot-grid"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="snap-price"]').text()).toContain('$403.54')
-  })
-
-  it('renders the current equity in the snapshot', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="snap-equity"]').text()).toContain('$390')
-  })
-
-  it('renders the annual table with revenue rows', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    const table = wrapper.find('[data-testid="annual-table"]')
-    expect(table.exists()).toBe(true)
-    expect(table.text()).toContain('Revenue')
-    expect(table.text()).toContain('Net Income')
-    expect(table.text()).toContain('Cash from Ops')
-  })
-
-  it('displays both years as columns in the table', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    const headers = wrapper.findAll('[data-testid="annual-table"] thead th')
-    const headerTexts = headers.map((h) => h.text())
-    expect(headerTexts).toContain('2024')
-    expect(headerTexts).toContain('2025')
-  })
-
-  it('shows most recent year (2025) as the first column', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    const headers = wrapper.findAll('[data-testid="annual-table"] thead th')
-    const yearCols = headers.map((h) => h.text()).filter((t) => /^\d{4}$/.test(t))
-    expect(yearCols[0]).toBe('2025')
-    expect(yearCols[1]).toBe('2024')
-  })
-
-  it('renders the years selector with 5Y, 7Y, 10Y, All buttons', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="year-selector"]').exists()).toBe(true)
-    for (const id of ['5', '7', '10', 'all']) {
-      expect(wrapper.find(`[data-testid="year-btn-${id}"]`).exists()).toBe(true)
-    }
-    // Removed options should not exist
-    expect(wrapper.find('[data-testid="year-btn-1"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="year-btn-3"]').exists()).toBe(false)
-  })
-
-  it('defaults to 10Y being active', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="year-btn-10"]').classes()).toContain('active')
-    expect(wrapper.find('[data-testid="year-btn-5"]').classes()).not.toContain('active')
-    expect(wrapper.find('[data-testid="year-btn-all"]').classes()).not.toContain('active')
-  })
-
-  it('clicking 5Y limits the table to 5 columns (fixture has 2, shows all 2)', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    await wrapper.find('[data-testid="year-btn-5"]').trigger('click')
-    expect(wrapper.find('[data-testid="year-btn-5"]').classes()).toContain('active')
-
-    const headers = wrapper.findAll('[data-testid="annual-table"] thead th')
-    const yearCols = headers.map((h) => h.text()).filter((t) => /^\d{4}$/.test(t))
-    // Fixture has 2 years; 5Y cap still shows both
-    expect(yearCols.length).toBeLessThanOrEqual(5)
-    expect(yearCols[0]).toBe('2025')
-  })
-
-  it('clicking All shows all available years', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    await wrapper.find('[data-testid="year-btn-all"]').trigger('click')
-    expect(wrapper.find('[data-testid="year-btn-all"]').classes()).toContain('active')
-
-    const headers = wrapper.findAll('[data-testid="annual-table"] thead th')
-    const yearCols = headers.map((h) => h.text()).filter((t) => /^\d{4}$/.test(t))
-    expect(yearCols).toHaveLength(2) // fixture has 2 years
-  })
-
-  it('formats billions correctly (245122000000 → $245.1B)', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="annual-table"]').text()).toContain('$245.1B')
-  })
-
-  it('marks negative CapEx cells with gmr-ann__neg class', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    const negCells = wrapper.findAll('.gmr-ann__neg')
-    expect(negCells.length).toBeGreaterThan(0)
-  })
-
-  it('shows an error state when the API call fails', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockRejectedValue(new Error('network'))
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'FAIL', view: 'gmr-long' } })
-    await flushPromises()
-
-    expect(wrapper.find('[data-testid="fin-error"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="snapshot-grid"]').exists()).toBe(false)
-  })
-
-  it('shows timeout state after 15s if API has not responded', async () => {
-    vi.useFakeTimers()
-    vi.spyOn(gmrApi, 'fetchGmrData').mockImplementation(() => new Promise(() => {})) // never resolves
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'SLOW', view: 'gmr-long' } })
-
-    expect(wrapper.find('[data-testid="fin-loading"]').exists()).toBe(true)
-    vi.advanceTimersByTime(15001)
-    await wrapper.vm.$nextTick()
-    expect(wrapper.find('[data-testid="fin-timeout"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="fin-loading"]').exists()).toBe(false)
-    vi.useRealTimers()
-  })
-
-  it('retry button on error re-fetches data', async () => {
-    const spy = vi.spyOn(gmrApi, 'fetchGmrData')
-      .mockRejectedValueOnce(new Error('network'))
-      .mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-    expect(wrapper.find('[data-testid="fin-error"]').exists()).toBe(true)
-
-    await wrapper.find('[data-testid="fin-retry-error"]').trigger('click')
-    await flushPromises()
-    expect(wrapper.find('[data-testid="fin-error"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="snapshot-grid"]').exists()).toBe(true)
-    expect(spy).toHaveBeenCalledTimes(2)
-  })
-
-  it('emits a close event when the × button is clicked', async () => {
-    vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-
-    await wrapper.find('button[aria-label="Close financials"]').trigger('click')
-    expect(wrapper.emitted('close')).toHaveLength(1)
-  })
-
-  it('re-fetches when the symbol prop changes', async () => {
-    const spy = vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
-    await flushPromises()
-    expect(spy).toHaveBeenCalledWith('MSFT')
-
-    await wrapper.setProps({ symbol: 'AAPL' })
-    await flushPromises()
-    expect(spy).toHaveBeenCalledWith('AAPL')
-    expect(spy).toHaveBeenCalledTimes(2)
-  })
-})
-
 // ── Fundamentals view tests ───────────────────────────────────
 describe('TickerFinancials — fundamentals view', () => {
   afterEach(() => {
@@ -425,14 +179,12 @@ describe('TickerFinancials — fundamentals view', () => {
     expect(wrapper.find('[data-testid="fund-mkt-snapshot"]').exists()).toBe(false)
   })
 
-  it('calls fetchFundamentals (not fetchGmrData) for fundamentals view', async () => {
+  it('calls fetchFundamentals for fundamentals view', async () => {
     const fundSpy = vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
-    const gmrSpy = vi.spyOn(gmrApi, 'fetchGmrData')
     mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
     await flushPromises()
 
     expect(fundSpy).toHaveBeenCalledWith('MSFT')
-    expect(gmrSpy).not.toHaveBeenCalled()
   })
 
   it('renders the market snapshot with current price', async () => {
@@ -574,26 +326,90 @@ describe('TickerFinancials — fundamentals view', () => {
     expect(spy).toHaveBeenCalledTimes(2)
   })
 
-  it('re-fetches when view changes from gmr-long to fundamentals', async () => {
-    const gmrSpy = vi.spyOn(gmrApi, 'fetchGmrData').mockResolvedValue(GMR_FIXTURE)
+  it('re-fetches when view changes from valuation to fundamentals', async () => {
+    const valSpy = vi.spyOn(gmrApi, 'fetchValuation').mockResolvedValue(VALUATION_FIXTURE)
     const fundSpy = vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
 
-    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'gmr-long' } })
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'valuation' } })
     await flushPromises()
-    expect(gmrSpy).toHaveBeenCalledTimes(1)
+    expect(valSpy).toHaveBeenCalledTimes(1)
 
     await wrapper.setProps({ view: 'fundamentals' })
     await flushPromises()
     expect(fundSpy).toHaveBeenCalledWith('MSFT')
   })
 
-  it('does not show the gmr-long snapshot grid', async () => {
+  it('renders the years selector with 5Y, 7Y, 10Y, All buttons', async () => {
     vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
     const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
     await flushPromises()
 
-    expect(wrapper.find('[data-testid="snapshot-grid"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="year-selector"]').exists()).toBe(true)
+    for (const id of ['5', '7', '10', 'all']) {
+      expect(wrapper.find(`[data-testid="year-btn-${id}"]`).exists()).toBe(true)
+    }
+    expect(wrapper.find('[data-testid="year-btn-1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="year-btn-3"]').exists()).toBe(false)
+  })
+
+  it('defaults to 10Y being active', async () => {
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
+    await flushPromises()
+
+    expect(wrapper.find('[data-testid="year-btn-10"]').classes()).toContain('active')
+    expect(wrapper.find('[data-testid="year-btn-5"]').classes()).not.toContain('active')
+    expect(wrapper.find('[data-testid="year-btn-all"]').classes()).not.toContain('active')
+  })
+
+  it('clicking All shows all available years', async () => {
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
+    await flushPromises()
+
+    await wrapper.find('[data-testid="year-btn-all"]').trigger('click')
+    expect(wrapper.find('[data-testid="year-btn-all"]').classes()).toContain('active')
+
+    const headers = wrapper.findAll('[data-testid="fund-annual-table"] thead th')
+    const yearCols = headers.map((h) => h.text()).filter((t) => /^\d{4}$/.test(t))
+    expect(yearCols).toHaveLength(FUND_FIXTURE.per_year.length)
+  })
+
+  it('shows timeout state after 15s if API has not responded', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockImplementation(() => new Promise(() => {}))
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'SLOW', view: 'fundamentals' } })
+
+    expect(wrapper.find('[data-testid="fin-loading"]').exists()).toBe(true)
+    vi.advanceTimersByTime(15001)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-testid="fin-timeout"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="fin-loading"]').exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('retry button on error re-fetches data', async () => {
+    const spy = vi.spyOn(gmrApi, 'fetchFundamentals')
+      .mockRejectedValueOnce(new Error('network'))
+      .mockResolvedValue(FUND_FIXTURE)
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
+    await flushPromises()
+    expect(wrapper.find('[data-testid="fin-error"]').exists()).toBe(true)
+
+    await wrapper.find('[data-testid="fin-retry-error"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-testid="fin-error"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="fund-mkt-snapshot"]').exists()).toBe(true)
+    expect(spy).toHaveBeenCalledTimes(2)
+  })
+
+  it('emits a close event when the × button is clicked', async () => {
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'fundamentals' } })
+    await flushPromises()
+
+    await wrapper.find('button[aria-label="Close financials"]').trigger('click')
+    expect(wrapper.emitted('close')).toHaveLength(1)
   })
 })
 
@@ -603,16 +419,14 @@ describe('TickerFinancials — valuation view', () => {
     vi.restoreAllMocks()
   })
 
-  it('calls fetchValuation (not fetchFundamentals or fetchGmrData) for valuation view', async () => {
+  it('calls fetchValuation (not fetchFundamentals) for valuation view', async () => {
     const valSpy = vi.spyOn(gmrApi, 'fetchValuation').mockResolvedValue(VALUATION_FIXTURE)
     const fundSpy = vi.spyOn(gmrApi, 'fetchFundamentals')
-    const gmrSpy = vi.spyOn(gmrApi, 'fetchGmrData')
     mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'valuation' } })
     await flushPromises()
 
     expect(valSpy).toHaveBeenCalledWith('MSFT')
     expect(fundSpy).not.toHaveBeenCalled()
-    expect(gmrSpy).not.toHaveBeenCalled()
   })
 
   it('shows loading state while fetching valuation', () => {
@@ -684,14 +498,12 @@ describe('TickerFinancials — income view', () => {
     expect(spy).toHaveBeenCalledWith('MSFT')
   })
 
-  it('does not call fetchValuation or fetchGmrData for income view', async () => {
+  it('does not call fetchValuation for income view', async () => {
     vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(FUND_FIXTURE)
     const valSpy = vi.spyOn(gmrApi, 'fetchValuation')
-    const gmrSpy = vi.spyOn(gmrApi, 'fetchGmrData')
     mount(TickerFinancials, { props: { symbol: 'MSFT', view: 'income' } })
     await flushPromises()
     expect(valSpy).not.toHaveBeenCalled()
-    expect(gmrSpy).not.toHaveBeenCalled()
   })
 
   it('renders the IncomePanel when data loads', async () => {

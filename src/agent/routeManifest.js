@@ -6,7 +6,7 @@
  * manifest and the router are the same source of truth by construction.
  *
  * Descriptions live in ROUTE_DESCRIPTIONS below. They are the one part a
- * machine cannot derive: "/c/:symbol/gmr-long" tells the agent nothing
+ * machine cannot derive: "/c/:ticker/:view" tells the agent nothing
  * about what the page is for. A route without one fails the drift test,
  * so adding a route forces you to say what it does rather than leaving
  * the agent a blind spot.

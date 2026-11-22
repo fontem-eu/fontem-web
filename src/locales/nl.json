@@ -1052,8 +1052,7 @@
     "doc_title": "Dashboards — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Gegevensweergave",
-    "gmr_long_tooltip": "Long-Term Value beoordeelt een aandeel voor langetermijn-value-beleggen met behulp van 5-jaars gemiddelden: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, nettomarge ≥ 15 %, D/E ≤ 1,5, dividendrendement ≥ 3,5 %. Ontwikkeld door Gonçalo Martins Rato."
+    "data_view": "Gegevensweergave"
   },
   "dedup_d_q": {
     "deduplication": "Deduplicatie",
@@ -2833,25 +2832,19 @@
     "copy_link": "Link kopiëren",
     "copied": "Gekopieerd!",
     "copy_link_to_this_view": "Link naar deze weergave kopiëren",
-    "annual_data": "Jaargegevens",
     "metric": "Metriek",
     "averages": "Gemiddelden",
     "per_year": "Per jaar",
     "all": "Alles",
     "price": "Koers",
     "avg_volume": "Gem. volume",
-    "total_debt": "Totale schuld",
     "equity": "Eigen vermogen",
     "shares": "Aandelen",
-    "quick_ratio": "Quick ratio",
     "last_dividend": "Laatste dividend",
     "avg_price": "Gem. koers",
     "revenue": "Omzet",
     "net_income": "Nettowinst",
-    "cash_from_ops": "Kasstroom uit operaties",
-    "capex_net": "CapEx (netto)",
     "total_assets": "Totale activa",
-    "liabilities": "Verplichtingen",
     "market_cap": "Marktkapitalisatie",
     "shares_out": "Uitstaande aandelen",
     "beta": "Bèta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettomarge",
     "years_short": "{n}J",
     "entity_profile": "Entiteitsprofiel",
-    "view_financial_overview": "Financieel overzicht",
     "view_enterprise_valuation": "Ondernemingswaarde",
     "view_price_summary": "Koersoverzicht",
     "view_income_growth": "Inkomsten & groei",

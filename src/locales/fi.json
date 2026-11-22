@@ -1052,8 +1052,7 @@
     "doc_title": "Koontinäytöt — Dargle"
   },
   "data_view_selector": {
-    "data_view": "Datanäkymä",
-    "gmr_long_tooltip": "Long-Term Value arvioi osakkeen pitkäaikaista arvosijoittamista varten 5 vuoden keskiarvojen perusteella: P/E ≤ 15, P/B ≤ 1,5, ROE ≥ 15 %, nettomarginaali ≥ 15 %, D/E ≤ 1,5, osinkotuotto ≥ 3,5 %. Kehittäjä Gonçalo Martins Rato."
+    "data_view": "Datanäkymä"
   },
   "dedup_d_q": {
     "deduplication": "Duplikoinnin poisto",
@@ -2833,25 +2832,19 @@
     "copy_link": "Kopioi linkki",
     "copied": "Kopioitu!",
     "copy_link_to_this_view": "Kopioi linkki tähän näkymään",
-    "annual_data": "Vuositiedot",
     "metric": "Mittari",
     "averages": "Keskiarvot",
     "per_year": "Vuodessa",
     "all": "Kaikki",
     "price": "Kurssi",
     "avg_volume": "Keskim. volyymi",
-    "total_debt": "Velat yhteensä",
     "equity": "Oma pääoma",
     "shares": "Osakkeet",
-    "quick_ratio": "Quick ratio",
     "last_dividend": "Viimeisin osinko",
     "avg_price": "Keskim. kurssi",
     "revenue": "Liikevaihto",
     "net_income": "Nettotulos",
-    "cash_from_ops": "Liiketoiminnan kassavirta",
-    "capex_net": "Investoinnit (netto)",
     "total_assets": "Varat yhteensä",
-    "liabilities": "Velat",
     "market_cap": "Markkina-arvo",
     "shares_out": "Osakkeita liikkeellä",
     "beta": "Beeta",
@@ -2869,7 +2862,6 @@
     "net_margin": "Nettomarginaali",
     "years_short": "{n} v",
     "entity_profile": "Entiteetin profiili",
-    "view_financial_overview": "Talouden yleiskatsaus",
     "view_enterprise_valuation": "Yritysarvo",
     "view_price_summary": "Hintayhteenveto",
     "view_income_growth": "Tulos ja kasvu",
