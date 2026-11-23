@@ -113,10 +113,19 @@ export function fmtEur(n, decimalsOrOpts = 1) {
 }
 
 /** Format a stock price (always 2 decimals). */
+/**
+ * The sign a price is written with: €, $, £… or the code itself (GBp for
+ * London's pence, as Yahoo quotes them). An empty currency — nobody has
+ * said what the price is in — has no sign rather than a wrong one.
+ */
+export function currencySign(currency) {
+  if (!currency) return ''
+  return SYMBOL_OVERRIDES[currency] || `${currency}\u00A0`
+}
+
 export function fmtPrice(n, currency = 'USD') {
   if (n == null || Number.isNaN(Number(n))) return '—'
-  const sym = SYMBOL_OVERRIDES[currency] || `${currency}\u00A0`
-  return `${sym}${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  return `${currencySign(currency)}${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
 /**
