@@ -75,3 +75,18 @@ export const listCountryWealth = () => getJson(`${BASE}/wealth`)
 /** A member state's budget, taxes by kind, wealth taxes and tax-haven
  * figures, each with its own year, and its rank among the members. */
 export const getCountryPublicFinance = (code) => getJson(`${path(code)}/public-finance`)
+
+/**
+ * A member state's largest Recovery and Resilience Facility recipients,
+ * largest first: euros, share, whether each is a public body, its TED award
+ * notices and cohesion projects, and totals per kind. 404 for a non-member
+ * or a member with nothing loaded.
+ */
+export const getCountryRrfRecipients = (code) => getJson(`${path(code)}/rrf-recipients`)
+
+/**
+ * Company-to-company ownership into a country (national registers and
+ * GLEIF): how many companies have a known corporate owner, the largest
+ * owners, the foreign owners' countries, and the sources.
+ */
+export const getCountryOwnership = (code) => getJson(`${path(code)}/ownership`)

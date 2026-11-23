@@ -23,6 +23,8 @@ vi.mock('../../src/api/countries.js', () => ({
   getCountryEvents: vi.fn(async () => ({ events: [], sources: {} })),
   getCountryWealth: vi.fn(),
   getCountryPublicFinance: vi.fn(),
+  getCountryRrfRecipients: vi.fn(),
+  getCountryOwnership: vi.fn(),
 }))
 
 vi.mock('../../src/utils/downloadViz.js', async (importOriginal) => ({
