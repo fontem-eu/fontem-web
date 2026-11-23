@@ -498,7 +498,7 @@ const MOTA_LISTINGS = {
     { symbol: 'EGL.LS', mic: 'XLIS', venue: 'EURONEXT - EURONEXT LISBON',
       country: 'PRT', currency: 'EUR', home: true },
     { symbol: 'M09.F', mic: 'XFRA', venue: 'DEUTSCHE BOERSE AG',
-      country: 'DEU', currency: 'EUR', home: false },
+      country: 'DEU', currency: 'EUR', home: false, last_close: 4.1 },
   ],
 }
 
@@ -553,6 +553,19 @@ describe('SummaryPanel — a company listed on several venues', () => {
     await flushPromises()
     expect(fetchPriceHistory).toHaveBeenCalledWith(MOTA_ID, '3y')
     expect(w.find('[data-testid="venue-selector"]').exists()).toBe(false)
+  })
+
+  it('offers only the venues that have prices, and always the home one', async () => {
+    fetchListings.mockResolvedValue({ ...MOTA_LISTINGS, listings: [
+      { ...MOTA_LISTINGS.listings[0], last_close: null },
+      { ...MOTA_LISTINGS.listings[1], last_close: 4.1 },
+      { symbol: 'EGL1GBX.L', mic: 'XLON', venue: 'LONDON STOCK EXCHANGE', home: false },
+    ] })
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    expect(w.find('[data-testid="venue-EGL.LS"]').exists()).toBe(true)
+    expect(w.find('[data-testid="venue-M09.F"]').exists()).toBe(true)
+    expect(w.find('[data-testid="venue-EGL1GBX.L"]').exists()).toBe(false)
   })
 
   it('never asks for listings of a ticker', async () => {

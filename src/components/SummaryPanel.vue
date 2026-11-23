@@ -106,7 +106,9 @@ async function loadListings() {
   if (!isUuid.value) return
   try {
     const data = await fetchListings(props.symbol)
-    listings.value = data.listings ?? []
+    // A venue whose quote has no prices on file yet (or never will: a
+    // symbol Yahoo does not know) offers nothing to show; the home stays.
+    listings.value = (data.listings ?? []).filter((l) => l.home || l.last_close != null)
     selectedSymbol.value = homeListing.value?.symbol ?? null
   } catch { /* no listings: the company's one symbol, as before */ }
 }
