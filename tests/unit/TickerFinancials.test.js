@@ -869,6 +869,56 @@ describe('TickerFinancials — authority twin', () => {
     const events = wrapper.emitted('company-resolved') || []
     expect(events[events.length - 1][0].authority_id).toBe('a-1')
   })
+
+  // The authority side of the pair: its page also lists what the company
+  // records won, so a mainly-supplier body does not read as a buyer.
+  const AUTHORITY = 'e558905d-b7f0-5a65-8d1c-2c155297c0d6'
+  const AS_COMPANY = { gmr_id: 'b868d259-3e5f-5018-aa1e-81b55becf168', contract_count: 17,
+    total_contract_value_eur: 6.5e8, companies: [], listings: [],
+    owners: { count: 0, items: [] }, holdings: { count: 0, items: [] }, recovery_fund: null }
+
+  function answerAuthority(asCompany) {
+    vi.stubGlobal('fetch', vi.fn(async (url) => (String(url).includes(`/api/authorities/${AUTHORITY}`)
+      ? { ok: true, json: async () => ({ authority_id: AUTHORITY, authority_name: 'SWIETELSKY Rail CZ s.r.o.',
+        country: 'CZE', contract_count: 1, total_spend_eur: 1, as_company: asCompany }) }
+      : { ok: false, status: 404, json: async () => ({}) })))
+  }
+
+  it('the contracts view of an authority twin lists both sides', async () => {
+    answerAuthority(AS_COMPANY)
+    const wrapper = mount(TickerFinancials, {
+      props: { symbol: AUTHORITY, view: 'contracts', kind: 'authority' },
+      global: { stubs: { AuthorityTwinContracts: true, ContractsPanel: true } },
+    })
+    await flushPromises()
+    const both = wrapper.findComponent({ name: 'AuthorityTwinContracts' })
+    expect(both.exists()).toBe(true)
+    expect(both.props()).toMatchObject({ authorityId: AUTHORITY, asCompany: AS_COMPANY, boughtCount: 1 })
+    expect(wrapper.findComponent({ name: 'ContractsPanel' }).exists()).toBe(false)
+  })
+
+  it('an ordinary authority keeps the one contracts list', async () => {
+    answerAuthority(null)
+    const wrapper = mount(TickerFinancials, {
+      props: { symbol: AUTHORITY, view: 'contracts', kind: 'authority' },
+      global: { stubs: { AuthorityTwinContracts: true, ContractsPanel: true } },
+    })
+    await flushPromises()
+    expect(wrapper.findComponent({ name: 'AuthorityTwinContracts' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'ContractsPanel' }).props('entityKind')).toBe('authority')
+  })
+
+  it('hands the company side to the profile', async () => {
+    answerAuthority(AS_COMPANY)
+    const wrapper = mount(TickerFinancials, {
+      props: { symbol: AUTHORITY, view: 'profile', kind: 'authority' },
+      global: { stubs: { ProfilePanel: true } },
+    })
+    await flushPromises()
+    const data = wrapper.findComponent({ name: 'ProfilePanel' }).props('data')
+    expect(data.as_company).toEqual(AS_COMPANY)
+    expect(data.contract_count).toBe(1)
+  })
 })
 
 // ── The company page asks for the company once ──────────────────────

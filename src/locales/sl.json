@@ -562,6 +562,32 @@
     "loading_authority_profile": "Nalaganje naročnika…",
     "no_contracts": "Za tega naročnika še ni zabeleženih pogodb."
   },
+  "authority_twin": {
+    "also_supplier": "Tudi dobavitelj:",
+    "mainly_supplier": "Predvsem dobavitelj:",
+    "won_summary": "ni pridobljenih naročil | {count} pridobljeno naročilo, {value} | Pridobljena naročila: {count}, {value}",
+    "won_count": "ni pridobljenih naročil | {count} pridobljeno naročilo | Pridobljena naročila: {count}",
+    "see_wins": "Prikaži pridobljena naročila",
+    "company_records": "Vodeno tudi kot podjetje: {names}",
+    "rrf_received": "Sklad EU za okrevanje: prejeto {amount}",
+    "rrf_heading": "Sklad EU za okrevanje",
+    "rrf_received_as_of": "Prejeto {amount}, po podatkih z dne {date}",
+    "rrf_note": "Med največjimi končnimi prejemniki, ki jih vsaka država članica sporoči Evropski komisiji (do 100 na državo).",
+    "won_heading": "Naročila, pridobljena kot dobavitelj",
+    "bought_heading": "Naročila, oddana kot naročnik",
+    "ownership_heading": "Lastništvo",
+    "owned_by": "Lastniki",
+    "owns": "Deleži v",
+    "rel_shareholder": "družbenik",
+    "rel_direct_parent": "neposredna matična družba",
+    "rel_ultimate_parent": "končna matična družba",
+    "rel_shareholding": "delež",
+    "rel_direct_subsidiary": "neposredna odvisna družba",
+    "rel_ultimate_subsidiary": "odvisna družba (kot končna matična)",
+    "and_more": "in še {n}",
+    "listings_heading": "Borzne kotacije",
+    "listing_hint": "Tečaj delnice in finančni podatki"
+  },
   "balance": {
     "capital_structure": "Kapitalska struktura"
   },

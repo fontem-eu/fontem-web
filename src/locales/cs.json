@@ -562,6 +562,32 @@
     "loading_authority_profile": "Načítání zadavatele…",
     "no_contracts": "Pro tohoto zadavatele zatím nejsou zaznamenány žádné zakázky."
   },
+  "authority_twin": {
+    "also_supplier": "Také dodavatel:",
+    "mainly_supplier": "Především dodavatel:",
+    "won_summary": "žádné získané zakázky | {count} získaná zakázka, {value} | Získané zakázky: {count}, {value}",
+    "won_count": "žádné získané zakázky | {count} získaná zakázka | Získané zakázky: {count}",
+    "see_wins": "Zobrazit získané zakázky",
+    "company_records": "Vedeno také jako firma: {names}",
+    "rrf_received": "Fond obnovy EU: přijatá částka {amount}",
+    "rrf_heading": "Fond obnovy EU",
+    "rrf_received_as_of": "Přijatá částka {amount}, podle údajů k {date}",
+    "rrf_note": "Z největších konečných příjemců, které každý členský stát hlásí Evropské komisi (až 100 za zemi).",
+    "won_heading": "Zakázky získané jako dodavatel",
+    "bought_heading": "Zakázky zadané jako zadavatel",
+    "ownership_heading": "Vlastnictví",
+    "owned_by": "Vlastníci",
+    "owns": "Podíly v",
+    "rel_shareholder": "společník",
+    "rel_direct_parent": "přímá mateřská společnost",
+    "rel_ultimate_parent": "konečná mateřská společnost",
+    "rel_shareholding": "podíl",
+    "rel_direct_subsidiary": "přímá dceřiná společnost",
+    "rel_ultimate_subsidiary": "dceřiná společnost (jako konečná mateřská)",
+    "and_more": "a dalších {n}",
+    "listings_heading": "Kotace na burze",
+    "listing_hint": "Cena akcie a finanční údaje"
+  },
   "balance": {
     "capital_structure": "Kapitálová struktura"
   },

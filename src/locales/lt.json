@@ -562,6 +562,32 @@
     "loading_authority_profile": "Įkeliama institucija…",
     "no_contracts": "Šiai institucijai dar neužregistruota jokių sutarčių."
   },
+  "authority_twin": {
+    "also_supplier": "Taip pat tiekėjas:",
+    "mainly_supplier": "Daugiausia tiekėjas:",
+    "won_summary": "laimėtų sutarčių nėra | laimėta {count} sutartis, {value} | laimėta sutarčių: {count}, {value}",
+    "won_count": "laimėtų sutarčių nėra | laimėta {count} sutartis | laimėta sutarčių: {count}",
+    "see_wins": "Žiūrėti laimėtas sutartis",
+    "company_records": "Taip pat įregistruotas kaip įmonė: {names}",
+    "rrf_received": "ES ekonomikos gaivinimo fondas: gauta {amount}",
+    "rrf_heading": "ES ekonomikos gaivinimo fondas",
+    "rrf_received_as_of": "Gauta {amount}, {date} duomenimis",
+    "rrf_note": "Iš didžiausių galutinių gavėjų, apie kuriuos kiekviena valstybė narė praneša Europos Komisijai (iki 100 kiekvienoje šalyje).",
+    "won_heading": "Sutartys, laimėtos kaip tiekėjas",
+    "bought_heading": "Sutartys, sudarytos kaip perkantysis subjektas",
+    "ownership_heading": "Nuosavybė",
+    "owned_by": "Savininkai",
+    "owns": "Valdomos įmonės",
+    "rel_shareholder": "akcininkas",
+    "rel_direct_parent": "tiesioginė patronuojanti įmonė",
+    "rel_ultimate_parent": "galutinė patronuojanti įmonė",
+    "rel_shareholding": "akcijų paketas",
+    "rel_direct_subsidiary": "tiesioginė dukterinė įmonė",
+    "rel_ultimate_subsidiary": "dukterinė įmonė (kaip galutinė patronuojanti)",
+    "and_more": "ir dar {n}",
+    "listings_heading": "Kotiravimas biržose",
+    "listing_hint": "Akcijų kaina ir finansiniai duomenys"
+  },
   "balance": {
     "capital_structure": "Kapitalo struktūra"
   },

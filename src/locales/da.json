@@ -562,6 +562,32 @@
     "loading_authority_profile": "Indlæser myndighed…",
     "no_contracts": "Der er endnu ikke registreret kontrakter for denne myndighed."
   },
+  "authority_twin": {
+    "also_supplier": "Også leverandør:",
+    "mainly_supplier": "Primært leverandør:",
+    "won_summary": "ingen vundne kontrakter | {count} vundet kontrakt, {value} | {count} vundne kontrakter, {value}",
+    "won_count": "ingen vundne kontrakter | {count} vundet kontrakt | {count} vundne kontrakter",
+    "see_wins": "Se de vundne kontrakter",
+    "company_records": "Også registreret som virksomhed: {names}",
+    "rrf_received": "EU's genopretningsfond: {amount} modtaget",
+    "rrf_heading": "EU's genopretningsfond",
+    "rrf_received_as_of": "{amount} modtaget, ifølge data fra {date}",
+    "rrf_note": "Blandt de største endelige modtagere, som hver medlemsstat indberetter til Europa-Kommissionen (op til 100 pr. land).",
+    "won_heading": "Kontrakter vundet som leverandør",
+    "bought_heading": "Kontrakter tildelt som ordregiver",
+    "ownership_heading": "Ejerskab",
+    "owned_by": "Ejes af",
+    "owns": "Ejer",
+    "rel_shareholder": "kapitalejer",
+    "rel_direct_parent": "direkte moderselskab",
+    "rel_ultimate_parent": "øverste moderselskab",
+    "rel_shareholding": "kapitalandel",
+    "rel_direct_subsidiary": "direkte datterselskab",
+    "rel_ultimate_subsidiary": "datterselskab (som øverste moderselskab)",
+    "and_more": "og {n} mere",
+    "listings_heading": "Børsnoteringer",
+    "listing_hint": "Aktiekurs og regnskabstal"
+  },
   "balance": {
     "capital_structure": "Kapitalstruktur"
   },

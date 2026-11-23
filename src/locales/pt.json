@@ -562,6 +562,32 @@
     "loading_authority_profile": "A carregar entidade…",
     "no_contracts": "Ainda não há contratos registados para esta entidade."
   },
+  "authority_twin": {
+    "also_supplier": "Também fornecedor:",
+    "mainly_supplier": "Sobretudo fornecedor:",
+    "won_summary": "nenhum contrato ganho | {count} contrato ganho, {value} | {count} contratos ganhos, {value}",
+    "won_count": "nenhum contrato ganho | {count} contrato ganho | {count} contratos ganhos",
+    "see_wins": "Ver os contratos que ganhou",
+    "company_records": "Também registado como empresa: {names}",
+    "rrf_received": "Fundo de Recuperação da UE: {amount} recebidos",
+    "rrf_heading": "Fundo de Recuperação da UE",
+    "rrf_received_as_of": "{amount} recebidos, segundo os dados de {date}",
+    "rrf_note": "Dos maiores beneficiários finais que cada Estado-Membro comunica à Comissão Europeia (até 100 por país).",
+    "won_heading": "Contratos ganhos como fornecedor",
+    "bought_heading": "Contratos adjudicados como comprador",
+    "ownership_heading": "Propriedade",
+    "owned_by": "Detido por",
+    "owns": "Detém",
+    "rel_shareholder": "acionista",
+    "rel_direct_parent": "empresa-mãe direta",
+    "rel_ultimate_parent": "empresa-mãe final",
+    "rel_shareholding": "participação",
+    "rel_direct_subsidiary": "filial direta",
+    "rel_ultimate_subsidiary": "filial (como empresa-mãe final)",
+    "and_more": "e mais {n}",
+    "listings_heading": "Cotações em bolsa",
+    "listing_hint": "Cotação e dados financeiros"
+  },
   "balance": {
     "capital_structure": "Estrutura de capital"
   },

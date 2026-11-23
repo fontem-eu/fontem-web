@@ -562,6 +562,32 @@
     "loading_authority_profile": "Cargando autoridad…",
     "no_contracts": "Aún no hay contratos registrados para esta autoridad."
   },
+  "authority_twin": {
+    "also_supplier": "También proveedor:",
+    "mainly_supplier": "Sobre todo proveedor:",
+    "won_summary": "ningún contrato ganado | {count} contrato ganado, {value} | {count} contratos ganados, {value}",
+    "won_count": "ningún contrato ganado | {count} contrato ganado | {count} contratos ganados",
+    "see_wins": "Ver los contratos que ganó",
+    "company_records": "También registrado como empresa: {names}",
+    "rrf_received": "Fondo de Recuperación de la UE: {amount} recibidos",
+    "rrf_heading": "Fondo de Recuperación de la UE",
+    "rrf_received_as_of": "{amount} recibidos, según datos del {date}",
+    "rrf_note": "De los mayores perceptores finales que cada Estado miembro comunica a la Comisión Europea (hasta 100 por país).",
+    "won_heading": "Contratos ganados como proveedor",
+    "bought_heading": "Contratos adjudicados como comprador",
+    "ownership_heading": "Propiedad",
+    "owned_by": "Propiedad de",
+    "owns": "Participa en",
+    "rel_shareholder": "accionista",
+    "rel_direct_parent": "matriz directa",
+    "rel_ultimate_parent": "matriz última",
+    "rel_shareholding": "participación",
+    "rel_direct_subsidiary": "filial directa",
+    "rel_ultimate_subsidiary": "filial (como matriz última)",
+    "and_more": "y {n} más",
+    "listings_heading": "Cotizaciones en bolsa",
+    "listing_hint": "Cotización y datos financieros"
+  },
   "balance": {
     "capital_structure": "Estructura de capital"
   },
