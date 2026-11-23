@@ -182,6 +182,14 @@ describe('fmtPrice', () => {
     expect(fmtPrice(10, 'XYZ')).toBe('XYZ\u00A010.00')
   })
 
+  it('writes London pence as GBp, not pounds', () => {
+    expect(fmtPrice(1234.5, 'GBp')).toBe('GBp\u00A01,234.50')
+  })
+
+  it('has no sign when nobody has said the currency', () => {
+    expect(fmtPrice(4.64, '')).toBe('4.64')
+  })
+
   it('uses ¥ for JPY', () => {
     expect(fmtPrice(10, 'JPY')).toBe('¥10.00')
   })

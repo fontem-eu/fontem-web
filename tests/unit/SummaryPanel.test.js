@@ -568,6 +568,24 @@ describe('SummaryPanel — a company listed on several venues', () => {
     expect(w.find('[data-testid="venue-EGL1GBX.L"]').exists()).toBe(false)
   })
 
+  it('prices a London listing in pence, as Yahoo quotes it', async () => {
+    fetchListings.mockResolvedValue({ ...MOTA_LISTINGS, listings: [
+      { ...MOTA_LISTINGS.listings[0], symbol: 'EGL.L', currency: 'GBp' }] })
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    const price = w.find('[data-testid="summary-price"]').text()
+    expect(price).toContain('GBp')
+    expect(price).not.toMatch(/[$£]/)
+  })
+
+  it('shows no dollar sign for a listing whose currency nobody has said', async () => {
+    fetchListings.mockResolvedValue({ ...MOTA_LISTINGS, listings: [
+      { ...MOTA_LISTINGS.listings[0], currency: null }] })
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    expect(w.find('[data-testid="summary-price"]').text()).not.toContain('$')
+  })
+
   it('never asks for listings of a ticker', async () => {
     mountPanel('AAPL')
     await flushPromises()

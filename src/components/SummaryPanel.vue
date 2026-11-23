@@ -3,7 +3,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
 import { fetchPriceHistory, fetchFundamentals, fetchListings } from '../api/gmr.js'
 import { useI18n } from 'vue-i18n'
-import { fmtPrice, fmtUsd } from '../utils/format.js'
+import { currencySign, fmtPrice, fmtUsd } from '../utils/format.js'
 import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
@@ -40,8 +40,16 @@ const listings       = ref([])
 const selectedSymbol = ref(null)
 const selected    = computed(() => listings.value.find((l) => l.symbol === selectedSymbol.value) ?? null)
 const homeListing = computed(() => listings.value.find((l) => l.home) ?? listings.value[0] ?? null)
-const currency     = computed(() => selected.value?.currency || 'USD')
-const homeCurrency = computed(() => homeListing.value?.currency || 'USD')
+// A price is in its listing's currency, as Yahoo quotes it (GBp: pence).
+// Asked by a bare ticker, it is a US symbol in dollars; otherwise an
+// unknown currency gets no sign — Mota-Engil's euros once showed as "$".
+function currencyOf(listing) {
+  if (listing?.currency) return listing.currency
+  const bareTicker = !listing && !isUuid.value && !(props.symbol || '').includes('.')
+  return bareTicker ? 'USD' : ''
+}
+const currency     = computed(() => currencyOf(selected.value))
+const homeCurrency = computed(() => currencyOf(homeListing.value))
 const currentPrice = ref(null)
 const priceChange  = ref(null)
 const pctChange    = ref(null)
@@ -234,7 +242,7 @@ function drawChart() {
     .call(
       d3.axisLeft(yPrice)
         .ticks(5)
-        .tickFormat((d) => `$${fmtNumber(d, 0)}`)
+        .tickFormat((d) => `${currencySign(currency.value)}${fmtNumber(d, 0)}`)
         .tickSize(0)
     )
     .call((g) => g.select('.domain').remove())
