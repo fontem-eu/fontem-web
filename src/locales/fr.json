@@ -562,6 +562,32 @@
     "loading_authority_profile": "Chargement de l'autorité…",
     "no_contracts": "Aucun marché enregistré pour cette autorité pour l'instant."
   },
+  "authority_twin": {
+    "also_supplier": "Également fournisseur :",
+    "mainly_supplier": "Surtout fournisseur :",
+    "won_summary": "aucun marché remporté | {count} marché remporté, {value} | {count} marchés remportés, {value}",
+    "won_count": "aucun marché remporté | {count} marché remporté | {count} marchés remportés",
+    "see_wins": "Voir les marchés remportés",
+    "company_records": "Également enregistré comme entreprise : {names}",
+    "rrf_received": "Fonds européen de relance : {amount} reçus",
+    "rrf_heading": "Fonds européen de relance",
+    "rrf_received_as_of": "{amount} reçus, selon les données du {date}",
+    "rrf_note": "D'après les plus grands bénéficiaires finaux que chaque État membre déclare à la Commission européenne (jusqu'à 100 par pays).",
+    "won_heading": "Marchés remportés en tant que fournisseur",
+    "bought_heading": "Marchés attribués en tant qu'acheteur",
+    "ownership_heading": "Actionnariat",
+    "owned_by": "Détenu par",
+    "owns": "Détient",
+    "rel_shareholder": "actionnaire",
+    "rel_direct_parent": "société mère directe",
+    "rel_ultimate_parent": "société mère ultime",
+    "rel_shareholding": "participation",
+    "rel_direct_subsidiary": "filiale directe",
+    "rel_ultimate_subsidiary": "filiale (en tant que mère ultime)",
+    "and_more": "et {n} de plus",
+    "listings_heading": "Cotations en bourse",
+    "listing_hint": "Cours de l'action et données financières"
+  },
   "balance": {
     "capital_structure": "Structure du capital"
   },

@@ -562,6 +562,32 @@
     "loading_authority_profile": "Učitavanje ustanove…",
     "no_contracts": "Za ovu ustanovu još nema zabilježenih ugovora."
   },
+  "authority_twin": {
+    "also_supplier": "Također dobavljač:",
+    "mainly_supplier": "Uglavnom dobavljač:",
+    "won_summary": "nema dobivenih ugovora | {count} dobiveni ugovor, {value} | Dobiveni ugovori: {count}, {value}",
+    "won_count": "nema dobivenih ugovora | {count} dobiveni ugovor | Dobiveni ugovori: {count}",
+    "see_wins": "Prikaži dobivene ugovore",
+    "company_records": "Vodi se i kao poduzeće: {names}",
+    "rrf_received": "EU fond za oporavak: primljeno {amount}",
+    "rrf_heading": "EU fond za oporavak",
+    "rrf_received_as_of": "Primljeno {amount}, prema podacima od {date}",
+    "rrf_note": "Među najvećim krajnjim primateljima koje svaka država članica prijavljuje Europskoj komisiji (do 100 po zemlji).",
+    "won_heading": "Ugovori dobiveni kao dobavljač",
+    "bought_heading": "Ugovori dodijeljeni kao naručitelj",
+    "ownership_heading": "Vlasništvo",
+    "owned_by": "Vlasnici",
+    "owns": "Udjeli u",
+    "rel_shareholder": "imatelj udjela",
+    "rel_direct_parent": "izravno matično društvo",
+    "rel_ultimate_parent": "krajnje matično društvo",
+    "rel_shareholding": "udjel",
+    "rel_direct_subsidiary": "izravno ovisno društvo",
+    "rel_ultimate_subsidiary": "ovisno društvo (kao krajnje matično)",
+    "and_more": "i još {n}",
+    "listings_heading": "Kotacije na burzi",
+    "listing_hint": "Cijena dionice i financijski podaci"
+  },
   "balance": {
     "capital_structure": "Struktura kapitala"
   },

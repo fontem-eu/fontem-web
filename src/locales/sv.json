@@ -562,6 +562,32 @@
     "loading_authority_profile": "Laddar myndighet…",
     "no_contracts": "Inga kontrakt har registrerats för den här myndigheten ännu."
   },
+  "authority_twin": {
+    "also_supplier": "Även leverantör:",
+    "mainly_supplier": "Främst leverantör:",
+    "won_summary": "inga vunna kontrakt | {count} vunnet kontrakt, {value} | {count} vunna kontrakt, {value}",
+    "won_count": "inga vunna kontrakt | {count} vunnet kontrakt | {count} vunna kontrakt",
+    "see_wins": "Se de vunna kontrakten",
+    "company_records": "Registrerad även som företag: {names}",
+    "rrf_received": "EU:s återhämtningsfond: {amount} mottaget",
+    "rrf_heading": "EU:s återhämtningsfond",
+    "rrf_received_as_of": "{amount} mottaget, enligt uppgifter från {date}",
+    "rrf_note": "Bland de största slutmottagarna som varje medlemsstat rapporterar till Europeiska kommissionen (upp till 100 per land).",
+    "won_heading": "Kontrakt vunna som leverantör",
+    "bought_heading": "Kontrakt tilldelade som upphandlare",
+    "ownership_heading": "Ägande",
+    "owned_by": "Ägs av",
+    "owns": "Äger",
+    "rel_shareholder": "delägare",
+    "rel_direct_parent": "direkt moderbolag",
+    "rel_ultimate_parent": "yttersta moderbolag",
+    "rel_shareholding": "ägarandel",
+    "rel_direct_subsidiary": "direkt dotterbolag",
+    "rel_ultimate_subsidiary": "dotterbolag (som yttersta moderbolag)",
+    "and_more": "och {n} till",
+    "listings_heading": "Börsnoteringar",
+    "listing_hint": "Aktiekurs och finansiella uppgifter"
+  },
   "balance": {
     "capital_structure": "Kapitalstruktur"
   },

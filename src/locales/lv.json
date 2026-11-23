@@ -562,6 +562,32 @@
     "loading_authority_profile": "Ielādē iestādi…",
     "no_contracts": "Šai iestādei vēl nav reģistrētu līgumu."
   },
+  "authority_twin": {
+    "also_supplier": "Arī piegādātājs:",
+    "mainly_supplier": "Galvenokārt piegādātājs:",
+    "won_summary": "nav uzvarētu līgumu | {count} uzvarēts līgums, {value} | Uzvarētie līgumi: {count}, {value}",
+    "won_count": "nav uzvarētu līgumu | {count} uzvarēts līgums | Uzvarētie līgumi: {count}",
+    "see_wins": "Skatīt uzvarētos līgumus",
+    "company_records": "Reģistrēts arī kā uzņēmums: {names}",
+    "rrf_received": "ES Atveseļošanas fonds: saņemti {amount}",
+    "rrf_heading": "ES Atveseļošanas fonds",
+    "rrf_received_as_of": "Saņemti {amount}, pēc {date} datiem",
+    "rrf_note": "No lielākajiem galasaņēmējiem, par kuriem katra dalībvalsts ziņo Eiropas Komisijai (līdz 100 katrā valstī).",
+    "won_heading": "Līgumi, uzvarēti kā piegādātājam",
+    "bought_heading": "Līgumi, piešķirti kā pasūtītājam",
+    "ownership_heading": "Īpašumtiesības",
+    "owned_by": "Īpašnieki",
+    "owns": "Daļas uzņēmumos",
+    "rel_shareholder": "dalībnieks",
+    "rel_direct_parent": "tiešā mātessabiedrība",
+    "rel_ultimate_parent": "galējā mātessabiedrība",
+    "rel_shareholding": "kapitāla daļas",
+    "rel_direct_subsidiary": "tiešā meitassabiedrība",
+    "rel_ultimate_subsidiary": "meitassabiedrība (kā galējā mātessabiedrība)",
+    "and_more": "un vēl {n}",
+    "listings_heading": "Kotācijas biržā",
+    "listing_hint": "Akciju cena un finanšu dati"
+  },
   "balance": {
     "capital_structure": "Kapitāla struktūra"
   },

@@ -562,6 +562,32 @@
     "loading_authority_profile": "Asutuse laadimine…",
     "no_contracts": "Selle asutuse kohta pole veel lepinguid registreeritud."
   },
+  "authority_twin": {
+    "also_supplier": "Ka tarnija:",
+    "mainly_supplier": "Peamiselt tarnija:",
+    "won_summary": "võidetud lepinguid pole | {count} võidetud leping, {value} | {count} võidetud lepingut, {value}",
+    "won_count": "võidetud lepinguid pole | {count} võidetud leping | {count} võidetud lepingut",
+    "see_wins": "Vaata võidetud lepinguid",
+    "company_records": "Registreeritud ka ettevõttena: {names}",
+    "rrf_received": "ELi taastefond: saadud {amount}",
+    "rrf_heading": "ELi taastefond",
+    "rrf_received_as_of": "Saadud {amount}, {date} andmetel",
+    "rrf_note": "Suurimate lõppsaajate hulgast, kellest iga liikmesriik Euroopa Komisjonile teatab (kuni 100 riigi kohta).",
+    "won_heading": "Tarnijana võidetud lepingud",
+    "bought_heading": "Hankijana sõlmitud lepingud",
+    "ownership_heading": "Omandisuhted",
+    "owned_by": "Omanikud",
+    "owns": "Osalused",
+    "rel_shareholder": "osanik",
+    "rel_direct_parent": "otsene emaettevõte",
+    "rel_ultimate_parent": "lõplik emaettevõte",
+    "rel_shareholding": "osalus",
+    "rel_direct_subsidiary": "otsene tütarettevõte",
+    "rel_ultimate_subsidiary": "tütarettevõte (lõpliku emaettevõttena)",
+    "and_more": "ja veel {n}",
+    "listings_heading": "Börsinoteeringud",
+    "listing_hint": "Aktsia hind ja finantsandmed"
+  },
   "balance": {
     "capital_structure": "Kapitali struktuur"
   },

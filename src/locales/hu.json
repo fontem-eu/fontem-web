@@ -562,6 +562,32 @@
     "loading_authority_profile": "Hatóság betöltése…",
     "no_contracts": "Ehhez a hatósághoz még nincs rögzített szerződés."
   },
+  "authority_twin": {
+    "also_supplier": "Szállító is:",
+    "mainly_supplier": "Főként szállító:",
+    "won_summary": "nincs elnyert szerződés | {count} elnyert szerződés, {value} | {count} elnyert szerződés, {value}",
+    "won_count": "nincs elnyert szerződés | {count} elnyert szerződés | {count} elnyert szerződés",
+    "see_wins": "Az elnyert szerződések megtekintése",
+    "company_records": "Vállalatként is nyilvántartva: {names}",
+    "rrf_received": "Uniós helyreállítási alap: {amount} támogatás",
+    "rrf_heading": "Uniós helyreállítási alap",
+    "rrf_received_as_of": "{amount} támogatás, a(z) {date} napi adatok szerint",
+    "rrf_note": "Az egyes tagállamok által az Európai Bizottságnak jelentett legnagyobb végső kedvezményezettek közül (országonként legfeljebb 100).",
+    "won_heading": "Szállítóként elnyert szerződések",
+    "bought_heading": "Ajánlatkérőként odaítélt szerződések",
+    "ownership_heading": "Tulajdonosi szerkezet",
+    "owned_by": "Tulajdonosok",
+    "owns": "Részesedések",
+    "rel_shareholder": "tulajdonos",
+    "rel_direct_parent": "közvetlen anyavállalat",
+    "rel_ultimate_parent": "végső anyavállalat",
+    "rel_shareholding": "részesedés",
+    "rel_direct_subsidiary": "közvetlen leányvállalat",
+    "rel_ultimate_subsidiary": "leányvállalat (végső anyavállalatként)",
+    "and_more": "és még {n}",
+    "listings_heading": "Tőzsdei jegyzések",
+    "listing_hint": "Árfolyam és pénzügyi adatok"
+  },
   "balance": {
     "capital_structure": "Tőkeszerkezet"
   },

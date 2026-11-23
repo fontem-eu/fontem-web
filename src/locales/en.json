@@ -562,6 +562,32 @@
     "loading_authority_profile": "Loading authority…",
     "no_contracts": "No contracts recorded for this authority yet."
   },
+  "authority_twin": {
+    "also_supplier": "Also a supplier:",
+    "mainly_supplier": "Mainly a supplier:",
+    "won_summary": "no contracts won | {count} contract won, {value} | {count} contracts won, {value}",
+    "won_count": "no contracts won | {count} contract won | {count} contracts won",
+    "see_wins": "See the contracts it won",
+    "company_records": "Also on record as a company: {names}",
+    "rrf_received": "EU Recovery Fund: {amount} received",
+    "rrf_heading": "EU Recovery Fund",
+    "rrf_received_as_of": "{amount} received, as reported on {date}",
+    "rrf_note": "From the largest final recipients each member state reports to the European Commission (up to 100 per country).",
+    "won_heading": "Contracts won as a supplier",
+    "bought_heading": "Contracts awarded as a buyer",
+    "ownership_heading": "Ownership",
+    "owned_by": "Owned by",
+    "owns": "Owns",
+    "rel_shareholder": "shareholder",
+    "rel_direct_parent": "direct parent",
+    "rel_ultimate_parent": "ultimate parent",
+    "rel_shareholding": "shareholding",
+    "rel_direct_subsidiary": "direct subsidiary",
+    "rel_ultimate_subsidiary": "subsidiary (as its ultimate parent)",
+    "and_more": "and {n} more",
+    "listings_heading": "Stock market listings",
+    "listing_hint": "Share price and financials"
+  },
   "balance": {
     "capital_structure": "Capital Structure"
   },

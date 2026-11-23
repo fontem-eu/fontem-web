@@ -562,6 +562,32 @@
     "loading_authority_profile": "Behörde wird geladen…",
     "no_contracts": "Für diese Behörde sind noch keine Aufträge erfasst."
   },
+  "authority_twin": {
+    "also_supplier": "Auch Auftragnehmer:",
+    "mainly_supplier": "Vor allem Auftragnehmer:",
+    "won_summary": "keine gewonnenen Aufträge | {count} gewonnener Auftrag, {value} | {count} gewonnene Aufträge, {value}",
+    "won_count": "keine gewonnenen Aufträge | {count} gewonnener Auftrag | {count} gewonnene Aufträge",
+    "see_wins": "Gewonnene Aufträge ansehen",
+    "company_records": "Auch als Unternehmen erfasst: {names}",
+    "rrf_received": "EU-Aufbaufonds: {amount} erhalten",
+    "rrf_heading": "EU-Aufbaufonds",
+    "rrf_received_as_of": "{amount} erhalten, Stand {date}",
+    "rrf_note": "Aus den größten Endempfängern, die jeder Mitgliedstaat der Europäischen Kommission meldet (bis zu 100 je Land).",
+    "won_heading": "Als Auftragnehmer gewonnene Aufträge",
+    "bought_heading": "Als Auftraggeber vergebene Aufträge",
+    "ownership_heading": "Eigentumsverhältnisse",
+    "owned_by": "Eigentümer",
+    "owns": "Beteiligungen",
+    "rel_shareholder": "Anteilseigner",
+    "rel_direct_parent": "direkte Muttergesellschaft",
+    "rel_ultimate_parent": "oberste Muttergesellschaft",
+    "rel_shareholding": "Beteiligung",
+    "rel_direct_subsidiary": "direkte Tochtergesellschaft",
+    "rel_ultimate_subsidiary": "Tochtergesellschaft (als oberste Muttergesellschaft)",
+    "and_more": "und {n} weitere",
+    "listings_heading": "Börsennotierungen",
+    "listing_hint": "Aktienkurs und Finanzdaten"
+  },
   "balance": {
     "capital_structure": "Kapitalstruktur"
   },

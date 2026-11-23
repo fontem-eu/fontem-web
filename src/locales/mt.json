@@ -562,6 +562,32 @@
     "loading_authority_profile": "Qed titgħabba l-awtorità…",
     "no_contracts": "Għad m'hemm l-ebda kuntratt irreġistrat għal din l-awtorità."
   },
+  "authority_twin": {
+    "also_supplier": "Fornitur ukoll:",
+    "mainly_supplier": "Prinċipalment fornitur:",
+    "won_summary": "l-ebda kuntratt mirbuħ | {count} kuntratt mirbuħ, {value} | Kuntratti mirbuħa: {count}, {value}",
+    "won_count": "l-ebda kuntratt mirbuħ | {count} kuntratt mirbuħ | Kuntratti mirbuħa: {count}",
+    "see_wins": "Ara l-kuntratti li rebaħ",
+    "company_records": "Irreġistrat ukoll bħala kumpanija: {names}",
+    "rrf_received": "Fond ta' Rkupru tal-UE: {amount} riċevuti",
+    "rrf_heading": "Fond ta' Rkupru tal-UE",
+    "rrf_received_as_of": "{amount} riċevuti, skont id-data tal-{date}",
+    "rrf_note": "Mill-akbar riċevituri finali li kull Stat Membru jirrapporta lill-Kummissjoni Ewropea (sa 100 għal kull pajjiż).",
+    "won_heading": "Kuntratti mirbuħa bħala fornitur",
+    "bought_heading": "Kuntratti mogħtija bħala xerrej",
+    "ownership_heading": "Sjieda",
+    "owned_by": "Proprjetà ta'",
+    "owns": "Għandu ishma f'",
+    "rel_shareholder": "azzjonist",
+    "rel_direct_parent": "kumpanija prinċipali diretta",
+    "rel_ultimate_parent": "kumpanija prinċipali aħħarija",
+    "rel_shareholding": "sehem",
+    "rel_direct_subsidiary": "sussidjarja diretta",
+    "rel_ultimate_subsidiary": "sussidjarja (bħala l-kumpanija prinċipali aħħarija)",
+    "and_more": "u {n} oħra",
+    "listings_heading": "Elenkar fil-borża",
+    "listing_hint": "Prezz tal-ishma u data finanzjarja"
+  },
   "balance": {
     "capital_structure": "Struttura tal-kapital"
   },

@@ -426,6 +426,16 @@ export function companyPage(profile, graph, ctx = {}) {
 
 // ── public body ──────────────────────────────────────────────────────
 
+// A public body that is also a company (fontem/gitops#765) won contracts
+// as well; a page that only said what it bought would describe a mainly-
+// supplier body as a buyer.
+function supplierSentence(side) {
+  const n = Number(side?.contract_count || 0)
+  if (!n) return ''
+  const worth = side.total_contract_value_eur > 0 ? ` worth ${eurShort(side.total_contract_value_eur)}` : ''
+  return ` As a supplier it won ${int(n)} public ${plural(n, 'contract')}${worth}.`
+}
+
 function authoritySentence(profile, original, country) {
   const n = Number(profile.contract_count || 0)
   const aka = original ? ` (${original})` : ''
@@ -433,7 +443,21 @@ function authoritySentence(profile, original, country) {
   const spend = n
     ? `It awarded ${int(n)} public ${plural(n, 'contract')} worth ${eurShort(profile.total_spend_eur)} in the last five years.`
     : 'No contracts it awarded in the last five years are on record.'
-  return `${profile.authority_name}${aka} is a public body${where}. ${spend}`
+  const won = supplierSentence(profile.as_company)
+  // A body that won more than it bought is described as the supplier it
+  // mostly is: its wins first, where the clamped description still has them.
+  const mainlySupplier = Number(profile.as_company?.contract_count || 0) > n
+  const tail = mainlySupplier ? `${won.trim()} ${spend}` : `${spend}${won}`
+  return `${profile.authority_name}${aka} is a public body${where}. ${tail}`
+}
+
+function supplierFacts(side) {
+  const won = Number(side?.contract_count || 0)
+  return [
+    ['Contracts won as a supplier', won ? esc(int(won)) : ''],
+    ['Won (value)', won && side.total_contract_value_eur > 0 ? esc(eur(side.total_contract_value_eur)) : ''],
+    ['EU Recovery Fund received', esc(eur(side?.recovery_fund?.total_eur))],
+  ]
 }
 
 export function authorityPage(profile, contracts, ctx = {}) {
@@ -451,6 +475,7 @@ export function authorityPage(profile, contracts, ctx = {}) {
       ['Country', countryLink(ctx, profile.country)],
       ['Contracts awarded (5 years)', n ? esc(int(n)) : ''],
       ['Spend (5 years)', n ? esc(eur(profile.total_spend_eur)) : ''],
+      ...supplierFacts(profile.as_company),
       ['Wikidata', ext(wikidataUrl(profile.wikidata_qid), profile.wikidata_qid || '')],
     ])
     + section('Largest contracts', table(head, contractRows(contracts?.contracts, asSupplier)))

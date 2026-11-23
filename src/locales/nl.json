@@ -562,6 +562,32 @@
     "loading_authority_profile": "Instantie laden…",
     "no_contracts": "Nog geen contracten geregistreerd voor deze instantie."
   },
+  "authority_twin": {
+    "also_supplier": "Ook leverancier:",
+    "mainly_supplier": "Vooral leverancier:",
+    "won_summary": "geen gewonnen opdrachten | {count} gewonnen opdracht, {value} | {count} gewonnen opdrachten, {value}",
+    "won_count": "geen gewonnen opdrachten | {count} gewonnen opdracht | {count} gewonnen opdrachten",
+    "see_wins": "Bekijk de gewonnen opdrachten",
+    "company_records": "Ook geregistreerd als bedrijf: {names}",
+    "rrf_received": "EU-herstelfonds: {amount} ontvangen",
+    "rrf_heading": "EU-herstelfonds",
+    "rrf_received_as_of": "{amount} ontvangen, volgens gegevens van {date}",
+    "rrf_note": "Uit de grootste eindontvangers die elke lidstaat aan de Europese Commissie meldt (tot 100 per land).",
+    "won_heading": "Als leverancier gewonnen opdrachten",
+    "bought_heading": "Als aanbesteder gegunde opdrachten",
+    "ownership_heading": "Eigendom",
+    "owned_by": "Eigendom van",
+    "owns": "Bezit",
+    "rel_shareholder": "aandeelhouder",
+    "rel_direct_parent": "directe moedermaatschappij",
+    "rel_ultimate_parent": "uiteindelijke moedermaatschappij",
+    "rel_shareholding": "deelneming",
+    "rel_direct_subsidiary": "directe dochteronderneming",
+    "rel_ultimate_subsidiary": "dochteronderneming (als uiteindelijke moeder)",
+    "and_more": "en nog {n}",
+    "listings_heading": "Beursnoteringen",
+    "listing_hint": "Koers en financiële gegevens"
+  },
   "balance": {
     "capital_structure": "Kapitaalstructuur"
   },

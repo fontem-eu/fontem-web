@@ -562,6 +562,32 @@
     "loading_authority_profile": "An t-údarás á luchtú…",
     "no_contracts": "Níl aon chonradh taifeadta don údarás seo fós."
   },
+  "authority_twin": {
+    "also_supplier": "Soláthraí freisin:",
+    "mainly_supplier": "Soláthraí den chuid is mó:",
+    "won_summary": "níor buadh aon chonradh | {count} chonradh buaite, {value} | Conarthaí buaite: {count}, {value}",
+    "won_count": "níor buadh aon chonradh | {count} chonradh buaite | Conarthaí buaite: {count}",
+    "see_wins": "Féach na conarthaí a bhuaigh sé",
+    "company_records": "Cláraithe freisin mar chuideachta: {names}",
+    "rrf_received": "Ciste Téarnaimh an AE: {amount} faighte",
+    "rrf_heading": "Ciste Téarnaimh an AE",
+    "rrf_received_as_of": "{amount} faighte, de réir sonraí an {date}",
+    "rrf_note": "As na faighteoirí deiridh is mó a thuairiscíonn gach Ballstát don Choimisiún Eorpach (suas le 100 in aghaidh na tíre).",
+    "won_heading": "Conarthaí a buadh mar sholáthraí",
+    "bought_heading": "Conarthaí a dámhadh mar cheannaitheoir",
+    "ownership_heading": "Úinéireacht",
+    "owned_by": "Faoi úinéireacht",
+    "owns": "Is leis",
+    "rel_shareholder": "scairshealbhóir",
+    "rel_direct_parent": "máthairchuideachta dhíreach",
+    "rel_ultimate_parent": "máthairchuideachta deiridh",
+    "rel_shareholding": "scairshealbhú",
+    "rel_direct_subsidiary": "fochuideachta dhíreach",
+    "rel_ultimate_subsidiary": "fochuideachta (mar mháthairchuideachta deiridh)",
+    "and_more": "agus {n} eile",
+    "listings_heading": "Liostuithe stocmhalartáin",
+    "listing_hint": "Praghas scaire agus sonraí airgeadais"
+  },
   "balance": {
     "capital_structure": "Struchtúr caipitil"
   },

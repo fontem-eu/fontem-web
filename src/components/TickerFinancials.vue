@@ -11,6 +11,7 @@ import IncomePanel from './IncomePanel.vue'
 import CashflowPanel from './CashflowPanel.vue'
 import BalancePanel from './BalancePanel.vue'
 import ContractsPanel from './ContractsPanel.vue'
+import AuthorityTwinContracts from './AuthorityTwinContracts.vue'
 import ProfilePanel from './ProfilePanel.vue'
 import GraphExplorer from './GraphExplorer.vue'
 import EntityNutsMap from './EntityNutsMap.vue'
@@ -52,6 +53,12 @@ const nameOriginal = ref(null)
 // is also surfaced to the parent via `company-resolved` so HomeView
 // can hide the Financials tab on authorities.
 const entityKind = ref(null)
+// An authority that is one body with company records (SAME_AS across the
+// labels, fontem/gitops#765) also won contracts as a company: the
+// Contracts view lists both sides. Null for every other entity.
+const asCompany = ref(null)
+// What the authority itself awarded, so the bigger side is listed first.
+const boughtCount = ref(0)
 const state = ref('loading') // 'loading' | 'done' | 'error' | 'timeout'
 const displayYears = ref(10)
 
@@ -121,6 +128,8 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
     company_name: authorityInfo.authority_name,
     company_name_original: authorityInfo.authority_name_original || null,
     wikidata_qid: authorityInfo.wikidata_qid || null,
+    contract_count: authorityInfo.contract_count,
+    as_company: authorityInfo.as_company || null,
     _entityType: 'authority',
   }
   if (!profile) return base
@@ -128,7 +137,6 @@ async function _resolveUuidEntity(sym, { profile = false } = {}) {
     ...base,
     ticker: sym,
     country: authorityInfo.country,
-    contract_count: authorityInfo.contract_count,
     total_spend_eur: authorityInfo.total_spend_eur,
   }
 }
@@ -161,6 +169,13 @@ async function _resolveResult(sym) {
   return null
 }
 
+/** Keep what an authority result says about its company side. */
+function _keepCompanySide(result) {
+  const authority = result?._entityType === 'authority'
+  asCompany.value = authority ? result.as_company ?? null : null
+  boughtCount.value = authority ? result.contract_count ?? 0 : 0
+}
+
 function _emitResolved(sym, result) {
   if (!result?.gmr_id && !result?.company_name) return
   emit('company-resolved', {
@@ -189,6 +204,7 @@ async function _loadPanelOnlyView(sym, id) {
     entityKind.value = result._entityType ?? null
     _emitResolved(sym, result)
   }
+  _keepCompanySide(result)
   data.value = null
   state.value = 'done'
 }
@@ -215,6 +231,7 @@ async function loadData(sym) {
     companyName.value = result?.company_name ?? null
     nameOriginal.value = result?.company_name_original ?? null
     entityKind.value = result?._entityType ?? null
+    _keepCompanySide(result)
     state.value = 'done'
     _emitResolved(props.symbol, result)
   } catch {
@@ -571,7 +588,14 @@ function isFundNegative(year, key) {
     <!-- ── Contracts ─────────────────────────────────────── -->
     <template v-else-if="state === 'done' && view === 'contracts'">
       <div data-testid="contracts-panel-wrap">
+        <AuthorityTwinContracts
+          v-if="asCompany"
+          :authority-id="companyGmrId || symbol"
+          :as-company="asCompany"
+          :bought-count="boughtCount"
+        />
         <ContractsPanel
+          v-else
           :symbol="companyGmrId || symbol"
           :entity-kind="entityKind || kind"
         />

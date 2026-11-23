@@ -2,6 +2,9 @@
 import { ref, watch, computed } from 'vue'
 import ContractsPanel from './ContractsPanel.vue'
 import CohesionGrantsPanel from './CohesionGrantsPanel.vue'
+import AuthorityTwinContracts from './AuthorityTwinContracts.vue'
+import AuthorityTwinFacts from './AuthorityTwinFacts.vue'
+import AuthorityTwinSummary from './AuthorityTwinSummary.vue'
 import PocketButton from './PocketButton.vue'
 import WikidataPanel from './WikidataPanel.vue'
 import { fmtMoney } from '../utils/format.js'
@@ -39,6 +42,17 @@ const isCompany = computed(() => Boolean(profile.value?.company_name))
 // comes with its own profile; an authority's rides in on `data`, from the
 // one /authorities/<id> request the page already makes.
 const wikidataQid = computed(() => profile.value?.wikidata_qid || props.data?.wikidata_qid || null)
+
+// An authority that is one body with company records (fontem/gitops#765):
+// what it did as a company rides in on `data`, from /authorities/<id>.
+const asCompany = computed(() => (props.entityKind === 'authority' && props.data?.as_company) || null)
+const boughtCount = computed(() => props.data?.contract_count || 0)
+// Whose cohesion grants to list: the company's own, or an authority's
+// company twin's (the grants endpoint reads the whole identity class).
+const cohesionId = computed(() => {
+  if (isCompany.value) return props.gmrId || props.symbol
+  return asCompany.value?.gmr_id || null
+})
 
 async function loadProfile(id) {
   if (!id || props.entityKind === 'authority') {
@@ -93,6 +107,13 @@ watch(() => props.symbol, (sym) => {
         <span v-if="data?.ticker && !UUID_RE.test(data.ticker)" class="pp-tag pp-tag--accent">{{ data.ticker }}</span>
       </div>
     </div>
+
+    <AuthorityTwinSummary
+      v-if="asCompany"
+      :authority-id="gmrId || symbol"
+      :as-company="asCompany"
+      :bought-count="boughtCount"
+    />
 
     <!-- Financial snapshot (if available from parent data) -->
     <div v-if="data?.ratios_summary" class="pp-section">
@@ -168,16 +189,24 @@ watch(() => props.symbol, (sym) => {
         <span> &middot; </span>
         <span class="pp-stat__num">{{ fmtMoney(profile.total_contract_value_eur) }}</span>
       </div>
-      <ContractsPanel :symbol="gmrId || symbol" :entity-kind="entityKind" />
+      <AuthorityTwinContracts
+        v-if="asCompany"
+        :authority-id="gmrId || symbol"
+        :as-company="asCompany"
+        :bought-count="boughtCount"
+      />
+      <ContractsPanel v-else :symbol="gmrId || symbol" :entity-kind="entityKind" />
     </div>
+
+    <AuthorityTwinFacts v-if="asCompany" :as-company="asCompany" />
 
     <!-- EU-funded projects. Carried over from the old standalone company
          page: it was the one thing that page showed and this one did
          not, so folding search into here would otherwise have quietly
-         dropped cohesion money from every entity view. Companies only —
-         the grants are keyed on a company gmr_id. -->
-    <div v-if="(gmrId || symbol) && isCompany" class="pp-section">
-      <CohesionGrantsPanel :gmr-id="gmrId || symbol" />
+         dropped cohesion money from every entity view. Keyed on a company
+         gmr_id: a company's own, or an authority's company twin's. -->
+    <div v-if="cohesionId" class="pp-section">
+      <CohesionGrantsPanel :gmr-id="cohesionId" />
     </div>
   </div>
 </template>

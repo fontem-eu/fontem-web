@@ -562,6 +562,32 @@
     "loading_authority_profile": "Ladataan viranomaista…",
     "no_contracts": "Tälle viranomaiselle ei ole vielä kirjattu sopimuksia."
   },
+  "authority_twin": {
+    "also_supplier": "Myös toimittaja:",
+    "mainly_supplier": "Pääasiassa toimittaja:",
+    "won_summary": "ei voitettuja sopimuksia | {count} voitettu sopimus, {value} | {count} voitettua sopimusta, {value}",
+    "won_count": "ei voitettuja sopimuksia | {count} voitettu sopimus | {count} voitettua sopimusta",
+    "see_wins": "Näytä voitetut sopimukset",
+    "company_records": "Rekisteröity myös yrityksenä: {names}",
+    "rrf_received": "EU:n elpymisrahasto: saatu {amount}",
+    "rrf_heading": "EU:n elpymisrahasto",
+    "rrf_received_as_of": "Saatu {amount}, tiedot {date}",
+    "rrf_note": "Suurimmista lopullisista vastaanottajista, jotka kukin jäsenvaltio ilmoittaa Euroopan komissiolle (enintään 100 maata kohden).",
+    "won_heading": "Toimittajana voitetut sopimukset",
+    "bought_heading": "Hankintayksikkönä tehdyt sopimukset",
+    "ownership_heading": "Omistus",
+    "owned_by": "Omistajat",
+    "owns": "Omistukset",
+    "rel_shareholder": "osakas",
+    "rel_direct_parent": "välitön emoyhtiö",
+    "rel_ultimate_parent": "ylin emoyhtiö",
+    "rel_shareholding": "osuus",
+    "rel_direct_subsidiary": "välitön tytäryhtiö",
+    "rel_ultimate_subsidiary": "tytäryhtiö (ylimpänä emoyhtiönä)",
+    "and_more": "ja {n} muuta",
+    "listings_heading": "Pörssilistaukset",
+    "listing_hint": "Osakekurssi ja taloustiedot"
+  },
   "balance": {
     "capital_structure": "Pääomarakenne"
   },

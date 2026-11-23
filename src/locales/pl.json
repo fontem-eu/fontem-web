@@ -562,6 +562,32 @@
     "loading_authority_profile": "Wczytywanie instytucji…",
     "no_contracts": "Brak umów zarejestrowanych dla tej instytucji."
   },
+  "authority_twin": {
+    "also_supplier": "Również wykonawca:",
+    "mainly_supplier": "Głównie wykonawca:",
+    "won_summary": "brak wygranych zamówień | {count} wygrane zamówienie, {value} | Wygrane zamówienia: {count}, {value}",
+    "won_count": "brak wygranych zamówień | {count} wygrane zamówienie | Wygrane zamówienia: {count}",
+    "see_wins": "Zobacz wygrane zamówienia",
+    "company_records": "Zarejestrowany również jako firma: {names}",
+    "rrf_received": "Fundusz Odbudowy UE: otrzymano {amount}",
+    "rrf_heading": "Fundusz Odbudowy UE",
+    "rrf_received_as_of": "Otrzymano {amount}, według danych z {date}",
+    "rrf_note": "Spośród największych odbiorców końcowych, których każde państwo członkowskie zgłasza Komisji Europejskiej (do 100 na kraj).",
+    "won_heading": "Zamówienia wygrane jako wykonawca",
+    "bought_heading": "Zamówienia udzielone jako zamawiający",
+    "ownership_heading": "Własność",
+    "owned_by": "Właściciele",
+    "owns": "Udziały w",
+    "rel_shareholder": "udziałowiec",
+    "rel_direct_parent": "bezpośrednia spółka dominująca",
+    "rel_ultimate_parent": "najwyższa spółka dominująca",
+    "rel_shareholding": "udziały",
+    "rel_direct_subsidiary": "bezpośrednia spółka zależna",
+    "rel_ultimate_subsidiary": "spółka zależna (jako najwyższa dominująca)",
+    "and_more": "i {n} więcej",
+    "listings_heading": "Notowania giełdowe",
+    "listing_hint": "Kurs akcji i dane finansowe"
+  },
   "balance": {
     "capital_structure": "Struktura kapitału"
   },

@@ -138,6 +138,28 @@ describe('authority, contract, lobbyist, grant, country pages', () => {
     expect(p.html).toContain('href="/company/c9"')
     expect(p.description).toMatch(/awarded 1,494 public contracts/)
     expect(p.jsonLd[0]['@type']).toBe('GovernmentOrganization')
+    expect(p.description).not.toMatch(/As a supplier/)
+  })
+
+  it('authority that is also a company: says what it won, and its Recovery Fund money', () => {
+    const p = authorityPage(
+      { authority_id: 'a2', authority_name: 'SWIETELSKY Rail CZ s.r.o.', country: 'CZE', contract_count: 1,
+        total_spend_eur: 1e6, recent_contracts: [],
+        as_company: { gmr_id: 'c1', contract_count: 17, total_contract_value_eur: 6.5e8,
+          recovery_fund: { total_eur: 2.5e6 } } },
+      { contracts: [] },
+      ctx,
+    )
+    // Mainly a supplier: the wins come first, inside the clamped description.
+    expect(p.description).toMatch(/in Czechia\. As a supplier it won 17 public contracts worth €650/)
+    expect(p.html).toContain('<dt>Contracts won as a supplier</dt><dd>17</dd>')
+    expect(p.html).toContain('<dt>EU Recovery Fund received</dt><dd>€2,500,000</dd>')
+    const unpriced = authorityPage(
+      { authority_id: 'a3', authority_name: 'X', contract_count: 0, recent_contracts: [],
+        as_company: { contract_count: 1, total_contract_value_eur: 0 } },
+      { contracts: [] }, ctx)
+    expect(unpriced.description).toMatch(/As a supplier it won 1 public contract\. No contracts it awarded/)
+    expect(unpriced.html).not.toContain('Won (value)')
   })
 
   it('contract: an OJ S reference is addressed by its publication number', () => {

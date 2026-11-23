@@ -562,6 +562,32 @@
     "loading_authority_profile": "Se încarcă autoritatea…",
     "no_contracts": "Încă nu există contracte înregistrate pentru această autoritate."
   },
+  "authority_twin": {
+    "also_supplier": "De asemenea furnizor:",
+    "mainly_supplier": "Mai ales furnizor:",
+    "won_summary": "niciun contract câștigat | {count} contract câștigat, {value} | Contracte câștigate: {count}, {value}",
+    "won_count": "niciun contract câștigat | {count} contract câștigat | Contracte câștigate: {count}",
+    "see_wins": "Vezi contractele câștigate",
+    "company_records": "Înregistrat și ca firmă: {names}",
+    "rrf_received": "Fondul de redresare al UE: primit {amount}",
+    "rrf_heading": "Fondul de redresare al UE",
+    "rrf_received_as_of": "Primit {amount}, conform datelor din {date}",
+    "rrf_note": "Dintre cei mai mari beneficiari finali pe care fiecare stat membru îi raportează Comisiei Europene (până la 100 pe țară).",
+    "won_heading": "Contracte câștigate ca furnizor",
+    "bought_heading": "Contracte atribuite ca autoritate contractantă",
+    "ownership_heading": "Proprietate",
+    "owned_by": "Deținut de",
+    "owns": "Deține",
+    "rel_shareholder": "acționar",
+    "rel_direct_parent": "societate-mamă directă",
+    "rel_ultimate_parent": "societate-mamă finală",
+    "rel_shareholding": "participație",
+    "rel_direct_subsidiary": "filială directă",
+    "rel_ultimate_subsidiary": "filială (ca societate-mamă finală)",
+    "and_more": "și încă {n}",
+    "listings_heading": "Cotații bursiere",
+    "listing_hint": "Prețul acțiunii și date financiare"
+  },
   "balance": {
     "capital_structure": "Structura capitalului"
   },

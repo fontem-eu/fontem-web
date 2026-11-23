@@ -562,6 +562,32 @@
     "loading_authority_profile": "Caricamento dell'autorità…",
     "no_contracts": "Nessun contratto ancora registrato per questa autorità."
   },
+  "authority_twin": {
+    "also_supplier": "Anche fornitore:",
+    "mainly_supplier": "Soprattutto fornitore:",
+    "won_summary": "nessun appalto vinto | {count} appalto vinto, {value} | {count} appalti vinti, {value}",
+    "won_count": "nessun appalto vinto | {count} appalto vinto | {count} appalti vinti",
+    "see_wins": "Vedi gli appalti vinti",
+    "company_records": "Registrato anche come impresa: {names}",
+    "rrf_received": "Fondo europeo per la ripresa: {amount} ricevuti",
+    "rrf_heading": "Fondo europeo per la ripresa",
+    "rrf_received_as_of": "{amount} ricevuti, secondo i dati del {date}",
+    "rrf_note": "Tra i maggiori destinatari finali che ogni Stato membro comunica alla Commissione europea (fino a 100 per paese).",
+    "won_heading": "Appalti vinti come fornitore",
+    "bought_heading": "Appalti aggiudicati come acquirente",
+    "ownership_heading": "Proprietà",
+    "owned_by": "Di proprietà di",
+    "owns": "Partecipazioni",
+    "rel_shareholder": "azionista",
+    "rel_direct_parent": "controllante diretta",
+    "rel_ultimate_parent": "controllante ultima",
+    "rel_shareholding": "partecipazione",
+    "rel_direct_subsidiary": "controllata diretta",
+    "rel_ultimate_subsidiary": "controllata (come controllante ultima)",
+    "and_more": "e altri {n}",
+    "listings_heading": "Quotazioni in borsa",
+    "listing_hint": "Quotazione e dati finanziari"
+  },
   "balance": {
     "capital_structure": "Struttura del capitale"
   },
