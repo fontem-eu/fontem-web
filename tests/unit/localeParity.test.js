@@ -73,7 +73,7 @@ describe('locale parity', () => {
     'data_quality.ted_tenders_electronic_daily', 'data_quality_hub.us_edgar', 'data_quality_hub.eu_esef',
     'help.claude_desktop', 'help.claude_code', 'help.chatgpt', 'privacy.kohesio', 'search.type.wikidata',
     'wordmark.name', 'atlas.atlas', 'nav.atlas', 'pocket_button.pocket', 'atlas.pocket_name',
-    'atlas.pocket_name_year', 'theme_scaffold.doc_title',
+    'atlas.pocket_name_year', 'theme_scaffold.doc_title', 'ownership.via_gleif',
     // The brand line stays in English in every language, and the titles that carry it.
     'wordmark.tagline', 'meta.title.home', 'meta.title.sparql',
     // Formats, protocols, identifiers.
