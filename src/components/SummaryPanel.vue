@@ -493,13 +493,12 @@ function fmtDate(s) {
     </div>
 
     <!-- ── Trading venues: one button per listing, home first ──── -->
-    <div
+    <fieldset
       v-if="listings.length > 1"
       class="summary-venues"
-      role="group"
-      :aria-label="$t('summary_panel.trading_venue')"
       data-testid="venue-selector"
     >
+      <legend class="summary-venues__legend">{{ $t('summary_panel.trading_venue') }}</legend>
       <button
         v-for="l in listings"
         :key="l.symbol"
@@ -512,7 +511,7 @@ function fmtDate(s) {
       >
         {{ l.symbol }}<template v-if="l.home"> · {{ $t('summary_panel.home_market') }}</template>
       </button>
-    </div>
+    </fieldset>
 
     <!-- ── Key stats bar ─────────────────────────────────────── -->
     <div v-if="statsBar.length" class="summary-stats" data-testid="summary-stats">
@@ -656,7 +655,23 @@ function fmtDate(s) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin-top: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Named for screen readers; the buttons say what they are to the eye. */
+.summary-venues__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .period-btn {
