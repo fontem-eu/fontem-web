@@ -41,9 +41,12 @@ async function load() {
 watch(() => props.country.code, load, { immediate: true })
 
 const num = (n) => (n == null ? '—' : new Intl.NumberFormat(locale.value).format(n))
-const pct = (x) => (x == null ? '—' : new Intl.NumberFormat(locale.value, {
-  style: 'percent', maximumFractionDigits: x < 0.1 ? 1 : 0,
-}).format(x))
+/** A share; under 10% it keeps a decimal, so 0.4% does not read as 0%. */
+function pct(x) {
+  if (x == null) return '—'
+  const digits = x < 0.1 ? 1 : 0
+  return new Intl.NumberFormat(locale.value, { style: 'percent', maximumFractionDigits: digits }).format(x)
+}
 const ratio = (a, b) => (b ? a / b : null)
 const place = (code, iso2) => countryName(code, iso2, code, locale.value)
 
