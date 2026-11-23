@@ -11,6 +11,8 @@
  * - Tax havens and effective tax rates: the EU Tax Observatory, in US
  *   dollars or as rates, as published.
  * - How the country ranks among the member states on the headline figures.
+ * - Who received the most EU Recovery Fund money (CountryRecoveryFund, from
+ *   the graph rather than the stats store, so it loads on its own).
  *
  * Every share arrives as a fraction. A section the API returns as null is
  * left out.
@@ -19,6 +21,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MultiLineChart from '../charts/MultiLineChart.vue'
 import ShareableChart from '../charts/ShareableChart.vue'
+import CountryRecoveryFund from './CountryRecoveryFund.vue'
 import { getCountryPublicFinance } from '../../api/countries.js'
 import { fmtMoney } from '../../utils/format.js'
 import { categorical } from '../../utils/vizPalette.js'
@@ -368,6 +371,9 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
         </div>
       </template>
     </template>
+
+    <!-- Its own source and request: shown whatever the statistics hold. -->
+    <CountryRecoveryFund :country="country" :name="name" />
   </section>
 </template>
 

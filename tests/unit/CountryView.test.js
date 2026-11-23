@@ -19,6 +19,8 @@ vi.mock('../../src/api/countries.js', () => ({
   listCountries: vi.fn(),
   getCountryWealth: vi.fn(),
   listCountryWealth: vi.fn(async () => ({ countries: [] })),
+  getCountryRrfRecipients: vi.fn(),
+  getCountryOwnership: vi.fn(),
 }))
 
 import * as api from '../../src/api/countries.js'
