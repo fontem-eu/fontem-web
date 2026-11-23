@@ -2807,7 +2807,9 @@
     "close": "Închidere",
     "close_short": "Î",
     "could_not_load_price_data_unnamed": "Nu s-au putut încărca datele de preț pentru această entitate.",
-    "no_price_data_in_period_unnamed": "Nu există date de preț pentru această entitate în perioada selectată."
+    "no_price_data_in_period_unnamed": "Nu există date de preț pentru această entitate în perioada selectată.",
+    "home_market": "Piața principală",
+    "trading_venue": "Loc de tranzacționare"
   },
   "table_controls_overlay": {
     "add_row": "+ Rând",

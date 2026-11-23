@@ -2807,7 +2807,9 @@
     "close": "Fecho",
     "close_short": "F",
     "could_not_load_price_data_unnamed": "Não foi possível carregar as cotações desta entidade.",
-    "no_price_data_in_period_unnamed": "Não há cotações disponíveis para esta entidade no período selecionado."
+    "no_price_data_in_period_unnamed": "Não há cotações disponíveis para esta entidade no período selecionado.",
+    "home_market": "Mercado principal",
+    "trading_venue": "Plataforma de negociação"
   },
   "table_controls_overlay": {
     "add_row": "+ Linha",

@@ -96,9 +96,10 @@ const _FAKE_FUNDAMENTALS = {
 vi.mock('../../src/api/gmr.js', () => ({
   fetchPriceHistory: vi.fn(() => Promise.resolve({ ..._FAKE_RESPONSE })),
   fetchFundamentals: vi.fn(() => Promise.resolve({ ..._FAKE_FUNDAMENTALS })),
+  fetchListings: vi.fn(() => Promise.reject(new Error('HTTP 404: no listing'))),
 }))
 
-import { fetchPriceHistory, fetchFundamentals } from '../../src/api/gmr.js'
+import { fetchPriceHistory, fetchFundamentals, fetchListings } from '../../src/api/gmr.js'
 
 // d3.select must be called by drawChart — if loading.value is still true when
 // drawChart runs, containerRef.value is null and select is never called.
@@ -121,6 +122,7 @@ describe('SummaryPanel', () => {
     vi.clearAllMocks()
     fetchPriceHistory.mockResolvedValue({ ..._FAKE_RESPONSE })
     fetchFundamentals.mockResolvedValue({ ..._FAKE_FUNDAMENTALS })
+    fetchListings.mockRejectedValue(new Error('HTTP 404: no listing'))
   })
 
   afterEach(() => vi.restoreAllMocks())
@@ -480,5 +482,82 @@ describe('SummaryPanel', () => {
     expect(empty.exists()).toBe(true)
     expect(empty.text()).toContain('this entity')
     expect(empty.text()).not.toContain(UUID)
+  })
+})
+
+
+// ---------------------------------------------------------------------------
+// A company asked by gmr_id: its listings, one per trading venue
+// ---------------------------------------------------------------------------
+
+const MOTA_ID = '9d2d9b38-844e-57dc-b350-30241dab71d0'
+const MOTA_LISTINGS = {
+  gmr_id: MOTA_ID,
+  name: 'MOTA-ENGIL SGPS S.A.',
+  listings: [
+    { symbol: 'EGL.LS', mic: 'XLIS', venue: 'EURONEXT - EURONEXT LISBON',
+      country: 'PRT', currency: 'EUR', home: true },
+    { symbol: 'M09.F', mic: 'XFRA', venue: 'DEUTSCHE BOERSE AG',
+      country: 'DEU', currency: 'EUR', home: false },
+  ],
+}
+
+describe('SummaryPanel — a company listed on several venues', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    fetchPriceHistory.mockResolvedValue({ ..._FAKE_RESPONSE, ticker: 'EGL.LS', name: 'MOTA-ENGIL SGPS S.A.', exchange: null })
+    fetchFundamentals.mockResolvedValue({ ..._FAKE_FUNDAMENTALS })
+    fetchListings.mockResolvedValue(MOTA_LISTINGS)
+  })
+
+  it('opens on the home listing, named with its venue and priced in its currency', async () => {
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    expect(fetchPriceHistory).toHaveBeenCalledWith(MOTA_ID, '3y', 'EGL.LS')
+    expect(w.find('[data-testid="summary-ticker"]').text()).toBe('EGL.LS')
+    expect(w.find('[data-testid="summary-company"]').text()).toContain('EURONEXT - EURONEXT LISBON')
+    expect(w.find('[data-testid="summary-price"]').text()).toContain('€')
+    expect(w.find('[data-testid="venue-EGL.LS"]').classes()).toContain('active')
+  })
+
+  it('shows another venue when its button is pressed', async () => {
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    await w.find('[data-testid="venue-M09.F"]').trigger('click')
+    await flushPromises()
+    expect(fetchPriceHistory).toHaveBeenLastCalledWith(MOTA_ID, '3y', 'M09.F')
+    expect(w.find('[data-testid="venue-M09.F"]').classes()).toContain('active')
+    expect(w.find('[data-testid="summary-company"]').text()).toContain('DEUTSCHE BOERSE AG')
+  })
+
+  it('keeps the chosen venue when the period changes', async () => {
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    await w.find('[data-testid="venue-M09.F"]').trigger('click')
+    await w.find('[data-testid="period-1y"]').trigger('click')
+    await flushPromises()
+    expect(fetchPriceHistory).toHaveBeenLastCalledWith(MOTA_ID, '1y', 'M09.F')
+  })
+
+  it('offers no choice for a company with one listing', async () => {
+    fetchListings.mockResolvedValue({ ...MOTA_LISTINGS, listings: [MOTA_LISTINGS.listings[0]] })
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    expect(w.find('[data-testid="venue-selector"]').exists()).toBe(false)
+    expect(w.find('[data-testid="summary-ticker"]').text()).toBe('EGL.LS')
+  })
+
+  it('falls back to the company\'s one symbol when it has no listings', async () => {
+    fetchListings.mockRejectedValue(new Error('HTTP 404: no listing'))
+    const w = mountPanel(MOTA_ID)
+    await flushPromises()
+    expect(fetchPriceHistory).toHaveBeenCalledWith(MOTA_ID, '3y')
+    expect(w.find('[data-testid="venue-selector"]').exists()).toBe(false)
+  })
+
+  it('never asks for listings of a ticker', async () => {
+    mountPanel('AAPL')
+    await flushPromises()
+    expect(fetchListings).not.toHaveBeenCalled()
   })
 })

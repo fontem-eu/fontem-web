@@ -2807,7 +2807,9 @@
     "close": "Slēgšanas cena",
     "close_short": "Slēg.",
     "could_not_load_price_data_unnamed": "Neizdevās ielādēt šīs entītijas cenu datus.",
-    "no_price_data_in_period_unnamed": "Izvēlētajā periodā šai entītijai nav pieejamu cenu datu."
+    "no_price_data_in_period_unnamed": "Izvēlētajā periodā šai entītijai nav pieejamu cenu datu.",
+    "home_market": "Mājas tirgus",
+    "trading_venue": "Tirdzniecības vieta"
   },
   "table_controls_overlay": {
     "add_row": "+ Rinda",

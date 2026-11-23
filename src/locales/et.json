@@ -2807,7 +2807,9 @@
     "close": "Sulgemine",
     "close_short": "S",
     "could_not_load_price_data_unnamed": "Selle olemi hinnaandmeid ei õnnestunud laadida.",
-    "no_price_data_in_period_unnamed": "Selle olemi kohta pole valitud perioodil hinnaandmeid."
+    "no_price_data_in_period_unnamed": "Selle olemi kohta pole valitud perioodil hinnaandmeid.",
+    "home_market": "Koduturg",
+    "trading_venue": "Kauplemiskoht"
   },
   "table_controls_overlay": {
     "add_row": "+ Rida",

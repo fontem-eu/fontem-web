@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
-import { fetchPriceHistory, fetchFundamentals } from '../api/gmr.js'
+import { fetchPriceHistory, fetchFundamentals, fetchListings } from '../api/gmr.js'
 import { useI18n } from 'vue-i18n'
 import { fmtPrice, fmtUsd } from '../utils/format.js'
 import { useLang } from '../composables/useLang.js'
@@ -34,6 +34,14 @@ const exchange     = ref(null)
 const displayLabel = computed(
   () => companyName.value || (isUuid.value ? null : props.symbol),
 )
+// A company (asked by gmr_id) has a listing per trading venue Yahoo quotes,
+// home first; the chart shows one of them, in its own currency.
+const listings       = ref([])
+const selectedSymbol = ref(null)
+const selected    = computed(() => listings.value.find((l) => l.symbol === selectedSymbol.value) ?? null)
+const homeListing = computed(() => listings.value.find((l) => l.home) ?? listings.value[0] ?? null)
+const currency     = computed(() => selected.value?.currency || 'USD')
+const homeCurrency = computed(() => homeListing.value?.currency || 'USD')
 const currentPrice = ref(null)
 const priceChange  = ref(null)
 const pctChange    = ref(null)
@@ -77,8 +85,8 @@ const statsBar = computed(() => {
     { label: 'summary_panel.avg_pe',  value: s.pe       == null ? '—' : fmtNumber(Number(s.pe), 1) },
     { label: 'summary_panel.beta',     value: s.beta     == null ? '—' : fmtNumber(Number(s.beta), 2) },
     { label: 'summary_panel.div_yld',  value: s.divYield == null ? '—' : fmtPercent(s.divYield, 1) },
-    { label: 'summary_panel.week_52_high', value: fmtPrice(s.high52) },
-    { label: 'summary_panel.week_52_low',  value: fmtPrice(s.low52) },
+    { label: 'summary_panel.week_52_high', value: fmtPrice(s.high52, homeCurrency.value) },
+    { label: 'summary_panel.week_52_low',  value: fmtPrice(s.low52, homeCurrency.value) },
   ]
 })
 
@@ -92,6 +100,23 @@ let _crosshairEl = null
 
 // ── Data loading ────────────────────────────────────────────────
 
+async function loadListings() {
+  listings.value = []
+  selectedSymbol.value = null
+  if (!isUuid.value) return
+  try {
+    const data = await fetchListings(props.symbol)
+    listings.value = data.listings ?? []
+    selectedSymbol.value = homeListing.value?.symbol ?? null
+  } catch { /* no listings: the company's one symbol, as before */ }
+}
+
+function selectListing(symbol) {
+  if (symbol === selectedSymbol.value) return
+  selectedSymbol.value = symbol
+  loadData()
+}
+
 async function loadData() {
   if (!props.symbol) return
   loading.value  = true
@@ -99,7 +124,9 @@ async function loadData() {
   bars.value     = []
   tooltip.value  = null
   try {
-    const data = await fetchPriceHistory(props.symbol, period.value)
+    const data = isUuid.value && selectedSymbol.value
+      ? await fetchPriceHistory(props.symbol, period.value, selectedSymbol.value)
+      : await fetchPriceHistory(props.symbol, period.value)
     bars.value    = data.bars ?? []
     companyName.value = data.name     ?? null
     exchange.value    = data.exchange ?? null
@@ -347,7 +374,11 @@ const tooltipStyle = computed(() => {
 
 // ── Watchers ────────────────────────────────────────────────────
 
-watch(() => [props.symbol, period.value], loadData, { immediate: true })
+watch(() => props.symbol, async () => {
+  await loadListings()
+  await loadData()
+}, { immediate: true })
+watch(period, loadData)
 // The axes are drawn by d3, outside Vue: redraw them in the new language.
 watch(lang, () => { if (bars.value.length) drawChart() })
 
@@ -385,7 +416,7 @@ function fmtPercent(n, decimals, signed = false) {
 
 function fmtChange(n) {
   if (n == null) return ''
-  return `${n >= 0 ? '+' : '-'}$${fmtNumber(Math.abs(n), 2)}`
+  return `${n >= 0 ? '+' : '-'}${fmtPrice(Math.abs(n), currency.value)}`
 }
 
 function fmtPct(n) {
@@ -422,21 +453,21 @@ function fmtDate(s) {
              company name a few pixels to the right tells the user
              everything they need. -->
         <span
-          v-if="!isUuid"
+          v-if="!isUuid || selectedSymbol"
           class="summary-ticker"
           data-testid="summary-ticker"
-        >{{ symbol }}</span>
+        >{{ isUuid ? selectedSymbol : symbol }}</span>
         <span
-          v-if="companyName || exchange"
+          v-if="companyName || exchange || selected?.venue"
           class="summary-company"
           data-testid="summary-company"
         >
-          {{ [companyName, exchange].filter(Boolean).join(' · ') }}
+          {{ [companyName, selected?.venue || exchange].filter(Boolean).join(' · ') }}
         </span>
       </div>
 
       <div v-if="currentPrice != null" class="summary-price-block">
-        <span class="summary-price" data-testid="summary-price">{{ fmtPrice(currentPrice) }}</span>
+        <span class="summary-price" data-testid="summary-price">{{ fmtPrice(currentPrice, currency) }}</span>
         <span
           class="summary-change"
           :class="priceChange >= 0 ? 'up' : 'down'"
@@ -458,6 +489,28 @@ function fmtDate(s) {
         @click="period = p.key"
       >
         {{ $t(p.label, { n: p.n }) }}
+      </button>
+    </div>
+
+    <!-- ── Trading venues: one button per listing, home first ──── -->
+    <div
+      v-if="listings.length > 1"
+      class="summary-venues"
+      role="group"
+      :aria-label="$t('summary_panel.trading_venue')"
+      data-testid="venue-selector"
+    >
+      <button
+        v-for="l in listings"
+        :key="l.symbol"
+        class="period-btn"
+        :class="{ active: l.symbol === selectedSymbol }"
+        :title="[l.venue, l.currency].filter(Boolean).join(' · ')"
+        :aria-pressed="l.symbol === selectedSymbol"
+        :data-testid="`venue-${l.symbol}`"
+        @click="selectListing(l.symbol)"
+      >
+        {{ l.symbol }}<template v-if="l.home"> · {{ $t('summary_panel.home_market') }}</template>
       </button>
     </div>
 
@@ -503,15 +556,15 @@ function fmtDate(s) {
         <div class="tt-date" data-testid="tt-date">{{ fmtDate(tooltip.date) }}</div>
         <div class="tt-row">
           <span class="tt-label" :title="$t('summary_panel.open')">{{ $t('summary_panel.open_short') }}</span>
-          <span class="tt-val" data-testid="tt-open">{{ fmtPrice(tooltip.open) }}</span>
+          <span class="tt-val" data-testid="tt-open">{{ fmtPrice(tooltip.open, currency) }}</span>
         </div>
         <div class="tt-row">
           <span class="tt-label" :title="$t('summary_panel.high')">{{ $t('summary_panel.high_short') }}</span>
-          <span class="tt-val tt-up" data-testid="tt-high">{{ fmtPrice(tooltip.high) }}</span>
+          <span class="tt-val tt-up" data-testid="tt-high">{{ fmtPrice(tooltip.high, currency) }}</span>
         </div>
         <div class="tt-row">
           <span class="tt-label" :title="$t('summary_panel.low')">{{ $t('summary_panel.low_short') }}</span>
-          <span class="tt-val tt-down" data-testid="tt-low">{{ fmtPrice(tooltip.low) }}</span>
+          <span class="tt-val tt-down" data-testid="tt-low">{{ fmtPrice(tooltip.low, currency) }}</span>
         </div>
         <div class="tt-row">
           <span class="tt-label" :title="$t('summary_panel.close')">{{ $t('summary_panel.close_short') }}</span>
@@ -519,7 +572,7 @@ function fmtDate(s) {
             class="tt-val"
             :class="tooltip.isUp ? 'tt-up' : 'tt-down'"
             data-testid="tt-close"
-          >{{ fmtPrice(tooltip.close) }}</span>
+          >{{ fmtPrice(tooltip.close, currency) }}</span>
         </div>
         <div class="tt-row">
           <span class="tt-label">{{ $t('summary.vol') }}</span>
@@ -597,6 +650,13 @@ function fmtDate(s) {
 .summary-periods {
   display: flex;
   gap: 0.25rem;
+}
+
+.summary-venues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
 }
 
 .period-btn {

@@ -2807,7 +2807,9 @@
     "close": "Għeluq",
     "close_short": "Għ",
     "could_not_load_price_data_unnamed": "Ma setgħetx titgħabba d-data tal-prezzijiet għal din l-entità.",
-    "no_price_data_in_period_unnamed": "L-ebda data tal-prezzijiet disponibbli għal din l-entità fil-perjodu magħżul."
+    "no_price_data_in_period_unnamed": "L-ebda data tal-prezzijiet disponibbli għal din l-entità fil-perjodu magħżul.",
+    "home_market": "Suq ewlieni",
+    "trading_venue": "Post tan-negozjar"
   },
   "table_controls_overlay": {
     "add_row": "+ Ringiela",

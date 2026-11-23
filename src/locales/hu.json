@@ -2807,7 +2807,9 @@
     "close": "Záró",
     "close_short": "Z",
     "could_not_load_price_data_unnamed": "Nem sikerült betölteni ennek az entitásnak az árfolyamadatait.",
-    "no_price_data_in_period_unnamed": "Ehhez az entitáshoz a kiválasztott időszakra nincs árfolyamadat."
+    "no_price_data_in_period_unnamed": "Ehhez az entitáshoz a kiválasztott időszakra nincs árfolyamadat.",
+    "home_market": "Hazai piac",
+    "trading_venue": "Kereskedési helyszín"
   },
   "table_controls_overlay": {
     "add_row": "+ Sor",
