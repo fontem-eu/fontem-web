@@ -126,8 +126,10 @@ v-for="r in rows" :key="r.rank" class="rrf-bar"
           :title="`${r.name}: ${r.value} (${r.pct})`">
         <span class="rrf-bar-label">
           <span class="rrf-rank">{{ num(r.rank) }}</span>
-          <router-link :to="r.to" class="rrf-name" translate="no">{{ r.name }}</router-link>
-          <span v-for="c in r.chips" :key="c" class="rrf-chip">{{ c }}</span>
+          <span class="rrf-who">
+            <router-link :to="r.to" class="rrf-name" translate="no">{{ r.name }}</router-link>
+            <span v-for="c in r.chips" :key="c" class="rrf-chip">{{ c }}</span>
+          </span>
         </span>
         <span class="rrf-bar-track"><span class="rrf-bar-fill" :style="{ width: `${r.width * 100}%` }" /></span>
         <span class="rrf-bar-value">{{ r.value }}</span>
@@ -160,8 +162,10 @@ v-if="more" type="button" class="rrf-more" data-testid="rrf-show-all"
 .rrf-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
 .rrf-bar { display: grid; grid-template-columns: minmax(10rem, 22rem) 1fr auto 3.5rem; gap: 0.6rem;
   align-items: center; font-size: 0.86rem; }
-.rrf-bar-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem; overflow-wrap: anywhere; }
-.rrf-rank { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+/* The rank keeps its own column, so a long name wraps beside it, not under it. */
+.rrf-bar-label { display: grid; grid-template-columns: 1.8rem 1fr; align-items: baseline; }
+.rrf-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem; overflow-wrap: anywhere; }
+.rrf-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rrf-name { color: inherit; }
 .rrf-chip { font-size: 0.7rem; color: var(--muted); padding: 0 0.35rem;
   border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 999px; white-space: nowrap; }
