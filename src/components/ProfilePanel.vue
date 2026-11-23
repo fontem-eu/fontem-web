@@ -181,6 +181,11 @@ watch(() => props.symbol, (sym) => {
       </div>
     </div>
 
+    <!-- An authority's company side: Recovery Fund, ownership, listings.
+         Short facts, so above the long contract tables, where a company's
+         group and directors sit. -->
+    <AuthorityTwinFacts v-if="asCompany" :as-company="asCompany" />
+
     <!-- Procurement data (always shown) -->
     <div class="pp-section">
       <h3>{{ $t('app.eu_public_procurement') }}</h3>
@@ -197,8 +202,6 @@ watch(() => props.symbol, (sym) => {
       />
       <ContractsPanel v-else :symbol="gmrId || symbol" :entity-kind="entityKind" />
     </div>
-
-    <AuthorityTwinFacts v-if="asCompany" :as-company="asCompany" />
 
     <!-- EU-funded projects. Carried over from the old standalone company
          page: it was the one thing that page showed and this one did
