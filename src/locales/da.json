@@ -2807,7 +2807,9 @@
     "close": "Slutkurs",
     "close_short": "S",
     "could_not_load_price_data_unnamed": "Kunne ikke indlæse kursdata for denne entitet.",
-    "no_price_data_in_period_unnamed": "Der er ingen kursdata for denne entitet i den valgte periode."
+    "no_price_data_in_period_unnamed": "Der er ingen kursdata for denne entitet i den valgte periode.",
+    "home_market": "Hjemmemarked",
+    "trading_venue": "Handelsplads"
   },
   "table_controls_overlay": {
     "add_row": "+ Række",

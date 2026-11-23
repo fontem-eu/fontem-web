@@ -2807,7 +2807,9 @@
     "close": "Päätös",
     "close_short": "Pä",
     "could_not_load_price_data_unnamed": "Tämän entiteetin hintatietoja ei voitu ladata.",
-    "no_price_data_in_period_unnamed": "Tälle entiteetille ei ole hintatietoja valitulla jaksolla."
+    "no_price_data_in_period_unnamed": "Tälle entiteetille ei ole hintatietoja valitulla jaksolla.",
+    "home_market": "Kotimarkkina",
+    "trading_venue": "Kauppapaikka"
   },
   "table_controls_overlay": {
     "add_row": "+ Rivi",

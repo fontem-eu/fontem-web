@@ -2807,7 +2807,9 @@
     "close": "Stängning",
     "close_short": "S",
     "could_not_load_price_data_unnamed": "Det gick inte att läsa in kursdata för den här entiteten.",
-    "no_price_data_in_period_unnamed": "Det finns inga kursdata för den här entiteten under den valda perioden."
+    "no_price_data_in_period_unnamed": "Det finns inga kursdata för den här entiteten under den valda perioden.",
+    "home_market": "Hemmamarknad",
+    "trading_venue": "Handelsplats"
   },
   "table_controls_overlay": {
     "add_row": "+ Rad",

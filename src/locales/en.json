@@ -2807,7 +2807,9 @@
     "close": "Close",
     "close_short": "C",
     "could_not_load_price_data_unnamed": "Could not load price data for this entity.",
-    "no_price_data_in_period_unnamed": "No price data available for this entity in the selected period."
+    "no_price_data_in_period_unnamed": "No price data available for this entity in the selected period.",
+    "home_market": "Home market",
+    "trading_venue": "Trading venue"
   },
   "table_controls_overlay": {
     "add_row": "+ Row",

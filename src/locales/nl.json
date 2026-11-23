@@ -2807,7 +2807,9 @@
     "close": "Slot",
     "close_short": "S",
     "could_not_load_price_data_unnamed": "Kon geen koersgegevens laden voor deze entiteit.",
-    "no_price_data_in_period_unnamed": "Geen koersgegevens beschikbaar voor deze entiteit in de gekozen periode."
+    "no_price_data_in_period_unnamed": "Geen koersgegevens beschikbaar voor deze entiteit in de gekozen periode.",
+    "home_market": "Thuismarkt",
+    "trading_venue": "Handelsplatform"
   },
   "table_controls_overlay": {
     "add_row": "+ Rij",

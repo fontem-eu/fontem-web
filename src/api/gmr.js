@@ -3,6 +3,20 @@ import { fetchRetrying } from './_retry.js'
 import { apiError } from './apiError.js'
 
 /**
+ * A company's listings with prices, one per trading venue, home first.
+ * Endpoint: GET /api/<gmr_id>/listings
+ *
+ * @param {string} gmrId
+ */
+export async function fetchListings(gmrId) {
+  const res = await fetchRetrying(withLang(`/api/${encodeURIComponent(gmrId)}/listings`))
+  if (!res.ok) {
+    throw await apiError(res)
+  }
+  return res.json()
+}
+
+/**
  * Fetch the fundamentals data for a ticker.
  * Endpoint: GET /api/<ticker>/fundamentals
  *
@@ -39,9 +53,10 @@ export async function fetchValuation(ticker, years = 10) {
  * @param {string} ticker
  * @param {string} period  — one of: 1m, 6m, 1y, 3y, 5y, all
  */
-export async function fetchPriceHistory(ticker, period = '1y') {
+export async function fetchPriceHistory(ticker, period = '1y', symbol = null) {
+  const pick = symbol ? `&symbol=${encodeURIComponent(symbol)}` : ''
   const res = await fetchRetrying(
-    withLang(`/api/${encodeURIComponent(ticker)}/prices?period=${encodeURIComponent(period)}`),
+    withLang(`/api/${encodeURIComponent(ticker)}/prices?period=${encodeURIComponent(period)}${pick}`),
   )
   if (!res.ok) {
     throw await apiError(res)

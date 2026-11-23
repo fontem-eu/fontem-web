@@ -2807,7 +2807,9 @@
     "close": "Затваряне",
     "close_short": "Затв.",
     "could_not_load_price_data_unnamed": "Данните за цените на този обект не можаха да бъдат заредени.",
-    "no_price_data_in_period_unnamed": "Няма данни за цените на този обект за избрания период."
+    "no_price_data_in_period_unnamed": "Няма данни за цените на този обект за избрания период.",
+    "home_market": "Основен пазар",
+    "trading_venue": "Място на търговия"
   },
   "table_controls_overlay": {
     "add_row": "+ Ред",

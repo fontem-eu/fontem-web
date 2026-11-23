@@ -2807,7 +2807,9 @@
     "close": "Cierre",
     "close_short": "C",
     "could_not_load_price_data_unnamed": "No se pudieron cargar las cotizaciones de esta entidad.",
-    "no_price_data_in_period_unnamed": "No hay cotizaciones disponibles para esta entidad en el periodo seleccionado."
+    "no_price_data_in_period_unnamed": "No hay cotizaciones disponibles para esta entidad en el periodo seleccionado.",
+    "home_market": "Mercado principal",
+    "trading_venue": "Centro de negociación"
   },
   "table_controls_overlay": {
     "add_row": "+ Fila",

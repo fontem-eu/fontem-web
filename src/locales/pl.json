@@ -2807,7 +2807,9 @@
     "close": "Zamknięcie",
     "close_short": "Zamk.",
     "could_not_load_price_data_unnamed": "Nie udało się wczytać danych cenowych dla tego podmiotu.",
-    "no_price_data_in_period_unnamed": "Brak danych cenowych dla tego podmiotu w wybranym okresie."
+    "no_price_data_in_period_unnamed": "Brak danych cenowych dla tego podmiotu w wybranym okresie.",
+    "home_market": "Rynek macierzysty",
+    "trading_venue": "Miejsce obrotu"
   },
   "table_controls_overlay": {
     "add_row": "+ Wiersz",

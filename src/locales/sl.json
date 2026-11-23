@@ -2807,7 +2807,9 @@
     "close": "Zaključna",
     "close_short": "Zak.",
     "could_not_load_price_data_unnamed": "Podatkov o cenah za to entiteto ni bilo mogoče naložiti.",
-    "no_price_data_in_period_unnamed": "Za to entiteto v izbranem obdobju ni podatkov o cenah."
+    "no_price_data_in_period_unnamed": "Za to entiteto v izbranem obdobju ni podatkov o cenah.",
+    "home_market": "Matični trg",
+    "trading_venue": "Mesto trgovanja"
   },
   "table_controls_overlay": {
     "add_row": "+ Vrstica",

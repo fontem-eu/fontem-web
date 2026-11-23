@@ -2807,7 +2807,9 @@
     "close": "Dúnadh",
     "close_short": "Dún.",
     "could_not_load_price_data_unnamed": "Níorbh fhéidir sonraí praghais a luchtú don aonán seo.",
-    "no_price_data_in_period_unnamed": "Níl sonraí praghais ar fáil don aonán seo sa tréimhse roghnaithe."
+    "no_price_data_in_period_unnamed": "Níl sonraí praghais ar fáil don aonán seo sa tréimhse roghnaithe.",
+    "home_market": "Margadh baile",
+    "trading_venue": "Ionad trádála"
   },
   "table_controls_overlay": {
     "add_row": "+ Ró",

@@ -2807,7 +2807,9 @@
     "close": "Závěrečná",
     "close_short": "Záv.",
     "could_not_load_price_data_unnamed": "Cenová data pro tuto entitu se nepodařilo načíst.",
-    "no_price_data_in_period_unnamed": "Pro tuto entitu nejsou ve zvoleném období k dispozici žádná cenová data."
+    "no_price_data_in_period_unnamed": "Pro tuto entitu nejsou ve zvoleném období k dispozici žádná cenová data.",
+    "home_market": "Domovský trh",
+    "trading_venue": "Obchodní místo"
   },
   "table_controls_overlay": {
     "add_row": "+ Řádek",

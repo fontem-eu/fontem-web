@@ -2807,7 +2807,9 @@
     "close": "Chiusura",
     "close_short": "C",
     "could_not_load_price_data_unnamed": "Impossibile caricare i dati sui prezzi per questa entità.",
-    "no_price_data_in_period_unnamed": "Nessun dato sui prezzi disponibile per questa entità nel periodo selezionato."
+    "no_price_data_in_period_unnamed": "Nessun dato sui prezzi disponibile per questa entità nel periodo selezionato.",
+    "home_market": "Mercato principale",
+    "trading_venue": "Sede di negoziazione"
   },
   "table_controls_overlay": {
     "add_row": "+ Riga",

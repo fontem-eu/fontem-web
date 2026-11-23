@@ -2807,7 +2807,9 @@
     "close": "Schluss",
     "close_short": "S",
     "could_not_load_price_data_unnamed": "Kursdaten für diese Entität konnten nicht geladen werden.",
-    "no_price_data_in_period_unnamed": "Für diese Entität sind im gewählten Zeitraum keine Kursdaten verfügbar."
+    "no_price_data_in_period_unnamed": "Für diese Entität sind im gewählten Zeitraum keine Kursdaten verfügbar.",
+    "home_market": "Heimatmarkt",
+    "trading_venue": "Handelsplatz"
   },
   "table_controls_overlay": {
     "add_row": "+ Zeile",
