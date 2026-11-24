@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { fetchFundamentals, fetchValuation } from '../api/gmr.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
-import { fmtUsd, fmtPrice } from '../utils/format.js'
+import { fmtCompact, fmtPerShare, fmtPrice } from '../utils/format.js'
 import SummaryPanel from './SummaryPanel.vue'
 import ValuationPanel from './ValuationPanel.vue'
 import IncomePanel from './IncomePanel.vue'
@@ -324,8 +324,10 @@ const fundMktSnapshot = computed(() => {
   const s = data.value?.market_snapshot
   if (!s) return []
   return [
-    { label: 'ticker_financials.price', value: fmtPrice(s.current_price), testid: 'fund-snap-price' },
-    { label: 'ticker_financials.market_cap', value: fmtUsd(s.market_cap), testid: 'fund-snap-mcap' },
+    // The price in its listing's currency (GBp: pence); the market cap in the
+    // latest filing's, as the API converted it.
+    { label: 'ticker_financials.price', value: fmtPrice(s.current_price, s.currency || null), testid: 'fund-snap-price' },
+    { label: 'ticker_financials.market_cap', value: fmtCompact(s.market_cap, data.value?.currency || null), testid: 'fund-snap-mcap' },
     { label: 'ticker_financials.shares_out', value: fmtNum(s.shares_outstanding), testid: 'fund-snap-shares' },
     { label: 'ticker_financials.avg_volume', value: fmtNum(s.avg_volume), testid: 'fund-snap-vol' },
     {
@@ -337,8 +339,8 @@ const fundMktSnapshot = computed(() => {
       testid: 'fund-snap-div',
     },
     { label: 'ticker_financials.beta', value: fmtRatio(s.beta), testid: 'fund-snap-beta' },
-    { label: 'ticker_financials.52w_high', value: fmtPrice(s.week_52_high), testid: 'fund-snap-52h' },
-    { label: 'ticker_financials.52w_low', value: fmtPrice(s.week_52_low), testid: 'fund-snap-52l' },
+    { label: 'ticker_financials.52w_high', value: fmtPrice(s.week_52_high, s.currency || null), testid: 'fund-snap-52h' },
+    { label: 'ticker_financials.52w_low', value: fmtPrice(s.week_52_low, s.currency || null), testid: 'fund-snap-52l' },
   ]
 })
 
@@ -372,20 +374,23 @@ const fundMap = computed(() => {
 })
 
 const fundRows = [
-  { key: 'avg_price',    label: 'ticker_financials.avg_price',    fmt: fmtPrice },
-  { key: 'revenue',      label: 'ticker_financials.revenue',       fmt: fmtUsd },
-  { key: 'net_income',   label: 'ticker_financials.net_income',    fmt: fmtUsd },
-  { key: 'eps',          label: 'ticker_financials.eps', fmt: (n) => (n == null ? '—' : `$${Number(n).toFixed(2)}`) },
-  { key: 'free_cashflow',label: 'ticker_financials.free_cashflow', fmt: fmtUsd },
-  { key: 'total_assets', label: 'ticker_financials.total_assets',  fmt: fmtUsd },
-  { key: 'equity',       label: 'ticker_financials.equity',        fmt: fmtUsd },
+  { key: 'avg_price',    label: 'ticker_financials.avg_price',    fmt: fmtPrice, currency: true },
+  { key: 'revenue',      label: 'ticker_financials.revenue',       fmt: fmtCompact, currency: true },
+  { key: 'net_income',   label: 'ticker_financials.net_income',    fmt: fmtCompact, currency: true },
+  { key: 'eps',          label: 'ticker_financials.eps', fmt: fmtPerShare, currency: true },
+  { key: 'free_cashflow',label: 'ticker_financials.free_cashflow', fmt: fmtCompact, currency: true },
+  { key: 'total_assets', label: 'ticker_financials.total_assets',  fmt: fmtCompact, currency: true },
+  { key: 'equity',       label: 'ticker_financials.equity',        fmt: fmtCompact, currency: true },
   { key: 'pe',           label: 'ticker_financials.pe',  fmt: (n) => fmtRatio(n, 1) },
   { key: 'roe',          label: 'ticker_financials.roe', fmt: fmtPct },
   { key: 'npm',          label: 'ticker_financials.net_margin',    fmt: fmtPct },
 ]
 
+// A year's amounts are in the currency its filing gives; none known: no sign.
 function fundCellValue(year, row) {
-  return row.fmt(fundMap.value[year]?.[row.key])
+  const v = fundMap.value[year]?.[row.key]
+  const currency = fundMap.value[year]?.currency || data.value?.currency || null
+  return row.currency ? row.fmt(v, currency) : row.fmt(v)
 }
 
 function isFundNegative(year, key) {

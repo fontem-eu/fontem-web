@@ -56,6 +56,7 @@ vi.stubGlobal('ResizeObserver', vi.fn(() => mockResizeObserver))
 
 const FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   ratios_summary: {
     avg_pe: 32.1,
     avg_ps: 10.3,
@@ -256,5 +257,24 @@ describe('IncomePanel', () => {
     // All values in fixture are positive — no negative cells
     const negCells = w.findAll('.gmr-ann__neg')
     expect(negCells.length).toBe(0)
+  })
+})
+
+
+describe("IncomePanel — the filing's currency", () => {
+  it("shows a euro filer's amounts in euros", () => {
+    const w = mount(IncomePanel, { props: { data: { ...FIXTURE, currency: 'EUR', per_year: FIXTURE.per_year.map((r) => ({ ...r, currency: 'EUR' })) } } })
+    const text = w.find('[data-testid="income-table"]').text()
+    expect(text).toContain('€245.1B')
+    expect(text).not.toContain('$')
+  })
+
+  it('gives amounts of an unknown currency no sign', () => {
+    const unknown = { ...FIXTURE, currency: undefined, per_year: FIXTURE.per_year.map((r) => ({ ...r, currency: undefined })) }
+    const w = mount(IncomePanel, { props: { data: unknown } })
+    const text = w.find('[data-testid="income-table"]').text()
+    expect(text).toContain('245.1B')
+    expect(text).not.toContain('$')
+    expect(text).not.toContain('null')
   })
 })

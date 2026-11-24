@@ -7,7 +7,7 @@ import AuthorityTwinFacts from './AuthorityTwinFacts.vue'
 import AuthorityTwinSummary from './AuthorityTwinSummary.vue'
 import PocketButton from './PocketButton.vue'
 import WikidataPanel from './WikidataPanel.vue'
-import { fmtMoney } from '../utils/format.js'
+import { fmtMoney, fmtPrice } from '../utils/format.js'
 import { withLang } from '../api/_lang.js'
 
 const props = defineProps({
@@ -120,11 +120,11 @@ watch(() => props.symbol, (sym) => {
       <h3>{{ $t('profile.financial_overview') }}</h3>
       <div class="pp-stats">
         <div v-if="data.market_snapshot?.current_price" class="pp-stat">
-          <span class="pp-stat__num">{{ fmtMoney(data.market_snapshot.current_price, 'USD') }}</span>
+          <span class="pp-stat__num">{{ fmtPrice(data.market_snapshot.current_price, data.market_snapshot.currency || null) }}</span>
           <span class="pp-stat__label">{{ $t('profile.current_price') }}</span>
         </div>
         <div v-if="data.market_snapshot?.market_cap" class="pp-stat">
-          <span class="pp-stat__num">{{ fmtMoney(data.market_snapshot.market_cap, 'USD') }}</span>
+          <span class="pp-stat__num">{{ fmtMoney(data.market_snapshot.market_cap, data.currency || null) }}</span>
           <span class="pp-stat__label">{{ $t('profile.market_cap') }}</span>
         </div>
         <div v-if="data.ratios_summary?.avg_roe" class="pp-stat">

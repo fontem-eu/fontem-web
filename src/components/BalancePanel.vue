@@ -2,7 +2,7 @@
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
 import { useI18n } from 'vue-i18n'
-import { fmtUsd } from '../utils/format.js'
+import { fmtAxisAmount, fmtCompact, fmtPerShare } from '../utils/format.js'
 
 const props = defineProps({
   data:         { type: Object, required: true },
@@ -36,11 +36,11 @@ const avgItems = computed(() => {
 
 // ── Per-year data ─────────────────────────────────────────────
 const tableRows = [
-  { key: 'total_assets',         label: 'balance_panel.total_assets',    fmt: fmtUsd },
-  { key: 'total_liabilities',    label: 'balance_panel.total_liabilities', fmt: fmtUsd },
-  { key: 'equity',               label: 'balance_panel.equity',           fmt: fmtUsd },
-  { key: 'book_value_per_share', label: 'balance_panel.book_value_share', fmt: (n) => n == null ? '—' : `$${Number(n).toFixed(2)}` },
-  { key: 'revenue_per_share',    label: 'balance_panel.revenue_share',    fmt: (n) => n == null ? '—' : `$${Number(n).toFixed(2)}` },
+  { key: 'total_assets',         label: 'balance_panel.total_assets',    fmt: fmtCompact, currency: true },
+  { key: 'total_liabilities',    label: 'balance_panel.total_liabilities', fmt: fmtCompact, currency: true },
+  { key: 'equity',               label: 'balance_panel.equity',           fmt: fmtCompact, currency: true },
+  { key: 'book_value_per_share', label: 'balance_panel.book_value_share', fmt: fmtPerShare, currency: true },
+  { key: 'revenue_per_share',    label: 'balance_panel.revenue_share',    fmt: fmtPerShare, currency: true },
   { key: 'current_ratio',        label: 'balance_panel.current_ratio',    fmt: (n) => fmtRatio(n) },
   { key: 'quick_ratio',          label: 'balance_panel.quick_ratio',      fmt: (n) => fmtRatio(n) },
   { key: 'debt_to_equity',       label: 'D/E',              fmt: (n) => fmtRatio(n) },
@@ -62,8 +62,15 @@ const yearMap = computed(() => {
   return Object.fromEntries(props.data.per_year.map((d) => [d.year, d]))
 })
 
+// A year's amounts are in the currency its filing gives (EUR for Mota-Engil,
+// USD for a US filer); when no currency is known they get no sign.
+function yearCurrency(year) {
+  return yearMap.value[year]?.currency || props.data?.currency || null
+}
+
 function cellValue(year, row) {
-  return row.fmt(yearMap.value[year]?.[row.key])
+  const v = yearMap.value[year]?.[row.key]
+  return row.currency ? row.fmt(v, yearCurrency(year)) : row.fmt(v)
 }
 
 function isNeg(year, key) {
@@ -156,13 +163,7 @@ function drawChart() {
     .call(
       d3.axisLeft(y)
         .ticks(4)
-        .tickFormat((d) => {
-          const a = Math.abs(d)
-          if (a >= 1e12) return `$${(d / 1e12).toFixed(0)}T`
-          if (a >= 1e9)  return `$${(d / 1e9).toFixed(0)}B`
-          if (a >= 1e6)  return `$${(d / 1e6).toFixed(0)}M`
-          return `$${d}`
-        })
+        .tickFormat((d) => fmtAxisAmount(d, props.data?.currency || null))
         .tickSize(0)
     )
     .call((g) => g.select('.domain').remove())

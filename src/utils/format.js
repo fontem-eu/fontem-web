@@ -29,7 +29,7 @@ const SYMBOL_OVERRIDES = {
 export function fmtCompact(n, currency = 'EUR', decimals = 1) {
   if (n == null || Number.isNaN(Number(n))) return '—'
   n = Number(n)
-  const sym = SYMBOL_OVERRIDES[currency] || `${currency}\u00A0`
+  const sym = currencySign(currency)
   const neg = n < 0
   const abs = Math.abs(n)
   const sign = neg ? '-' : ''
@@ -121,6 +121,23 @@ export function fmtEur(n, decimalsOrOpts = 1) {
 export function currencySign(currency) {
   if (!currency) return ''
   return SYMBOL_OVERRIDES[currency] || `${currency}\u00A0`
+}
+
+/** An amount per share with its currency's sign (none when not known). */
+export function fmtPerShare(n, currency) {
+  if (n == null || Number.isNaN(Number(n))) return '—'
+  return `${currencySign(currency)}${Number(n).toFixed(2)}`
+}
+
+/** A chart axis label: 1T, 25B, 300M, with the currency's sign. */
+export function fmtAxisAmount(d, currency) {
+  const a = Math.abs(d)
+  const s = d < 0 ? '-' : ''
+  const c = currencySign(currency)
+  if (a >= 1e12) return `${s}${c}${(a / 1e12).toFixed(0)}T`
+  if (a >= 1e9) return `${s}${c}${(a / 1e9).toFixed(0)}B`
+  if (a >= 1e6) return `${s}${c}${(a / 1e6).toFixed(0)}M`
+  return `${s}${c}${a}`
 }
 
 export function fmtPrice(n, currency = 'USD') {

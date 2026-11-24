@@ -6,8 +6,10 @@ import * as gmrApi from '../../src/api/gmr.js'
 // ── Fundamentals fixture (updated with all new fields) ────────
 const FUND_FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   market_snapshot: {
     current_price: 400.48,
+    currency: 'USD',
     market_cap: 2973816013936,
     shares_outstanding: 7425629076,
     avg_volume: 34225305,
@@ -116,6 +118,7 @@ const FUND_FIXTURE = {
 // ── Valuation fixture ─────────────────────────────────────────
 const VALUATION_FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   valuation_snapshot: {
     enterprise_value: 3100000000000,
     market_cap: 2970000000000,
@@ -974,5 +977,22 @@ describe('TickerFinancials — company profile requests', () => {
     await flushPromises()
     const urls = globalThis.fetch.mock.calls.map(([u]) => String(u))
     expect(urls.filter((u) => u.includes(`/api/companies/${COMPANY_UUID}`) && !u.includes('/contracts'))).toHaveLength(1)
+  })
+})
+
+describe('TickerFinancials — price and filing currencies', () => {
+  it('shows a London price in pence and the market cap in the filing currency', async () => {
+    const shell = {
+      ...FUND_FIXTURE,
+      ticker: 'SHEL.L',
+      currency: 'USD',
+      market_snapshot: { ...FUND_FIXTURE.market_snapshot, current_price: 2500, currency: 'GBp' },
+    }
+    vi.spyOn(gmrApi, 'fetchFundamentals').mockResolvedValue(shell)
+    const wrapper = mount(TickerFinancials, { props: { symbol: 'SHEL.L', view: 'fundamentals' } })
+    await flushPromises()
+
+    expect(wrapper.find('[data-testid="fund-snap-price"]').text()).toContain('GBp 2,500.00')
+    expect(wrapper.find('[data-testid="fund-snap-mcap"]').text()).toContain('$3.0T')
   })
 })

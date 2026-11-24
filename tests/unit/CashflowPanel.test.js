@@ -48,6 +48,7 @@ vi.stubGlobal('ResizeObserver', vi.fn(() => mockResizeObserver))
 
 const FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   ratios_summary: {
     avg_fcf_yield: 2.1,
     avg_dividend_yield: 0.8,
@@ -198,5 +199,24 @@ describe('CashflowPanel', () => {
     const headers = w.findAll('[data-testid="cashflow-table"] thead th')
     const years = headers.map((h) => h.text()).filter((t) => /^\d{4}$/.test(t))
     expect(years).toContain('2025')
+  })
+})
+
+
+describe("CashflowPanel — the filing's currency", () => {
+  it("shows a euro filer's amounts in euros", () => {
+    const w = mount(CashflowPanel, { props: { data: { ...FIXTURE, currency: 'EUR', per_year: FIXTURE.per_year.map((r) => ({ ...r, currency: 'EUR' })) } } })
+    const text = w.find('[data-testid="cashflow-table"]').text()
+    expect(text).toContain('€118.5B')
+    expect(text).not.toContain('$')
+  })
+
+  it('gives amounts of an unknown currency no sign', () => {
+    const unknown = { ...FIXTURE, currency: undefined, per_year: FIXTURE.per_year.map((r) => ({ ...r, currency: undefined })) }
+    const w = mount(CashflowPanel, { props: { data: unknown } })
+    const text = w.find('[data-testid="cashflow-table"]').text()
+    expect(text).toContain('118.5B')
+    expect(text).not.toContain('$')
+    expect(text).not.toContain('null')
   })
 })
