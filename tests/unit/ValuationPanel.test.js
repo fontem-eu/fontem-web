@@ -4,6 +4,7 @@ import ValuationPanel from '../../src/components/ValuationPanel.vue'
 
 const FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   valuation_snapshot: {
     enterprise_value: 3100000000000,
     market_cap: 2970000000000,
@@ -186,5 +187,14 @@ describe('ValuationPanel', () => {
     const wrapper = mount(ValuationPanel, { props: { data } })
     const snap = wrapper.find('[data-testid="val-snapshot"]')
     expect(snap.text()).toContain('—')
+  })
+})
+
+
+describe("ValuationPanel — the filing's currency", () => {
+  it("shows a euro filer's EV and market cap in euros", () => {
+    const wrapper = mount(ValuationPanel, { props: { data: { ...FIXTURE, currency: 'EUR' } } })
+    expect(wrapper.find('[data-testid="val-ev"]').text()).toContain('€3.1T')
+    expect(wrapper.find('[data-testid="val-mcap"]').text()).toContain('€3.0T')
   })
 })

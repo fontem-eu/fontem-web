@@ -47,6 +47,7 @@ vi.stubGlobal('ResizeObserver', vi.fn(() => mockResizeObserver))
 
 const FIXTURE = {
   ticker: 'MSFT',
+  currency: 'USD',
   ratios_summary: {
     avg_debt_to_equity: 1.45,
     avg_debt_to_assets: 0.57,

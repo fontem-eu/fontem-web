@@ -3,7 +3,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
 import { fetchPriceHistory, fetchFundamentals, fetchListings } from '../api/gmr.js'
 import { useI18n } from 'vue-i18n'
-import { currencySign, fmtPrice, fmtUsd } from '../utils/format.js'
+import { currencySign, fmtCompact, fmtPrice } from '../utils/format.js'
 import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
@@ -76,6 +76,8 @@ async function loadSnapshot() {
     const d = await fetchFundamentals(props.symbol)
     snapStats.value = {
       marketCap: d.market_snapshot?.market_cap,
+      // the market cap is in the latest filing's currency
+      filingCurrency: d.currency || null,
       beta:      d.market_snapshot?.beta,
       high52:    d.market_snapshot?.week_52_high,
       low52:     d.market_snapshot?.week_52_low,
@@ -89,7 +91,7 @@ const statsBar = computed(() => {
   const s = snapStats.value
   if (!s) return []
   return [
-    { label: 'summary_panel.mkt_cap',  value: fmtUsd(s.marketCap) },
+    { label: 'summary_panel.mkt_cap',  value: fmtCompact(s.marketCap, s.filingCurrency) },
     { label: 'summary_panel.avg_pe',  value: s.pe       == null ? '—' : fmtNumber(Number(s.pe), 1) },
     { label: 'summary_panel.beta',     value: s.beta     == null ? '—' : fmtNumber(Number(s.beta), 2) },
     { label: 'summary_panel.div_yld',  value: s.divYield == null ? '—' : fmtPercent(s.divYield, 1) },

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
-import { fmtUsd } from '../utils/format.js'
+import { fmtAxisAmount, fmtCompact, fmtPerShare } from '../utils/format.js'
 
 const props = defineProps({
   data:         { type: Object, required: true },
@@ -26,11 +26,11 @@ const avgItems = computed(() => {
 
 // ── Per-year data ─────────────────────────────────────────────
 const tableRows = [
-  { key: 'operating_cashflow', label: 'cashflow_panel.op_cashflow',  fmt: fmtUsd },
-  { key: 'capex',              label: 'cashflow_panel.capex',          fmt: fmtUsd },
-  { key: 'free_cashflow',      label: 'cashflow_panel.free_cashflow',  fmt: fmtUsd },
-  { key: 'fcf_per_share',      label: 'cashflow_panel.fcf_per_share',      fmt: (n) => n == null ? '—' : `$${Number(n).toFixed(2)}` },
-  { key: 'dividend_per_share', label: 'cashflow_panel.div_per_share',     fmt: (n) => n == null ? '—' : `$${Number(n).toFixed(2)}` },
+  { key: 'operating_cashflow', label: 'cashflow_panel.op_cashflow',  fmt: fmtCompact, currency: true },
+  { key: 'capex',              label: 'cashflow_panel.capex',          fmt: fmtCompact, currency: true },
+  { key: 'free_cashflow',      label: 'cashflow_panel.free_cashflow',  fmt: fmtCompact, currency: true },
+  { key: 'fcf_per_share',      label: 'cashflow_panel.fcf_per_share',      fmt: fmtPerShare, currency: true },
+  { key: 'dividend_per_share', label: 'cashflow_panel.div_per_share',     fmt: fmtPerShare, currency: true },
   { key: 'fcf_yield',          label: 'cashflow_panel.fcf_yield',      fmt: fmtPct },
   { key: 'dividend_yield',     label: 'cashflow_panel.div_yield',     fmt: fmtPct },
 ]
@@ -48,8 +48,15 @@ const yearMap = computed(() => {
   return Object.fromEntries(props.data.per_year.map((d) => [d.year, d]))
 })
 
+// A year's amounts are in the currency its filing gives (EUR for Mota-Engil,
+// USD for a US filer); when no currency is known they get no sign.
+function yearCurrency(year) {
+  return yearMap.value[year]?.currency || props.data?.currency || null
+}
+
 function cellValue(year, row) {
-  return row.fmt(yearMap.value[year]?.[row.key])
+  const v = yearMap.value[year]?.[row.key]
+  return row.currency ? row.fmt(v, yearCurrency(year)) : row.fmt(v)
 }
 
 function isNeg(year, key) {
@@ -157,14 +164,7 @@ function drawChart() {
     .call(
       d3.axisLeft(y)
         .ticks(4)
-        .tickFormat((d) => {
-          const a = Math.abs(d)
-          const s = d < 0 ? '-' : ''
-          if (a >= 1e12) return `${s}$${(a / 1e12).toFixed(0)}T`
-          if (a >= 1e9)  return `${s}$${(a / 1e9).toFixed(0)}B`
-          if (a >= 1e6)  return `${s}$${(a / 1e6).toFixed(0)}M`
-          return `${s}$${a}`
-        })
+        .tickFormat((d) => fmtAxisAmount(d, props.data?.currency || null))
         .tickSize(0)
     )
     .call((g) => g.select('.domain').remove())

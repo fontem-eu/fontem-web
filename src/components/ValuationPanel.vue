@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { fmtMoney, fmtUsd } from '../utils/format.js'
+import { fmtCompact, fmtMoney } from '../utils/format.js'
 
 const props = defineProps({
   data:         { type: Object, required: true },
@@ -20,10 +20,9 @@ function fmtRatio(n, decimals = 2) {
 function snapItems(snap) {
   if (!snap) return []
   return [
-    // USD explicitly: this panel reads the North-America price feed
-    // (src/data/north_america/local_price_fetcher.py), not euro figures.
-    { label: 'valuation_panel.enterprise_value', value: fmtMoney(snap.enterprise_value, 'USD'), testid: 'val-ev' },
-    { label: 'valuation_panel.market_cap', value: fmtMoney(snap.market_cap, 'USD'), testid: 'val-mcap' },
+    // In the latest filing's currency (the API converts the price into it).
+    { label: 'valuation_panel.enterprise_value', value: fmtMoney(snap.enterprise_value, props.data?.currency || null), testid: 'val-ev' },
+    { label: 'valuation_panel.market_cap', value: fmtMoney(snap.market_cap, props.data?.currency || null), testid: 'val-mcap' },
     { label: 'valuation_panel.ev_ebitda', value: fmtRatio(snap.ev_ebitda), testid: 'val-ev-ebitda' },
     { label: 'valuation_panel.ev_revenue', value: fmtRatio(snap.ev_revenue), testid: 'val-ev-rev' },
     { label: 'valuation_panel.ev_fcf', value: fmtRatio(snap.ev_fcf), testid: 'val-ev-fcf' },
@@ -44,18 +43,18 @@ function summaryItems(summary) {
 
 // ── Per-year table config ─────────────────────────────────────
 const perYearRows = [
-  { key: 'da', label: 'D&A', fmt: fmtUsd },
-  { key: 'interest_expense', label: 'valuation_panel.interest_expense', fmt: fmtUsd },
-  { key: 'cash_and_equivalents', label: 'valuation_panel.cash_and_equiv', fmt: fmtUsd },
-  { key: 'long_term_debt', label: 'valuation_panel.lt_debt', fmt: fmtUsd },
-  { key: 'ebitda', label: 'EBITDA', fmt: fmtUsd },
+  { key: 'da', label: 'D&A', fmt: fmtCompact, currency: true },
+  { key: 'interest_expense', label: 'valuation_panel.interest_expense', fmt: fmtCompact, currency: true },
+  { key: 'cash_and_equivalents', label: 'valuation_panel.cash_and_equiv', fmt: fmtCompact, currency: true },
+  { key: 'long_term_debt', label: 'valuation_panel.lt_debt', fmt: fmtCompact, currency: true },
+  { key: 'ebitda', label: 'EBITDA', fmt: fmtCompact, currency: true },
   { key: 'ebitda_margin', label: 'valuation_panel.ebitda_margin', fmt: fmtPct },
-  { key: 'net_debt', label: 'valuation_panel.net_debt', fmt: fmtUsd },
+  { key: 'net_debt', label: 'valuation_panel.net_debt', fmt: fmtCompact, currency: true },
   { key: 'net_debt_to_ebitda', label: 'valuation_panel.net_debt_ebitda', fmt: fmtRatio },
   { key: 'interest_coverage', label: 'valuation_panel.interest_coverage', fmt: fmtRatio },
   { key: 'effective_tax_rate', label: 'valuation_panel.eff_tax_rate', fmt: fmtPct },
-  { key: 'nopat', label: 'NOPAT', fmt: fmtUsd },
-  { key: 'invested_capital', label: 'valuation_panel.invested_capital', fmt: fmtUsd },
+  { key: 'nopat', label: 'NOPAT', fmt: fmtCompact, currency: true },
+  { key: 'invested_capital', label: 'valuation_panel.invested_capital', fmt: fmtCompact, currency: true },
   { key: 'roic', label: 'ROIC', fmt: fmtPct },
 ]
 
@@ -75,8 +74,15 @@ const yearMap = computed(() => {
   return Object.fromEntries(perYear.map((r) => [r.year, r]))
 })
 
+// A year's amounts are in the currency its filing gives (EUR for Mota-Engil,
+// USD for a US filer); when no currency is known they get no sign.
+function yearCurrency(year) {
+  return yearMap.value[year]?.currency || props.data?.currency || null
+}
+
 function cellValue(year, row) {
-  return row.fmt(yearMap.value[year]?.[row.key])
+  const v = yearMap.value[year]?.[row.key]
+  return row.currency ? row.fmt(v, yearCurrency(year)) : row.fmt(v)
 }
 
 function isNeg(year, key) {

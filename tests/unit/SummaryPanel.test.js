@@ -81,6 +81,7 @@ const _FAKE_RESPONSE = {
 }
 
 const _FAKE_FUNDAMENTALS = {
+  currency: 'USD',
   market_snapshot: {
     market_cap: 2973816013936,
     beta: 0.90,
