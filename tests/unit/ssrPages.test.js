@@ -300,6 +300,12 @@ describe('classify', () => {
     }
   })
 
+  it('a person\'s page is kept out of search engines', () => {
+    // People national registers name (Zucman Z2) are searchable on Dargle;
+    // whether engines may index them is the owner's call, not made yet.
+    expect(classify('/person/908812c5-8c02-50bb-ba65-069693f48715').kind).toBe('private')
+  })
+
   it('everything else is the SPA\'s to answer', () => {
     expect(classify('/about').kind).toBe('app')
     expect(classify('/no-such-page').kind).toBe('app')

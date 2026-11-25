@@ -28,6 +28,9 @@ const PRIVATE = [
   /^\/login\/?$/, /^\/verify-email\/?$/, /^\/forgot-password\/?$/, /^\/reset-password\/?$/,
   /^\/my-/, /^\/studio(?:\/|$)/, /^\/investigations(?:\/|$)/, /^\/dossiers\//,
   /^\/stories\/[^/]+\/(?:edit|reviews)(?:\/|$)/,
+  // A person a national company register names (Zucman Z2): searchable on
+  // Dargle, kept out of search engines until the owner decides otherwise.
+  /^\/person\//,
 ]
 
 function decode(s) {
