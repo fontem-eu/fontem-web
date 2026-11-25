@@ -26,14 +26,16 @@ export async function searchTickers(query, limit = 10) {
  * Unified search across companies and authorities.
  * @param {string} query
  * @param {number} limit  max results per entity type
+ * @param {{signal?: AbortSignal}} [opts]  `signal` cancels the request (a
+ *   newer search made it pointless); the promise then rejects with AbortError
  * @returns {Promise<{query: string, companies: object[], authorities: object[]}>}
  */
-export async function searchAll(query, limit = 10) {
+export async function searchAll(query, limit = 10, { signal } = {}) {
   if (!query?.trim()) {
     return { query: query ?? '', companies: [], authorities: [] }
   }
   const url = `/api/search?q=${encodeURIComponent(query.trim())}&limit=${limit}`
-  const res = await fetchRetrying(withLang(url))
+  const res = await fetchRetrying(withLang(url), signal ? { signal } : undefined)
   if (!res.ok) {
     throw await apiError(res)
   }
