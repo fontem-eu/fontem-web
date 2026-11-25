@@ -148,7 +148,50 @@ describe('TickerSearch component', () => {
 
     // Only ONE call should have been made
     expect(spy).toHaveBeenCalledTimes(1)
-    expect(spy).toHaveBeenCalledWith('app')
+    expect(spy.mock.calls[0][0]).toBe('app')
+  })
+
+  it('asks soon after typing stops (well before the old 280 ms)', async () => {
+    const spy = vi.spyOn(tickersApi, 'searchAll').mockResolvedValue({
+      query: 'nvidia', companies: [makeTicker({ name: 'NVIDIA CORP' })], authorities: [],
+    })
+    const wrapper = mount(TickerSearch)
+    await wrapper.find('input').setValue('nvidia')
+    await nextTick()
+    vi.advanceTimersByTime(150)
+    await flushPromises()
+    expect(spy).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).toContain('NVIDIA CORP')
+  })
+
+  it('cancels a search a newer one makes pointless, and shows no error for it', async () => {
+    const signals = []
+    vi.spyOn(tickersApi, 'searchAll').mockImplementation((q, _limit, opts) => {
+      signals.push(opts?.signal)
+      if (q === 'nv') {
+        // In flight until cancelled, then rejected the way fetch rejects.
+        return new Promise((_resolve, reject) => {
+          opts.signal.addEventListener('abort', () =>
+            reject(new DOMException('aborted', 'AbortError')))
+        })
+      }
+      return Promise.resolve({ query: q, companies: [makeTicker({ name: 'NVIDIA CORP' })], authorities: [] })
+    })
+    const wrapper = mount(TickerSearch)
+    const input = wrapper.find('input')
+    await input.setValue('nv')
+    await nextTick()
+    vi.advanceTimersByTime(150)
+    await input.setValue('nvidia')
+    await nextTick()
+    vi.advanceTimersByTime(150)
+    await flushPromises()
+
+    expect(signals).toHaveLength(2)
+    expect(signals[0].aborted).toBe(true)
+    expect(signals[1].aborted).toBe(false)
+    expect(wrapper.text()).toContain('NVIDIA CORP')
+    expect(wrapper.text()).not.toContain('Error fetching results')
   })
 
   it('emits "select" with the ticker symbol when a card is clicked', async () => {
