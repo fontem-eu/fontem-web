@@ -3637,5 +3637,18 @@
     "source_owner": "Proprietário",
     "source_direct": "Partilhado diretamente",
     "source_investigation": "Investigação {id}"
+  },
+  "person": {
+    "person": "Pessoa",
+    "not_found": "Esta pessoa não existe.",
+    "source_note": "Tal como o registo comercial nacional designa esta pessoa.",
+    "nationality": "Nacionalidade",
+    "register": "Registo",
+    "board_seats": "Cargos em órgãos sociais",
+    "shareholdings": "Participações",
+    "no_roles": "Nada registado.",
+    "shares": "{count} participações",
+    "since": "desde {date}",
+    "from_to": "{from} – {to}"
   }
 }

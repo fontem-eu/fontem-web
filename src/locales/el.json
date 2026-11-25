@@ -3637,5 +3637,18 @@
     "source_owner": "Ιδιοκτήτης",
     "source_direct": "Κοινοποιήθηκε απευθείας",
     "source_investigation": "Έρευνα {id}"
+  },
+  "person": {
+    "person": "Πρόσωπο",
+    "not_found": "Δεν υπάρχει τέτοιο πρόσωπο.",
+    "source_note": "Όπως το εθνικό μητρώο εταιρειών αναφέρει αυτό το πρόσωπο.",
+    "nationality": "Ιθαγένεια",
+    "register": "Μητρώο",
+    "board_seats": "Θέσεις σε διοικητικά συμβούλια",
+    "shareholdings": "Συμμετοχές",
+    "no_roles": "Δεν έχει καταχωριστεί τίποτα.",
+    "shares": "{count} μερίδια",
+    "since": "από {date}",
+    "from_to": "{from} – {to}"
   }
 }

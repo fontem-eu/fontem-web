@@ -3637,5 +3637,18 @@
     "source_owner": "Vlasnik",
     "source_direct": "Izravno podijeljeno",
     "source_investigation": "Istraga {id}"
+  },
+  "person": {
+    "person": "Osoba",
+    "not_found": "Takva osoba ne postoji.",
+    "source_note": "Kako je nacionalni sudski registar navodi.",
+    "nationality": "Državljanstvo",
+    "register": "Registar",
+    "board_seats": "Funkcije u upravnim tijelima",
+    "shareholdings": "Udjeli",
+    "no_roles": "Ništa nije upisano.",
+    "shares": "{count} udjela",
+    "since": "od {date}",
+    "from_to": "{from} – {to}"
   }
 }

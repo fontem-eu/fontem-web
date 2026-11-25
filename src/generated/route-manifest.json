@@ -362,6 +362,13 @@
       "description": "Data stories you have written."
     },
     {
+      "path": "/person/:gmrId",
+      "params": [
+        "gmrId"
+      ],
+      "description": "One person a national company register names: the companies they sit on the board of and the companies they own shares in, with since when."
+    },
+    {
       "path": "/petitions",
       "description": "Browse and sign public petitions."
     },

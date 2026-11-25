@@ -3637,5 +3637,18 @@
     "source_owner": "Lastnik",
     "source_direct": "Deljeno neposredno",
     "source_investigation": "Preiskava {id}"
+  },
+  "person": {
+    "person": "Oseba",
+    "not_found": "Takšne osebe ni.",
+    "source_note": "Kot to osebo navaja nacionalni poslovni register.",
+    "nationality": "Državljanstvo",
+    "register": "Register",
+    "board_seats": "Funkcije v organih vodenja",
+    "shareholdings": "Deleži",
+    "no_roles": "Nič ni vpisano.",
+    "shares": "{count} deležev",
+    "since": "od {date}",
+    "from_to": "{from} – {to}"
   }
 }

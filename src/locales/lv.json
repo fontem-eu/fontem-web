@@ -3637,5 +3637,18 @@
     "source_owner": "Īpašnieks",
     "source_direct": "Kopīgots tieši",
     "source_investigation": "Izmeklēšana {id}"
+  },
+  "person": {
+    "person": "Persona",
+    "not_found": "Šādas personas nav.",
+    "source_note": "Tā, kā šo personu norāda nacionālais uzņēmumu reģistrs.",
+    "nationality": "Pilsonība",
+    "register": "Reģistrs",
+    "board_seats": "Amati pārvaldes institūcijās",
+    "shareholdings": "Kapitāla daļas",
+    "no_roles": "Nekas nav reģistrēts.",
+    "shares": "{count} daļas",
+    "since": "kopš {date}",
+    "from_to": "{from} – {to}"
   }
 }

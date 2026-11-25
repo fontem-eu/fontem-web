@@ -3637,5 +3637,18 @@
     "source_owner": "Omanik",
     "source_direct": "Jagatud otse",
     "source_investigation": "Uurimine {id}"
+  },
+  "person": {
+    "person": "Isik",
+    "not_found": "Sellist isikut ei ole.",
+    "source_note": "Nii, nagu riiklik äriregister seda isikut nimetab.",
+    "nationality": "Kodakondsus",
+    "register": "Register",
+    "board_seats": "Kohad juhtorganites",
+    "shareholdings": "Osalused",
+    "no_roles": "Midagi pole kantud.",
+    "shares": "{count} osa",
+    "since": "alates {date}",
+    "from_to": "{from} – {to}"
   }
 }

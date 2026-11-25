@@ -3637,5 +3637,18 @@
     "source_owner": "Tulajdonos",
     "source_direct": "Közvetlenül megosztva",
     "source_investigation": "Vizsgálat {id}"
+  },
+  "person": {
+    "person": "Személy",
+    "not_found": "Nincs ilyen személy.",
+    "source_note": "Ahogyan a nemzeti cégnyilvántartás ezt a személyt megnevezi.",
+    "nationality": "Állampolgárság",
+    "register": "Nyilvántartás",
+    "board_seats": "Vezető tisztségek",
+    "shareholdings": "Részesedések",
+    "no_roles": "Nincs bejegyezve.",
+    "shares": "{count} részesedés",
+    "since": "{date} óta",
+    "from_to": "{from} – {to}"
   }
 }

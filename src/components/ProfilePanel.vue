@@ -174,7 +174,13 @@ watch(() => props.symbol, (sym) => {
       <h3>{{ $t('profile.directors_amp_officers') }}</h3>
       <div class="pp-directors">
         <div v-for="d in profile.directors" :key="d.person_id" class="pp-director">
-          <span class="pp-director__name">{{ d.first_name }} {{ d.name }}</span>
+          <router-link
+            v-if="d.person_id"
+            class="pp-director__name"
+            :to="`/person/${encodeURIComponent(d.person_id)}`"
+            translate="no"
+          >{{ d.name }}</router-link>
+          <span v-else class="pp-director__name" translate="no">{{ d.name }}</span>
           <span class="pp-director__role">{{ d.role }}</span>
           <span v-if="d.current === false" class="pp-director__former">{{ $t('profile_panel.former') }}</span>
         </div>

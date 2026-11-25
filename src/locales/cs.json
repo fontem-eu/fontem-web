@@ -3637,5 +3637,18 @@
     "source_owner": "Vlastník",
     "source_direct": "Sdíleno přímo",
     "source_investigation": "Vyšetřování {id}"
+  },
+  "person": {
+    "person": "Osoba",
+    "not_found": "Taková osoba neexistuje.",
+    "source_note": "Tak, jak tuto osobu uvádí národní obchodní rejstřík.",
+    "nationality": "Státní příslušnost",
+    "register": "Rejstřík",
+    "board_seats": "Funkce ve statutárních orgánech",
+    "shareholdings": "Podíly",
+    "no_roles": "Nic nezapsáno.",
+    "shares": "{count} podílů",
+    "since": "od {date}",
+    "from_to": "{from} – {to}"
   }
 }
