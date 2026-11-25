@@ -77,6 +77,7 @@ describe('locale parity', () => {
     // The brand line stays in English in every language, and the titles that carry it.
     'wordmark.tagline', 'meta.title.home', 'meta.title.sparql',
     // Formats, protocols, identifiers.
+    'person.from_to',
     'contracts.cpv', 'graph_explorer.json', 'graph_explorer.png', 'graph_explorer.svg',
     'triples_d_q.virtuoso_sparql_url', 'user_profile.link_url',
     'user_profile.email_address', 'etl_runs_d_q.cronjob',

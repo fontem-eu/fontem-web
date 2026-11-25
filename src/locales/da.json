@@ -3637,5 +3637,18 @@
     "source_owner": "Ejer",
     "source_direct": "Delt direkte",
     "source_investigation": "Undersøgelse {id}"
+  },
+  "person": {
+    "person": "Person",
+    "not_found": "Ingen sådan person.",
+    "source_note": "Som det nationale virksomhedsregister angiver denne person.",
+    "nationality": "Nationalitet",
+    "register": "Register",
+    "board_seats": "Bestyrelsesposter",
+    "shareholdings": "Ejerandele",
+    "no_roles": "Intet registreret.",
+    "shares": "{count} andele",
+    "since": "siden {date}",
+    "from_to": "{from} – {to}"
   }
 }

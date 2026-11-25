@@ -154,10 +154,9 @@ describe('SearchView', () => {
     })
     searchStories.mockResolvedValue([])
     const { w, router } = await mountAt({ q: 'x' })
-    // a person has no destination → plain div, not a link
+    // a person from a national register opens on the person's page
     const person = w.find('[data-testid="result-person"] .result-card')
-    expect(person.element.tagName).toBe('DIV')
-    expect(person.classes()).not.toContain('result-card--link')
+    expect(person.attributes('href')).toBe('/person/p-1')
     const card = w.find('[data-testid="result-lobbyist"] .result-card')
     expect(card.attributes('href')).toBe('/lobbyist/71234567890-12')
     await card.trigger('click')
@@ -278,6 +277,12 @@ describe('SearchView — legislation results', () => {
     await mountAt({ q: 'violence' })
     const arg = searchGraph.mock.calls[0][0]
     expect(arg.types).toContain('legislation')
+  })
+
+  it('people have a facet in the advanced drawer, now that registers load them', async () => {
+    const { w } = await mountAt({ q: 'x' })
+    await w.find('[data-testid="advanced-toggle"]').trigger('click')
+    expect(w.find('[data-testid="facet-person"]').exists()).toBe(true)
   })
 
   it('legislation facet checkbox is present in the advanced drawer', async () => {
@@ -489,12 +494,12 @@ describe('SearchView — Wikidata items', () => {
     expect(db.find('.result-type').text()).toBe(t('search.type.wikidata'))
   })
 
-  it('is asked for and offered as a facet; people, of whom the index has none, are not', async () => {
+  it('is asked for and offered as a facet, and so are people (registers load them)', async () => {
     const { w } = await mountAt({ q: 'x' })
     expect(searchGraph.mock.calls[0][0].types).toContain('wikidata')
-    expect(searchGraph.mock.calls[0][0].types).not.toContain('person')
+    expect(searchGraph.mock.calls[0][0].types).toContain('person')
     await w.find('[data-testid="advanced-toggle"]').trigger('click')
     expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(true)
-    expect(w.find('[data-testid="facet-person"]').exists()).toBe(false)
+    expect(w.find('[data-testid="facet-person"]').exists()).toBe(true)
   })
 })

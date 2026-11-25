@@ -3637,5 +3637,18 @@
     "source_owner": "Owner",
     "source_direct": "Shared directly",
     "source_investigation": "Investigation {id}"
+  },
+  "person": {
+    "person": "Person",
+    "not_found": "No such person.",
+    "source_note": "As the national company register names this person.",
+    "nationality": "Nationality",
+    "register": "Register",
+    "board_seats": "Board seats",
+    "shareholdings": "Shareholdings",
+    "no_roles": "None recorded.",
+    "shares": "{count} shares",
+    "since": "since {date}",
+    "from_to": "{from} – {to}"
   }
 }

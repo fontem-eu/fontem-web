@@ -3637,5 +3637,18 @@
     "source_owner": "Eigentümer",
     "source_direct": "Direkt geteilt",
     "source_investigation": "Untersuchung {id}"
+  },
+  "person": {
+    "person": "Person",
+    "not_found": "Diese Person gibt es nicht.",
+    "source_note": "So, wie das nationale Unternehmensregister diese Person führt.",
+    "nationality": "Staatsangehörigkeit",
+    "register": "Register",
+    "board_seats": "Organfunktionen",
+    "shareholdings": "Beteiligungen",
+    "no_roles": "Nichts eingetragen.",
+    "shares": "{count} Anteile",
+    "since": "seit {date}",
+    "from_to": "{from} – {to}"
   }
 }

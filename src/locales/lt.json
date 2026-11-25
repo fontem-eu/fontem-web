@@ -3637,5 +3637,18 @@
     "source_owner": "Savininkas",
     "source_direct": "Bendrinama tiesiogiai",
     "source_investigation": "Tyrimas {id}"
+  },
+  "person": {
+    "person": "Asmuo",
+    "not_found": "Tokio asmens nėra.",
+    "source_note": "Taip, kaip šį asmenį nurodo nacionalinis juridinių asmenų registras.",
+    "nationality": "Pilietybė",
+    "register": "Registras",
+    "board_seats": "Vietos valdymo organuose",
+    "shareholdings": "Akcijų paketai",
+    "no_roles": "Nieko neįrašyta.",
+    "shares": "{count} akcijų",
+    "since": "nuo {date}",
+    "from_to": "{from} – {to}"
   }
 }

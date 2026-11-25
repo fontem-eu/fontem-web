@@ -3637,5 +3637,18 @@
     "source_owner": "Úinéir",
     "source_direct": "Comhroinnte go díreach",
     "source_investigation": "Imscrúdú {id}"
+  },
+  "person": {
+    "person": "Duine",
+    "not_found": "Níl a leithéid de dhuine ann.",
+    "source_note": "Mar a ainmníonn clár náisiúnta na gcuideachtaí an duine seo.",
+    "nationality": "Náisiúntacht",
+    "register": "Clár",
+    "board_seats": "Suíocháin boird",
+    "shareholdings": "Scairshealbhaíochtaí",
+    "no_roles": "Níl aon rud cláraithe.",
+    "shares": "{count} scair",
+    "since": "ó {date}",
+    "from_to": "{from} – {to}"
   }
 }

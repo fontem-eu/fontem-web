@@ -3637,5 +3637,18 @@
     "source_owner": "Sid",
     "source_direct": "Maqsum direttament",
     "source_investigation": "Investigazzjoni {id}"
+  },
+  "person": {
+    "person": "Persuna",
+    "not_found": "M’hemmx persuna bħal din.",
+    "source_note": "Kif ir-reġistru nazzjonali tal-kumpaniji jsemmi lil din il-persuna.",
+    "nationality": "Nazzjonalità",
+    "register": "Reġistru",
+    "board_seats": "Postijiet fuq bordijiet",
+    "shareholdings": "Ishma miżmuma",
+    "no_roles": "Xejn irreġistrat.",
+    "shares": "{count} ishma",
+    "since": "minn {date}",
+    "from_to": "{from} – {to}"
   }
 }

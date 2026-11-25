@@ -3637,5 +3637,18 @@
     "source_owner": "Eigenaar",
     "source_direct": "Direct gedeeld",
     "source_investigation": "Onderzoek {id}"
+  },
+  "person": {
+    "person": "Persoon",
+    "not_found": "Deze persoon bestaat niet.",
+    "source_note": "Zoals het nationale handelsregister deze persoon vermeldt.",
+    "nationality": "Nationaliteit",
+    "register": "Register",
+    "board_seats": "Bestuursfuncties",
+    "shareholdings": "Deelnemingen",
+    "no_roles": "Niets geregistreerd.",
+    "shares": "{count} aandelen",
+    "since": "sinds {date}",
+    "from_to": "{from} – {to}"
   }
 }
