@@ -3637,5 +3637,18 @@
     "source_owner": "Omistaja",
     "source_direct": "Jaettu suoraan",
     "source_investigation": "Tutkinta {id}"
+  },
+  "person": {
+    "person": "Henkilö",
+    "not_found": "Tällaista henkilöä ei ole.",
+    "source_note": "Niin kuin kansallinen kaupparekisteri tämän henkilön nimeää.",
+    "nationality": "Kansalaisuus",
+    "register": "Rekisteri",
+    "board_seats": "Hallituspaikat",
+    "shareholdings": "Omistukset",
+    "no_roles": "Ei merkintöjä.",
+    "shares": "{count} osuutta",
+    "since": "{date} alkaen",
+    "from_to": "{from} – {to}"
   }
 }

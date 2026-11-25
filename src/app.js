@@ -28,6 +28,7 @@ import PetitionDetailView from './views/PetitionDetailView.vue'
 import UserProfileView from './views/UserProfileView.vue'
 import ContractDetailView from './views/ContractDetailView.vue'
 import LobbyistView from './views/LobbyistView.vue'
+import PersonView from './views/PersonView.vue'
 import CountryView from './views/CountryView.vue'
 import CountriesView from './views/CountriesView.vue'
 import DiscussionView from './views/DiscussionView.vue'
@@ -284,6 +285,9 @@ const ROUTES = [
   // carry (they have no gmr_id). Only ~1 in 5 registrants resolves to
   // a company, so this is the destination for the other four.
   { path: '/lobbyist/:disclosureId', component: LobbyistView },
+  // A person a national company register names (Zucman Z2): their board
+  // seats and shareholdings. Keyed by the person's gmr_id.
+  { path: '/person/:gmrId', component: PersonView },
 
   // Countries and their goods trade (Eurostat Comext). Keyed on alpha-3,
   // the graph's country code. Member states are read from their own customs

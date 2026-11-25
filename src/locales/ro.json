@@ -3637,5 +3637,18 @@
     "source_owner": "Proprietar",
     "source_direct": "Distribuit direct",
     "source_investigation": "Investigație {id}"
+  },
+  "person": {
+    "person": "Persoană",
+    "not_found": "Nu există această persoană.",
+    "source_note": "Așa cum registrul național al comerțului numește această persoană.",
+    "nationality": "Cetățenie",
+    "register": "Registru",
+    "board_seats": "Funcții în organele de conducere",
+    "shareholdings": "Participații",
+    "no_roles": "Nimic înregistrat.",
+    "shares": "{count} părți sociale",
+    "since": "din {date}",
+    "from_to": "{from} – {to}"
   }
 }

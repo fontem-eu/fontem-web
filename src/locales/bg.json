@@ -3637,5 +3637,18 @@
     "source_owner": "Собственик",
     "source_direct": "Споделено директно",
     "source_investigation": "Разследване {id}"
+  },
+  "person": {
+    "person": "Лице",
+    "not_found": "Няма такова лице.",
+    "source_note": "Както националният търговски регистър посочва това лице.",
+    "nationality": "Гражданство",
+    "register": "Регистър",
+    "board_seats": "Места в управителни органи",
+    "shareholdings": "Дялови участия",
+    "no_roles": "Няма вписани.",
+    "shares": "{count} дяла",
+    "since": "от {date}",
+    "from_to": "{from} – {to}"
   }
 }

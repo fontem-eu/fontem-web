@@ -3637,5 +3637,18 @@
     "source_owner": "Propriétaire",
     "source_direct": "Partagé directement",
     "source_investigation": "Enquête {id}"
+  },
+  "person": {
+    "person": "Personne",
+    "not_found": "Cette personne n’existe pas.",
+    "source_note": "Telle que le registre national des sociétés désigne cette personne.",
+    "nationality": "Nationalité",
+    "register": "Registre",
+    "board_seats": "Mandats d’administration",
+    "shareholdings": "Participations",
+    "no_roles": "Rien d’enregistré.",
+    "shares": "{count} parts",
+    "since": "depuis le {date}",
+    "from_to": "{from} – {to}"
   }
 }

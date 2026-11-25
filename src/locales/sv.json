@@ -3637,5 +3637,18 @@
     "source_owner": "Ägare",
     "source_direct": "Delad direkt",
     "source_investigation": "Utredning {id}"
+  },
+  "person": {
+    "person": "Person",
+    "not_found": "Ingen sådan person.",
+    "source_note": "Som det nationella företagsregistret anger personen.",
+    "nationality": "Nationalitet",
+    "register": "Register",
+    "board_seats": "Styrelseuppdrag",
+    "shareholdings": "Ägarandelar",
+    "no_roles": "Inget registrerat.",
+    "shares": "{count} andelar",
+    "since": "sedan {date}",
+    "from_to": "{from} – {to}"
   }
 }

@@ -3637,5 +3637,18 @@
     "source_owner": "Właściciel",
     "source_direct": "Udostępnione bezpośrednio",
     "source_investigation": "Dochodzenie {id}"
+  },
+  "person": {
+    "person": "Osoba",
+    "not_found": "Nie ma takiej osoby.",
+    "source_note": "Tak, jak krajowy rejestr spółek wskazuje tę osobę.",
+    "nationality": "Obywatelstwo",
+    "register": "Rejestr",
+    "board_seats": "Funkcje w organach",
+    "shareholdings": "Udziały",
+    "no_roles": "Nic nie wpisano.",
+    "shares": "{count} udziałów",
+    "since": "od {date}",
+    "from_to": "{from} – {to}"
   }
 }

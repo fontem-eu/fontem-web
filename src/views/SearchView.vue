@@ -34,9 +34,8 @@ const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 
-// No `person`: the index has no people in it (directors are not indexed),
-// so the facet only ever said 0.
-const GRAPH_TYPES = ['company', 'authority', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'wikidata']
+// People are the ones national company registers name (Zucman Z2).
+const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -161,6 +160,7 @@ function cardLink(r) {
   // the entity.
   if (r.type === 'company') return { to: `/company/${encodeURIComponent(r.id)}` }
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
+  if (r.type === 'person') return { to: `/person/${encodeURIComponent(r.id)}` }
   if (r.type === 'contract') return { to: contractPath(r.id) }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
   // A cohesion project opens on its own grant page, which names who received
