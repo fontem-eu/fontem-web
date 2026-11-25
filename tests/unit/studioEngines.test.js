@@ -33,6 +33,16 @@ describe('ENGINES metadata', () => {
     expect(statement).not.toMatch(/\bORDER BY\b/i)
   })
 
+  it('counts each contract once in the samples people copy', () => {
+    /** BASE (Portugal) lists every public contract, TED the ones above EU
+     *  thresholds; a BASE copy of a TED contract carries covered = true and
+     *  a COVERED_BY / f:coveredBy edge. A sample that forgets it teaches a
+     *  query that counts those contracts twice. */
+    expect(engine('cypher').sample).toContain('NOT coalesce(ct.covered, false)')
+    expect(engine('cypher').sample).toContain('ct.is_current = true')
+    expect(engine('sparql').sample).toContain('FILTER NOT EXISTS { ?contract f:coveredBy ?twin }')
+  })
+
   it('engine() falls back to the first engine for unknown langs', () => {
     expect(engine('cypher').key).toBe('cypher')
     expect(engine('sparql').key).toBe('sparql')
