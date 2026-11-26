@@ -62,24 +62,42 @@ watch(
   }
 )
 
+// Wait this long after a keystroke before asking: long enough that a word
+// typed at speed is one request, short enough that the suggestions follow
+// the pause (it was 280 ms; with ~0.25 s per answer through the public
+// tunnel, suggestions came half a second after one stopped typing).
+const DEBOUNCE_MS = 120
+
 let debounceTimer = null
 let currentRequest = 0
+// The request in flight; a newer search (or leaving the box) cancels it, so
+// answers nobody will see don't queue ahead of the one that matters.
+let inFlight = null
+
+function cancelInFlight() {
+  inFlight?.abort()
+  inFlight = null
+}
 
 watch(query, (q) => {
   clearTimeout(debounceTimer)
   if (!q.trim()) {
+    cancelInFlight()
     results.value = []
     state.value = 'idle'
     return
   }
   state.value = 'searching'
-  debounceTimer = setTimeout(() => doSearch(q.trim()), 280)
+  debounceTimer = setTimeout(() => doSearch(q.trim()), DEBOUNCE_MS)
 })
 
 async function doSearch(q) {
   const reqId = ++currentRequest
+  cancelInFlight()
+  const controller = new AbortController()
+  inFlight = controller
   try {
-    const data = await searchAll(q)
+    const data = await searchAll(q, 10, { signal: controller.signal })
     if (reqId !== currentRequest) return
     // Merge companies + authorities into a single results list
     const companies = (data.companies || []).map((c) => ({
@@ -107,7 +125,8 @@ async function doSearch(q) {
     totalAvailable.value = results.value.length
     state.value = 'done'
   } catch {
-    if (reqId !== currentRequest) return
+    // An aborted request was superseded: the newer one owns the state.
+    if (reqId !== currentRequest || controller.signal.aborted) return
     results.value = []
     state.value = 'error'
   }
@@ -146,6 +165,7 @@ function resetSearch() {
   // that was mid-flight can't repopulate the dropdown after we navigate away.
   currentRequest += 1
   clearTimeout(debounceTimer)
+  cancelInFlight()
   results.value = []
   state.value = 'idle'
   query.value = ''
