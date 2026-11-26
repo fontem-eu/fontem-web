@@ -1326,7 +1326,17 @@
     "rules": "regels",
     "sanctions": "Sancties",
     "why_flagged": "Reden voor markering",
-    "your_name": "uw naam"
+    "your_name": "uw naam",
+    "contract_duplicates": "Dubbele opdrachten (BASE ↔ TED)",
+    "base_procedure": "Procedure in BASE",
+    "ted_procedure": "Procedure in TED",
+    "same_procurement_count_once": "Dezelfde aanbesteding — één keer tellen",
+    "different_procurements": "Verschillende aanbestedingen — afwijzen",
+    "signed": "Ondertekend",
+    "winners": "Gegunde partijen",
+    "base_price": "Basisprijs",
+    "award_notice": "Aankondiging van gegunde opdracht",
+    "contracts_total": "Totaal van de opdrachten"
   },
   "entity_side": {
     "entity_details": "Entiteitsdetails",

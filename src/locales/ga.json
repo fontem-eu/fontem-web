@@ -1326,7 +1326,17 @@
     "rules": "rialacha",
     "sanctions": "Smachtbhannaí",
     "why_flagged": "Cén fáth bratach",
-    "your_name": "d'ainm"
+    "your_name": "d'ainm",
+    "contract_duplicates": "Conarthaí dúblacha (BASE ↔ TED)",
+    "base_procedure": "Nós imeachta BASE",
+    "ted_procedure": "Nós imeachta TED",
+    "same_procurement_count_once": "An soláthar céanna — comhair uair amháin",
+    "different_procurements": "Soláthairtí éagsúla — diúltaigh",
+    "signed": "Sínithe",
+    "winners": "Buaiteoirí",
+    "base_price": "Bunphraghas",
+    "award_notice": "Fógra dámhachtana",
+    "contracts_total": "Iomlán na gconarthaí"
   },
   "entity_side": {
     "entity_details": "Sonraí an aonáin",

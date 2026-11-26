@@ -1326,7 +1326,17 @@
     "rules": "regole",
     "sanctions": "Sanzioni",
     "why_flagged": "Motivo della segnalazione",
-    "your_name": "il Suo nome"
+    "your_name": "il Suo nome",
+    "contract_duplicates": "Contratti duplicati (BASE ↔ TED)",
+    "base_procedure": "Procedura BASE",
+    "ted_procedure": "Procedura TED",
+    "same_procurement_count_once": "Stesso appalto — contare una volta",
+    "different_procurements": "Appalti diversi — rifiuta",
+    "signed": "Firmato",
+    "winners": "Aggiudicatari",
+    "base_price": "Prezzo a base d'asta",
+    "award_notice": "Avviso di aggiudicazione",
+    "contracts_total": "Totale dei contratti"
   },
   "entity_side": {
     "entity_details": "Dettagli entità",

@@ -1326,7 +1326,17 @@
     "rules": "pravidla",
     "sanctions": "Sankce",
     "why_flagged": "Důvod označení",
-    "your_name": "vaše jméno"
+    "your_name": "vaše jméno",
+    "contract_duplicates": "Duplicitní smlouvy (BASE ↔ TED)",
+    "base_procedure": "Řízení v BASE",
+    "ted_procedure": "Řízení v TED",
+    "same_procurement_count_once": "Stejná zakázka — počítat jednou",
+    "different_procurements": "Různé zakázky — zamítnout",
+    "signed": "Podepsáno",
+    "winners": "Dodavatelé",
+    "base_price": "Předpokládaná hodnota",
+    "award_notice": "Oznámení o výsledku",
+    "contracts_total": "Součet smluv"
   },
   "entity_side": {
     "entity_details": "Detaily entity",

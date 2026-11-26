@@ -1326,7 +1326,17 @@
     "rules": "regler",
     "sanctions": "Sanktioner",
     "why_flagged": "Varför flaggad",
-    "your_name": "ditt namn"
+    "your_name": "ditt namn",
+    "contract_duplicates": "Dubblerade kontrakt (BASE ↔ TED)",
+    "base_procedure": "Förfarande i BASE",
+    "ted_procedure": "Förfarande i TED",
+    "same_procurement_count_once": "Samma upphandling — räkna en gång",
+    "different_procurements": "Olika upphandlingar — avvisa",
+    "signed": "Undertecknat",
+    "winners": "Vinnare",
+    "base_price": "Grundpris",
+    "award_notice": "Meddelande om tilldelning",
+    "contracts_total": "Kontrakt totalt"
   },
   "entity_side": {
     "entity_details": "Entitetsdetaljer",

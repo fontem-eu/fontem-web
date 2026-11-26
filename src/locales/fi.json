@@ -1326,7 +1326,17 @@
     "rules": "säännöt",
     "sanctions": "Pakotteet",
     "why_flagged": "Miksi merkitty",
-    "your_name": "nimesi"
+    "your_name": "nimesi",
+    "contract_duplicates": "Päällekkäiset sopimukset (BASE ↔ TED)",
+    "base_procedure": "Menettely BASEssa",
+    "ted_procedure": "Menettely TEDissä",
+    "same_procurement_count_once": "Sama hankinta — lasketaan kerran",
+    "different_procurements": "Eri hankinnat — hylkää",
+    "signed": "Allekirjoitettu",
+    "winners": "Voittajat",
+    "base_price": "Pohjahinta",
+    "award_notice": "Jälki-ilmoitus",
+    "contracts_total": "Sopimukset yhteensä"
   },
   "entity_side": {
     "entity_details": "Entiteetin tiedot",

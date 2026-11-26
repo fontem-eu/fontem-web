@@ -27,10 +27,14 @@ function authHeaders() {
 //                   reviewed=false (always, regardless of tier — the
 //                   defamation cost of an auto-approved sanction
 //                   match is too high)
+//   - covered    : BASE (Portugal) procedures the cover matcher
+//                   proposes as the same procurement as a TED procedure;
+//                   approving counts the pair once (COVERED_BY)
 const MODES = [
   { id: 'same_as',    label: 'entity_resolution.duplicates',   relType: null },
   { id: 'represents', label: 'entity_resolution.lobbying',     relType: 'REPRESENTS' },
   { id: 'sanctioned', label: 'entity_resolution.sanctions',    relType: 'SANCTIONED' },
+  { id: 'covered',    label: 'entity_resolution.contract_duplicates', relType: null },
 ]
 const mode = ref('same_as')
 
@@ -72,6 +76,10 @@ async function loadCandidates() {
       res = await fetch('/api/consolidator/candidates?reviewed=false&limit=100', {
         headers: authHeaders(),
       })
+    } else if (mode.value === 'covered') {
+      res = await fetch('/api/consolidator/cover-candidates?limit=100', {
+        headers: authHeaders(),
+      })
     } else {
       const cfg = MODES.find((m) => m.id === mode.value)
       res = await fetch(
@@ -94,6 +102,27 @@ async function loadCandidates() {
 // on key naming, but the *display* concept (Source ↔ Target plus
 // edge metadata) is identical.
 function _normalise(row) {
+  if (mode.value === 'covered') {
+    // /cover-candidates row: one BASE procedure (its contracts) against
+    // one TED procedure. Natural persons arrive as "Pessoa singular".
+    return {
+      _mode: 'covered',
+      key: `${row.ted.contract_key}::${row.procedure}`,
+      from_id: String(row.procedure),
+      to_id: row.ted.contract_key,
+      entity_type: 'Contract',
+      source_entity: { name: row.base[0]?.title },
+      target_entity: { name: row.ted.title },
+      base: row.base,
+      ted: row.ted,
+      detections: [
+        { rule_name: 'contract_cover_v1', confidence: row.confidence,
+          detected_at: row.detected_at },
+      ],
+      confidence: row.confidence,
+      conflict: false,
+    }
+  }
   if (mode.value === 'same_as') {
     // /candidates row
     return {
@@ -154,10 +183,19 @@ async function decide(decision, fromId, toId) {
   }
 }
 
+// A cover decision settles one BASE procedure against one TED procedure.
+// Both ids travel in the body: BASE procedure ids may contain "/".
+function decideCover(decision) {
+  return decide(decision, selected.value.from_id, selected.value.to_id)
+}
+
 async function _postDecision(decision, fromId, toId) {
   let url
   let payload
-  if (selected.value._mode === 'same_as') {
+  if (selected.value._mode === 'covered') {
+    url = '/api/consolidator/cover-candidates/decide'
+    payload = { ted_key: toId, procedure_id: fromId, decision, reviewer: effectiveReviewer.value }
+  } else if (selected.value._mode === 'same_as') {
     url = `/api/consolidator/candidates/${encodeURIComponent(fromId)}/${encodeURIComponent(toId)}/decide`
     payload = { decision, reviewer: effectiveReviewer.value }
   } else {
@@ -190,6 +228,10 @@ function decisionMessage(outcome, fromId, toId) {
       return `Accepted — ${f}… → ${t}… relationship confirmed`
     case 'manual_reject_relationship':
       return `Rejected — ${f}… → ${t}… relationship removed`
+    case 'approved':
+      return `Confirmed — BASE ${fromId} is TED ${toId}; counted once`
+    case 'declined':
+      return `Declined — BASE ${fromId} and TED ${toId} are different procurements`
     default:
       return outcome
   }
@@ -234,6 +276,14 @@ function ruleBadge(rule) {
 
 function pct(v) {
   return v == null ? '—' : `${(v * 100).toFixed(1)}%`
+}
+
+const EUR = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' })
+function eur(v) {
+  return v == null ? '—' : EUR.format(v)
+}
+function baseTotal(base) {
+  return (base || []).reduce((sum, c) => sum + (c.value_eur || 0), 0)
 }
 
 function formatValue(v) {
@@ -332,8 +382,50 @@ function formatValue(v) {
           <p v-if="selected.conflict" class="er-conflict-note">{{ $t('entity_resolution.one_or_more_rules_reported_a_hard_conflic') }}</p>
         </div>
 
+        <!-- BASE procedure (its contracts) beside the TED procedure -->
+        <div v-if="selected._mode === 'covered'" class="er-panels">
+          <div class="er-panel er-panel--left">
+            <h3>{{ $t('entity_resolution.base_procedure') }}<span class="er-panel__id">{{ selected.from_id }}</span></h3>
+            <div class="er-field">
+              <span class="er-field__label">{{ $t('entity_resolution.contracts_total') }}</span>
+              <span class="er-field__value">{{ eur(baseTotal(selected.base)) }}</span>
+            </div>
+            <div v-if="selected.base[0]?.base_price_eur" class="er-field">
+              <span class="er-field__label">{{ $t('entity_resolution.base_price') }}</span>
+              <span class="er-field__value">{{ eur(selected.base[0].base_price_eur) }}</span>
+            </div>
+            <div v-for="c in selected.base" :key="c.contract_key" class="er-contract">
+              <div class="er-contract__title" data-i18n-content>{{ c.title }}</div>
+              <div class="er-contract__meta">
+                {{ eur(c.value_eur) }} &middot; {{ $t('entity_resolution.signed') }} {{ c.signed_date || '—' }}
+                &middot; <span data-i18n-content>{{ (c.winners || []).join(', ') }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="er-panel er-panel--right">
+            <h3>{{ $t('entity_resolution.ted_procedure') }}<span class="er-panel__id">{{ selected.to_id }}</span></h3>
+            <div class="er-contract__title" data-i18n-content>{{ selected.ted.title }}</div>
+            <div class="er-field">
+              <span class="er-field__label">{{ $t('contracts.value') }}</span>
+              <span class="er-field__value">{{ eur(selected.ted.value_eur) }}</span>
+            </div>
+            <div class="er-field">
+              <span class="er-field__label">{{ $t('entity_resolution.award_notice') }}</span>
+              <span class="er-field__value">{{ selected.ted.publication_date || '—' }} {{ selected.ted.ted_publication_number || '' }}</span>
+            </div>
+            <div class="er-field">
+              <span class="er-field__label">{{ $t('contract_detail.procedure') }}</span>
+              <span class="er-field__value">{{ selected.ted.procedure_type || '—' }}</span>
+            </div>
+            <div class="er-field">
+              <span class="er-field__label">{{ $t('entity_resolution.winners') }}</span>
+              <span class="er-field__value" data-i18n-content>{{ (selected.ted.winners || []).join(', ') || '—' }}</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Side-by-side entity panels -->
-        <div class="er-panels">
+        <div v-else class="er-panels">
           <div class="er-panel er-panel--left">
             <h3>{{ $t('entity_resolution.entity_a') }}<span class="er-panel__id">{{ selected.from_id.slice(0, 12) }}…</span>
             </h3>
@@ -355,7 +447,20 @@ function formatValue(v) {
         <!-- Decision actions — vocabulary depends on the queue. SAME_AS
              pairs go merge/keep-as-related/reject; relationship claims
              go accept/reject. -->
-        <div v-if="selected._mode === 'same_as'" class="er-actions">
+        <div v-if="selected._mode === 'covered'" class="er-actions">
+          <button
+            class="er-btn er-btn--merge"
+            :disabled="resolving"
+            @click="decideCover('approve')"
+          >{{ $t('entity_resolution.same_procurement_count_once') }}</button>
+          <button
+            class="er-btn er-btn--reject"
+            :disabled="resolving"
+            @click="decideCover('decline')"
+          >{{ $t('entity_resolution.different_procurements') }}</button>
+          <span v-if="message" class="er-message">{{ message }}</span>
+        </div>
+        <div v-else-if="selected._mode === 'same_as'" class="er-actions">
           <!-- One approve button, not two. Approving asserts a
                symmetric owl:sameAs and keeps BOTH records, so there is
                no survivor to choose. It used to merge the nodes, which
@@ -402,6 +507,9 @@ function formatValue(v) {
 
 <style scoped>
 .er { max-width: 1200px; margin: 0 auto; padding: 0 1rem 4rem; }
+.er-contract { border-top: 1px solid var(--border); padding: 0.4rem 0; font-size: 0.85rem; }
+.er-contract__title { font-weight: 600; }
+.er-contract__meta { color: var(--muted); font-size: 0.8rem; }
 
 .er-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 1.5rem 0 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
 .er-header h1 { font-size: 1.4rem; font-weight: 700; margin: 0.3rem 0 0; }

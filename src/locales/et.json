@@ -1326,7 +1326,17 @@
     "rules": "reeglid",
     "sanctions": "Sanktsioonid",
     "why_flagged": "Miks märgistatud",
-    "your_name": "teie nimi"
+    "your_name": "teie nimi",
+    "contract_duplicates": "Topeltlepingud (BASE ↔ TED)",
+    "base_procedure": "BASE-i menetlus",
+    "ted_procedure": "TED-i menetlus",
+    "same_procurement_count_once": "Sama hange — loe üks kord",
+    "different_procurements": "Erinevad hanked — lükka tagasi",
+    "signed": "Allkirjastatud",
+    "winners": "Edukad pakkujad",
+    "base_price": "Alghind",
+    "award_notice": "Hanke tulemuse teade",
+    "contracts_total": "Lepingud kokku"
   },
   "entity_side": {
     "entity_details": "Olemi üksikasjad",

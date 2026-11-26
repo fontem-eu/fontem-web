@@ -1326,7 +1326,17 @@
     "rules": "правила",
     "sanctions": "Санкции",
     "why_flagged": "Защо е маркиран",
-    "your_name": "Вашето име"
+    "your_name": "Вашето име",
+    "contract_duplicates": "Дублирани договори (BASE ↔ TED)",
+    "base_procedure": "Процедура в BASE",
+    "ted_procedure": "Процедура в TED",
+    "same_procurement_count_once": "Същата обществена поръчка — да се брои веднъж",
+    "different_procurements": "Различни обществени поръчки — отхвърляне",
+    "signed": "Подписан",
+    "winners": "Изпълнители",
+    "base_price": "Прогнозна цена",
+    "award_notice": "Обявление за възлагане",
+    "contracts_total": "Общо по договорите"
   },
   "entity_side": {
     "entity_details": "Детайли за обекта",
