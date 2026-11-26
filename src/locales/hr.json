@@ -1326,7 +1326,17 @@
     "rules": "pravila",
     "sanctions": "Sankcije",
     "why_flagged": "Zašto označeno",
-    "your_name": "vaše ime"
+    "your_name": "vaše ime",
+    "contract_duplicates": "Dvostruki ugovori (BASE ↔ TED)",
+    "base_procedure": "Postupak u BASE-u",
+    "ted_procedure": "Postupak u TED-u",
+    "same_procurement_count_once": "Ista nabava — računati jednom",
+    "different_procurements": "Različite nabave — odbiti",
+    "signed": "Potpisano",
+    "winners": "Odabrani ponuditelji",
+    "base_price": "Osnovna cijena",
+    "award_notice": "Obavijest o dodjeli",
+    "contracts_total": "Ukupno ugovora"
   },
   "entity_side": {
     "entity_details": "Pojedinosti o entitetu",

@@ -1326,7 +1326,17 @@
     "rules": "noteikumi",
     "sanctions": "Sankcijas",
     "why_flagged": "Kāpēc atzīmēts",
-    "your_name": "jūsu vārds"
+    "your_name": "jūsu vārds",
+    "contract_duplicates": "Dublēti līgumi (BASE ↔ TED)",
+    "base_procedure": "BASE iepirkuma procedūra",
+    "ted_procedure": "TED iepirkuma procedūra",
+    "same_procurement_count_once": "Tas pats iepirkums — skaitīt vienreiz",
+    "different_procurements": "Dažādi iepirkumi — noraidīt",
+    "signed": "Parakstīts",
+    "winners": "Uzvarētāji",
+    "base_price": "Bāzes cena",
+    "award_notice": "Paziņojums par līguma slēgšanas tiesību piešķiršanu",
+    "contracts_total": "Līgumi kopā"
   },
   "entity_side": {
     "entity_details": "Entītes informācija",

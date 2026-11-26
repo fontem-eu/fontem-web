@@ -43,4 +43,18 @@ describe('entity resolution decisions', () => {
     const approvals = VIEW.match(/decide\('approve'/g) || []
     expect(approvals).toHaveLength(1)
   })
+
+  // BASE -> TED duplicates: a decision settles one BASE procedure against
+  // one TED procedure, both ids in the body (procedure ids may hold "/").
+  it('sends cover decisions to the cover route with the pair in the body', () => {
+    expect(VIEW).toContain("decideCover('approve')")
+    expect(VIEW).toContain("decideCover('decline')")
+    expect(VIEW).toContain("'/api/consolidator/cover-candidates/decide'")
+    expect(VIEW).toContain('ted_key: toId, procedure_id: fromId')
+  })
+
+  it('lists cover proposals from the cover queue', () => {
+    expect(VIEW).toContain("/api/consolidator/cover-candidates?limit=100")
+    expect(VIEW).toContain("'entity_resolution.contract_duplicates'")
+  })
 })

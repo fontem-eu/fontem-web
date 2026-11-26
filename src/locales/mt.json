@@ -1326,7 +1326,17 @@
     "rules": "regoli",
     "sanctions": "Sanzjonijiet",
     "why_flagged": "Għala mmarkat",
-    "your_name": "ismek"
+    "your_name": "ismek",
+    "contract_duplicates": "Kuntratti duplikati (BASE ↔ TED)",
+    "base_procedure": "Proċedura BASE",
+    "ted_procedure": "Proċedura TED",
+    "same_procurement_count_once": "L-istess akkwist — għodd darba",
+    "different_procurements": "Akkwisti differenti — irrifjuta",
+    "signed": "Iffirmat",
+    "winners": "Rebbieħa",
+    "base_price": "Prezz bażi",
+    "award_notice": "Avviż ta' għoti",
+    "contracts_total": "Total tal-kuntratti"
   },
   "entity_side": {
     "entity_details": "Dettalji tal-entità",

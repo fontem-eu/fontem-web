@@ -1326,7 +1326,17 @@
     "rules": "szabályok",
     "sanctions": "Szankciók",
     "why_flagged": "Miért megjelölt",
-    "your_name": "az Ön neve"
+    "your_name": "az Ön neve",
+    "contract_duplicates": "Kettőzött szerződések (BASE ↔ TED)",
+    "base_procedure": "BASE-eljárás",
+    "ted_procedure": "TED-eljárás",
+    "same_procurement_count_once": "Ugyanaz a beszerzés — egyszer számít",
+    "different_procurements": "Különböző beszerzések — elutasítás",
+    "signed": "Aláírva",
+    "winners": "Nyertesek",
+    "base_price": "Alapár",
+    "award_notice": "Eredménytájékoztató",
+    "contracts_total": "Szerződések összesen"
   },
   "entity_side": {
     "entity_details": "Entitás részletei",

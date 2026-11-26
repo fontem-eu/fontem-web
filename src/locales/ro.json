@@ -1326,7 +1326,17 @@
     "rules": "reguli",
     "sanctions": "Sancțiuni",
     "why_flagged": "Motivul marcării",
-    "your_name": "numele dumneavoastră"
+    "your_name": "numele dumneavoastră",
+    "contract_duplicates": "Contracte duplicate (BASE ↔ TED)",
+    "base_procedure": "Procedura din BASE",
+    "ted_procedure": "Procedura din TED",
+    "same_procurement_count_once": "Aceeași achiziție — se numără o dată",
+    "different_procurements": "Achiziții diferite — respinge",
+    "signed": "Semnat",
+    "winners": "Câștigători",
+    "base_price": "Preț de bază",
+    "award_notice": "Anunț de atribuire",
+    "contracts_total": "Totalul contractelor"
   },
   "entity_side": {
     "entity_details": "Detalii entitate",

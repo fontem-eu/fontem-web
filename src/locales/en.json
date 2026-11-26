@@ -1326,7 +1326,17 @@
     "rules": "rules",
     "sanctions": "Sanctions",
     "why_flagged": "Why flagged",
-    "your_name": "your name"
+    "your_name": "your name",
+    "contract_duplicates": "Contract duplicates (BASE ↔ TED)",
+    "base_procedure": "BASE procedure",
+    "ted_procedure": "TED procedure",
+    "same_procurement_count_once": "Same procurement — count once",
+    "different_procurements": "Different procurements — reject",
+    "signed": "Signed",
+    "winners": "Winners",
+    "base_price": "Base price",
+    "award_notice": "Award notice",
+    "contracts_total": "Contracts total"
   },
   "entity_side": {
     "entity_details": "Entity details",

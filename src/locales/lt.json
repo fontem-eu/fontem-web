@@ -1326,7 +1326,17 @@
     "rules": "taisyklės",
     "sanctions": "Sankcijos",
     "why_flagged": "Kodėl pažymėta",
-    "your_name": "jūsų vardas"
+    "your_name": "jūsų vardas",
+    "contract_duplicates": "Pasikartojančios sutartys (BASE ↔ TED)",
+    "base_procedure": "BASE procedūra",
+    "ted_procedure": "TED procedūra",
+    "same_procurement_count_once": "Tas pats pirkimas — skaičiuoti kartą",
+    "different_procurements": "Skirtingi pirkimai — atmesti",
+    "signed": "Pasirašyta",
+    "winners": "Laimėtojai",
+    "base_price": "Bazinė kaina",
+    "award_notice": "Skelbimas apie sutarties sudarymą",
+    "contracts_total": "Iš viso sutarčių"
   },
   "entity_side": {
     "entity_details": "Esybės informacija",

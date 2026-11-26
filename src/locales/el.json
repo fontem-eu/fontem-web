@@ -1326,7 +1326,17 @@
     "rules": "κανόνες",
     "sanctions": "Κυρώσεις",
     "why_flagged": "Γιατί επισημάνθηκε",
-    "your_name": "το όνομά σας"
+    "your_name": "το όνομά σας",
+    "contract_duplicates": "Διπλότυπες συμβάσεις (BASE ↔ TED)",
+    "base_procedure": "Διαδικασία στο BASE",
+    "ted_procedure": "Διαδικασία στο TED",
+    "same_procurement_count_once": "Ίδια προμήθεια — μέτρηση μία φορά",
+    "different_procurements": "Διαφορετικές προμήθειες — απόρριψη",
+    "signed": "Υπογραφή",
+    "winners": "Ανάδοχοι",
+    "base_price": "Τιμή βάσης",
+    "award_notice": "Γνωστοποίηση ανάθεσης",
+    "contracts_total": "Σύνολο συμβάσεων"
   },
   "entity_side": {
     "entity_details": "Λεπτομέρειες οντότητας",
