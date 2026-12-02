@@ -104,7 +104,7 @@ async function loadCandidates() {
 function _normalise(row) {
   if (mode.value === 'covered') {
     // /cover-candidates row: one BASE procedure (its contracts) against
-    // one TED procedure. Natural persons arrive as "Pessoa singular".
+    // one TED procedure.
     return {
       _mode: 'covered',
       key: `${row.ted.contract_key}::${row.procedure}`,
