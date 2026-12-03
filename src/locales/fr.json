@@ -722,6 +722,41 @@
       "siblings_heading": "Autres attributions au titre de cet accord-cadre ({n})",
       "siblings_more": "et {n} autres non affichées ici",
       "siblings_note": "Avis d'attribution publiés avec le même identifiant d'accord-cadre. Les données ne disent pas lequel d'entre eux l'a établi."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Publié dans le registre portugais des marchés publics (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Également publié dans TED",
+      "heading_base": "Également publié dans le registre portugais (BASE)",
+      "counted_once": "Les deux publications décrivent ce seul contrat ; les totaux le comptent une fois.",
+      "disagree": "Les deux publications divergent sur :",
+      "agree": "Les deux publications concordent sur la valeur, les attributaires, la procédure et les offres.",
+      "field": "Champ",
+      "field_value_eur": "Valeur",
+      "field_winners": "Attributaires",
+      "field_procedure_type": "Procédure",
+      "field_tenders_received": "Offres reçues"
+    },
+    "register": {
+      "heading": "Dans le registre portugais (BASE)",
+      "signed": "Signé",
+      "decision": "Décision d'attribution",
+      "legal_basis": "Base juridique",
+      "regime": "Régime juridique",
+      "direct_award_reason": "Motif de l'attribution directe",
+      "tender_period": "Délai de remise des offres",
+      "days": "{n} jours",
+      "base_price": "Prix de base",
+      "modifications": "Modifications",
+      "current_value": "Valeur après modifications",
+      "lot": "Lot",
+      "framework": "Accord-cadre",
+      "closed": "Clos",
+      "documents": "Documents de la consultation",
+      "notice": "Avis de marché",
+      "open_link": "Ouvrir"
     }
   },
   "contract_detail": {

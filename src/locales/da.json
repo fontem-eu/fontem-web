@@ -722,6 +722,41 @@
       "siblings_heading": "Andre tildelinger under denne rammeaftale ({n})",
       "siblings_more": "og {n} mere, som ikke vises her",
       "siblings_note": "Bekendtgørelser om tildeling offentliggjort med samme rammeaftale-id. Data siger ikke, hvilken af dem der oprettede rammeaftalen."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Offentliggjort i Portugals register over offentlige indkøb (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Også offentliggjort i TED",
+      "heading_base": "Også offentliggjort i Portugals register (BASE)",
+      "counted_once": "Begge offentliggørelser beskriver denne ene kontrakt; totaler tæller den én gang.",
+      "disagree": "De to offentliggørelser er uenige om:",
+      "agree": "De to offentliggørelser er enige om værdi, vindere, procedure og bud.",
+      "field": "Felt",
+      "field_value_eur": "Værdi",
+      "field_winners": "Vindere",
+      "field_procedure_type": "Procedure",
+      "field_tenders_received": "Modtagne bud"
+    },
+    "register": {
+      "heading": "I Portugals register (BASE)",
+      "signed": "Underskrevet",
+      "decision": "Tildelingsbeslutning",
+      "legal_basis": "Retsgrundlag",
+      "regime": "Retlig ordning",
+      "direct_award_reason": "Begrundelse for direkte tildeling",
+      "tender_period": "Tilbudsfrist",
+      "days": "{n} dage",
+      "base_price": "Grundpris",
+      "modifications": "Ændringer",
+      "current_value": "Værdi efter ændringer",
+      "lot": "Delaftale",
+      "framework": "Rammeaftale",
+      "closed": "Afsluttet",
+      "documents": "Udbudsmateriale",
+      "notice": "Udbudsbekendtgørelse",
+      "open_link": "Åbn"
     }
   },
   "contract_detail": {

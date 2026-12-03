@@ -722,6 +722,41 @@
       "siblings_heading": "Andere gunningen onder deze raamovereenkomst ({n})",
       "siblings_more": "en nog {n} die hier niet worden getoond",
       "siblings_note": "Aankondigingen van gegunde opdrachten die met dezelfde raamovereenkomst-identificatie zijn gepubliceerd. De gegevens zeggen niet met welke ervan de raamovereenkomst is gesloten."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Gepubliceerd in het Portugese register van overheidsopdrachten (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Ook gepubliceerd in TED",
+      "heading_base": "Ook gepubliceerd in het Portugese register (BASE)",
+      "counted_once": "Beide publicaties beschrijven deze ene opdracht; totalen tellen haar één keer.",
+      "disagree": "De twee publicaties verschillen in:",
+      "agree": "De twee publicaties komen overeen in waarde, gegunde partijen, procedure en inschrijvingen.",
+      "field": "Veld",
+      "field_value_eur": "Waarde",
+      "field_winners": "Gegunde partijen",
+      "field_procedure_type": "Procedure",
+      "field_tenders_received": "Ontvangen inschrijvingen"
+    },
+    "register": {
+      "heading": "In het Portugese register (BASE)",
+      "signed": "Ondertekend",
+      "decision": "Gunningsbesluit",
+      "legal_basis": "Rechtsgrond",
+      "regime": "Rechtsregime",
+      "direct_award_reason": "Reden voor onderhandse gunning",
+      "tender_period": "Inschrijvingstermijn",
+      "days": "{n} dagen",
+      "base_price": "Basisprijs",
+      "modifications": "Wijzigingen",
+      "current_value": "Waarde na wijzigingen",
+      "lot": "Perceel",
+      "framework": "Raamovereenkomst",
+      "closed": "Afgesloten",
+      "documents": "Aanbestedingsstukken",
+      "notice": "Aankondiging van opdracht",
+      "open_link": "Openen"
     }
   },
   "contract_detail": {

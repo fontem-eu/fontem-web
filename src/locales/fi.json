@@ -722,6 +722,41 @@
       "siblings_heading": "Muut tämän puitejärjestelyn hankinnat ({n})",
       "siblings_more": "ja {n} muuta, joita ei näytetä tässä",
       "siblings_note": "Jälki-ilmoitukset, jotka on julkaistu samalla puitejärjestelyn tunnisteella. Tiedoista ei käy ilmi, mikä niistä perusti puitejärjestelyn."
+    },
+    "base": {
+      "badge": "Portugali (BASE)",
+      "badge_hint": "Julkaistu Portugalin julkisten hankintojen rekisterissä (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Julkaistu myös TEDissä",
+      "heading_base": "Julkaistu myös Portugalin rekisterissä (BASE)",
+      "counted_once": "Molemmat julkaisut kuvaavat tätä yhtä sopimusta; summat laskevat sen kerran.",
+      "disagree": "Julkaisut eroavat seuraavissa:",
+      "agree": "Julkaisut ovat yhtä mieltä arvosta, voittajista, menettelystä ja tarjouksista.",
+      "field": "Kenttä",
+      "field_value_eur": "Arvo",
+      "field_winners": "Voittajat",
+      "field_procedure_type": "Menettely",
+      "field_tenders_received": "Saadut tarjoukset"
+    },
+    "register": {
+      "heading": "Portugalin rekisterissä (BASE)",
+      "signed": "Allekirjoitettu",
+      "decision": "Hankintapäätös",
+      "legal_basis": "Oikeusperusta",
+      "regime": "Oikeudellinen järjestelmä",
+      "direct_award_reason": "Suorahankinnan peruste",
+      "tender_period": "Tarjousaika",
+      "days": "{n} päivää",
+      "base_price": "Pohjahinta",
+      "modifications": "Muutokset",
+      "current_value": "Arvo muutosten jälkeen",
+      "lot": "Osa",
+      "framework": "Puitejärjestely",
+      "closed": "Päättynyt",
+      "documents": "Hankinta-asiakirjat",
+      "notice": "Hankintailmoitus",
+      "open_link": "Avaa"
     }
   },
   "contract_detail": {

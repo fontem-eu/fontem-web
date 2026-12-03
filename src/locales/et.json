@@ -722,6 +722,41 @@
       "siblings_heading": "Muud selle raamlepingu alusel sõlmitud lepingud ({n})",
       "siblings_more": "ja veel {n}, mida siin ei kuvata",
       "siblings_note": "Lepingu sõlmimise teated, mis on avaldatud sama raamlepingu tunnusega. Andmed ei ütle, millisega neist raamleping sõlmiti."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Avaldatud Portugali riigihangete registris (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Avaldatud ka TEDis",
+      "heading_base": "Avaldatud ka Portugali registris (BASE)",
+      "counted_once": "Mõlemad avaldused kirjeldavad seda üht lepingut; kogusummad loevad seda üks kord.",
+      "disagree": "Kaks avaldust lähevad lahku:",
+      "agree": "Kaks avaldust ühtivad väärtuse, edukate pakkujate, menetluse ja pakkumuste osas.",
+      "field": "Väli",
+      "field_value_eur": "Väärtus",
+      "field_winners": "Edukad pakkujad",
+      "field_procedure_type": "Menetlus",
+      "field_tenders_received": "Saadud pakkumused"
+    },
+    "register": {
+      "heading": "Portugali registris (BASE)",
+      "signed": "Allkirjastatud",
+      "decision": "Hankelepingu sõlmimise otsus",
+      "legal_basis": "Õiguslik alus",
+      "regime": "Õiguslik kord",
+      "direct_award_reason": "Otsehanke põhjus",
+      "tender_period": "Pakkumuste esitamise tähtaeg",
+      "days": "{n} päeva",
+      "base_price": "Alghind",
+      "modifications": "Muudatused",
+      "current_value": "Väärtus pärast muudatusi",
+      "lot": "Osa",
+      "framework": "Raamleping",
+      "closed": "Lõpetatud",
+      "documents": "Hankedokumendid",
+      "notice": "Hanketeade",
+      "open_link": "Ava"
     }
   },
   "contract_detail": {

@@ -722,6 +722,41 @@
       "siblings_heading": "Druge dodjele u okviru ovog okvirnog sporazuma ({n})",
       "siblings_more": "i još {n} koje ovdje nisu prikazane",
       "siblings_note": "Obavijesti o dodjeli objavljene s istom oznakom okvirnog sporazuma. Podaci ne govore kojom je od njih sporazum sklopljen."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Objavljeno u portugalskom registru javne nabave (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Objavljeno i u TED-u",
+      "heading_base": "Objavljeno i u portugalskom registru (BASE)",
+      "counted_once": "Obje objave opisuju ovaj jedan ugovor; zbrojevi ga broje jednom.",
+      "disagree": "Dvije se objave razlikuju u:",
+      "agree": "Dvije se objave slažu u vrijednosti, odabranim ponuditeljima, postupku i ponudama.",
+      "field": "Polje",
+      "field_value_eur": "Vrijednost",
+      "field_winners": "Odabrani ponuditelji",
+      "field_procedure_type": "Postupak",
+      "field_tenders_received": "Zaprimljene ponude"
+    },
+    "register": {
+      "heading": "U portugalskom registru (BASE)",
+      "signed": "Potpisano",
+      "decision": "Odluka o odabiru",
+      "legal_basis": "Pravna osnova",
+      "regime": "Pravni režim",
+      "direct_award_reason": "Razlog izravne dodjele",
+      "tender_period": "Rok za ponude",
+      "days": "{n} dana",
+      "base_price": "Osnovna cijena",
+      "modifications": "Izmjene",
+      "current_value": "Vrijednost nakon izmjena",
+      "lot": "Grupa",
+      "framework": "Okvirni sporazum",
+      "closed": "Zatvoreno",
+      "documents": "Dokumentacija o nabavi",
+      "notice": "Obavijest o nadmetanju",
+      "open_link": "Otvori"
     }
   },
   "contract_detail": {

@@ -104,6 +104,25 @@ describe('ContractsPanel', () => {
     expect(wrapper.text()).toContain('Loading')
   })
 
+  // Portugal's BASE contracts have no TED notice id: linked by contract_key,
+  // and tagged so a reader can tell the register from TED.
+  it('links a BASE contract by its contract_key and tags it', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => makeContractsResponse({
+        contracts: [makeContract({ ted_notice_id: null, contract_key: 'base-pt:11486932',
+          source: 'base-pt', title: 'Lavandaria' })],
+      }),
+    })
+    const wrapper = mount(ContractsPanel, {
+      props: { symbol: 'abc12345-1234-1234-1234-123456789abc' },
+    })
+    await flushPromises()
+    const link = wrapper.findAll('a').find((a) => a.text() === 'Lavandaria')
+    expect(link.attributes('href')).toBe('/contract/base-pt%3A11486932')
+    expect(wrapper.find('[data-testid="contract-source-tag-base-pt:11486932"]').text()).toBe('BASE')
+  })
+
   it('shows contracts when API returns data (UUID symbol)', async () => {
     // UUID symbol — used directly as gmr_id, no ticker resolution needed
     mockFetch.mockResolvedValueOnce({

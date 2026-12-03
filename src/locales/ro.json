@@ -722,6 +722,41 @@
       "siblings_heading": "Alte atribuiri în cadrul acestui acord-cadru ({n})",
       "siblings_more": "și încă {n} care nu sunt afișate aici",
       "siblings_note": "Anunțuri de atribuire publicate cu același identificator de acord-cadru. Datele nu spun care dintre ele l-a încheiat."
+    },
+    "base": {
+      "badge": "Portugalia (BASE)",
+      "badge_hint": "Publicat în registrul portughez al achizițiilor publice (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Publicat și în TED",
+      "heading_base": "Publicat și în registrul portughez (BASE)",
+      "counted_once": "Ambele publicări descriu acest unic contract; totalurile îl numără o dată.",
+      "disagree": "Cele două publicări diferă la:",
+      "agree": "Cele două publicări concordă în privința valorii, câștigătorilor, procedurii și ofertelor.",
+      "field": "Câmp",
+      "field_value_eur": "Valoare",
+      "field_winners": "Câștigători",
+      "field_procedure_type": "Procedură",
+      "field_tenders_received": "Oferte primite"
+    },
+    "register": {
+      "heading": "În registrul portughez (BASE)",
+      "signed": "Semnat",
+      "decision": "Decizia de atribuire",
+      "legal_basis": "Temei juridic",
+      "regime": "Regim juridic",
+      "direct_award_reason": "Motivul atribuirii directe",
+      "tender_period": "Termen de depunere a ofertelor",
+      "days": "{n} zile",
+      "base_price": "Preț de bază",
+      "modifications": "Modificări",
+      "current_value": "Valoare după modificări",
+      "lot": "Lot",
+      "framework": "Acord-cadru",
+      "closed": "Închis",
+      "documents": "Documentația de atribuire",
+      "notice": "Anunț de participare",
+      "open_link": "Deschide"
     }
   },
   "contract_detail": {

@@ -722,6 +722,41 @@
       "siblings_heading": "Andra tilldelningar inom detta ramavtal ({n})",
       "siblings_more": "och {n} till som inte visas här",
       "siblings_note": "Tilldelningsmeddelanden som publicerats med samma ramavtalsidentifierare. Uppgifterna säger inte vilket av dem som upprättade avtalet."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Publicerat i Portugals register över offentlig upphandling (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Även publicerat i TED",
+      "heading_base": "Även publicerat i Portugals register (BASE)",
+      "counted_once": "Båda publiceringarna beskriver detta enda kontrakt; summor räknar det en gång.",
+      "disagree": "De två publiceringarna skiljer sig åt i:",
+      "agree": "De två publiceringarna stämmer överens om värde, vinnare, förfarande och anbud.",
+      "field": "Fält",
+      "field_value_eur": "Värde",
+      "field_winners": "Vinnare",
+      "field_procedure_type": "Förfarande",
+      "field_tenders_received": "Mottagna anbud"
+    },
+    "register": {
+      "heading": "I Portugals register (BASE)",
+      "signed": "Undertecknat",
+      "decision": "Tilldelningsbeslut",
+      "legal_basis": "Rättslig grund",
+      "regime": "Rättslig ordning",
+      "direct_award_reason": "Skäl för direkttilldelning",
+      "tender_period": "Anbudstid",
+      "days": "{n} dagar",
+      "base_price": "Grundpris",
+      "modifications": "Ändringar",
+      "current_value": "Värde efter ändringar",
+      "lot": "Delkontrakt",
+      "framework": "Ramavtal",
+      "closed": "Avslutat",
+      "documents": "Upphandlingsdokument",
+      "notice": "Meddelande om upphandling",
+      "open_link": "Öppna"
     }
   },
   "contract_detail": {

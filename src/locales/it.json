@@ -722,6 +722,41 @@
       "siblings_heading": "Altre aggiudicazioni nell'ambito di questo accordo quadro ({n})",
       "siblings_more": "e altre {n} non mostrate qui",
       "siblings_note": "Avvisi di aggiudicazione pubblicati con lo stesso identificativo di accordo quadro. I dati non dicono quale di essi lo abbia istituito."
+    },
+    "base": {
+      "badge": "Portogallo (BASE)",
+      "badge_hint": "Pubblicato nel registro portoghese degli appalti pubblici (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Pubblicato anche in TED",
+      "heading_base": "Pubblicato anche nel registro portoghese (BASE)",
+      "counted_once": "Entrambe le pubblicazioni descrivono questo unico contratto; i totali lo contano una volta.",
+      "disagree": "Le due pubblicazioni divergono su:",
+      "agree": "Le due pubblicazioni concordano su valore, aggiudicatari, procedura e offerte.",
+      "field": "Campo",
+      "field_value_eur": "Valore",
+      "field_winners": "Aggiudicatari",
+      "field_procedure_type": "Procedura",
+      "field_tenders_received": "Offerte ricevute"
+    },
+    "register": {
+      "heading": "Nel registro portoghese (BASE)",
+      "signed": "Firmato",
+      "decision": "Decisione di aggiudicazione",
+      "legal_basis": "Base giuridica",
+      "regime": "Regime giuridico",
+      "direct_award_reason": "Motivo dell'affidamento diretto",
+      "tender_period": "Termine per le offerte",
+      "days": "{n} giorni",
+      "base_price": "Prezzo a base d'asta",
+      "modifications": "Modifiche",
+      "current_value": "Valore dopo le modifiche",
+      "lot": "Lotto",
+      "framework": "Accordo quadro",
+      "closed": "Chiuso",
+      "documents": "Documenti di gara",
+      "notice": "Bando di gara",
+      "open_link": "Apri"
     }
   },
   "contract_detail": {
