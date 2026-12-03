@@ -564,7 +564,7 @@ export function contractPage(c, ctx = {}) {
   return page({
     title: `${title} — Dargle`,
     description: sentence,
-    canonicalPath: paths.contract(c.ted_notice_id),
+    canonicalPath: paths.contract(c.ted_notice_id || c.contract_key),
     crumbs: contractCrumbs(c, ctx, title),
     body,
   })

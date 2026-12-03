@@ -722,6 +722,41 @@
       "siblings_heading": "Outras adjudicações ao abrigo deste acordo-quadro ({n})",
       "siblings_more": "e mais {n} que não são mostradas aqui",
       "siblings_note": "Anúncios de adjudicação publicados com o mesmo identificador de acordo-quadro. Os dados não dizem qual deles o celebrou."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Publicado no Portal dos Contratos Públicos português (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Também publicado no TED",
+      "heading_base": "Também publicado no portal português (BASE)",
+      "counted_once": "As duas publicações descrevem este único contrato; os totais contam-no uma vez.",
+      "disagree": "As duas publicações divergem em:",
+      "agree": "As duas publicações coincidem no valor, adjudicatários, procedimento e propostas.",
+      "field": "Campo",
+      "field_value_eur": "Valor",
+      "field_winners": "Adjudicatários",
+      "field_procedure_type": "Procedimento",
+      "field_tenders_received": "Propostas recebidas"
+    },
+    "register": {
+      "heading": "No portal português (BASE)",
+      "signed": "Celebrado",
+      "decision": "Decisão de adjudicação",
+      "legal_basis": "Fundamentação",
+      "regime": "Regime jurídico",
+      "direct_award_reason": "Fundamento do ajuste direto",
+      "tender_period": "Prazo de propostas",
+      "days": "{n} dias",
+      "base_price": "Preço base",
+      "modifications": "Modificações",
+      "current_value": "Valor após modificações",
+      "lot": "Lote",
+      "framework": "Acordo-quadro",
+      "closed": "Encerrado",
+      "documents": "Peças do procedimento",
+      "notice": "Anúncio do procedimento",
+      "open_link": "Abrir"
     }
   },
   "contract_detail": {

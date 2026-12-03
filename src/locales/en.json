@@ -722,6 +722,41 @@
       "siblings_heading": "Other awards under this framework ({n})",
       "siblings_more": "and {n} more not shown here",
       "siblings_note": "Award notices published with the same framework identifier. The data does not say which of them set the framework up."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Published in Portugal's public procurement register (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Also published in TED",
+      "heading_base": "Also published in Portugal's register (BASE)",
+      "counted_once": "Both publications describe this one contract; totals count it once.",
+      "disagree": "The two publications disagree on:",
+      "agree": "The two publications agree on value, winners, procedure and tenders.",
+      "field": "Field",
+      "field_value_eur": "Value",
+      "field_winners": "Winners",
+      "field_procedure_type": "Procedure",
+      "field_tenders_received": "Tenders received"
+    },
+    "register": {
+      "heading": "In Portugal's register (BASE)",
+      "signed": "Signed",
+      "decision": "Award decision",
+      "legal_basis": "Legal basis",
+      "regime": "Legal regime",
+      "direct_award_reason": "Reason for direct award",
+      "tender_period": "Tender period",
+      "days": "{n} days",
+      "base_price": "Base price",
+      "modifications": "Modifications",
+      "current_value": "Value after modifications",
+      "lot": "Lot",
+      "framework": "Framework agreement",
+      "closed": "Closed",
+      "documents": "Procurement documents",
+      "notice": "Procedure notice",
+      "open_link": "Open"
     }
   },
   "contract_detail": {

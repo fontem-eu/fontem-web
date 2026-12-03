@@ -722,6 +722,41 @@
       "siblings_heading": "Inne zamówienia udzielone w ramach tej umowy ramowej ({n})",
       "siblings_more": "i jeszcze {n}, których tu nie pokazano",
       "siblings_note": "Ogłoszenia o udzieleniu zamówienia opublikowane z tym samym identyfikatorem umowy ramowej. Dane nie mówią, które z nich ją ustanowiło."
+    },
+    "base": {
+      "badge": "Portugalia (BASE)",
+      "badge_hint": "Opublikowano w portugalskim rejestrze zamówień publicznych (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Opublikowano również w TED",
+      "heading_base": "Opublikowano również w portugalskim rejestrze (BASE)",
+      "counted_once": "Obie publikacje opisują tę jedną umowę; sumy liczą ją raz.",
+      "disagree": "Obie publikacje różnią się w zakresie:",
+      "agree": "Obie publikacje są zgodne co do wartości, wykonawców, trybu i ofert.",
+      "field": "Pole",
+      "field_value_eur": "Wartość",
+      "field_winners": "Wykonawcy",
+      "field_procedure_type": "Tryb",
+      "field_tenders_received": "Otrzymane oferty"
+    },
+    "register": {
+      "heading": "W portugalskim rejestrze (BASE)",
+      "signed": "Podpisano",
+      "decision": "Decyzja o udzieleniu",
+      "legal_basis": "Podstawa prawna",
+      "regime": "Reżim prawny",
+      "direct_award_reason": "Powód udzielenia z wolnej ręki",
+      "tender_period": "Termin składania ofert",
+      "days": "{n} dni",
+      "base_price": "Cena bazowa",
+      "modifications": "Zmiany",
+      "current_value": "Wartość po zmianach",
+      "lot": "Część",
+      "framework": "Umowa ramowa",
+      "closed": "Zakończona",
+      "documents": "Dokumenty zamówienia",
+      "notice": "Ogłoszenie o zamówieniu",
+      "open_link": "Otwórz"
     }
   },
   "contract_detail": {

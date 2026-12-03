@@ -722,6 +722,41 @@
       "siblings_heading": "Weitere Zuschläge im Rahmen dieser Rahmenvereinbarung ({n})",
       "siblings_more": "und {n} weitere, die hier nicht aufgeführt sind",
       "siblings_note": "Vergabebekanntmachungen mit derselben Kennung der Rahmenvereinbarung. Die Daten sagen nicht, welche davon sie begründet hat."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Veröffentlicht im portugiesischen Register öffentlicher Aufträge (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Auch in TED veröffentlicht",
+      "heading_base": "Auch im portugiesischen Register (BASE) veröffentlicht",
+      "counted_once": "Beide Veröffentlichungen beschreiben diesen einen Vertrag; Summen zählen ihn einmal.",
+      "disagree": "Die beiden Veröffentlichungen weichen ab bei:",
+      "agree": "Die beiden Veröffentlichungen stimmen bei Wert, Zuschlagsempfängern, Verfahren und Angeboten überein.",
+      "field": "Feld",
+      "field_value_eur": "Wert",
+      "field_winners": "Zuschlagsempfänger",
+      "field_procedure_type": "Verfahren",
+      "field_tenders_received": "Eingegangene Angebote"
+    },
+    "register": {
+      "heading": "Im portugiesischen Register (BASE)",
+      "signed": "Unterzeichnet",
+      "decision": "Zuschlagsentscheidung",
+      "legal_basis": "Rechtsgrundlage",
+      "regime": "Rechtsrahmen",
+      "direct_award_reason": "Grund für die Direktvergabe",
+      "tender_period": "Angebotsfrist",
+      "days": "{n} Tage",
+      "base_price": "Basispreis",
+      "modifications": "Änderungen",
+      "current_value": "Wert nach Änderungen",
+      "lot": "Los",
+      "framework": "Rahmenvereinbarung",
+      "closed": "Abgeschlossen",
+      "documents": "Vergabeunterlagen",
+      "notice": "Auftragsbekanntmachung",
+      "open_link": "Öffnen"
     }
   },
   "contract_detail": {

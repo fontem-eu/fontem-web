@@ -23,6 +23,13 @@ export function contractUrlId(id) {
   return m ? `${m[3]}-${m[1]}` : String(id)
 }
 
+/** The id a contract is reached by: its TED notice id, or — for a national
+ *  register's contract (Portugal's BASE), which has none — its contract_key
+ *  ("base-pt:11486932"). */
+export function contractId(contract) {
+  return contract?.ted_notice_id || contract?.contract_key || null
+}
+
 export function contractPath(id) {
   return `/contract/${encodeURIComponent(contractUrlId(id))}`
 }

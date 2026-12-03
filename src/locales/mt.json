@@ -722,6 +722,41 @@
       "siblings_heading": "Għotjiet oħra taħt dan il-ftehim qafas ({n})",
       "siblings_more": "u {n} oħra li mhumiex murija hawn",
       "siblings_note": "Avviżi ta' għoti ppubblikati bl-istess identifikatur ta' ftehim qafas. Id-data ma tgħidx liema minnhom stabbilixxieh."
+    },
+    "base": {
+      "badge": "Il-Portugall (BASE)",
+      "badge_hint": "Ippubblikat fir-reġistru Portugiż tal-akkwist pubbliku (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Ippubblikat ukoll fit-TED",
+      "heading_base": "Ippubblikat ukoll fir-reġistru Portugiż (BASE)",
+      "counted_once": "Iż-żewġ pubblikazzjonijiet jiddeskrivu dan il-kuntratt wieħed; it-totali jgħoddu darba.",
+      "disagree": "Iż-żewġ pubblikazzjonijiet ma jaqblux fuq:",
+      "agree": "Iż-żewġ pubblikazzjonijiet jaqblu fuq il-valur, ir-rebbieħa, il-proċedura u l-offerti.",
+      "field": "Qasam",
+      "field_value_eur": "Valur",
+      "field_winners": "Rebbieħa",
+      "field_procedure_type": "Proċedura",
+      "field_tenders_received": "Offerti riċevuti"
+    },
+    "register": {
+      "heading": "Fir-reġistru Portugiż (BASE)",
+      "signed": "Iffirmat",
+      "decision": "Deċiżjoni tal-għoti",
+      "legal_basis": "Bażi legali",
+      "regime": "Reġim legali",
+      "direct_award_reason": "Raġuni għall-għoti dirett",
+      "tender_period": "Perjodu tal-offerti",
+      "days": "{n} jiem",
+      "base_price": "Prezz bażi",
+      "modifications": "Modifiki",
+      "current_value": "Valur wara l-modifiki",
+      "lot": "Lott",
+      "framework": "Ftehim qafas",
+      "closed": "Magħluq",
+      "documents": "Dokumenti tal-akkwist",
+      "notice": "Avviż tal-proċedura",
+      "open_link": "Iftaħ"
     }
   },
   "contract_detail": {

@@ -722,6 +722,41 @@
       "siblings_heading": "Ďalšie zadania v rámci tejto rámcovej dohody ({n})",
       "siblings_more": "a ďalších {n}, ktoré tu nie sú uvedené",
       "siblings_note": "Oznámenia o zadaní zákazky zverejnené s rovnakým identifikátorom rámcovej dohody. Z údajov nevyplýva, ktorým z nich sa dohoda uzavrela."
+    },
+    "base": {
+      "badge": "Portugalsko (BASE)",
+      "badge_hint": "Zverejnené v portugalskom registri verejného obstarávania (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Zverejnené aj v TED",
+      "heading_base": "Zverejnené aj v portugalskom registri (BASE)",
+      "counted_once": "Obe zverejnenia opisujú túto jednu zmluvu; súčty ju počítajú raz.",
+      "disagree": "Obe zverejnenia sa líšia v:",
+      "agree": "Obe zverejnenia sa zhodujú v hodnote, úspešných uchádzačoch, postupe a ponukách.",
+      "field": "Pole",
+      "field_value_eur": "Hodnota",
+      "field_winners": "Úspešní uchádzači",
+      "field_procedure_type": "Postup",
+      "field_tenders_received": "Prijaté ponuky"
+    },
+    "register": {
+      "heading": "V portugalskom registri (BASE)",
+      "signed": "Podpísané",
+      "decision": "Rozhodnutie o zadaní",
+      "legal_basis": "Právny základ",
+      "regime": "Právny režim",
+      "direct_award_reason": "Dôvod priameho zadania",
+      "tender_period": "Lehota na predkladanie ponúk",
+      "days": "{n} dní",
+      "base_price": "Základná cena",
+      "modifications": "Zmeny",
+      "current_value": "Hodnota po zmenách",
+      "lot": "Časť",
+      "framework": "Rámcová dohoda",
+      "closed": "Ukončené",
+      "documents": "Súťažné podklady",
+      "notice": "Oznámenie o vyhlásení",
+      "open_link": "Otvoriť"
     }
   },
   "contract_detail": {

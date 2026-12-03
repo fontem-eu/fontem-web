@@ -722,6 +722,41 @@
       "siblings_heading": "Kiti pagal šią preliminariąją sutartį skirti pirkimai ({n})",
       "siblings_more": "ir dar {n}, kurie čia nerodomi",
       "siblings_note": "Skelbimai apie sutarties skyrimą, paskelbti su tuo pačiu preliminariosios sutarties identifikatoriumi. Duomenys nenurodo, kuriuo iš jų ji buvo sudaryta."
+    },
+    "base": {
+      "badge": "Portugalija (BASE)",
+      "badge_hint": "Paskelbta Portugalijos viešųjų pirkimų registre (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Taip pat paskelbta TED",
+      "heading_base": "Taip pat paskelbta Portugalijos registre (BASE)",
+      "counted_once": "Abu skelbimai aprašo šią vieną sutartį; sumose ji skaičiuojama kartą.",
+      "disagree": "Abu skelbimai nesutampa:",
+      "agree": "Abu skelbimai sutampa dėl vertės, laimėtojų, procedūros ir pasiūlymų.",
+      "field": "Laukas",
+      "field_value_eur": "Vertė",
+      "field_winners": "Laimėtojai",
+      "field_procedure_type": "Procedūra",
+      "field_tenders_received": "Gauti pasiūlymai"
+    },
+    "register": {
+      "heading": "Portugalijos registre (BASE)",
+      "signed": "Pasirašyta",
+      "decision": "Sprendimas sudaryti sutartį",
+      "legal_basis": "Teisinis pagrindas",
+      "regime": "Teisinis režimas",
+      "direct_award_reason": "Tiesioginio sutarties sudarymo priežastis",
+      "tender_period": "Pasiūlymų pateikimo terminas",
+      "days": "{n} d.",
+      "base_price": "Bazinė kaina",
+      "modifications": "Pakeitimai",
+      "current_value": "Vertė po pakeitimų",
+      "lot": "Pirkimo dalis",
+      "framework": "Preliminarioji sutartis",
+      "closed": "Užbaigta",
+      "documents": "Pirkimo dokumentai",
+      "notice": "Skelbimas apie pirkimą",
+      "open_link": "Atidaryti"
     }
   },
   "contract_detail": {

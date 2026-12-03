@@ -722,6 +722,41 @@
       "siblings_heading": "Dámhachtainí eile faoin gcreatchomhaontú seo ({n})",
       "siblings_more": "agus {n} eile nach dtaispeántar anseo",
       "siblings_note": "Fógraí dámhachtana a foilsíodh leis an aitheantóir creatchomhaontaithe céanna. Ní deir na sonraí cé acu díobh a bhunaigh é."
+    },
+    "base": {
+      "badge": "An Phortaingéil (BASE)",
+      "badge_hint": "Foilsithe i gclár soláthair phoiblí na Portaingéile (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Foilsithe in TED freisin",
+      "heading_base": "Foilsithe i gclár na Portaingéile (BASE) freisin",
+      "counted_once": "Déanann an dá fhoilseachán cur síos ar an aon chonradh seo; comhairtear uair amháin é sna hiomláin.",
+      "disagree": "Ní réitíonn an dá fhoilseachán ar:",
+      "agree": "Réitíonn an dá fhoilseachán ar luach, buaiteoirí, nós imeachta agus tairiscintí.",
+      "field": "Réimse",
+      "field_value_eur": "Luach",
+      "field_winners": "Buaiteoirí",
+      "field_procedure_type": "Nós imeachta",
+      "field_tenders_received": "Tairiscintí faighte"
+    },
+    "register": {
+      "heading": "I gclár na Portaingéile (BASE)",
+      "signed": "Sínithe",
+      "decision": "Cinneadh dámhachtana",
+      "legal_basis": "Bunús dlí",
+      "regime": "Córas dlí",
+      "direct_award_reason": "Cúis le dámhachtain dhíreach",
+      "tender_period": "Tréimhse tairisceana",
+      "days": "{n} lá",
+      "base_price": "Bunphraghas",
+      "modifications": "Leasuithe",
+      "current_value": "Luach tar éis leasuithe",
+      "lot": "Luchtóg",
+      "framework": "Comhaontú creata",
+      "closed": "Dúnta",
+      "documents": "Doiciméid soláthair",
+      "notice": "Fógra nós imeachta",
+      "open_link": "Oscail"
     }
   },
   "contract_detail": {

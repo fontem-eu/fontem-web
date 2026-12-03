@@ -722,6 +722,41 @@
       "siblings_heading": "A keretmegállapodás további odaítélései ({n})",
       "siblings_more": "és további {n}, amelyek itt nem szerepelnek",
       "siblings_note": "Ugyanazzal a keretmegállapodás-azonosítóval közzétett eredménytájékoztatók. Az adatokból nem derül ki, melyikük hozta létre a keretmegállapodást."
+    },
+    "base": {
+      "badge": "Portugália (BASE)",
+      "badge_hint": "Közzétéve a portugál közbeszerzési nyilvántartásban (BASE)"
+    },
+    "twins": {
+      "heading_ted": "A TED-ben is közzétéve",
+      "heading_base": "A portugál nyilvántartásban (BASE) is közzétéve",
+      "counted_once": "Mindkét közzététel ugyanezt az egy szerződést írja le; az összesítések egyszer számolják.",
+      "disagree": "A két közzététel eltér ebben:",
+      "agree": "A két közzététel egyezik az érték, a nyertesek, az eljárás és az ajánlatok tekintetében.",
+      "field": "Mező",
+      "field_value_eur": "Érték",
+      "field_winners": "Nyertesek",
+      "field_procedure_type": "Eljárás",
+      "field_tenders_received": "Beérkezett ajánlatok"
+    },
+    "register": {
+      "heading": "A portugál nyilvántartásban (BASE)",
+      "signed": "Aláírva",
+      "decision": "Odaítélési döntés",
+      "legal_basis": "Jogalap",
+      "regime": "Jogi rendszer",
+      "direct_award_reason": "A közvetlen odaítélés indoka",
+      "tender_period": "Ajánlattételi határidő",
+      "days": "{n} nap",
+      "base_price": "Alapár",
+      "modifications": "Módosítások",
+      "current_value": "Érték a módosítások után",
+      "lot": "Rész",
+      "framework": "Keretmegállapodás",
+      "closed": "Lezárva",
+      "documents": "Közbeszerzési dokumentumok",
+      "notice": "Eljárást megindító hirdetmény",
+      "open_link": "Megnyitás"
     }
   },
   "contract_detail": {

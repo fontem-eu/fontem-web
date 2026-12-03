@@ -722,6 +722,41 @@
       "siblings_heading": "Otras adjudicaciones de este acuerdo marco ({n})",
       "siblings_more": "y {n} más que no se muestran aquí",
       "siblings_note": "Anuncios de adjudicación publicados con el mismo identificador de acuerdo marco. Los datos no dicen cuál de ellos lo creó."
+    },
+    "base": {
+      "badge": "Portugal (BASE)",
+      "badge_hint": "Publicado en el registro portugués de contratos públicos (BASE)"
+    },
+    "twins": {
+      "heading_ted": "También publicado en TED",
+      "heading_base": "También publicado en el registro portugués (BASE)",
+      "counted_once": "Ambas publicaciones describen este único contrato; los totales lo cuentan una vez.",
+      "disagree": "Las dos publicaciones discrepan en:",
+      "agree": "Las dos publicaciones coinciden en valor, adjudicatarios, procedimiento y ofertas.",
+      "field": "Campo",
+      "field_value_eur": "Valor",
+      "field_winners": "Adjudicatarios",
+      "field_procedure_type": "Procedimiento",
+      "field_tenders_received": "Ofertas recibidas"
+    },
+    "register": {
+      "heading": "En el registro portugués (BASE)",
+      "signed": "Firmado",
+      "decision": "Decisión de adjudicación",
+      "legal_basis": "Fundamento jurídico",
+      "regime": "Régimen jurídico",
+      "direct_award_reason": "Motivo de la adjudicación directa",
+      "tender_period": "Plazo de ofertas",
+      "days": "{n} días",
+      "base_price": "Precio base",
+      "modifications": "Modificaciones",
+      "current_value": "Valor tras modificaciones",
+      "lot": "Lote",
+      "framework": "Acuerdo marco",
+      "closed": "Cerrado",
+      "documents": "Pliegos",
+      "notice": "Anuncio del procedimiento",
+      "open_link": "Abrir"
     }
   },
   "contract_detail": {

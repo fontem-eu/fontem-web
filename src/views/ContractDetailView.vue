@@ -6,7 +6,7 @@ import { useBack } from '../composables/useBack.js'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { fmtEur, fmtMoney } from '../utils/format.js'
 import { tedNoticeUrl } from '../utils/tedUrl.js'
-import { contractPath } from '../utils/contractPath.js'
+import { contractId, contractPath } from '../utils/contractPath.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
@@ -194,6 +194,78 @@ const showFramework = computed(() => (
 ))
 
 const tedHref = computed(() => contract.value && tedNoticeUrl(contract.value))
+
+// Portugal's public-procurement register (BASE). A contract it publishes has
+// no TED notice: its page carries the register's own detail, and when TED
+// also reports it (a linked pair, counted once) the other publication and
+// every field the two disagree on — either source can be wrong, and TED's
+// values carry known entry and scale errors, so neither is preferred here.
+const isBase = computed(() => contract.value?.source === 'base-pt')
+const register = computed(() => contract.value?.register || null)
+const twins = computed(() => contract.value?.twins || null)
+// The other side: from a BASE contract, its TED contract; from a TED
+// contract, the BASE contracts (its lots) it covers.
+const twinOthers = computed(() => {
+  const tw = twins.value
+  if (!tw) return []
+  return isBase.value ? [tw.ted] : (tw.base || [])
+})
+const CONFLICT_LABELS = {
+  value_eur: 'contract.twins.field_value_eur',
+  winners: 'contract.twins.field_winners',
+  procedure_type: 'contract.twins.field_procedure_type',
+  tenders_received: 'contract.twins.field_tenders_received',
+}
+function conflictValue(field, value) {
+  if (value == null) return '—'
+  if (field === 'value_eur') return fmtEur(value)
+  if (field === 'procedure_type') {
+    return (Array.isArray(value) ? value : [value]).map((code) => codeLabel(PROCEDURE_LABELS, code)).join(', ')
+  }
+  return Array.isArray(value) ? value.join('; ') : String(value)
+}
+const conflicts = computed(() => (twins.value?.conflicts || []).map((c) => ({
+  field: c.field,
+  label: CONFLICT_LABELS[c.field] ? t(CONFLICT_LABELS[c.field]) : c.field,
+  ted: conflictValue(c.field, c.ted),
+  base: conflictValue(c.field, c.base),
+  pct: c.difference_pct,
+})))
+const day = (d) => (d ? String(d).substring(0, 10) : null)
+// The register's detail in display order; a fact it does not state is left
+// out rather than shown as empty.
+const registerFacts = computed(() => {
+  const r = register.value
+  if (!r) return []
+  const tender = r.notice_publication_date || r.submission_deadline
+    ? [day(r.notice_publication_date), day(r.submission_deadline)].filter(Boolean).join(' → ')
+      + (r.submission_days != null ? ` (${t('contract.register.days', { n: r.submission_days })})` : '')
+    : null
+  const closed = r.closing_date ? [day(r.closing_date), r.end_reason].filter(Boolean).join(' — ') : null
+  return [
+    { key: 'signed', label: 'contract.register.signed', value: day(r.signed_date) },
+    { key: 'decision', label: 'contract.register.decision', value: day(r.decision_date) },
+    { key: 'procedure', label: 'contract_detail.procedure', value: r.procedure_type_raw },
+    { key: 'legal-basis', label: 'contract.register.legal_basis', value: r.legal_basis },
+    { key: 'regime', label: 'contract.register.regime', value: r.legal_regime },
+    { key: 'direct-award-reason', label: 'contract.register.direct_award_reason',
+      value: r.direct_award_reason },
+    { key: 'tender-period', label: 'contract.register.tender_period', value: tender },
+    { key: 'base-price', label: 'contract.register.base_price',
+      value: r.base_price_eur != null ? fmtEur(r.base_price_eur) : null },
+    { key: 'modifications', label: 'contract.register.modifications',
+      value: r.modification_count ? String(r.modification_count) : null },
+    { key: 'current-value', label: 'contract.register.current_value',
+      value: r.modification_count && r.current_value != null ? fmtEur(r.current_value) : null },
+    { key: 'lot', label: 'contract.register.lot', value: r.lot_title },
+    { key: 'framework', label: 'contract.register.framework', value: r.framework_title },
+    { key: 'closed', label: 'contract.register.closed', value: closed },
+    { key: 'documents', label: 'contract.register.documents', href: r.documents_url,
+      value: r.documents_url ? t('contract.register.open_link') : null },
+    { key: 'notice', label: 'contract.register.notice', href: r.notice_url,
+      value: r.notice_url ? t('contract.register.open_link') : null },
+  ].filter((f) => f.value)
+})
 </script>
 
 <template>
@@ -230,6 +302,12 @@ const tedHref = computed(() => contract.value && tedNoticeUrl(contract.value))
           data-testid="framework-badge"
           :title="$t('contract.framework.badge_hint')"
         >{{ $t('contract.framework.badge') }}</span>
+        <span
+          v-if="isBase"
+          class="badge badge-tag"
+          data-testid="base-badge"
+          :title="$t('contract.base.badge_hint')"
+        >{{ $t('contract.base.badge') }}</span>
       </div>
       <!-- A machine translation is shown in the reader's language; what the
            buyer actually published stays one line below it. -->
@@ -330,14 +408,14 @@ v-if="framework.ted_url" :href="framework.ted_url"
           </h3>
           <ul class="cd-fw-siblings" data-testid="framework-siblings">
             <li
-v-for="(sib, i) in frameworkSiblings" :key="sib.ted_notice_id || i"
+v-for="(sib, i) in frameworkSiblings" :key="contractId(sib) || i"
                 :data-testid="`framework-sibling-${i}`">
               <!-- Linked only when there is somewhere to link to, like
                    every other contract link in the app: a row without a
                    notice id would otherwise be a click to /contract/undefined. -->
               <RouterLink
-                v-if="sib.ted_notice_id"
-                :to="contractPath(sib.ted_notice_id)"
+                v-if="contractId(sib)"
+                :to="contractPath(contractId(sib))"
                 :title="sib.title_original ? t('title_translation.hint', { original: sib.title_original }) : undefined"
               >{{ sib.title || $t('contract_detail.untitled_contract') }}</RouterLink>
               <span
@@ -361,6 +439,56 @@ v-if="frameworkSiblingsHidden > 0" class="cd-note"
         </template>
       </section>
 
+      <!-- What Portugal's register (BASE) records about its contract. -->
+      <section v-if="register" class="cd-register" data-testid="register-panel">
+        <h2 class="cd-fw-head">{{ $t('contract.register.heading') }}</h2>
+        <dl class="cd-facts">
+          <template v-for="f in registerFacts" :key="f.key">
+            <dt>{{ $t(f.label) }}</dt>
+            <dd :data-testid="`register-${f.key}`">
+              <a v-if="f.href" :href="f.href" target="_blank" rel="noopener noreferrer">{{ f.value }} &nearr;</a>
+              <span v-else data-i18n-content>{{ f.value }}</span>
+            </dd>
+          </template>
+        </dl>
+      </section>
+
+      <!-- One contract, two publications: TED and Portugal's register. -->
+      <section v-if="twins" class="cd-twins" data-testid="twins-panel">
+        <h2 class="cd-fw-head">{{ isBase ? $t('contract.twins.heading_ted') : $t('contract.twins.heading_base') }}</h2>
+        <ul class="cd-fw-siblings" data-testid="twins-list">
+          <li v-for="(o, i) in twinOthers" :key="contractId(o) || i">
+            <RouterLink v-if="contractId(o)" :to="contractPath(contractId(o))" data-i18n-content>{{ o.title || contractId(o) }}</RouterLink>
+            <span class="cd-fw-meta">
+              <span v-if="o.value_eur != null">{{ fmtEur(o.value_eur) }}</span>
+              <span v-if="o.date">{{ String(o.date).substring(0, 10) }}</span>
+              <span v-if="o.winners && o.winners.length" data-i18n-content>{{ o.winners.join('; ') }}</span>
+            </span>
+          </li>
+        </ul>
+        <p class="cd-note">{{ $t('contract.twins.counted_once') }}</p>
+        <div v-if="conflicts.length" class="cd-conflicts" role="note" data-testid="twin-conflicts">
+          <p class="cd-conflicts-head">{{ $t('contract.twins.disagree') }}</p>
+          <table class="cd-conflict-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ $t('contract.twins.field') }}</th>
+                <th scope="col" translate="no">{{ 'TED' }}</th>
+                <th scope="col" translate="no">{{ 'BASE' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="c in conflicts" :key="c.field" :data-testid="`twin-conflict-${c.field}`">
+                <th scope="row">{{ c.label }}</th>
+                <td data-i18n-content>{{ c.ted }}</td>
+                <td data-i18n-content>{{ c.base }}<template v-if="c.pct != null"> ({{ c.pct > 0 ? '+' : '' }}{{ c.pct }}%)</template></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-else class="cd-note" data-testid="twin-agree">{{ $t('contract.twins.agree') }}</p>
+      </section>
+
       <!-- The outward link to the original TED notice -->
       <a
 v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
@@ -376,6 +504,11 @@ v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
 </template>
 
 <style scoped>
+.cd-conflicts { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border: 1px solid var(--warning, #b7791f); border-radius: 6px; background: color-mix(in srgb, var(--warning, #b7791f) 8%, transparent); }
+.cd-conflicts-head { font-weight: 600; margin: 0 0 0.4rem; }
+.cd-conflict-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cd-conflict-table th, .cd-conflict-table td { text-align: left; padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: top; }
+.cd-register, .cd-twins { margin-top: 1.5rem; }
 .contract-detail { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem; }
 .cd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .cd-back { color: var(--accent, #2563eb); text-decoration: none; }

@@ -10,7 +10,7 @@ import DataConfidenceIcon from './DataConfidenceIcon.vue'
 import DataConfidenceModal from './DataConfidenceModal.vue'
 import { contractValueBadness } from '../utils/dataQuality.js'
 import { withLang } from '../api/_lang.js'
-import { contractPath } from '../utils/contractPath.js'
+import { contractId, contractPath } from '../utils/contractPath.js'
 import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
@@ -342,7 +342,7 @@ const topCpv = computed(() => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(c, i) in sortedContracts" :key="c.ted_notice_id || `row-${i}`" :data-testid="`contract-row-${c.ted_notice_id ?? i}`">
+            <tr v-for="(c, i) in sortedContracts" :key="contractId(c) || `row-${i}`" :data-testid="`contract-row-${c.ted_notice_id ?? i}`">
               <td class="nowrap">{{ c.award_date?.substring(0, 10) || '—' }}</td>
               <td>
                   <!-- Only link when there is somewhere to link to. Most
@@ -355,8 +355,8 @@ const topCpv = computed(() => {
                        `c.ted_notice_id`, so all unlinked rows shared the
                        key `null`. -->
                   <RouterLink
-                    v-if="c.ted_notice_id"
-                    :to="contractPath(c.ted_notice_id)"
+                    v-if="contractId(c)"
+                    :to="contractPath(contractId(c))"
                     :data-testid="`contract-title-link-${c.ted_notice_id}`"
                     :title="c.title_original ? $t('title_translation.hint', { original: c.title_original }) : undefined"
                   >{{ c.title }}</RouterLink>
@@ -373,6 +373,15 @@ const topCpv = computed(() => {
                     :title="$t('contract.framework.badge_hint')"
                     :data-testid="`contract-framework-tag-${c.ted_notice_id ?? i}`"
                   >{{ $t('contract.framework.badge') }}</span>
+                  <!-- Portugal's register, not TED: a national contract that
+                       may have a TED twin (counted once). -->
+                  <span
+                    v-if="c.source === 'base-pt'"
+                    class="ctag"
+                    translate="no"
+                    :title="$t('contract.base.badge_hint')"
+                    :data-testid="`contract-source-tag-${contractId(c) ?? i}`"
+                  >{{ 'BASE' }}</span>
               </td>
               <td class="num">{{ c.value_eur ? fmtEur(c.value_eur) : '—' }}<DataConfidenceIcon v-if="contractValueBadness(c)" :badness="contractValueBadness(c)" @click="confidenceContract = c" /><ErrataIcon v-if="c.value_before_eur != null" @click="errataContract = c" /></td>
               <td>
@@ -397,8 +406,8 @@ const topCpv = computed(() => {
               <td class="nowrap">{{ c.procedure_type || '—' }}</td>
               <td class="nowrap">
                 <RouterLink
-                  v-if="c.ted_notice_id"
-                  :to="contractPath(c.ted_notice_id)"
+                  v-if="contractId(c)"
+                  :to="contractPath(contractId(c))"
                   class="ted-link"
                   :data-testid="`contract-details-link-${c.ted_notice_id}`"
                   :title="$t('contracts.open_contract_details', { id: c.ted_notice_id })"
@@ -414,14 +423,14 @@ const topCpv = computed(() => {
       <div class="contracts-cards">
         <div
           v-for="(c, i) in sortedContracts"
-          :key="c.ted_notice_id || `card-${i}`"
+          :key="contractId(c) || `card-${i}`"
           class="contract-card"
           :data-testid="`contract-card-${c.ted_notice_id ?? i}`"
         >
           <div class="cc-header">
             <RouterLink
-              v-if="c.ted_notice_id"
-              :to="contractPath(c.ted_notice_id)"
+              v-if="contractId(c)"
+              :to="contractPath(contractId(c))"
               class="cc-title"
               :data-testid="`contract-card-title-link-${c.ted_notice_id}`"
               :title="c.title_original ? $t('title_translation.hint', { original: c.title_original }) : undefined"
@@ -438,6 +447,13 @@ const topCpv = computed(() => {
               :title="$t('contract.framework.badge_hint')"
               :data-testid="`contract-card-framework-tag-${c.ted_notice_id ?? i}`"
             >{{ $t('contract.framework.badge') }}</span>
+            <span
+              v-if="c.source === 'base-pt'"
+              class="ctag"
+              translate="no"
+              :title="$t('contract.base.badge_hint')"
+              :data-testid="`contract-card-source-tag-${contractId(c) ?? i}`"
+            >{{ 'BASE' }}</span>
           </div>
           <div class="cc-meta">
             <template v-if="counterpartyFor(c).profileId">
@@ -461,8 +477,8 @@ const topCpv = computed(() => {
             <span v-if="c.cpv" class="cc-cpv">{{ c.cpv }}</span>
           </div>
           <RouterLink
-            v-if="c.ted_notice_id"
-            :to="contractPath(c.ted_notice_id)"
+            v-if="contractId(c)"
+            :to="contractPath(contractId(c))"
             class="cc-ted-link"
             :data-testid="`contract-card-details-link-${c.ted_notice_id}`"
             :aria-label="$t('contracts.open_contract_details', { id: c.ted_notice_id })"

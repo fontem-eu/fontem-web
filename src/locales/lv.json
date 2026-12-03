@@ -722,6 +722,41 @@
       "siblings_heading": "Citas šīs vispārīgās vienošanās ietvaros piešķirtās tiesības ({n})",
       "siblings_more": "un vēl {n}, kas šeit nav parādītas",
       "siblings_note": "Paziņojumi par līguma slēgšanas tiesību piešķiršanu, kas publicēti ar to pašu vispārīgās vienošanās identifikatoru. Dati nenorāda, ar kuru no tiem tā tika noslēgta."
+    },
+    "base": {
+      "badge": "Portugāle (BASE)",
+      "badge_hint": "Publicēts Portugāles publisko iepirkumu reģistrā (BASE)"
+    },
+    "twins": {
+      "heading_ted": "Publicēts arī TED",
+      "heading_base": "Publicēts arī Portugāles reģistrā (BASE)",
+      "counted_once": "Abas publikācijas apraksta šo vienu līgumu; kopsummās tas tiek skaitīts vienreiz.",
+      "disagree": "Abas publikācijas atšķiras:",
+      "agree": "Abas publikācijas sakrīt vērtībā, uzvarētājos, procedūrā un piedāvājumos.",
+      "field": "Lauks",
+      "field_value_eur": "Vērtība",
+      "field_winners": "Uzvarētāji",
+      "field_procedure_type": "Procedūra",
+      "field_tenders_received": "Saņemtie piedāvājumi"
+    },
+    "register": {
+      "heading": "Portugāles reģistrā (BASE)",
+      "signed": "Parakstīts",
+      "decision": "Lēmums par līguma piešķiršanu",
+      "legal_basis": "Juridiskais pamats",
+      "regime": "Tiesiskais regulējums",
+      "direct_award_reason": "Tiešās piešķiršanas iemesls",
+      "tender_period": "Piedāvājumu iesniegšanas termiņš",
+      "days": "{n} dienas",
+      "base_price": "Bāzes cena",
+      "modifications": "Grozījumi",
+      "current_value": "Vērtība pēc grozījumiem",
+      "lot": "Daļa",
+      "framework": "Vispārīgā vienošanās",
+      "closed": "Slēgts",
+      "documents": "Iepirkuma dokumenti",
+      "notice": "Paziņojums par līgumu",
+      "open_link": "Atvērt"
     }
   },
   "contract_detail": {
