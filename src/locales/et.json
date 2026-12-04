@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Avaldatud Portugali riigihangete registris (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Avaldatud ka TEDis",
-      "heading_base": "Avaldatud ka Portugali registris (BASE)",
-      "counted_once": "Mõlemad avaldused kirjeldavad seda üht lepingut; kogusummad loevad seda üks kord.",
-      "disagree": "Kaks avaldust lähevad lahku:",
-      "agree": "Kaks avaldust ühtivad väärtuse, edukate pakkujate, menetluse ja pakkumuste osas.",
-      "field": "Väli",
-      "field_value_eur": "Väärtus",
-      "field_winners": "Edukad pakkujad",
-      "field_procedure_type": "Menetlus",
-      "field_tenders_received": "Saadud pakkumused"
+      "badge_hint": "Avaldatud Portugali riigihangete registris (BASE)",
+      "badge_hint_both": "Avaldatud TEDis ja Portugali riigihangete registris (BASE)"
     },
     "register": {
       "heading": "Portugali registris (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Lõpetatud",
       "documents": "Hankedokumendid",
       "notice": "Hanketeade",
-      "open_link": "Ava"
+      "open_link": "Ava",
+      "entry": "Kirje registris"
+    },
+    "conflict": {
+      "flag_label": "TED ja register (BASE) erinevad siin — näita mõlemat",
+      "heading": "Kaks avaldamist erinevad",
+      "source_base": "Portugali register (BASE)",
+      "shown": "kuvatud",
+      "difference": "Erinevus TEDist: {pct}"
+    },
+    "sources": {
+      "agree": "Avaldatud TEDis ja Portugali registris (BASE); need ühtivad kõikjal, kus mõlemad väärtuse esitavad.",
+      "disagree": "Avaldatud TEDis ja Portugali registris (BASE). Kus need erinevad, kuvatakse registri väärtus, märgitud lipuga; valige see, et näha TEDi väärtust.",
+      "counted_once": "Kogusummad arvestavad seda lepingut üks kord."
+    },
+    "lots": {
+      "heading": "Selle osad Portugali registris (BASE)"
     }
   },
   "contract_detail": {

@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "An Phortaingéil (BASE)",
-      "badge_hint": "Foilsithe i gclár soláthair phoiblí na Portaingéile (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Foilsithe in TED freisin",
-      "heading_base": "Foilsithe i gclár na Portaingéile (BASE) freisin",
-      "counted_once": "Déanann an dá fhoilseachán cur síos ar an aon chonradh seo; comhairtear uair amháin é sna hiomláin.",
-      "disagree": "Ní réitíonn an dá fhoilseachán ar:",
-      "agree": "Réitíonn an dá fhoilseachán ar luach, buaiteoirí, nós imeachta agus tairiscintí.",
-      "field": "Réimse",
-      "field_value_eur": "Luach",
-      "field_winners": "Buaiteoirí",
-      "field_procedure_type": "Nós imeachta",
-      "field_tenders_received": "Tairiscintí faighte"
+      "badge_hint": "Foilsithe i gclár soláthair phoiblí na Portaingéile (BASE)",
+      "badge_hint_both": "Foilsithe in TED agus i gclár soláthair phoiblí na Portaingéile (BASE)"
     },
     "register": {
       "heading": "I gclár na Portaingéile (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Dúnta",
       "documents": "Doiciméid soláthair",
       "notice": "Fógra nós imeachta",
-      "open_link": "Oscail"
+      "open_link": "Oscail",
+      "entry": "Iontráil sa chlár"
+    },
+    "conflict": {
+      "flag_label": "Tá TED agus an clár (BASE) ag easaontú anseo — taispeáin an dá cheann",
+      "heading": "Tá an dá fhoilseachán ag easaontú",
+      "source_base": "Clár na Portaingéile (BASE)",
+      "shown": "á thaispeáint",
+      "difference": "Difríocht ó TED: {pct}"
+    },
+    "sources": {
+      "agree": "Foilsithe in TED agus i gclár na Portaingéile (BASE); aontaíonn an dá cheann cibé áit a luann an dá cheann luach.",
+      "disagree": "Foilsithe in TED agus i gclár na Portaingéile (BASE). Nuair a easaontaíonn siad, taispeántar luach an chláir, marcáilte le bratach; roghnaigh í chun luach TED a fheiceáil.",
+      "counted_once": "Comhairtear an conradh seo uair amháin sna hiomláin."
+    },
+    "lots": {
+      "heading": "A chuid codanna i gclár na Portaingéile (BASE)"
     }
   },
   "contract_detail": {

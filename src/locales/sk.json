@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugalsko (BASE)",
-      "badge_hint": "Zverejnené v portugalskom registri verejného obstarávania (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Zverejnené aj v TED",
-      "heading_base": "Zverejnené aj v portugalskom registri (BASE)",
-      "counted_once": "Obe zverejnenia opisujú túto jednu zmluvu; súčty ju počítajú raz.",
-      "disagree": "Obe zverejnenia sa líšia v:",
-      "agree": "Obe zverejnenia sa zhodujú v hodnote, úspešných uchádzačoch, postupe a ponukách.",
-      "field": "Pole",
-      "field_value_eur": "Hodnota",
-      "field_winners": "Úspešní uchádzači",
-      "field_procedure_type": "Postup",
-      "field_tenders_received": "Prijaté ponuky"
+      "badge_hint": "Zverejnené v portugalskom registri verejného obstarávania (BASE)",
+      "badge_hint_both": "Zverejnené v TED a v portugalskom registri verejného obstarávania (BASE)"
     },
     "register": {
       "heading": "V portugalskom registri (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Ukončené",
       "documents": "Súťažné podklady",
       "notice": "Oznámenie o vyhlásení",
-      "open_link": "Otvoriť"
+      "open_link": "Otvoriť",
+      "entry": "Záznam v registri"
+    },
+    "conflict": {
+      "flag_label": "TED a register (BASE) sa tu líšia — zobraziť oboje",
+      "heading": "Obe zverejnenia sa líšia",
+      "source_base": "Portugalský register (BASE)",
+      "shown": "zobrazené",
+      "difference": "Rozdiel oproti TED: {pct}"
+    },
+    "sources": {
+      "agree": "Zverejnené v TED a v portugalskom registri (BASE); oba zdroje sa zhodujú všade, kde oba uvádzajú hodnotu.",
+      "disagree": "Zverejnené v TED a v portugalskom registri (BASE). Kde sa líšia, zobrazuje sa hodnota z registra označená vlajkou; vyberte ju a uvidíte hodnotu z TED.",
+      "counted_once": "Súčty počítajú túto zmluvu raz."
+    },
+    "lots": {
+      "heading": "Jej časti v portugalskom registri (BASE)"
     }
   },
   "contract_detail": {

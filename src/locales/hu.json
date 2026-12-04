@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugália (BASE)",
-      "badge_hint": "Közzétéve a portugál közbeszerzési nyilvántartásban (BASE)"
-    },
-    "twins": {
-      "heading_ted": "A TED-ben is közzétéve",
-      "heading_base": "A portugál nyilvántartásban (BASE) is közzétéve",
-      "counted_once": "Mindkét közzététel ugyanezt az egy szerződést írja le; az összesítések egyszer számolják.",
-      "disagree": "A két közzététel eltér ebben:",
-      "agree": "A két közzététel egyezik az érték, a nyertesek, az eljárás és az ajánlatok tekintetében.",
-      "field": "Mező",
-      "field_value_eur": "Érték",
-      "field_winners": "Nyertesek",
-      "field_procedure_type": "Eljárás",
-      "field_tenders_received": "Beérkezett ajánlatok"
+      "badge_hint": "Közzétéve a portugál közbeszerzési nyilvántartásban (BASE)",
+      "badge_hint_both": "Közzétéve a TED-ben és a portugál közbeszerzési nyilvántartásban (BASE)"
     },
     "register": {
       "heading": "A portugál nyilvántartásban (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Lezárva",
       "documents": "Közbeszerzési dokumentumok",
       "notice": "Eljárást megindító hirdetmény",
-      "open_link": "Megnyitás"
+      "open_link": "Megnyitás",
+      "entry": "Bejegyzés a nyilvántartásban"
+    },
+    "conflict": {
+      "flag_label": "A TED és a nyilvántartás (BASE) itt eltér — mindkettő mutatása",
+      "heading": "A két közzététel eltér",
+      "source_base": "Portugál nyilvántartás (BASE)",
+      "shown": "megjelenítve",
+      "difference": "Eltérés a TED-hez képest: {pct}"
+    },
+    "sources": {
+      "agree": "Közzétéve a TED-ben és a portugál nyilvántartásban (BASE); a kettő mindenütt egyezik, ahol mindkettő megad értéket.",
+      "disagree": "Közzétéve a TED-ben és a portugál nyilvántartásban (BASE). Ahol eltérnek, a nyilvántartás értéke látható, zászlóval jelölve; válassza ki a TED értékének megtekintéséhez.",
+      "counted_once": "Az összesítések ezt a szerződést egyszer számolják."
+    },
+    "lots": {
+      "heading": "Részei a portugál nyilvántartásban (BASE)"
     }
   },
   "contract_detail": {

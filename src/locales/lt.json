@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugalija (BASE)",
-      "badge_hint": "Paskelbta Portugalijos viešųjų pirkimų registre (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Taip pat paskelbta TED",
-      "heading_base": "Taip pat paskelbta Portugalijos registre (BASE)",
-      "counted_once": "Abu skelbimai aprašo šią vieną sutartį; sumose ji skaičiuojama kartą.",
-      "disagree": "Abu skelbimai nesutampa:",
-      "agree": "Abu skelbimai sutampa dėl vertės, laimėtojų, procedūros ir pasiūlymų.",
-      "field": "Laukas",
-      "field_value_eur": "Vertė",
-      "field_winners": "Laimėtojai",
-      "field_procedure_type": "Procedūra",
-      "field_tenders_received": "Gauti pasiūlymai"
+      "badge_hint": "Paskelbta Portugalijos viešųjų pirkimų registre (BASE)",
+      "badge_hint_both": "Paskelbta TED ir Portugalijos viešųjų pirkimų registre (BASE)"
     },
     "register": {
       "heading": "Portugalijos registre (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Užbaigta",
       "documents": "Pirkimo dokumentai",
       "notice": "Skelbimas apie pirkimą",
-      "open_link": "Atidaryti"
+      "open_link": "Atidaryti",
+      "entry": "Įrašas registre"
+    },
+    "conflict": {
+      "flag_label": "TED ir registras (BASE) čia nesutampa — rodyti abu",
+      "heading": "Abu skelbimų duomenys nesutampa",
+      "source_base": "Portugalijos registras (BASE)",
+      "shown": "rodoma",
+      "difference": "Skirtumas nuo TED: {pct}"
+    },
+    "sources": {
+      "agree": "Paskelbta TED ir Portugalijos registre (BASE); abu sutampa visur, kur abu nurodo reikšmę.",
+      "disagree": "Paskelbta TED ir Portugalijos registre (BASE). Kur jie nesutampa, rodoma registro reikšmė, pažymėta vėliavėle; pasirinkite ją, kad pamatytumėte TED reikšmę.",
+      "counted_once": "Sumose ši sutartis skaičiuojama vieną kartą."
+    },
+    "lots": {
+      "heading": "Jos pirkimo dalys Portugalijos registre (BASE)"
     }
   },
   "contract_detail": {

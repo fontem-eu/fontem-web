@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useBack } from '../composables/useBack.js'
 import ThemeToggle from '../components/ThemeToggle.vue'
@@ -10,8 +10,10 @@ import { contractId, contractPath } from '../utils/contractPath.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
+import ConflictFlag from '../components/ConflictFlag.vue'
 
 const route = useRoute()
+const router = useRouter()
 const { t, te } = useI18n()
 
 // On hover, the name the buyer published, when it is shown in translation.
@@ -63,6 +65,12 @@ async function load() {
     if (mine !== latestLoad) return
     contract.value = body
     state.value = 'ready'
+    // A register contract TED also publishes is that TED contract's page:
+    // one contract, one address, whichever of its publications a link named.
+    const canonical = contractId(body)
+    if (isPairBody(body) && canonical && canonical !== noticeId.value) {
+      router.replace({ path: contractPath(canonical), query: route.query, hash: route.hash })
+    }
   } catch {
     if (mine === latestLoad) state.value = 'error'
   }
@@ -71,7 +79,12 @@ async function load() {
 onMounted(load)
 // The view is reused when one contract links to another (only the kept-alive
 // feeds are re-created per path; see viewKey), so a new notice id reloads.
-watch(noticeId, (next, previous) => { if (next !== previous) load() })
+watch(noticeId, (next, previous) => {
+  if (next === previous) return
+  // Moved to the canonical address of the contract already shown: no reload.
+  if (contract.value && contractId(contract.value) === next) return
+  load()
+})
 const { lang: uiLang } = useLang()
 watch(uiLang, () => load())
 
@@ -195,42 +208,47 @@ const showFramework = computed(() => (
 
 const tedHref = computed(() => contract.value && tedNoticeUrl(contract.value))
 
-// Portugal's public-procurement register (BASE). A contract it publishes has
-// no TED notice: its page carries the register's own detail, and when TED
-// also reports it (a linked pair, counted once) the other publication and
-// every field the two disagree on — either source can be wrong, and TED's
-// values carry known entry and scale errors, so neither is preferred here.
-const isBase = computed(() => contract.value?.source === 'base-pt')
-const register = computed(() => contract.value?.register || null)
-const twins = computed(() => contract.value?.twins || null)
-// The other side: from a BASE contract, its TED contract; from a TED
-// contract, the BASE contracts (its lots) it covers.
-const twinOthers = computed(() => {
-  const tw = twins.value
-  if (!tw) return []
-  return isBase.value ? [tw.ted] : (tw.base || [])
-})
-const CONFLICT_LABELS = {
-  value_eur: 'contract.twins.field_value_eur',
-  winners: 'contract.twins.field_winners',
-  procedure_type: 'contract.twins.field_procedure_type',
-  tenders_received: 'contract.twins.field_tenders_received',
+// Portugal's public-procurement register (BASE). A contract only it
+// publishes has no TED notice: its page carries the register's own detail.
+// One TED also publishes is a single contract with a single page: the API
+// lays the register's reading over the TED one, shows the register's value
+// wherever the two disagree, and names each such field in `conflicts` with
+// both readings. Every disputed field carries a flag that opens them.
+function isPairBody(body) {
+  const sources = body?.sources || []
+  return sources.includes('ted') && sources.includes('base-pt')
 }
+const isPair = computed(() => isPairBody(contract.value))
+const isBase = computed(() => isPair.value || contract.value?.source === 'base-pt')
+const register = computed(() => contract.value?.register || null)
+// The register's contracts behind a procedure TED publishes as one: its lots.
+const lots = computed(() => contract.value?.lots || [])
+// Everyone the contract was awarded to; a TED-only answer names one.
+const winners = computed(() => {
+  const listed = contract.value?.winners
+  if (Array.isArray(listed)) return listed
+  return contract.value?.contractor ? [contract.value.contractor] : []
+})
 function conflictValue(field, value) {
   if (value == null) return '—'
-  if (field === 'value_eur') return fmtEur(value)
+  // In full: a compact "€1K" against "€1K" would hide the disagreement.
+  if (field === 'value_eur') return fmtMoney(value, 'EUR', { compact: false })
   if (field === 'procedure_type') {
     return (Array.isArray(value) ? value : [value]).map((code) => codeLabel(PROCEDURE_LABELS, code)).join(', ')
   }
+  if (field === 'award_criterion_type') return codeLabel(AWARD_LABELS, value)
   return Array.isArray(value) ? value.join('; ') : String(value)
 }
-const conflicts = computed(() => (twins.value?.conflicts || []).map((c) => ({
-  field: c.field,
-  label: CONFLICT_LABELS[c.field] ? t(CONFLICT_LABELS[c.field]) : c.field,
-  ted: conflictValue(c.field, c.ted),
-  base: conflictValue(c.field, c.base),
-  pct: c.difference_pct,
-})))
+const conflictByField = computed(() => Object.fromEntries(
+  (contract.value?.conflicts || []).map((c) => [c.field, {
+    field: c.field,
+    base: conflictValue(c.field, c.base),
+    ted: conflictValue(c.field, c.ted),
+    pct: c.difference_pct ?? null,
+  }]),
+))
+const conflictOf = (field) => conflictByField.value[field] || null
+const hasConflicts = computed(() => Object.keys(conflictByField.value).length > 0)
 const day = (d) => (d ? String(d).substring(0, 10) : null)
 // The register's detail in display order; a fact it does not state is left
 // out rather than shown as empty.
@@ -264,6 +282,8 @@ const registerFacts = computed(() => {
       value: r.documents_url ? t('contract.register.open_link') : null },
     { key: 'notice', label: 'contract.register.notice', href: r.notice_url,
       value: r.notice_url ? t('contract.register.open_link') : null },
+    { key: 'entry', label: 'contract.register.entry', href: r.source_url,
+      value: r.source_url ? t('contract.register.open_link') : null },
   ].filter((f) => f.value)
 })
 </script>
@@ -306,7 +326,7 @@ const registerFacts = computed(() => {
           v-if="isBase"
           class="badge badge-tag"
           data-testid="base-badge"
-          :title="$t('contract.base.badge_hint')"
+          :title="isPair ? $t('contract.base.badge_hint_both') : $t('contract.base.badge_hint')"
         >{{ $t('contract.base.badge') }}</span>
       </div>
       <!-- A machine translation is shown in the reader's language; what the
@@ -329,7 +349,7 @@ v-for="f in flags" :key="f.key" :class="{ on: f.on }"
           </li>
           <li
 v-if="integrity.tenders_received != null"
-              data-testid="bidder-count">{{ integrity.tenders_received }} {{ $t('contract_detail.bidder_s') }}</li>
+              data-testid="bidder-count">{{ integrity.tenders_received }} {{ $t('contract_detail.bidder_s') }}<ConflictFlag :conflict="conflictOf('tenders_received')" /></li>
         </ul>
         <p class="cd-note">
           {{ $t('contract_detail.risk_indicators_note') }}
@@ -337,9 +357,12 @@ v-if="integrity.tenders_received != null"
       </section>
 
       <dl class="cd-facts">
-        <dt>{{ $t('contract_detail.value') }}</dt><dd>{{ fmtMoney(contract.value_eur) }}</dd>
-        <dt>{{ $t('contract_detail.procedure') }}</dt><dd>{{ procedureLabel }}</dd>
-        <dt>{{ $t('contract_detail.award_criteria') }}</dt><dd>{{ awardLabel }}</dd>
+        <dt>{{ $t('contract_detail.value') }}</dt>
+        <dd data-testid="contract-value">{{ fmtMoney(contract.value_eur) }}<ConflictFlag :conflict="conflictOf('value_eur')" /></dd>
+        <dt>{{ $t('contract_detail.procedure') }}</dt>
+        <dd data-testid="contract-procedure">{{ procedureLabel }}<ConflictFlag :conflict="conflictOf('procedure_type')" /></dd>
+        <dt>{{ $t('contract_detail.award_criteria') }}</dt>
+        <dd data-testid="contract-award-criteria">{{ awardLabel }}<ConflictFlag :conflict="conflictOf('award_criterion_type')" /></dd>
         <dt>{{ $t('contract_detail.eu_funded') }}</dt><dd>{{ euFundedLabel }}</dd>
         <dt>{{ $t('contract_detail.buyer') }}</dt>
         <dd>
@@ -354,13 +377,19 @@ v-if="integrity.tenders_received != null"
           >{{ contract.authority.name }}</RouterLink>
           <span v-else :title="buyerHint">{{ contract.authority?.name }}</span>
           <template v-if="contract.authority?.country"> ({{ contract.authority.country }})</template>
+          <ConflictFlag :conflict="conflictOf('buyer')" />
         </dd>
         <dt>{{ $t('contract_detail.contractor') }}</dt>
-        <dd>
-          <RouterLink
-v-if="contract.contractor?.gmr_id"
-            :to="`/company/${contract.contractor.gmr_id}`">{{ contract.contractor.name }}</RouterLink>
-          <span v-else-if="contract.contractor">{{ contract.contractor.name }}</span>
+        <dd data-testid="contract-winners">
+          <template v-if="winners.length">
+            <ul class="cd-winners">
+              <li v-for="(w, i) in winners" :key="w.gmr_id || i">
+                <RouterLink v-if="w.gmr_id" :to="`/company/${w.gmr_id}`">{{ w.name }}</RouterLink>
+                <span v-else>{{ w.name }}</span>
+              </li>
+            </ul>
+            <ConflictFlag :conflict="conflictOf('winners')" />
+          </template>
           <!-- No company, but the notice did put something in the name
                field: say so, and let the reader see exactly what was
                published and why it was not taken for a name. -->
@@ -380,9 +409,15 @@ v-if="contract.contractor?.gmr_id"
           </details>
           <span v-else>—</span>
         </dd>
-        <dt>{{ $t('contracts.cpv') }}</dt><dd>{{ contract.cpv_main || '—' }}</dd>
+        <dt>{{ $t('contracts.cpv') }}</dt>
+        <dd data-testid="contract-cpv">{{ contract.cpv_main || '—' }}<ConflictFlag :conflict="conflictOf('cpv')" /></dd>
         <dt>{{ $t('contract_detail.award_date') }}</dt><dd>{{ contract.award_date || '—' }}</dd>
       </dl>
+      <!-- Published in TED and in Portugal's register: one contract, shown once. -->
+      <p v-if="isPair" class="cd-note cd-sources" data-testid="sources-note">
+        {{ hasConflicts ? $t('contract.sources.disagree') : $t('contract.sources.agree') }}
+        {{ $t('contract.sources.counted_once') }}
+      </p>
 
       <section v-if="showFramework" class="cd-framework" data-testid="framework-panel">
         <h2 class="cd-fw-head">{{ $t('contract.framework.heading') }}</h2>
@@ -453,40 +488,26 @@ v-if="frameworkSiblingsHidden > 0" class="cd-note"
         </dl>
       </section>
 
-      <!-- One contract, two publications: TED and Portugal's register. -->
-      <section v-if="twins" class="cd-twins" data-testid="twins-panel">
-        <h2 class="cd-fw-head">{{ isBase ? $t('contract.twins.heading_ted') : $t('contract.twins.heading_base') }}</h2>
-        <ul class="cd-fw-siblings" data-testid="twins-list">
-          <li v-for="(o, i) in twinOthers" :key="contractId(o) || i">
-            <RouterLink v-if="contractId(o)" :to="contractPath(contractId(o))" data-i18n-content>{{ o.title || contractId(o) }}</RouterLink>
+      <!-- The register's contracts behind the procedure: its lots, each with
+           its own entry in BASE. -->
+      <section v-if="lots.length > 1" class="cd-register" data-testid="lots-panel">
+        <h2 class="cd-fw-head">{{ $t('contract.lots.heading') }}</h2>
+        <ul class="cd-fw-siblings">
+          <li v-for="(lot, i) in lots" :key="lot.contract_key || i" :data-testid="`lot-${i}`">
+            <a
+              v-if="lot.source_url" :href="lot.source_url" target="_blank" rel="noopener noreferrer"
+              data-i18n-content
+            >{{ lot.lot_title || lot.title || lot.contract_key }} &nearr;</a>
+            <span v-else data-i18n-content>{{ lot.lot_title || lot.title || lot.contract_key }}</span>
             <span class="cd-fw-meta">
-              <span v-if="o.value_eur != null">{{ fmtEur(o.value_eur) }}</span>
-              <span v-if="o.date">{{ String(o.date).substring(0, 10) }}</span>
-              <span v-if="o.winners && o.winners.length" data-i18n-content>{{ o.winners.join('; ') }}</span>
+              <span v-if="lot.value_eur != null">{{ fmtEur(lot.value_eur) }}</span>
+              <span v-if="lot.modification_count && lot.current_value != null">{{ $t('contract.register.current_value') }}: {{ fmtEur(lot.current_value) }}</span>
+              <span v-if="lot.signed_date">{{ day(lot.signed_date) }}</span>
+              <span v-if="lot.tenders_received != null">{{ lot.tenders_received }} {{ $t('contract_detail.bidder_s') }}</span>
+              <span v-if="lot.winners && lot.winners.length" data-i18n-content>{{ lot.winners.map((w) => w.name).join('; ') }}</span>
             </span>
           </li>
         </ul>
-        <p class="cd-note">{{ $t('contract.twins.counted_once') }}</p>
-        <div v-if="conflicts.length" class="cd-conflicts" role="note" data-testid="twin-conflicts">
-          <p class="cd-conflicts-head">{{ $t('contract.twins.disagree') }}</p>
-          <table class="cd-conflict-table">
-            <thead>
-              <tr>
-                <th scope="col">{{ $t('contract.twins.field') }}</th>
-                <th scope="col" translate="no">{{ 'TED' }}</th>
-                <th scope="col" translate="no">{{ 'BASE' }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="c in conflicts" :key="c.field" :data-testid="`twin-conflict-${c.field}`">
-                <th scope="row">{{ c.label }}</th>
-                <td data-i18n-content>{{ c.ted }}</td>
-                <td data-i18n-content>{{ c.base }}<template v-if="c.pct != null"> ({{ c.pct > 0 ? '+' : '' }}{{ c.pct }}%)</template></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p v-else class="cd-note" data-testid="twin-agree">{{ $t('contract.twins.agree') }}</p>
       </section>
 
       <!-- The outward link to the original TED notice -->
@@ -504,11 +525,11 @@ v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
 </template>
 
 <style scoped>
-.cd-conflicts { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border: 1px solid var(--warning, #b7791f); border-radius: 6px; background: color-mix(in srgb, var(--warning, #b7791f) 8%, transparent); }
-.cd-conflicts-head { font-weight: 600; margin: 0 0 0.4rem; }
-.cd-conflict-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.cd-conflict-table th, .cd-conflict-table td { text-align: left; padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: top; }
-.cd-register, .cd-twins { margin-top: 1.5rem; }
+.cd-register { margin-top: 1.5rem; }
+.cd-sources { margin: -0.75rem 0 1.25rem; }
+.cd-winners { display: inline; list-style: none; padding: 0; margin: 0; }
+.cd-winners li { display: inline; }
+.cd-winners li + li::before { content: '; '; }
 .contract-detail { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem; }
 .cd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .cd-back { color: var(--accent, #2563eb); text-decoration: none; }

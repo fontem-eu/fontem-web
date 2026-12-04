@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Publicado no Portal dos Contratos Públicos português (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Também publicado no TED",
-      "heading_base": "Também publicado no portal português (BASE)",
-      "counted_once": "As duas publicações descrevem este único contrato; os totais contam-no uma vez.",
-      "disagree": "As duas publicações divergem em:",
-      "agree": "As duas publicações coincidem no valor, adjudicatários, procedimento e propostas.",
-      "field": "Campo",
-      "field_value_eur": "Valor",
-      "field_winners": "Adjudicatários",
-      "field_procedure_type": "Procedimento",
-      "field_tenders_received": "Propostas recebidas"
+      "badge_hint": "Publicado no Portal dos Contratos Públicos português (BASE)",
+      "badge_hint_both": "Publicado no TED e no Portal dos Contratos Públicos português (BASE)"
     },
     "register": {
       "heading": "No portal português (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Encerrado",
       "documents": "Peças do procedimento",
       "notice": "Anúncio do procedimento",
-      "open_link": "Abrir"
+      "open_link": "Abrir",
+      "entry": "Registo no portal"
+    },
+    "conflict": {
+      "flag_label": "O TED e o portal (BASE) divergem aqui — mostrar ambos",
+      "heading": "As duas publicações divergem",
+      "source_base": "Portal português (BASE)",
+      "shown": "mostrado",
+      "difference": "Diferença face ao TED: {pct}"
+    },
+    "sources": {
+      "agree": "Publicado no TED e no portal português (BASE); os dois coincidem sempre que ambos indicam um valor.",
+      "disagree": "Publicado no TED e no portal português (BASE). Onde divergem, mostra-se o valor do portal, assinalado com uma bandeira; selecione-a para ver o do TED.",
+      "counted_once": "Os totais contam este contrato uma vez."
+    },
+    "lots": {
+      "heading": "Os seus lotes no portal português (BASE)"
     }
   },
   "contract_detail": {

@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Published in Portugal's public procurement register (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Also published in TED",
-      "heading_base": "Also published in Portugal's register (BASE)",
-      "counted_once": "Both publications describe this one contract; totals count it once.",
-      "disagree": "The two publications disagree on:",
-      "agree": "The two publications agree on value, winners, procedure and tenders.",
-      "field": "Field",
-      "field_value_eur": "Value",
-      "field_winners": "Winners",
-      "field_procedure_type": "Procedure",
-      "field_tenders_received": "Tenders received"
+      "badge_hint": "Published in Portugal's public procurement register (BASE)",
+      "badge_hint_both": "Published in TED and in Portugal's public procurement register (BASE)"
     },
     "register": {
       "heading": "In Portugal's register (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Closed",
       "documents": "Procurement documents",
       "notice": "Procedure notice",
-      "open_link": "Open"
+      "open_link": "Open",
+      "entry": "Entry in the register"
+    },
+    "conflict": {
+      "flag_label": "TED and the register (BASE) disagree here — show both",
+      "heading": "The two publications disagree",
+      "source_base": "Portugal's register (BASE)",
+      "shown": "shown",
+      "difference": "Difference from TED: {pct}"
+    },
+    "sources": {
+      "agree": "Published in TED and in Portugal's register (BASE); the two agree wherever both state a value.",
+      "disagree": "Published in TED and in Portugal's register (BASE). Where the two disagree, the register's value is shown, marked with a flag; select it to see TED's.",
+      "counted_once": "Totals count this contract once."
+    },
+    "lots": {
+      "heading": "Its lots in Portugal's register (BASE)"
     }
   },
   "contract_detail": {

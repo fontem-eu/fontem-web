@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugalska (BASE)",
-      "badge_hint": "Objavljeno v portugalskem registru javnih naročil (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Objavljeno tudi v TED",
-      "heading_base": "Objavljeno tudi v portugalskem registru (BASE)",
-      "counted_once": "Obe objavi opisujeta to eno pogodbo; vsote jo štejejo enkrat.",
-      "disagree": "Objavi se razlikujeta v:",
-      "agree": "Objavi se ujemata glede vrednosti, izbranih ponudnikov, postopka in ponudb.",
-      "field": "Polje",
-      "field_value_eur": "Vrednost",
-      "field_winners": "Izbrani ponudniki",
-      "field_procedure_type": "Postopek",
-      "field_tenders_received": "Prejete ponudbe"
+      "badge_hint": "Objavljeno v portugalskem registru javnih naročil (BASE)",
+      "badge_hint_both": "Objavljeno v TED in v portugalskem registru javnih naročil (BASE)"
     },
     "register": {
       "heading": "V portugalskem registru (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Zaključeno",
       "documents": "Dokumentacija v zvezi z oddajo",
       "notice": "Obvestilo o naročilu",
-      "open_link": "Odpri"
+      "open_link": "Odpri",
+      "entry": "Vnos v registru"
+    },
+    "conflict": {
+      "flag_label": "TED in register (BASE) se tu razlikujeta — prikaži oba",
+      "heading": "Objavi se razlikujeta",
+      "source_base": "Portugalski register (BASE)",
+      "shown": "prikazano",
+      "difference": "Razlika glede na TED: {pct}"
+    },
+    "sources": {
+      "agree": "Objavljeno v TED in v portugalskem registru (BASE); vira se ujemata povsod, kjer oba navajata vrednost.",
+      "disagree": "Objavljeno v TED in v portugalskem registru (BASE). Kjer se razlikujeta, je prikazana vrednost iz registra, označena z zastavico; izberite jo, da vidite vrednost iz TED.",
+      "counted_once": "Seštevki to pogodbo štejejo enkrat."
+    },
+    "lots": {
+      "heading": "Njeni sklopi v portugalskem registru (BASE)"
     }
   },
   "contract_detail": {
