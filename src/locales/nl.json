@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Gepubliceerd in het Portugese register van overheidsopdrachten (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Ook gepubliceerd in TED",
-      "heading_base": "Ook gepubliceerd in het Portugese register (BASE)",
-      "counted_once": "Beide publicaties beschrijven deze ene opdracht; totalen tellen haar één keer.",
-      "disagree": "De twee publicaties verschillen in:",
-      "agree": "De twee publicaties komen overeen in waarde, gegunde partijen, procedure en inschrijvingen.",
-      "field": "Veld",
-      "field_value_eur": "Waarde",
-      "field_winners": "Gegunde partijen",
-      "field_procedure_type": "Procedure",
-      "field_tenders_received": "Ontvangen inschrijvingen"
+      "badge_hint": "Gepubliceerd in het Portugese register van overheidsopdrachten (BASE)",
+      "badge_hint_both": "Gepubliceerd in TED en in het Portugese register van overheidsopdrachten (BASE)"
     },
     "register": {
       "heading": "In het Portugese register (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Afgesloten",
       "documents": "Aanbestedingsstukken",
       "notice": "Aankondiging van opdracht",
-      "open_link": "Openen"
+      "open_link": "Openen",
+      "entry": "Vermelding in het register"
+    },
+    "conflict": {
+      "flag_label": "TED en het register (BASE) verschillen hier — beide tonen",
+      "heading": "De twee publicaties verschillen",
+      "source_base": "Portugees register (BASE)",
+      "shown": "getoond",
+      "difference": "Verschil met TED: {pct}"
+    },
+    "sources": {
+      "agree": "Gepubliceerd in TED en in het Portugese register (BASE); beide stemmen overeen waar beide een waarde vermelden.",
+      "disagree": "Gepubliceerd in TED en in het Portugese register (BASE). Waar ze verschillen, wordt de waarde uit het register getoond, gemarkeerd met een vlag; selecteer die om de waarde uit TED te zien.",
+      "counted_once": "Totalen tellen dit contract één keer."
+    },
+    "lots": {
+      "heading": "De percelen in het Portugese register (BASE)"
     }
   },
   "contract_detail": {

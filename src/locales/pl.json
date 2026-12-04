@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugalia (BASE)",
-      "badge_hint": "Opublikowano w portugalskim rejestrze zamówień publicznych (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Opublikowano również w TED",
-      "heading_base": "Opublikowano również w portugalskim rejestrze (BASE)",
-      "counted_once": "Obie publikacje opisują tę jedną umowę; sumy liczą ją raz.",
-      "disagree": "Obie publikacje różnią się w zakresie:",
-      "agree": "Obie publikacje są zgodne co do wartości, wykonawców, trybu i ofert.",
-      "field": "Pole",
-      "field_value_eur": "Wartość",
-      "field_winners": "Wykonawcy",
-      "field_procedure_type": "Tryb",
-      "field_tenders_received": "Otrzymane oferty"
+      "badge_hint": "Opublikowano w portugalskim rejestrze zamówień publicznych (BASE)",
+      "badge_hint_both": "Opublikowano w TED i w portugalskim rejestrze zamówień publicznych (BASE)"
     },
     "register": {
       "heading": "W portugalskim rejestrze (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Zakończona",
       "documents": "Dokumenty zamówienia",
       "notice": "Ogłoszenie o zamówieniu",
-      "open_link": "Otwórz"
+      "open_link": "Otwórz",
+      "entry": "Wpis w rejestrze"
+    },
+    "conflict": {
+      "flag_label": "TED i rejestr (BASE) różnią się tutaj — pokaż oba",
+      "heading": "Obie publikacje się różnią",
+      "source_base": "Portugalski rejestr (BASE)",
+      "shown": "wyświetlane",
+      "difference": "Różnica względem TED: {pct}"
+    },
+    "sources": {
+      "agree": "Opublikowano w TED i w portugalskim rejestrze (BASE); oba źródła są zgodne wszędzie tam, gdzie oba podają wartość.",
+      "disagree": "Opublikowano w TED i w portugalskim rejestrze (BASE). Tam, gdzie się różnią, wyświetlana jest wartość z rejestru, oznaczona flagą; wybierz ją, aby zobaczyć wartość z TED.",
+      "counted_once": "Sumy liczą tę umowę raz."
+    },
+    "lots": {
+      "heading": "Jej części w portugalskim rejestrze (BASE)"
     }
   },
   "contract_detail": {

@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Objavljeno u portugalskom registru javne nabave (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Objavljeno i u TED-u",
-      "heading_base": "Objavljeno i u portugalskom registru (BASE)",
-      "counted_once": "Obje objave opisuju ovaj jedan ugovor; zbrojevi ga broje jednom.",
-      "disagree": "Dvije se objave razlikuju u:",
-      "agree": "Dvije se objave slažu u vrijednosti, odabranim ponuditeljima, postupku i ponudama.",
-      "field": "Polje",
-      "field_value_eur": "Vrijednost",
-      "field_winners": "Odabrani ponuditelji",
-      "field_procedure_type": "Postupak",
-      "field_tenders_received": "Zaprimljene ponude"
+      "badge_hint": "Objavljeno u portugalskom registru javne nabave (BASE)",
+      "badge_hint_both": "Objavljeno u TED-u i u portugalskom registru javne nabave (BASE)"
     },
     "register": {
       "heading": "U portugalskom registru (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Zatvoreno",
       "documents": "Dokumentacija o nabavi",
       "notice": "Obavijest o nadmetanju",
-      "open_link": "Otvori"
+      "open_link": "Otvori",
+      "entry": "Zapis u registru"
+    },
+    "conflict": {
+      "flag_label": "TED i registar (BASE) ovdje se razlikuju — prikaži oboje",
+      "heading": "Dvije se objave razlikuju",
+      "source_base": "Portugalski registar (BASE)",
+      "shown": "prikazano",
+      "difference": "Razlika u odnosu na TED: {pct}"
+    },
+    "sources": {
+      "agree": "Objavljeno u TED-u i u portugalskom registru (BASE); izvori se slažu svugdje gdje oba navode vrijednost.",
+      "disagree": "Objavljeno u TED-u i u portugalskom registru (BASE). Gdje se razlikuju, prikazuje se vrijednost iz registra, označena zastavicom; odaberite je da biste vidjeli vrijednost iz TED-a.",
+      "counted_once": "Zbrojevi ovaj ugovor broje jednom."
+    },
+    "lots": {
+      "heading": "Njegove grupe u portugalskom registru (BASE)"
     }
   },
   "contract_detail": {

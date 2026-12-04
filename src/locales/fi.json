@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugali (BASE)",
-      "badge_hint": "Julkaistu Portugalin julkisten hankintojen rekisterissä (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Julkaistu myös TEDissä",
-      "heading_base": "Julkaistu myös Portugalin rekisterissä (BASE)",
-      "counted_once": "Molemmat julkaisut kuvaavat tätä yhtä sopimusta; summat laskevat sen kerran.",
-      "disagree": "Julkaisut eroavat seuraavissa:",
-      "agree": "Julkaisut ovat yhtä mieltä arvosta, voittajista, menettelystä ja tarjouksista.",
-      "field": "Kenttä",
-      "field_value_eur": "Arvo",
-      "field_winners": "Voittajat",
-      "field_procedure_type": "Menettely",
-      "field_tenders_received": "Saadut tarjoukset"
+      "badge_hint": "Julkaistu Portugalin julkisten hankintojen rekisterissä (BASE)",
+      "badge_hint_both": "Julkaistu TED:ssä ja Portugalin julkisten hankintojen rekisterissä (BASE)"
     },
     "register": {
       "heading": "Portugalin rekisterissä (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Päättynyt",
       "documents": "Hankinta-asiakirjat",
       "notice": "Hankintailmoitus",
-      "open_link": "Avaa"
+      "open_link": "Avaa",
+      "entry": "Merkintä rekisterissä"
+    },
+    "conflict": {
+      "flag_label": "TED ja rekisteri (BASE) eroavat tässä – näytä molemmat",
+      "heading": "Julkaisut eroavat toisistaan",
+      "source_base": "Portugalin rekisteri (BASE)",
+      "shown": "näytetään",
+      "difference": "Ero TED:iin: {pct}"
+    },
+    "sources": {
+      "agree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE); ne ovat yhtäpitäviä kaikkialla, missä molemmat ilmoittavat arvon.",
+      "disagree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE). Missä ne eroavat, näytetään rekisterin arvo lipulla merkittynä; valitse lippu nähdäksesi TED:n arvon.",
+      "counted_once": "Summat laskevat tämän sopimuksen kerran."
+    },
+    "lots": {
+      "heading": "Sen osat Portugalin rekisterissä (BASE)"
     }
   },
   "contract_detail": {

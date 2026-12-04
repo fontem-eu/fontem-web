@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Veröffentlicht im portugiesischen Register öffentlicher Aufträge (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Auch in TED veröffentlicht",
-      "heading_base": "Auch im portugiesischen Register (BASE) veröffentlicht",
-      "counted_once": "Beide Veröffentlichungen beschreiben diesen einen Vertrag; Summen zählen ihn einmal.",
-      "disagree": "Die beiden Veröffentlichungen weichen ab bei:",
-      "agree": "Die beiden Veröffentlichungen stimmen bei Wert, Zuschlagsempfängern, Verfahren und Angeboten überein.",
-      "field": "Feld",
-      "field_value_eur": "Wert",
-      "field_winners": "Zuschlagsempfänger",
-      "field_procedure_type": "Verfahren",
-      "field_tenders_received": "Eingegangene Angebote"
+      "badge_hint": "Veröffentlicht im portugiesischen Register öffentlicher Aufträge (BASE)",
+      "badge_hint_both": "Veröffentlicht in TED und im portugiesischen Register öffentlicher Aufträge (BASE)"
     },
     "register": {
       "heading": "Im portugiesischen Register (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Abgeschlossen",
       "documents": "Vergabeunterlagen",
       "notice": "Auftragsbekanntmachung",
-      "open_link": "Öffnen"
+      "open_link": "Öffnen",
+      "entry": "Eintrag im Register"
+    },
+    "conflict": {
+      "flag_label": "TED und das Register (BASE) weichen hier ab – beide anzeigen",
+      "heading": "Die beiden Veröffentlichungen weichen ab",
+      "source_base": "Portugiesisches Register (BASE)",
+      "shown": "angezeigt",
+      "difference": "Abweichung von TED: {pct}"
+    },
+    "sources": {
+      "agree": "Veröffentlicht in TED und im portugiesischen Register (BASE); beide stimmen überall dort überein, wo beide einen Wert angeben.",
+      "disagree": "Veröffentlicht in TED und im portugiesischen Register (BASE). Wo sie abweichen, wird der Wert des Registers angezeigt und mit einer Fahne markiert; wählen Sie sie aus, um den Wert aus TED zu sehen.",
+      "counted_once": "Summen zählen diesen Vertrag einmal."
+    },
+    "lots": {
+      "heading": "Seine Lose im portugiesischen Register (BASE)"
     }
   },
   "contract_detail": {

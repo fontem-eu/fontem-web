@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Publicerat i Portugals register över offentlig upphandling (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Även publicerat i TED",
-      "heading_base": "Även publicerat i Portugals register (BASE)",
-      "counted_once": "Båda publiceringarna beskriver detta enda kontrakt; summor räknar det en gång.",
-      "disagree": "De två publiceringarna skiljer sig åt i:",
-      "agree": "De två publiceringarna stämmer överens om värde, vinnare, förfarande och anbud.",
-      "field": "Fält",
-      "field_value_eur": "Värde",
-      "field_winners": "Vinnare",
-      "field_procedure_type": "Förfarande",
-      "field_tenders_received": "Mottagna anbud"
+      "badge_hint": "Publicerat i Portugals register över offentlig upphandling (BASE)",
+      "badge_hint_both": "Publicerat i TED och i det portugisiska registret över offentlig upphandling (BASE)"
     },
     "register": {
       "heading": "I Portugals register (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Avslutat",
       "documents": "Upphandlingsdokument",
       "notice": "Meddelande om upphandling",
-      "open_link": "Öppna"
+      "open_link": "Öppna",
+      "entry": "Post i registret"
+    },
+    "conflict": {
+      "flag_label": "TED och registret (BASE) skiljer sig här – visa båda",
+      "heading": "De två publiceringarna skiljer sig åt",
+      "source_base": "Portugisiskt register (BASE)",
+      "shown": "visas",
+      "difference": "Skillnad mot TED: {pct}"
+    },
+    "sources": {
+      "agree": "Publicerat i TED och i det portugisiska registret (BASE); de två stämmer överens där båda anger ett värde.",
+      "disagree": "Publicerat i TED och i det portugisiska registret (BASE). Där de skiljer sig visas registrets värde, markerat med en flagga; välj den för att se TED:s.",
+      "counted_once": "Summor räknar detta kontrakt en gång."
+    },
+    "lots": {
+      "heading": "Dess delar i det portugisiska registret (BASE)"
     }
   },
   "contract_detail": {

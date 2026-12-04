@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugāle (BASE)",
-      "badge_hint": "Publicēts Portugāles publisko iepirkumu reģistrā (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Publicēts arī TED",
-      "heading_base": "Publicēts arī Portugāles reģistrā (BASE)",
-      "counted_once": "Abas publikācijas apraksta šo vienu līgumu; kopsummās tas tiek skaitīts vienreiz.",
-      "disagree": "Abas publikācijas atšķiras:",
-      "agree": "Abas publikācijas sakrīt vērtībā, uzvarētājos, procedūrā un piedāvājumos.",
-      "field": "Lauks",
-      "field_value_eur": "Vērtība",
-      "field_winners": "Uzvarētāji",
-      "field_procedure_type": "Procedūra",
-      "field_tenders_received": "Saņemtie piedāvājumi"
+      "badge_hint": "Publicēts Portugāles publisko iepirkumu reģistrā (BASE)",
+      "badge_hint_both": "Publicēts TED un Portugāles publisko iepirkumu reģistrā (BASE)"
     },
     "register": {
       "heading": "Portugāles reģistrā (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Slēgts",
       "documents": "Iepirkuma dokumenti",
       "notice": "Paziņojums par līgumu",
-      "open_link": "Atvērt"
+      "open_link": "Atvērt",
+      "entry": "Ieraksts reģistrā"
+    },
+    "conflict": {
+      "flag_label": "TED un reģistrs (BASE) šeit atšķiras — rādīt abus",
+      "heading": "Abas publikācijas atšķiras",
+      "source_base": "Portugāles reģistrs (BASE)",
+      "shown": "parādīts",
+      "difference": "Atšķirība no TED: {pct}"
+    },
+    "sources": {
+      "agree": "Publicēts TED un Portugāles reģistrā (BASE); abi sakrīt visur, kur abi norāda vērtību.",
+      "disagree": "Publicēts TED un Portugāles reģistrā (BASE). Kur tie atšķiras, tiek rādīta reģistra vērtība, atzīmēta ar karodziņu; atlasiet to, lai redzētu TED vērtību.",
+      "counted_once": "Kopsummās šis līgums tiek ieskaitīts vienreiz."
+    },
+    "lots": {
+      "heading": "Tā daļas Portugāles reģistrā (BASE)"
     }
   },
   "contract_detail": {

@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Publicado en el registro portugués de contratos públicos (BASE)"
-    },
-    "twins": {
-      "heading_ted": "También publicado en TED",
-      "heading_base": "También publicado en el registro portugués (BASE)",
-      "counted_once": "Ambas publicaciones describen este único contrato; los totales lo cuentan una vez.",
-      "disagree": "Las dos publicaciones discrepan en:",
-      "agree": "Las dos publicaciones coinciden en valor, adjudicatarios, procedimiento y ofertas.",
-      "field": "Campo",
-      "field_value_eur": "Valor",
-      "field_winners": "Adjudicatarios",
-      "field_procedure_type": "Procedimiento",
-      "field_tenders_received": "Ofertas recibidas"
+      "badge_hint": "Publicado en el registro portugués de contratos públicos (BASE)",
+      "badge_hint_both": "Publicado en TED y en el registro portugués de contratación pública (BASE)"
     },
     "register": {
       "heading": "En el registro portugués (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Cerrado",
       "documents": "Pliegos",
       "notice": "Anuncio del procedimiento",
-      "open_link": "Abrir"
+      "open_link": "Abrir",
+      "entry": "Ficha en el registro"
+    },
+    "conflict": {
+      "flag_label": "TED y el registro (BASE) discrepan aquí: mostrar ambos",
+      "heading": "Las dos publicaciones discrepan",
+      "source_base": "Registro portugués (BASE)",
+      "shown": "mostrado",
+      "difference": "Diferencia respecto a TED: {pct}"
+    },
+    "sources": {
+      "agree": "Publicado en TED y en el registro portugués (BASE); ambos coinciden siempre que los dos indican un valor.",
+      "disagree": "Publicado en TED y en el registro portugués (BASE). Donde discrepan, se muestra el valor del registro, marcado con una bandera; selecciónela para ver el de TED.",
+      "counted_once": "Los totales cuentan este contrato una vez."
+    },
+    "lots": {
+      "heading": "Sus lotes en el registro portugués (BASE)"
     }
   },
   "contract_detail": {

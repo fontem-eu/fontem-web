@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Il-Portugall (BASE)",
-      "badge_hint": "Ippubblikat fir-reġistru Portugiż tal-akkwist pubbliku (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Ippubblikat ukoll fit-TED",
-      "heading_base": "Ippubblikat ukoll fir-reġistru Portugiż (BASE)",
-      "counted_once": "Iż-żewġ pubblikazzjonijiet jiddeskrivu dan il-kuntratt wieħed; it-totali jgħoddu darba.",
-      "disagree": "Iż-żewġ pubblikazzjonijiet ma jaqblux fuq:",
-      "agree": "Iż-żewġ pubblikazzjonijiet jaqblu fuq il-valur, ir-rebbieħa, il-proċedura u l-offerti.",
-      "field": "Qasam",
-      "field_value_eur": "Valur",
-      "field_winners": "Rebbieħa",
-      "field_procedure_type": "Proċedura",
-      "field_tenders_received": "Offerti riċevuti"
+      "badge_hint": "Ippubblikat fir-reġistru Portugiż tal-akkwist pubbliku (BASE)",
+      "badge_hint_both": "Ippubblikat f'TED u fir-reġistru Portugiż tal-akkwist pubbliku (BASE)"
     },
     "register": {
       "heading": "Fir-reġistru Portugiż (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Magħluq",
       "documents": "Dokumenti tal-akkwist",
       "notice": "Avviż tal-proċedura",
-      "open_link": "Iftaħ"
+      "open_link": "Iftaħ",
+      "entry": "Daħla fir-reġistru"
+    },
+    "conflict": {
+      "flag_label": "TED u r-reġistru (BASE) ma jaqblux hawn — uri t-tnejn",
+      "heading": "Iż-żewġ pubblikazzjonijiet ma jaqblux",
+      "source_base": "Ir-reġistru Portugiż (BASE)",
+      "shown": "muri",
+      "difference": "Differenza minn TED: {pct}"
+    },
+    "sources": {
+      "agree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE); it-tnejn jaqblu kull fejn it-tnejn jagħtu valur.",
+      "disagree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE). Fejn ma jaqblux, jintwera l-valur tar-reġistru, immarkat b'bandiera; agħżilha biex tara dak ta' TED.",
+      "counted_once": "It-totali jgħoddu dan il-kuntratt darba."
+    },
+    "lots": {
+      "heading": "Il-lottijiet tiegħu fir-reġistru Portugiż (BASE)"
     }
   },
   "contract_detail": {

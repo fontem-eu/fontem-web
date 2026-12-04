@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portogallo (BASE)",
-      "badge_hint": "Pubblicato nel registro portoghese degli appalti pubblici (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Pubblicato anche in TED",
-      "heading_base": "Pubblicato anche nel registro portoghese (BASE)",
-      "counted_once": "Entrambe le pubblicazioni descrivono questo unico contratto; i totali lo contano una volta.",
-      "disagree": "Le due pubblicazioni divergono su:",
-      "agree": "Le due pubblicazioni concordano su valore, aggiudicatari, procedura e offerte.",
-      "field": "Campo",
-      "field_value_eur": "Valore",
-      "field_winners": "Aggiudicatari",
-      "field_procedure_type": "Procedura",
-      "field_tenders_received": "Offerte ricevute"
+      "badge_hint": "Pubblicato nel registro portoghese degli appalti pubblici (BASE)",
+      "badge_hint_both": "Pubblicato in TED e nel registro portoghese degli appalti pubblici (BASE)"
     },
     "register": {
       "heading": "Nel registro portoghese (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Chiuso",
       "documents": "Documenti di gara",
       "notice": "Bando di gara",
-      "open_link": "Apri"
+      "open_link": "Apri",
+      "entry": "Scheda nel registro"
+    },
+    "conflict": {
+      "flag_label": "TED e il registro (BASE) divergono qui — mostra entrambi",
+      "heading": "Le due pubblicazioni divergono",
+      "source_base": "Registro portoghese (BASE)",
+      "shown": "mostrato",
+      "difference": "Differenza rispetto a TED: {pct}"
+    },
+    "sources": {
+      "agree": "Pubblicato in TED e nel registro portoghese (BASE); i due concordano ovunque entrambi indichino un valore.",
+      "disagree": "Pubblicato in TED e nel registro portoghese (BASE). Dove divergono, è mostrato il valore del registro, segnalato da una bandierina; selezionala per vedere quello di TED.",
+      "counted_once": "I totali contano questo contratto una volta."
+    },
+    "lots": {
+      "heading": "I suoi lotti nel registro portoghese (BASE)"
     }
   },
   "contract_detail": {

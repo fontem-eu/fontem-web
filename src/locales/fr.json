@@ -725,19 +725,8 @@
     },
     "base": {
       "badge": "Portugal (BASE)",
-      "badge_hint": "Publié dans le registre portugais des marchés publics (BASE)"
-    },
-    "twins": {
-      "heading_ted": "Également publié dans TED",
-      "heading_base": "Également publié dans le registre portugais (BASE)",
-      "counted_once": "Les deux publications décrivent ce seul contrat ; les totaux le comptent une fois.",
-      "disagree": "Les deux publications divergent sur :",
-      "agree": "Les deux publications concordent sur la valeur, les attributaires, la procédure et les offres.",
-      "field": "Champ",
-      "field_value_eur": "Valeur",
-      "field_winners": "Attributaires",
-      "field_procedure_type": "Procédure",
-      "field_tenders_received": "Offres reçues"
+      "badge_hint": "Publié dans le registre portugais des marchés publics (BASE)",
+      "badge_hint_both": "Publié dans TED et dans le registre portugais des marchés publics (BASE)"
     },
     "register": {
       "heading": "Dans le registre portugais (BASE)",
@@ -756,7 +745,23 @@
       "closed": "Clos",
       "documents": "Documents de la consultation",
       "notice": "Avis de marché",
-      "open_link": "Ouvrir"
+      "open_link": "Ouvrir",
+      "entry": "Fiche dans le registre"
+    },
+    "conflict": {
+      "flag_label": "TED et le registre (BASE) divergent ici — afficher les deux",
+      "heading": "Les deux publications divergent",
+      "source_base": "Registre portugais (BASE)",
+      "shown": "affiché",
+      "difference": "Écart par rapport à TED : {pct}"
+    },
+    "sources": {
+      "agree": "Publié dans TED et dans le registre portugais (BASE) ; les deux concordent partout où chacun indique une valeur.",
+      "disagree": "Publié dans TED et dans le registre portugais (BASE). Là où ils divergent, la valeur du registre est affichée, signalée par un drapeau ; sélectionnez-le pour voir celle de TED.",
+      "counted_once": "Les totaux comptent ce contrat une fois."
+    },
+    "lots": {
+      "heading": "Ses lots dans le registre portugais (BASE)"
     }
   },
   "contract_detail": {
