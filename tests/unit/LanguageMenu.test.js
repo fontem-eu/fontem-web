@@ -65,6 +65,15 @@ describe('LanguageMenu', () => {
     expect(w.find('[data-testid="header-lang"]').attributes('aria-expanded')).toBe('true')
   })
 
+  it('keeps the code and the names out of translation: they are the same in every language', async () => {
+    const w = await mountMenu()
+    expect(w.find('.lang-code').attributes('translate')).toBe('no')
+    const menu = await open(w)
+    for (const row of menu.querySelectorAll('[role="menuitemradio"]')) {
+      expect(row.querySelector('[translate="no"]')?.textContent).toBe(row.textContent.trim())
+    }
+  })
+
   it('marks the language in use, and focuses it on opening', async () => {
     const w = await mountMenu()
     await open(w)
