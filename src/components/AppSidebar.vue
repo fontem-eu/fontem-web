@@ -28,18 +28,21 @@ onMounted(() => myAnswers.ensureLoaded())
 const showAnswersNav = computed(() => authed.value || myAnswers.items.value.length > 0)
 const user = computed(() => currentUser.value)
 
-// Sections: what you read and look at (Feed, Petitions, Atlas,
-// Dashboards); then, signed in, Data Studio on its own and the things
-// you contribute. Spending was dropped — the always-visible header
-// search covers it. "Stats" (/explore) was dropped too: it was a hub of
-// links to Dashboards, SPARQL and the retired geographic explorer.
+// Sections (2026-12-05, after comparing the site with a news portal's):
+//   read     Home (the front page and the feed), Answers, Petitions
+//   explore  Spending, Countries, Atlas: where you look things up
+//   data     Dashboards, Catalogue: how good the data is, and where it
+//            comes from
+// then, signed in, Data Studio on its own and the things you contribute.
 //
-// Feed is ONE entry. It was three — Feed, Stories, Briefings — for three
+// Spending is back. It had been dropped because the header search covers
+// companies and buyers, but a visitor who does not yet know a name to type
+// had no way in to public money, the subject the site is about. On a phone
+// it is one of the bottom tabs (MobileTabBar).
+//
+// Home is ONE entry. It was three — Feed, Stories, Briefings — for three
 // pages over the same stream; stories-only, briefings-only and a single
 // briefing are filters inside the feed now (?show= / ?briefing=).
-//
-// Atlas and Dashboards sit with the reading entries: they are places
-// you go to look, like the feed.
 //
 // Studio is a section of its own because it carries its project tree
 // with it — always open, not only while you are inside /studio — so
@@ -57,12 +60,17 @@ const ANSWERS_RAIL_LIMIT = 8
 
 const navGroups = computed(() => {
   const groups = [
-    { key: 'view', items: [
-      { key: 'feed', label: t('feed.feed'), path: '/', icon: 'stories' },
+    { key: 'read', items: [
+      { key: 'feed', label: t('nav.home'), path: '/', icon: 'home' },
       { key: 'answers', label: t('nav.answers'), path: '/answers', icon: 'answers' },
       { key: 'petitions', label: t('nav.petitions'), path: '/petitions', icon: 'petitions' },
-      { key: 'atlas', label: t('nav.atlas'), path: '/map', icon: 'map' },
+    ] },
+    { key: 'explore', items: [
+      { key: 'spending', label: t('nav.spending'), path: '/spending', icon: 'spending' },
       { key: 'countries', label: t('nav.countries'), path: '/countries', icon: 'globe' },
+      { key: 'atlas', label: t('nav.atlas'), path: '/map', icon: 'map' },
+    ] },
+    { key: 'data', items: [
       { key: 'dashboards', label: t('nav.dashboards'), path: '/data-quality', icon: 'dashboards' },
       { key: 'catalogue', label: t('nav.catalogue'), path: '/catalogue', icon: 'catalogue' },
     ] },
@@ -283,6 +291,9 @@ function isActive(path) {
   .rail--collapsed .rail-studio { display: block; }
   .rail--collapsed .rail-item { justify-content: flex-start; gap: 0.7rem; padding: 0.55rem 0.6rem; }
   .rail--mobile-open { transform: translateX(0); }
+  /* The drawer ends above the tab bar (MobileTabBar), which stays over
+     it so More can close what it opened. */
+  .rail { padding-bottom: calc(0.75rem + max(var(--cookie-banner-h, 0px), var(--tabbar-h, 0px)) + var(--safe-bottom, 0px)); }
   .rail-collapse-btn { display: none; } /* no icon-collapse on mobile */
   .rail-scrim {
     display: block; position: fixed; inset: 0; top: var(--bezel-h, 3.25rem);

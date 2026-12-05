@@ -2081,7 +2081,11 @@
     "studio": "Datastudio",
     "back_feed": "← Syöte",
     "answers": "Vastaukset",
-    "catalogue": "Luettelo"
+    "catalogue": "Luettelo",
+    "home": "Etusivu",
+    "ask": "Kysy",
+    "more": "Lisää",
+    "tabs": "Pääosiot"
   },
   "not_found": {
     "back_to_home": "Takaisin etusivulle",

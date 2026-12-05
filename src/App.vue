@@ -6,6 +6,7 @@ import { useTheme } from './composables/useTheme.js'
 import { useDocumentMeta } from './composables/useDocumentMeta.js'
 import AppHeader from './components/AppHeader.vue'
 import AppSidebar from './components/AppSidebar.vue'
+import MobileTabBar from './components/MobileTabBar.vue'
 import { useSidebar } from './composables/useSidebar.js'
 import { useVisibleViewportHeight } from './composables/useVisibleViewportHeight.js'
 import AppFooter from './components/AppFooter.vue'
@@ -87,6 +88,9 @@ useVisibleViewportHeight()
         <AppFooter v-if="showFooter" />
       </div>
     </div>
+    <!-- On a phone, the menu: Home, Spending, Countries, Ask, More. Where
+         the rail is (900px and up) it is not drawn. -->
+    <MobileTabBar v-if="showSidebar" />
     <CookieConsentBanner />
     <ToastStack />
     <!-- Guided tours and the "New here?" offer; see OnboardingHost.vue. -->
@@ -115,7 +119,7 @@ useVisibleViewportHeight()
 <style>
 .rate-limited-note {
   position: fixed;
-  bottom: 0;
+  bottom: var(--tabbar-h, 0px);
   left: 0;
   right: 0;
   z-index: 60;
@@ -137,6 +141,14 @@ useVisibleViewportHeight()
   flex-direction: column;
   min-height: 100vh;
   --bezel-h: 3.25rem;
+}
+/* The phone's tab bar (MobileTabBar) is fixed over the bottom of the
+   page: the content ends above it, and so do the other things that sit
+   on the bottom edge (toasts, the rate-limit note, the assistant). */
+:root { --tabbar-h: 0px; }
+@media (max-width: 899px) {
+  :root:has(.app-shell.shell-has-rail) { --tabbar-h: 3.5rem; }
+  .app-shell.shell-has-rail .app-content { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom, 0px)); }
 }
 @media (min-width: 900px) {
   .app-shell.shell-has-rail { --rail-w: 15rem; }

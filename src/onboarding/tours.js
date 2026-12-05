@@ -28,9 +28,12 @@ export const TOURS = {
       { el: 'header-search', key: 'search' },
       { el: 'feed-filter', key: 'feed', only: 'wide' },
       { el: 'nav-atlas', key: 'atlas', only: 'wide' },
-      { el: 'assist-toggle', key: 'assistant' },
+      // On a phone the assistant and the menu are tabs in the bottom bar
+      // (MobileTabBar); the floating button is desktop-only.
+      { el: 'assist-toggle', key: 'assistant', only: 'wide' },
+      { el: 'tab-ask', key: 'assistant', only: 'narrow' },
       { el: 'header-login', key: 'join', only: 'wide' },
-      { el: 'nav-toggle', key: 'menu', only: 'narrow' },
+      { el: 'tab-more', key: 'menu', only: 'narrow' },
     ],
   },
   // Once per account, on the first page after signing in — including for
@@ -44,7 +47,7 @@ export const TOURS = {
       { el: 'nav-my-reports', key: 'stories', only: 'wide' },
       { el: 'notifications-bell', key: 'bell' },
       { el: 'profile-trigger', key: 'profile' },
-      { el: 'nav-toggle', key: 'menu', only: 'narrow' },
+      { el: 'tab-more', key: 'menu', only: 'narrow' },
     ],
   },
   // The first time someone opens the story editor.

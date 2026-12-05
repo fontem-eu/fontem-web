@@ -2081,7 +2081,11 @@
     "studio": "Datastudie",
     "back_feed": "← Feed",
     "answers": "Svar",
-    "catalogue": "Katalog"
+    "catalogue": "Katalog",
+    "home": "Forside",
+    "ask": "Spørg",
+    "more": "Mere",
+    "tabs": "Hovedsektioner"
   },
   "not_found": {
     "back_to_home": "Tilbage til forsiden",

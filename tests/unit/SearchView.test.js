@@ -103,6 +103,26 @@ describe('SearchView', () => {
     expect(text).toContain('Apple story')
   })
 
+  it('names a result\'s country once, in the reader\'s language, not its code twice', async () => {
+    // The graph API sends a company's alpha-3 as both its subtitle and its
+    // country; a card read "POL / POL" (2026-12-05).
+    searchGraph.mockResolvedValue({
+      results: [
+        { type: 'company', id: 'c1', title: 'Siemens Healthcare', subtitle: 'POL', context: '', country: 'POL', date: null, score: 1, meta: {} },
+        { type: 'lobbyist', id: 'L1', title: 'Brauer-Bund', subtitle: '', context: '', country: 'GERMANY', date: null, score: 0, meta: {} },
+      ],
+      counts: { company: 1, lobbyist: 1 },
+      has_more: false,
+    })
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'siemens' })
+    const company = w.find('[data-testid="result-company"]')
+    expect(company.find('.result-subtitle').exists()).toBe(false)
+    expect(company.find('[data-testid="result-country"]').text()).toBe('🇵🇱 Poland')
+    // A country that is not a code stays as it came.
+    expect(w.find('[data-testid="result-lobbyist"] [data-testid="result-country"]').text()).toBe('GERMANY')
+  })
+
   it('renders contextual info on cards (backend context + formatted contract value)', async () => {
     const { w } = await mountAt({ q: 'apple' })
     const contexts = w.findAll('[data-testid="result-context"]').map((n) => n.text())

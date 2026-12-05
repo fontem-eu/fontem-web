@@ -2081,7 +2081,11 @@
     "studio": "Stiúideo Sonraí",
     "back_feed": "← Fotha",
     "answers": "Freagraí",
-    "catalogue": "Catalóg"
+    "catalogue": "Catalóg",
+    "home": "Baile",
+    "ask": "Fiafraigh",
+    "more": "Tuilleadh",
+    "tabs": "Príomhrannóga"
   },
   "not_found": {
     "back_to_home": "Ar ais abhaile",

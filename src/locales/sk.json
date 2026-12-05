@@ -2081,7 +2081,11 @@
     "studio": "Dátové štúdio",
     "back_feed": "← Feed",
     "answers": "Odpovede",
-    "catalogue": "Katalóg"
+    "catalogue": "Katalóg",
+    "home": "Domov",
+    "ask": "Opýtať sa",
+    "more": "Viac",
+    "tabs": "Hlavné sekcie"
   },
   "not_found": {
     "back_to_home": "Späť na domovskú stránku",

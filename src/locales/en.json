@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Feed",
     "answers": "Answers",
-    "catalogue": "Catalogue"
+    "catalogue": "Catalogue",
+    "home": "Home",
+    "ask": "Ask",
+    "more": "More",
+    "tabs": "Main sections"
   },
   "not_found": {
     "back_to_home": "Back to home",

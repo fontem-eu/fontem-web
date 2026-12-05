@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Feed",
     "answers": "Tweġibiet",
-    "catalogue": "Katalgu"
+    "catalogue": "Katalgu",
+    "home": "Dar",
+    "ask": "Staqsi",
+    "more": "Aktar",
+    "tabs": "Taqsimiet ewlenin"
   },
   "not_found": {
     "back_to_home": "Lura lejn id-dar",

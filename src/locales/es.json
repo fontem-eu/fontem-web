@@ -2081,7 +2081,11 @@
     "studio": "Estudio de datos",
     "back_feed": "← Feed",
     "answers": "Respuestas",
-    "catalogue": "Catálogo"
+    "catalogue": "Catálogo",
+    "home": "Inicio",
+    "ask": "Preguntar",
+    "more": "Más",
+    "tabs": "Secciones principales"
   },
   "not_found": {
     "back_to_home": "Volver al inicio",

@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Ροή",
     "answers": "Απαντήσεις",
-    "catalogue": "Κατάλογος"
+    "catalogue": "Κατάλογος",
+    "home": "Αρχική",
+    "ask": "Ρωτήστε",
+    "more": "Περισσότερα",
+    "tabs": "Κύριες ενότητες"
   },
   "not_found": {
     "back_to_home": "Επιστροφή στην αρχική",

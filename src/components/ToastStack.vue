@@ -47,6 +47,9 @@ const toasts = toast._toasts
   /* Sit above the cookie consent banner — the banner publishes its
      rendered height to `--cookie-banner-h` (see CookieConsentBanner). */
   bottom: calc(1rem + var(--cookie-banner-h, 0px));
+  /* On a phone, above the tab bar too (it is under the banner while the
+     banner shows, so the larger of the two is what is in the way). */
+  bottom: calc(1rem + max(var(--cookie-banner-h, 0px), var(--tabbar-h, 0px) + var(--safe-bottom, 0px)));
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

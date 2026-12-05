@@ -2081,7 +2081,11 @@
     "studio": "Podatkovni studio",
     "back_feed": "← Vir",
     "answers": "Odgovori",
-    "catalogue": "Katalog"
+    "catalogue": "Katalog",
+    "home": "Domov",
+    "ask": "Vprašaj",
+    "more": "Več",
+    "tabs": "Glavni razdelki"
   },
   "not_found": {
     "back_to_home": "Nazaj na domačo stran",

@@ -20,6 +20,7 @@ import {
 } from '../api/community.js'
 import { apiError } from '../api/apiError.js'
 import { useAssistantContext } from '../composables/useAssistantContext.js'
+import { useAssistantOpen } from '../composables/useAssistantOpen.js'
 import { useStudioProposal } from '../composables/useStudioProposal.js'
 import { useSidebar } from '../composables/useSidebar.js'
 import { useRoute, useRouter } from 'vue-router'
@@ -328,7 +329,13 @@ function emit(event, payload) {
   return typeof handler === 'function' ? handler(payload) : undefined
 }
 
-const open = ref(false)
+// Shared with the phone's tab bar, which opens the panel from outside it
+// (see useAssistantOpen). A panel starts closed: the shell mounts one, and
+// whatever an earlier one left open is not this one's state. Set here,
+// before the watchers below, so a request handed in before mount
+// (assistRequest, immediate) still opens it.
+const { open } = useAssistantOpen()
+open.value = false
 
 // The built-in model picker. Loaded when the panel is first opened rather
 // than on mount: this component is mounted on every page, and a request
@@ -1561,6 +1568,9 @@ function onMessagesScroll() {
  */
 watch(open, async (isOpen) => {
   if (!isOpen) return
+  // Opened from anywhere (the toggle, the phone's tab bar): the picker
+  // loads on first open, not on mount. loadModels runs once.
+  loadModels()
   await nextTick()
   requestAnimationFrame(() => {
     scrollToBottom()
@@ -2408,6 +2418,13 @@ defineExpose({ applyProposal, messages })
 @media (min-width: 900px) {
   .assist-toggle--rail { left: calc(15rem + 0.75rem); }
   .assist-toggle--rail-collapsed { left: calc(3.5rem + 0.75rem); }
+}
+
+/* Phone: the tab bar's Ask opens the panel (MobileTabBar). The floating
+ * button sat over the text of every page there, so it is not drawn where
+ * the tab bar is — which is wherever the rail would be. */
+@media (max-width: 899px) {
+  .assist-toggle--rail { display: none; }
 }
 
 .assist-toggle:hover,
