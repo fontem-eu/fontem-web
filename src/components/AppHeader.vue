@@ -4,6 +4,8 @@ import { useRouter, useRoute } from 'vue-router'
 import TickerSearch from './TickerSearch.vue'
 import ProfileMenu from './ProfileMenu.vue'
 import SettingsMenu from './SettingsMenu.vue'
+import LanguageMenu from './LanguageMenu.vue'
+import ThemeToggle from './ThemeToggle.vue'
 import NotificationBell from './NotificationBell.vue'
 import MosaicMark from './MosaicMark.vue'
 import { useSidebar } from '../composables/useSidebar.js'
@@ -60,11 +62,19 @@ function onTickerSelect(symbol) {
       <TickerSearch :compact="true" @select="onTickerSelect" />
     </div>
 
-    <div class="header-right">
-      <!-- Gear before identity: display preferences are open to
-           everyone, so they must not sit behind the account surface.
-           Hidden below the rail breakpoint — see .header-settings. -->
-      <div class="header-settings">
+    <div class="header-right" :class="{ 'header-right--visitor': !authed }">
+      <!-- A signed-out visitor: the globe, the theme switch and log in,
+           on every width (log in is a door icon below the rail
+           breakpoint). A reader who opened the site in the wrong language
+           did not find the way to change it (2026-12-05); the gear held
+           it, and only on desktop. -->
+      <template v-if="!authed">
+        <LanguageMenu />
+        <ThemeToggle class="header-icon-button" data-testid="header-theme" />
+      </template>
+      <!-- Signed in: the gear before identity. Hidden below the rail
+           breakpoint — see .header-settings. -->
+      <div v-else class="header-settings">
         <SettingsMenu placement="header" />
       </div>
       <!-- Signed-in only, and on every width: unlike the gear, a reply is
@@ -126,6 +136,10 @@ function onTickerSelect(symbol) {
   }
 }
 .header-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-left: auto; }
+/* A visitor's three icons sit closer on a phone, giving the search box
+   the width. Measured 2026-12-05 at 412px: 226px in every language, where
+   the written-out Log in left 206px in English and 150px in Portuguese. */
+@media (max-width: 899px) { .header-right--visitor { gap: 0.25rem; } }
 
 /* The header gear is desktop-only, at the same 900px breakpoint where
    the rail stops being a drawer.

@@ -8,11 +8,13 @@
  * carries NO account rows: identity lives in ProfileMenu (header) and
  * the account item at the bottom of the rail.
  *
- * Desktop only. It was mounted in the rail too ("Preferences"), for the
- * phone, where the header has no room for it; that button was removed
- * (2026-09-24) and on a phone the same preferences live on /account,
- * which the rail's account row opens — labelled "Log in · Settings"
- * when signed out, so a visitor looking for a language finds it.
+ * Desktop and signed-in only. It was mounted in the rail too
+ * ("Preferences"), for the phone, where the header has no room for it;
+ * that button was removed (2026-09-24) and on a phone the same
+ * preferences live on /account. A signed-out visitor gets the language
+ * (LanguageMenu) and the theme (ThemeToggle) as buttons of their own in
+ * the header on every width instead (2026-12-05): a reader who opened the
+ * site in the wrong language did not find the way to change it.
  *
  * Why it exists: 5dd542d ("lean profile menu") replaced the old
  * PreferencesMenu with ProfileMenu and moved display preferences to
@@ -20,24 +22,23 @@
  * pointing at it reads "Log in" when signed out — so a visitor who
  * wanted a different language had no discoverable way to pick one.
  */
-import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { computed } from 'vue'
 import { useTheme } from '../composables/useTheme.js'
 import { useLang } from '../composables/useLang.js'
 import { useAtlasPalette } from '../composables/useAtlasPalette.js'
+import { useAnchoredMenu } from '../composables/useAnchoredMenu.js'
 import { EU_LANGUAGES } from '../composables/eu-languages.js'
 
 const { isDark, toggle: toggleTheme } = useTheme()
 const { lang, setLang } = useLang()
 const { palette, setPalette, catalog: paletteCatalog } = useAtlasPalette()
 
-const open = ref(false)
-const rootRef = ref(null)
-const triggerRef = ref(null)
-const menuRef = ref(null)
-const menuStyle = ref({})
-// Teleport only once we're on the client: during SSR <body> isn't a
-// mountable target and the menu is closed anyway.
-const mounted = ref(false)
+// Teleported to <body>, placed under the gear and closed on an outside
+// click or Escape: see useAnchoredMenu. The menu is min-width 260.
+const {
+  root: rootRef, trigger: triggerRef, menu: menuRef, open, style: menuStyle,
+  mounted, toggle: toggleOpen,
+} = useAnchoredMenu({ fallbackWidth: 260 })
 
 // Sequential first (the common case), diverging next, auto pinned top.
 const paletteOptions = computed(() => {
@@ -49,41 +50,6 @@ const paletteOptions = computed(() => {
   }
 })
 
-/**
- * The menu is teleported to <body> and positioned in viewport
- * coordinates, so no ancestor's overflow or transform can clip it. (It
- * was written for the rail, whose scroll and drawer transform did; the
- * header's sticky bar is the same risk in a smaller form.)
- */
-// Fallback only — the menu is min-width 260 / max-width 320 and its
-// real width depends on the longest translated label, so clamping
-// against this constant alone let it overhang the viewport (measured
-// 279px at 412px wide, running to x=423). Once it has rendered we
-// re-clamp against the measured width.
-const MENU_W = 260
-function updatePosition() {
-  if (!triggerRef.value) return
-  const r = triggerRef.value.getBoundingClientRect()
-  const vw = globalThis.innerWidth || 0
-  const vh = globalThis.innerHeight || 0
-  const mw = menuRef.value?.offsetWidth || MENU_W
-  // Under the gear, right-aligned to it.
-  menuStyle.value = {
-    position: 'fixed',
-    left: Math.max(8, Math.min(r.right - mw, vw - mw - 8)) + 'px',
-    top: Math.min(r.bottom + 6, Math.max(8, vh - 8)) + 'px',
-  }
-}
-
-async function toggleOpen() {
-  open.value = !open.value
-  if (!open.value) return
-  updatePosition()      // place it before paint, using the fallback width
-  await nextTick()
-  updatePosition()      // re-clamp now that its real width is known
-}
-function closeMenu() { open.value = false }
-
 function onThemeClick() {
   // Stay open: a theme flip is the one setting you want to see land and
   // possibly undo in the same gesture.
@@ -91,32 +57,6 @@ function onThemeClick() {
 }
 function onLangChange(e) { setLang(e.target.value) }
 function onPaletteChange(e) { setPalette(e.target.value) }
-
-function onDocumentClick(event) {
-  // The menu is teleported out of this component's subtree, so testing
-  // rootRef alone would treat a click on the language picker as an
-  // outside click and shut the menu mid-interaction.
-  if (rootRef.value && rootRef.value.contains(event.target)) return
-  if (menuRef.value && menuRef.value.contains(event.target)) return
-  closeMenu()
-}
-function onKeydown(event) { if (event.key === 'Escape') closeMenu() }
-
-onMounted(() => {
-  mounted.value = true
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-  globalThis.addEventListener('resize', updatePosition)
-  // Capture phase: a scroll inside any scrolling container, not only
-  // the window, must move the menu with its trigger.
-  globalThis.addEventListener('scroll', updatePosition, true)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
-  globalThis.removeEventListener('resize', updatePosition)
-  globalThis.removeEventListener('scroll', updatePosition, true)
-})
 </script>
 
 <template>
@@ -227,7 +167,7 @@ onBeforeUnmount(() => {
   z-index: 90;
   overflow: hidden;
 }
-/* Positioned inline, in viewport coordinates, by updatePosition() —
+/* Positioned inline, in viewport coordinates, by useAnchoredMenu —
    the menu is teleported to <body> so there is no positioned ancestor
    to lay it out against. */
 

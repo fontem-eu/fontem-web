@@ -56,10 +56,39 @@ function setLang(code) {
 }
 
 /**
- * Detection order on first load (when nothing is stored):
- *   1. localStorage['gmr-lang']  (user's explicit pick on a prior visit)
- *   2. navigator.language first segment  (browser preference)
- *   3. DEFAULT_LANG ('en')
+ * The first of the system's languages that is one of the 24: what the
+ * browser reports, which is the device's language unless its owner set
+ * the browser's own. `navigator.language` is the top of
+ * `navigator.languages` in a browser, so it goes first; the rest of the
+ * list is the reader's own fallback order (a Japanese system that also
+ * lists English reads English here, not the country it is in).
+ */
+function systemLang() {
+  if (typeof navigator === 'undefined') return null
+  for (const value of [navigator.language, ...(navigator.languages || [])]) {
+    const code = normaliseLang(value)
+    if (code) return code
+  }
+  return null
+}
+
+/**
+ * Which language the page opens in, first match wins:
+ *   1. localStorage['gmr-lang']: the reader's explicit pick, on any visit
+ *   2. the system's languages (systemLang)
+ *   3. the IP country's language (detectGeoLang), only when none of the
+ *      system's languages is one of the 24
+ *   4. DEFAULT_LANG ('en')
+ *
+ * Until 2026-12-05 the IP country came before the system: a Portuguese
+ * reader on a Portuguese phone in France got French, and did not find
+ * how to change it (owner's feedback from a reader).
+ *
+ * index.html's pre-paint script reads only the stored pick and
+ * `navigator.language`, which is the same order for every system whose
+ * first language is one of the 24. It stays as it is because the CSP
+ * allows it by hash (security-headers.conf, pinned by smoke CSP-1); this
+ * runs before the app mounts and settles the rest.
  *
  * Invalid stored values (a code outside EU-24, or garbage) are normalised
  * or dropped silently.
@@ -73,26 +102,22 @@ function init(i18n = null) {
       return
     }
   }
-  // No stored choice: paint with the browser's language immediately,
-  // then let the server's IP-country hint override — a visitor from
-  // France gets French even on an en-US browser. Their first explicit
-  // pick beats both, permanently.
-  if (typeof navigator !== 'undefined' && navigator.language) {
-    const detected = normaliseLang(navigator.language)
-    if (detected) applyLang(detected)
-    else applyLang(DEFAULT_LANG)
-  } else {
-    applyLang(DEFAULT_LANG)
+  const system = systemLang()
+  if (system) {
+    applyLang(system)
+    return
   }
+  applyLang(DEFAULT_LANG)
   detectGeoLang()
 }
 
 /**
  * IP-country language hint (GET /api/geo/client-language, resolved
  * server-side against a local database — the IP never leaves the
- * platform). Session-cached so one visit costs one lookup. Fire and
- * forget: failures leave the browser-language fallback in place, and
- * an explicit pick made while the request is in flight wins.
+ * platform), asked for only when the system names none of the 24.
+ * Session-cached so one visit costs one lookup. Fire and forget:
+ * failures leave the default in place, and an explicit pick made while
+ * the request is in flight wins.
  */
 async function detectGeoLang() {
   if (typeof fetch === 'undefined' || typeof sessionStorage === 'undefined') return
@@ -108,7 +133,7 @@ async function detectGeoLang() {
     // Bail if the user picked explicitly while we were looking up.
     if (typeof localStorage !== 'undefined' && normaliseLang(localStorage.getItem('gmr-lang'))) return
     if (hint && hint !== lang.value) applyLang(hint)
-  } catch { /* no hint — the browser-language fallback stands */ }
+  } catch { /* no hint: the default stands */ }
 }
 
 export function useLang() {

@@ -1,9 +1,12 @@
 <script setup>
 /**
  * Top-right profile surface (bezel). Signed-out: a single Log in / Sign up
- * link. Signed-in: an avatar button opening a lean menu — account settings,
- * AI usage, activity, sign out, and the GDPR actions. Display preferences
- * (theme/lang/palette) live on the /account screen, not here.
+ * link, written out from the rail breakpoint (900px) up and a door with an
+ * arrow below it, where it shares the bar with the globe, the theme switch
+ * and the search box (2026-12-05). Signed-in: an avatar button opening a
+ * lean menu — account settings, AI usage, activity, sign out, and the GDPR
+ * actions. Display preferences (theme/lang/palette) live on the /account
+ * screen, not here.
  *
  * Moderators and admins also get a row into the admin area. The footer has
  * carried that link for a while, but nobody looks in the footer for a tool
@@ -57,8 +60,20 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
 
 <template>
   <div ref="rootRef" class="profile">
-    <router-link v-if="!authed" to="/login" class="profile-login" data-testid="header-login">
-      {{ $t('profile.log_in') }}
+    <router-link
+      v-if="!authed" to="/login" class="profile-login" data-testid="header-login"
+      :aria-label="$t('profile.log_in')" :title="$t('profile.log_in')"
+    >
+      <span class="profile-login-text">{{ $t('profile.log_in') }}</span>
+      <svg
+        class="profile-login-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+        <polyline points="10 17 15 12 10 7" />
+        <line x1="15" y1="12" x2="3" y2="12" />
+      </svg>
     </router-link>
 
     <template v-else>
@@ -111,6 +126,16 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
   font-size: 0.82rem; font-weight: 600; color: var(--text); text-decoration: none; white-space: nowrap;
 }
 .profile-login:hover { border-color: var(--accent); color: var(--accent); }
+.profile-login-icon { display: none; }
+/* Below the rail breakpoint: the door, as square as its neighbours. */
+@media (max-width: 899px) {
+  .profile-login {
+    box-sizing: border-box; width: 2rem; height: 2rem; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .profile-login-text { display: none; }
+  .profile-login-icon { display: block; }
+}
 .profile-trigger { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 999px; display: inline-flex; }
 .profile-menu {
   position: absolute; right: 0; top: calc(100% + 6px); min-width: 15rem;

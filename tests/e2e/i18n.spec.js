@@ -5,13 +5,14 @@ import { test, expect } from '@playwright/test'
  *
  * Regression guard: 5dd542d ("lean profile menu") folded theme /
  * language / palette into the signed-in-only profile surface and moved
- * them to /account. /account stayed public, but the only affordance
- * pointing there reads "Log in" when signed out — so an anonymous
- * visitor had no discoverable way to change language. These specs
- * drive the header gear (desktop) and, on a phone, the drawer's account
- * row — "Log in · Preferences" when signed out — which opens /account,
- * as a genuinely signed-out visitor. The rail's own Preferences button
- * was removed on 2026-09-24.
+ * them to /account, and a visitor had no discoverable way to change
+ * language. Then the header gear held them, on desktop only, and a
+ * Portuguese reader in France still did not find how to leave French
+ * (2026-12-05). So a signed-out visitor now has a globe and a theme
+ * switch in the header on every width, and log in beside them (a door
+ * icon on a phone). The gear is for signed-in users. /account still holds
+ * every preference, the palette included, through the drawer's account
+ * row ("Log in · Preferences").
  *
  * Playwright's default context carries no cookies or localStorage, so
  * every test below is anonymous; `expectAnonymous` asserts that rather
@@ -23,44 +24,29 @@ async function expectAnonymous(page) {
   expect(user).toBeNull()
 }
 
-/**
- * Open the settings popover if it isn't already open. The menu stays
- * open after a preference changes — deliberately, so the effect is
- * visible and undoable in the same gesture — so a bare click on the
- * trigger would toggle it shut on the second interaction.
- */
-async function openSettings(page, trigger = 'settings-trigger') {
-  const menu = page.locator('[data-testid="settings-menu"]')
-  if (!(await menu.isVisible())) await page.locator(`[data-testid="${trigger}"]`).click()
-  await expect(menu).toBeVisible()
+/** Pick a language from the header globe; the menu closes on a pick. */
+async function pickLanguage(page, code) {
+  await page.locator('[data-testid="header-lang"]').click()
+  await expect(page.locator('[data-testid="header-lang-menu"]')).toBeVisible()
+  await page.locator(`[data-testid="header-lang-${code}"]`).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', code)
 }
 
 test.describe('Anonymous display settings', () => {
-  test('an unauthenticated visitor can change the language from the header gear', async ({ page }) => {
+  test('an unauthenticated visitor can change the language from the header globe', async ({ page }) => {
     await page.goto('/')
     await expectAnonymous(page)
 
-    // The gear is present without signing in — this is the regression.
-    const gear = page.locator('[data-testid="settings-trigger"]')
-    await expect(gear).toBeVisible()
+    const globe = page.locator('[data-testid="header-lang"]')
+    await expect(globe).toBeVisible()
 
-    const englishLabel = await gear.getAttribute('aria-label')
-    expect(englishLabel).toBeTruthy()
-
-    await openSettings(page)
-    await page.locator('[data-testid="settings-lang"]').selectOption('fr')
-
-    // <html lang> flips immediately (anti-FOUC + screen-reader).
-    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await pickLanguage(page, 'fr')
     await expectAnonymous(page)
 
     // German is fully translated, so the label must actually resolve to
     // the German string rather than falling back to English.
-    await openSettings(page)
-    await page.locator('[data-testid="settings-lang"]').selectOption('de')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de')
-    await expect(gear).toHaveAttribute('aria-label', 'Einstellungen')
-    expect(englishLabel).not.toBe('Einstellungen')
+    await pickLanguage(page, 'de')
+    await expect(globe).toHaveAttribute('aria-label', 'Sprache')
 
     // The choice survives a reload, still with no account.
     await page.reload()
@@ -80,32 +66,22 @@ test.describe('Anonymous display settings', () => {
     await expectAnonymous(page)
   })
 
-  test('the gear also switches theme and palette with no account', async ({ page }) => {
+  test('the header theme switch flips the theme with no account, and keeps it', async ({ page }) => {
     await page.goto('/')
     await expectAnonymous(page)
-
-    await openSettings(page)
-    const before = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark'))
-
-    await page.locator('[data-testid="settings-theme"]').click()
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
-      .toBe(!before)
-
-    // The palette control is the third anonymous-safe preference.
-    await expect(page.locator('[data-testid="settings-palette"]')).toBeVisible()
+    const dark = () => page.evaluate(() => document.documentElement.classList.contains('dark'))
+    const before = await dark()
+    await page.locator('[data-testid="header-theme"]').click()
+    await expect.poll(dark).toBe(!before)
+    await page.reload()
+    await expect.poll(dark).toBe(!before)
     await expectAnonymous(page)
   })
 
-  test('the settings menu exposes no account actions', async ({ page }) => {
+  test('a visitor gets no gear: the globe and the theme switch replace it', async ({ page }) => {
     await page.goto('/')
-    await openSettings(page)
-    const menu = page.locator('[data-testid="settings-menu"]')
-    // Identity belongs to ProfileMenu; keeping the surfaces separate is
-    // what stops display prefs sliding back behind auth.
-    await expect(menu).not.toContainText(/sign out/i)
-    await expect(menu).not.toContainText(/delete account/i)
+    await expect(page.locator('[data-testid="settings-trigger"]')).toHaveCount(0)
+    await expect(page.locator('[data-testid="header-login"]')).toHaveText('Log in / Sign up')
   })
 })
 
@@ -118,8 +94,7 @@ test.describe('Language switching', () => {
 
     // German uses 2 CLDR forms (one | other); count=0 picks the
     // 'no contracts' form, 1 the singular, 5 the plural.
-    await openSettings(page)
-    await page.locator('[data-testid="settings-lang"]').selectOption('de')
+    await pickLanguage(page, 'de')
     await expect(page.locator('[data-testid="i18n-plural-zero"]')).toContainText('keine Aufträge')
     await expect(page.locator('[data-testid="i18n-plural-one"]')).toContainText('1 Auftrag')
     await expect(page.locator('[data-testid="i18n-plural-many"]')).toContainText('5 Aufträge')
@@ -127,21 +102,35 @@ test.describe('Language switching', () => {
 })
 
 /**
- * Mobile. The header bar at 412px had roughly 6px of slack, so adding
- * the gear to it pushed the search input from 206px to 167px — under
- * the 200px floor responsive.spec.js enforces, i.e. a search box too
- * narrow to type in. The header gear is therefore desktop-only, and on
- * mobile the same preferences are on /account, reached from the
- * drawer's account row. These assert both halves of that trade.
+ * Mobile. At 412px the bar holds the brand, the search box and a visitor's
+ * three icons: globe, theme, and log in as a door. Written out, log in
+ * left the search box 206px in English and 150px in Portuguese; three
+ * 32px icons leave it 226px in every language (measured 2026-12-05).
+ * responsive.spec.js holds the 200px floor.
  */
 test.describe('Anonymous display settings — mobile', () => {
   test.use({ viewport: { width: 412, height: 915 } })
 
-  test('the header gear is not in the mobile bar, and search stays usable', async ({ page }) => {
+  test('the bar has the globe, the theme switch and the door, and search stays usable', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('[data-testid="settings-trigger"]')).toBeHidden()
+    for (const id of ['header-lang', 'header-theme', 'header-login']) {
+      await expect(page.locator(`[data-testid="${id}"]`)).toBeVisible()
+    }
+    await expect(page.locator('[data-testid="settings-trigger"]')).toHaveCount(0)
+    // The door: an icon with the full label as its name, no words in the bar.
+    const login = page.locator('[data-testid="header-login"]')
+    await expect(login).toHaveAttribute('aria-label', 'Log in / Sign up')
+    await expect(login.locator('.profile-login-text')).toBeHidden()
     const box = await page.locator('input[type="search"]').boundingBox()
     expect(box.width).toBeGreaterThan(200)
+  })
+
+  test('a visitor changes the language from the globe on a phone', async ({ page }) => {
+    await page.goto('/')
+    await expectAnonymous(page)
+    await pickLanguage(page, 'pt')
+    await expect(page.locator('[data-testid="header-login"]')).toHaveAttribute('aria-label', 'Iniciar sessão / Registar')
+    await expectAnonymous(page)
   })
 
   test('settings are still reachable from the nav drawer, via the account row', async ({ page }) => {
@@ -160,24 +149,30 @@ test.describe('Anonymous display settings — mobile', () => {
 })
 
 /**
- * The header gear's popover is teleported to <body>; assert it is
- * genuinely on screen and on top, not merely laid out.
+ * The globe's list is teleported to <body>; assert it is genuinely on
+ * screen and on top, not merely laid out. Its last row is the case that
+ * failed: on a first visit the cookie banner covered Română to Svenska.
  */
-test.describe('Settings gear — rendering', () => {
-  test('the header menu is fully on screen and on top', async ({ page }) => {
-    await page.goto('/')
-    await openSettings(page)
-    const menu = page.locator('[data-testid="settings-menu"]')
-    const box = await menu.boundingBox()
-    const vp = page.viewportSize()
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.y).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(vp.width + 1)
-    expect(box.y + box.height).toBeLessThanOrEqual(vp.height + 1)
-    const onTop = await page.evaluate(({ x, y }) => {
-      const el = document.elementFromPoint(x, y)
-      return !!el?.closest('[data-testid="settings-menu"]')
-    }, { x: box.x + box.width / 2, y: box.y + box.height / 2 })
-    expect(onTop).toBe(true)
-  })
+test.describe('Language menu — rendering', () => {
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 412, height: 915 }]) {
+    test(`the globe's list is on screen and on top, last row included (${viewport.width}px)`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      await page.locator('[data-testid="header-lang"]').click()
+      const menu = page.locator('[data-testid="header-lang-menu"]')
+      const box = await menu.boundingBox()
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.y).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1)
+      expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1)
+      const last = page.locator('[data-testid="header-lang-sv"]')
+      await last.scrollIntoViewIfNeeded()
+      const row = await last.boundingBox()
+      const onTop = await page.evaluate(({ x, y }) => {
+        const el = document.elementFromPoint(x, y)
+        return !!el?.closest('[data-testid="header-lang-menu"]')
+      }, { x: row.x + row.width / 2, y: row.y + row.height / 2 })
+      expect(onTop).toBe(true)
+    })
+  }
 })
