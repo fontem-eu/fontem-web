@@ -285,15 +285,15 @@ function isActive(path) {
     transition: transform 0.2s ease;
     z-index: 60;
     box-shadow: 2px 0 12px rgba(0,0,0,0.18);
+    /* The drawer ends above the tab bar (MobileTabBar), which stays over
+       it so More can close what it opened. */
+    padding-bottom: calc(0.75rem + max(var(--cookie-banner-h, 0px), var(--tabbar-h, 0px)) + var(--safe-bottom, 0px));
   }
   .rail--collapsed { width: 15rem; } /* on mobile the drawer always shows labels */
   .rail--collapsed .rail-label { display: inline; }
   .rail--collapsed .rail-studio { display: block; }
   .rail--collapsed .rail-item { justify-content: flex-start; gap: 0.7rem; padding: 0.55rem 0.6rem; }
   .rail--mobile-open { transform: translateX(0); }
-  /* The drawer ends above the tab bar (MobileTabBar), which stays over
-     it so More can close what it opened. */
-  .rail { padding-bottom: calc(0.75rem + max(var(--cookie-banner-h, 0px), var(--tabbar-h, 0px)) + var(--safe-bottom, 0px)); }
   .rail-collapse-btn { display: none; } /* no icon-collapse on mobile */
   .rail-scrim {
     display: block; position: fixed; inset: 0; top: var(--bezel-h, 3.25rem);
