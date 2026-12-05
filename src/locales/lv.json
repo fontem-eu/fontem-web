@@ -2081,7 +2081,11 @@
     "studio": "Datu studija",
     "back_feed": "← Plūsma",
     "answers": "Atbildes",
-    "catalogue": "Katalogs"
+    "catalogue": "Katalogs",
+    "home": "Sākums",
+    "ask": "Jautāt",
+    "more": "Vairāk",
+    "tabs": "Galvenās sadaļas"
   },
   "not_found": {
     "back_to_home": "Atpakaļ uz sākumu",

@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Feed",
     "answers": "Antwoorden",
-    "catalogue": "Catalogus"
+    "catalogue": "Catalogus",
+    "home": "Start",
+    "ask": "Vragen",
+    "more": "Meer",
+    "tabs": "Hoofdonderdelen"
   },
   "not_found": {
     "back_to_home": "Terug naar startpagina",

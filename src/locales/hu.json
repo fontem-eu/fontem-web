@@ -2081,7 +2081,11 @@
     "studio": "Adatstúdió",
     "back_feed": "← Hírfolyam",
     "answers": "Válaszok",
-    "catalogue": "Katalógus"
+    "catalogue": "Katalógus",
+    "home": "Kezdőlap",
+    "ask": "Kérdezz",
+    "more": "Több",
+    "tabs": "Fő részek"
   },
   "not_found": {
     "back_to_home": "Vissza a kezdőlapra",

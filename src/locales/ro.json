@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Flux",
     "answers": "Răspunsuri",
-    "catalogue": "Catalog"
+    "catalogue": "Catalog",
+    "home": "Acasă",
+    "ask": "Întreabă",
+    "more": "Mai mult",
+    "tabs": "Secțiuni principale"
   },
   "not_found": {
     "back_to_home": "Înapoi la pagina principală",

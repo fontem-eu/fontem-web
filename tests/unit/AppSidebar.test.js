@@ -41,18 +41,22 @@ describe('AppSidebar (nav rail)', () => {
   beforeEach(() => { _internal.clearForTests(); localStorage.clear() })
   afterEach(() => { _internal.clearForTests(); localStorage.clear() })
 
-  it('shows one section to anonymous visitors: Feed, Answers, Petitions, Atlas, Countries, Dashboards, Catalogue', async () => {
+  it('shows visitors three sections: what to read, where to look things up, and the data', async () => {
     const { wrapper } = await mountAt('/')
-    expect(groupsOf(wrapper)).toEqual([['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards', 'catalogue']])
+    expect(groupsOf(wrapper)).toEqual([
+      ['feed', 'answers', 'petitions'],
+      ['spending', 'countries', 'atlas'],
+      ['dashboards', 'catalogue'],
+    ])
+    expect(wrapper.find('[data-testid="nav-feed"]').text()).toBe('Home')
     expect(wrapper.find('[data-testid="nav-answers"]').attributes('href')).toBe('/answers')
     // The public answers are for everyone; the list of your own is not.
     expect(wrapper.find('[data-testid="answers-nav"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="nav-spending"]').attributes('href')).toBe('/spending')
     expect(wrapper.find('[data-testid="nav-atlas"]').attributes('href')).toBe('/map')
     expect(wrapper.find('[data-testid="nav-countries"]').attributes('href')).toBe('/countries')
     expect(wrapper.find('[data-testid="nav-dashboards"]').attributes('href')).toBe('/data-quality')
-    // Spending and Stats are gone; Studio and the contribution entries
-    // are signed-in only.
-    expect(wrapper.find('[data-testid="app-nav"]').text()).not.toContain('Spending')
+    // Stats is gone; Studio and the contribution entries are signed-in only.
     expect(wrapper.find('[data-testid="nav-data-stats"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="nav-studio"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="nav-my-reports"]').exists()).toBe(false)
@@ -62,10 +66,10 @@ describe('AppSidebar (nav rail)', () => {
     _internal.setAccessToken('test-token')
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
-    expect(groups).toHaveLength(3)
-    expect(groups[0]).toEqual(['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards', 'catalogue'])
-    expect(groups[1]).toEqual(['studio'])
-    expect(groups[2].slice(0, 1)).toEqual(['my-reports'])
+    expect(groups).toHaveLength(5)
+    expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
+    expect(groups[3]).toEqual(['studio'])
+    expect(groups[4].slice(0, 1)).toEqual(['my-reports'])
   })
 
   it('lists your questions under Answers when signed in, each a link to its answer', async () => {
@@ -107,12 +111,17 @@ describe('AppSidebar (nav rail)', () => {
     expect(head.findComponent({ name: 'Wordmark' }).exists()).toBe(true)
   })
 
+  it('marks Spending active on /spending', async () => {
+    const { wrapper } = await mountAt('/spending')
+    expect(wrapper.find('[data-testid="nav-spending"]').classes()).toContain('active')
+  })
+
   it('marks Dashboards active on /data-quality', async () => {
     const { wrapper } = await mountAt('/data-quality')
     expect(wrapper.find('[data-testid="nav-dashboards"]').classes()).toContain('active')
   })
 
-  it('has one Feed entry, not separate Stories and Briefings entries, signed in or out', async () => {
+  it('has one Home entry, not separate Stories and Briefings entries, signed in or out', async () => {
     // Feed, Stories and Briefings were three entries over one stream;
     // stories-only and briefings-only are filters inside the feed now.
     for (const signedIn of [false, true]) {
@@ -125,7 +134,7 @@ describe('AppSidebar (nav rail)', () => {
     }
   })
 
-  it('keeps Feed active while a filter is applied', async () => {
+  it('keeps Home active while a filter is applied', async () => {
     const { wrapper } = await mountAt('/?show=stories')
     expect(wrapper.find('[data-testid="nav-feed"]').classes()).toContain('active')
   })
@@ -184,7 +193,7 @@ describe('AppSidebar — briefings placement', () => {
     _internal.setAccessToken('test-token')
     const { wrapper } = await mountAt('/')
     expect(wrapper.find('[data-testid="nav-my-briefings"]').attributes('href')).toBe('/briefings')
-    expect(groupsOf(wrapper)[2]).toContain('my-briefings')
+    expect(groupsOf(wrapper).at(-1)).toContain('my-briefings')
   })
 
   it('has no separate entry for reading briefings', async () => {

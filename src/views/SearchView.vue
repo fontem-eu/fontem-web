@@ -29,10 +29,12 @@ import AskAnswer from '../components/AskAnswer.vue'
 import { noteMilestone } from '../composables/useOnboarding.js'
 import { useSearchNear } from '../composables/useSearchNear.js'
 import { fetchNutsRegions } from '../api/nuts.js'
+import { alpha2Of } from '../utils/countryCodes.js'
+import { countryName, flagOf } from '../components/country/countryNames.js'
 
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
 const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'wikidata']
@@ -124,6 +126,16 @@ const merged = computed(() => {
 })
 
 const typeCount = (tp) => counts.value[tp] ?? 0
+
+// A result's country, once, by name: the graph API sends a company's
+// alpha-3 both as its subtitle and as its country, and a card read
+// "POL / POL" (2026-12-05). The name is the browser's, in the reader's
+// language; a code with no alpha-2 stays a code.
+function countryOf(r) {
+  const a2 = alpha2Of(r.country)
+  return { flag: flagOf(a2), name: a2 ? countryName(r.country, a2, r.country, locale.value) : r.country }
+}
+const subtitleOf = (r) => (r.subtitle && r.subtitle !== r.country ? r.subtitle : '')
 
 const EUR = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 })
 
@@ -428,15 +440,15 @@ onMounted(async () => {
                   {{ r.title }}
                   <span v-if="cardLink(r)?.external" class="result-ext" aria-hidden="true">↗</span>
                 </span>
-                <p v-if="r.subtitle" class="result-subtitle">{{ r.subtitle }}</p>
+                <p v-if="subtitleOf(r)" class="result-subtitle">{{ subtitleOf(r) }}</p>
                 <p
-                  v-if="r.subtitle && r.subtitle_is_summary"
+                  v-if="subtitleOf(r) && r.subtitle_is_summary"
                   class="result-note"
                   data-testid="result-machine-summary"
                 >{{ t('search.machine_summary') }}</p>
                 <p v-if="cardContext(r)" class="result-context" data-testid="result-context">{{ cardContext(r) }}</p>
                 <p class="result-meta">
-                  <span v-if="r.country" class="result-country">{{ r.country }}</span>
+                  <span v-if="r.country" class="result-country" data-testid="result-country"><span v-if="countryOf(r).flag" aria-hidden="true">{{ countryOf(r).flag + ' ' }}</span>{{ countryOf(r).name }}</span>
                   <span v-if="r.date" class="result-date">{{ r.date }}</span>
                 </p>
               </div>

@@ -2081,7 +2081,11 @@
     "studio": "Studio danych",
     "back_feed": "← Strumień",
     "answers": "Odpowiedzi",
-    "catalogue": "Katalog"
+    "catalogue": "Katalog",
+    "home": "Start",
+    "ask": "Zapytaj",
+    "more": "Więcej",
+    "tabs": "Główne sekcje"
   },
   "not_found": {
     "back_to_home": "Powrót do strony głównej",

@@ -2081,7 +2081,11 @@
     "studio": "Studio de données",
     "back_feed": "← Flux",
     "answers": "Réponses",
-    "catalogue": "Catalogue"
+    "catalogue": "Catalogue",
+    "home": "Accueil",
+    "ask": "Demander",
+    "more": "Plus",
+    "tabs": "Rubriques principales"
   },
   "not_found": {
     "back_to_home": "Retour à l'accueil",

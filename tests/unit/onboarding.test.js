@@ -103,10 +103,10 @@ describe('the tours', () => {
 
   it('drops a step whose element is missing, hidden or off screen', () => {
     const rect = { 'header-search': { width: 0, height: 0, left: 0, right: 0 },
-      'assist-toggle': { width: 40, height: 40, left: -300, right: -260 } }
+      'tab-ask': { width: 40, height: 40, left: -300, right: -260 } }
     const find = (sel) => {
       const id = sel.match(/"(.+)"/)[1]
-      if (id === 'nav-toggle') return null
+      if (id === 'tab-more') return null
       const r = rect[id] || { width: 40, height: 40, left: 10, right: 50 }
       return { getBoundingClientRect: () => r }
     }

@@ -2081,7 +2081,11 @@
     "studio": "Data Studio",
     "back_feed": "← Flöde",
     "answers": "Svar",
-    "catalogue": "Katalog"
+    "catalogue": "Katalog",
+    "home": "Hem",
+    "ask": "Fråga",
+    "more": "Mer",
+    "tabs": "Huvudavsnitt"
   },
   "not_found": {
     "back_to_home": "Tillbaka till start",

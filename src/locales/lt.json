@@ -2081,7 +2081,11 @@
     "studio": "Duomenų studija",
     "back_feed": "← Srautas",
     "answers": "Atsakymai",
-    "catalogue": "Katalogas"
+    "catalogue": "Katalogas",
+    "home": "Pradžia",
+    "ask": "Klausti",
+    "more": "Daugiau",
+    "tabs": "Pagrindiniai skyriai"
   },
   "not_found": {
     "back_to_home": "Atgal į pradžią",
