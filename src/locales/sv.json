@@ -3734,7 +3734,13 @@
     "biggest_title": "Veckans största kontrakt",
     "biggest_sub": "I hela Europa de senaste sju dagarna, efter värde",
     "local_sub": "De största kontrakten som tilldelats de senaste två veckorna",
-    "who_wins": "Vem vinner mest"
+    "who_wins": "Vem vinner mest",
+    "figures_label": "Publicerade kontrakt, dag för dag",
+    "stat_contracts": "Kontrakt",
+    "stat_value": "Värde",
+    "stat_countries": "Länder",
+    "biggest_of_day": "Dagens största",
+    "earlier_days": "Tidigare dagar"
   },
   "briefing_names": {
     "public_investment": "Offentliga investeringar"

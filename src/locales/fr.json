@@ -3734,7 +3734,13 @@
     "biggest_title": "Les plus gros marchés de la semaine",
     "biggest_sub": "Dans toute l'Europe ces sept derniers jours, par montant",
     "local_sub": "Les plus gros marchés attribués ces deux dernières semaines",
-    "who_wins": "Qui remporte le plus"
+    "who_wins": "Qui remporte le plus",
+    "figures_label": "Marchés publiés, jour par jour",
+    "stat_contracts": "Marchés",
+    "stat_value": "Montant",
+    "stat_countries": "Pays",
+    "biggest_of_day": "Le plus gros du jour",
+    "earlier_days": "Jours précédents"
   },
   "briefing_names": {
     "public_investment": "Investissement public"

@@ -3734,7 +3734,13 @@
     "biggest_title": "A hét legnagyobb szerződései",
     "biggest_sub": "Egész Európában az elmúlt hét napban, érték szerint",
     "local_sub": "Az elmúlt két hétben odaítélt legnagyobb szerződések",
-    "who_wins": "Ki nyer a legtöbbet"
+    "who_wins": "Ki nyer a legtöbbet",
+    "figures_label": "Közzétett szerződések napról napra",
+    "stat_contracts": "Szerződések",
+    "stat_value": "Érték",
+    "stat_countries": "Országok",
+    "biggest_of_day": "A nap legnagyobbja",
+    "earlier_days": "Korábbi napok"
   },
   "briefing_names": {
     "public_investment": "Közberuházások"

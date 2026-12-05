@@ -3734,7 +3734,13 @@
     "biggest_title": "Biggest contracts this week",
     "biggest_sub": "Across Europe in the last seven days, by value",
     "local_sub": "The largest contracts awarded in the last two weeks",
-    "who_wins": "Who wins the most"
+    "who_wins": "Who wins the most",
+    "figures_label": "Contracts published, day by day",
+    "stat_contracts": "Contracts",
+    "stat_value": "Value",
+    "stat_countries": "Countries",
+    "biggest_of_day": "Biggest of the day",
+    "earlier_days": "Earlier days"
   },
   "briefing_names": {
     "public_investment": "Public investment"

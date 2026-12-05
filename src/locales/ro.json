@@ -3734,7 +3734,13 @@
     "biggest_title": "Cele mai mari contracte ale săptămânii",
     "biggest_sub": "În toată Europa în ultimele șapte zile, după valoare",
     "local_sub": "Cele mai mari contracte atribuite în ultimele două săptămâni",
-    "who_wins": "Cine câștigă cel mai mult"
+    "who_wins": "Cine câștigă cel mai mult",
+    "figures_label": "Contracte publicate, zi de zi",
+    "stat_contracts": "Contracte",
+    "stat_value": "Valoare",
+    "stat_countries": "Țări",
+    "biggest_of_day": "Cel mai mare al zilei",
+    "earlier_days": "Zilele anterioare"
   },
   "briefing_names": {
     "public_investment": "Investiții publice"

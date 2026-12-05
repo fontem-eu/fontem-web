@@ -3734,7 +3734,13 @@
     "biggest_title": "Nedēļas lielākie līgumi",
     "biggest_sub": "Visā Eiropā pēdējās septiņās dienās, pēc vērtības",
     "local_sub": "Lielākie pēdējās divās nedēļās piešķirtie līgumi",
-    "who_wins": "Kurš uzvar visvairāk"
+    "who_wins": "Kurš uzvar visvairāk",
+    "figures_label": "Publicētie līgumi pa dienām",
+    "stat_contracts": "Līgumi",
+    "stat_value": "Vērtība",
+    "stat_countries": "Valstis",
+    "biggest_of_day": "Dienas lielākais",
+    "earlier_days": "Iepriekšējās dienas"
   },
   "briefing_names": {
     "public_investment": "Publiskie ieguldījumi"

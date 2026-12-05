@@ -3734,7 +3734,13 @@
     "biggest_title": "Didžiausios savaitės sutartys",
     "biggest_sub": "Visoje Europoje per pastarąsias septynias dienas, pagal vertę",
     "local_sub": "Didžiausios per pastarąsias dvi savaites sudarytos sutartys",
-    "who_wins": "Kas laimi daugiausia"
+    "who_wins": "Kas laimi daugiausia",
+    "figures_label": "Paskelbtos sutartys pagal dienas",
+    "stat_contracts": "Sutartys",
+    "stat_value": "Vertė",
+    "stat_countries": "Šalys",
+    "biggest_of_day": "Dienos didžiausia",
+    "earlier_days": "Ankstesnės dienos"
   },
   "briefing_names": {
     "public_investment": "Viešosios investicijos"

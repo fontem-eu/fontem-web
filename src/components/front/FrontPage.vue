@@ -8,6 +8,7 @@
  * looking like everything else. Compared with a news portal's front page,
  * what was missing was a lead, a ranking and something close to home.
  *
+ *   figures    the latest day's contracts at a glance (FiguresStrip)
  *   lead       the newest data story, big, and two more under it
  *   biggest    Europe's five biggest contracts of the last seven days
  *   local      the visitor's country: its four biggest of the last two
@@ -21,6 +22,7 @@ import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLang } from '../../composables/useLang.js'
 import { useFrontPage } from './useFrontPage.js'
+import FiguresStrip from './FiguresStrip.vue'
 import { alpha2Of } from '../../utils/countryCodes.js'
 import { countryName, flagOf } from '../country/countryNames.js'
 
@@ -118,6 +120,8 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
 
 <template>
   <section v-if="shown" class="front" data-testid="front-page" :aria-label="$t('front.label')">
+    <!-- The latest day's contracts, at a glance: it loads on its own. -->
+    <FiguresStrip />
     <div class="front-top" :class="{ 'front-top--two': lead && biggest.length }">
       <article v-if="lead" class="front-lead" data-testid="front-lead">
         <p class="front-kicker"><span aria-hidden="true">◆</span> {{ $t('feed.data_story') }}</p>

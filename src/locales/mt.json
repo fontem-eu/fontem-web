@@ -3734,7 +3734,13 @@
     "biggest_title": "L-akbar kuntratti tal-ġimgħa",
     "biggest_sub": "Madwar l-Ewropa fl-aħħar sebat ijiem, skont il-valur",
     "local_sub": "L-akbar kuntratti mogħtija fl-aħħar ġimagħtejn",
-    "who_wins": "Min jirbaħ l-aktar"
+    "who_wins": "Min jirbaħ l-aktar",
+    "figures_label": "Kuntratti ppubblikati, jum b'jum",
+    "stat_contracts": "Kuntratti",
+    "stat_value": "Valur",
+    "stat_countries": "Pajjiżi",
+    "biggest_of_day": "L-akbar tal-jum",
+    "earlier_days": "Jiem preċedenti"
   },
   "briefing_names": {
     "public_investment": "Investiment pubbliku"

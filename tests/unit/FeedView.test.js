@@ -26,6 +26,8 @@ vi.mock('../../src/composables/useBriefingStream.js', () => ({
 vi.mock('../../src/api/geo.js', () => ({
   fetchClientRegion: vi.fn(() => Promise.resolve({ nuts0: null })),
 }))
+// The front page's figures strip loads on its own; not under test here.
+vi.mock('../../src/api/contracts.js', () => ({ fetchDailyFigures: vi.fn(() => Promise.resolve({ days: [], biggest: null })) }))
 // Site-wide discussions exist: the home feed must still not show them.
 vi.mock('../../src/api/discussions.js', () => ({
   recentDiscussions: vi.fn(() => Promise.resolve({

@@ -3734,7 +3734,13 @@
     "biggest_title": "Największe zamówienia tygodnia",
     "biggest_sub": "W całej Europie w ostatnich siedmiu dniach, według wartości",
     "local_sub": "Największe zamówienia udzielone w ostatnich dwóch tygodniach",
-    "who_wins": "Kto wygrywa najwięcej"
+    "who_wins": "Kto wygrywa najwięcej",
+    "figures_label": "Opublikowane zamówienia, dzień po dniu",
+    "stat_contracts": "Zamówienia",
+    "stat_value": "Wartość",
+    "stat_countries": "Kraje",
+    "biggest_of_day": "Największe dnia",
+    "earlier_days": "Poprzednie dni"
   },
   "briefing_names": {
     "public_investment": "Inwestycje publiczne"

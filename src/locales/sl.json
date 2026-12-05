@@ -3734,7 +3734,13 @@
     "biggest_title": "Največje pogodbe tedna",
     "biggest_sub": "V vsej Evropi v zadnjih sedmih dneh, po vrednosti",
     "local_sub": "Največje pogodbe, oddane v zadnjih dveh tednih",
-    "who_wins": "Kdo dobi največ"
+    "who_wins": "Kdo dobi največ",
+    "figures_label": "Objavljene pogodbe po dnevih",
+    "stat_contracts": "Pogodbe",
+    "stat_value": "Vrednost",
+    "stat_countries": "Države",
+    "biggest_of_day": "Največja dneva",
+    "earlier_days": "Prejšnji dnevi"
   },
   "briefing_names": {
     "public_investment": "Javne naložbe"

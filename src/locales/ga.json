@@ -3734,7 +3734,13 @@
     "biggest_title": "Na conarthaí is mó an tseachtain seo",
     "biggest_sub": "Ar fud na hEorpa le seacht lá anuas, de réir luacha",
     "local_sub": "Na conarthaí is mó a bronnadh le coicís anuas",
-    "who_wins": "Cé is mó a bhuann"
+    "who_wins": "Cé is mó a bhuann",
+    "figures_label": "Conarthaí foilsithe, lá i ndiaidh lae",
+    "stat_contracts": "Conarthaí",
+    "stat_value": "Luach",
+    "stat_countries": "Tíortha",
+    "biggest_of_day": "An ceann is mó den lá",
+    "earlier_days": "Laethanta roimhe seo"
   },
   "briefing_names": {
     "public_investment": "Infheistíocht phoiblí"

@@ -3734,7 +3734,13 @@
     "biggest_title": "Ugens største kontrakter",
     "biggest_sub": "I hele Europa de seneste syv dage, efter værdi",
     "local_sub": "De største kontrakter tildelt de seneste to uger",
-    "who_wins": "Hvem vinder mest"
+    "who_wins": "Hvem vinder mest",
+    "figures_label": "Offentliggjorte kontrakter dag for dag",
+    "stat_contracts": "Kontrakter",
+    "stat_value": "Værdi",
+    "stat_countries": "Lande",
+    "biggest_of_day": "Dagens største",
+    "earlier_days": "Tidligere dage"
   },
   "briefing_names": {
     "public_investment": "Offentlige investeringer"
