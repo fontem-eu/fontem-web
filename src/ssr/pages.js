@@ -267,7 +267,7 @@ function party(objOrName, idKey, flatId, flatName) {
 const partyCell = (p, toPath) => (p.id ? link(toPath(p.id), p.name) : esc(p.name))
 
 function contractTitleCell(c) {
-  const id = c.ted_notice_id || c.notice_id
+  const id = c.ted_notice_id || c.notice_id || c.contract_key
   const title = c.title || c.title_original || c.ted_publication_number || id
   return id ? link(paths.contract(id), title) : esc(title)
 }
@@ -528,6 +528,7 @@ function contractFacts(c, ctx) {
   const buyer = c.authority || {}
   const integ = c.integrity || {}
   const notice = c.ted_publication_number || id
+  const entry = c.register?.source_url
   return facts([
     ['Buyer', buyer.authority_id ? link(paths.authority(buyer.authority_id), buyer.name) : esc(buyer.name || '')],
     ['Supplier', supplierFact(c)],
@@ -538,21 +539,26 @@ function contractFacts(c, ctx) {
     ['Tenders received', integ.tenders_received ? esc(int(integ.tenders_received)) : ''],
     ['Main CPV code', esc(c.cpv_main || '')],
     ['Framework agreement', c.framework || integ.is_framework ? 'Part of a framework agreement' : ''],
-    ['TED notice', c.ted_url ? ext(c.ted_url, notice) : esc(notice)],
+    ['TED notice', c.ted_url ? ext(c.ted_url, notice) : esc(notice || '')],
+    // Portugal's register (BASE): its own entry for the contract.
+    ['Register entry', entry ? ext(entry, `BASE ${c.register.source_id || ''}`.trim()) : ''],
   ])
 }
 
 function contractCrumbs(c, ctx, title) {
   const buyer = c.authority || {}
-  const id = c.ted_notice_id
+  const id = c.ted_notice_id || c.contract_key
   if (buyer.authority_id) return [['Dargle', '/'], [buyer.name || 'Buyer', paths.authority(buyer.authority_id)], [title, paths.contract(id)]]
   const code = buyer.country || c.contractor?.country
   return [['Dargle', '/'], ...countryCrumb(ctx, code), [title, paths.contract(id)]]
 }
 
 export function contractPage(c, ctx = {}) {
-  if (!c?.ted_notice_id) return notFoundPage('contract')
-  const title = c.title || c.title_original || `Contract ${c.ted_notice_id}`
+  // A TED contract by its notice; a register's (Portugal's BASE), which has
+  // none, by its contract_key ("base-pt:11486932").
+  const id = c?.ted_notice_id || c?.contract_key
+  if (!id) return notFoundPage('contract')
+  const title = c.title || c.title_original || `Contract ${id}`
   const sentence = contractSentence(c, title)
   const original = c.title_original === title ? '' : c.title_original
   const quarantine = c.value_quarantine_reason
@@ -564,7 +570,7 @@ export function contractPage(c, ctx = {}) {
   return page({
     title: `${title} — Dargle`,
     description: sentence,
-    canonicalPath: paths.contract(c.ted_notice_id || c.contract_key),
+    canonicalPath: paths.contract(id),
     crumbs: contractCrumbs(c, ctx, title),
     body,
   })
