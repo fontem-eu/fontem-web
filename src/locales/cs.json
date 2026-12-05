@@ -3726,5 +3726,17 @@
     "all_countries": "Všechny země",
     "no_source": "Zatím nic nenalezeno",
     "access": "Přístup"
+  },
+  "front": {
+    "label": "Výběr",
+    "latest": "Nejnovější",
+    "more_stories": "Další datové příběhy",
+    "biggest_title": "Největší zakázky týdne",
+    "biggest_sub": "Celá Evropa za posledních sedm dní, podle hodnoty",
+    "local_sub": "Největší zakázky zadané za poslední dva týdny",
+    "who_wins": "Kdo vyhrává nejvíc"
+  },
+  "briefing_names": {
+    "public_investment": "Veřejné investice"
   }
 }

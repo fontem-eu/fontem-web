@@ -3726,5 +3726,17 @@
     "all_countries": "Il-pajjiżi kollha",
     "no_source": "Għadu ma ġie identifikat xejn",
     "access": "Aċċess"
+  },
+  "front": {
+    "label": "Punti ewlenin",
+    "latest": "L-aħħar",
+    "more_stories": "Aktar stejjer bid-data",
+    "biggest_title": "L-akbar kuntratti tal-ġimgħa",
+    "biggest_sub": "Madwar l-Ewropa fl-aħħar sebat ijiem, skont il-valur",
+    "local_sub": "L-akbar kuntratti mogħtija fl-aħħar ġimagħtejn",
+    "who_wins": "Min jirbaħ l-aktar"
+  },
+  "briefing_names": {
+    "public_investment": "Investiment pubbliku"
   }
 }

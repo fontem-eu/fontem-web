@@ -3726,5 +3726,17 @@
     "all_countries": "Kõik riigid",
     "no_source": "Veel midagi ei leitud",
     "access": "Juurdepääs"
+  },
+  "front": {
+    "label": "Esiletõstetud",
+    "latest": "Viimased",
+    "more_stories": "Veel andmelugusid",
+    "biggest_title": "Nädala suurimad lepingud",
+    "biggest_sub": "Kogu Euroopas viimase seitsme päeva jooksul, väärtuse järgi",
+    "local_sub": "Viimase kahe nädala suurimad sõlmitud lepingud",
+    "who_wins": "Kes võidab kõige rohkem"
+  },
+  "briefing_names": {
+    "public_investment": "Avalikud investeeringud"
   }
 }

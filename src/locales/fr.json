@@ -3726,5 +3726,17 @@
     "all_countries": "Tous les pays",
     "no_source": "Rien d'identifié pour l'instant",
     "access": "Accès"
+  },
+  "front": {
+    "label": "À la une",
+    "latest": "Les plus récents",
+    "more_stories": "Autres récits de données",
+    "biggest_title": "Les plus gros marchés de la semaine",
+    "biggest_sub": "Dans toute l'Europe ces sept derniers jours, par montant",
+    "local_sub": "Les plus gros marchés attribués ces deux dernières semaines",
+    "who_wins": "Qui remporte le plus"
+  },
+  "briefing_names": {
+    "public_investment": "Investissement public"
   }
 }

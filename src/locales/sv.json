@@ -3726,5 +3726,17 @@
     "all_countries": "Alla länder",
     "no_source": "Inget identifierat ännu",
     "access": "Åtkomst"
+  },
+  "front": {
+    "label": "I fokus",
+    "latest": "Senaste",
+    "more_stories": "Fler databerättelser",
+    "biggest_title": "Veckans största kontrakt",
+    "biggest_sub": "I hela Europa de senaste sju dagarna, efter värde",
+    "local_sub": "De största kontrakten som tilldelats de senaste två veckorna",
+    "who_wins": "Vem vinner mest"
+  },
+  "briefing_names": {
+    "public_investment": "Offentliga investeringar"
   }
 }

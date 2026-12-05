@@ -3726,5 +3726,17 @@
     "all_countries": "Alle lande",
     "no_source": "Intet fundet endnu",
     "access": "Adgang"
+  },
+  "front": {
+    "label": "Højdepunkter",
+    "latest": "Seneste",
+    "more_stories": "Flere datahistorier",
+    "biggest_title": "Ugens største kontrakter",
+    "biggest_sub": "I hele Europa de seneste syv dage, efter værdi",
+    "local_sub": "De største kontrakter tildelt de seneste to uger",
+    "who_wins": "Hvem vinder mest"
+  },
+  "briefing_names": {
+    "public_investment": "Offentlige investeringer"
   }
 }

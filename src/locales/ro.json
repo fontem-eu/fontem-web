@@ -3726,5 +3726,17 @@
     "all_countries": "Toate țările",
     "no_source": "Încă nu s-a identificat nimic",
     "access": "Acces"
+  },
+  "front": {
+    "label": "Repere",
+    "latest": "Cele mai noi",
+    "more_stories": "Mai multe povești cu date",
+    "biggest_title": "Cele mai mari contracte ale săptămânii",
+    "biggest_sub": "În toată Europa în ultimele șapte zile, după valoare",
+    "local_sub": "Cele mai mari contracte atribuite în ultimele două săptămâni",
+    "who_wins": "Cine câștigă cel mai mult"
+  },
+  "briefing_names": {
+    "public_investment": "Investiții publice"
   }
 }

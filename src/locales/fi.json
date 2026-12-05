@@ -3726,5 +3726,17 @@
     "all_countries": "Kaikki maat",
     "no_source": "Mitään ei ole vielä löydetty",
     "access": "Saatavuus"
+  },
+  "front": {
+    "label": "Nostot",
+    "latest": "Uusimmat",
+    "more_stories": "Lisää datatarinoita",
+    "biggest_title": "Viikon suurimmat sopimukset",
+    "biggest_sub": "Koko Euroopassa viimeisten seitsemän päivän aikana, arvon mukaan",
+    "local_sub": "Viimeisten kahden viikon aikana tehdyt suurimmat sopimukset",
+    "who_wins": "Kuka voittaa eniten"
+  },
+  "briefing_names": {
+    "public_investment": "Julkiset investoinnit"
   }
 }

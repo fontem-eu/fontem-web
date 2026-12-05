@@ -3726,5 +3726,17 @@
     "all_countries": "All countries",
     "no_source": "Nothing identified yet",
     "access": "Access"
+  },
+  "front": {
+    "label": "Highlights",
+    "latest": "Latest",
+    "more_stories": "More data stories",
+    "biggest_title": "Biggest contracts this week",
+    "biggest_sub": "Across Europe in the last seven days, by value",
+    "local_sub": "The largest contracts awarded in the last two weeks",
+    "who_wins": "Who wins the most"
+  },
+  "briefing_names": {
+    "public_investment": "Public investment"
   }
 }

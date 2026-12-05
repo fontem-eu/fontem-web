@@ -3726,5 +3726,17 @@
     "all_countries": "Minden ország",
     "no_source": "Még semmit nem azonosítottunk",
     "access": "Hozzáférés"
+  },
+  "front": {
+    "label": "Kiemelt",
+    "latest": "Legfrissebb",
+    "more_stories": "További adattörténetek",
+    "biggest_title": "A hét legnagyobb szerződései",
+    "biggest_sub": "Egész Európában az elmúlt hét napban, érték szerint",
+    "local_sub": "Az elmúlt két hétben odaítélt legnagyobb szerződések",
+    "who_wins": "Ki nyer a legtöbbet"
+  },
+  "briefing_names": {
+    "public_investment": "Közberuházások"
   }
 }

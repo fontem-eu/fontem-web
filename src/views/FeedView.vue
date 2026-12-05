@@ -4,12 +4,15 @@ import {
 } from 'vue'
 import { useLang } from '../composables/useLang.js'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { listReports, listAllTags } from '../api/community.js'
 import { loadBriefingStream } from '../composables/useBriefingStream.js'
 import BriefingCard from '../components/BriefingCard.vue'
 import StoryCard from '../components/StoryCard.vue'
 import GettingStartedCard from '../components/GettingStartedCard.vue'
+import FrontPage from '../components/front/FrontPage.vue'
 import { briefingLink } from '../utils/briefingLink.js'
+import { briefingName } from '../utils/briefingName.js'
 import { interleaveFeed, feedKey } from '../utils/feedOrder.js'
 import { loadNutsLabels, nutsLabel } from '../composables/useNutsLabels.js'
 import { isAuthed } from '../api/session.js'
@@ -82,6 +85,10 @@ const wantBriefings = computed(() =>
 // ── Tags ──────────────────────────────────────────────────────────
 const allTags = ref([])
 const { toggle, isFollowing } = useFollowedTags()
+
+// A briefing's name in the reader's language, where the platform names it.
+const i18n = useI18n()
+const nameOf = (b) => briefingName(i18n, b.slug, b.name)
 // The last tag is remembered, so leaving for a story and coming back
 // keeps the filter even though the story's back link carries no ?tag=.
 const {
@@ -417,10 +424,16 @@ const SHOW_OPTIONS = [
 const emptyMessage = computed(() =>
   show.value === 'briefings' ? 'feed.nothing_here_briefings' : 'feed.nothing_here')
 
-const title = computed(() => ({
+// The unfiltered home page opens with a front page (FrontPage): a lead
+// story, the week's biggest contracts and the reader's country. The feed
+// follows it as "Latest". A filtered feed is a list the reader asked for,
+// and gets the list alone.
+const isFront = computed(() => show.value === 'all' && !briefingSlug.value && !activeTag.value)
+
+const title = computed(() => (isFront.value ? 'front.latest' : ({
   stories: 'nav.stories',
   briefings: 'nav.briefings',
-}[show.value] || 'feed.feed'))
+}[show.value] || 'feed.feed')))
 const subtitle = computed(() => ({
   stories: 'feed.public_data_stories_from_the_community_n',
   briefings: 'feed.briefings_sub',
@@ -428,8 +441,11 @@ const subtitle = computed(() => ({
 </script>
 
 <template>
-  <div class="feed" data-testid="feed">
-    <h1 class="feed-title">{{ $t(title) }}</h1>
+  <div class="feed" :class="{ 'feed--front': isFront }" data-testid="feed">
+    <FrontPage v-if="isFront" />
+    <!-- Under the front page the feed is a section of the page, not its
+         subject: its title is a second-level heading there. -->
+    <component :is="isFront ? 'h2' : 'h1'" class="feed-title" data-testid="feed-title">{{ $t(title) }}</component>
     <p class="feed-sub">{{ $t(subtitle) }}</p>
 
     <!-- Signed in and not done yet: the eight things worth doing first. -->
@@ -459,7 +475,7 @@ const subtitle = computed(() => ({
         @change="setBriefing($event.target.value)"
       >
         <option value="">{{ $t('feed.all_briefings') }}</option>
-        <option v-for="b in availableBriefings" :key="b.slug" :value="b.slug">{{ b.name }}</option>
+        <option v-for="b in availableBriefings" :key="b.slug" :value="b.slug">{{ nameOf(b) }}</option>
       </select>
     </div>
 
@@ -555,6 +571,11 @@ const subtitle = computed(() => ({
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
+/* The front page takes the width a wide screen has; the list under it
+   keeps its reading measure. */
+.feed--front { max-width: 1180px; }
+.feed--front > :not(.front) { max-width: 800px; margin-left: auto; margin-right: auto; }
+.feed--front > .feed-title { margin-top: 0.5rem; }
 .feed-title {
   font-size: 1.4rem;
   font-weight: 700;

@@ -3726,5 +3726,17 @@
     "all_countries": "Všetky krajiny",
     "no_source": "Zatiaľ nič nenájdené",
     "access": "Prístup"
+  },
+  "front": {
+    "label": "Výber",
+    "latest": "Najnovšie",
+    "more_stories": "Ďalšie dátové príbehy",
+    "biggest_title": "Najväčšie zákazky týždňa",
+    "biggest_sub": "V celej Európe za posledných sedem dní, podľa hodnoty",
+    "local_sub": "Najväčšie zákazky zadané za posledné dva týždne",
+    "who_wins": "Kto vyhráva najviac"
+  },
+  "briefing_names": {
+    "public_investment": "Verejné investície"
   }
 }

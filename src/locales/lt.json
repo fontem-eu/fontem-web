@@ -3726,5 +3726,17 @@
     "all_countries": "Visos šalys",
     "no_source": "Kol kas nieko nenustatyta",
     "access": "Prieiga"
+  },
+  "front": {
+    "label": "Išskirta",
+    "latest": "Naujausia",
+    "more_stories": "Daugiau duomenų istorijų",
+    "biggest_title": "Didžiausios savaitės sutartys",
+    "biggest_sub": "Visoje Europoje per pastarąsias septynias dienas, pagal vertę",
+    "local_sub": "Didžiausios per pastarąsias dvi savaites sudarytos sutartys",
+    "who_wins": "Kas laimi daugiausia"
+  },
+  "briefing_names": {
+    "public_investment": "Viešosios investicijos"
   }
 }

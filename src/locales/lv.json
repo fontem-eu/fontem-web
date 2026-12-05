@@ -3726,5 +3726,17 @@
     "all_countries": "Visas valstis",
     "no_source": "Vēl nekas nav atrasts",
     "access": "Piekļuve"
+  },
+  "front": {
+    "label": "Izceltais",
+    "latest": "Jaunākais",
+    "more_stories": "Vairāk datu stāstu",
+    "biggest_title": "Nedēļas lielākie līgumi",
+    "biggest_sub": "Visā Eiropā pēdējās septiņās dienās, pēc vērtības",
+    "local_sub": "Lielākie pēdējās divās nedēļās piešķirtie līgumi",
+    "who_wins": "Kurš uzvar visvairāk"
+  },
+  "briefing_names": {
+    "public_investment": "Publiskie ieguldījumi"
   }
 }
