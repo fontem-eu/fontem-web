@@ -76,9 +76,10 @@ function onMenuKeydown(event) {
         <line x1="2" y1="12" x2="22" y2="12" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-      <!-- The language in use, beside the globe, where there is room. A
-           code, not words: translate="no" keeps it out of the i18n audit
-           (smoke I18N-PAGES) and away from a browser's page translation. -->
+      <!-- The language in use, beside the globe, where there is room. It is
+           a code, not words, so it is marked as not to be translated: the
+           i18n audit (smoke I18N-PAGES) skips it, and so does a browser's
+           page translation. -->
       <span class="lang-code" aria-hidden="true" translate="no">{{ lang }}</span>
     </button>
 
