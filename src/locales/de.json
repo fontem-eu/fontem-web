@@ -2080,7 +2080,8 @@
     "stories": "Stories",
     "studio": "Daten-Studio",
     "back_feed": "← Feed",
-    "answers": "Antworten"
+    "answers": "Antworten",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Zurück zur Startseite",
@@ -3698,5 +3699,28 @@
     "shares": "{count} Anteile",
     "since": "seit {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog der Datenquellen",
+    "intro": "Alle Datensätze und Datenquellen, die wir nutzen, nutzen wollen oder geprüft haben, und ob sie übernommen wurden.",
+    "credits_note": "Wer jede Quelle veröffentlicht, unter welcher Lizenz und wie sie zu zitieren ist, steht auf der",
+    "credits_link": "Seite Datenquellen",
+    "load_error": "Der Katalog konnte nicht geladen werden. Bitte später erneut versuchen.",
+    "status_loaded": "Geladen",
+    "status_planned": "Geplant",
+    "status_not_loaded": "Nicht geladen",
+    "status_restricted": "Eingeschränkt",
+    "global_title": "EU-weite und weltweite Quellen",
+    "national_title": "Quellen nach Land",
+    "national_intro": "Manche Arten von Quellen gibt es in jedem Land, jeweils national betrieben. Ein Land ohne Eintrag haben wir noch nicht geprüft; es heißt nicht, dass es dort keine gibt.",
+    "scope_eu": "EU-weit",
+    "scope_worldwide": "Weltweit",
+    "scope_national": "National",
+    "website": "Website",
+    "last_loaded": "zuletzt geladen {date}",
+    "country": "Land",
+    "all_countries": "Alle Länder",
+    "no_source": "Noch nichts gefunden",
+    "access": "Zugang"
   }
 }

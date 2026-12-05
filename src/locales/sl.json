@@ -2080,7 +2080,8 @@
     "stories": "Zgodbe",
     "studio": "Podatkovni studio",
     "back_feed": "← Vir",
-    "answers": "Odgovori"
+    "answers": "Odgovori",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Nazaj na domačo stran",
@@ -3698,5 +3699,28 @@
     "shares": "{count} deležev",
     "since": "od {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog virov podatkov",
+    "intro": "Vsi nabori in viri podatkov, ki jih uporabljamo, jih nameravamo uporabljati ali smo jih ocenili, in ali so prevzeti.",
+    "credits_note": "Kdo objavlja posamezni vir, pod katero licenco in kako ga navajati, je na",
+    "credits_link": "strani Viri podatkov",
+    "load_error": "Kataloga ni bilo mogoče naložiti. Poskusite znova pozneje.",
+    "status_loaded": "Naloženo",
+    "status_planned": "Načrtovano",
+    "status_not_loaded": "Ni naloženo",
+    "status_restricted": "Omejeno",
+    "global_title": "Viri za vso EU in vse svetovne",
+    "national_title": "Viri po državah",
+    "national_intro": "Nekatere vrste virov obstajajo v vsaki državi, vsakega vodijo na nacionalni ravni. Država brez vnosa je država, ki je še nismo pregledali, ne država, za katero vemo, da ga nima.",
+    "scope_eu": "Vsa EU",
+    "scope_worldwide": "Svetovno",
+    "scope_national": "Nacionalno",
+    "website": "Spletno mesto",
+    "last_loaded": "nazadnje naloženo {date}",
+    "country": "Država",
+    "all_countries": "Vse države",
+    "no_source": "Zaenkrat nič najdenega",
+    "access": "Dostop"
   }
 }

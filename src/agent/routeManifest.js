@@ -59,6 +59,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/communications/:film(so-much-noise)/:lang([a-z]{2})': "One of Dargle's films in one language, as a share link opens it: the Communications page with that language picked.",
   '/communications': "Dargle's films: the one-minute introduction, with a choice of the 24 EU languages, and a walkthrough of how the platform is built.",
   '/sources': 'Every data source the platform uses: what it is used for and how it is fetched, and its publisher, licence and the citation the publisher asks for.',
+  '/catalogue': 'The source catalogue: every dataset and data source the platform uses, plans to use or has assessed, with whether it has been taken in (loaded, planned, not loaded, restricted). Worldwide and EU-wide sources by theme, then each kind of national source (company register, beneficial-ownership register, procurement portal, filed accounts, major holdings...) with its instance in each country.',
 
   '/briefings': 'Browse briefings — curated subjects you can watch to get new findings as they appear.',
   '/petitions': 'Browse and sign public petitions.',

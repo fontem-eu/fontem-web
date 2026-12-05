@@ -2080,7 +2080,8 @@
     "stories": "Histoires",
     "studio": "Studio de données",
     "back_feed": "← Flux",
-    "answers": "Réponses"
+    "answers": "Réponses",
+    "catalogue": "Catalogue"
   },
   "not_found": {
     "back_to_home": "Retour à l'accueil",
@@ -3698,5 +3699,28 @@
     "shares": "{count} parts",
     "since": "depuis le {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalogue des sources de données",
+    "intro": "Chaque jeu et source de données que nous utilisons, prévoyons d'utiliser ou avons examiné, et s'il a été intégré.",
+    "credits_note": "Qui publie chaque source que nous utilisons, sous quelle licence et comment la citer : voir la",
+    "credits_link": "page Sources de données",
+    "load_error": "Le catalogue n'a pas pu être chargé. Veuillez réessayer plus tard.",
+    "status_loaded": "Chargée",
+    "status_planned": "Prévue",
+    "status_not_loaded": "Non chargée",
+    "status_restricted": "Restreinte",
+    "global_title": "Sources à l'échelle de l'UE et mondiales",
+    "national_title": "Sources par pays",
+    "national_intro": "Certains types de source existent dans chaque pays, chacun géré au niveau national. Un pays sans rien dans la liste est un pays que nous n'avons pas encore examiné, pas un pays dont on sait qu'il n'en a pas.",
+    "scope_eu": "Toute l'UE",
+    "scope_worldwide": "Monde",
+    "scope_national": "Nationale",
+    "website": "Site web",
+    "last_loaded": "dernier chargement {date}",
+    "country": "Pays",
+    "all_countries": "Tous les pays",
+    "no_source": "Rien d'identifié pour l'instant",
+    "access": "Accès"
   }
 }

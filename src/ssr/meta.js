@@ -28,6 +28,7 @@ const TITLES = {
   '/login': 'Sign in — Dargle',
   '/communications': 'Communications — Dargle',
   '/sources': 'Data sources — Dargle',
+  '/catalogue': 'Catalogue of data sources — Dargle',
   '/answers': 'Answers — questions checked against the data — Dargle',
 }
 
@@ -42,6 +43,7 @@ const DESCRIPTIONS = {
   '/login': 'Sign in to Dargle to publish data stories, raise issues, and save your research.',
   '/communications': "Dargle's films: a one-minute introduction in all 24 EU languages, and a look at how the platform is built.",
   '/sources': 'Every data source Dargle uses, what we use it for and how, with its publisher, licence and the citation the publisher asks for.',
+  '/catalogue': 'Every dataset and data source Dargle uses, plans to use or has assessed, and for each country its company register, beneficial-ownership register, procurement portal and more: what exists and whether it has been taken in.',
   '/answers': "Questions about public spending, EU funds, companies and lobbying, answered by Dargle's assistant from the data, with charts and the sources of every figure.",
 }
 

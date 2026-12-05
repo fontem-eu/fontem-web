@@ -2080,7 +2080,8 @@
     "stories": "Berättelser",
     "studio": "Data Studio",
     "back_feed": "← Flöde",
-    "answers": "Svar"
+    "answers": "Svar",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Tillbaka till start",
@@ -3698,5 +3699,28 @@
     "shares": "{count} andelar",
     "since": "sedan {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog över datakällor",
+    "intro": "Alla datamängder och datakällor vi använder, planerar att använda eller har bedömt, och om de har lästs in.",
+    "credits_note": "Vem som publicerar varje källa, under vilken licens och hur den ska citeras finns på",
+    "credits_link": "sidan Datakällor",
+    "load_error": "Katalogen kunde inte läsas in. Försök igen senare.",
+    "status_loaded": "Inläst",
+    "status_planned": "Planerad",
+    "status_not_loaded": "Inte inläst",
+    "status_restricted": "Begränsad",
+    "global_title": "Källor för hela EU och hela världen",
+    "national_title": "Källor per land",
+    "national_intro": "Vissa slags källor finns i varje land och drivs nationellt. Ett land utan något listat är ett land vi ännu inte har undersökt, inte ett land som veterligen saknar en.",
+    "scope_eu": "Hela EU",
+    "scope_worldwide": "Hela världen",
+    "scope_national": "Nationell",
+    "website": "Webbplats",
+    "last_loaded": "senast inläst {date}",
+    "country": "Land",
+    "all_countries": "Alla länder",
+    "no_source": "Inget identifierat ännu",
+    "access": "Åtkomst"
   }
 }

@@ -2080,7 +2080,8 @@
     "stories": "Verhalen",
     "studio": "Data Studio",
     "back_feed": "← Feed",
-    "answers": "Antwoorden"
+    "answers": "Antwoorden",
+    "catalogue": "Catalogus"
   },
   "not_found": {
     "back_to_home": "Terug naar startpagina",
@@ -3698,5 +3699,28 @@
     "shares": "{count} aandelen",
     "since": "sinds {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalogus van gegevensbronnen",
+    "intro": "Elke dataset en gegevensbron die we gebruiken, willen gebruiken of hebben beoordeeld, en of die is ingelezen.",
+    "credits_note": "Wie elke bron publiceert, onder welke licentie en hoe die te citeren, staat op de",
+    "credits_link": "pagina Gegevensbronnen",
+    "load_error": "De catalogus kon niet worden geladen. Probeer het later opnieuw.",
+    "status_loaded": "Ingelezen",
+    "status_planned": "Gepland",
+    "status_not_loaded": "Niet ingelezen",
+    "status_restricted": "Beperkt",
+    "global_title": "EU-brede en wereldwijde bronnen",
+    "national_title": "Bronnen per land",
+    "national_intro": "Sommige soorten bronnen bestaan in elk land, elk nationaal beheerd. Een land zonder vermelding is een land dat we nog niet hebben bekeken, niet een land waarvan bekend is dat het er geen heeft.",
+    "scope_eu": "EU-breed",
+    "scope_worldwide": "Wereldwijd",
+    "scope_national": "Nationaal",
+    "website": "Website",
+    "last_loaded": "laatst ingelezen {date}",
+    "country": "Land",
+    "all_countries": "Alle landen",
+    "no_source": "Nog niets gevonden",
+    "access": "Toegang"
   }
 }

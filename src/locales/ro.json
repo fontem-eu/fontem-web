@@ -2080,7 +2080,8 @@
     "stories": "Povești",
     "studio": "Data Studio",
     "back_feed": "← Flux",
-    "answers": "Răspunsuri"
+    "answers": "Răspunsuri",
+    "catalogue": "Catalog"
   },
   "not_found": {
     "back_to_home": "Înapoi la pagina principală",
@@ -3698,5 +3699,28 @@
     "shares": "{count} părți sociale",
     "since": "din {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalogul surselor de date",
+    "intro": "Toate seturile și sursele de date pe care le folosim, plănuim să le folosim sau le-am evaluat, și dacă au fost preluate.",
+    "credits_note": "Cine publică fiecare sursă, sub ce licență și cum se citează găsiți pe",
+    "credits_link": "pagina Surse de date",
+    "load_error": "Catalogul nu a putut fi încărcat. Încercați din nou mai târziu.",
+    "status_loaded": "Încărcată",
+    "status_planned": "Planificată",
+    "status_not_loaded": "Neîncărcată",
+    "status_restricted": "Restricționată",
+    "global_title": "Surse la nivelul UE și la nivel mondial",
+    "national_title": "Surse pe țări",
+    "national_intro": "Unele tipuri de surse există în fiecare țară, fiecare gestionată la nivel național. O țară fără nimic în listă este o țară pe care nu am examinat-o încă, nu una despre care se știe că nu are.",
+    "scope_eu": "Toată UE",
+    "scope_worldwide": "Mondial",
+    "scope_national": "Național",
+    "website": "Site web",
+    "last_loaded": "ultima încărcare {date}",
+    "country": "Țară",
+    "all_countries": "Toate țările",
+    "no_source": "Încă nu s-a identificat nimic",
+    "access": "Acces"
   }
 }

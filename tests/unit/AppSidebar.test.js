@@ -41,9 +41,9 @@ describe('AppSidebar (nav rail)', () => {
   beforeEach(() => { _internal.clearForTests(); localStorage.clear() })
   afterEach(() => { _internal.clearForTests(); localStorage.clear() })
 
-  it('shows one section to anonymous visitors: Feed, Answers, Petitions, Atlas, Countries, Dashboards', async () => {
+  it('shows one section to anonymous visitors: Feed, Answers, Petitions, Atlas, Countries, Dashboards, Catalogue', async () => {
     const { wrapper } = await mountAt('/')
-    expect(groupsOf(wrapper)).toEqual([['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards']])
+    expect(groupsOf(wrapper)).toEqual([['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards', 'catalogue']])
     expect(wrapper.find('[data-testid="nav-answers"]').attributes('href')).toBe('/answers')
     // The public answers are for everyone; the list of your own is not.
     expect(wrapper.find('[data-testid="answers-nav"]').exists()).toBe(false)
@@ -63,7 +63,7 @@ describe('AppSidebar (nav rail)', () => {
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
     expect(groups).toHaveLength(3)
-    expect(groups[0]).toEqual(['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards'])
+    expect(groups[0]).toEqual(['feed', 'answers', 'petitions', 'atlas', 'countries', 'dashboards', 'catalogue'])
     expect(groups[1]).toEqual(['studio'])
     expect(groups[2].slice(0, 1)).toEqual(['my-reports'])
   })

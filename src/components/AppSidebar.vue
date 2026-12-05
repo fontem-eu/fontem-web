@@ -64,6 +64,7 @@ const navGroups = computed(() => {
       { key: 'atlas', label: t('nav.atlas'), path: '/map', icon: 'map' },
       { key: 'countries', label: t('nav.countries'), path: '/countries', icon: 'globe' },
       { key: 'dashboards', label: t('nav.dashboards'), path: '/data-quality', icon: 'dashboards' },
+      { key: 'catalogue', label: t('nav.catalogue'), path: '/catalogue', icon: 'catalogue' },
     ] },
   ]
   if (authed.value) {

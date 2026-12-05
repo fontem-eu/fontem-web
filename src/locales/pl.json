@@ -2080,7 +2080,8 @@
     "stories": "Historie",
     "studio": "Studio danych",
     "back_feed": "← Strumień",
-    "answers": "Odpowiedzi"
+    "answers": "Odpowiedzi",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Powrót do strony głównej",
@@ -3698,5 +3699,28 @@
     "shares": "{count} udziałów",
     "since": "od {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog źródeł danych",
+    "intro": "Wszystkie zbiory i źródła danych, z których korzystamy, planujemy korzystać lub które oceniliśmy, oraz informacja, czy zostały wczytane.",
+    "credits_note": "Kto publikuje każde źródło, na jakiej licencji i jak je cytować, podano na",
+    "credits_link": "stronie Źródła danych",
+    "load_error": "Nie udało się wczytać katalogu. Spróbuj ponownie później.",
+    "status_loaded": "Wczytane",
+    "status_planned": "Planowane",
+    "status_not_loaded": "Niewczytane",
+    "status_restricted": "Ograniczone",
+    "global_title": "Źródła ogólnounijne i światowe",
+    "national_title": "Źródła według kraju",
+    "national_intro": "Niektóre rodzaje źródeł istnieją w każdym kraju i są prowadzone na poziomie krajowym. Kraj bez żadnego wpisu to kraj, którego jeszcze nie sprawdziliśmy, a nie kraj, o którym wiadomo, że takiego źródła nie ma.",
+    "scope_eu": "Cała UE",
+    "scope_worldwide": "Światowe",
+    "scope_national": "Krajowe",
+    "website": "Strona internetowa",
+    "last_loaded": "ostatnio wczytane {date}",
+    "country": "Kraj",
+    "all_countries": "Wszystkie kraje",
+    "no_source": "Jeszcze nic nie znaleziono",
+    "access": "Dostęp"
   }
 }

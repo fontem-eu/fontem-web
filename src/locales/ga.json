@@ -2080,7 +2080,8 @@
     "stories": "Scéalta",
     "studio": "Stiúideo Sonraí",
     "back_feed": "← Fotha",
-    "answers": "Freagraí"
+    "answers": "Freagraí",
+    "catalogue": "Catalóg"
   },
   "not_found": {
     "back_to_home": "Ar ais abhaile",
@@ -3698,5 +3699,28 @@
     "shares": "{count} scair",
     "since": "ó {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalóg na bhfoinsí sonraí",
+    "intro": "Gach tacar sonraí agus foinse sonraí a úsáidimid, a bhfuil sé beartaithe againn a úsáid nó a ndearnamar measúnú air, agus cé acu atá sé lódáilte nó nach bhfuil.",
+    "credits_note": "Cé a fhoilsíonn gach foinse, faoi cén ceadúnas agus conas í a lua, tá sé ar an",
+    "credits_link": "leathanach Foinsí sonraí",
+    "load_error": "Níorbh fhéidir an catalóg a lódáil. Bain triail eile as ar ball.",
+    "status_loaded": "Lódáilte",
+    "status_planned": "Beartaithe",
+    "status_not_loaded": "Gan lódáil",
+    "status_restricted": "Srianta",
+    "global_title": "Foinsí ar fud an AE agus ar fud an domhain",
+    "national_title": "Foinsí de réir tíre",
+    "national_intro": "Tá roinnt cineálacha foinse i ngach tír, gach ceann á reáchtáil go náisiúnta. Is tír nár scrúdaíomar fós í tír gan aon rud liostaithe, ní tír a bhfuil a fhios nach bhfuil aon cheann aici.",
+    "scope_eu": "Ar fud an AE",
+    "scope_worldwide": "Ar fud an domhain",
+    "scope_national": "Náisiúnta",
+    "website": "Suíomh gréasáin",
+    "last_loaded": "lódáilte go deireanach {date}",
+    "country": "Tír",
+    "all_countries": "Gach tír",
+    "no_source": "Níl aon rud aitheanta fós",
+    "access": "Rochtain"
   }
 }

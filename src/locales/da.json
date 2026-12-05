@@ -2080,7 +2080,8 @@
     "stories": "Historier",
     "studio": "Datastudie",
     "back_feed": "← Feed",
-    "answers": "Svar"
+    "answers": "Svar",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Tilbage til forsiden",
@@ -3698,5 +3699,28 @@
     "shares": "{count} andele",
     "since": "siden {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog over datakilder",
+    "intro": "Alle datasæt og datakilder, vi bruger, planlægger at bruge eller har undersøgt, og om de er indlæst.",
+    "credits_note": "Hvem der udgiver hver kilde, under hvilken licens og hvordan den citeres, står på",
+    "credits_link": "siden Datakilder",
+    "load_error": "Kataloget kunne ikke indlæses. Prøv igen senere.",
+    "status_loaded": "Indlæst",
+    "status_planned": "Planlagt",
+    "status_not_loaded": "Ikke indlæst",
+    "status_restricted": "Begrænset",
+    "global_title": "Kilder for hele EU og hele verden",
+    "national_title": "Kilder efter land",
+    "national_intro": "Nogle typer kilder findes i alle lande og drives nationalt. Et land uden noget på listen er et land, vi endnu ikke har undersøgt, ikke et land, der vides ikke at have noget.",
+    "scope_eu": "Hele EU",
+    "scope_worldwide": "Hele verden",
+    "scope_national": "National",
+    "website": "Websted",
+    "last_loaded": "senest indlæst {date}",
+    "country": "Land",
+    "all_countries": "Alle lande",
+    "no_source": "Intet fundet endnu",
+    "access": "Adgang"
   }
 }

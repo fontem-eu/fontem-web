@@ -2080,7 +2080,8 @@
     "stories": "Istorijos",
     "studio": "Duomenų studija",
     "back_feed": "← Srautas",
-    "answers": "Atsakymai"
+    "answers": "Atsakymai",
+    "catalogue": "Katalogas"
   },
   "not_found": {
     "back_to_home": "Atgal į pradžią",
@@ -3698,5 +3699,28 @@
     "shares": "{count} akcijų",
     "since": "nuo {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Duomenų šaltinių katalogas",
+    "intro": "Visi duomenų rinkiniai ir šaltiniai, kuriuos naudojame, planuojame naudoti ar įvertinome, ir ar jie įkelti.",
+    "credits_note": "Kas skelbia kiekvieną šaltinį, pagal kokią licenciją ir kaip jį cituoti, nurodyta",
+    "credits_link": "puslapyje „Duomenų šaltiniai“",
+    "load_error": "Katalogo įkelti nepavyko. Bandykite vėliau.",
+    "status_loaded": "Įkeltas",
+    "status_planned": "Suplanuotas",
+    "status_not_loaded": "Neįkeltas",
+    "status_restricted": "Ribotas",
+    "global_title": "Visos ES ir pasauliniai šaltiniai",
+    "national_title": "Šaltiniai pagal šalį",
+    "national_intro": "Kai kurių rūšių šaltinių yra kiekvienoje šalyje, kiekvienas tvarkomas nacionaliniu lygiu. Šalis, prie kurios nieko nenurodyta, yra šalis, kurios dar neištyrėme, o ne šalis, kurioje žinoma, kad nieko nėra.",
+    "scope_eu": "Visa ES",
+    "scope_worldwide": "Pasaulinis",
+    "scope_national": "Nacionalinis",
+    "website": "Svetainė",
+    "last_loaded": "paskutinį kartą įkelta {date}",
+    "country": "Šalis",
+    "all_countries": "Visos šalys",
+    "no_source": "Kol kas nieko nenustatyta",
+    "access": "Prieiga"
   }
 }

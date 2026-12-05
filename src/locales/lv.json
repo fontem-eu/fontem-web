@@ -2080,7 +2080,8 @@
     "stories": "Stāsti",
     "studio": "Datu studija",
     "back_feed": "← Plūsma",
-    "answers": "Atbildes"
+    "answers": "Atbildes",
+    "catalogue": "Katalogs"
   },
   "not_found": {
     "back_to_home": "Atpakaļ uz sākumu",
@@ -3698,5 +3699,28 @@
     "shares": "{count} daļas",
     "since": "kopš {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Datu avotu katalogs",
+    "intro": "Visas datu kopas un datu avoti, ko izmantojam, plānojam izmantot vai esam izvērtējuši, un vai tie ir ielādēti.",
+    "credits_note": "Kas publicē katru avotu, ar kādu licenci un kā to citēt, ir norādīts",
+    "credits_link": "lapā “Datu avoti”",
+    "load_error": "Katalogu neizdevās ielādēt. Lūdzu, mēģiniet vēlāk.",
+    "status_loaded": "Ielādēts",
+    "status_planned": "Plānots",
+    "status_not_loaded": "Nav ielādēts",
+    "status_restricted": "Ierobežots",
+    "global_title": "Visas ES un pasaules avoti",
+    "national_title": "Avoti pa valstīm",
+    "national_intro": "Daži avotu veidi pastāv katrā valstī, katru uztur valsts līmenī. Valsts, pie kuras nekas nav norādīts, ir valsts, ko vēl neesam izpētījuši, nevis valsts, kurā zināms, ka tā nav.",
+    "scope_eu": "Visa ES",
+    "scope_worldwide": "Pasaules",
+    "scope_national": "Valsts",
+    "website": "Tīmekļa vietne",
+    "last_loaded": "pēdējo reizi ielādēts {date}",
+    "country": "Valsts",
+    "all_countries": "Visas valstis",
+    "no_source": "Vēl nekas nav atrasts",
+    "access": "Piekļuve"
   }
 }

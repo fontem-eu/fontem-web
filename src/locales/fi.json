@@ -2080,7 +2080,8 @@
     "stories": "Tarinat",
     "studio": "Datastudio",
     "back_feed": "← Syöte",
-    "answers": "Vastaukset"
+    "answers": "Vastaukset",
+    "catalogue": "Luettelo"
   },
   "not_found": {
     "back_to_home": "Takaisin etusivulle",
@@ -3698,5 +3699,28 @@
     "shares": "{count} osuutta",
     "since": "{date} alkaen",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Tietolähteiden luettelo",
+    "intro": "Kaikki tietoaineistot ja tietolähteet, joita käytämme, aiomme käyttää tai olemme arvioineet, ja onko ne otettu käyttöön.",
+    "credits_note": "Kuka kunkin lähteen julkaisee, millä lisenssillä ja miten siihen viitataan, löytyy",
+    "credits_link": "Tietolähteet-sivulta",
+    "load_error": "Luetteloa ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "status_loaded": "Ladattu",
+    "status_planned": "Suunniteltu",
+    "status_not_loaded": "Ei ladattu",
+    "status_restricted": "Rajoitettu",
+    "global_title": "Koko EU:n ja maailmanlaajuiset lähteet",
+    "national_title": "Lähteet maittain",
+    "national_intro": "Joitakin lähdetyyppejä on jokaisessa maassa, kukin kansallisesti ylläpidetty. Maa, jonka kohdalla ei ole mitään, on maa, jota emme ole vielä tutkineet, ei maa, jolla tiedetään olevan ei mitään.",
+    "scope_eu": "Koko EU",
+    "scope_worldwide": "Maailmanlaajuinen",
+    "scope_national": "Kansallinen",
+    "website": "Verkkosivusto",
+    "last_loaded": "viimeksi ladattu {date}",
+    "country": "Maa",
+    "all_countries": "Kaikki maat",
+    "no_source": "Mitään ei ole vielä löydetty",
+    "access": "Saatavuus"
   }
 }

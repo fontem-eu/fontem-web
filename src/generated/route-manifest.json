@@ -115,6 +115,10 @@
       "description": "A specific view of a company (summary, balance, cashflow, profile)."
     },
     {
+      "path": "/catalogue",
+      "description": "The source catalogue: every dataset and data source the platform uses, plans to use or has assessed, with whether it has been taken in (loaded, planned, not loaded, restricted). Worldwide and EU-wide sources by theme, then each kind of national source (company register, beneficial-ownership register, procurement portal, filed accounts, major holdings...) with its instance in each country."
+    },
+    {
       "path": "/communications",
       "description": "Dargle's films: the one-minute introduction, with a choice of the 24 EU languages, and a walkthrough of how the platform is built."
     },

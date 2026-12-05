@@ -2080,7 +2080,8 @@
     "stories": "Storie",
     "studio": "Studio dati",
     "back_feed": "← Feed",
-    "answers": "Risposte"
+    "answers": "Risposte",
+    "catalogue": "Catalogo"
   },
   "not_found": {
     "back_to_home": "Torna alla home",
@@ -3698,5 +3699,28 @@
     "shares": "{count} quote",
     "since": "dal {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalogo delle fonti di dati",
+    "intro": "Ogni insieme e fonte di dati che usiamo, intendiamo usare o abbiamo valutato, e se è stata acquisita.",
+    "credits_note": "Chi pubblica ogni fonte che usiamo, con quale licenza e come citarla si trova nella",
+    "credits_link": "pagina Fonti di dati",
+    "load_error": "Impossibile caricare il catalogo. Riprova più tardi.",
+    "status_loaded": "Caricata",
+    "status_planned": "Prevista",
+    "status_not_loaded": "Non caricata",
+    "status_restricted": "Limitata",
+    "global_title": "Fonti a livello UE e mondiale",
+    "national_title": "Fonti per paese",
+    "national_intro": "Alcuni tipi di fonte esistono in ogni paese, ciascuna gestita a livello nazionale. Un paese senza nulla in elenco è un paese che non abbiamo ancora esaminato, non un paese di cui si sa che non ne ha.",
+    "scope_eu": "Tutta l'UE",
+    "scope_worldwide": "Mondiale",
+    "scope_national": "Nazionale",
+    "website": "Sito web",
+    "last_loaded": "ultimo caricamento {date}",
+    "country": "Paese",
+    "all_countries": "Tutti i paesi",
+    "no_source": "Ancora nulla di individuato",
+    "access": "Accesso"
   }
 }

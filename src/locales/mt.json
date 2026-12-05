@@ -2080,7 +2080,8 @@
     "stories": "Stejjer",
     "studio": "Data Studio",
     "back_feed": "← Feed",
-    "answers": "Tweġibiet"
+    "answers": "Tweġibiet",
+    "catalogue": "Katalgu"
   },
   "not_found": {
     "back_to_home": "Lura lejn id-dar",
@@ -3698,5 +3699,28 @@
     "shares": "{count} ishma",
     "since": "minn {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalgu tas-sorsi tad-data",
+    "intro": "Kull sett u sors ta' data li nużaw, nippjanaw li nużaw jew evalwajna, u jekk ġiex imdaħħal.",
+    "credits_note": "Min jippubblika kull sors, taħt liema liċenzja u kif jiġi kkwotat:",
+    "credits_link": "ara l-paġna tas-Sorsi tad-data",
+    "load_error": "Il-katalgu ma setax jitgħabba. Erġa' pprova aktar tard.",
+    "status_loaded": "Imdaħħal",
+    "status_planned": "Ippjanat",
+    "status_not_loaded": "Mhux imdaħħal",
+    "status_restricted": "Ristrett",
+    "global_title": "Sorsi għall-UE kollha u għad-dinja kollha",
+    "national_title": "Sorsi skont il-pajjiż",
+    "national_intro": "Xi tipi ta' sorsi jeżistu f'kull pajjiż, kull wieħed immexxi fil-livell nazzjonali. Pajjiż mingħajr xejn elenkat huwa pajjiż li għadna ma ħarisniex lejh, mhux pajjiż magħruf li m'għandu xejn.",
+    "scope_eu": "L-UE kollha",
+    "scope_worldwide": "Id-dinja kollha",
+    "scope_national": "Nazzjonali",
+    "website": "Sit web",
+    "last_loaded": "l-aħħar imdaħħal {date}",
+    "country": "Pajjiż",
+    "all_countries": "Il-pajjiżi kollha",
+    "no_source": "Għadu ma ġie identifikat xejn",
+    "access": "Aċċess"
   }
 }
