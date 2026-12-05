@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { briefingName } from '../utils/briefingName.js'
 
 /**
  * One finding on the landing feed.
@@ -32,7 +33,10 @@ const props = defineProps({
   item: { type: Object, required: true },
 })
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
+
+/** Which briefing found it, in the reader's language where we name it. */
+const source = computed(() => briefingName({ t, te }, props.item._group, props.item._from))
 
 /** Flag count → badge level, for counts of one or more. */
 const LEVEL_ABOVE_ONE = { 1: 'warn', 2: 'bad' }
@@ -141,7 +145,7 @@ const link = computed(() => props.item._link || { kind: 'none' })
     :class="[`bcard--${item._group || 'default'}`, { 'bcard--linked': link.kind !== 'none' }]"
   >
     <p class="bcard-head">
-      <span class="bcard-src" data-testid="feed-briefing-source">{{ item._from }}</span>
+      <span class="bcard-src" data-testid="feed-briefing-source">{{ source }}</span>
       <time v-if="date" class="bcard-date">{{ date }}</time>
       <span
         v-if="item._where"

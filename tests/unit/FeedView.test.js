@@ -195,6 +195,29 @@ describe('FeedView — discussions stay with what they discuss', () => {
   })
 })
 
+describe('FeedView — the front page', () => {
+  // The unfiltered home opens with a front page (lead story, biggest
+  // contracts, the reader's country); the feed follows it as "Latest".
+  it('opens the unfiltered feed with the front page, the list under it as Latest', async () => {
+    const { wrapper } = await mountFeed('/feed')
+    expect(wrapper.find('[data-testid="front-page"]').exists()).toBe(true)
+    const title = wrapper.find('[data-testid="feed-title"]')
+    expect(title.element.tagName).toBe('H2')
+    expect(title.text()).toBe('Latest')
+    // The front page comes first.
+    const feed = wrapper.find('[data-testid="feed"]').element
+    expect(feed.firstElementChild.dataset.testid).toBe('front-page')
+  })
+
+  it('gives a filtered feed its list alone, under its own title', async () => {
+    const { wrapper } = await mountFeed('/feed?show=stories')
+    expect(wrapper.find('[data-testid="front-page"]').exists()).toBe(false)
+    const title = wrapper.find('[data-testid="feed-title"]')
+    expect(title.element.tagName).toBe('H1')
+    expect(title.text()).toBe('Stories')
+  })
+})
+
 describe('FeedView — the filter control', () => {
   it('writes the choice to the URL', async () => {
     const { wrapper, router } = await mountFeed('/feed')

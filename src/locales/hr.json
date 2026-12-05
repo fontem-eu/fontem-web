@@ -3726,5 +3726,17 @@
     "all_countries": "Sve zemlje",
     "no_source": "Još ništa nije pronađeno",
     "access": "Pristup"
+  },
+  "front": {
+    "label": "Izdvojeno",
+    "latest": "Najnovije",
+    "more_stories": "Još priča s podacima",
+    "biggest_title": "Najveći ugovori ovog tjedna",
+    "biggest_sub": "U cijeloj Europi u posljednjih sedam dana, po vrijednosti",
+    "local_sub": "Najveći ugovori dodijeljeni u posljednja dva tjedna",
+    "who_wins": "Tko dobiva najviše"
+  },
+  "briefing_names": {
+    "public_investment": "Javna ulaganja"
   }
 }

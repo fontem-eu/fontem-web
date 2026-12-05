@@ -3726,5 +3726,17 @@
     "all_countries": "Todos os países",
     "no_source": "Ainda nada identificado",
     "access": "Acesso"
+  },
+  "front": {
+    "label": "Destaques",
+    "latest": "Mais recentes",
+    "more_stories": "Mais histórias com dados",
+    "biggest_title": "Os maiores contratos da semana",
+    "biggest_sub": "Em toda a Europa nos últimos sete dias, por valor",
+    "local_sub": "Os maiores contratos adjudicados nas últimas duas semanas",
+    "who_wins": "Quem ganha mais"
+  },
+  "briefing_names": {
+    "public_investment": "Investimento público"
   }
 }

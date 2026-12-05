@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { makeTestI18n } from './helpers/i18n.js'
+import { createI18n } from 'vue-i18n'
+import en from '../../src/locales/en.json'
+import pt from '../../src/locales/pt.json'
 import BriefingCard from '../../src/components/BriefingCard.vue'
 
 const router = createRouter({
@@ -67,6 +70,17 @@ describe('BriefingCard — hierarchy', () => {
     expect(w.find('[data-testid="feed-briefing-source"]').text()).toBe('Public investment')
     expect(w.find('[data-testid="feed-briefing-where-c1"]').text()).toBe('Península de Setúbal › Continente')
     expect(w.find('time').exists()).toBe(true)
+  })
+
+  it('names the platform\'s own briefing in the reader\'s language, any other as it was named', () => {
+    // A Portuguese reader saw "Public investment" over every card (2026-12-05).
+    const i18n = createI18n({ legacy: false, locale: 'pt', fallbackLocale: 'en', messages: { en, pt }, missingWarn: false, fallbackWarn: false })
+    const source = (item) => mount(BriefingCard, {
+      props: { item: { _link: { kind: 'none' }, ...CONTRACT, facets: FACETS, ...item } },
+      global: { plugins: [router, i18n] },
+    }).find('[data-testid="feed-briefing-source"]').text()
+    expect(source({ _group: 'public-investment', _from: 'Public investment' })).toBe('Investimento público')
+    expect(source({ _group: 'e2e-smoke', _from: 'E2E smoke' })).toBe('E2E smoke')
   })
 
   it('colours by group slug, not by the printed name', () => {

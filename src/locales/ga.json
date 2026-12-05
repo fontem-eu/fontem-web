@@ -3726,5 +3726,17 @@
     "all_countries": "Gach tír",
     "no_source": "Níl aon rud aitheanta fós",
     "access": "Rochtain"
+  },
+  "front": {
+    "label": "Buaicphointí",
+    "latest": "Is déanaí",
+    "more_stories": "Tuilleadh scéalta sonraí",
+    "biggest_title": "Na conarthaí is mó an tseachtain seo",
+    "biggest_sub": "Ar fud na hEorpa le seacht lá anuas, de réir luacha",
+    "local_sub": "Na conarthaí is mó a bronnadh le coicís anuas",
+    "who_wins": "Cé is mó a bhuann"
+  },
+  "briefing_names": {
+    "public_investment": "Infheistíocht phoiblí"
   }
 }

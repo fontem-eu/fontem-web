@@ -3726,5 +3726,17 @@
     "all_countries": "Wszystkie kraje",
     "no_source": "Jeszcze nic nie znaleziono",
     "access": "Dostęp"
+  },
+  "front": {
+    "label": "Wyróżnione",
+    "latest": "Najnowsze",
+    "more_stories": "Więcej historii z danymi",
+    "biggest_title": "Największe zamówienia tygodnia",
+    "biggest_sub": "W całej Europie w ostatnich siedmiu dniach, według wartości",
+    "local_sub": "Największe zamówienia udzielone w ostatnich dwóch tygodniach",
+    "who_wins": "Kto wygrywa najwięcej"
+  },
+  "briefing_names": {
+    "public_investment": "Inwestycje publiczne"
   }
 }

@@ -3726,5 +3726,17 @@
     "all_countries": "Alle landen",
     "no_source": "Nog niets gevonden",
     "access": "Toegang"
+  },
+  "front": {
+    "label": "Uitgelicht",
+    "latest": "Nieuwste",
+    "more_stories": "Meer dataverhalen",
+    "biggest_title": "De grootste opdrachten van de week",
+    "biggest_sub": "In heel Europa in de afgelopen zeven dagen, naar waarde",
+    "local_sub": "De grootste opdrachten gegund in de afgelopen twee weken",
+    "who_wins": "Wie wint het meest"
+  },
+  "briefing_names": {
+    "public_investment": "Overheidsinvesteringen"
   }
 }

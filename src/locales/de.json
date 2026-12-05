@@ -3726,5 +3726,17 @@
     "all_countries": "Alle Länder",
     "no_source": "Noch nichts gefunden",
     "access": "Zugang"
+  },
+  "front": {
+    "label": "Im Blick",
+    "latest": "Neueste",
+    "more_stories": "Weitere Datengeschichten",
+    "biggest_title": "Die größten Aufträge der Woche",
+    "biggest_sub": "In ganz Europa in den letzten sieben Tagen, nach Wert",
+    "local_sub": "Die größten Aufträge, vergeben in den letzten zwei Wochen",
+    "who_wins": "Wer am meisten gewinnt"
+  },
+  "briefing_names": {
+    "public_investment": "Öffentliche Investitionen"
   }
 }

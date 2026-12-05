@@ -3726,5 +3726,17 @@
     "all_countries": "Vse države",
     "no_source": "Zaenkrat nič najdenega",
     "access": "Dostop"
+  },
+  "front": {
+    "label": "Izpostavljeno",
+    "latest": "Najnovejše",
+    "more_stories": "Več zgodb s podatki",
+    "biggest_title": "Največje pogodbe tedna",
+    "biggest_sub": "V vsej Evropi v zadnjih sedmih dneh, po vrednosti",
+    "local_sub": "Največje pogodbe, oddane v zadnjih dveh tednih",
+    "who_wins": "Kdo dobi največ"
+  },
+  "briefing_names": {
+    "public_investment": "Javne naložbe"
   }
 }
