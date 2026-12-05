@@ -797,19 +797,28 @@ function emptySearchPage() {
   })
 }
 
+/**
+ * `graph` is null when the search did not answer (a timeout, a 504): the
+ * page says so rather than "Nothing matched", and is `transient`, which the
+ * server does not cache. A cold search runs out of its 5 s budget once, then
+ * answers in milliseconds; cached, the empty page stood for ten minutes for
+ * everyone who searched the same words (smoke "search works without
+ * JavaScript", 2026-12-05).
+ */
 export function searchPage(q, graph, stories, ctx = {}) {
   const query = String(q || '').trim()
   if (!query) return emptySearchPage()
+  const unanswered = graph == null
   const results = (graph?.results || []).map((r) => resultItem(r, ctx))
   const storyItems = (stories || []).map((s) => link(paths.story(s.id), s.title) + ' ' + el('span', 'Data story', ' class="sp-meta"'))
   const total = results.length + storyItems.length
-  const summary = total
-    ? `${int(total)} ${plural(total, 'result')} shown.`
-    : 'Nothing matched. Try fewer or different words.'
+  let summary = 'Nothing matched. Try fewer or different words.'
+  if (total) summary = `${int(total)} ${plural(total, 'result')} shown.`
+  if (unanswered) summary = (total ? summary + ' ' : '') + 'The search did not answer in time; try again in a moment.'
   const body = el('h1', esc(`Search results for “${query}”`)) + searchForm(query) + lede(summary)
     + section('Data stories', list(storyItems))
     + section('Entities', list(results))
-  return page({
+  const built = page({
     title: `${query} — search — Dargle`,
     description: `Dargle search results for "${query}": companies, public bodies, contracts, lobbyists and EU grants.`,
     canonicalPath: `/search?q=${encodeURIComponent(query)}`,
@@ -819,6 +828,7 @@ export function searchPage(q, graph, stories, ctx = {}) {
     crumbs: [['Dargle', '/'], ['Search', '/search']],
     body,
   })
+  return unanswered ? { ...built, transient: true } : built
 }
 
 // ── home ─────────────────────────────────────────────────────────────
