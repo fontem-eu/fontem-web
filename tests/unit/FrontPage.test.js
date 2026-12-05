@@ -115,6 +115,14 @@ describe('FrontPage', () => {
     expect(links).toEqual(['/country/PRT', '/country/PRT/imports', '/country/PRT/wealth', '/country/PRT/finance', '/country/PRT/ownership', '/spending'])
   })
 
+  it('names up to the winners the briefing lists, and counts the rest', async () => {
+    const many = item('many', 3e9, { to: ['A SA', 'B SA'] })
+    many.facets.to_more = 2
+    getBriefing.mockResolvedValue({ items: [many] })
+    const w = await mountFront()
+    expect(w.find('[data-testid="front-biggest"] .front-parties').text()).toBe('Câmara Municipal → A SA, B SA +2')
+  })
+
   it('offers wealth and public finance for member states only', async () => {
     fetchClientRegion.mockResolvedValue({ country_alpha3: 'NOR', nuts0: 'NO' })
     const w = await mountFront()

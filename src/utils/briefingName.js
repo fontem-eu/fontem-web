@@ -12,6 +12,6 @@
  * @param {string} name  the stored name
  */
 export function briefingName({ t, te }, slug, name) {
-  const key = `briefing_names.${String(slug || '').replace(/-/g, '_')}`
+  const key = `briefing_names.${String(slug || '').replaceAll('-', '_')}`
   return slug && te(key) ? t(key) : (name || slug || '')
 }

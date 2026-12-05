@@ -108,8 +108,9 @@ const headlineHint = (item) => (item.facets?.headline_original
 const buyer = (item) => item.facets?.from || ''
 const winners = (item) => {
   const to = Array.isArray(item.facets?.to) ? item.facets.to : []
+  if (!to.length) return ''
   const more = Number(item.facets?.to_more) || 0
-  return to.length ? `${to.join(', ')}${more ? ` +${more}` : ''}` : ''
+  return more ? `${to.join(', ')} +${more}` : to.join(', ')
 }
 
 const shown = computed(() => Boolean(lead.value || biggest.value.length || local.value.length))
