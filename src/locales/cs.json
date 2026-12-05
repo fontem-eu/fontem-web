@@ -3734,7 +3734,13 @@
     "biggest_title": "Největší zakázky týdne",
     "biggest_sub": "Celá Evropa za posledních sedm dní, podle hodnoty",
     "local_sub": "Největší zakázky zadané za poslední dva týdny",
-    "who_wins": "Kdo vyhrává nejvíc"
+    "who_wins": "Kdo vyhrává nejvíc",
+    "figures_label": "Zveřejněné zakázky po dnech",
+    "stat_contracts": "Zakázky",
+    "stat_value": "Hodnota",
+    "stat_countries": "Země",
+    "biggest_of_day": "Největší dne",
+    "earlier_days": "Předchozí dny"
   },
   "briefing_names": {
     "public_investment": "Veřejné investice"

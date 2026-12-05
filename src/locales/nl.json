@@ -3734,7 +3734,13 @@
     "biggest_title": "De grootste opdrachten van de week",
     "biggest_sub": "In heel Europa in de afgelopen zeven dagen, naar waarde",
     "local_sub": "De grootste opdrachten gegund in de afgelopen twee weken",
-    "who_wins": "Wie wint het meest"
+    "who_wins": "Wie wint het meest",
+    "figures_label": "Gepubliceerde opdrachten, dag na dag",
+    "stat_contracts": "Opdrachten",
+    "stat_value": "Waarde",
+    "stat_countries": "Landen",
+    "biggest_of_day": "De grootste van de dag",
+    "earlier_days": "Eerdere dagen"
   },
   "briefing_names": {
     "public_investment": "Overheidsinvesteringen"

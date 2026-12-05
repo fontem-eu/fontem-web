@@ -3734,7 +3734,13 @@
     "biggest_title": "Najveći ugovori ovog tjedna",
     "biggest_sub": "U cijeloj Europi u posljednjih sedam dana, po vrijednosti",
     "local_sub": "Najveći ugovori dodijeljeni u posljednja dva tjedna",
-    "who_wins": "Tko dobiva najviše"
+    "who_wins": "Tko dobiva najviše",
+    "figures_label": "Objavljeni ugovori, dan po dan",
+    "stat_contracts": "Ugovori",
+    "stat_value": "Vrijednost",
+    "stat_countries": "Zemlje",
+    "biggest_of_day": "Najveći dana",
+    "earlier_days": "Prethodni dani"
   },
   "briefing_names": {
     "public_investment": "Javna ulaganja"

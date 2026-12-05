@@ -14,6 +14,8 @@ vi.mock('../../src/api/community.js', () => ({
 vi.mock('../../src/api/geo.js', () => ({
   fetchClientRegion: vi.fn(),
 }))
+// The front page's figures strip loads on its own; not under test here.
+vi.mock('../../src/api/contracts.js', () => ({ fetchDailyFigures: vi.fn(() => Promise.resolve({ days: [], biggest: null })) }))
 
 import { listReports, getBriefing } from '../../src/api/community.js'
 import { fetchClientRegion } from '../../src/api/geo.js'

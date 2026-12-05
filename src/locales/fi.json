@@ -3734,7 +3734,13 @@
     "biggest_title": "Viikon suurimmat sopimukset",
     "biggest_sub": "Koko Euroopassa viimeisten seitsemän päivän aikana, arvon mukaan",
     "local_sub": "Viimeisten kahden viikon aikana tehdyt suurimmat sopimukset",
-    "who_wins": "Kuka voittaa eniten"
+    "who_wins": "Kuka voittaa eniten",
+    "figures_label": "Julkaistut sopimukset päivittäin",
+    "stat_contracts": "Sopimukset",
+    "stat_value": "Arvo",
+    "stat_countries": "Maat",
+    "biggest_of_day": "Päivän suurin",
+    "earlier_days": "Aiemmat päivät"
   },
   "briefing_names": {
     "public_investment": "Julkiset investoinnit"

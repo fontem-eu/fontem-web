@@ -3734,7 +3734,13 @@
     "biggest_title": "Nädala suurimad lepingud",
     "biggest_sub": "Kogu Euroopas viimase seitsme päeva jooksul, väärtuse järgi",
     "local_sub": "Viimase kahe nädala suurimad sõlmitud lepingud",
-    "who_wins": "Kes võidab kõige rohkem"
+    "who_wins": "Kes võidab kõige rohkem",
+    "figures_label": "Avaldatud lepingud päevade kaupa",
+    "stat_contracts": "Lepingud",
+    "stat_value": "Väärtus",
+    "stat_countries": "Riigid",
+    "biggest_of_day": "Päeva suurim",
+    "earlier_days": "Varasemad päevad"
   },
   "briefing_names": {
     "public_investment": "Avalikud investeeringud"

@@ -3734,7 +3734,13 @@
     "biggest_title": "Os maiores contratos da semana",
     "biggest_sub": "Em toda a Europa nos últimos sete dias, por valor",
     "local_sub": "Os maiores contratos adjudicados nas últimas duas semanas",
-    "who_wins": "Quem ganha mais"
+    "who_wins": "Quem ganha mais",
+    "figures_label": "Contratos publicados, dia a dia",
+    "stat_contracts": "Contratos",
+    "stat_value": "Valor",
+    "stat_countries": "Países",
+    "biggest_of_day": "O maior do dia",
+    "earlier_days": "Dias anteriores"
   },
   "briefing_names": {
     "public_investment": "Investimento público"
