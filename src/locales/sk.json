@@ -1147,7 +1147,6 @@
     "video_language": "Jazyk videa"
   },
   "discussions": {
-    "active_title": "Aktívne diskusie",
     "appeal": "Požiadať moderátora o nové posúdenie",
     "appeal_placeholder": "Prečo by sa to malo zverejniť? Moderátor si to prečíta.",
     "appeal_send": "Odoslať moderátorovi",
@@ -1255,7 +1254,6 @@
     "review_check": "Výsledok kontroly: {verdict}",
     "review_reports": "{n} otvorené nahlásenie | Otvorené nahlásenia: {n}",
     "rules": "Príspevky sa pred zobrazením automaticky kontrolujú. Rozhodnutia a výdavky pokojne kritizujte; urážky, vyhrážky, nenávisť a súkromné údaje ľudí sa nezverejňujú.",
-    "see_all": "Všetky diskusie",
     "send": "Odoslať",
     "show_more": "Zobraziť viac",
     "sign_in_to_take_part": "Prihláste sa a zapojte sa",

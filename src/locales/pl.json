@@ -1147,7 +1147,6 @@
     "video_language": "Język filmu"
   },
   "discussions": {
-    "active_title": "Aktywne dyskusje",
     "appeal": "Poproś moderatora o ponowne sprawdzenie",
     "appeal_placeholder": "Dlaczego to powinno zostać opublikowane? Przeczyta to moderator.",
     "appeal_send": "Wyślij do moderatora",
@@ -1255,7 +1254,6 @@
     "review_check": "Wynik weryfikacji: {verdict}",
     "review_reports": "{n} otwarte zgłoszenie | Otwarte zgłoszenia: {n}",
     "rules": "Wpisy są automatycznie sprawdzane, zanim się pojawią. Śmiało krytykuj decyzje i wydatki; obelgi, groźby, nienawiść i prywatne dane innych osób nie są publikowane.",
-    "see_all": "Wszystkie dyskusje",
     "send": "Opublikuj",
     "show_more": "Pokaż więcej",
     "sign_in_to_take_part": "Zaloguj się, aby wziąć udział",

@@ -1147,7 +1147,6 @@
     "video_language": "Videon kieli"
   },
   "discussions": {
-    "active_title": "Aktiiviset keskustelut",
     "appeal": "Pyydä moderaattoria katsomaan uudelleen",
     "appeal_placeholder": "Miksi tämä pitäisi julkaista? Moderaattori lukee sen.",
     "appeal_send": "Lähetä moderaattorille",
@@ -1255,7 +1254,6 @@
     "review_check": "Tarkistuksen tulos: {verdict}",
     "review_reports": "{n} avoin ilmoitus | {n} avointa ilmoitusta",
     "rules": "Viestit tarkistetaan automaattisesti ennen kuin ne näkyvät. Arvostele päätöksiä ja menoja vapaasti; loukkauksia, uhkauksia, vihaa ja ihmisten yksityisiä tietoja ei julkaista.",
-    "see_all": "Kaikki keskustelut",
     "send": "Lähetä",
     "show_more": "Näytä lisää",
     "sign_in_to_take_part": "Kirjaudu sisään osallistuaksesi",

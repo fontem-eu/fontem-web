@@ -1147,7 +1147,6 @@
     "video_language": "Teanga an fhíseáin"
   },
   "discussions": {
-    "active_title": "Plé gníomhach",
     "appeal": "Iarr ar mhodhnóir féachaint air arís",
     "appeal_placeholder": "Cén fáth ar cheart é seo a fhoilsiú? Léifidh modhnóir é.",
     "appeal_send": "Seol chuig modhnóir",
@@ -1255,7 +1254,6 @@
     "review_check": "Toradh an tseiceála: {verdict}",
     "review_reports": "{n} tuairisc oscailte | Tuairiscí oscailte: {n}",
     "rules": "Seiceáiltear postálacha go huathoibríoch sula dtaispeántar iad. Is féidir leat cinntí agus caiteachas a cháineadh go saor; ní fhoilsítear maslaí, bagairtí, fuath ná sonraí príobháideacha daoine.",
-    "see_all": "Gach plé",
     "send": "Postáil",
     "show_more": "Taispeáin tuilleadh",
     "sign_in_to_take_part": "Sínigh isteach chun páirt a ghlacadh",

@@ -1147,7 +1147,6 @@
     "video_language": "Idioma del vídeo"
   },
   "discussions": {
-    "active_title": "Debates activos",
     "appeal": "Pedir a un moderador que lo revise de nuevo",
     "appeal_placeholder": "¿Por qué debería publicarse? Lo leerá un moderador.",
     "appeal_send": "Enviar a un moderador",
@@ -1255,7 +1254,6 @@
     "review_check": "Resultado de la comprobación: {verdict}",
     "review_reports": "{n} denuncia abierta | {n} denuncias abiertas",
     "rules": "Los mensajes se comprueban automáticamente antes de aparecer. Critique libremente decisiones y gastos; no se publican insultos, amenazas, odio ni datos privados de las personas.",
-    "see_all": "Todos los debates",
     "send": "Publicar",
     "show_more": "Mostrar más",
     "sign_in_to_take_part": "Inicie sesión para participar",

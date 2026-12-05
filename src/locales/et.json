@@ -1147,7 +1147,6 @@
     "video_language": "Video keel"
   },
   "discussions": {
-    "active_title": "Aktiivsed arutelud",
     "appeal": "Palu moderaatoril uuesti vaadata",
     "appeal_placeholder": "Miks tuleks see avaldada? Moderaator loeb seda.",
     "appeal_send": "Saada moderaatorile",
@@ -1255,7 +1254,6 @@
     "review_check": "Kontrolli tulemus: {verdict}",
     "review_reports": "{n} avatud teade | {n} avatud teadet",
     "rules": "Postitusi kontrollitakse enne avaldamist automaatselt. Kritiseerige otsuseid ja kulutusi vabalt; solvanguid, ähvardusi, vihkamist ja inimeste isikuandmeid ei avaldata.",
-    "see_all": "Kõik arutelud",
     "send": "Postita",
     "show_more": "Näita rohkem",
     "sign_in_to_take_part": "Osalemiseks logige sisse",

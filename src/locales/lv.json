@@ -1147,7 +1147,6 @@
     "video_language": "Video valoda"
   },
   "discussions": {
-    "active_title": "Aktīvās diskusijas",
     "appeal": "Lūgt moderatoram pārskatīt vēlreiz",
     "appeal_placeholder": "Kāpēc tas būtu jāpublicē? Moderators to izlasīs.",
     "appeal_send": "Sūtīt moderatoram",
@@ -1255,7 +1254,6 @@
     "review_check": "Pārbaudes rezultāts: {verdict}",
     "review_reports": "{n} atvērts ziņojums | {n} atvērti ziņojumi",
     "rules": "Ieraksti pirms parādīšanās tiek automātiski pārbaudīti. Brīvi kritizējiet lēmumus un tēriņus; apvainojumi, draudi, naids un cilvēku privātie dati netiek publicēti.",
-    "see_all": "Visas diskusijas",
     "send": "Publicēt",
     "show_more": "Rādīt vairāk",
     "sign_in_to_take_part": "Pierakstieties, lai piedalītos",

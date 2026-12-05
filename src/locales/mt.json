@@ -1147,7 +1147,6 @@
     "video_language": "Lingwa tal-filmat"
   },
   "discussions": {
-    "active_title": "Diskussjonijiet attivi",
     "appeal": "Itlob lil moderatur biex jerġa' jħares lejh",
     "appeal_placeholder": "Għaliex għandu jiġi ppubblikat? Moderatur se jaqrah.",
     "appeal_send": "Ibgħat lil moderatur",
@@ -1255,7 +1254,6 @@
     "review_check": "Ir-riżultat tal-verifika: {verdict}",
     "review_reports": "{n} rapport miftuħ | Rapporti miftuħa: {n}",
     "rules": "Il-messaġġi jiġu vverifikati awtomatikament qabel ma jidhru. Tista' tikkritika d-deċiżjonijiet u l-infiq liberament; insulti, theddid, mibegħda u dettalji privati ta' nies ma jiġux ippubblikati.",
-    "see_all": "Id-diskussjonijiet kollha",
     "send": "Ippostja",
     "show_more": "Uri aktar",
     "sign_in_to_take_part": "Idħol biex tipparteċipa",
