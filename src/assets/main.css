@@ -324,6 +324,31 @@
     outline-offset: 2px;
   }
 
+  /* The header's icon buttons for a signed-out visitor (2026-12-05):
+     language, theme and, below the rail breakpoint, log in. One square
+     size for all three, matching the gear, so the row reads as one set
+     and leaves the search box its width on a phone. After .gmr-toggle so
+     the theme switch takes this size in the header. */
+  .header-icon-button {
+    box-sizing: border-box;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    line-height: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .header-icon-button:hover { border-color: var(--accent); color: var(--accent); }
+  .header-icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* Selected card state */
   .gmr-card--active {
     border-color: var(--accent);

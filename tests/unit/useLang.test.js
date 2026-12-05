@@ -101,72 +101,98 @@ describe('useLang', () => {
   })
 })
 
-describe('useLang — IP-geo detection', () => {
+describe('useLang — system languages, then the IP country', () => {
   // Same reason as the persistence block below: these redefine
-  // navigator.language and defineProperty survives restoreAllMocks().
+  // navigator.language(s) and defineProperty survives restoreAllMocks().
   const originalLang = typeof navigator !== 'undefined' ? navigator.language : ''
+  const originalLangs = typeof navigator !== 'undefined' ? navigator.languages : []
 
   beforeEach(() => {
     _internal.clearForTests(); localStorage.clear(); sessionStorage.clear()
     document.documentElement.lang = ''
   })
   afterEach(() => {
-    Object.defineProperty(navigator, 'language',
-      { value: originalLang, configurable: true })
+    Object.defineProperty(navigator, 'language', { value: originalLang, configurable: true })
+    Object.defineProperty(navigator, 'languages', { value: originalLangs, configurable: true })
     _internal.clearForTests(); localStorage.clear(); sessionStorage.clear()
     vi.restoreAllMocks(); vi.resetModules()
   })
+
+  // A browser reports its first language twice: as `language`, and at
+  // the top of `languages`.
+  function system(...langs) {
+    Object.defineProperty(navigator, 'language', { value: langs[0], configurable: true })
+    Object.defineProperty(navigator, 'languages', { value: langs, configurable: true })
+  }
 
   const geoFetch = (lang) => vi.fn(async (url) => {
     expect(String(url)).toContain('/api/geo/client-language')
     return { ok: true, json: async () => ({ country: 'FR', lang }) }
   })
 
-  it('with nothing stored, the IP-country hint overrides the browser language', async () => {
-    Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
-    vi.stubGlobal('fetch', geoFetch('fr'))
+  async function start() {
     vi.resetModules()
     const { useLang } = await import('../../src/composables/useLang.js')
-    const { init, lang } = useLang()
-    init()
-    expect(lang.value).toBe('en') // provisional paint from the browser
-    await vi.waitFor(() => expect(lang.value).toBe('fr')) // geo wins
+    const api = useLang()
+    api.init()
+    return api
+  }
+
+  it('the system language beats the IP country: a Portuguese phone in France reads Portuguese', async () => {
+    system('pt-PT', 'pt')
+    const f = geoFetch('fr'); vi.stubGlobal('fetch', f)
+    const { lang } = await start()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(lang.value).toBe('pt')
+    expect(document.documentElement.lang).toBe('pt')
+    expect(f).not.toHaveBeenCalled() // no lookup is needed
+    // detected, not chosen: nothing is stored
+    expect(localStorage.getItem('gmr-lang')).toBeNull()
+  })
+
+  it('a later system language counts before the IP country', async () => {
+    system('ja-JP', 'pt-PT')
+    const f = geoFetch('fr'); vi.stubGlobal('fetch', f)
+    const { lang } = await start()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(lang.value).toBe('pt')
+    expect(f).not.toHaveBeenCalled()
+  })
+
+  it('the IP country decides when none of the system languages is one of the 24', async () => {
+    system('ja-JP', 'ja')
+    vi.stubGlobal('fetch', geoFetch('fr'))
+    const { lang } = await start()
+    expect(lang.value).toBe('en') // the default, until the hint lands
+    await vi.waitFor(() => expect(lang.value).toBe('fr'))
     // detection is NOT persisted — only explicit picks are
     expect(localStorage.getItem('gmr-lang')).toBeNull()
     expect(sessionStorage.getItem('gmr-geo-lang')).toBe('fr')
   })
 
-  it('a stored explicit choice beats the IP hint (no lookup needed)', async () => {
+  it('a stored explicit choice beats the system and the IP country (no lookup needed)', async () => {
+    system('pt-PT')
     localStorage.setItem('gmr-lang', 'de')
     const f = geoFetch('fr'); vi.stubGlobal('fetch', f)
-    vi.resetModules()
-    const { useLang } = await import('../../src/composables/useLang.js')
-    const { init, lang } = useLang()
-    init()
+    const { lang } = await start()
     await new Promise((r) => setTimeout(r, 20))
     expect(lang.value).toBe('de')
     expect(f).not.toHaveBeenCalled()
   })
 
-  it('geo failure or null hint leaves the browser fallback in place', async () => {
-    Object.defineProperty(navigator, 'language', { value: 'pl-PL', configurable: true })
+  it('geo failure or null hint leaves the default in place', async () => {
+    system('ja-JP')
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ country: 'JP', lang: null }) })))
-    vi.resetModules()
-    const { useLang } = await import('../../src/composables/useLang.js')
-    const { init, lang } = useLang()
-    init()
+    const { lang } = await start()
     await new Promise((r) => setTimeout(r, 20))
-    expect(lang.value).toBe('pl')
+    expect(lang.value).toBe('en')
   })
 
   it('an explicit pick made while the lookup is in flight wins', async () => {
-    Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
+    system('ja-JP')
     let resolveFetch
     vi.stubGlobal('fetch', vi.fn(() => new Promise((r) => { resolveFetch = r })))
-    vi.resetModules()
-    const { useLang } = await import('../../src/composables/useLang.js')
-    const { init, setLang, lang } = useLang()
-    init()
+    const { setLang, lang } = await start()
     setLang('pt') // user clicks the picker before the geo response lands
     resolveFetch({ ok: true, json: async () => ({ country: 'FR', lang: 'fr' }) })
     await new Promise((r) => setTimeout(r, 20))
@@ -175,14 +201,10 @@ describe('useLang — IP-geo detection', () => {
   })
 
   it('caches the hint per session (second init does not refetch)', async () => {
-    Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
+    system('ja-JP')
     sessionStorage.setItem('gmr-geo-lang', 'fr')
-    const f = vi.fn()
-    vi.stubGlobal('fetch', f)
-    vi.resetModules()
-    const { useLang } = await import('../../src/composables/useLang.js')
-    const { init, lang } = useLang()
-    init()
+    const f = vi.fn(); vi.stubGlobal('fetch', f)
+    const { lang } = await start()
     await vi.waitFor(() => expect(lang.value).toBe('fr'))
     expect(f).not.toHaveBeenCalled()
   })

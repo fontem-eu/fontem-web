@@ -61,6 +61,38 @@ describe('AppHeader (bezel bar)', () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.find('[data-testid="header-login"]').exists()).toBe(true)
   })
+  it('gives a signed-out visitor the globe, the theme switch and log in, and no gear', async () => {
+    const { wrapper } = await mountAt('/')
+    const right = wrapper.find('.header-right')
+    const ids = right.findAll('[data-testid^="header-"]').map((e) => e.attributes('data-testid'))
+    expect(ids).toEqual(['header-lang', 'header-theme', 'header-login'])
+    expect(wrapper.find('[data-testid="settings-trigger"]').exists()).toBe(false)
+  })
+  it('the visitor\'s theme switch flips the theme and keeps it', async () => {
+    const { wrapper } = await mountAt('/')
+    const before = document.documentElement.classList.contains('dark')
+    await wrapper.find('[data-testid="header-theme"]').trigger('click')
+    expect(document.documentElement.classList.contains('dark')).toBe(!before)
+    expect(localStorage.getItem('gmr-theme')).toBe(before ? 'light' : 'dark')
+    await wrapper.find('[data-testid="header-theme"]').trigger('click') // restore
+  })
+  it('the visitor\'s log in names itself, whether it shows the words or the door', async () => {
+    const { wrapper } = await mountAt('/')
+    const login = wrapper.find('[data-testid="header-login"]')
+    expect(login.attributes('href')).toBe('/login')
+    expect(login.attributes('aria-label')).toBe('Log in / Sign up')
+    expect(login.find('.profile-login-text').text()).toBe('Log in / Sign up')
+    expect(login.find('svg.profile-login-icon').exists()).toBe(true)
+  })
+  it('signed in: the gear and the account, not the visitor\'s buttons', async () => {
+    _internal.setAccessToken('t'); _internal.setUserForTests({ name: 'Alice', email: 'a@b.com' })
+    const { wrapper } = await mountAt('/')
+    expect(wrapper.find('[data-testid="settings-trigger"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="profile-trigger"]').exists()).toBe(true)
+    for (const id of ['header-lang', 'header-theme', 'header-login']) {
+      expect(wrapper.find(`[data-testid="${id}"]`).exists()).toBe(false)
+    }
+  })
   it('shows the header search on `/`', async () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(true)
