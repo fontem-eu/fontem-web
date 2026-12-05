@@ -21,3 +21,16 @@ bundle does not contain it (vue-router's runtime dist does not import it,
 only its type definitions name it), and the patterns it matches are this
 repository's own config globs, never user input. Revisit when picomatch
 publishes a fix, or at the date above, whichever is first."""
+
+[[IgnoredVulns]]
+id = "GHSA-mp7h-j8pr-w35w"
+ignoreUntil = 2026-12-19T00:00:00Z
+reason = """vue-i18n prototype pollution through the locale argument of
+mergeLocaleMessage / mergeDateTimeFormat / mergeNumberFormat (CVE-2026-144409).
+The lockfile carries vue-i18n 11.4.23; the 9.x-11.x line is fixed in 11.4.14
+(OSV: introduced 9.0.0, fixed 11.4.14). The advisory's other entry covers
+7.x-8.x, which got no fix, and OSV stores it as introduced 7.0.0 with no end:
+GitHub's "< 9.0.0" bound lives only in database_specific, so osv-scanner
+matches every version from 7.0.0 up, ours included. Revisit when the record is
+corrected (osv-scanner will then report this ignore as unused) or at the date
+above, whichever is first."""
