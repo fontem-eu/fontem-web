@@ -238,6 +238,25 @@ describe('search page', () => {
   it('escapes the query it echoes', () => {
     expect(searchPage(EVIL, { results: [] }, [], ctx).html).not.toContain('<script>')
   })
+
+  it('a search that answered with nothing says so, and may be kept', () => {
+    const p = searchPage('zzqx', { results: [] }, [], ctx)
+    expect(p.html).toContain('Nothing matched')
+    expect(p.transient).toBeUndefined()
+    expect(searchPage('siemens', graph, [], ctx).transient).toBeUndefined()
+  })
+
+  it('a search that did not answer says so, and is transient so the server does not keep it', () => {
+    const p = searchPage('siemens', null, [], ctx)
+    expect(p.html).toContain('did not answer in time')
+    expect(p.html).not.toContain('Nothing matched')
+    expect(p.transient).toBe(true)
+    expect(p.robots).toBe('noindex, follow')
+    // Stories that did answer are still shown.
+    const withStories = searchPage('siemens', null, [{ id: 's1', title: 'A story' }], ctx)
+    expect(withStories.html).toContain('href="/stories/s1"')
+    expect(withStories.transient).toBe(true)
+  })
 })
 
 describe('home page', () => {

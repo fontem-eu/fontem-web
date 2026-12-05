@@ -364,7 +364,12 @@ async function main() {
         if (html !== shell) out = { html, status: 200 }
       } else {
         const built = await buildPage(route, parsed.searchParams)
-        if (built) out = { html: assemble(template, built), status: built.status, robots: built.robots }
+        if (built) {
+          out = { html: assemble(template, built), status: built.status, robots: built.robots }
+          // A page built while an upstream did not answer is sent, not kept:
+          // the next request asks again (pages.js searchPage).
+          if (built.transient) { send(out.html, { status: out.status, robots: out.robots }); return }
+        }
       }
       if (!out) { send(shell); return }
       // Answers change when someone publishes one or asks for a new version,
