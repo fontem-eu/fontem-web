@@ -31,7 +31,6 @@ import { postSegments } from '../../src/utils/postLinks.js'
 import PostBody from '../../src/components/discussions/PostBody.vue'
 import PostPhotos from '../../src/components/discussions/PostPhotos.vue'
 import PostComposer from '../../src/components/discussions/PostComposer.vue'
-import ActiveDiscussions from '../../src/components/discussions/ActiveDiscussions.vue'
 import DiscussionQueue from '../../src/components/discussions/DiscussionQueue.vue'
 import DiscussionView from '../../src/views/DiscussionView.vue'
 import DiscussionsIndexView from '../../src/views/DiscussionsIndexView.vue'
@@ -243,18 +242,5 @@ describe('DiscussionsIndexView', () => {
     const { w } = await mountAt(DiscussionsIndexView, {}, '/discussions?tab=following')
     expect(api.followingDiscussions).toHaveBeenCalled()
     expect(w.find('[data-testid="discussion-new-posts"]').text()).toBe('3 new')
-  })
-})
-
-describe('ActiveDiscussions', () => {
-  it('shows the most recently active discussions, or nothing at all', async () => {
-    api.recentDiscussions.mockResolvedValue({ items: [item()], has_more: false })
-    const { w } = await mountAt(ActiveDiscussions)
-    expect(w.find('[data-testid="active-discussions"]').exists()).toBe(true)
-    expect(w.find('[data-testid="active-discussions-all"]').attributes('href')).toBe('/discussions')
-
-    api.recentDiscussions.mockRejectedValue(new Error('HTTP 503'))
-    const quiet = await mountAt(ActiveDiscussions)
-    expect(quiet.w.find('[data-testid="active-discussions"]').exists()).toBe(false)
   })
 })

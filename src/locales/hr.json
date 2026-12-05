@@ -1147,7 +1147,6 @@
     "video_language": "Jezik videozapisa"
   },
   "discussions": {
-    "active_title": "Aktivne rasprave",
     "appeal": "Zatražite od moderatora ponovni pregled",
     "appeal_placeholder": "Zašto bi ovo trebalo objaviti? Moderator će to pročitati.",
     "appeal_send": "Pošalji moderatoru",
@@ -1255,7 +1254,6 @@
     "review_check": "Rezultat provjere: {verdict}",
     "review_reports": "{n} otvorena prijava | Otvorene prijave: {n}",
     "rules": "Poruke se automatski provjeravaju prije objave. Slobodno kritizirajte odluke i potrošnju; uvrede, prijetnje, mržnja i privatni podaci ljudi ne objavljuju se.",
-    "see_all": "Sve rasprave",
     "send": "Objavi",
     "show_more": "Prikaži više",
     "sign_in_to_take_part": "Prijavite se za sudjelovanje",

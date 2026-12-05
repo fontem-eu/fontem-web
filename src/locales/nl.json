@@ -1147,7 +1147,6 @@
     "video_language": "Taal van de video"
   },
   "discussions": {
-    "active_title": "Actieve discussies",
     "appeal": "Een moderator vragen opnieuw te kijken",
     "appeal_placeholder": "Waarom moet dit worden gepubliceerd? Een moderator leest het.",
     "appeal_send": "Naar een moderator sturen",
@@ -1255,7 +1254,6 @@
     "review_check": "Uitkomst van de controle: {verdict}",
     "review_reports": "{n} open melding | {n} open meldingen",
     "rules": "Berichten worden automatisch gecontroleerd voordat ze verschijnen. Bekritiseer gerust besluiten en uitgaven; beledigingen, bedreigingen, haat en privégegevens van mensen worden niet gepubliceerd.",
-    "see_all": "Alle discussies",
     "send": "Plaatsen",
     "show_more": "Meer tonen",
     "sign_in_to_take_part": "Meld u aan om mee te doen",

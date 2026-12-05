@@ -1147,7 +1147,6 @@
     "video_language": "A videó nyelve"
   },
   "discussions": {
-    "active_title": "Aktív beszélgetések",
     "appeal": "Moderátori újbóli ellenőrzés kérése",
     "appeal_placeholder": "Miért kellene ezt közzétenni? Egy moderátor elolvassa.",
     "appeal_send": "Küldés moderátornak",
@@ -1255,7 +1254,6 @@
     "review_check": "Az ellenőrzés eredménye: {verdict}",
     "review_reports": "{n} nyitott jelentés | {n} nyitott jelentés",
     "rules": "A bejegyzéseket megjelenés előtt automatikusan ellenőrizzük. A döntéseket és a kiadásokat bátran bírálhatja; sértéseket, fenyegetéseket, gyűlöletkeltést és mások személyes adatait nem tesszük közzé.",
-    "see_all": "Összes beszélgetés",
     "send": "Közzététel",
     "show_more": "Több megjelenítése",
     "sign_in_to_take_part": "Jelentkezzen be a részvételhez",

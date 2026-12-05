@@ -1147,7 +1147,6 @@
     "video_language": "Video language"
   },
   "discussions": {
-    "active_title": "Active discussions",
     "appeal": "Ask a moderator to look again",
     "appeal_placeholder": "Why should this be published? A moderator will read it.",
     "appeal_send": "Send to a moderator",
@@ -1255,7 +1254,6 @@
     "review_check": "Check said: {verdict}",
     "review_reports": "{n} open report | {n} open reports",
     "rules": "Posts are checked automatically before they appear. Criticise decisions and spending freely; insults, threats, hate and people's private details are not published.",
-    "see_all": "All discussions",
     "send": "Post",
     "show_more": "Show more",
     "sign_in_to_take_part": "Sign in to take part",

@@ -1147,7 +1147,6 @@
     "video_language": "Videoens sprog"
   },
   "discussions": {
-    "active_title": "Aktive diskussioner",
     "appeal": "Bed en moderator om at se på det igen",
     "appeal_placeholder": "Hvorfor bør dette offentliggøres? En moderator læser det.",
     "appeal_send": "Send til en moderator",
@@ -1255,7 +1254,6 @@
     "review_check": "Kontrollens vurdering: {verdict}",
     "review_reports": "{n} åben anmeldelse | {n} åbne anmeldelser",
     "rules": "Indlæg kontrolleres automatisk, før de vises. Kritisér gerne beslutninger og udgifter; fornærmelser, trusler, had og personers private oplysninger offentliggøres ikke.",
-    "see_all": "Alle diskussioner",
     "send": "Slå op",
     "show_more": "Vis flere",
     "sign_in_to_take_part": "Log ind for at deltage",

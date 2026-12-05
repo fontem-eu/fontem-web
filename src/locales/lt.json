@@ -1147,7 +1147,6 @@
     "video_language": "Vaizdo įrašo kalba"
   },
   "discussions": {
-    "active_title": "Aktyvios diskusijos",
     "appeal": "Paprašyti moderatoriaus peržiūrėti dar kartą",
     "appeal_placeholder": "Kodėl tai turėtų būti paskelbta? Tai perskaitys moderatorius.",
     "appeal_send": "Siųsti moderatoriui",
@@ -1255,7 +1254,6 @@
     "review_check": "Patikros rezultatas: {verdict}",
     "review_reports": "{n} atviras pranešimas | Atviri pranešimai: {n}",
     "rules": "Įrašai prieš pasirodant tikrinami automatiškai. Drąsiai kritikuokite sprendimus ir išlaidas; įžeidimai, grasinimai, neapykanta ir asmenų privatūs duomenys neskelbiami.",
-    "see_all": "Visos diskusijos",
     "send": "Skelbti",
     "show_more": "Rodyti daugiau",
     "sign_in_to_take_part": "Prisijunkite, kad dalyvautumėte",

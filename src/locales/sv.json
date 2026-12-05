@@ -1147,7 +1147,6 @@
     "video_language": "Videons språk"
   },
   "discussions": {
-    "active_title": "Aktiva diskussioner",
     "appeal": "Be en moderator att titta igen",
     "appeal_placeholder": "Varför borde detta publiceras? En moderator läser det.",
     "appeal_send": "Skicka till en moderator",
@@ -1255,7 +1254,6 @@
     "review_check": "Granskningens bedömning: {verdict}",
     "review_reports": "{n} öppen anmälan | {n} öppna anmälningar",
     "rules": "Inlägg granskas automatiskt innan de visas. Kritisera gärna beslut och utgifter; förolämpningar, hot, hat och privata uppgifter om personer publiceras inte.",
-    "see_all": "Alla diskussioner",
     "send": "Publicera",
     "show_more": "Visa fler",
     "sign_in_to_take_part": "Logga in för att delta",

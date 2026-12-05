@@ -26,6 +26,17 @@ vi.mock('../../src/composables/useBriefingStream.js', () => ({
 vi.mock('../../src/api/geo.js', () => ({
   fetchClientRegion: vi.fn(() => Promise.resolve({ nuts0: null })),
 }))
+// Site-wide discussions exist: the home feed must still not show them.
+vi.mock('../../src/api/discussions.js', () => ({
+  recentDiscussions: vi.fn(() => Promise.resolve({
+    items: [{
+      id: 'd1', title: 'Why did one firm win every bid?', status: 'open', post_count: 3,
+      entity_type: 'contract', entity_id: 'c818c705-1752-4cb9-854c-c8d5b00f5f81',
+      last_post_at: '2026-12-05T10:00:00Z',
+    }],
+    has_more: false,
+  })),
+}))
 vi.mock('../../src/api/nuts.js', () => ({
   fetchNutsRegions: vi.fn(() => Promise.resolve({
     regions: [
@@ -41,6 +52,7 @@ import { useStoriesTagFilter } from '../../src/composables/useStoriesTagFilter.j
 import * as briefings from '../../src/composables/useBriefingStream.js'
 import { _resetNutsLabelsForTests } from '../../src/composables/useNutsLabels.js'
 import FeedView from '../../src/views/FeedView.vue'
+import * as discussions from '../../src/api/discussions.js'
 import { _resetFollowedTagsForTests } from '../../src/composables/useFollowedTags.js'
 
 const STORIES_ALL = [
@@ -166,6 +178,20 @@ describe('FeedView — one feed, three views of it', () => {
     expect(kinds(wrapper)).toBe('bb')
     // Tags are a story filter; with no stories on screen the strip goes.
     expect(wrapper.find('[data-testid="feed-tag-strip"]').exists()).toBe(false)
+  })
+})
+
+describe('FeedView — discussions stay with what they discuss', () => {
+  // Owner, 2026-12-05: a comment on one contract put an "Active discussions"
+  // card at the top of everyone's home page. A discussion is read where its
+  // contract, company or authority is, and on /discussions; it is not a
+  // front-page highlight.
+  it('the unfiltered home feed neither asks for nor shows site-wide discussions', async () => {
+    const { wrapper } = await mountFeed('/feed')
+    expect(kinds(wrapper)).toContain('b') // the feed itself rendered
+    expect(discussions.recentDiscussions).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-testid="active-discussions"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Why did one firm win every bid?')
   })
 })
 

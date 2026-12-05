@@ -1147,7 +1147,6 @@
     "video_language": "Limba videoclipului"
   },
   "discussions": {
-    "active_title": "Discuții active",
     "appeal": "Cereți unui moderator să analizeze din nou",
     "appeal_placeholder": "De ce ar trebui publicat? Un moderator va citi.",
     "appeal_send": "Trimiteți unui moderator",
@@ -1255,7 +1254,6 @@
     "review_check": "Rezultatul verificării: {verdict}",
     "review_reports": "{n} raport deschis | {n} rapoarte deschise",
     "rules": "Postările sunt verificate automat înainte să apară. Criticați liber deciziile și cheltuielile; insultele, amenințările, ura și datele private ale oamenilor nu sunt publicate.",
-    "see_all": "Toate discuțiile",
     "send": "Postează",
     "show_more": "Afișează mai multe",
     "sign_in_to_take_part": "Autentificați-vă pentru a participa",

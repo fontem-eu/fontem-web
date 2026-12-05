@@ -1147,7 +1147,6 @@
     "video_language": "Langue de la vidéo"
   },
   "discussions": {
-    "active_title": "Discussions actives",
     "appeal": "Demander un nouvel examen à un modérateur",
     "appeal_placeholder": "Pourquoi ce message devrait-il être publié ? Un modérateur le lira.",
     "appeal_send": "Envoyer à un modérateur",
@@ -1255,7 +1254,6 @@
     "review_check": "Avis de la vérification : {verdict}",
     "review_reports": "{n} signalement ouvert | {n} signalements ouverts",
     "rules": "Les messages sont vérifiés automatiquement avant de paraître. Critiquez librement les décisions et les dépenses ; les insultes, menaces, propos haineux et données privées des personnes ne sont pas publiés.",
-    "see_all": "Toutes les discussions",
     "send": "Publier",
     "show_more": "Afficher plus",
     "sign_in_to_take_part": "Connectez-vous pour participer",

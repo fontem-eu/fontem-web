@@ -1147,7 +1147,6 @@
     "video_language": "Sprache des Videos"
   },
   "discussions": {
-    "active_title": "Aktive Diskussionen",
     "appeal": "Erneute Prüfung durch die Moderation anfordern",
     "appeal_placeholder": "Warum sollte dies veröffentlicht werden? Die Moderation liest es.",
     "appeal_send": "An die Moderation senden",
@@ -1255,7 +1254,6 @@
     "review_check": "Ergebnis der Prüfung: {verdict}",
     "review_reports": "{n} offene Meldung | {n} offene Meldungen",
     "rules": "Beiträge werden vor dem Erscheinen automatisch geprüft. Kritisieren Sie Entscheidungen und Ausgaben frei; Beleidigungen, Drohungen, Hass und private Daten von Personen werden nicht veröffentlicht.",
-    "see_all": "Alle Diskussionen",
     "send": "Veröffentlichen",
     "show_more": "Mehr anzeigen",
     "sign_in_to_take_part": "Anmelden, um mitzudiskutieren",

@@ -8,7 +8,6 @@ import { listReports, listAllTags } from '../api/community.js'
 import { loadBriefingStream } from '../composables/useBriefingStream.js'
 import BriefingCard from '../components/BriefingCard.vue'
 import StoryCard from '../components/StoryCard.vue'
-import ActiveDiscussions from '../components/discussions/ActiveDiscussions.vue'
 import GettingStartedCard from '../components/GettingStartedCard.vue'
 import { briefingLink } from '../utils/briefingLink.js'
 import { interleaveFeed, feedKey } from '../utils/feedOrder.js'
@@ -502,10 +501,6 @@ const subtitle = computed(() => ({
       {{ $t('feed.filtering_by') }}<code>{{ activeTag }}</code>.
       <button type="button" class="link-btn" @click="clearTag">{{ $t('feed.clear_filter') }}</button>
     </p>
-
-    <!-- The conversations, next to the data: the most recently active
-         discussions, on the unfiltered feed only. -->
-    <ActiveDiscussions v-if="show === 'all' && !activeTag && !briefingSlug" />
 
     <div v-if="error" class="error-bar" data-testid="feed-error">{{ error }}</div>
 
