@@ -172,6 +172,23 @@ describe('authority, contract, lobbyist, grant, country pages', () => {
     expect(contractPage(null, ctx).status).toBe(404)
   })
 
+  it("contract: a register's contract, which has no TED notice, is a page of its own", () => {
+    // Every BASE contract no TED notice covers answered "Not found" (404).
+    const p = contractPage({
+      ted_notice_id: null, contract_key: 'base-pt:10449256', source: 'base-pt',
+      title: 'Aquisição de Ferramentas para a Águas do Norte', award_date: '2024-01-10',
+      authority: { authority_id: 'a1', name: 'Águas do Norte, S. A.' }, contractor: null,
+      register: { source_id: '10449256',
+        source_url: 'https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=10449256' },
+    }, ctx)
+    expect(p.status).toBe(200)
+    expect(p.canonicalPath).toBe('/contract/base-pt%3A10449256')
+    expect(p.html).toContain('Aquisição de Ferramentas para a Águas do Norte')
+    expect(p.html).toContain('https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&amp;id=10449256')
+    expect(p.html).toContain('BASE 10449256')
+    expect(p.html).not.toContain('<dt>TED notice</dt>')
+  })
+
   it('lobbyist: spend, goals and the register entry', () => {
     const p = lobbyistPage({
       disclosure_id: '000075850398-74', name: 'Biogasrat+ e.V.', category: 'Trade and business associations',
