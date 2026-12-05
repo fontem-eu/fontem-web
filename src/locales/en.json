@@ -2080,7 +2080,8 @@
     "stories": "Stories",
     "studio": "Data Studio",
     "back_feed": "← Feed",
-    "answers": "Answers"
+    "answers": "Answers",
+    "catalogue": "Catalogue"
   },
   "not_found": {
     "back_to_home": "Back to home",
@@ -3698,5 +3699,28 @@
     "shares": "{count} shares",
     "since": "since {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Catalogue of data sources",
+    "intro": "Every dataset and data source we use, plan to use or have looked at, and whether it has been taken in.",
+    "credits_note": "Who publishes each source we use, under which licence and how to cite it, is on the",
+    "credits_link": "Data sources page",
+    "load_error": "The catalogue could not be loaded. Please try again later.",
+    "status_loaded": "Loaded",
+    "status_planned": "Planned",
+    "status_not_loaded": "Not loaded",
+    "status_restricted": "Restricted",
+    "global_title": "EU-wide and worldwide sources",
+    "national_title": "Sources by country",
+    "national_intro": "Some kinds of source exist in every country, each run nationally. A country with nothing listed is one we have not looked at yet, not one known to have nothing.",
+    "scope_eu": "EU-wide",
+    "scope_worldwide": "Worldwide",
+    "scope_national": "National",
+    "website": "Website",
+    "last_loaded": "last loaded {date}",
+    "country": "Country",
+    "all_countries": "All countries",
+    "no_source": "Nothing identified yet",
+    "access": "Access"
   }
 }

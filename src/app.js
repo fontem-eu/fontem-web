@@ -21,6 +21,7 @@ import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import AboutView from './views/AboutView.vue'
 import SourcesView from './views/SourcesView.vue'
+import CatalogueView from './views/CatalogueView.vue'
 import CommunicationsView from './views/CommunicationsView.vue'
 import HelpView from './views/HelpView.vue'
 import PetitionsView from './views/PetitionsView.vue'
@@ -133,6 +134,9 @@ const ROUTES = [
   // Data sources — every source the platform uses, with its credit; from the
   // footer.
   { path: '/sources', component: SourcesView },
+  // The source catalogue — every dataset and data source, loaded or not, and
+  // each country's instance of the national kinds (fontem-api /catalogue/sources).
+  { path: '/catalogue', component: CatalogueView },
 
   // Help / FAQ, including how to connect your own AI client.
   { path: '/help', component: HelpView },

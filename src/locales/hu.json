@@ -2080,7 +2080,8 @@
     "stories": "Történetek",
     "studio": "Adatstúdió",
     "back_feed": "← Hírfolyam",
-    "answers": "Válaszok"
+    "answers": "Válaszok",
+    "catalogue": "Katalógus"
   },
   "not_found": {
     "back_to_home": "Vissza a kezdőlapra",
@@ -3698,5 +3699,28 @@
     "shares": "{count} részesedés",
     "since": "{date} óta",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Adatforrások katalógusa",
+    "intro": "Minden adatkészlet és adatforrás, amelyet használunk, használni tervezünk vagy megvizsgáltunk, és hogy betöltöttük-e.",
+    "credits_note": "Hogy ki teszi közzé az egyes forrásokat, milyen licenccel és hogyan kell hivatkozni rájuk, azt az",
+    "credits_link": "Adatforrások oldal mutatja",
+    "load_error": "A katalógust nem sikerült betölteni. Kérjük, próbálja újra később.",
+    "status_loaded": "Betöltve",
+    "status_planned": "Tervezett",
+    "status_not_loaded": "Nincs betöltve",
+    "status_restricted": "Korlátozott",
+    "global_title": "Uniós és világméretű források",
+    "national_title": "Források országonként",
+    "national_intro": "Bizonyos forrástípusok minden országban léteznek, mindegyiket nemzeti szinten vezetik. Az az ország, amelynél nincs semmi, olyan ország, amelyet még nem vizsgáltunk meg, nem pedig olyan, amelyről tudjuk, hogy nincs ilyen.",
+    "scope_eu": "Egész EU",
+    "scope_worldwide": "Világméretű",
+    "scope_national": "Nemzeti",
+    "website": "Weboldal",
+    "last_loaded": "utoljára betöltve: {date}",
+    "country": "Ország",
+    "all_countries": "Minden ország",
+    "no_source": "Még semmit nem azonosítottunk",
+    "access": "Hozzáférés"
   }
 }

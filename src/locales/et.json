@@ -2080,7 +2080,8 @@
     "stories": "Lood",
     "studio": "Andmestuudio",
     "back_feed": "← Voog",
-    "answers": "Vastused"
+    "answers": "Vastused",
+    "catalogue": "Kataloog"
   },
   "not_found": {
     "back_to_home": "Tagasi avalehele",
@@ -3698,5 +3699,28 @@
     "shares": "{count} osa",
     "since": "alates {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Andmeallikate kataloog",
+    "intro": "Kõik andmestikud ja andmeallikad, mida kasutame, kavatseme kasutada või oleme hinnanud, ning kas need on sisse loetud.",
+    "credits_note": "Kes iga allikat avaldab, millise litsentsi alusel ja kuidas sellele viidata, on kirjas",
+    "credits_link": "lehel Andmeallikad",
+    "load_error": "Kataloogi ei õnnestunud laadida. Proovige hiljem uuesti.",
+    "status_loaded": "Laaditud",
+    "status_planned": "Kavandatud",
+    "status_not_loaded": "Laadimata",
+    "status_restricted": "Piiratud",
+    "global_title": "Kogu ELi ja ülemaailmsed allikad",
+    "national_title": "Allikad riikide kaupa",
+    "national_intro": "Mõned allikaliigid on olemas igas riigis ja neid peetakse riigi tasandil. Riik, mille juures midagi pole, on riik, mida me pole veel uurinud, mitte riik, kus teadaolevalt midagi pole.",
+    "scope_eu": "Kogu EL",
+    "scope_worldwide": "Ülemaailmne",
+    "scope_national": "Riiklik",
+    "website": "Veebileht",
+    "last_loaded": "viimati laaditud {date}",
+    "country": "Riik",
+    "all_countries": "Kõik riigid",
+    "no_source": "Veel midagi ei leitud",
+    "access": "Juurdepääs"
   }
 }

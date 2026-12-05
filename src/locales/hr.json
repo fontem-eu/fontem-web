@@ -2080,7 +2080,8 @@
     "stories": "Priče",
     "studio": "Podatkovni studio",
     "back_feed": "← Feed",
-    "answers": "Odgovori"
+    "answers": "Odgovori",
+    "catalogue": "Katalog"
   },
   "not_found": {
     "back_to_home": "Natrag na početnu",
@@ -3698,5 +3699,28 @@
     "shares": "{count} udjela",
     "since": "od {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalog izvora podataka",
+    "intro": "Svi skupovi i izvori podataka koje koristimo, planiramo koristiti ili smo procijenili te jesu li preuzeti.",
+    "credits_note": "Tko objavljuje svaki izvor, pod kojom licencijom i kako ga citirati, nalazi se na",
+    "credits_link": "stranici Izvori podataka",
+    "load_error": "Katalog se nije mogao učitati. Pokušajte ponovno kasnije.",
+    "status_loaded": "Učitano",
+    "status_planned": "Planirano",
+    "status_not_loaded": "Nije učitano",
+    "status_restricted": "Ograničeno",
+    "global_title": "Izvori za cijeli EU i cijeli svijet",
+    "national_title": "Izvori po zemljama",
+    "national_intro": "Neke vrste izvora postoje u svakoj zemlji i vode se na nacionalnoj razini. Zemlja bez ičega na popisu je zemlja koju još nismo pregledali, a ne zemlja za koju se zna da ga nema.",
+    "scope_eu": "Cijeli EU",
+    "scope_worldwide": "Cijeli svijet",
+    "scope_national": "Nacionalni",
+    "website": "Mrežna stranica",
+    "last_loaded": "posljednje učitano {date}",
+    "country": "Zemlja",
+    "all_countries": "Sve zemlje",
+    "no_source": "Još ništa nije pronađeno",
+    "access": "Pristup"
   }
 }

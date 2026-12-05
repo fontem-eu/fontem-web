@@ -2080,7 +2080,8 @@
     "stories": "Príbehy",
     "studio": "Dátové štúdio",
     "back_feed": "← Feed",
-    "answers": "Odpovede"
+    "answers": "Odpovede",
+    "catalogue": "Katalóg"
   },
   "not_found": {
     "back_to_home": "Späť na domovskú stránku",
@@ -3698,5 +3699,28 @@
     "shares": "{count} podielov",
     "since": "od {date}",
     "from_to": "{from} – {to}"
+  },
+  "catalogue": {
+    "title": "Katalóg zdrojov údajov",
+    "intro": "Všetky dátové súbory a zdroje údajov, ktoré používame, plánujeme používať alebo sme posúdili, a či boli načítané.",
+    "credits_note": "Kto jednotlivé zdroje zverejňuje, pod akou licenciou a ako ich citovať, nájdete na",
+    "credits_link": "stránke Zdroje údajov",
+    "load_error": "Katalóg sa nepodarilo načítať. Skúste to prosím neskôr.",
+    "status_loaded": "Načítané",
+    "status_planned": "Plánované",
+    "status_not_loaded": "Nenačítané",
+    "status_restricted": "Obmedzený prístup",
+    "global_title": "Zdroje za celú EÚ a celosvetové",
+    "national_title": "Zdroje podľa krajín",
+    "national_intro": "Niektoré druhy zdrojov existujú v každej krajine a spravujú sa na národnej úrovni. Krajina bez uvedeného zdroja je krajina, ktorú sme ešte nepreverili, nie krajina, o ktorej vieme, že žiadny nemá.",
+    "scope_eu": "Celá EÚ",
+    "scope_worldwide": "Celosvetový",
+    "scope_national": "Národný",
+    "website": "Webová stránka",
+    "last_loaded": "naposledy načítané {date}",
+    "country": "Krajina",
+    "all_countries": "Všetky krajiny",
+    "no_source": "Zatiaľ nič nenájdené",
+    "access": "Prístup"
   }
 }
