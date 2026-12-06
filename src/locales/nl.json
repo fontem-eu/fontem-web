@@ -2617,7 +2617,9 @@
       "use_estimate": "Mijn geschatte regio gebruiken",
       "done": "Klaar",
       "how": "Hoe dit werkt"
-    }
+    },
+    "contracts_won": "Gewonnen opdrachten: {n}",
+    "contracts_awarded": "Gegunde opdrachten: {n}"
   },
   "share": {
     "add": "Toevoegen",

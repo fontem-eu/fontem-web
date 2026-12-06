@@ -2617,7 +2617,9 @@
       "use_estimate": "Käytä arvioitua aluettani",
       "done": "Valmis",
       "how": "Miten tämä toimii"
-    }
+    },
+    "contracts_won": "Voitetut sopimukset: {n}",
+    "contracts_awarded": "Myönnetyt sopimukset: {n}"
   },
   "share": {
     "add": "Lisää",

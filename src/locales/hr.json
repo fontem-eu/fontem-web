@@ -2617,7 +2617,9 @@
       "use_estimate": "Koristi moju procijenjenu regiju",
       "done": "Gotovo",
       "how": "Kako ovo radi"
-    }
+    },
+    "contracts_won": "Dobiveni ugovori: {n}",
+    "contracts_awarded": "Dodijeljeni ugovori: {n}"
   },
   "share": {
     "add": "Dodaj",

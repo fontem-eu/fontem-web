@@ -2617,7 +2617,9 @@
       "use_estimate": "Naudoti mano apytikslį regioną",
       "done": "Atlikta",
       "how": "Kaip tai veikia"
-    }
+    },
+    "contracts_won": "Laimėtos sutartys: {n}",
+    "contracts_awarded": "Skirtos sutartys: {n}"
   },
   "share": {
     "add": "Pridėti",

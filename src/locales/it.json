@@ -2617,7 +2617,9 @@
       "use_estimate": "Usa la mia regione stimata",
       "done": "Fatto",
       "how": "Come funziona"
-    }
+    },
+    "contracts_won": "Contratti vinti: {n}",
+    "contracts_awarded": "Contratti aggiudicati: {n}"
   },
   "share": {
     "add": "Aggiungi",

@@ -2617,7 +2617,9 @@
       "use_estimate": "Kasuta minu hinnangulist piirkonda",
       "done": "Valmis",
       "how": "Kuidas see töötab"
-    }
+    },
+    "contracts_won": "Võidetud lepingud: {n}",
+    "contracts_awarded": "Sõlmitud lepingud: {n}"
   },
   "share": {
     "add": "Lisa",
