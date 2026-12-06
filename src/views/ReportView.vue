@@ -1,6 +1,6 @@
 <script setup>
 import { isAuthed, currentUser } from '../api/session.js'
-import { ref, onMounted, onServerPrefetch, onBeforeUnmount, computed } from 'vue'
+import { ref, onMounted, onServerPrefetch, onBeforeUnmount, computed, provide } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
@@ -26,7 +26,9 @@ import AuthorCard from '../components/AuthorCard.vue'
 import LiveChangeBar from '../components/LiveChangeBar.vue'
 import { onLiveChange } from '../composables/useLive.js'
 import { markEntitySeen } from '../composables/useUnseen.js'
-import { getReport, getTranslation, getUserProfile } from '../api/community.js'
+import { getReport, getTranslation, getUserProfile, setStoryCover } from '../api/community.js'
+import { elementToPngBlob } from '../utils/downloadViz.js'
+import { STORY_COVER, firstDrawnChart } from '../composables/useStoryCover.js'
 import { fetchNutsRegions } from '../api/nuts.js'
 import { useLang } from '../composables/useLang.js'
 import { defaultTranslationFor } from '../utils/translationDefault.js'
@@ -70,6 +72,36 @@ const hasToken = computed(() => isAuthed.value)
 const isAuthor = computed(
   () => !!report.value?.created_by && currentUser.value?.id === report.value.created_by)
 const backTo = computed(() => (isAuthor.value ? '/my-stories' : '/'))
+
+// ── the cover ───────────────────────────────────────────────
+// An image of one of the story's own charts, which its cards show (the
+// front page's lead among them). Its author chooses one from a chart's ⋮
+// menu; a public story without one gets its first chart, the first time
+// its author opens it — in the light theme, since the cover is drawn on
+// the page's own background and the cards are light.
+async function coverFrom(el) {
+  const png = await elementToPngBlob(el)
+  if (!png) throw new Error('not a chart')
+  const set = await setStoryCover(reportId, png)
+  if (report.value && set?.cover_image) report.value.cover_image = set.cover_image
+}
+provide(STORY_COVER, { canSet: isAuthor, coverFrom })
+
+/** How long the first chart may take to draw before no cover is taken. */
+const AUTO_COVER_WAIT_MS = 20_000
+let autoCoverTried = false
+async function autoCover() {
+  const r = report.value
+  if (autoCoverTried || !r || r.cover_image || !isAuthor.value) return
+  if (r.visibility !== 'public_open' && r.visibility !== 'public_auth') return
+  if (typeof document === 'undefined' || document.documentElement.classList.contains('dark')) return
+  autoCoverTried = true
+  const chart = await firstDrawnChart(() => bodyRef.value, AUTO_COVER_WAIT_MS)
+  if (!chart) return
+  // A drawn chart may still be animating in: let it settle.
+  await new Promise((resolve) => setTimeout(resolve, 1000))
+  try { await coverFrom(chart) } catch { /* the author can still choose one */ }
+}
 const backLabel = computed(
   () => (isAuthor.value ? 'nav.back_my_stories' : 'nav.back_feed'))
 const { lang: uiLang } = useLang()
@@ -223,6 +255,7 @@ onMounted(async () => {
     // ChapterRail's `onMounted` runs. The rail reads h2/h3 nodes
     // synchronously; without the bump it would see an empty body.
     requestAnimationFrame(() => { bodyVersion.value += 1 })
+    autoCover()
   } catch (err) {
     error.value = err.message
   } finally {

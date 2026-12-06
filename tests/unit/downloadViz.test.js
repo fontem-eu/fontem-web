@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { downloadElementAsImage, exportFormats } from '../../src/utils/downloadViz.js'
+import { downloadElementAsImage, elementToPngBlob, exportFormats } from '../../src/utils/downloadViz.js'
 
 // The module reaches straight for DOM download plumbing, so capture what it
 // hands the browser rather than mocking the module's own internals: the
@@ -302,6 +302,22 @@ describe('downloadElementAsImage — a chart is exported as a figure', () => {
     downloadElementAsImage(chart(), 'c', { format: 'png' })
     await Promise.resolve()
     expect(downloads.map((d) => d.filename)).toEqual(['c.svg'])
+    vi.unstubAllGlobals()
+  })
+
+  it('gives the same figure as a png Blob, for a story\'s cover, and nothing for a table', async () => {
+    let drawn = null
+    vi.stubGlobal('Image', class {
+      set src(v) { drawn = decodeURIComponent(v.split(',')[1]); queueMicrotask(() => this.onload()) }
+    })
+    const png = new Blob(['png'], { type: 'image/png' })
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((done) => done(png))
+    expect(await elementToPngBlob(chart())).toBe(png)
+    // The chart, drawn as the download draws it: its legend included.
+    expect(drawn).toContain('>Portugal</text>')
+    expect(downloads).toHaveLength(0)
+    expect(await elementToPngBlob(elWith('<table><tr><td>1</td></tr></table>'))).toBeNull()
+    expect(await elementToPngBlob(null)).toBeNull()
     vi.unstubAllGlobals()
   })
 

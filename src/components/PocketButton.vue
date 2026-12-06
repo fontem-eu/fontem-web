@@ -13,11 +13,14 @@
  * no `widgetType`: its menu offers the downloads alone. ShareableChart
  * wraps a chart in this menu.
  */
-import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onBeforeUnmount, inject } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { usePocket } from '../composables/usePocket.js'
 import { downloadElementAsImage, exportFormats } from '../utils/downloadViz.js'
 import { listAllInvestigations, createVisualization } from '../api/community.js'
 import { canContribute } from '../utils/investigationRole.js'
+import { STORY_COVER } from '../composables/useStoryCover.js'
+import { useToast } from '../composables/useToast.js'
 
 const props = defineProps({
   // The widget that draws this again from `config`; '' = nothing to save.
@@ -33,6 +36,12 @@ const { save } = usePocket()
 const menuMode = computed(() => props.captureTarget != null)
 const savable = computed(() => Boolean(props.widgetType))
 
+// On a story page its author may make this chart the story's cover.
+const cover = inject(STORY_COVER, null)
+const toast = useToast()
+const { t } = useI18n()
+const coverable = ref(false)
+
 const menuOpen = ref(false)
 // What the target can be downloaded as, read when the menu opens: a chart
 // drawn in svg offers PNG and SVG, anything else PNG.
@@ -45,7 +54,12 @@ const invOptions = ref([])
 const invStatus = ref(null)
 
 function toggleMenu() {
-  if (!menuOpen.value) formats.value = exportFormats(resolveTarget())
+  if (!menuOpen.value) {
+    const target = resolveTarget()
+    formats.value = exportFormats(target)
+    // Only a chart: a table or a card is no picture of a story.
+    coverable.value = Boolean(cover?.canSet?.value && target?.querySelector?.('svg, canvas'))
+  }
   menuOpen.value = !menuOpen.value
 }
 function closeMenu() { menuOpen.value = false }
@@ -81,6 +95,16 @@ function resolveTarget() {
   if (typeof t === 'string') return document.querySelector(t)
   return t
 }
+async function useAsCover() {
+  closeMenu()
+  try {
+    await cover.coverFrom(resolveTarget())
+    toast.success(t('pocket_button.cover_set'))
+  } catch {
+    toast.error(t('pocket_button.cover_failed'))
+  }
+}
+
 function downloadImage(format) {
   closeMenu()
   downloadElementAsImage(resolveTarget(), props.defaultName || props.widgetType,
@@ -153,6 +177,14 @@ async function saveToInvestigation(investigationId) {
           role="menuitem"
           @click="downloadImage('svg')"
         >{{ $t('pocket_button.download_svg') }}</button>
+        <button
+          v-if="coverable"
+          type="button"
+          class="pocket-menu-item"
+          data-testid="pocket-cover-btn"
+          role="menuitem"
+          @click="useAsCover"
+        >{{ $t('pocket_button.use_as_cover') }}</button>
         <button
           v-if="savable"
           type="button"

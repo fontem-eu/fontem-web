@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Issejvja f'Pocket",
     "save_to_pocket_tooltip": "Issejvja f'Pocket",
     "saved": "Issejvjat",
-    "saved_to_pocket_tooltip": "Issejvjat f'Pocket"
+    "saved_to_pocket_tooltip": "Issejvjat f'Pocket",
+    "use_as_cover": "Uża bħala qoxra tal-istorja",
+    "cover_set": "Il-qoxra ġiet issettjata: il-kards tal-istorja juru din il-graff.",
+    "cover_failed": "Ma setgħetx tiġi ssettjata l-qoxra."
   },
   "preferences_menu": {
     "account": "Kont",

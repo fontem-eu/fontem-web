@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Save to pocket",
     "save_to_pocket_tooltip": "Save to pocket",
     "saved": "Saved",
-    "saved_to_pocket_tooltip": "Saved to pocket"
+    "saved_to_pocket_tooltip": "Saved to pocket",
+    "use_as_cover": "Use as story cover",
+    "cover_set": "Cover set: the story's cards show this chart.",
+    "cover_failed": "Could not set the cover."
   },
   "preferences_menu": {
     "account": "Account",

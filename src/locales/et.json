@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Salvesta Pocketisse",
     "save_to_pocket_tooltip": "Salvesta Pocketisse",
     "saved": "Salvestatud",
-    "saved_to_pocket_tooltip": "Salvestatud Pocketisse"
+    "saved_to_pocket_tooltip": "Salvestatud Pocketisse",
+    "use_as_cover": "Kasuta loo kaanepildina",
+    "cover_set": "Kaanepilt on määratud: loo kaardid näitavad seda diagrammi.",
+    "cover_failed": "Kaanepilti ei õnnestunud määrata."
   },
   "preferences_menu": {
     "account": "Konto",

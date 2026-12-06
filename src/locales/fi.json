@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Tallenna Pocketiin",
     "save_to_pocket_tooltip": "Tallenna Pocketiin",
     "saved": "Tallennettu",
-    "saved_to_pocket_tooltip": "Tallennettu Pocketiin"
+    "saved_to_pocket_tooltip": "Tallennettu Pocketiin",
+    "use_as_cover": "Käytä tarinan kansikuvana",
+    "cover_set": "Kansikuva asetettu: tarinan kortit näyttävät tämän kaavion.",
+    "cover_failed": "Kansikuvaa ei voitu asettaa."
   },
   "preferences_menu": {
     "account": "Tili",

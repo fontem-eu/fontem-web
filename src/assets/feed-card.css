@@ -142,3 +142,14 @@
   font-size: 0.7rem; padding: 0.08rem 0.45rem; border-radius: 999px;
   background: var(--badge-tag-bg, #f1e3cc); color: var(--badge-tag-text, #5a4330);
 }
+
+/* A story's cover: a picture of one of its charts, above its head. */
+.bcard-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  margin: 0 0 0.6rem;
+  border-radius: 3px;
+}

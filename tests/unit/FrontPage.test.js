@@ -94,6 +94,17 @@ describe('FrontPage', () => {
     expect(listReports).toHaveBeenCalledWith({ scope: 'public', limit: 3 })
   })
 
+  it('heads the lead with its cover, one of its charts, where the story has one', async () => {
+    let w = await mountFront()
+    expect(w.find('[data-testid="front-lead-cover"]').exists()).toBe(false)
+    listReports.mockResolvedValue({ reports: [{ ...STORIES[0], cover_image: 'https://x/c.png?sig=1' }, ...STORIES.slice(1)] })
+    w = await mountFront()
+    const img = w.find('[data-testid="front-lead-cover"]')
+    expect(img.attributes('src')).toBe('https://x/c.png?sig=1')
+    // The title is the link a reader is told about; the picture is decoration.
+    expect(img.attributes('alt')).toBe('')
+  })
+
   it('ranks Europe\'s biggest contracts of the week, each with its country by name', async () => {
     const w = await mountFront()
     const rows = w.findAll('[data-testid="front-biggest"] .front-rank-item')

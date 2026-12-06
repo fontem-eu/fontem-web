@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Gem til pocket",
     "save_to_pocket_tooltip": "Gem i Pocket",
     "saved": "Gemt",
-    "saved_to_pocket_tooltip": "Gemt i Pocket"
+    "saved_to_pocket_tooltip": "Gemt i Pocket",
+    "use_as_cover": "Brug som historiens forside",
+    "cover_set": "Forsiden er sat: historiens kort viser denne graf.",
+    "cover_failed": "Forsiden kunne ikke sættes."
   },
   "preferences_menu": {
     "account": "Konto",

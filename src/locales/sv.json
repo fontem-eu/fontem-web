@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Spara till Pocket",
     "save_to_pocket_tooltip": "Spara till Pocket",
     "saved": "Sparad",
-    "saved_to_pocket_tooltip": "Sparad till Pocket"
+    "saved_to_pocket_tooltip": "Sparad till Pocket",
+    "use_as_cover": "Använd som berättelsens omslag",
+    "cover_set": "Omslaget är satt: berättelsens kort visar det här diagrammet.",
+    "cover_failed": "Omslaget kunde inte sättas."
   },
   "preferences_menu": {
     "account": "Konto",

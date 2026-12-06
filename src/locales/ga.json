@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Sábháil chuig Pocket",
     "save_to_pocket_tooltip": "Sábháil chuig Pocket",
     "saved": "Sábháilte",
-    "saved_to_pocket_tooltip": "Sábháilte chuig Pocket"
+    "saved_to_pocket_tooltip": "Sábháilte chuig Pocket",
+    "use_as_cover": "Úsáid mar chlúdach an scéil",
+    "cover_set": "Clúdach socraithe: taispeánann cártaí an scéil an chairt seo.",
+    "cover_failed": "Níorbh fhéidir an clúdach a shocrú."
   },
   "preferences_menu": {
     "account": "Cuntas",

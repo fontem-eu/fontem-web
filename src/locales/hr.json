@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Spremi u Pocket",
     "save_to_pocket_tooltip": "Spremi u Pocket",
     "saved": "Spremljeno",
-    "saved_to_pocket_tooltip": "Spremljeno u Pocket"
+    "saved_to_pocket_tooltip": "Spremljeno u Pocket",
+    "use_as_cover": "Upotrijebi kao naslovnicu priče",
+    "cover_set": "Naslovnica postavljena: kartice priče prikazuju ovaj grafikon.",
+    "cover_failed": "Naslovnicu nije bilo moguće postaviti."
   },
   "preferences_menu": {
     "account": "Račun",

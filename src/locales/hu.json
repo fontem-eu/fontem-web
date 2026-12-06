@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Mentés Pocketbe",
     "save_to_pocket_tooltip": "Mentés a Pocketbe",
     "saved": "Mentve",
-    "saved_to_pocket_tooltip": "Mentve a Pocketbe"
+    "saved_to_pocket_tooltip": "Mentve a Pocketbe",
+    "use_as_cover": "Beállítás a történet borítóképeként",
+    "cover_set": "Borítókép beállítva: a történet kártyái ezt a diagramot mutatják.",
+    "cover_failed": "A borítóképet nem sikerült beállítani."
   },
   "preferences_menu": {
     "account": "Fiók",

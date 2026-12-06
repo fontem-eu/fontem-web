@@ -2235,7 +2235,10 @@
     "save_to_pocket": "In Pocket speichern",
     "save_to_pocket_tooltip": "In Pocket speichern",
     "saved": "Gespeichert",
-    "saved_to_pocket_tooltip": "In Pocket gespeichert"
+    "saved_to_pocket_tooltip": "In Pocket gespeichert",
+    "use_as_cover": "Als Titelbild der Geschichte verwenden",
+    "cover_set": "Titelbild gesetzt: Die Karten der Geschichte zeigen dieses Diagramm.",
+    "cover_failed": "Das Titelbild konnte nicht gesetzt werden."
   },
   "preferences_menu": {
     "account": "Konto",

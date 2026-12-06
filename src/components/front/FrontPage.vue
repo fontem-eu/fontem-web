@@ -124,6 +124,10 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
     <FiguresStrip />
     <div class="front-top" :class="{ 'front-top--two': lead && biggest.length }">
       <article v-if="lead" class="front-lead" data-testid="front-lead">
+        <!-- The story's cover: one of its own charts, which its author chose. -->
+        <router-link v-if="lead.cover_image" :to="`/stories/${lead.id}`" class="front-lead-cover-link" tabindex="-1" aria-hidden="true">
+          <img :src="lead.cover_image" alt="" class="front-lead-cover" data-testid="front-lead-cover" loading="lazy" decoding="async">
+        </router-link>
         <p class="front-kicker"><span aria-hidden="true">◆</span> {{ $t('feed.data_story') }}</p>
         <h2 class="front-lead-title">
           <router-link :to="`/stories/${lead.id}`" data-testid="front-lead-link">{{ lead.title }}</router-link>
@@ -233,6 +237,11 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
   border: 1px solid var(--border);
   border-left: 4px solid var(--front-story);
   border-radius: 8px;
+}
+.front-lead-cover-link { display: block; margin: -0.25rem 0 0.9rem; }
+.front-lead-cover {
+  display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain;
+  border-radius: 6px; background: var(--bg, transparent);
 }
 .front-kicker {
   margin: 0 0 0.5rem;

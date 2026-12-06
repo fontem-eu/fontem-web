@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Zapisz w Pocket",
     "save_to_pocket_tooltip": "Zapisz w Pocket",
     "saved": "Zapisano",
-    "saved_to_pocket_tooltip": "Zapisano w Pocket"
+    "saved_to_pocket_tooltip": "Zapisano w Pocket",
+    "use_as_cover": "Użyj jako okładki historii",
+    "cover_set": "Okładka ustawiona: karty historii pokazują ten wykres.",
+    "cover_failed": "Nie udało się ustawić okładki."
   },
   "preferences_menu": {
     "account": "Konto",

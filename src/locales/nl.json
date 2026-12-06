@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Opslaan in Pocket",
     "save_to_pocket_tooltip": "Opslaan in Pocket",
     "saved": "Opgeslagen",
-    "saved_to_pocket_tooltip": "Opgeslagen in Pocket"
+    "saved_to_pocket_tooltip": "Opgeslagen in Pocket",
+    "use_as_cover": "Gebruiken als omslag van het verhaal",
+    "cover_set": "Omslag ingesteld: de kaarten van het verhaal tonen deze grafiek.",
+    "cover_failed": "De omslag kon niet worden ingesteld."
   },
   "preferences_menu": {
     "account": "Account",

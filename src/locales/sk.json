@@ -2235,7 +2235,10 @@
     "save_to_pocket": "Uložiť do Pocket",
     "save_to_pocket_tooltip": "Uložiť do Pocket",
     "saved": "Uložené",
-    "saved_to_pocket_tooltip": "Uložené do Pocket"
+    "saved_to_pocket_tooltip": "Uložené do Pocket",
+    "use_as_cover": "Použiť ako obálku príbehu",
+    "cover_set": "Obálka nastavená: karty príbehu zobrazujú tento graf.",
+    "cover_failed": "Obálku sa nepodarilo nastaviť."
   },
   "preferences_menu": {
     "account": "Účet",
