@@ -14,13 +14,20 @@ vi.mock('../../src/api/community.js', () => ({
 vi.mock('../../src/api/geo.js', () => ({
   fetchClientRegion: vi.fn(),
 }))
+vi.mock('../../src/api/cpv.js', () => ({
+  fetchCpvDivisions: vi.fn(() => Promise.resolve([
+    { code: '33', label: 'Medical equipments, pharmaceuticals and personal care products' },
+    { code: '45', label: 'Construction work' },
+    { code: '72', label: 'IT services: consulting, software development, Internet and support' },
+  ])),
+}))
 // The front page's figures strip loads on its own; not under test here.
 vi.mock('../../src/api/contracts.js', () => ({ fetchDailyFigures: vi.fn(() => Promise.resolve({ days: [], biggest: null })) }))
 
 import { listReports, getBriefing } from '../../src/api/community.js'
 import { fetchClientRegion } from '../../src/api/geo.js'
 import FrontPage from '../../src/components/front/FrontPage.vue'
-import { biggestOf } from '../../src/components/front/useFrontPage.js'
+import { biggestOf, themesOf } from '../../src/components/front/useFrontPage.js'
 
 const NOW = Date.parse('2026-12-05T12:00:00Z')
 const daysAgo = (n) => new Date(NOW - n * 86_400_000).toISOString()
@@ -66,6 +73,17 @@ describe('biggestOf', () => {
     expect(got.map((i) => i.item_id)).toEqual(['big', 'mid'])
     // The card gets a router path, not the stored absolute link.
     expect(got[0]._link).toEqual({ kind: 'internal', to: '/contract/big' })
+  })
+})
+
+describe('themesOf', () => {
+  it('ranks the CPV divisions by how many of the contracts buy in them', () => {
+    const cpv = (code) => ({ facets: { cpv: code } })
+    const items = [cpv('45233120'), cpv('33600000'), cpv('45000000'), cpv('72000000'),
+      cpv('33100000'), cpv('45100000'), { facets: {} }, cpv('x1')]
+    expect(themesOf(items)).toEqual(['45', '33', '72'])
+    expect(themesOf(items, 2)).toEqual(['45', '33'])
+    expect(themesOf(undefined)).toEqual([])
   })
 })
 
@@ -150,6 +168,21 @@ describe('FrontPage', () => {
     listReports.mockRejectedValue(new Error('503'))
     w = await mountFront()
     expect(w.find('[data-testid="front-page"]').exists()).toBe(false)
+  })
+
+  it('offers the divisions Europe buys most in, each opening the feed on it', async () => {
+    const withCpv = (id, value, cpv) => ({ ...item(id, value), facets: { ...item(id, value).facets, cpv } })
+    getBriefing.mockImplementation(async (slug, { nuts } = {}) => ({
+      items: nuts?.length ? [] : [withCpv('a', 2e9, '45233120'), withCpv('b', 1e9, '72000000'),
+        withCpv('c', 9e8, '45000000'), item('d', 5e8)],
+    }))
+    const w = await mountFront()
+    const chips = w.findAll('[data-testid^="theme-chip-"]')
+    expect(chips.map((c) => c.text())).toEqual(['Construction work',
+      'IT services: consulting, software development, Internet and support'])
+    expect(chips.map((c) => c.attributes('href'))).toEqual(['/?cpv=45', '/?cpv=72'])
+    // A long official name is cut on screen, whole on hover.
+    expect(chips[1].attributes('title')).toContain('Internet and support')
   })
 
   it('uses its own test ids, never the feed\'s', async () => {

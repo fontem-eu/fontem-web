@@ -1460,7 +1460,8 @@
     "show_label": "Visa",
     "unfollow": "Sluta följa",
     "follow_tag": "Följ: {tag}",
-    "unfollow_tag": "Sluta följa: {tag}"
+    "unfollow_tag": "Sluta följa: {tag}",
+    "theme_sub": "Offentliga kontrakt i den här kategorin i hela Europa, de största varje vecka."
   },
   "feeds": {
     "add_query": "Lägg till fråga",
@@ -3740,7 +3741,8 @@
     "stat_value": "Värde",
     "stat_countries": "Länder",
     "biggest_of_day": "Dagens största",
-    "earlier_days": "Tidigare dagar"
+    "earlier_days": "Tidigare dagar",
+    "themes_title": "Vad Europa köper"
   },
   "briefing_names": {
     "public_investment": "Offentliga investeringar"

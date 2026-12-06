@@ -58,6 +58,27 @@ export function biggestOf(items, { days, count, now = Date.now() }) {
     .map((i) => ({ ...i, _link: briefingLink(i) }))
 }
 
+/** Theme chips: how many of the divisions Europe buys most in. */
+export const THEME_COUNT = 8
+
+/**
+ * The CPV divisions these contracts buy in, most contracts first (ties by
+ * code), as many as `count`: the front page's theme chips. A division is
+ * the first two digits of a contract's CPV code; items without one (scanned
+ * before the briefing emitted it) count for none.
+ */
+export function themesOf(items, count = THEME_COUNT) {
+  const tally = new Map()
+  for (const i of items || []) {
+    const code = String(i.facets?.cpv ?? '').slice(0, 2)
+    if (/^\d{2}$/.test(code)) tally.set(code, (tally.get(code) || 0) + 1)
+  }
+  return [...tally]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, count)
+    .map(([code]) => code)
+}
+
 /** The stories list endpoint answers `{ reports }`; tests use a bare array. */
 function storiesOf(data) {
   return data?.stories || data?.reports || (Array.isArray(data) ? data : [])
@@ -66,6 +87,7 @@ function storiesOf(data) {
 export function useFrontPage() {
   const stories = ref([])
   const biggest = ref([])
+  const themes = ref([])
   const local = ref([])
   const region = ref(null)
   const loaded = ref(false)
@@ -82,8 +104,10 @@ export function useFrontPage() {
     try {
       const detail = await getBriefing(DEFAULT_BRIEFING_SLUG, { volume: EU_VOLUME })
       biggest.value = biggestOf(detail?.items, { days: BIGGEST_DAYS, count: BIGGEST_COUNT })
+      themes.value = themesOf(detail?.items)
     } catch {
       biggest.value = []
+      themes.value = []
     }
   }
 
@@ -114,5 +138,5 @@ export function useFrontPage() {
     loaded.value = true
   }
 
-  return { stories, biggest, local, region, loaded, load }
+  return { stories, biggest, themes, local, region, loaded, load }
 }

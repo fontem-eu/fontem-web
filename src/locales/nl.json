@@ -1460,7 +1460,8 @@
     "show_label": "Tonen",
     "unfollow": "Niet meer volgen",
     "follow_tag": "Volgen: {tag}",
-    "unfollow_tag": "Niet meer volgen: {tag}"
+    "unfollow_tag": "Niet meer volgen: {tag}",
+    "theme_sub": "Overheidsopdrachten in deze categorie in heel Europa, de grootste van elke week."
   },
   "feeds": {
     "add_query": "Query toevoegen",
@@ -3740,7 +3741,8 @@
     "stat_value": "Waarde",
     "stat_countries": "Landen",
     "biggest_of_day": "De grootste van de dag",
-    "earlier_days": "Eerdere dagen"
+    "earlier_days": "Eerdere dagen",
+    "themes_title": "Wat Europa inkoopt"
   },
   "briefing_names": {
     "public_investment": "Overheidsinvesteringen"

@@ -1460,7 +1460,8 @@
     "show_label": "Zobraziť",
     "unfollow": "Prestať sledovať",
     "follow_tag": "Sledovať: {tag}",
-    "unfollow_tag": "Prestať sledovať: {tag}"
+    "unfollow_tag": "Prestať sledovať: {tag}",
+    "theme_sub": "Verejné zákazky v tejto kategórii v celej Európe, najväčšie z každého týždňa."
   },
   "feeds": {
     "add_query": "Pridať dopyt",
@@ -3740,7 +3741,8 @@
     "stat_value": "Hodnota",
     "stat_countries": "Krajiny",
     "biggest_of_day": "Najväčšia dňa",
-    "earlier_days": "Predchádzajúce dni"
+    "earlier_days": "Predchádzajúce dni",
+    "themes_title": "Čo Európa nakupuje"
   },
   "briefing_names": {
     "public_investment": "Verejné investície"

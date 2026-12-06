@@ -1460,7 +1460,8 @@
     "show_label": "Mostra",
     "unfollow": "Smetti di seguire",
     "follow_tag": "Segui: {tag}",
-    "unfollow_tag": "Smetti di seguire: {tag}"
+    "unfollow_tag": "Smetti di seguire: {tag}",
+    "theme_sub": "Contratti pubblici di questa categoria in tutta Europa, i più grandi di ogni settimana."
   },
   "feeds": {
     "add_query": "Aggiungi query",
@@ -3740,7 +3741,8 @@
     "stat_value": "Valore",
     "stat_countries": "Paesi",
     "biggest_of_day": "Il più grande del giorno",
-    "earlier_days": "Giorni precedenti"
+    "earlier_days": "Giorni precedenti",
+    "themes_title": "Cosa compra l'Europa"
   },
   "briefing_names": {
     "public_investment": "Investimenti pubblici"

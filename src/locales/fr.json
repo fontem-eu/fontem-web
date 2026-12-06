@@ -1460,7 +1460,8 @@
     "show_label": "Afficher",
     "unfollow": "Ne plus suivre",
     "follow_tag": "Suivre : {tag}",
-    "unfollow_tag": "Ne plus suivre : {tag}"
+    "unfollow_tag": "Ne plus suivre : {tag}",
+    "theme_sub": "Les marchés publics de cette catégorie dans toute l'Europe, les plus importants de chaque semaine."
   },
   "feeds": {
     "add_query": "Ajouter une requête",
@@ -3740,7 +3741,8 @@
     "stat_value": "Montant",
     "stat_countries": "Pays",
     "biggest_of_day": "Le plus gros du jour",
-    "earlier_days": "Jours précédents"
+    "earlier_days": "Jours précédents",
+    "themes_title": "Ce que l'Europe achète"
   },
   "briefing_names": {
     "public_investment": "Investissement public"

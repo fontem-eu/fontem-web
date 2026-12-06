@@ -22,7 +22,7 @@ const { listBriefings, getBriefing, listMyWatches } = await import('../../src/ap
 const { fetchClientRegion } = await import('../../src/api/geo.js')
 const {
   loadBriefingStream, anonymousWatches, mergeBriefingItems,
-  DEFAULT_LOCAL_VOLUME, DEFAULT_EU_VOLUME, DEFAULT_BRIEFING_SLUG,
+  DEFAULT_LOCAL_VOLUME, DEFAULT_EU_VOLUME, DEFAULT_BRIEFING_SLUG, loadThemeStream,
 } = await import('../../src/composables/useBriefingStream.js')
 
 const PI = { id: 'b1', slug: 'public-investment', name: 'Public investment' }
@@ -169,4 +169,14 @@ describe('loadBriefingStream — signed in', () => {
   // signed-in reader a THINNER landing page than a stranger gets. The
   // seed is now the floor for everyone; see the 'signed in with nothing
   // watched' group above.
+})
+
+
+describe('loadThemeStream', () => {
+  it('asks the public-investment briefing for one CPV division, EU-wide, and tags the items like the stream', async () => {
+    getBriefing.mockResolvedValue({ name: 'Public investment', items: [{ item_id: 'w1', facets: { cpv: '45233120' } }] })
+    const items = await loadThemeStream('45')
+    expect(getBriefing).toHaveBeenCalledWith('public-investment', { cpv: ['45'], volume: 20 })
+    expect(items).toEqual([{ item_id: 'w1', facets: { cpv: '45233120' }, _from: 'Public investment', _group: 'public-investment' }])
+  })
 })

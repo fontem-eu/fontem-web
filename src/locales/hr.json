@@ -1460,7 +1460,8 @@
     "show_label": "Prikaži",
     "unfollow": "Prestani pratiti",
     "follow_tag": "Prati: {tag}",
-    "unfollow_tag": "Prestani pratiti: {tag}"
+    "unfollow_tag": "Prestani pratiti: {tag}",
+    "theme_sub": "Javni ugovori u ovoj kategoriji diljem Europe, najveći svakog tjedna."
   },
   "feeds": {
     "add_query": "Dodaj upit",
@@ -3740,7 +3741,8 @@
     "stat_value": "Vrijednost",
     "stat_countries": "Zemlje",
     "biggest_of_day": "Najveći dana",
-    "earlier_days": "Prethodni dani"
+    "earlier_days": "Prethodni dani",
+    "themes_title": "Što Europa kupuje"
   },
   "briefing_names": {
     "public_investment": "Javna ulaganja"

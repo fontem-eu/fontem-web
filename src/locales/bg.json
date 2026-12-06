@@ -1460,7 +1460,8 @@
     "show_label": "Показване",
     "unfollow": "Не следвай",
     "follow_tag": "Следвай: {tag}",
-    "unfollow_tag": "Не следвай: {tag}"
+    "unfollow_tag": "Не следвай: {tag}",
+    "theme_sub": "Обществени поръчки в тази категория в цяла Европа, най-големите за всяка седмица."
   },
   "feeds": {
     "add_query": "Добавяне на заявка",
@@ -3740,7 +3741,8 @@
     "stat_value": "Стойност",
     "stat_countries": "Държави",
     "biggest_of_day": "Най-големият за деня",
-    "earlier_days": "Предишни дни"
+    "earlier_days": "Предишни дни",
+    "themes_title": "Какво купува Европа"
   },
   "briefing_names": {
     "public_investment": "Публични инвестиции"

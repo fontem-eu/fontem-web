@@ -5,12 +5,15 @@ import {
 import { useLang } from '../composables/useLang.js'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { listReports, listAllTags } from '../api/community.js'
-import { loadBriefingStream } from '../composables/useBriefingStream.js'
+import { listReports, listAllTags, getBriefing } from '../api/community.js'
+import { fetchCpvDivisions } from '../api/cpv.js'
+import { DEFAULT_BRIEFING_SLUG, loadBriefingStream, loadThemeStream } from '../composables/useBriefingStream.js'
 import BriefingCard from '../components/BriefingCard.vue'
 import StoryCard from '../components/StoryCard.vue'
 import GettingStartedCard from '../components/GettingStartedCard.vue'
 import FrontPage from '../components/front/FrontPage.vue'
+import ThemeChips from '../components/front/ThemeChips.vue'
+import { themesOf } from '../components/front/useFrontPage.js'
 import { briefingLink } from '../utils/briefingLink.js'
 import { briefingName } from '../utils/briefingName.js'
 import { interleaveFeed, feedKey } from '../utils/feedOrder.js'
@@ -46,6 +49,8 @@ const { lang: uiLang } = useLang()
 //   ?show=stories          data stories only
 //   ?show=briefings        briefing findings only
 //   ?briefing=<slug>       one briefing's findings only
+//   ?cpv=<division>        contracts in one CPV division ("45"), EU-wide:
+//                          the front page's theme chips open it
 // It replaces three separate entries in the menu (Feed, Stories,
 // Briefings) that were three pages over the same stream.
 //
@@ -68,19 +73,24 @@ function tagOf(query) {
   const t = query.tag
   return typeof t === 'string' && t ? t : null
 }
+function themeOf(query) {
+  return typeof query.cpv === 'string' && /^\d{2}$/.test(query.cpv) ? query.cpv : null
+}
 
 const show = ref(showOf(route.query))
 const briefingSlug = ref(briefingOf(route.query))
 const activeTag = ref(tagOf(route.query))
+const theme = ref(themeOf(route.query))
 
-const wantStories = computed(() => show.value !== 'briefings')
+// A theme is a question about contracts: no stories in it.
+const wantStories = computed(() => show.value !== 'briefings' && !theme.value)
 // A tag is a question about stories: briefing findings carry no story
 // tags, so on the mixed feed a tag filter hides them — showing them
 // would imply they matched. Asked for briefings only, the tag simply
 // does not apply (and its strip is hidden), rather than emptying the
 // view the reader explicitly chose.
-const wantBriefings = computed(() =>
-  show.value === 'briefings' || (show.value === 'all' && !activeTag.value))
+const wantBriefings = computed(() => Boolean(theme.value)
+  || show.value === 'briefings' || (show.value === 'all' && !activeTag.value))
 
 // ── Tags ──────────────────────────────────────────────────────────
 const allTags = ref([])
@@ -150,7 +160,9 @@ async function loadBriefings() {
   if (briefingsLoaded.value) return
   briefingError.value = null
   try {
-    briefingItems.value = await loadBriefingStream(isAuthed.value)
+    briefingItems.value = theme.value
+      ? await loadThemeStream(theme.value)
+      : await loadBriefingStream(isAuthed.value)
     briefingsLoaded.value = true
     loadNutsLabels(briefingItems.value).then(() => { nutsReady.value += 1 })
   } catch (err) {
@@ -327,11 +339,14 @@ function setShow(value) {
   // saved when the URL carries no view, so an "All" click that left the
   // old view in storage would be undone on the spot.
   saveView(value === 'all' ? null : value)
-  writeQuery({ show: value === 'all' ? null : value, briefing: null })
+  writeQuery({ show: value === 'all' ? null : value, briefing: null, cpv: null })
 }
 function setBriefing(slug) {
   saveView(slug ? `briefing:${slug}` : 'briefings')
-  writeQuery({ briefing: slug || null, show: slug ? null : 'briefings' })
+  writeQuery({ briefing: slug || null, show: slug ? null : 'briefings', cpv: null })
+}
+function clearTheme() {
+  writeQuery({ cpv: null })
 }
 
 /**
@@ -351,6 +366,8 @@ function setBriefing(slug) {
  */
 function restoreSaved({ adopt = false } = {}) {
   const q = route.query
+  // A theme is always asked for by its link; nothing saved goes with it.
+  if (themeOf(q)) return false
   const patch = {}
   if (!q.show && !q.briefing) {
     const view = getStoredView()
@@ -395,10 +412,16 @@ watch(() => route.fullPath, () => {
   const tag = tagOf(route.query)
   const nextShow = showOf(route.query)
   const nextSlug = briefingOf(route.query)
-  const changed = nextShow !== show.value || nextSlug !== briefingSlug.value || tag !== activeTag.value
+  const nextTheme = themeOf(route.query)
+  const themeChanged = nextTheme !== theme.value
+  const changed = themeChanged || nextShow !== show.value || nextSlug !== briefingSlug.value
+    || tag !== activeTag.value
   show.value = nextShow
   briefingSlug.value = nextSlug
   activeTag.value = tag
+  theme.value = nextTheme
+  // Another theme, or none, is another set of findings.
+  if (themeChanged) briefingsLoaded.value = false
   if (changed) reload()
 })
 
@@ -428,16 +451,37 @@ const emptyMessage = computed(() =>
 // story, the week's biggest contracts and the reader's country. The feed
 // follows it as "Latest". A filtered feed is a list the reader asked for,
 // and gets the list alone.
-const isFront = computed(() => show.value === 'all' && !briefingSlug.value && !activeTag.value)
+const isFront = computed(() => show.value === 'all' && !briefingSlug.value && !activeTag.value && !theme.value)
+
+// ── Themes ────────────────────────────────────────────────────────
+// The theme view is headed by its division's name, and its chips switch
+// to another: the divisions Europe's biggest recent contracts buy in.
+const themeLabels = ref({})
+const themeCodes = ref([])
+async function loadThemeNames() {
+  if (!theme.value) return
+  try {
+    themeLabels.value = Object.fromEntries((await fetchCpvDivisions()).map((d) => [d.code, d.label]))
+  } catch { themeLabels.value = {} }
+  try {
+    const eu = await getBriefing(DEFAULT_BRIEFING_SLUG, { volume: 20 })
+    const codes = themesOf(eu?.items)
+    themeCodes.value = codes.includes(theme.value) ? codes : [theme.value, ...codes].slice(0, codes.length + 1)
+  } catch { themeCodes.value = [theme.value] }
+}
+watch(theme, loadThemeNames)
+watch(uiLang, loadThemeNames)
+onMounted(loadThemeNames)
+const themeTitle = computed(() => (theme.value ? themeLabels.value[theme.value] || '' : ''))
 
 const title = computed(() => (isFront.value ? 'front.latest' : ({
   stories: 'nav.stories',
   briefings: 'nav.briefings',
 }[show.value] || 'feed.feed')))
-const subtitle = computed(() => ({
+const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
   stories: 'feed.public_data_stories_from_the_community_n',
   briefings: 'feed.briefings_sub',
-}[show.value] || 'feed.mixed_sub'))
+}[show.value] || 'feed.mixed_sub')))
 </script>
 
 <template>
@@ -445,15 +489,24 @@ const subtitle = computed(() => ({
     <FrontPage v-if="isFront" />
     <!-- Under the front page the feed is a section of the page, not its
          subject: its title is a second-level heading there. -->
-    <component :is="isFront ? 'h2' : 'h1'" class="feed-title" data-testid="feed-title">{{ $t(title) }}</component>
+    <component :is="isFront ? 'h2' : 'h1'" class="feed-title" data-testid="feed-title">{{ themeTitle || $t(title) }}</component>
     <p class="feed-sub">{{ $t(subtitle) }}</p>
 
     <!-- Signed in and not done yet: the eight things worth doing first. -->
     <GettingStartedCard place="feed" />
 
+    <!-- A theme: the other themes, one tap away, and the way out. -->
+    <template v-if="theme">
+      <ThemeChips v-if="themeCodes.length" :codes="themeCodes" :active="theme" />
+      <p class="feed-active-filter" data-testid="feed-theme-filter">
+        {{ $t('feed.filtering_by') }}{{ ' ' }}<strong>{{ themeTitle || theme }}</strong>.
+        <button type="button" class="link-btn" data-testid="feed-theme-clear" @click="clearTheme">{{ $t('feed.clear_filter') }}</button>
+      </p>
+    </template>
+
     <!-- What to show. This used to be three menu entries — Feed, Stories,
          Briefings — for three pages over one stream. -->
-    <div class="feed-filter" data-testid="feed-filter">
+    <div v-else class="feed-filter" data-testid="feed-filter">
       <div class="feed-seg" role="group" :aria-label="$t('feed.show_label')">
         <button
           v-for="opt in SHOW_OPTIONS"

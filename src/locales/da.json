@@ -1460,7 +1460,8 @@
     "show_label": "Vis",
     "unfollow": "Stop med at følge",
     "follow_tag": "Følg: {tag}",
-    "unfollow_tag": "Stop med at følge: {tag}"
+    "unfollow_tag": "Stop med at følge: {tag}",
+    "theme_sub": "Offentlige kontrakter i denne kategori i hele Europa, de største hver uge."
   },
   "feeds": {
     "add_query": "Tilføj forespørgsel",
@@ -3740,7 +3741,8 @@
     "stat_value": "Værdi",
     "stat_countries": "Lande",
     "biggest_of_day": "Dagens største",
-    "earlier_days": "Tidligere dage"
+    "earlier_days": "Tidligere dage",
+    "themes_title": "Hvad Europa køber"
   },
   "briefing_names": {
     "public_investment": "Offentlige investeringer"

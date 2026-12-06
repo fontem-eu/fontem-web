@@ -15,10 +15,20 @@ vi.mock('../../src/api/community.js', () => ({
   listFollowedTags: vi.fn(() => Promise.resolve({ tags: [] })),
   followTag: vi.fn((t) => Promise.resolve({ tag: t })),
   unfollowTag: vi.fn(() => Promise.resolve(null)),
+  getBriefing: vi.fn(() => Promise.resolve({ items: [] })),
 }))
 
 vi.mock('../../src/composables/useBriefingStream.js', () => ({
+  DEFAULT_BRIEFING_SLUG: 'public-investment',
   loadBriefingStream: vi.fn(),
+  loadThemeStream: vi.fn(),
+}))
+
+vi.mock('../../src/api/cpv.js', () => ({
+  fetchCpvDivisions: vi.fn(() => Promise.resolve([
+    { code: '33', label: 'Medical equipments, pharmaceuticals and personal care products' },
+    { code: '45', label: 'Construction work' },
+  ])),
 }))
 
 // Real names for a real chain, so the card test asserts on what the
@@ -772,5 +782,50 @@ describe('FeedView — the same story is never listed twice', () => {
     const ids = storyIds(wrapper)
     expect(new Set(ids).size).toBe(ids.length)
     expect(ids).toContain('feed-card-s38')
+  })
+})
+
+
+describe('FeedView — a theme: the contracts one CPV division buys', () => {
+  const WORKS = [{
+    item_id: 'w1', _from: 'Public investment', _group: 'public-investment', title: 'A motorway',
+    item_time: '2026-04-03', link: 'https://fontem.eu/contract/w1', nuts: ['CZ010'],
+    facets: { kind: 'contract', cpv: '45233120', headline: 'D0 stavba 511', value_eur: 9e8 },
+  }]
+
+  it('shows that division\'s contracts alone, under its name, and no stories', async () => {
+    briefings.loadThemeStream.mockResolvedValue(WORKS)
+    api.getBriefing.mockResolvedValue({ items: [
+      { item_id: 'x', facets: { cpv: '33600000' } }, { item_id: 'y', facets: { cpv: '45000000' } },
+      { item_id: 'z', facets: { cpv: '33100000' } },
+    ] })
+    const { wrapper } = await mountFeed('/feed?cpv=45')
+    expect(briefings.loadThemeStream).toHaveBeenCalledWith('45')
+    expect(briefings.loadBriefingStream).not.toHaveBeenCalled()
+    expect(api.listReports).not.toHaveBeenCalled()
+    expect(kinds(wrapper)).toBe('b')
+    expect(wrapper.find('[data-testid="feed-title"]').text()).toBe('Construction work')
+    expect(wrapper.find('.feed-sub').text()).toContain('across Europe')
+    expect(wrapper.find('[data-testid="front-page"]').exists()).toBe(false)
+    // The other themes, one tap away; this one marked as the page.
+    const chips = wrapper.findAll('[data-testid^="theme-chip-"]')
+    expect(chips.map((c) => c.attributes('href'))).toEqual(['/?cpv=33', '/?cpv=45'])
+    expect(wrapper.find('[data-testid="theme-chip-45"]').attributes('aria-current')).toBe('page')
+  })
+
+  it('clears back to the feed, and a malformed division is no theme at all', async () => {
+    briefings.loadThemeStream.mockResolvedValue(WORKS)
+    const { wrapper, router } = await mountFeed('/feed?cpv=45')
+    await wrapper.find('[data-testid="feed-theme-clear"]').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query.cpv).toBeUndefined()
+    expect(briefings.loadBriefingStream).toHaveBeenCalled()
+
+    vi.clearAllMocks()
+    briefings.loadBriefingStream.mockResolvedValue(BRIEFING_ITEMS)
+    api.listReports.mockResolvedValue(STORIES_ALL)
+    await mountFeed('/feed?cpv=4a')
+    expect(briefings.loadThemeStream).not.toHaveBeenCalled()
+    expect(briefings.loadBriefingStream).toHaveBeenCalled()
   })
 })

@@ -1460,7 +1460,8 @@
     "show_label": "Pokaż",
     "unfollow": "Przestań obserwować",
     "follow_tag": "Obserwuj: {tag}",
-    "unfollow_tag": "Przestań obserwować: {tag}"
+    "unfollow_tag": "Przestań obserwować: {tag}",
+    "theme_sub": "Zamówienia publiczne z tej kategorii w całej Europie, największe z każdego tygodnia."
   },
   "feeds": {
     "add_query": "Dodaj zapytanie",
@@ -3740,7 +3741,8 @@
     "stat_value": "Wartość",
     "stat_countries": "Kraje",
     "biggest_of_day": "Największe dnia",
-    "earlier_days": "Poprzednie dni"
+    "earlier_days": "Poprzednie dni",
+    "themes_title": "Co kupuje Europa"
   },
   "briefing_names": {
     "public_investment": "Inwestycje publiczne"
