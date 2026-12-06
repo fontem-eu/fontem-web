@@ -1460,7 +1460,8 @@
     "show_label": "Megjelenítés",
     "unfollow": "Követés megszüntetése",
     "follow_tag": "Követés: {tag}",
-    "unfollow_tag": "Követés megszüntetése: {tag}"
+    "unfollow_tag": "Követés megszüntetése: {tag}",
+    "theme_sub": "Az ebbe a kategóriába tartozó közbeszerzési szerződések Európa-szerte, minden hét legnagyobbjai."
   },
   "feeds": {
     "add_query": "Lekérdezés hozzáadása",
@@ -3742,7 +3743,8 @@
     "stat_value": "Érték",
     "stat_countries": "Országok",
     "biggest_of_day": "A nap legnagyobbja",
-    "earlier_days": "Korábbi napok"
+    "earlier_days": "Korábbi napok",
+    "themes_title": "Mit vásárol Európa"
   },
   "briefing_names": {
     "public_investment": "Közberuházások"

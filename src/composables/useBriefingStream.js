@@ -29,6 +29,8 @@ export const DEFAULT_BRIEFING_SLUG = 'public-investment'
 export const DEFAULT_LOCAL_VOLUME = 10
 /** Per week, from the EU as a whole. */
 export const DEFAULT_EU_VOLUME = 3
+/** Per week, EU-wide, in one CPV division: the feed's theme view. */
+export const THEME_VOLUME = 20
 
 /**
  * Merge item lists newest-first, one entry per (briefing, item).
@@ -113,4 +115,19 @@ export async function loadBriefingStream(authed) {
     // still gives the reader something.
   }
   return mergeBriefingItems(await fetchFor(seed.slug, seed.name, anonymousWatches(nuts0)))
+}
+
+/**
+ * One theme's contracts: the public-investment briefing's findings in one
+ * CPV division (`division`, two digits), EU-wide, the biggest each week.
+ * The theme chips open the feed on this.
+ *
+ * @param {string} division
+ * @returns {Promise<object[]>} as the briefing answers them, each tagged
+ *   with `_from` and `_group` like the stream's.
+ */
+export async function loadThemeStream(division) {
+  const detail = await getBriefing(DEFAULT_BRIEFING_SLUG, { cpv: [division], volume: THEME_VOLUME })
+  const name = detail?.name || DEFAULT_BRIEFING_SLUG
+  return (detail?.items || []).map((i) => ({ ...i, _from: name, _group: DEFAULT_BRIEFING_SLUG }))
 }

@@ -1460,7 +1460,8 @@
     "show_label": "Show",
     "unfollow": "Unfollow",
     "follow_tag": "Follow: {tag}",
-    "unfollow_tag": "Unfollow: {tag}"
+    "unfollow_tag": "Unfollow: {tag}",
+    "theme_sub": "Public contracts in this category across Europe, the biggest of each week."
   },
   "feeds": {
     "add_query": "Add a query",
@@ -3742,7 +3743,8 @@
     "stat_value": "Value",
     "stat_countries": "Countries",
     "biggest_of_day": "Biggest of the day",
-    "earlier_days": "Earlier days"
+    "earlier_days": "Earlier days",
+    "themes_title": "What Europe is buying"
   },
   "briefing_names": {
     "public_investment": "Public investment"

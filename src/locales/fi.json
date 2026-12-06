@@ -1460,7 +1460,8 @@
     "show_label": "Näytä",
     "unfollow": "Lopeta seuraaminen",
     "follow_tag": "Seuraa: {tag}",
-    "unfollow_tag": "Lopeta seuraaminen: {tag}"
+    "unfollow_tag": "Lopeta seuraaminen: {tag}",
+    "theme_sub": "Tämän luokan julkiset hankintasopimukset koko Euroopassa, kunkin viikon suurimmat."
   },
   "feeds": {
     "add_query": "Lisää kysely",
@@ -3742,7 +3743,8 @@
     "stat_value": "Arvo",
     "stat_countries": "Maat",
     "biggest_of_day": "Päivän suurin",
-    "earlier_days": "Aiemmat päivät"
+    "earlier_days": "Aiemmat päivät",
+    "themes_title": "Mitä Eurooppa hankkii"
   },
   "briefing_names": {
     "public_investment": "Julkiset investoinnit"
