@@ -137,14 +137,30 @@ function countryOf(r) {
 }
 const subtitleOf = (r) => (r.subtitle && r.subtitle !== r.country ? r.subtitle : '')
 
-const EUR = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 })
+// An amount the way the reader writes one ("€12.3M", "12,3 M€").
+function eur(v) {
+  return new Intl.NumberFormat(locale.value, {
+    style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1,
+  }).format(v)
+}
 
 // The contextual line shown under a card: the backend `context` where present,
 // else a formatted contract value.
 function cardContext(r) {
   if (r.context) return r.context
-  if (r.type === 'contract' && r.meta?.value_eur) return EUR.format(r.meta.value_eur)
+  if (r.type === 'contract' && r.meta?.value_eur) return eur(r.meta.value_eur)
   return ''
+}
+
+// What a company won or a public body awarded, as its page counts it (the
+// API's `figures`, counted nightly). The value is left out where none of
+// the contracts has one that can be trusted.
+function figuresOf(r) {
+  const f = r.figures
+  if (!f || !(f.contracts > 0) || !['company', 'authority'].includes(r.type)) return ''
+  const n = new Intl.NumberFormat(locale.value).format(f.contracts)
+  const count = t(r.type === 'authority' ? 'search.contracts_awarded' : 'search.contracts_won', { n })
+  return f.value_eur > 0 ? `${count} · ${eur(f.value_eur)}` : count
 }
 
 // The pages a Wikidata item's card can open: the entity it describes.
@@ -447,6 +463,7 @@ onMounted(async () => {
                   data-testid="result-machine-summary"
                 >{{ t('search.machine_summary') }}</p>
                 <p v-if="cardContext(r)" class="result-context" data-testid="result-context">{{ cardContext(r) }}</p>
+                <p v-if="figuresOf(r)" class="result-figures" data-testid="result-figures">{{ figuresOf(r) }}</p>
                 <p class="result-meta">
                   <span v-if="r.country" class="result-country" data-testid="result-country"><span v-if="countryOf(r).flag" aria-hidden="true">{{ countryOf(r).flag + ' ' }}</span>{{ countryOf(r).name }}</span>
                   <span v-if="r.date" class="result-date">{{ r.date }}</span>
@@ -520,6 +537,7 @@ onMounted(async () => {
 .search-status, .search-error { color: var(--text); opacity: 0.8; }
 .search-error { color: #c0392b; opacity: 1; }
 .result-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.result-figures { margin: 0.25rem 0 0; font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
 .result-card { display: flex; gap: 0.75rem; padding: 0.85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface, transparent); color: var(--text); text-decoration: none; }
 .result-card--link { cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
 .result-card--link:hover { border-color: var(--accent); background: var(--surface-hover, rgba(127, 127, 127, 0.06)); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06); }

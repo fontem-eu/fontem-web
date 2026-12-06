@@ -130,6 +130,27 @@ describe('SearchView', () => {
     expect(contexts.some((c) => /€.*1\.2M|1\.2M/.test(c))).toBe(true)  // formatted contract value
   })
 
+  it('says what a company won and a public body awarded, as their pages count it', async () => {
+    searchGraph.mockResolvedValue({
+      results: [
+        { type: 'company', id: 'c1', title: 'Siemens AG', subtitle: '', context: '', country: 'DEU', score: 2, meta: {},
+          figures: { contracts: 34, value_eur: 12_300_000 } },
+        { type: 'authority', id: 'a1', title: 'DB Netz AG', subtitle: '', context: '', country: 'DEU', score: 1, meta: {},
+          figures: { contracts: 8350, value_eur: 7.56e10 } },
+        // Contracts but no value anyone can trust: the count alone.
+        { type: 'company', id: 'c2', title: 'Siemens Ltd', subtitle: '', context: '', country: 'GBR', score: 1, meta: {},
+          figures: { contracts: 2, value_eur: 0 } },
+        { type: 'company', id: 'c3', title: 'Siemens Holding', subtitle: '', context: '', country: 'DEU', score: 0, meta: {} },
+      ],
+      counts: { company: 3, authority: 1 },
+      has_more: false,
+    })
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'siemens' })
+    const figures = w.findAll('[data-testid="result-figures"]').map((n) => n.text())
+    expect(figures).toEqual(['Contracts won: 34 · €12.3M', 'Contracts awarded: 8,350 · €75.6B', 'Contracts won: 2'])
+  })
+
   it('makes the whole card link to the detail route (company, contract, story)', async () => {
     const { w } = await mountAt({ q: 'apple' })
     const links = w.findAll('a.result-card').map((a) => a.attributes('href'))

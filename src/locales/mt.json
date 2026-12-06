@@ -2616,7 +2616,9 @@
       "use_estimate": "Uża r-reġjun stmat tiegħi",
       "done": "Lest",
       "how": "Kif jaħdem dan"
-    }
+    },
+    "contracts_won": "Kuntratti mirbuħa: {n}",
+    "contracts_awarded": "Kuntratti mogħtija: {n}"
   },
   "share": {
     "add": "Żid",

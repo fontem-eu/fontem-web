@@ -2616,7 +2616,9 @@
       "use_estimate": "A becsült régióm használata",
       "done": "Kész",
       "how": "Hogyan működik"
-    }
+    },
+    "contracts_won": "Elnyert szerződések: {n}",
+    "contracts_awarded": "Odaítélt szerződések: {n}"
   },
   "share": {
     "add": "Hozzáadás",
