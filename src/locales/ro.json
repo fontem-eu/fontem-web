@@ -1460,7 +1460,8 @@
     "show_label": "Afișează",
     "unfollow": "Nu mai urmări",
     "follow_tag": "Urmărește: {tag}",
-    "unfollow_tag": "Nu mai urmări: {tag}"
+    "unfollow_tag": "Nu mai urmări: {tag}",
+    "theme_sub": "Contracte publice din această categorie din toată Europa, cele mai mari din fiecare săptămână."
   },
   "feeds": {
     "add_query": "Adaugă o interogare",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Folosește regiunea mea estimată",
       "done": "Gata",
       "how": "Cum funcționează"
-    }
+    },
+    "contracts_won": "Contracte câștigate: {n}",
+    "contracts_awarded": "Contracte atribuite: {n}"
   },
   "share": {
     "add": "Adaugă",
@@ -3743,7 +3746,8 @@
     "stat_value": "Valoare",
     "stat_countries": "Țări",
     "biggest_of_day": "Cel mai mare al zilei",
-    "earlier_days": "Zilele anterioare"
+    "earlier_days": "Zilele anterioare",
+    "themes_title": "Ce cumpără Europa"
   },
   "briefing_names": {
     "public_investment": "Investiții publice"

@@ -1460,7 +1460,8 @@
     "show_label": "Prikaži",
     "unfollow": "Prenehaj slediti",
     "follow_tag": "Sledi: {tag}",
-    "unfollow_tag": "Prenehaj slediti: {tag}"
+    "unfollow_tag": "Prenehaj slediti: {tag}",
+    "theme_sub": "Javna naročila v tej kategoriji po vsej Evropi, največja vsakega tedna."
   },
   "feeds": {
     "add_query": "Dodaj poizvedbo",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Uporabi mojo ocenjeno regijo",
       "done": "Končano",
       "how": "Kako to deluje"
-    }
+    },
+    "contracts_won": "Pridobljena naročila: {n}",
+    "contracts_awarded": "Oddana naročila: {n}"
   },
   "share": {
     "add": "Dodaj",
@@ -3743,7 +3746,8 @@
     "stat_value": "Vrednost",
     "stat_countries": "Države",
     "biggest_of_day": "Največja dneva",
-    "earlier_days": "Prejšnji dnevi"
+    "earlier_days": "Prejšnji dnevi",
+    "themes_title": "Kaj kupuje Evropa"
   },
   "briefing_names": {
     "public_investment": "Javne naložbe"

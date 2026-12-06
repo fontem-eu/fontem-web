@@ -1460,7 +1460,8 @@
     "show_label": "Taispeáin",
     "unfollow": "Stop ag leanúint",
     "follow_tag": "Lean: {tag}",
-    "unfollow_tag": "Stop ag leanúint: {tag}"
+    "unfollow_tag": "Stop ag leanúint: {tag}",
+    "theme_sub": "Conarthaí poiblí sa chatagóir seo ar fud na hEorpa, na cinn is mó gach seachtain."
   },
   "feeds": {
     "add_query": "Cuir iarratas leis",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Úsáid mo réigiún measta",
       "done": "Déanta",
       "how": "Conas a oibríonn sé seo"
-    }
+    },
+    "contracts_won": "Conarthaí a buadh: {n}",
+    "contracts_awarded": "Conarthaí a dámhadh: {n}"
   },
   "share": {
     "add": "Cuir leis",
@@ -3743,7 +3746,8 @@
     "stat_value": "Luach",
     "stat_countries": "Tíortha",
     "biggest_of_day": "An ceann is mó den lá",
-    "earlier_days": "Laethanta roimhe seo"
+    "earlier_days": "Laethanta roimhe seo",
+    "themes_title": "Cad atá á cheannach ag an Eoraip"
   },
   "briefing_names": {
     "public_investment": "Infheistíocht phoiblí"

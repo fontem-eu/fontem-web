@@ -823,10 +823,12 @@ export function listBriefings() {
 // `nuts` is a list of region prefixes; ['EU'] means everywhere. `volume` is
 // how many items a week the caller wants — a volume, not a threshold, because
 // the same threshold cannot serve a NUTS-3 region and the whole EU.
-export function getBriefing(slug, { nuts, volume } = {}) {
+export function getBriefing(slug, { nuts, volume, cpv } = {}) {
   const params = new URLSearchParams()
   for (const region of nuts || []) params.append('nuts', region)
   if (volume) params.set('volume', String(volume))
+  // Two-digit CPV divisions: only the contracts buying in them.
+  for (const division of cpv || []) params.append('cpv', division)
   const qs = params.toString()
   const search = qs ? `?${qs}` : ''
   return request('GET', `/briefings/${encodeURIComponent(slug)}${search}`)

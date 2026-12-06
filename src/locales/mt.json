@@ -1460,7 +1460,8 @@
     "show_label": "Uri",
     "unfollow": "Tibqax issegwi",
     "follow_tag": "Segwi: {tag}",
-    "unfollow_tag": "Tibqax issegwi: {tag}"
+    "unfollow_tag": "Tibqax issegwi: {tag}",
+    "theme_sub": "Kuntratti pubbliċi f'din il-kategorija madwar l-Ewropa, l-akbar ta' kull ġimgħa."
   },
   "feeds": {
     "add_query": "Żid mistoqsija",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Uża r-reġjun stmat tiegħi",
       "done": "Lest",
       "how": "Kif jaħdem dan"
-    }
+    },
+    "contracts_won": "Kuntratti mirbuħa: {n}",
+    "contracts_awarded": "Kuntratti mogħtija: {n}"
   },
   "share": {
     "add": "Żid",
@@ -3743,7 +3746,8 @@
     "stat_value": "Valur",
     "stat_countries": "Pajjiżi",
     "biggest_of_day": "L-akbar tal-jum",
-    "earlier_days": "Jiem preċedenti"
+    "earlier_days": "Jiem preċedenti",
+    "themes_title": "X'qed tixtri l-Ewropa"
   },
   "briefing_names": {
     "public_investment": "Investiment pubbliku"

@@ -1460,7 +1460,8 @@
     "show_label": "Rodyti",
     "unfollow": "Nesekti",
     "follow_tag": "Sekti: {tag}",
-    "unfollow_tag": "Nesekti: {tag}"
+    "unfollow_tag": "Nesekti: {tag}",
+    "theme_sub": "Šios kategorijos viešosios sutartys visoje Europoje – kiekvienos savaitės didžiausios."
   },
   "feeds": {
     "add_query": "Pridėti užklausą",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Naudoti mano apytikslį regioną",
       "done": "Atlikta",
       "how": "Kaip tai veikia"
-    }
+    },
+    "contracts_won": "Laimėtos sutartys: {n}",
+    "contracts_awarded": "Skirtos sutartys: {n}"
   },
   "share": {
     "add": "Pridėti",
@@ -3743,7 +3746,8 @@
     "stat_value": "Vertė",
     "stat_countries": "Šalys",
     "biggest_of_day": "Dienos didžiausia",
-    "earlier_days": "Ankstesnės dienos"
+    "earlier_days": "Ankstesnės dienos",
+    "themes_title": "Ką perka Europa"
   },
   "briefing_names": {
     "public_investment": "Viešosios investicijos"

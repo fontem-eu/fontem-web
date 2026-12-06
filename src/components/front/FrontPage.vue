@@ -23,12 +23,13 @@ import { useI18n } from 'vue-i18n'
 import { useLang } from '../../composables/useLang.js'
 import { useFrontPage } from './useFrontPage.js'
 import FiguresStrip from './FiguresStrip.vue'
+import ThemeChips from './ThemeChips.vue'
 import { alpha2Of } from '../../utils/countryCodes.js'
 import { countryName, flagOf } from '../country/countryNames.js'
 
 const { t, locale } = useI18n()
 const { lang } = useLang()
-const { stories, biggest, local, region, load } = useFrontPage()
+const { stories, biggest, themes, local, region, load } = useFrontPage()
 
 onMounted(load)
 // Titles and buyers come in the reader's language: a new language, a new page.
@@ -177,6 +178,9 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
         </ol>
       </section>
     </div>
+
+    <!-- What Europe is buying: each chip opens the feed on one CPV division. -->
+    <ThemeChips v-if="themes.length" :codes="themes" />
 
     <section v-if="here && local.length" class="front-local" data-testid="front-local">
       <h2 class="front-h">

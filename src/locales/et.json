@@ -1460,7 +1460,8 @@
     "show_label": "Näita",
     "unfollow": "Lõpeta jälgimine",
     "follow_tag": "Jälgi: {tag}",
-    "unfollow_tag": "Lõpeta jälgimine: {tag}"
+    "unfollow_tag": "Lõpeta jälgimine: {tag}",
+    "theme_sub": "Selle kategooria riigihankelepingud üle Euroopa, iga nädala suurimad."
   },
   "feeds": {
     "add_query": "Lisa päring",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Kasuta minu hinnangulist piirkonda",
       "done": "Valmis",
       "how": "Kuidas see töötab"
-    }
+    },
+    "contracts_won": "Võidetud lepingud: {n}",
+    "contracts_awarded": "Sõlmitud lepingud: {n}"
   },
   "share": {
     "add": "Lisa",
@@ -3743,7 +3746,8 @@
     "stat_value": "Väärtus",
     "stat_countries": "Riigid",
     "biggest_of_day": "Päeva suurim",
-    "earlier_days": "Varasemad päevad"
+    "earlier_days": "Varasemad päevad",
+    "themes_title": "Mida Euroopa ostab"
   },
   "briefing_names": {
     "public_investment": "Avalikud investeeringud"

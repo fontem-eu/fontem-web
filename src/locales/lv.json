@@ -1460,7 +1460,8 @@
     "show_label": "Rādīt",
     "unfollow": "Pārtraukt sekošanu",
     "follow_tag": "Seko: {tag}",
-    "unfollow_tag": "Pārtraukt sekošanu: {tag}"
+    "unfollow_tag": "Pārtraukt sekošanu: {tag}",
+    "theme_sub": "Šīs kategorijas publiskie līgumi visā Eiropā, katras nedēļas lielākie."
   },
   "feeds": {
     "add_query": "Pievienot vaicājumu",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Izmantot manu aptuveno reģionu",
       "done": "Gatavs",
       "how": "Kā tas darbojas"
-    }
+    },
+    "contracts_won": "Iegūtie līgumi: {n}",
+    "contracts_awarded": "Piešķirtie līgumi: {n}"
   },
   "share": {
     "add": "Pievienot",
@@ -3743,7 +3746,8 @@
     "stat_value": "Vērtība",
     "stat_countries": "Valstis",
     "biggest_of_day": "Dienas lielākais",
-    "earlier_days": "Iepriekšējās dienas"
+    "earlier_days": "Iepriekšējās dienas",
+    "themes_title": "Ko Eiropa iepērk"
   },
   "briefing_names": {
     "public_investment": "Publiskie ieguldījumi"

@@ -1460,7 +1460,8 @@
     "show_label": "Anzeigen",
     "unfollow": "Nicht mehr folgen",
     "follow_tag": "Folgen: {tag}",
-    "unfollow_tag": "Nicht mehr folgen: {tag}"
+    "unfollow_tag": "Nicht mehr folgen: {tag}",
+    "theme_sub": "Öffentliche Aufträge dieser Kategorie in ganz Europa, die größten jeder Woche."
   },
   "feeds": {
     "add_query": "Abfrage hinzufügen",
@@ -2619,7 +2620,9 @@
       "use_estimate": "Meine geschätzte Region verwenden",
       "done": "Fertig",
       "how": "So funktioniert das"
-    }
+    },
+    "contracts_won": "Gewonnene Aufträge: {n}",
+    "contracts_awarded": "Vergebene Aufträge: {n}"
   },
   "share": {
     "add": "Hinzufügen",
@@ -3743,7 +3746,8 @@
     "stat_value": "Wert",
     "stat_countries": "Länder",
     "biggest_of_day": "Der größte des Tages",
-    "earlier_days": "Vorige Tage"
+    "earlier_days": "Vorige Tage",
+    "themes_title": "Was Europa einkauft"
   },
   "briefing_names": {
     "public_investment": "Öffentliche Investitionen"
