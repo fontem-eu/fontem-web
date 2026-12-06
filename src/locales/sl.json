@@ -2616,7 +2616,9 @@
       "use_estimate": "Uporabi mojo ocenjeno regijo",
       "done": "Končano",
       "how": "Kako to deluje"
-    }
+    },
+    "contracts_won": "Pridobljena naročila: {n}",
+    "contracts_awarded": "Oddana naročila: {n}"
   },
   "share": {
     "add": "Dodaj",

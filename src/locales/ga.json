@@ -2616,7 +2616,9 @@
       "use_estimate": "Úsáid mo réigiún measta",
       "done": "Déanta",
       "how": "Conas a oibríonn sé seo"
-    }
+    },
+    "contracts_won": "Conarthaí a buadh: {n}",
+    "contracts_awarded": "Conarthaí a dámhadh: {n}"
   },
   "share": {
     "add": "Cuir leis",

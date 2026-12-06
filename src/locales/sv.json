@@ -2616,7 +2616,9 @@
       "use_estimate": "Använd min uppskattade region",
       "done": "Klar",
       "how": "Så fungerar det"
-    }
+    },
+    "contracts_won": "Vunna kontrakt: {n}",
+    "contracts_awarded": "Tilldelade kontrakt: {n}"
   },
   "share": {
     "add": "Lägg till",

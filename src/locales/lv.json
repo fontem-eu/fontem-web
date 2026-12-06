@@ -2616,7 +2616,9 @@
       "use_estimate": "Izmantot manu aptuveno reģionu",
       "done": "Gatavs",
       "how": "Kā tas darbojas"
-    }
+    },
+    "contracts_won": "Iegūtie līgumi: {n}",
+    "contracts_awarded": "Piešķirtie līgumi: {n}"
   },
   "share": {
     "add": "Pievienot",

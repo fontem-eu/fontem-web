@@ -2616,7 +2616,9 @@
       "use_estimate": "Use my estimated region",
       "done": "Done",
       "how": "How this works"
-    }
+    },
+    "contracts_won": "Contracts won: {n}",
+    "contracts_awarded": "Contracts awarded: {n}"
   },
   "share": {
     "add": "Add",

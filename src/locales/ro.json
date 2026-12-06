@@ -2616,7 +2616,9 @@
       "use_estimate": "Folosește regiunea mea estimată",
       "done": "Gata",
       "how": "Cum funcționează"
-    }
+    },
+    "contracts_won": "Contracte câștigate: {n}",
+    "contracts_awarded": "Contracte atribuite: {n}"
   },
   "share": {
     "add": "Adaugă",

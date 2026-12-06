@@ -2616,7 +2616,9 @@
       "use_estimate": "Použít můj odhadnutý region",
       "done": "Hotovo",
       "how": "Jak to funguje"
-    }
+    },
+    "contracts_won": "Získané zakázky: {n}",
+    "contracts_awarded": "Zadané zakázky: {n}"
   },
   "share": {
     "add": "Přidat",

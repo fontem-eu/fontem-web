@@ -2616,7 +2616,9 @@
       "use_estimate": "Brug min anslåede region",
       "done": "Færdig",
       "how": "Sådan virker det"
-    }
+    },
+    "contracts_won": "Vundne kontrakter: {n}",
+    "contracts_awarded": "Tildelte kontrakter: {n}"
   },
   "share": {
     "add": "Tilføj",

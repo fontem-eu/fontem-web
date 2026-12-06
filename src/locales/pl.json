@@ -2616,7 +2616,9 @@
       "use_estimate": "Użyj mojego szacowanego regionu",
       "done": "Gotowe",
       "how": "Jak to działa"
-    }
+    },
+    "contracts_won": "Wygrane zamówienia: {n}",
+    "contracts_awarded": "Udzielone zamówienia: {n}"
   },
   "share": {
     "add": "Dodaj",
