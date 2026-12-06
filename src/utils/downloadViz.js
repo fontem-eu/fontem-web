@@ -262,6 +262,19 @@ function svgFigure(svg, { title, legend, grid, look, credit }) {
   return { markup, W: fig.W, H: fig.H }
 }
 
+// A figure's loaded svg image drawn on a canvas at PNG_SCALE.
+function drawFigure(img, fig) {
+  const out = document.createElement('canvas')
+  out.width = fig.W * PNG_SCALE
+  out.height = fig.H * PNG_SCALE
+  const ctx = out.getContext('2d')
+  ctx.scale(PNG_SCALE, PNG_SCALE)
+  ctx.drawImage(img, 0, 0, fig.W, fig.H)
+  return out
+}
+
+const svgDataUrl = (fig) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fig.markup)
+
 // Draws a figure's svg at PNG_SCALE. A browser that will not rasterise it
 // (or taints the canvas) gets the svg instead: a file in another format
 // beats no file.
@@ -269,16 +282,21 @@ function downloadSvgAsPng(fig, name) {
   const asSvg = () => triggerDownload(blobUrl(fig.markup, 'image/svg+xml'), `${name}.svg`, true)
   const img = new Image()
   img.onload = () => {
-    const out = document.createElement('canvas')
-    out.width = fig.W * PNG_SCALE
-    out.height = fig.H * PNG_SCALE
-    const ctx = out.getContext('2d')
-    ctx.scale(PNG_SCALE, PNG_SCALE)
-    ctx.drawImage(img, 0, 0, fig.W, fig.H)
-    try { triggerDownload(out.toDataURL('image/png'), `${name}.png`) } catch { asSvg() }
+    try { triggerDownload(drawFigure(img, fig).toDataURL('image/png'), `${name}.png`) } catch { asSvg() }
   }
   img.onerror = asSvg
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fig.markup)
+  img.src = svgDataUrl(fig)
+}
+
+// The same canvas, for a caller that wants it rather than a file; null
+// where the browser will not rasterise the svg.
+function svgFigureCanvas(fig) {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(drawFigure(img, fig))
+    img.onerror = () => resolve(null)
+    img.src = svgDataUrl(fig)
+  })
 }
 
 function drawOps(ctx, ops, font) {
@@ -298,13 +316,13 @@ function drawOps(ctx, ops, font) {
   }
 }
 
-function downloadCanvases(canvases, name, { title, legend, grid, look, credit }) {
-  // Composite every canvas layer (a single chart/map canvas, or sigma's
-  // stacked WebGL + label layers) into the figure, then export PNG.
+// Every canvas layer (a single chart/map canvas, or sigma's stacked WebGL +
+// label layers) composited into the figure; null for empty layers.
+function canvasesFigure(canvases, { title, legend, grid, look, credit }) {
   let w = 0
   let h = 0
   for (const c of canvases) { w = Math.max(w, c.width); h = Math.max(h, c.height) }
-  if (!w || !h) return
+  if (!w || !h) return null
   const shown = canvases[0].getBoundingClientRect()
   const body = { w: Math.round(shown.width) || w, h: Math.round(shown.height) || h }
   const fig = layout({ title, legend, grid, body, look, credit })
@@ -319,6 +337,12 @@ function downloadCanvases(canvases, name, { title, legend, grid, look, credit })
   for (const c of canvases) {
     try { ctx.drawImage(c, fig.at.x, fig.at.y, body.w, body.h) } catch { /* a tainted/empty layer — skip */ }
   }
+  return out
+}
+
+function downloadCanvases(canvases, name, frame) {
+  const out = canvasesFigure(canvases, frame)
+  if (!out) return
   try {
     triggerDownload(out.toDataURL('image/png'), `${name}.png`)
   } catch { /* cross-origin tainted — nothing we can do client-side */ }
@@ -411,4 +435,30 @@ export function downloadElementAsImage(el, name, { format, title = '' } = {}) {
     return triggerDownload(blobUrl(fig.markup, 'image/svg+xml'), `${base}.svg`, true)
   }
   return rasterizeHtml(el, base)
+}
+
+function pngBlob(canvas) {
+  return new Promise((resolve) => {
+    try { canvas.toBlob((blob) => resolve(blob || null), 'image/png') } catch { resolve(null) }
+  })
+}
+
+/**
+ * `el`'s chart as a PNG figure (the one "Download PNG" saves), as a Blob:
+ * a story's cover. Null for anything that is not a chart drawn in svg or on
+ * a canvas — a table or a card is no picture of a story — and wherever the
+ * browser will not draw it.
+ */
+export async function elementToPngBlob(el, { title = '' } = {}) {
+  if (!el || typeof el.querySelectorAll !== 'function') return null
+  const frame = { title, legend: legendOf(el), grid: gridOf(el), look: lookOf(el), credit: creditOf(el) }
+  const canvases = Array.from(el.querySelectorAll('canvas'))
+  if (canvases.length) {
+    const out = canvasesFigure(canvases, frame)
+    return out ? pngBlob(out) : null
+  }
+  const svg = el.querySelector('svg')
+  if (!svg) return null
+  const out = await svgFigureCanvas(svgFigure(svg, frame))
+  return out ? pngBlob(out) : null
 }

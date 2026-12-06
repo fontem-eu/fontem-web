@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Shrani v Pocket",
     "save_to_pocket_tooltip": "Shrani v Pocket",
     "saved": "Shranjeno",
-    "saved_to_pocket_tooltip": "Shranjeno v Pocket"
+    "saved_to_pocket_tooltip": "Shranjeno v Pocket",
+    "use_as_cover": "Uporabi kot naslovnico zgodbe",
+    "cover_set": "Naslovnica nastavljena: kartice zgodbe prikazujejo ta grafikon.",
+    "cover_failed": "Naslovnice ni bilo mogoče nastaviti."
   },
   "preferences_menu": {
     "account": "Račun",

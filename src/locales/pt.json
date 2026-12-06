@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Guardar no Pocket",
     "save_to_pocket_tooltip": "Guardar no Pocket",
     "saved": "Guardado",
-    "saved_to_pocket_tooltip": "Guardado no Pocket"
+    "saved_to_pocket_tooltip": "Guardado no Pocket",
+    "use_as_cover": "Usar como capa da história",
+    "cover_set": "Capa definida: os cartões da história mostram este gráfico.",
+    "cover_failed": "Não foi possível definir a capa."
   },
   "preferences_menu": {
     "account": "Conta",

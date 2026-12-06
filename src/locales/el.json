@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Αποθήκευση στο Pocket",
     "save_to_pocket_tooltip": "Αποθήκευση στο Pocket",
     "saved": "Αποθηκευμένο",
-    "saved_to_pocket_tooltip": "Αποθηκευμένο στο Pocket"
+    "saved_to_pocket_tooltip": "Αποθηκευμένο στο Pocket",
+    "use_as_cover": "Χρήση ως εξώφυλλο της ιστορίας",
+    "cover_set": "Ορίστηκε εξώφυλλο: οι κάρτες της ιστορίας δείχνουν αυτό το γράφημα.",
+    "cover_failed": "Δεν ήταν δυνατό να οριστεί το εξώφυλλο."
   },
   "preferences_menu": {
     "account": "Λογαριασμός",

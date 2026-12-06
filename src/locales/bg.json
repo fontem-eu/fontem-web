@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Запази в Pocket",
     "save_to_pocket_tooltip": "Запази в Pocket",
     "saved": "Запазено",
-    "saved_to_pocket_tooltip": "Запазено в Pocket"
+    "saved_to_pocket_tooltip": "Запазено в Pocket",
+    "use_as_cover": "Използване като корица на историята",
+    "cover_set": "Корицата е зададена: картите на историята показват тази графика.",
+    "cover_failed": "Корицата не можа да бъде зададена."
   },
   "preferences_menu": {
     "account": "Профил",

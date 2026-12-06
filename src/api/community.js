@@ -583,6 +583,23 @@ export function saveDocument(reportId, tiptapJson, baseRevision = null,
   })
 }
 
+/**
+ * Make `png` (an image of one of the story's charts) the story's cover; its
+ * cards show it. The server keeps it as the story's own image.
+ * @returns {Promise<{cover_image: string}>}
+ */
+export async function setStoryCover(reportId, png) {
+  const form = new FormData()
+  form.append('file', png, 'cover.png')
+  const res = await fetch(`/capi/data-stories/${encodeURIComponent(reportId)}/cover`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: form,
+  })
+  if (!res.ok) throw await apiError(res, { fallback: 'errors.upload_failed' })
+  return res.json()
+}
+
 export async function uploadImage(reportId, file) {
   const form = new FormData()
   form.append('file', file)

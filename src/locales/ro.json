@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Salvează în Pocket",
     "save_to_pocket_tooltip": "Salvează în Pocket",
     "saved": "Salvat",
-    "saved_to_pocket_tooltip": "Salvat în Pocket"
+    "saved_to_pocket_tooltip": "Salvat în Pocket",
+    "use_as_cover": "Folosește ca copertă a poveștii",
+    "cover_set": "Coperta a fost setată: cardurile poveștii arată acest grafic.",
+    "cover_failed": "Coperta nu a putut fi setată."
   },
   "preferences_menu": {
     "account": "Cont",

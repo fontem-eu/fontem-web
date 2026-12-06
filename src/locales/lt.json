@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Įrašyti į Pocket",
     "save_to_pocket_tooltip": "Įrašyti į Pocket",
     "saved": "Įrašyta",
-    "saved_to_pocket_tooltip": "Įrašyta į Pocket"
+    "saved_to_pocket_tooltip": "Įrašyta į Pocket",
+    "use_as_cover": "Naudoti kaip istorijos viršelį",
+    "cover_set": "Viršelis nustatytas: istorijos kortelės rodo šią diagramą.",
+    "cover_failed": "Nepavyko nustatyti viršelio."
   },
   "preferences_menu": {
     "account": "Paskyra",

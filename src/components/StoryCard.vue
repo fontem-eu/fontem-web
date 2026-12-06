@@ -58,6 +58,16 @@ const label = computed(() => t('feed.data_story'))
 
 <template>
   <article class="bcard bcard--story bcard--linked" :data-testid="`feed-story-${story.id}`">
+    <!-- The story's cover: one of its own charts. The headline is the link. -->
+    <img
+      v-if="story.cover_image"
+      :src="story.cover_image"
+      alt=""
+      class="bcard-cover"
+      data-testid="feed-story-cover"
+      loading="lazy"
+      decoding="async"
+    >
     <p class="bcard-head">
       <span class="bcard-src" data-testid="feed-story-kind">
         <span class="bcard-mark" aria-hidden="true">◆</span>

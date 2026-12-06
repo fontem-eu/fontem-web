@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Guardar en Pocket",
     "save_to_pocket_tooltip": "Guardar en Pocket",
     "saved": "Guardado",
-    "saved_to_pocket_tooltip": "Guardado en Pocket"
+    "saved_to_pocket_tooltip": "Guardado en Pocket",
+    "use_as_cover": "Usar como portada de la historia",
+    "cover_set": "Portada establecida: las tarjetas de la historia muestran este gráfico.",
+    "cover_failed": "No se pudo establecer la portada."
   },
   "preferences_menu": {
     "account": "Cuenta",

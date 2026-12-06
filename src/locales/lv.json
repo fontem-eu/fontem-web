@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Saglabāt Pocket",
     "save_to_pocket_tooltip": "Saglabāt Pocket",
     "saved": "Saglabāts",
-    "saved_to_pocket_tooltip": "Saglabāts Pocket"
+    "saved_to_pocket_tooltip": "Saglabāts Pocket",
+    "use_as_cover": "Izmantot kā stāsta vāku",
+    "cover_set": "Vāks iestatīts: stāsta kartītes rāda šo diagrammu.",
+    "cover_failed": "Neizdevās iestatīt vāku."
   },
   "preferences_menu": {
     "account": "Konts",

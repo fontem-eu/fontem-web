@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Salva in Pocket",
     "save_to_pocket_tooltip": "Salva in Pocket",
     "saved": "Salvato",
-    "saved_to_pocket_tooltip": "Salvato in Pocket"
+    "saved_to_pocket_tooltip": "Salvato in Pocket",
+    "use_as_cover": "Usa come copertina della storia",
+    "cover_set": "Copertina impostata: le schede della storia mostrano questo grafico.",
+    "cover_failed": "Impossibile impostare la copertina."
   },
   "preferences_menu": {
     "account": "Account",

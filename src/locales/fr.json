@@ -2236,7 +2236,10 @@
     "save_to_pocket": "Enregistrer dans Pocket",
     "save_to_pocket_tooltip": "Enregistrer dans Pocket",
     "saved": "Enregistré",
-    "saved_to_pocket_tooltip": "Enregistré dans Pocket"
+    "saved_to_pocket_tooltip": "Enregistré dans Pocket",
+    "use_as_cover": "Utiliser comme couverture de l'histoire",
+    "cover_set": "Couverture définie : les cartes de l'histoire affichent ce graphique.",
+    "cover_failed": "Impossible de définir la couverture."
   },
   "preferences_menu": {
     "account": "Compte",
