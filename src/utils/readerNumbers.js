@@ -24,11 +24,11 @@ export const count = (n, locale) =>
 
 /** A big count, compact: 11.4M people. */
 export const compact = (n, locale) =>
-  fmt(n, locale, { notation: 'compact', maximumFractionDigits: 1 }, (v) => String(Math.round(v)))
+  fmt(n, locale, { notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 }, (v) => String(Math.round(v)))
 
 /** An amount in euros, compact: €308.5B. */
 export const eurCompact = (n, locale) =>
-  fmt(n, locale, { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 },
+  fmt(n, locale, { style: 'currency', currency: 'EUR', notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 },
     (v) => `${Math.round(v)} EUR`)
 
 /** An amount in whole euros: €27,050. */

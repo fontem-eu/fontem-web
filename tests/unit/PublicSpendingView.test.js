@@ -1,164 +1,229 @@
 /**
- * Public Spending — search + country-scoped recommendation panels.
+ * Public spending: the page opens on figures (Europe's twelve months), then
+ * the reader's country, then Europe by country, sector and region, with the
+ * biggest contracts of the last four weeks near the reader and across Europe.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { makeTestI18n } from './helpers/i18n.js'
 
-vi.mock('../../src/api/euroTracker.js', () => ({
-  fetchMyCountry: vi.fn(),
-  fetchRecommendations: vi.fn(),
-}))
+vi.mock('../../src/api/spending.js', () => ({ getSpendingOverview: vi.fn() }))
+vi.mock('../../src/api/geo.js', () => ({ fetchClientRegion: vi.fn() }))
+vi.mock('../../src/api/nuts.js', () => ({ fetchNutsRegions: vi.fn() }))
+vi.mock('../../src/api/countries.js', () => ({ listCountryIndicators: vi.fn() }))
+vi.mock('../../src/api/euroTracker.js', () => ({ fetchRecommendations: vi.fn() }))
+vi.mock('../../src/api/community.js', () => ({ getBriefing: vi.fn() }))
 
-import * as api from '../../src/api/euroTracker.js'
+import { getSpendingOverview } from '../../src/api/spending.js'
+import { fetchClientRegion } from '../../src/api/geo.js'
+import { fetchNutsRegions } from '../../src/api/nuts.js'
+import { listCountryIndicators } from '../../src/api/countries.js'
+import { fetchRecommendations } from '../../src/api/euroTracker.js'
+import { getBriefing } from '../../src/api/community.js'
 import PublicSpendingView from '../../src/views/PublicSpendingView.vue'
 
-// TickerSearch is heavy; stub it so the test only verifies the
-// hosting + the wired select handler.
-const TickerSearchStub = {
-  name: 'TickerSearch',
-  template: '<div data-testid="ticker-search-stub" />',
-  props: ['selectedSymbol', 'compact'],
-  emits: ['select'],
-}
-const WordmarkStub = { template: '<div />' }
+const DAY = 24 * 60 * 60 * 1000
+const daysAgo = (n) => new Date(Date.now() - n * DAY).toISOString()
 
-async function mountAt(path = '/public-spending') {
+/** A briefing contract item, as the Public investment briefing gives it. */
+function item(id, value, nuts, ago = 2) {
+  return {
+    item_id: id, item_time: daysAgo(ago), nuts: [nuts], source_url: null,
+    facets: { kind: 'contract', value_eur: value, headline: `Contract ${id}`, from: 'Buyer', to: ['Winner'],
+      notice_id: `${id}-2026` },
+  }
+}
+
+const sector = (division, label, value, contracts) => ({ division, label, value_eur: value, contracts })
+const region = (nuts, label, value, contracts) => ({ nuts, label, value_eur: value, contracts })
+const land = (code, value, contracts, rate = 0.2) => ({ code, value_eur: value, contracts,
+  single_bidder_rate: rate, with_bid_count: contracts })
+
+function overviewFor(country) {
+  const countries = [land('DEU', 9.0e10, 50000), land('FRA', 8.0e10, 60000), land('PRT', 1.5e10, 30000),
+    land('LUX', 5.0e9, 1200), land('GBR', 2.0e9, 300)]
+  return {
+    window: { since: '2025-12-08', until: '2026-12-08', days: 365 },
+    totals: { contracts: 305439, value_eur: 7.817e11, single_bidder_rate: 0.336, with_bid_count: 291200, countries: 31 },
+    countries,
+    sectors: [sector('45', 'Construction work', 2.0e11, 60000), sector('33', 'Medical equipments', 9.0e10, 40000)],
+    regions: { known_value_eur: 5.34e11, rows: [region('FR10', 'Île-de-France', 2.5e10, 9000)] },
+    country: country ? {
+      code: country, rank: 3, ...countries.find((c) => c.code === country),
+      sectors: [sector('45', 'Construction work', 6.0e9, 9000)],
+      regions: { known_value_eur: 1.0e10, rows: [region('PT1A', 'Grande Lisboa', 6.0e9, 8000)] },
+    } : null,
+  }
+}
+
+async function mountPage() {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
-      { path: '/public-spending', component: PublicSpendingView },
+      { path: '/spending', component: PublicSpendingView },
       { path: '/c/:symbol/:view', component: { template: '<div />' } },
-      // NB: there is deliberately NO `/authority/:id` route here — the real
-      // app (src/app.js) has none, so an authority row must navigate to the
-      // shared entity profile at `/c/:id/profile`, not a dead `/authority/:id`.
-      { path: '/:pathMatch(.*)*', name: 'not-found', component: { template: '<div data-testid="nf" />' } },
+      { path: '/:pathMatch(.*)*', component: { template: '<div />' } },
     ],
   })
-  await router.push(path)
+  await router.push('/spending')
   await router.isReady()
-  const wrapper = mount(PublicSpendingView, {
-    global: {
-      plugins: [router, makeTestI18n()],
-      stubs: { TickerSearch: TickerSearchStub, Wordmark: WordmarkStub },
-    },
-  })
+  const wrapper = mount(PublicSpendingView, { global: { plugins: [router, makeTestI18n()] } })
   await flushPromises()
   return { wrapper, router }
 }
 
+const text = (wrapper, id) => wrapper.find(`[data-testid="${id}"]`).text()
+const rowsOf = (wrapper, id) => wrapper.findAll(`[data-testid="${id}"] > li`).map((li) => li.text())
+
 beforeEach(() => {
   vi.clearAllMocks()
-  // Default: country detected, recommendations return data.
-  api.fetchMyCountry.mockResolvedValue({ country: 'PRT', source: 'geoip' })
-  api.fetchRecommendations.mockResolvedValue({
-    country: 'PRT',
-    companies: [
-      { id: 'c1', name: 'Foo Lda',  total_value_eur: 1.0e6, contract_count:  5 },
-      { id: 'c2', name: 'Bar SA',   total_value_eur: 5.0e5, contract_count:  3 },
-    ],
-    authorities: [
-      { id: 'a1', name: 'Município X', total_value_eur: 8.0e6, contract_count: 240 },
-    ],
+  getSpendingOverview.mockImplementation(async ({ country } = {}) => overviewFor(country))
+  fetchClientRegion.mockResolvedValue({ country_alpha3: 'PRT', nuts0: 'PT', nuts3: 'PT1A0', nuts3_name: 'Grande Lisboa' })
+  fetchNutsRegions.mockResolvedValue({ regions: [{ code: 'PT1A', name: 'Grande Lisboa' }] })
+  listCountryIndicators.mockResolvedValue({ countries: [
+    { code: 'DEU', population: { value: 83_000_000, year: 2026 } },
+    { code: 'FRA', population: { value: 69_000_000, year: 2026 } },
+    { code: 'PRT', population: { value: 11_400_000, year: 2026 } },
+    { code: 'LUX', population: { value: 690_000, year: 2026 } },
+  ] })
+  fetchRecommendations.mockResolvedValue({
+    companies: [{ id: 'c1', name: 'Foo Lda', total_value_eur: 1.0e6 }],
+    authorities: [{ id: 'a1', name: 'Município X', name_original: 'Município de X', total_value_eur: 8.0e6 }],
+  })
+  getBriefing.mockImplementation(async (_slug, { nuts } = {}) => {
+    if (nuts?.[0] === 'PT1A') return { items: [item('r1', 9e6, 'PT1A0'), item('r2', 8e6, 'PT1A0'), item('r3', 7e6, 'PT1A0')] }
+    if (nuts?.[0] === 'PT') return { items: [item('p1', 3e8, 'PT170'), item('p2', 2e8, 'PT11A')] }
+    if (nuts?.[0] === 'DE') return { items: [item('d1', 5e8, 'DE300')] }
+    if (nuts?.length) return { items: [] }
+    // Europe's: one too old for the four weeks.
+    return { items: [item('e1', 2e9, 'IT', 3), item('e2', 1.4e9, 'EL303', 5), item('old', 9e9, 'FR10', 40)] }
   })
 })
 afterEach(() => vi.restoreAllMocks())
 
 describe('PublicSpendingView', () => {
-  it('renders the search card', async () => {
-    const { wrapper } = await mountAt()
-    expect(wrapper.find('[data-testid="ps-search"]').exists()).toBe(true)
+  it("opens on Europe's twelve months, not on a search box", async () => {
+    const { wrapper } = await mountPage()
+    expect(wrapper.find('input[type="search"]').exists()).toBe(false)
+    expect(text(wrapper, 'ps-europe-value')).toContain('€781.7B')
+    expect(text(wrapper, 'ps-europe-contracts')).toContain('305,439')
+    expect(text(wrapper, 'ps-europe-single')).toContain('34%')
+    expect(text(wrapper, 'ps-europe-countries')).toContain('31')
+    expect(text(wrapper, 'ps-method')).toContain('8 Dec 2025')
+    expect(text(wrapper, 'ps-method')).toContain('7 Dec 2026')
   })
 
-  it('detects country on mount and fetches recommendations', async () => {
-    const { wrapper } = await mountAt()
-    expect(api.fetchMyCountry).toHaveBeenCalled()
-    expect(api.fetchRecommendations).toHaveBeenCalledWith('PRT', { limit: 10 })
-    // Both panels render with data.
-    expect(wrapper.find('[data-testid="ps-company-c1"]').text()).toContain('Foo Lda')
-    expect(wrapper.find('[data-testid="ps-authority-a1"]').text()).toContain('Município X')
+  it("shows the reader's country, its rank, what it buys and where", async () => {
+    const { wrapper } = await mountPage()
+    expect(getSpendingOverview).toHaveBeenCalledWith({ country: 'PRT', lang: 'en' })
+    expect(text(wrapper, 'ps-country-name')).toContain('Portugal')
+    expect(wrapper.text()).toContain('Near you')
+    expect(text(wrapper, 'ps-country-value')).toContain('€15B')
+    expect(text(wrapper, 'ps-country-rank')).toContain('#3 of 5')
+    const construction = wrapper.find('[data-testid="ps-country-sector-45"]')
+    expect(construction.attributes('href')).toBe('/?cpv=45')
+    expect(construction.text()).toContain('€6B')
+    expect(text(wrapper, 'ps-country-regions')).toContain('Grande Lisboa')
+    // €10B of Portugal's €15B names a region.
+    expect(text(wrapper, 'ps-country-regions')).toContain('67% of the value names a region')
   })
 
-  it('falls back to country picker when GeoIP returns null', async () => {
-    api.fetchMyCountry.mockResolvedValueOnce({ country: null, source: 'unknown' })
-    const { wrapper } = await mountAt()
-    expect(api.fetchRecommendations).not.toHaveBeenCalled()
-    // Picker is the affordance; panels stay hidden until a country is chosen.
-    expect(wrapper.find('[data-testid="ps-country-select"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="ps-panels"]').exists()).toBe(false)
+  it("lists the biggest contracts of the reader's region when it has enough", async () => {
+    const { wrapper } = await mountPage()
+    expect(getBriefing).toHaveBeenCalledWith('public-investment', { nuts: ['PT1A'], volume: 10 })
+    expect(text(wrapper, 'ps-near')).toContain('Biggest contracts in Grande Lisboa')
+    expect(rowsOf(wrapper, 'ps-near-list')).toHaveLength(3)
   })
 
-  it('refetches when the country picker changes', async () => {
-    const { wrapper } = await mountAt()
-    await wrapper.find('[data-testid="ps-country-select"]').setValue('DEU')
-    await flushPromises()
-    // First call was the GeoIP-detected PRT, second is the picker DEU.
-    const lastCall = api.fetchRecommendations.mock.calls.at(-1)
-    expect(lastCall).toEqual(['DEU', { limit: 10 }])
-  })
-
-  it('navigates to the company profile on row click', async () => {
-    const { wrapper, router } = await mountAt()
-    const pushSpy = vi.spyOn(router, 'push')
-    await wrapper.find('[data-testid="ps-company-c1"]').trigger('click')
-    expect(pushSpy).toHaveBeenCalledWith('/c/c1/profile')
-  })
-
-  it('navigates to the authority profile on row click (not a dead /authority/:id)', async () => {
-    // Regression: clicking a top-authority row pushed `/authority/:id`,
-    // which has no route in the app → users hit the 404 page when trying to
-    // open an authority (and thus never reached its contracts/contractors).
-    // Authorities render at the shared entity profile `/c/:id/profile`, same
-    // as companies, so the row must navigate there.
-    const { wrapper, router } = await mountAt()
-    const pushSpy = vi.spyOn(router, 'push')
-    await wrapper.find('[data-testid="ps-authority-a1"]').trigger('click')
-    expect(pushSpy).toHaveBeenCalledWith('/c/a1/profile')
-    // And the resolved route must not be the catch-all 404.
-    expect(router.currentRoute.value.name).not.toBe('not-found')
-  })
-
-  it('forwards a TickerSearch select to /c/:symbol/:view', async () => {
-    const { wrapper, router } = await mountAt()
-    const pushSpy = vi.spyOn(router, 'push')
-    await wrapper.findComponent({ name: 'TickerSearch' }).vm.$emit('select', 'ASML.AS')
-    expect(pushSpy).toHaveBeenCalledWith('/c/ASML.AS/summary')
-  })
-
-  it('treats a UUID symbol as a profile-route navigation', async () => {
-    const { wrapper, router } = await mountAt()
-    const pushSpy = vi.spyOn(router, 'push')
-    const uuid = 'a73f2b1c-2fca-5ad8-a0ad-8b86d24b5371'
-    await wrapper.findComponent({ name: 'TickerSearch' }).vm.$emit('select', uuid)
-    expect(pushSpy).toHaveBeenCalledWith(`/c/${uuid}/profile`)
-  })
-
-  it('surfaces an error when the recommendations call fails', async () => {
-    api.fetchRecommendations.mockRejectedValueOnce(new Error('boom'))
-    const { wrapper } = await mountAt()
-    expect(wrapper.find('[data-testid="ps-error"]').text()).toContain('boom')
-  })
-
-  it('names the top authorities in the reader\'s language, again when it changes', async () => {
-    const { useLang } = await import('../../src/composables/useLang.js')
-    api.fetchRecommendations.mockResolvedValue({
-      country: 'CZE', companies: [],
-      authorities: [{ id: 'auth-rsd', name: 'Straßen- und Autobahndirektion',
-        name_original: 'Ředitelství silnic a dálnic', total_value_eur: 9.5e9, contract_count: 412 }],
+  it('falls back to the whole country when the region has too few', async () => {
+    getBriefing.mockImplementation(async (_slug, { nuts } = {}) => {
+      if (nuts?.[0] === 'PT1A') return { items: [item('r1', 9e6, 'PT1A0')] }
+      if (nuts?.[0] === 'PT') return { items: [item('p1', 3e8, 'PT170'), item('p2', 2e8, 'PT11A')] }
+      return { items: [] }
     })
-    const { wrapper } = await mountAt()
-    const row = wrapper.find('[data-testid="ps-authority-auth-rsd"] .entity-name')
-    expect(row.text()).toBe('Straßen- und Autobahndirektion')
-    expect(row.attributes('title')).toContain('Ředitelství silnic a dálnic')
-    const asked = api.fetchRecommendations.mock.calls.length
+    const { wrapper } = await mountPage()
+    expect(text(wrapper, 'ps-near')).toContain('Biggest contracts in Portugal')
+    expect(rowsOf(wrapper, 'ps-near-list')[0]).toContain('€300M')
+  })
+
+  it("lists Europe's biggest of the last four weeks, largest first", async () => {
+    const { wrapper } = await mountPage()
+    const rows = rowsOf(wrapper, 'ps-europe-list')
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toContain('€2B')
+    expect(rows[0]).toContain('Contract e1')
+    expect(rows[1]).toContain('Greece')
+  })
+
+  it('ranks countries by total, or per person among those with a population', async () => {
+    const { wrapper } = await mountPage()
+    const order = () => wrapper.findAll('[data-testid^="ps-country-bar-"]').map((b) => b.attributes('data-testid').slice(-3))
+    expect(order()).toEqual(['DEU', 'FRA', 'PRT', 'LUX', 'GBR'])
+    await wrapper.find('[data-testid="ps-per-person"]').trigger('click')
+    // Luxembourg spends most per inhabitant; the UK has no population here.
+    expect(order()).toEqual(['LUX', 'PRT', 'FRA', 'DEU'])
+    expect(text(wrapper, 'ps-country-bar-LUX')).toContain('€7,246')
+  })
+
+  it('opens a country from its bar: its figures, contracts and winners', async () => {
+    const { wrapper } = await mountPage()
+    await wrapper.find('[data-testid="ps-country-bar-DEU"]').trigger('click')
+    await flushPromises()
+    expect(getSpendingOverview).toHaveBeenLastCalledWith({ country: 'DEU', lang: 'en' })
+    expect(fetchRecommendations).toHaveBeenLastCalledWith('DEU', { limit: 5 })
+    expect(getBriefing).toHaveBeenCalledWith('public-investment', { nuts: ['DE'], volume: 10 })
+    expect(text(wrapper, 'ps-country-name')).toContain('Germany')
+    // Not where the reader is: no "near you", and Germany's own list.
+    expect(wrapper.text()).not.toContain('Near you')
+    expect(text(wrapper, 'ps-near')).toContain('Biggest contracts in Germany')
+    expect(wrapper.find('[data-testid="ps-country-bar-DEU"]').attributes('aria-pressed')).toBe('true')
+  })
+
+  it('opens a country from the picker', async () => {
+    const { wrapper } = await mountPage()
+    await wrapper.find('[data-testid="ps-country-select"]').setValue('FRA')
+    await flushPromises()
+    expect(getSpendingOverview).toHaveBeenLastCalledWith({ country: 'FRA', lang: 'en' })
+    expect(text(wrapper, 'ps-country-name')).toContain('France')
+  })
+
+  it('without a country, Europe alone and a picker', async () => {
+    fetchClientRegion.mockResolvedValue({ country_alpha3: null, nuts0: null })
+    const { wrapper } = await mountPage()
+    expect(getSpendingOverview).toHaveBeenCalledWith({ country: null, lang: 'en' })
+    expect(text(wrapper, 'ps-country')).toContain('Pick a country')
+    expect(wrapper.find('[data-testid="ps-near"]').exists()).toBe(false)
+    expect(fetchRecommendations).not.toHaveBeenCalled()
+    expect(rowsOf(wrapper, 'ps-europe-list')).toHaveLength(2)
+  })
+
+  it('links winners and buyers to their profiles, the original name on hover', async () => {
+    const { wrapper } = await mountPage()
+    expect(wrapper.find('[data-testid="ps-company-c1"]').attributes('href')).toBe('/c/c1/profile')
+    const buyer = wrapper.find('[data-testid="ps-authority-a1"]')
+    expect(buyer.attributes('href')).toBe('/c/a1/profile')
+    expect(buyer.attributes('title')).toContain('Município de X')
+  })
+
+  it('says so when the figures fail, and still lists the contracts', async () => {
+    getSpendingOverview.mockRejectedValue(new Error('503'))
+    const { wrapper } = await mountPage()
+    expect(wrapper.find('[data-testid="ps-error"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="ps-europe-tiles"]').exists()).toBe(false)
+    expect(rowsOf(wrapper, 'ps-europe-list')).toHaveLength(2)
+  })
+
+  it('asks again in the new language when the reader switches', async () => {
+    const { useLang } = await import('../../src/composables/useLang.js')
+    await mountPage()
     try {
       useLang().setLang('fr')
       await flushPromises()
-      // (pages mounted by the tests above reload too: more than one call)
-      expect(api.fetchRecommendations.mock.calls.length).toBeGreaterThan(asked)
+      expect(getSpendingOverview).toHaveBeenLastCalledWith({ country: 'PRT', lang: 'fr' })
     } finally {
       useLang().setLang('en')
+      await flushPromises()
     }
   })
 })

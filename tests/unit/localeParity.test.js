@@ -88,7 +88,7 @@ describe('locale parity', () => {
     'overview_d_q.field_lei', 'ticker_financials.eps', 'ticker_financials.roe', 'source_health.dlq_pct',
     'countries.km2',
     // Words most EU languages share.
-    'public_spending.malta', 'lobbyist.interest_values.sport', 'country.partner',
+    'lobbyist.interest_values.sport', 'country.partner',
     'discussions.category.spam', 'discussions.report_reasons.spam',
   ])
   const locales = Object.fromEntries(others.map((f) => [f, flatten(read(f))]))

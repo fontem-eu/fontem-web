@@ -16,9 +16,8 @@ const router = useRouter()
 const route = useRoute()
 const { toggleMobile, toggleCollapsed, mobileOpen } = useSidebar()
 
-/* Login has no search; the Spending tab has its own centered search
- * card so the header search is redundant there. */
-const showSearch = computed(() => route.path !== '/login' && route.path !== '/spending')
+/* Login has no search; every other page has the header's. */
+const showSearch = computed(() => route.path !== '/login')
 const hasNav = computed(() => route.path !== '/login')
 // Same test ProfileMenu uses: never on the server, where there is no session.
 const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)

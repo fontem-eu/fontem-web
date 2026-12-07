@@ -97,9 +97,9 @@ describe('AppHeader (bezel bar)', () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(true)
   })
-  it('hides the header search on /spending', async () => {
+  it('keeps the header search on /spending, which opens on figures, not a search of its own', async () => {
     const { wrapper } = await mountAt('/spending')
-    expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(true)
   })
   it('hides search on /login', async () => {
     const { wrapper } = await mountAt('/login')
