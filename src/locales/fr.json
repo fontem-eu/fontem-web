@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Une adresse web à la place d'un nom",
       "generic_name_is_sentence": "Une phrase à la place d'un nom",
       "generic_name_is_placeholder": "Un texte de substitution à la place d'un nom",
+      "generic_org_is_form_placeholder": "Formulaire non rempli : nom de substitution, numéro d'immatriculation composé de zéros",
       "unknown": "Pas un nom d'entreprise"
     },
+    "withheld_declared_name": "Nom indiqué pour l'offre retenue",
     "framework": {
       "badge": "Fait partie d'un accord-cadre",
       "badge_hint": "Cet avis relève d'une procédure d'accord-cadre. Les données publiées ne disent pas si l'attribution a établi l'accord-cadre ou si elle a été passée sur son fondement.",

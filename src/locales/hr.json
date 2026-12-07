@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Web-adresa umjesto naziva",
       "generic_name_is_sentence": "Rečenica umjesto naziva",
       "generic_name_is_placeholder": "Rezervirani tekst umjesto naziva",
+      "generic_org_is_form_placeholder": "Neispunjeni obrazac: rezervirani naziv, registarski broj od samih nula",
       "unknown": "Nije naziv tvrtke"
     },
+    "withheld_declared_name": "Naziv naveden za odabranu ponudu",
     "framework": {
       "badge": "Dio okvirnog sporazuma",
       "badge_hint": "Ova obavijest pripada postupku okvirnog sporazuma. Objavljeni podaci ne govore je li se ovom dodjelom sklopio okvirni sporazum ili je nabava provedena na temelju njega.",

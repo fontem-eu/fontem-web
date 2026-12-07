@@ -707,8 +707,10 @@
       "generic_name_contains_url": "En webbadress i stället för ett namn",
       "generic_name_is_sentence": "En mening i stället för ett namn",
       "generic_name_is_placeholder": "En platshållare i stället för ett namn",
+      "generic_org_is_form_placeholder": "Oifyllt formulär: platshållarnamn, registreringsnummer med bara nollor",
       "unknown": "Inte ett företagsnamn"
     },
+    "withheld_declared_name": "Namn angivet för det vinnande anbudet",
     "framework": {
       "badge": "Del av ett ramavtal",
       "badge_hint": "Det här meddelandet hör till ett ramavtalsförfarande. De publicerade uppgifterna säger inte om tilldelningen upprättade ramavtalet eller gjordes inom ett.",

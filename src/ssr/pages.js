@@ -19,6 +19,7 @@
  */
 import { escapeHtml as esc } from './head.js'
 import { contractPath } from '../utils/contractPath.js'
+import { declaredName } from '../utils/withheldSupplier.js'
 import { FILMS, filmMedia, filmPath, isFilm } from './films.js'
 
 const CANONICAL = (globalThis.process?.env?.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
@@ -519,8 +520,14 @@ function supplierFact(c) {
   const s = c.contractor || {}
   if (s.gmr_id) return link(paths.company(s.gmr_id), s.name)
   if (s.name) return esc(s.name)
-  const withheld = (c.suppliers_withheld || []).length || c.supplier_not_disclosed
-  return withheld ? 'Not disclosed' : ''
+  const withheld = Array.isArray(c.suppliers_withheld) ? c.suppliers_withheld : []
+  if (!withheld.length && !c.supplier_not_disclosed) return ''
+  // The buyer's own name for the winning bid, quoted like the view does:
+  // text from the notice, not an identified company.
+  const declared = [...new Set(withheld.map((w) => declaredName(w)).filter(Boolean))]
+  return declared.length
+    ? `Not disclosed. Name given for the winning bid: ${declared.map((d) => `“${esc(d)}”`).join(', ')}`
+    : 'Not disclosed'
 }
 
 function contractFacts(c, ctx) {

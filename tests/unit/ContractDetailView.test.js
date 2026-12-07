@@ -144,6 +144,56 @@ describe('ContractDetailView — a supplier the notice did not disclose', () => 
     expect(wrapper.find('a[href="/company/g1"]').text()).toBe('Acme S.p.A.')
   })
 
+  describe("the form's blank template as the winner, and the name given for the bid", () => {
+    // CP's train award (TED 43688-2026): the winning organisation is the
+    // e-procurement form's untouched default — name and city "Preencher",
+    // NIF 0000000 — and the builders are named only on the winning bid.
+    const DECLARED = 'Alstom Ferroviária Portugal, S.A., Alstom Transporte S.A.U, Domingos da Silva teixeira, S.A.'
+    const placeholder = (extra = {}) => detail({
+      ted_notice_id: '43688-2026',
+      suppliers_withheld: [{ name_raw: 'Preencher', reason: 'generic.org_is_form_placeholder', ...extra }],
+    })
+
+    it('explains the new rule in words, not as the generic fallback', async () => {
+      mockFetch.mockResolvedValueOnce(placeholder())
+      const wrapper = await mountAt('43688-2026')
+      const item = wrapper.find('[data-testid="withheld-supplier-0"]')
+      expect(item.text()).toContain('Unfilled form template: placeholder name, zero registration number')
+      expect(item.text()).not.toContain('Not a company name')
+      expect(item.text()).not.toContain('org_is_form_placeholder')
+    })
+
+    it('quotes the name given for the winning bid under the published text, without a link', async () => {
+      mockFetch.mockResolvedValueOnce(placeholder({ declared_name: DECLARED }))
+      const wrapper = await mountAt('43688-2026')
+      const declared = wrapper.find('[data-testid="withheld-declared-0"]')
+      expect(declared.exists()).toBe(true)
+      expect(declared.text()).toContain('Name given for the winning bid')
+      expect(declared.find('q').text()).toBe(DECLARED)
+      expect(declared.find('a').exists()).toBe(false)
+      // Under the raw text, not in place of it.
+      const item = wrapper.find('[data-testid="withheld-supplier-0"]')
+      expect(item.find('blockquote').text()).toBe('Preencher')
+      expect(item.find('blockquote').element.compareDocumentPosition(declared.element)
+        & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(wrapper.find('a[href^="/company/"]').exists()).toBe(false)
+    })
+
+    it.each([
+      ['absent', {}],
+      ['null', { declared_name: null }],
+      ['blank', { declared_name: '   ' }],
+      ['the same text as the name field', { declared_name: 'Preencher' }],
+      ['the same text but for case and spacing', { declared_name: '  PREENCHER ' }],
+    ])('shows no declared name when it is %s', async (_, extra) => {
+      mockFetch.mockResolvedValueOnce(placeholder(extra))
+      const wrapper = await mountAt('43688-2026')
+      expect(wrapper.find('[data-testid="withheld-supplier-0"]').exists()).toBe(true)
+      expect(wrapper.find('[data-testid="withheld-declared-0"]').exists()).toBe(false)
+      expect(wrapper.text()).not.toContain('Name given for the winning bid')
+    })
+  })
+
   it('keeps the smoke-test anchors of the page', async () => {
     mockFetch.mockResolvedValueOnce(detail({
       ted_publication_number: '184512-2013',

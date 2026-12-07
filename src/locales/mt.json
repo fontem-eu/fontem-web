@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Indirizz tal-web minflok isem",
       "generic_name_is_sentence": "Sentenza minflok isem",
       "generic_name_is_placeholder": "Test proviżorju minflok isem",
+      "generic_org_is_form_placeholder": "Formola mhux mimlija: isem proviżorju, numru tar-reġistrazzjoni kollu żerijiet",
       "unknown": "Mhux isem ta' kumpanija"
     },
+    "withheld_declared_name": "Isem mogħti għall-offerta rebbieħa",
     "framework": {
       "badge": "Parti minn ftehim qafas",
       "badge_hint": "Dan l-avviż jappartjeni għal proċedura ta' ftehim qafas. Id-data ppubblikata ma tgħidx jekk l-għoti tal-kuntratt stabbilixxiex il-ftehim qafas jew sarx taħtu.",

@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Verkko-osoite nimen sijaan",
       "generic_name_is_sentence": "Lause nimen sijaan",
       "generic_name_is_placeholder": "Paikkamerkki nimen sijaan",
+      "generic_org_is_form_placeholder": "Täyttämätön lomakepohja: paikkamerkkinimi, rekisterinumerona pelkkiä nollia",
       "unknown": "Ei yrityksen nimi"
     },
+    "withheld_declared_name": "Voittaneen tarjouksen yhteydessä annettu nimi",
     "framework": {
       "badge": "Osa puitejärjestelyä",
       "badge_hint": "Tämä ilmoitus kuuluu puitejärjestelyä koskevaan menettelyyn. Julkaistut tiedot eivät kerro, perustiko tämä hankinta puitejärjestelyn vai tehtiinkö se sen perusteella.",

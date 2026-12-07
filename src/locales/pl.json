@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Adres internetowy zamiast nazwy",
       "generic_name_is_sentence": "Zdanie zamiast nazwy",
       "generic_name_is_placeholder": "Tekst zastępczy zamiast nazwy",
+      "generic_org_is_form_placeholder": "Niewypełniony formularz: nazwa zastępcza, numer rejestrowy z samych zer",
       "unknown": "To nie jest nazwa firmy"
     },
+    "withheld_declared_name": "Nazwa podana dla zwycięskiej oferty",
     "framework": {
       "badge": "Część umowy ramowej",
       "badge_hint": "To ogłoszenie należy do postępowania o umowę ramową. Opublikowane dane nie mówią, czy to udzielenie zamówienia ustanowiło umowę ramową, czy nastąpiło na jej podstawie.",

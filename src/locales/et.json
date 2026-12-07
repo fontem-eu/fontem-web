@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Veebiaadress nime asemel",
       "generic_name_is_sentence": "Lause nime asemel",
       "generic_name_is_placeholder": "Kohatäide nime asemel",
+      "generic_org_is_form_placeholder": "Täitmata vorm: kohatäitenimi, ainult nullidest koosnev registrikood",
       "unknown": "Pole ettevõtte nimi"
     },
+    "withheld_declared_name": "Eduka pakkumise juures märgitud nimi",
     "framework": {
       "badge": "Raamlepingu osa",
       "badge_hint": "See teade kuulub raamlepingu menetlusse. Avaldatud andmed ei ütle, kas selle lepinguga sõlmiti raamleping või tehti ost selle alusel.",

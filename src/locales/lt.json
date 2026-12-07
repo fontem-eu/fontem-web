@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Interneto adresas vietoj pavadinimo",
       "generic_name_is_sentence": "Sakinys vietoj pavadinimo",
       "generic_name_is_placeholder": "Užpildas vietoj pavadinimo",
+      "generic_org_is_form_placeholder": "Neužpildyta forma: pavadinimas-užpildas, registracijos numeris iš vienų nulių",
       "unknown": "Ne įmonės pavadinimas"
     },
+    "withheld_declared_name": "Laimėjusiam pasiūlymui nurodytas pavadinimas",
     "framework": {
       "badge": "Preliminariosios sutarties dalis",
       "badge_hint": "Šis skelbimas priklauso preliminariosios sutarties procedūrai. Paskelbti duomenys nenurodo, ar šiuo sprendimu buvo sudaryta preliminarioji sutartis, ar pirkta pagal ją.",

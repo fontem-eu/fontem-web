@@ -49,11 +49,13 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY server ./server
 COPY src/ssr ./src/ssr
-# The one module the page builders share with the SPA. Every file the server
+# The modules the page builders share with the SPA. Every file the server
 # imports must be copied here: tests/unit/ssrImageCopies.test.js fails when
 # one is not, as #717's contractPath.js was (CrashLoopBackOff in testing,
 # 2026-10-29: ERR_MODULE_NOT_FOUND at startup).
 COPY src/utils/contractPath.js ./src/utils/contractPath.js
+COPY src/utils/withheldSupplier.js ./src/utils/withheldSupplier.js
+COPY src/utils/foldText.js ./src/utils/foldText.js
 
 # Non-root, and NUMERIC. `USER node` is the same account (uid 1000 in
 # the node images) but Kubernetes cannot verify a non-numeric user
