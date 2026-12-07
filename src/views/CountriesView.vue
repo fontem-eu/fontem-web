@@ -89,7 +89,7 @@ const cardGroups = computed(() => [
 ].filter((g) => g.rows.length))
 
 const listGroups = computed(() => [
-  { key: 'partners', title: 'countries.rest_of_world',
+  { key: 'partners', title: 'countries.partners',
     rows: matching.value.filter((c) => !c.reporter && !c.figures && c.code.length === 3) },
   { key: 'codes', title: 'countries.statistical_codes',
     rows: matching.value.filter((c) => !c.reporter && c.code.length !== 3) },

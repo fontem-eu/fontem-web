@@ -403,6 +403,9 @@ describe('CountriesView', () => {
     const { wrapper } = await mountAt('/countries', CountriesView)
     expect(wrapper.find('[data-testid="countries-partners"]').text()).toContain('Russia')
     expect(wrapper.find('[data-testid="countries-partners"]').text()).not.toContain('Norway')
+    // Every group's heading is translated text, never a message key.
+    expect(wrapper.findAll('.cs-group h2').map((h) => h.text().replace(/\s*\d+$/, ''))).toEqual(
+      ['EU member states', 'Other European countries', 'Trading partners', 'Statistical codes'])
     expect(wrapper.find('[data-testid="countries-codes"]').text()).toContain('Stores and provisions')
     const html = wrapper.html()
     expect(html.indexOf('data-testid="wealth-comparison"')).toBeGreaterThan(html.indexOf('data-testid="countries-codes"'))
