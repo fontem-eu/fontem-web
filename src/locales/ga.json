@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Tíortha",
-    "lead": "Trádáil earraí idir Ballstáit an AE agus an chuid eile den domhan, bunaithe ar na sonraí custaim a sheolann siad chuig Eurostat. Taispeánann Ballstát a allmhairí agus a onnmhairí féin; taispeánann gach tír eile a trádáil leis an AE.",
+    "lead": "Tíortha na hEorpa ar an bpointe: daonra, geilleagar, forbairt agus méid. Oscail tír chun a trádáil leis an AE a fheiceáil; taispeánann Ballstát a shaibhreas agus a airgeadas poiblí freisin.",
     "search": "Cuardaigh tíortha",
     "members": "Ballstáit an AE",
     "partners": "Comhpháirtithe trádála",
@@ -892,7 +892,19 @@
     "wealth_lead": "An méid de ghlansaibhreas gach Ballstáit atá ag na daoine fásta is saibhre agus is boichte ann. Roghnaigh tír chun an dáileadh iomlán a fheiceáil.",
     "wealth_measure": "Tomhas",
     "wealth_caption": "Sciar an ghrúpa roghnaithe daoine fásta den ghlansaibhreas ar fad, {when}",
-    "wealth_caption_households": "Sciar an ghrúpa roghnaithe teaghlach de ghlansaibhreas iomlán na dteaghlach, {when}"
+    "wealth_caption_households": "Sciar an ghrúpa roghnaithe teaghlach de ghlansaibhreas iomlán na dteaghlach, {when}",
+    "sort_by": "Sórtáil de réir",
+    "sort_name": "Ainm",
+    "stat_population": "Daonra",
+    "stat_gdp": "OTI",
+    "stat_gdp_per_person": "OTI per capita",
+    "stat_hdi": "Forbairt dhaonna",
+    "stat_area": "Achar",
+    "hdi_rank": "Uimhir {rank} ar domhan",
+    "km2": "{n} km²",
+    "figure_year": "Figiúr do {year}",
+    "other_europe": "Tíortha Eorpacha eile",
+    "sources_note": "Daonra, OTI agus achar: Eurostat. Forbairt dhaonna: Innéacs Forbartha Daonna UNDP (ó 0 go 1), Human Development Report, CC BY 3.0 IGO. Is é OTI per capita an OTI roinnte ar mheándaonra na bliana."
   },
   "country": {
     "country": "Tír",

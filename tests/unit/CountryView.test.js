@@ -17,6 +17,7 @@ vi.mock('../../src/api/countries.js', () => ({
   getCountryTradeSeries: vi.fn(),
   getCountryEvents: vi.fn(async () => ({ events: [], sources: {} })),
   listCountries: vi.fn(),
+  listCountryIndicators: vi.fn(async () => ({ countries: [], sources: [] })),
   getCountryWealth: vi.fn(),
   listCountryWealth: vi.fn(async () => ({ countries: [] })),
   getCountryRrfRecipients: vi.fn(),
@@ -349,19 +350,96 @@ describe('Country trade tab', () => {
 })
 
 describe('CountriesView', () => {
-  it('groups member states, partners and statistical codes, and filters by name', async () => {
-    api.listCountries.mockResolvedValue({ countries: [
-      { code: 'DEU', iso2: 'DE', label: 'Germany', reporter: true },
-      { code: 'RUS', iso2: 'RU', label: 'Russian Federation (Russia)', reporter: false },
-      { code: 'QS', iso2: null, label: 'Stores and provisions', reporter: false },
-    ] })
+  const LIST = { countries: [
+    { code: 'DEU', iso2: 'DE', label: 'Germany', reporter: true },
+    { code: 'PRT', iso2: 'PT', label: 'Portugal', reporter: true },
+    { code: 'MLT', iso2: 'MT', label: 'Malta', reporter: true },
+    { code: 'FIN', iso2: 'FI', label: 'Finland', reporter: true },
+    { code: 'NOR', iso2: 'NO', label: 'Norway', reporter: false },
+    { code: 'RUS', iso2: 'RU', label: 'Russian Federation (Russia)', reporter: false },
+    { code: 'QS', iso2: null, label: 'Stores and provisions', reporter: false },
+  ] }
+  const at = (value, year) => ({ value, year })
+  const INDICATORS = { countries: [
+    { code: 'DEU', iso2: 'DE', population: at(83467117, 2026), gdp_eur: at(4529710000000, 2025),
+      gdp_per_person_eur: at(54230.5, 2025), area_km2: at(357569, 2026), hdi: { value: 0.963, year: 2025, rank: 6 } },
+    { code: 'PRT', iso2: 'PT', population: at(11424031, 2026), gdp_eur: at(308538200000, 2025),
+      gdp_per_person_eur: at(27050.25, 2025), area_km2: at(92226, 2026), hdi: { value: 0.892, year: 2025, rank: 43 } },
+    { code: 'FIN', iso2: 'FI', population: at(5635971, 2026), area_km2: at(338472, 2026),
+      hdi: { value: 0.948, year: 2025, rank: 12 } },
+    // Malta has no HDI here: it sorts last by it.
+    { code: 'MLT', iso2: 'MT', population: at(574250, 2026), area_km2: at(315, 2026) },
+    { code: 'NOR', iso2: 'NO', population: at(5627400, 2026), hdi: { value: 0.973, year: 2025, rank: 2 } },
+  ], sources: [{ key: 'hdi', dataset: 'undp_hdi' }] }
+
+  const cardOrder = (wrapper, group) => wrapper.findAll(`[data-testid="countries-${group}"] [data-testid^="country-card-"]`)
+    .map((c) => c.attributes('data-testid'))
+    .filter((id) => /^country-card-[A-Z]{3}$/.test(id))
+
+  beforeEach(() => {
+    api.listCountries.mockResolvedValue(LIST)
+    api.listCountryIndicators.mockResolvedValue(INDICATORS)
+  })
+
+  it('shows member states and the other European countries as cards with their figures', async () => {
     const { wrapper } = await mountAt('/countries', CountriesView)
-    expect(wrapper.find('[data-testid="countries-members"]').text()).toContain('Germany')
+    expect(cardOrder(wrapper, 'members')).toEqual(
+      ['country-card-FIN', 'country-card-DEU', 'country-card-MLT', 'country-card-PRT'])
+    expect(cardOrder(wrapper, 'europe')).toEqual(['country-card-NOR'])
+    const pt = wrapper.find('[data-testid="country-card-PRT"]')
+    expect(pt.attributes('href')).toBe('/country/PRT')
+    expect(pt.find('[data-testid="country-card-PRT-population"]').text()).toContain('11.4M')
+    expect(pt.find('[data-testid="country-card-PRT-gdp_eur"]').text()).toContain('€308.5B')
+    expect(pt.find('[data-testid="country-card-PRT-gdp_per_person_eur"]').text()).toContain('€27,050')
+    expect(pt.find('[data-testid="country-card-PRT-hdi"]').text()).toContain('0.892')
+    expect(pt.find('[data-testid="country-card-PRT-hdi"]').text()).toContain('#43 worldwide')
+    expect(pt.find('[data-testid="country-card-PRT-area_km2"]').text()).toContain('92,226 km²')
+    // The year each figure is for, on hover.
+    expect(pt.find('[data-testid="country-card-PRT-population"]').attributes('title')).toBe('Figure for 2026')
+    expect(wrapper.find('[data-testid="countries-sources"]').text()).toContain('UNDP')
+  })
+
+  it('keeps the rest of the world and the statistical codes as lists, wealth last', async () => {
+    const { wrapper } = await mountAt('/countries', CountriesView)
     expect(wrapper.find('[data-testid="countries-partners"]').text()).toContain('Russia')
+    expect(wrapper.find('[data-testid="countries-partners"]').text()).not.toContain('Norway')
     expect(wrapper.find('[data-testid="countries-codes"]').text()).toContain('Stores and provisions')
+    const html = wrapper.html()
+    expect(html.indexOf('data-testid="wealth-comparison"')).toBeGreaterThan(html.indexOf('data-testid="countries-codes"'))
+  })
+
+  it('sorts the cards by a figure, largest first, a country without it last', async () => {
+    const { wrapper } = await mountAt('/countries', CountriesView)
+    const sortBy = async (key) => {
+      await wrapper.find('[data-testid="countries-sort"]').setValue(key)
+      return cardOrder(wrapper, 'members').map((id) => id.slice(-3))
+    }
+    expect(await sortBy('hdi')).toEqual(['DEU', 'FIN', 'PRT', 'MLT'])
+    expect(wrapper.find('[data-testid="country-card-DEU-hdi"]').classes()).toContain('on')
+    expect(await sortBy('population')).toEqual(['DEU', 'PRT', 'FIN', 'MLT'])
+    expect(await sortBy('area_km2')).toEqual(['DEU', 'FIN', 'PRT', 'MLT'])
+    // Two without the figure keep their order by name, after the rest.
+    expect(await sortBy('gdp_per_person_eur')).toEqual(['DEU', 'PRT', 'FIN', 'MLT'])
+    expect(await sortBy('name')).toEqual(['FIN', 'DEU', 'MLT', 'PRT'])
+  })
+
+  it('filters every group by name', async () => {
+    const { wrapper } = await mountAt('/countries', CountriesView)
     await wrapper.find('[data-testid="countries-search"]').setValue('germ')
+    expect(cardOrder(wrapper, 'members')).toEqual(['country-card-DEU'])
     expect(wrapper.find('[data-testid="countries-partners"]').exists()).toBe(false)
-    expect(wrapper.find('a[href="/country/DEU"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="countries-europe"]').exists()).toBe(false)
+  })
+
+  it('without figures still lists every country, members as cards by name', async () => {
+    api.listCountryIndicators.mockRejectedValue(new Error('503'))
+    const { wrapper } = await mountAt('/countries', CountriesView)
+    expect(cardOrder(wrapper, 'members')).toEqual(
+      ['country-card-FIN', 'country-card-DEU', 'country-card-MLT', 'country-card-PRT'])
+    expect(wrapper.find('[data-testid="country-card-PRT-population"]').exists()).toBe(false)
+    // Norway has no figures to place it among Europe's cards: it is a partner.
+    expect(wrapper.find('[data-testid="countries-partners"]').text()).toContain('Norway')
+    expect(wrapper.find('[data-testid="countries-sources"]').exists()).toBe(false)
   })
 })
 

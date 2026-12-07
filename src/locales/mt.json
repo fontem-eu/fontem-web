@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Pajjiżi",
-    "lead": "Il-kummerċ tal-oġġetti bejn l-Istati Membri tal-UE u l-bqija tad-dinja, skont id-data doganali li jibagħtu lill-Eurostat. Stat Membru juri l-importazzjonijiet u l-esportazzjonijiet tiegħu stess; kull pajjiż ieħor juri l-kummerċ tiegħu mal-UE.",
+    "lead": "Il-pajjiżi tal-Ewropa f'daqqa t'għajn: popolazzjoni, ekonomija, żvilupp u daqs. Iftaħ pajjiż għall-kummerċ tiegħu mal-UE; Stat Membru juri wkoll il-ġid u l-finanzi pubbliċi tiegħu.",
     "search": "Fittex pajjiżi",
     "members": "Stati Membri tal-UE",
     "partners": "Imsieħba kummerċjali",
@@ -892,7 +892,19 @@
     "wealth_lead": "Kemm mill-ġid nett ta' kull Stat Membru għandhom l-adulti l-aktar sinjuri u l-aktar foqra tiegħu. Agħżel pajjiż għad-distribuzzjoni sħiħa.",
     "wealth_measure": "Indikatur",
     "wealth_caption": "Is-sehem tal-grupp magħżul ta' adulti mill-ġid nett kollu, {when}",
-    "wealth_caption_households": "Is-sehem tal-grupp magħżul ta' unitajiet domestiċi mill-ġid nett kollu tal-unitajiet domestiċi, {when}"
+    "wealth_caption_households": "Is-sehem tal-grupp magħżul ta' unitajiet domestiċi mill-ġid nett kollu tal-unitajiet domestiċi, {when}",
+    "sort_by": "Issortja skont",
+    "sort_name": "Isem",
+    "stat_population": "Popolazzjoni",
+    "stat_gdp": "PDG",
+    "stat_gdp_per_person": "PDG għal kull persuna",
+    "stat_hdi": "Żvilupp uman",
+    "stat_area": "Erja",
+    "hdi_rank": "Numru {rank} fid-dinja",
+    "km2": "{n} km²",
+    "figure_year": "Ċifra għall-{year}",
+    "other_europe": "Pajjiżi Ewropej oħra",
+    "sources_note": "Popolazzjoni, PDG u erja: Eurostat. Żvilupp uman: l-Indiċi tal-Iżvilupp Uman tal-UNDP (minn 0 sa 1), Human Development Report, CC BY 3.0 IGO. Il-PDG għal kull persuna huwa l-PDG maqsum bil-popolazzjoni medja tas-sena."
   },
   "country": {
     "country": "Pajjiż",

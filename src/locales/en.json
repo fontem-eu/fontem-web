@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Countries",
-    "lead": "Goods trade between the EU's member states and the world, from their customs declarations to Eurostat. A member state shows its own imports and exports; every other country shows its trade with the EU.",
+    "lead": "Europe's countries at a glance: people, economy, development and size. Open a country for its trade with the EU; a member state also shows its wealth and public finances.",
     "search": "Search countries",
     "members": "EU member states",
     "partners": "Trading partners",
@@ -892,7 +892,19 @@
     "wealth_lead": "How much of each member state's net wealth its richest and poorest adults hold. Select a country for its full distribution.",
     "wealth_measure": "Measure",
     "wealth_caption": "Share of all net wealth held by the selected group of adults, {when}",
-    "wealth_caption_households": "Share of all household net wealth held by the selected group of households, {when}"
+    "wealth_caption_households": "Share of all household net wealth held by the selected group of households, {when}",
+    "sort_by": "Sort by",
+    "sort_name": "Name",
+    "stat_population": "Population",
+    "stat_gdp": "GDP",
+    "stat_gdp_per_person": "GDP per person",
+    "stat_hdi": "Human development",
+    "stat_area": "Area",
+    "hdi_rank": "#{rank} worldwide",
+    "km2": "{n} km²",
+    "figure_year": "Figure for {year}",
+    "other_europe": "Other European countries",
+    "sources_note": "Population, GDP and area: Eurostat. Human development: the UNDP Human Development Index (0 to 1), Human Development Report, CC BY 3.0 IGO. GDP per person is GDP over the year's average population."
   },
   "country": {
     "country": "Country",

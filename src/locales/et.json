@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Riigid",
-    "lead": "ELi liikmesriikide ja muu maailma vaheline kaubavahetus liikmesriikide poolt Eurostatile esitatud tolliandmete põhjal. Liikmesriigi lehel on tema enda import ja eksport; kõigi teiste riikide lehtedel on nende kaubavahetus ELiga.",
+    "lead": "Euroopa riigid ühe pilguga: rahvastik, majandus, areng ja suurus. Ava riik, et näha selle kaubandust ELiga; liikmesriik näitab ka oma jõukust ja riigi rahandust.",
     "search": "Otsi riike",
     "members": "ELi liikmesriigid",
     "partners": "Kaubanduspartnerid",
@@ -892,7 +892,19 @@
     "wealth_lead": "Kui suure osa iga liikmesriigi netovarast omavad selle kõige rikkamad ja kõige vaesemad täiskasvanud. Valige riik, et näha kogu jaotust.",
     "wealth_measure": "Näitaja",
     "wealth_caption": "Valitud täiskasvanute rühma osa kogu netovarast, {when}",
-    "wealth_caption_households": "Valitud leibkondade rühma osa leibkondade kogu netovarast, {when}"
+    "wealth_caption_households": "Valitud leibkondade rühma osa leibkondade kogu netovarast, {when}",
+    "sort_by": "Järjesta",
+    "sort_name": "Nimi",
+    "stat_population": "Rahvaarv",
+    "stat_gdp": "SKP",
+    "stat_gdp_per_person": "SKP elaniku kohta",
+    "stat_hdi": "Inimareng",
+    "stat_area": "Pindala",
+    "hdi_rank": "{rank}. koht maailmas",
+    "km2": "{n} km²",
+    "figure_year": "{year}. aasta näitaja",
+    "other_europe": "Teised Euroopa riigid",
+    "sources_note": "Rahvaarv, SKP ja pindala: Eurostat. Inimareng: ÜRO arenguprogrammi (UNDP) inimarengu indeks (0–1), Human Development Report, CC BY 3.0 IGO. SKP elaniku kohta on SKP jagatud aasta keskmise rahvaarvuga."
   },
   "country": {
     "country": "Riik",

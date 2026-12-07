@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Země",
-    "lead": "Obchod se zbožím mezi členskými státy EU a zbytkem světa podle celních údajů, které předávají Eurostatu. Členský stát ukazuje vlastní dovoz a vývoz; každá jiná země ukazuje svůj obchod s EU.",
+    "lead": "Evropské země v kostce: obyvatelstvo, ekonomika, rozvoj a rozloha. Otevřete zemi a uvidíte její obchod s EU; členský stát ukazuje také své bohatství a veřejné finance.",
     "search": "Hledat země",
     "members": "Členské státy EU",
     "partners": "Obchodní partneři",
@@ -892,7 +892,19 @@
     "wealth_lead": "Jaký podíl čistého majetku každého členského státu drží jeho nejbohatší a nejchudší dospělí. Vyberte zemi pro celé rozdělení.",
     "wealth_measure": "Ukazatel",
     "wealth_caption": "Podíl vybrané skupiny dospělých na celkovém čistém majetku, {when}",
-    "wealth_caption_households": "Podíl vybrané skupiny domácností na celkovém čistém majetku domácností, {when}"
+    "wealth_caption_households": "Podíl vybrané skupiny domácností na celkovém čistém majetku domácností, {when}",
+    "sort_by": "Řadit podle",
+    "sort_name": "Název",
+    "stat_population": "Obyvatelstvo",
+    "stat_gdp": "HDP",
+    "stat_gdp_per_person": "HDP na obyvatele",
+    "stat_hdi": "Lidský rozvoj",
+    "stat_area": "Rozloha",
+    "hdi_rank": "{rank}. místo ve světě",
+    "km2": "{n} km²",
+    "figure_year": "Údaj za rok {year}",
+    "other_europe": "Další evropské země",
+    "sources_note": "Obyvatelstvo, HDP a rozloha: Eurostat. Lidský rozvoj: index lidského rozvoje UNDP (0 až 1), Human Development Report, CC BY 3.0 IGO. HDP na obyvatele je HDP vydělený průměrným počtem obyvatel v daném roce."
   },
   "country": {
     "country": "Země",

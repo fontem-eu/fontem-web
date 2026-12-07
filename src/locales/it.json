@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Paesi",
-    "lead": "Scambi di merci tra gli Stati membri dell'UE e il resto del mondo, in base ai dati doganali che trasmettono a Eurostat. Uno Stato membro mostra le proprie importazioni ed esportazioni; ogni altro paese mostra i suoi scambi con l'UE.",
+    "lead": "I paesi d'Europa a colpo d'occhio: popolazione, economia, sviluppo e superficie. Apri un paese per il suo commercio con l'UE; uno Stato membro mostra anche la sua ricchezza e le sue finanze pubbliche.",
     "search": "Cerca paesi",
     "members": "Stati membri dell'UE",
     "partners": "Partner commerciali",
@@ -892,7 +892,19 @@
     "wealth_lead": "Quanta parte della ricchezza netta di ogni Stato membro è detenuta dagli adulti più ricchi e da quelli più poveri. Selezionare un paese per la distribuzione completa.",
     "wealth_measure": "Indicatore",
     "wealth_caption": "Quota di tutta la ricchezza netta detenuta dal gruppo di adulti scelto, {when}",
-    "wealth_caption_households": "Quota di tutta la ricchezza netta delle famiglie detenuta dal gruppo di famiglie scelto, {when}"
+    "wealth_caption_households": "Quota di tutta la ricchezza netta delle famiglie detenuta dal gruppo di famiglie scelto, {when}",
+    "sort_by": "Ordina per",
+    "sort_name": "Nome",
+    "stat_population": "Popolazione",
+    "stat_gdp": "PIL",
+    "stat_gdp_per_person": "PIL pro capite",
+    "stat_hdi": "Sviluppo umano",
+    "stat_area": "Superficie",
+    "hdi_rank": "{rank}° al mondo",
+    "km2": "{n} km²",
+    "figure_year": "Dato del {year}",
+    "other_europe": "Altri paesi europei",
+    "sources_note": "Popolazione, PIL e superficie: Eurostat. Sviluppo umano: l'Indice di sviluppo umano dell'UNDP (da 0 a 1), Rapporto sullo sviluppo umano, CC BY 3.0 IGO. Il PIL pro capite è il PIL diviso per la popolazione media dell'anno."
   },
   "country": {
     "country": "Paese",

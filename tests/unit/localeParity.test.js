@@ -86,6 +86,7 @@ describe('locale parity', () => {
     'valuation_panel.ev_ebitda', 'valuation_panel.ev_ebit', 'valuation_panel.ev_fcf',
     'summary_panel.beta', 'ticker_financials.beta', 'cashflow_panel.capex', 'connectedness_d_q.min',
     'overview_d_q.field_lei', 'ticker_financials.eps', 'ticker_financials.roe', 'source_health.dlq_pct',
+    'countries.km2',
     // Words most EU languages share.
     'public_spending.malta', 'lobbyist.interest_values.sport', 'country.partner',
     'discussions.category.spam', 'discussions.report_reasons.spam',

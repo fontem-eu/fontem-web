@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Države",
-    "lead": "Robna razmjena između država članica EU-a i ostatka svijeta na temelju carinskih podataka koje dostavljaju Eurostatu. Država članica prikazuje vlastiti uvoz i izvoz; svaka druga država prikazuje svoju trgovinu s EU-om.",
+    "lead": "Europske zemlje na prvi pogled: stanovništvo, gospodarstvo, razvoj i površina. Otvorite zemlju za njezinu trgovinu s EU-om; država članica prikazuje i svoje bogatstvo i javne financije.",
     "search": "Pretraži države",
     "members": "Države članice EU-a",
     "partners": "Trgovinski partneri",
@@ -892,7 +892,19 @@
     "wealth_lead": "Koliki udio neto bogatstva svake države članice drže njezini najbogatiji i najsiromašniji odrasli. Odaberite državu za cijelu raspodjelu.",
     "wealth_measure": "Pokazatelj",
     "wealth_caption": "Udio odabrane skupine odraslih u ukupnom neto bogatstvu, {when}",
-    "wealth_caption_households": "Udio odabrane skupine kućanstava u ukupnom neto bogatstvu kućanstava, {when}"
+    "wealth_caption_households": "Udio odabrane skupine kućanstava u ukupnom neto bogatstvu kućanstava, {when}",
+    "sort_by": "Poredaj po",
+    "sort_name": "Naziv",
+    "stat_population": "Stanovništvo",
+    "stat_gdp": "BDP",
+    "stat_gdp_per_person": "BDP po stanovniku",
+    "stat_hdi": "Ljudski razvoj",
+    "stat_area": "Površina",
+    "hdi_rank": "{rank}. mjesto u svijetu",
+    "km2": "{n} km²",
+    "figure_year": "Podatak za {year}.",
+    "other_europe": "Ostale europske zemlje",
+    "sources_note": "Stanovništvo, BDP i površina: Eurostat. Ljudski razvoj: UNDP-ov indeks ljudskog razvoja (od 0 do 1), Human Development Report, CC BY 3.0 IGO. BDP po stanovniku je BDP podijeljen s prosječnim brojem stanovnika u godini."
   },
   "country": {
     "country": "Država",

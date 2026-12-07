@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Valstis",
-    "lead": "Preču tirdzniecība starp ES dalībvalstīm un pārējo pasauli pēc muitas datiem, ko tās iesniedz Eurostat. Dalībvalsts lapā redzams tās imports un eksports; jebkuras citas valsts lapā – tās tirdzniecība ar ES.",
+    "lead": "Eiropas valstis vienā skatienā: iedzīvotāji, ekonomika, attīstība un platība. Atveriet valsti, lai redzētu tās tirdzniecību ar ES; dalībvalsts parāda arī savu bagātību un valsts finanses.",
     "search": "Meklēt valstis",
     "members": "ES dalībvalstis",
     "partners": "Tirdzniecības partneri",
@@ -892,7 +892,19 @@
     "wealth_lead": "Cik lielu daļu no katras dalībvalsts neto bagātības pieder tās bagātākajiem un nabadzīgākajiem pieaugušajiem. Izvēlieties valsti, lai redzētu pilnu sadalījumu.",
     "wealth_measure": "Rādītājs",
     "wealth_caption": "Izvēlētās pieaugušo grupas daļa no visas neto bagātības, {when}",
-    "wealth_caption_households": "Izvēlētās mājsaimniecību grupas daļa no visu mājsaimniecību neto bagātības, {when}"
+    "wealth_caption_households": "Izvēlētās mājsaimniecību grupas daļa no visu mājsaimniecību neto bagātības, {when}",
+    "sort_by": "Kārtot pēc",
+    "sort_name": "Nosaukums",
+    "stat_population": "Iedzīvotāji",
+    "stat_gdp": "IKP",
+    "stat_gdp_per_person": "IKP uz iedzīvotāju",
+    "stat_hdi": "Tautas attīstība",
+    "stat_area": "Platība",
+    "hdi_rank": "{rank}. vieta pasaulē",
+    "km2": "{n} km²",
+    "figure_year": "{year}. gada dati",
+    "other_europe": "Citas Eiropas valstis",
+    "sources_note": "Iedzīvotāji, IKP un platība: Eurostat. Tautas attīstība: UNDP tautas attīstības indekss (no 0 līdz 1), Human Development Report, CC BY 3.0 IGO. IKP uz iedzīvotāju ir IKP, dalīts ar gada vidējo iedzīvotāju skaitu."
   },
   "country": {
     "country": "Valsts",

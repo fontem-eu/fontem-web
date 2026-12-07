@@ -39,6 +39,13 @@ const path = (code) => `${BASE}/${encodeURIComponent(code)}`
 /** Every country and territory the trade data names. */
 export const listCountries = () => getJson(BASE)
 
+/**
+ * The European countries' figures for the countries page: population,
+ * GDP, GDP per person, Human Development Index (with rank) and area, each
+ * `{ value, year }` and the newest its source has, plus the sources.
+ */
+export const listCountryIndicators = () => getJson(`${BASE}/indicators`)
+
 /** Header, perspective, newest period and imports/exports per year. */
 export const getCountry = (code) => getJson(path(code))
 

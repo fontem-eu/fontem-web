@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Maat",
-    "lead": "EU:n jäsenvaltioiden ja muun maailman välinen tavarakauppa jäsenvaltioiden Eurostatille toimittamien tullitietojen perusteella. Jäsenvaltion sivulla näkyy sen oma tuonti ja vienti; muiden maiden sivuilla näkyy niiden kauppa EU:n kanssa.",
+    "lead": "Euroopan maat yhdellä silmäyksellä: väestö, talous, kehitys ja koko. Avaa maa nähdäksesi sen kaupan EU:n kanssa; jäsenvaltio näyttää myös varallisuutensa ja julkisen taloutensa.",
     "search": "Hae maita",
     "members": "EU:n jäsenvaltiot",
     "partners": "Kauppakumppanit",
@@ -892,7 +892,19 @@
     "wealth_lead": "Kuinka suuri osa kunkin jäsenvaltion nettovarallisuudesta on sen rikkaimmilla ja köyhimmillä aikuisilla. Valitse maa nähdäksesi koko jakauman.",
     "wealth_measure": "Mittari",
     "wealth_caption": "Valitun aikuisryhmän osuus koko nettovarallisuudesta, {when}",
-    "wealth_caption_households": "Valitun kotitalousryhmän osuus kotitalouksien koko nettovarallisuudesta, {when}"
+    "wealth_caption_households": "Valitun kotitalousryhmän osuus kotitalouksien koko nettovarallisuudesta, {when}",
+    "sort_by": "Järjestä",
+    "sort_name": "Nimi",
+    "stat_population": "Väestö",
+    "stat_gdp": "BKT",
+    "stat_gdp_per_person": "BKT asukasta kohden",
+    "stat_hdi": "Inhimillinen kehitys",
+    "stat_area": "Pinta-ala",
+    "hdi_rank": "sija {rank} maailmassa",
+    "km2": "{n} km²",
+    "figure_year": "Vuoden {year} luku",
+    "other_europe": "Muut Euroopan maat",
+    "sources_note": "Väestö, BKT ja pinta-ala: Eurostat. Inhimillinen kehitys: UNDP:n inhimillisen kehityksen indeksi (0–1), Human Development Report, CC BY 3.0 IGO. BKT asukasta kohden on BKT jaettuna vuoden keskiväkiluvulla."
   },
   "country": {
     "country": "Maa",

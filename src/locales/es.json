@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Países",
-    "lead": "Comercio de mercancías entre los Estados miembros de la UE y el resto del mundo, según los datos aduaneros que transmiten a Eurostat. Un Estado miembro muestra sus propias importaciones y exportaciones; cualquier otro país muestra su comercio con la UE.",
+    "lead": "Los países de Europa de un vistazo: población, economía, desarrollo y tamaño. Abra un país para ver su comercio con la UE; un Estado miembro muestra además su riqueza y sus finanzas públicas.",
     "search": "Buscar países",
     "members": "Estados miembros de la UE",
     "partners": "Socios comerciales",
@@ -892,7 +892,19 @@
     "wealth_lead": "Qué parte de la riqueza neta de cada Estado miembro tienen sus adultos más ricos y más pobres. Seleccione un país para ver su distribución completa.",
     "wealth_measure": "Indicador",
     "wealth_caption": "Parte de toda la riqueza neta que tiene el grupo de adultos seleccionado, {when}",
-    "wealth_caption_households": "Parte de toda la riqueza neta de los hogares que tiene el grupo de hogares seleccionado, {when}"
+    "wealth_caption_households": "Parte de toda la riqueza neta de los hogares que tiene el grupo de hogares seleccionado, {when}",
+    "sort_by": "Ordenar por",
+    "sort_name": "Nombre",
+    "stat_population": "Población",
+    "stat_gdp": "PIB",
+    "stat_gdp_per_person": "PIB por persona",
+    "stat_hdi": "Desarrollo humano",
+    "stat_area": "Superficie",
+    "hdi_rank": "puesto {rank} mundial",
+    "km2": "{n} km²",
+    "figure_year": "Dato de {year}",
+    "other_europe": "Otros países europeos",
+    "sources_note": "Población, PIB y superficie: Eurostat. Desarrollo humano: el Índice de Desarrollo Humano del PNUD (de 0 a 1), Informe sobre Desarrollo Humano, CC BY 3.0 IGO. El PIB por persona es el PIB dividido entre la población media del año."
   },
   "country": {
     "country": "País",
