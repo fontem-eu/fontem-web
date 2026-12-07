@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Țări",
-    "lead": "Comerțul cu bunuri dintre statele membre ale UE și restul lumii, pe baza datelor vamale pe care le transmit către Eurostat. Un stat membru își arată propriile importuri și exporturi; orice altă țară își arată comerțul cu UE.",
+    "lead": "Țările Europei dintr-o privire: populație, economie, dezvoltare și suprafață. Deschideți o țară pentru comerțul ei cu UE; un stat membru își arată și averea și finanțele publice.",
     "search": "Caută țări",
     "members": "Statele membre ale UE",
     "partners": "Parteneri comerciali",
@@ -892,7 +892,19 @@
     "wealth_lead": "Ce parte din averea netă a fiecărui stat membru dețin adulții săi cei mai bogați și cei mai săraci. Alegeți o țară pentru distribuția completă.",
     "wealth_measure": "Indicator",
     "wealth_caption": "Ponderea grupului de adulți ales în averea netă totală, {when}",
-    "wealth_caption_households": "Ponderea grupului de gospodării ales în averea netă totală a gospodăriilor, {when}"
+    "wealth_caption_households": "Ponderea grupului de gospodării ales în averea netă totală a gospodăriilor, {when}",
+    "sort_by": "Sortează după",
+    "sort_name": "Nume",
+    "stat_population": "Populație",
+    "stat_gdp": "PIB",
+    "stat_gdp_per_person": "PIB pe locuitor",
+    "stat_hdi": "Dezvoltare umană",
+    "stat_area": "Suprafață",
+    "hdi_rank": "locul {rank} în lume",
+    "km2": "{n} km²",
+    "figure_year": "Valoare pentru {year}",
+    "other_europe": "Alte țări europene",
+    "sources_note": "Populație, PIB și suprafață: Eurostat. Dezvoltare umană: indicele dezvoltării umane al PNUD (de la 0 la 1), Raportul privind dezvoltarea umană, CC BY 3.0 IGO. PIB-ul pe locuitor este PIB-ul împărțit la populația medie a anului."
   },
   "country": {
     "country": "Țară",

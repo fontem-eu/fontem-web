@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Šalys",
-    "lead": "ES valstybių narių ir likusio pasaulio prekyba prekėmis pagal muitinės duomenis, kuriuos jos teikia Eurostatui. Valstybės narės puslapyje rodomas jos importas ir eksportas; kitų šalių puslapiuose – jų prekyba su ES.",
+    "lead": "Europos šalys iš pirmo žvilgsnio: gyventojai, ekonomika, raida ir plotas. Atverkite šalį, kad pamatytumėte jos prekybą su ES; valstybė narė taip pat rodo savo turtą ir viešuosius finansus.",
     "search": "Ieškoti šalių",
     "members": "ES valstybės narės",
     "partners": "Prekybos partneriai",
@@ -892,7 +892,19 @@
     "wealth_lead": "Kokią kiekvienos valstybės narės grynojo turto dalį valdo turtingiausi ir skurdžiausi suaugusieji. Pasirinkite šalį, kad pamatytumėte visą pasiskirstymą.",
     "wealth_measure": "Rodiklis",
     "wealth_caption": "Pasirinktos suaugusiųjų grupės dalis visame grynajame turte, {when}",
-    "wealth_caption_households": "Pasirinktos namų ūkių grupės dalis visame namų ūkių grynajame turte, {when}"
+    "wealth_caption_households": "Pasirinktos namų ūkių grupės dalis visame namų ūkių grynajame turte, {when}",
+    "sort_by": "Rikiuoti pagal",
+    "sort_name": "Pavadinimas",
+    "stat_population": "Gyventojai",
+    "stat_gdp": "BVP",
+    "stat_gdp_per_person": "BVP vienam gyventojui",
+    "stat_hdi": "Žmogaus socialinė raida",
+    "stat_area": "Plotas",
+    "hdi_rank": "{rank} vieta pasaulyje",
+    "km2": "{n} km²",
+    "figure_year": "{year} m. duomenys",
+    "other_europe": "Kitos Europos šalys",
+    "sources_note": "Gyventojai, BVP ir plotas: Eurostatas. Žmogaus socialinė raida: JTVP žmogaus socialinės raidos indeksas (nuo 0 iki 1), Human Development Report, CC BY 3.0 IGO. BVP vienam gyventojui – tai BVP, padalytas iš vidutinio metų gyventojų skaičiaus."
   },
   "country": {
     "country": "Šalis",

@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Kraje",
-    "lead": "Handel towarami między państwami członkowskimi UE a resztą świata na podstawie danych celnych, które przekazują one do Eurostatu. Państwo członkowskie pokazuje własny import i eksport; każdy inny kraj – swój handel z UE.",
+    "lead": "Kraje Europy w skrócie: ludność, gospodarka, rozwój i powierzchnia. Otwórz kraj, aby zobaczyć jego handel z UE; państwo członkowskie pokazuje też swój majątek i finanse publiczne.",
     "search": "Szukaj krajów",
     "members": "Państwa członkowskie UE",
     "partners": "Partnerzy handlowi",
@@ -892,7 +892,19 @@
     "wealth_lead": "Jaką część majątku netto każdego państwa członkowskiego posiadają jego najbogatsi i najubożsi dorośli. Wybierz kraj, aby zobaczyć pełny rozkład.",
     "wealth_measure": "Wskaźnik",
     "wealth_caption": "Udział wybranej grupy dorosłych w całym majątku netto, {when}",
-    "wealth_caption_households": "Udział wybranej grupy gospodarstw domowych w całym majątku netto gospodarstw domowych, {when}"
+    "wealth_caption_households": "Udział wybranej grupy gospodarstw domowych w całym majątku netto gospodarstw domowych, {when}",
+    "sort_by": "Sortuj według",
+    "sort_name": "Nazwa",
+    "stat_population": "Ludność",
+    "stat_gdp": "PKB",
+    "stat_gdp_per_person": "PKB na osobę",
+    "stat_hdi": "Rozwój społeczny",
+    "stat_area": "Powierzchnia",
+    "hdi_rank": "{rank}. miejsce na świecie",
+    "km2": "{n} km²",
+    "figure_year": "Dane za {year}",
+    "other_europe": "Inne kraje europejskie",
+    "sources_note": "Ludność, PKB i powierzchnia: Eurostat. Rozwój społeczny: wskaźnik rozwoju społecznego UNDP (od 0 do 1), Raport o rozwoju społecznym, CC BY 3.0 IGO. PKB na osobę to PKB podzielony przez średnią liczbę ludności w danym roku."
   },
   "country": {
     "country": "Kraj",

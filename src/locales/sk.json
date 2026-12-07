@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Krajiny",
-    "lead": "Obchod s tovarom medzi členskými štátmi EÚ a zvyškom sveta podľa colných údajov, ktoré poskytujú Eurostatu. Členský štát zobrazuje vlastný dovoz a vývoz; každá iná krajina zobrazuje svoj obchod s EÚ.",
+    "lead": "Európske krajiny v kocke: obyvateľstvo, ekonomika, rozvoj a rozloha. Otvorte krajinu a uvidíte jej obchod s EÚ; členský štát ukazuje aj svoje bohatstvo a verejné financie.",
     "search": "Hľadať krajiny",
     "members": "Členské štáty EÚ",
     "partners": "Obchodní partneri",
@@ -892,7 +892,19 @@
     "wealth_lead": "Aký podiel čistého majetku každého členského štátu držia jeho najbohatší a najchudobnejší dospelí. Vyberte krajinu pre celé rozdelenie.",
     "wealth_measure": "Ukazovateľ",
     "wealth_caption": "Podiel vybranej skupiny dospelých na celkovom čistom majetku, {when}",
-    "wealth_caption_households": "Podiel vybranej skupiny domácností na celkovom čistom majetku domácností, {when}"
+    "wealth_caption_households": "Podiel vybranej skupiny domácností na celkovom čistom majetku domácností, {when}",
+    "sort_by": "Zoradiť podľa",
+    "sort_name": "Názov",
+    "stat_population": "Obyvateľstvo",
+    "stat_gdp": "HDP",
+    "stat_gdp_per_person": "HDP na obyvateľa",
+    "stat_hdi": "Ľudský rozvoj",
+    "stat_area": "Rozloha",
+    "hdi_rank": "{rank}. miesto vo svete",
+    "km2": "{n} km²",
+    "figure_year": "Údaj za rok {year}",
+    "other_europe": "Ďalšie európske krajiny",
+    "sources_note": "Obyvateľstvo, HDP a rozloha: Eurostat. Ľudský rozvoj: index ľudského rozvoja UNDP (0 až 1), Human Development Report, CC BY 3.0 IGO. HDP na obyvateľa je HDP vydelený priemerným počtom obyvateľov v danom roku."
   },
   "country": {
     "country": "Krajina",

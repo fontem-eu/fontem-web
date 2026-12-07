@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Länder",
-    "lead": "Varuhandel mellan EU:s medlemsstater och omvärlden, enligt de tulluppgifter som de rapporterar till Eurostat. En medlemsstat visar sin egen import och export; alla andra länder visar sin handel med EU.",
+    "lead": "Europas länder i korthet: befolkning, ekonomi, utveckling och storlek. Öppna ett land för dess handel med EU; en medlemsstat visar också sin förmögenhet och sina offentliga finanser.",
     "search": "Sök länder",
     "members": "EU:s medlemsstater",
     "partners": "Handelspartner",
@@ -892,7 +892,19 @@
     "wealth_lead": "Hur stor del av varje medlemslands nettoförmögenhet de rikaste och fattigaste vuxna äger. Välj ett land för hela fördelningen.",
     "wealth_measure": "Mått",
     "wealth_caption": "Den valda gruppen vuxnas andel av all nettoförmögenhet, {when}",
-    "wealth_caption_households": "Den valda gruppen hushålls andel av hushållens samlade nettoförmögenhet, {when}"
+    "wealth_caption_households": "Den valda gruppen hushålls andel av hushållens samlade nettoförmögenhet, {when}",
+    "sort_by": "Sortera efter",
+    "sort_name": "Namn",
+    "stat_population": "Befolkning",
+    "stat_gdp": "BNP",
+    "stat_gdp_per_person": "BNP per invånare",
+    "stat_hdi": "Mänsklig utveckling",
+    "stat_area": "Yta",
+    "hdi_rank": "plats {rank} i världen",
+    "km2": "{n} km²",
+    "figure_year": "Värde för {year}",
+    "other_europe": "Övriga europeiska länder",
+    "sources_note": "Befolkning, BNP och yta: Eurostat. Mänsklig utveckling: UNDP:s index för mänsklig utveckling (0 till 1), Human Development Report, CC BY 3.0 IGO. BNP per invånare är BNP delat med årets genomsnittliga befolkning."
   },
   "country": {
     "country": "Land",

@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Länder",
-    "lead": "Warenhandel zwischen den Mitgliedstaaten der EU und der Welt, auf Grundlage der Zolldaten, die sie an Eurostat melden. Ein Mitgliedstaat zeigt seine eigenen Ein- und Ausfuhren; jedes andere Land zeigt seinen Handel mit der EU.",
+    "lead": "Europas Länder auf einen Blick: Bevölkerung, Wirtschaft, Entwicklung und Größe. Öffnen Sie ein Land für seinen Handel mit der EU; ein Mitgliedstaat zeigt auch sein Vermögen und seine öffentlichen Finanzen.",
     "search": "Länder suchen",
     "members": "EU-Mitgliedstaaten",
     "partners": "Handelspartner",
@@ -892,7 +892,19 @@
     "wealth_lead": "Welchen Anteil am Nettovermögen jedes Mitgliedstaats die reichsten und die ärmsten Erwachsenen halten. Wählen Sie ein Land für die vollständige Verteilung.",
     "wealth_measure": "Kennzahl",
     "wealth_caption": "Anteil der gewählten Gruppe Erwachsener am gesamten Nettovermögen, {when}",
-    "wealth_caption_households": "Anteil der gewählten Gruppe von Haushalten am gesamten Nettovermögen der Haushalte, {when}"
+    "wealth_caption_households": "Anteil der gewählten Gruppe von Haushalten am gesamten Nettovermögen der Haushalte, {when}",
+    "sort_by": "Sortieren nach",
+    "sort_name": "Name",
+    "stat_population": "Bevölkerung",
+    "stat_gdp": "BIP",
+    "stat_gdp_per_person": "BIP pro Kopf",
+    "stat_hdi": "Menschliche Entwicklung",
+    "stat_area": "Fläche",
+    "hdi_rank": "Platz {rank} weltweit",
+    "km2": "{n} km²",
+    "figure_year": "Wert für {year}",
+    "other_europe": "Weitere europäische Länder",
+    "sources_note": "Bevölkerung, BIP und Fläche: Eurostat. Menschliche Entwicklung: der Index der menschlichen Entwicklung des UNDP (0 bis 1), Bericht über die menschliche Entwicklung, CC BY 3.0 IGO. Das BIP pro Kopf ist das BIP geteilt durch die durchschnittliche Bevölkerung des Jahres."
   },
   "country": {
     "country": "Land",

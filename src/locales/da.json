@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Lande",
-    "lead": "Varehandel mellem EU's medlemsstater og resten af verden ud fra de tolddata, de indberetter til Eurostat. En medlemsstat viser sin egen import og eksport; alle andre lande viser deres handel med EU.",
+    "lead": "Europas lande på et øjeblik: befolkning, økonomi, udvikling og størrelse. Åbn et land for dets handel med EU; en medlemsstat viser også sin formue og sine offentlige finanser.",
     "search": "Søg efter lande",
     "members": "EU's medlemsstater",
     "partners": "Handelspartnere",
@@ -892,7 +892,19 @@
     "wealth_lead": "Hvor stor en del af hvert medlemslands nettoformue de rigeste og fattigste voksne ejer. Vælg et land for hele fordelingen.",
     "wealth_measure": "Mål",
     "wealth_caption": "Den valgte gruppe voksnes andel af al nettoformue, {when}",
-    "wealth_caption_households": "Den valgte gruppe husholdningers andel af husholdningernes samlede nettoformue, {when}"
+    "wealth_caption_households": "Den valgte gruppe husholdningers andel af husholdningernes samlede nettoformue, {when}",
+    "sort_by": "Sortér efter",
+    "sort_name": "Navn",
+    "stat_population": "Befolkning",
+    "stat_gdp": "BNP",
+    "stat_gdp_per_person": "BNP pr. indbygger",
+    "stat_hdi": "Menneskelig udvikling",
+    "stat_area": "Areal",
+    "hdi_rank": "nr. {rank} i verden",
+    "km2": "{n} km²",
+    "figure_year": "Tal for {year}",
+    "other_europe": "Andre europæiske lande",
+    "sources_note": "Befolkning, BNP og areal: Eurostat. Menneskelig udvikling: UNDP's indeks for menneskelig udvikling (0 til 1), Human Development Report, CC BY 3.0 IGO. BNP pr. indbygger er BNP divideret med årets gennemsnitlige befolkning."
   },
   "country": {
     "country": "Land",

@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Országok",
-    "lead": "Az EU-tagállamok és a világ többi része közötti árukereskedelem, a tagállamok által az Eurostatnak továbbított vámadatok alapján. Egy tagállam a saját behozatalát és kivitelét mutatja; minden más ország az EU-val folytatott kereskedelmét.",
+    "lead": "Európa országai egy pillantással: népesség, gazdaság, fejlettség és terület. Nyisson meg egy országot az EU-val folytatott kereskedelméért; egy tagállam a vagyonát és az államháztartását is mutatja.",
     "search": "Országok keresése",
     "members": "EU-tagállamok",
     "partners": "Kereskedelmi partnerek",
@@ -892,7 +892,19 @@
     "wealth_lead": "Az egyes tagállamok nettó vagyonának mekkora részét birtokolják a leggazdagabb és a legszegényebb felnőttek. Válasszon egy országot a teljes eloszláshoz.",
     "wealth_measure": "Mutató",
     "wealth_caption": "A kiválasztott felnőttcsoport részesedése a teljes nettó vagyonból, {when}",
-    "wealth_caption_households": "A kiválasztott háztartáscsoport részesedése a háztartások teljes nettó vagyonából, {when}"
+    "wealth_caption_households": "A kiválasztott háztartáscsoport részesedése a háztartások teljes nettó vagyonából, {when}",
+    "sort_by": "Rendezés",
+    "sort_name": "Név",
+    "stat_population": "Népesség",
+    "stat_gdp": "GDP",
+    "stat_gdp_per_person": "Egy főre jutó GDP",
+    "stat_hdi": "Emberi fejlettség",
+    "stat_area": "Terület",
+    "hdi_rank": "{rank}. a világon",
+    "km2": "{n} km²",
+    "figure_year": "{year}. évi adat",
+    "other_europe": "Más európai országok",
+    "sources_note": "Népesség, GDP és terület: Eurostat. Emberi fejlettség: az UNDP emberi fejlettségi indexe (0 és 1 között), Human Development Report, CC BY 3.0 IGO. Az egy főre jutó GDP a GDP osztva az év átlagos népességével."
   },
   "country": {
     "country": "Ország",

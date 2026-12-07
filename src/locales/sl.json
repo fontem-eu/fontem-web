@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Države",
-    "lead": "Blagovna menjava med državami članicami EU in preostalim svetom na podlagi carinskih podatkov, ki jih posredujejo Eurostatu. Država članica prikazuje svoj uvoz in izvoz; vsaka druga država prikazuje svojo trgovino z EU.",
+    "lead": "Evropske države na prvi pogled: prebivalstvo, gospodarstvo, razvoj in površina. Odprite državo za njeno trgovino z EU; država članica prikaže tudi svoje premoženje in javne finance.",
     "search": "Iskanje držav",
     "members": "Države članice EU",
     "partners": "Trgovinski partnerji",
@@ -892,7 +892,19 @@
     "wealth_lead": "Kolikšen delež neto premoženja vsake države članice imajo njeni najbogatejši in najrevnejši odrasli. Izberite državo za celotno porazdelitev.",
     "wealth_measure": "Kazalnik",
     "wealth_caption": "Delež izbrane skupine odraslih v vsem neto premoženju, {when}",
-    "wealth_caption_households": "Delež izbrane skupine gospodinjstev v vsem neto premoženju gospodinjstev, {when}"
+    "wealth_caption_households": "Delež izbrane skupine gospodinjstev v vsem neto premoženju gospodinjstev, {when}",
+    "sort_by": "Razvrsti po",
+    "sort_name": "Ime",
+    "stat_population": "Prebivalstvo",
+    "stat_gdp": "BDP",
+    "stat_gdp_per_person": "BDP na prebivalca",
+    "stat_hdi": "Človekov razvoj",
+    "stat_area": "Površina",
+    "hdi_rank": "{rank}. mesto na svetu",
+    "km2": "{n} km²",
+    "figure_year": "Podatek za leto {year}",
+    "other_europe": "Druge evropske države",
+    "sources_note": "Prebivalstvo, BDP in površina: Eurostat. Človekov razvoj: indeks človekovega razvoja UNDP (od 0 do 1), Human Development Report, CC BY 3.0 IGO. BDP na prebivalca je BDP, deljen s povprečnim številom prebivalcev v letu."
   },
   "country": {
     "country": "Država",

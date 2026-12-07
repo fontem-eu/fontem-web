@@ -883,7 +883,7 @@
   },
   "countries": {
     "title": "Landen",
-    "lead": "Goederenhandel tussen de lidstaten van de EU en de rest van de wereld, op basis van de douanegegevens die zij aan Eurostat doorgeven. Een lidstaat toont zijn eigen invoer en uitvoer; elk ander land toont zijn handel met de EU.",
+    "lead": "De landen van Europa in één oogopslag: bevolking, economie, ontwikkeling en oppervlakte. Open een land voor zijn handel met de EU; een lidstaat toont ook zijn vermogen en overheidsfinanciën.",
     "search": "Landen zoeken",
     "members": "EU-lidstaten",
     "partners": "Handelspartners",
@@ -892,7 +892,19 @@
     "wealth_lead": "Welk deel van het nettovermogen van elke lidstaat de rijkste en de armste volwassenen bezitten. Kies een land voor de volledige verdeling.",
     "wealth_measure": "Maatstaf",
     "wealth_caption": "Aandeel van de gekozen groep volwassenen in het totale nettovermogen, {when}",
-    "wealth_caption_households": "Aandeel van de gekozen groep huishoudens in het totale nettovermogen van de huishoudens, {when}"
+    "wealth_caption_households": "Aandeel van de gekozen groep huishoudens in het totale nettovermogen van de huishoudens, {when}",
+    "sort_by": "Sorteren op",
+    "sort_name": "Naam",
+    "stat_population": "Bevolking",
+    "stat_gdp": "Bbp",
+    "stat_gdp_per_person": "Bbp per inwoner",
+    "stat_hdi": "Menselijke ontwikkeling",
+    "stat_area": "Oppervlakte",
+    "hdi_rank": "nr. {rank} wereldwijd",
+    "km2": "{n} km²",
+    "figure_year": "Cijfer voor {year}",
+    "other_europe": "Andere Europese landen",
+    "sources_note": "Bevolking, bbp en oppervlakte: Eurostat. Menselijke ontwikkeling: de Index van de menselijke ontwikkeling van UNDP (0 tot 1), Rapport over de menselijke ontwikkeling, CC BY 3.0 IGO. Het bbp per inwoner is het bbp gedeeld door de gemiddelde bevolking van het jaar."
   },
   "country": {
     "country": "Land",
