@@ -40,7 +40,8 @@ function parties(item) {
   const from = item.facets?.from || ''
   const to = Array.isArray(item.facets?.to) ? item.facets.to : []
   const more = Number(item.facets?.to_more) || 0
-  const winners = to.length ? (more ? `${to.join(', ')} +${more}` : to.join(', ')) : ''
+  let winners = to.join(', ')
+  if (winners && more) winners += ` +${more}`
   return { from, winners }
 }
 </script>

@@ -27,6 +27,6 @@ export function getSpendingOverview({ country, lang } = {}) {
   const qs = new URLSearchParams()
   if (country) qs.set('country', country)
   if (lang) qs.set('lang', lang)
-  const s = qs.toString()
-  return getJson(`/api/spending/overview${s ? `?${s}` : ''}`)
+  const search = qs.toString() ? '?' + qs.toString() : ''
+  return getJson('/api/spending/overview' + search)
 }
