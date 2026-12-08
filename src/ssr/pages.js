@@ -525,9 +525,9 @@ function supplierFact(c) {
   // The buyer's own name for the winning bid, quoted like the view does:
   // text from the notice, not an identified company.
   const declared = [...new Set(withheld.map((w) => declaredName(w)).filter(Boolean))]
-  return declared.length
-    ? `Not disclosed. Name given for the winning bid: ${declared.map((d) => `“${esc(d)}”`).join(', ')}`
-    : 'Not disclosed'
+  if (!declared.length) return 'Not disclosed'
+  const quoted = declared.map((d) => '“' + esc(d) + '”').join(', ')
+  return `Not disclosed. Name given for the winning bid: ${quoted}`
 }
 
 function contractFacts(c, ctx) {
