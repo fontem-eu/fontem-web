@@ -707,8 +707,10 @@
       "generic_name_contains_url": "En webadresse i stedet for et navn",
       "generic_name_is_sentence": "En sætning i stedet for et navn",
       "generic_name_is_placeholder": "En pladsholder i stedet for et navn",
+      "generic_org_is_form_placeholder": "Uudfyldt formular: pladsholdernavn, registreringsnummer med kun nuller",
       "unknown": "Ikke et firmanavn"
     },
+    "withheld_declared_name": "Navn angivet for det vindende bud",
     "framework": {
       "badge": "Del af en rammeaftale",
       "badge_hint": "Denne bekendtgørelse hører til en rammeaftaleprocedure. De offentliggjorte data siger ikke, om tildelingen oprettede rammeaftalen eller blev foretaget under den.",

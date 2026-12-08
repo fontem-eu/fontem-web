@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Seoladh gréasáin in ionad ainm",
       "generic_name_is_sentence": "Abairt in ionad ainm",
       "generic_name_is_placeholder": "Ionadchoinneálaí in ionad ainm",
+      "generic_org_is_form_placeholder": "Foirm gan líonadh: ainm ionadchoinneálaí, uimhir chláraithe nach bhfuil inti ach nialais",
       "unknown": "Ní ainm cuideachta é"
     },
+    "withheld_declared_name": "Ainm a tugadh don tairiscint a bhuaigh",
     "framework": {
       "badge": "Cuid de chreatchomhaontú",
       "badge_hint": "Baineann an fógra seo le nós imeachta creatchomhaontaithe. Ní deir na sonraí foilsithe ar bhunaigh an dámhachtain an creatchomhaontú nó an ndearnadh faoi cheann í.",

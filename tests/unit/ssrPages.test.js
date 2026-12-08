@@ -189,6 +189,19 @@ describe('authority, contract, lobbyist, grant, country pages', () => {
     expect(p.html).not.toContain('<dt>TED notice</dt>')
   })
 
+  it('contract: a withheld supplier says not disclosed, quoting the name given for the winning bid', () => {
+    const base = { ted_notice_id: '43688-2026', title: 'Comboios', authority: {}, contractor: null }
+    const withheld = (extra) => contractPage({
+      ...base, suppliers_withheld: [{ name_raw: 'Preencher', reason: 'generic.org_is_form_placeholder', ...extra }],
+    }, ctx).html
+    expect(withheld({})).toContain('<dt>Supplier</dt><dd>Not disclosed</dd>')
+    expect(withheld({ declared_name: 'preencher' })).toContain('<dt>Supplier</dt><dd>Not disclosed</dd>')
+    const html = withheld({ declared_name: `Alstom Ferroviária Portugal, S.A. ${EVIL}` })
+    expect(html).toContain('<dd>Not disclosed. Name given for the winning bid: “Alstom Ferroviária Portugal, S.A. &lt;script&gt;')
+    expect(html).not.toContain('<script>alert(1)</script>')
+    expect(html).not.toMatch(/<dd><a[^>]*>Alstom/)
+  })
+
   it('lobbyist: spend, goals and the register entry', () => {
     const p = lobbyistPage({
       disclosure_id: '000075850398-74', name: 'Biogasrat+ e.V.', category: 'Trade and business associations',

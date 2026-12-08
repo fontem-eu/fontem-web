@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Webcím a név helyett",
       "generic_name_is_sentence": "Mondat a név helyett",
       "generic_name_is_placeholder": "Helykitöltő a név helyett",
+      "generic_org_is_form_placeholder": "Kitöltetlen űrlap: helykitöltő név, csupa nullából álló nyilvántartási szám",
       "unknown": "Nem cégnév"
     },
+    "withheld_declared_name": "A nyertes ajánlatnál megadott név",
     "framework": {
       "badge": "Keretmegállapodás része",
       "badge_hint": "Ez a hirdetmény keretmegállapodásos eljáráshoz tartozik. A közzétett adatokból nem derül ki, hogy az odaítélés hozta-e létre a keretmegállapodást, vagy annak alapján történt.",

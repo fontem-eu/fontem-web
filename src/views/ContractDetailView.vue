@@ -7,6 +7,7 @@ import ThemeToggle from '../components/ThemeToggle.vue'
 import { fmtEur, fmtMoney } from '../utils/format.js'
 import { tedNoticeUrl } from '../utils/tedUrl.js'
 import { contractId, contractPath } from '../utils/contractPath.js'
+import { declaredName } from '../utils/withheldSupplier.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
@@ -135,14 +136,18 @@ const euFundedLabel = computed(() => {
 
 // The suppliers the notice named that the cleaning stage refused to
 // mint a company for: the name field held a sentence, a web address, a
-// placeholder (data-backlog Part 5, C2). Such a contract has no
-// contractor to link, and an empty cell read as if the page had lost
-// it. When these are the only trace of a supplier, the honest label is
-// "not disclosed in the notice", with the published text kept as a
-// pointer to where the real award lives.
+// placeholder, the form's blank template (data-backlog Part 5, C2). Such
+// a contract has no contractor to link, and an empty cell read as if the
+// page had lost it. When these are the only trace of a supplier, the
+// honest label is "not disclosed in the notice", with the published text
+// kept as a pointer to where the real award lives — and, when the notice
+// has it and it says more than the name field, the name the buyer gave
+// the winning bid (`declared`): the buyer's text, quoted, never linked.
 const withheld = computed(() => (
   Array.isArray(contract.value?.suppliers_withheld)
-    ? contract.value.suppliers_withheld.filter((w) => w && w.name_raw)
+    ? contract.value.suppliers_withheld
+      .filter((w) => w && w.name_raw)
+      .map((w) => ({ ...w, declared: declaredName(w) }))
     : []
 ))
 const supplierNotDisclosed = computed(
@@ -404,6 +409,10 @@ v-if="integrity.tenders_received != null"
               <li v-for="(w, i) in withheld" :key="i" :data-testid="`withheld-supplier-${i}`">
                 <span class="cd-withheld-why">{{ withheldReason(w.reason) }}</span>
                 <blockquote class="cd-withheld-raw">{{ w.name_raw }}</blockquote>
+                <div v-if="w.declared" class="cd-withheld-declared" :data-testid="`withheld-declared-${i}`">
+                  <span class="cd-withheld-why">{{ $t('contract.withheld_declared_name') }}</span>
+                  <q class="cd-withheld-declared-name">{{ w.declared }}</q>
+                </div>
               </li>
             </ul>
           </details>
@@ -563,4 +572,6 @@ v-if="tedHref" :href="tedHref" target="_blank" rel="noopener noreferrer"
 .cd-withheld-list { list-style: none; padding: 0; margin: .35rem 0 0; }
 .cd-withheld-why { font-size: .8rem; color: var(--muted, #6b7280); }
 .cd-withheld-raw { margin: .15rem 0 .5rem; padding: .35rem .6rem; border-left: 3px solid var(--border, #e5e7eb); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cd-withheld-declared { margin: 0 0 .5rem; }
+.cd-withheld-declared-name { display: block; margin-top: .15rem; font-size: .9rem; overflow-wrap: anywhere; }
 </style>

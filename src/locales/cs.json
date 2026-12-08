@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Webová adresa místo názvu",
       "generic_name_is_sentence": "Věta místo názvu",
       "generic_name_is_placeholder": "Zástupný text místo názvu",
+      "generic_org_is_form_placeholder": "Nevyplněný formulář: zástupný název, registrační číslo ze samých nul",
       "unknown": "Není název firmy"
     },
+    "withheld_declared_name": "Název uvedený u vítězné nabídky",
     "framework": {
       "badge": "Součást rámcové dohody",
       "badge_hint": "Toto oznámení patří k řízení o rámcové dohodě. Zveřejněné údaje neříkají, zda toto zadání rámcovou dohodu založilo, nebo bylo uskutečněno na jejím základě.",

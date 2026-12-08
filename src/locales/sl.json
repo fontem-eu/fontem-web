@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Spletni naslov namesto imena",
       "generic_name_is_sentence": "Stavek namesto imena",
       "generic_name_is_placeholder": "Nadomestno besedilo namesto imena",
+      "generic_org_is_form_placeholder": "Neizpolnjen obrazec: nadomestno ime, registrska številka iz samih ničel",
       "unknown": "Ni ime podjetja"
     },
+    "withheld_declared_name": "Ime, navedeno pri izbrani ponudbi",
     "framework": {
       "badge": "Del okvirnega sporazuma",
       "badge_hint": "To obvestilo sodi v postopek okvirnega sporazuma. Objavljeni podatki ne povedo, ali je ta oddaja okvirni sporazum sklenila ali je bila izvedena na njegovi podlagi.",

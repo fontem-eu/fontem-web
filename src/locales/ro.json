@@ -707,8 +707,10 @@
       "generic_name_contains_url": "O adresă web în locul unui nume",
       "generic_name_is_sentence": "O propoziție în locul unui nume",
       "generic_name_is_placeholder": "Un text substituent în locul unui nume",
+      "generic_org_is_form_placeholder": "Formular necompletat: nume substituent, număr de înregistrare format doar din zerouri",
       "unknown": "Nu este numele unei societăți"
     },
+    "withheld_declared_name": "Denumirea indicată pentru oferta câștigătoare",
     "framework": {
       "badge": "Parte dintr-un acord-cadru",
       "badge_hint": "Acest anunț face parte dintr-o procedură de acord-cadru. Datele publicate nu spun dacă atribuirea a încheiat acordul-cadru sau a fost făcută în temeiul lui.",

@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Un indirizzo web al posto di un nome",
       "generic_name_is_sentence": "Una frase al posto di un nome",
       "generic_name_is_placeholder": "Un segnaposto al posto di un nome",
+      "generic_org_is_form_placeholder": "Modulo non compilato: nome segnaposto, numero di registrazione tutto a zero",
       "unknown": "Non è una ragione sociale"
     },
+    "withheld_declared_name": "Nome indicato per l'offerta aggiudicataria",
     "framework": {
       "badge": "Parte di un accordo quadro",
       "badge_hint": "Questo avviso appartiene a una procedura di accordo quadro. I dati pubblicati non dicono se l'aggiudicazione ha istituito l'accordo quadro o è avvenuta in base a esso.",

@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Eine Webadresse statt eines Namens",
       "generic_name_is_sentence": "Ein Satz statt eines Namens",
       "generic_name_is_placeholder": "Ein Platzhalter statt eines Namens",
+      "generic_org_is_form_placeholder": "Nicht ausgefülltes Formular: Platzhaltername, Registernummer aus lauter Nullen",
       "unknown": "Kein Firmenname"
     },
+    "withheld_declared_name": "Beim erfolgreichen Angebot angegebener Name",
     "framework": {
       "badge": "Teil einer Rahmenvereinbarung",
       "badge_hint": "Diese Bekanntmachung gehört zu einem Rahmenvereinbarungsverfahren. Die veröffentlichten Daten sagen nicht, ob der Zuschlag die Rahmenvereinbarung begründet hat oder auf ihrer Grundlage erfolgte.",

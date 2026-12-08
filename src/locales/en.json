@@ -707,8 +707,10 @@
       "generic_name_contains_url": "A web address instead of a name",
       "generic_name_is_sentence": "A sentence instead of a name",
       "generic_name_is_placeholder": "A placeholder instead of a name",
+      "generic_org_is_form_placeholder": "Unfilled form template: placeholder name, zero registration number",
       "unknown": "Not a company name"
     },
+    "withheld_declared_name": "Name given for the winning bid",
     "framework": {
       "badge": "Part of a framework agreement",
       "badge_hint": "This notice belongs to a framework procedure. The published data does not say whether the award set the framework up or was made under one.",

@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Una dirección web en lugar de un nombre",
       "generic_name_is_sentence": "Una frase en lugar de un nombre",
       "generic_name_is_placeholder": "Un texto de relleno en lugar de un nombre",
+      "generic_org_is_form_placeholder": "Formulario sin rellenar: nombre de relleno, número de registro con solo ceros",
       "unknown": "No es el nombre de una empresa"
     },
+    "withheld_declared_name": "Nombre indicado para la oferta ganadora",
     "framework": {
       "badge": "Parte de un acuerdo marco",
       "badge_hint": "Este anuncio pertenece a un procedimiento de acuerdo marco. Los datos publicados no dicen si la adjudicación creó el acuerdo marco o se realizó al amparo de uno.",

@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Tīmekļa adrese nosaukuma vietā",
       "generic_name_is_sentence": "Teikums nosaukuma vietā",
       "generic_name_is_placeholder": "Vietturis nosaukuma vietā",
+      "generic_org_is_form_placeholder": "Neaizpildīta veidlapa: viettura nosaukums, reģistrācijas numurs no vienām nullēm",
       "unknown": "Nav uzņēmuma nosaukums"
     },
+    "withheld_declared_name": "Uzvarējušajam piedāvājumam norādītais nosaukums",
     "framework": {
       "badge": "Daļa no vispārīgās vienošanās",
       "badge_hint": "Šis paziņojums pieder vispārīgās vienošanās procedūrai. Publicētie dati nenorāda, vai ar šo lēmumu vispārīgā vienošanās tika noslēgta vai iepirkums veikts uz tās pamata.",

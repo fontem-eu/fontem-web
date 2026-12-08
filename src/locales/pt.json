@@ -707,8 +707,10 @@
       "generic_name_contains_url": "Um endereço web em vez de um nome",
       "generic_name_is_sentence": "Uma frase em vez de um nome",
       "generic_name_is_placeholder": "Um texto de preenchimento em vez de um nome",
+      "generic_org_is_form_placeholder": "Formulário por preencher: nome de preenchimento, número de registo só com zeros",
       "unknown": "Não é o nome de uma empresa"
     },
+    "withheld_declared_name": "Nome indicado para a proposta vencedora",
     "framework": {
       "badge": "Parte de um acordo-quadro",
       "badge_hint": "Este anúncio pertence a um procedimento de acordo-quadro. Os dados publicados não dizem se a adjudicação celebrou o acordo-quadro ou se foi feita ao abrigo dele.",
