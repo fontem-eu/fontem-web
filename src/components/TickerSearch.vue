@@ -57,7 +57,7 @@ function measurePlaceholder() {
   if (!el || typeof getComputedStyle !== 'function') return
   const cs = getComputedStyle(el)
   const room = el.clientWidth - Number.parseFloat(cs.paddingLeft || '0') - Number.parseFloat(cs.paddingRight || '0')
-  if (!(room > 0)) return
+  if (Number.isNaN(room) || room <= 0) return
   measureCanvas ||= document.createElement('canvas')
   const ctx = measureCanvas.getContext?.('2d')
   if (!ctx) return
