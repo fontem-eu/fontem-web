@@ -46,7 +46,7 @@ const meta = computed(() =>
       type="button"
       class="gmr-card"
       :class="{ 'gmr-card--active': selected }"
-      style="width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer;"
+      style="width: 100%; text-align: left; border: 0; cursor: pointer;"
       @click="emit('select', selectValue)"
       @keydown.enter="emit('select', selectValue)"
       @keydown.space.prevent="emit('select', selectValue)"
@@ -54,7 +54,7 @@ const meta = computed(() =>
     <!-- Symbol — show ticker for listed companies, nothing for procurement-only -->
     <span
       v-if="displaySymbol"
-      class="ticker-symbol w-16 shrink-0 font-mono text-sm font-bold"
+      class="ticker-symbol min-w-16 max-w-28 shrink-0 truncate font-mono text-sm font-bold"
       style="color: var(--accent)"
     >
       {{ displaySymbol }}

@@ -2100,7 +2100,8 @@
     "home": "Pradžia",
     "ask": "Klausti",
     "more": "Daugiau",
-    "tabs": "Pagrindiniai skyriai"
+    "tabs": "Pagrindiniai skyriai",
+    "take_part": "Dalyvauti"
   },
   "not_found": {
     "back_to_home": "Atgal į pradžią",
@@ -3001,12 +3002,16 @@
       "intro_body": "Vieši duomenys apie tai, kaip valdoma Europa — sutartys, įmonės, finansavimas, lobizmas, įstatymai — vienoje vietoje, kad galėtumėte bet kurį teiginį patikrinti skaičiais. Štai trumpas 20 sekundžių turas.",
       "search_title": "Ieškokite bet ko",
       "search_body": "Įmonės, viešosios institucijos, sutartys, regionai. Kai kas nors ką nors teigia, pradėkite čia.",
+      "ask_title": "Klauskite ko tik norite",
+      "ask_body": "Įrašykite klausimą, tikrintiną teiginį ar pavadinimą: įmonę, viešąją instituciją, regioną. Atsakymai remiasi „Dargle“ duomenimis, o kiekvienas skaičius susietas su šaltiniu.",
       "feed_title": "Istorijos ir apžvalgos",
       "feed_body": "Bendruomenės duomenų istorijos ir apžvalgos, parengtos iš naujų viešų įrašų, kiekviena su ją pagrindžiančiais skaičiais.",
       "atlas_title": "Atlasas",
       "atlas_body": "Europa regionas po regiono viename žemėlapyje: išlaidos, finansavimas ir dar daugiau.",
       "assistant_title": "Klauskite asistento",
       "assistant_body": "Jis atsako remdamasis „Dargle“ duomenimis ir kiekvieną skaičių susieja su šaltiniu, kad galėtumėte patys patikrinti.",
+      "take_part_title": "Dalyvauti",
+      "take_part_body": "Pasirašykite Europos piliečių iniciatyvą: pažiūrėkite, kas už jos stovi, kiek žmonių ją pasirašė ir kas buvo toliau.",
       "join_title": "Įsitraukite",
       "join_body": "Su nemokama paskyra galite rašyti duomenų istorijas, dalyvauti diskusijose, sekti temas ir gauti apžvalgas.",
       "menu_title": "Visa kita",

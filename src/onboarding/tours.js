@@ -25,13 +25,14 @@ export const TOURS = {
     ready: 'feed',
     steps: [
       { key: 'intro' },
-      { el: 'header-search', key: 'search' },
+      { el: 'header-search', key: 'search', only: 'wide' },
+      // On a phone the header's bar is where one asks: the bottom bar has
+      // no Ask tab (MobileTabBar), and the floating button is desktop-only.
+      { el: 'header-search', key: 'ask', only: 'narrow' },
       { el: 'feed-filter', key: 'feed', only: 'wide' },
       { el: 'nav-atlas', key: 'atlas', only: 'wide' },
-      // On a phone the assistant and the menu are tabs in the bottom bar
-      // (MobileTabBar); the floating button is desktop-only.
       { el: 'assist-toggle', key: 'assistant', only: 'wide' },
-      { el: 'tab-ask', key: 'assistant', only: 'narrow' },
+      { el: 'tab-take-part', key: 'take_part', only: 'narrow' },
       { el: 'header-login', key: 'join', only: 'wide' },
       { el: 'tab-more', key: 'menu', only: 'narrow' },
     ],

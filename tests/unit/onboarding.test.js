@@ -75,9 +75,11 @@ beforeEach(async () => {
 
 describe('the tours', () => {
   const code = sources(path.join(ROOT, 'src')).join('\n')
-  // The rail builds its testids as 'nav-' + item.key.
+  // The rail builds its testids as 'nav-' + item.key, the phone's bottom
+  // bar (MobileTabBar) as 'tab-' + tab.key.
   const exists = (id) => code.includes(`data-testid="${id}"`)
     || (id.startsWith('nav-') && code.includes(`key: '${id.slice(4)}'`))
+    || (id.startsWith('tab-') && code.includes(`key: '${id.slice(4)}'`))
 
   it.each(Object.keys(TOURS))('%s points only at elements the app has', (tour) => {
     const missing = TOURS[tour].steps.filter((s) => s.el && !exists(s.el)).map((s) => s.el)
@@ -98,12 +100,13 @@ describe('the tours', () => {
     const wide = visibleSteps('welcome', { wide: true, find }).map((s) => s.key)
     const narrow = visibleSteps('welcome', { wide: false, find }).map((s) => s.key)
     expect(wide).toEqual(['intro', 'search', 'feed', 'atlas', 'assistant', 'join'])
-    expect(narrow).toEqual(['intro', 'search', 'assistant', 'menu'])
+    // On a phone the header's bar is the way to ask, and Take part is a tab.
+    expect(narrow).toEqual(['intro', 'ask', 'take_part', 'menu'])
   })
 
   it('drops a step whose element is missing, hidden or off screen', () => {
     const rect = { 'header-search': { width: 0, height: 0, left: 0, right: 0 },
-      'tab-ask': { width: 40, height: 40, left: -300, right: -260 } }
+      'tab-take-part': { width: 40, height: 40, left: -300, right: -260 } }
     const find = (sel) => {
       const id = sel.match(/"(.+)"/)[1]
       if (id === 'tab-more') return null

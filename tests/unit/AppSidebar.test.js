@@ -69,7 +69,28 @@ describe('AppSidebar (nav rail)', () => {
     expect(groups).toHaveLength(5)
     expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
     expect(groups[3]).toEqual(['studio'])
-    expect(groups[4].slice(0, 1)).toEqual(['my-reports'])
+    expect(groups[4].slice(0, 2)).toEqual(['assistant', 'my-reports'])
+  })
+
+  it('signed in, the phone menu opens the assistant: the bottom bar has no Ask tab', async () => {
+    _internal.setAccessToken('test-token')
+    const { useSidebar } = await import('../../src/composables/useSidebar.js')
+    const { useAssistantOpen } = await import('../../src/composables/useAssistantOpen.js')
+    const { wrapper } = await mountAt('/')
+    useSidebar().openMobile()
+    const entry = wrapper.find('[data-testid="nav-assistant"]')
+    expect(entry.text()).toBe('AI Assistant')
+    // Above 900px the assistant has its own button; the rail hides this one.
+    expect(entry.classes()).toContain('rail-item--phone')
+    await entry.trigger('click')
+    expect(useAssistantOpen().open.value).toBe(true)
+    expect(useSidebar().mobileOpen.value).toBe(false)
+    useAssistantOpen().closeAssistant()
+  })
+
+  it('gives a visitor no assistant entry: the header\'s bar answers them', async () => {
+    const { wrapper } = await mountAt('/')
+    expect(wrapper.find('[data-testid="nav-assistant"]').exists()).toBe(false)
   })
 
   it('lists your questions under Answers when signed in, each a link to its answer', async () => {

@@ -9,9 +9,10 @@ import { useAssistantOpen } from '../../src/composables/useAssistantOpen.js'
 /**
  * The phone's bottom bar (2026-12-05). The menu used to sit behind the
  * logo and the assistant's button floated over every page's text; the
- * places a visitor comes for are now tabs under the thumb.
+ * places a visitor comes for are now tabs under the thumb. Take part
+ * replaced Ask (2026-12-09): the header's bar is where one asks.
  */
-const ROUTES = ['/', '/spending', '/countries', '/country/:code', '/company/:id', '/map']
+const ROUTES = ['/', '/spending', '/countries', '/country/:code', '/company/:id', '/map', '/petitions', '/petitions/:id']
 
 async function mountAt(path) {
   const router = createRouter({
@@ -33,31 +34,38 @@ describe('MobileTabBar', () => {
     useAssistantOpen().closeAssistant()
   })
 
-  it('offers Home, Spending, Countries, Ask and More, named', async () => {
+  it('offers Home, Spending, Countries, Take part and More, named', async () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.find('nav').attributes('aria-label')).toBe('Main sections')
-    expect(wrapper.findAll('.tab').map((t) => t.text())).toEqual(['Home', 'Spending', 'Countries', 'Ask', 'More'])
+    expect(wrapper.findAll('.tab').map((t) => t.text())).toEqual(['Home', 'Spending', 'Countries', 'Take part', 'More'])
     expect(tab(wrapper, 'home').attributes('href')).toBe('/')
     expect(tab(wrapper, 'spending').attributes('href')).toBe('/spending')
     expect(tab(wrapper, 'countries').attributes('href')).toBe('/countries')
+    expect(tab(wrapper, 'take-part').attributes('href')).toBe('/petitions')
   })
 
-  it('marks where the reader is, a country under Countries and a company under Spending', async () => {
+  it('has no Ask tab: the header\'s bar is where one asks', async () => {
+    const { wrapper } = await mountAt('/')
+    expect(tab(wrapper, 'ask').exists()).toBe(false)
+  })
+
+  it('marks where the reader is, a country under Countries, a company under Spending, a petition under Take part', async () => {
     expect(current((await mountAt('/')).wrapper)).toEqual(['tab-home'])
     expect(current((await mountAt('/country/PRT')).wrapper)).toEqual(['tab-countries'])
     expect(current((await mountAt('/company/c1')).wrapper)).toEqual(['tab-spending'])
+    expect(current((await mountAt('/petitions')).wrapper)).toEqual(['tab-take-part'])
+    expect(current((await mountAt('/petitions/eci-1')).wrapper)).toEqual(['tab-take-part'])
     // A page none of the tabs leads to marks none of them.
     expect(current((await mountAt('/map')).wrapper)).toEqual([])
   })
 
-  it('Ask opens the assistant and closes it again', async () => {
-    const { wrapper } = await mountAt('/')
-    const { open } = useAssistantOpen()
-    await tab(wrapper, 'ask').trigger('click')
-    expect(open.value).toBe(true)
-    expect(tab(wrapper, 'ask').attributes('aria-pressed')).toBe('true')
-    await tab(wrapper, 'ask').trigger('click')
-    expect(open.value).toBe(false)
+  it('Take part leads to the petitions, and closes an assistant the menu opened', async () => {
+    const { wrapper, router } = await mountAt('/')
+    useAssistantOpen().openAssistant()
+    await tab(wrapper, 'take-part').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.path).toBe('/petitions')
+    expect(useAssistantOpen().open.value).toBe(false)
   })
 
   it('More opens the menu, and closes the assistant if it was open', async () => {

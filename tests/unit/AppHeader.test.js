@@ -28,6 +28,20 @@ describe('AppHeader (bezel bar)', () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.find('[data-testid="nav-toggle"]').exists()).toBe(true)
   })
+  it('off the login page, the mark and the name are a link home (the phone\'s brand row)', async () => {
+    const { wrapper } = await mountAt('/spending')
+    const home = wrapper.find('[data-testid="header-home"]')
+    expect(home.attributes('href')).toBe('/')
+    expect(home.attributes('aria-label')).toBe('Dargle')
+    expect(home.find('.wordmark').exists()).toBe(true)
+    // The bar gets a row of its own below 900px.
+    expect(wrapper.find('header').classes()).toContain('app-header--ask-row')
+  })
+  it('on /login there is no bar and no second home link', async () => {
+    const { wrapper } = await mountAt('/login')
+    expect(wrapper.find('[data-testid="header-home"]').exists()).toBe(false)
+    expect(wrapper.find('header').classes()).not.toContain('app-header--ask-row')
+  })
   it('on /login the mark is a home link, not a menu toggle', async () => {
     const { wrapper, router } = await mountAt('/login')
     const btn = wrapper.find('[data-testid="nav-toggle"]')

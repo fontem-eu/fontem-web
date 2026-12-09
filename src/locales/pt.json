@@ -2100,7 +2100,8 @@
     "home": "Início",
     "ask": "Perguntar",
     "more": "Mais",
-    "tabs": "Secções principais"
+    "tabs": "Secções principais",
+    "take_part": "Participar"
   },
   "not_found": {
     "back_to_home": "Voltar ao início",
@@ -3001,12 +3002,16 @@
       "intro_body": "Dados públicos sobre a forma como a Europa é governada — contratos, empresas, financiamento, lóbi, leis — num só lugar, para poder confrontar uma afirmação com os números. Aqui fica uma volta de 20 segundos.",
       "search_title": "Pesquise tudo",
       "search_body": "Empresas, entidades públicas, contratos, regiões. Quando alguém fizer uma afirmação, comece aqui.",
+      "ask_title": "Pergunte o que quiser",
+      "ask_body": "Escreva uma pergunta, uma afirmação a verificar ou um nome: uma empresa, uma entidade pública, uma região. As respostas vêm dos dados do Dargle, com cada número ligado à sua fonte.",
       "feed_title": "Histórias e boletins",
       "feed_body": "Histórias com dados da comunidade e boletins feitos a partir de novos registos públicos, cada um com os números que o sustentam.",
       "atlas_title": "O Atlas",
       "atlas_body": "A Europa, região a região, num só mapa: despesa, financiamento e muito mais.",
       "assistant_title": "Pergunte ao assistente",
       "assistant_body": "Responde com os dados do Dargle e liga cada número à sua fonte, para que possa confirmá-lo por si.",
+      "take_part_title": "Participar",
+      "take_part_body": "Assine uma iniciativa de cidadania europeia: veja quem está por trás dela, quantas pessoas assinaram e o que se seguiu.",
       "join_title": "Participe",
       "join_body": "Uma conta gratuita permite escrever histórias com dados, participar em discussões, seguir temas e receber boletins.",
       "menu_title": "Tudo o resto",

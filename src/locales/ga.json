@@ -2100,7 +2100,8 @@
     "home": "Baile",
     "ask": "Fiafraigh",
     "more": "Tuilleadh",
-    "tabs": "Príomhrannóga"
+    "tabs": "Príomhrannóga",
+    "take_part": "Glac páirt"
   },
   "not_found": {
     "back_to_home": "Ar ais abhaile",
@@ -3001,12 +3002,16 @@
       "intro_body": "Sonraí poiblí faoin gcaoi a rialaítear an Eoraip — conarthaí, comhlachtaí, maoiniú, stocaireacht, dlíthe — in aon áit amháin, ionas gur féidir leat éileamh a sheiceáil i gcoinne na bhfigiúirí. Seo sracfhéachaint 20 soicind.",
       "search_title": "Cuardaigh aon rud",
       "search_body": "Comhlachtaí, údaráis phoiblí, conarthaí, réigiúin. Nuair a dhéanann duine éileamh, tosaigh anseo.",
+      "ask_title": "Cuir ceist ar bith",
+      "ask_body": "Scríobh ceist, éileamh le seiceáil, nó ainm: cuideachta, comhlacht poiblí, réigiún. Tagann na freagraí ó shonraí Dargle, agus tá nasc ó gach figiúr chuig a fhoinse.",
       "feed_title": "Scéalta agus faisnéisithe",
       "feed_body": "Scéalta sonraí ón bpobal agus faisnéisithe bunaithe ar thaifid phoiblí nua, gach ceann acu leis na figiúirí atá taobh thiar de.",
       "atlas_title": "An tAtlas",
       "atlas_body": "An Eoraip réigiún ar réigiún ar léarscáil amháin: caiteachas, maoiniú agus tuilleadh.",
       "assistant_title": "Cuir ceist ar an gcúntóir",
       "assistant_body": "Freagraíonn sé ó shonraí Dargle agus nascann sé gach figiúr lena fhoinse, ionas gur féidir leat é a sheiceáil tú féin.",
+      "take_part_title": "Glac páirt",
+      "take_part_body": "Sínigh Tionscnamh Eorpach ó na Saoránaigh: féach cé atá taobh thiar de, cé mhéad duine a shínigh é, agus cad a lean é.",
       "join_title": "Bí páirteach",
       "join_body": "Le cuntas saor in aisce is féidir leat scéalta sonraí a scríobh, páirt a ghlacadh i bplé, ábhair a leanúint agus faisnéisithe a fháil.",
       "menu_title": "Gach rud eile",

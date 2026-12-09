@@ -23,6 +23,8 @@ defineProps({ name: { type: String, required: true } })
     <template v-else-if="name === 'lock'"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></template>
     <template v-else-if="name === 'clock'"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></template>
     <template v-else-if="name === 'petitions'"><path d="M3 11l18-8-4 18-6-5-4 4v-6Z" /></template>
+    <template v-else-if="name === 'takepart'"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></template>
+    <template v-else-if="name === 'assistant'"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></template>
     <template v-else-if="name === 'mystories'"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></template>
     <template v-else-if="name === 'account'"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></template>
     <template v-else-if="name === 'studio'"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3"/></template>

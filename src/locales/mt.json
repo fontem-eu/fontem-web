@@ -2100,7 +2100,8 @@
     "home": "Dar",
     "ask": "Staqsi",
     "more": "Aktar",
-    "tabs": "Taqsimiet ewlenin"
+    "tabs": "Taqsimiet ewlenin",
+    "take_part": "Ipparteċipa"
   },
   "not_found": {
     "back_to_home": "Lura lejn id-dar",
@@ -3001,12 +3002,16 @@
       "intro_body": "Data pubblika dwar kif titmexxa l-Ewropa — kuntratti, kumpaniji, finanzjament, lobbying, liġijiet — f'post wieħed, biex tkun tista' tivverifika kull dikjarazzjoni mal-figuri. Hawn ħarsa ta' 20 sekonda.",
       "search_title": "Fittex kollox",
       "search_body": "Kumpaniji, awtoritajiet pubbliċi, kuntratti, reġjuni. Meta xi ħadd jagħmel dikjarazzjoni, ibda minn hawn.",
+      "ask_title": "Staqsi kollox",
+      "ask_body": "Ikteb mistoqsija, dikjarazzjoni biex tivverifikaha, jew isem: kumpanija, korp pubbliku, reġjun. It-tweġibiet ġejjin mid-data ta' Dargle, b'kull figura marbuta mas-sors tagħha.",
       "feed_title": "Stejjer u taqsiriet",
       "feed_body": "Stejjer bid-data mill-komunità u taqsiriet ibbażati fuq rekords pubbliċi ġodda, kull waħda bil-figuri ta' warajha.",
       "atlas_title": "L-Atlas",
       "atlas_body": "L-Ewropa reġjun b'reġjun fuq mappa waħda: infiq, finanzjament u aktar.",
       "assistant_title": "Staqsi lill-assistent",
       "assistant_body": "Iwieġeb mid-data ta' Dargle u jorbot kull figura mas-sors tagħha, biex tkun tista' tivverifikaha int stess.",
+      "take_part_title": "Ipparteċipa",
+      "take_part_body": "Iffirma Inizjattiva taċ-Ċittadini Ewropej: ara min hemm warajha, kemm iffirmaw u x'ġara wara.",
       "join_title": "Ingħaqad magħna",
       "join_body": "B'kont b'xejn tista' tikteb stejjer bid-data, tieħu sehem fid-diskussjonijiet, issegwi suġġetti u tirċievi taqsiriet.",
       "menu_title": "Kull ħaġa oħra",

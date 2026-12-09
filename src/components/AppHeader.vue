@@ -8,6 +8,7 @@ import LanguageMenu from './LanguageMenu.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import NotificationBell from './NotificationBell.vue'
 import MosaicMark from './MosaicMark.vue'
+import Wordmark from './Wordmark.vue'
 import { useSidebar } from '../composables/useSidebar.js'
 import { isAuthed } from '../api/session.js'
 import { noteMilestone } from '../composables/useOnboarding.js'
@@ -22,10 +23,12 @@ const hasNav = computed(() => route.path !== '/login')
 // Same test ProfileMenu uses: never on the server, where there is no session.
 const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)
 
-// The mark IS the menu control. Below the desktop breakpoint (the rail
-// is persistent from 900px up) a click opens the mobile drawer; above
-// it, a click collapses/expands the persistent rail. On /login there's
-// no nav, so the mark just goes home.
+// From 900px up the mark is the rail's control: a click collapses or
+// expands it. Below that the header shows the mark and the name as a link
+// home instead (.header-home), the way a phone reader expects a logo to
+// work: the bottom bar's More is the menu now (2026-12-09). The narrow
+// branch here only answers a click the CSS no longer offers. On /login
+// there's no nav, so the mark just goes home.
 function onBrandClick() {
   if (!hasNav.value) { router.push('/'); return }
   const mm = typeof globalThis !== 'undefined' && globalThis.matchMedia
@@ -44,10 +47,22 @@ function onTickerSelect(symbol) {
 </script>
 
 <template>
-  <header class="app-header" data-testid="app-header">
+  <header class="app-header" :class="{ 'app-header--ask-row': showSearch }" data-testid="app-header">
+    <!-- Below 900px: the mark and the name, home. -->
+    <router-link
+      v-if="hasNav"
+      to="/"
+      class="header-home"
+      data-testid="header-home"
+      :aria-label="$t('wordmark.name')"
+    >
+      <MosaicMark :size="28" />
+      <Wordmark size="sm" />
+    </router-link>
     <button
       type="button"
       class="header-brand"
+      :class="{ 'header-brand--rail': hasNav }"
       data-testid="nav-toggle"
       :aria-label="hasNav ? $t('nav.menu') : $t('wordmark.name')"
       :aria-expanded="hasNav ? String(mobileOpen) : undefined"
@@ -61,7 +76,7 @@ function onTickerSelect(symbol) {
       <TickerSearch :compact="true" @select="onTickerSelect" />
     </div>
 
-    <div class="header-right" :class="{ 'header-right--visitor': !authed }">
+    <div class="header-right">
       <!-- A signed-out visitor: the globe, the theme switch and log in,
            on every width (log in is a door icon below the rail
            breakpoint). A reader who opened the site in the wrong language
@@ -99,11 +114,10 @@ function onTickerSelect(symbol) {
 }
 @media (min-width: 640px) { .app-header { padding: 0 1rem; gap: 0.9rem; } }
 
-/* The mark is the menu control. It reads as a button — a soft hover
-   plate + a clear keyboard focus ring — because a logo that also opens
-   the menu isn't a convention users assume; the affordance has to be
-   explicit. Present on every breakpoint (mobile: opens the drawer;
-   desktop: collapses the persistent rail). */
+/* The mark is the rail's control from 900px up. It reads as a button — a
+   soft hover plate + a clear keyboard focus ring — because a logo that
+   also works the menu isn't a convention users assume; the affordance has
+   to be explicit. Below 900px it gives way to .header-home. */
 .header-brand {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.4rem; height: 2.4rem; flex-shrink: 0; padding: 0;
@@ -134,20 +148,97 @@ function onTickerSelect(symbol) {
     flex: none; width: min(36rem, 46vw);
   }
 }
-.header-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-left: auto; }
-/* A visitor's three icons sit closer on a phone, giving the search box
-   the width. Measured 2026-12-05 at 412px: 226px in every language, where
-   the written-out Log in left 206px in English and 150px in Portuguese. */
-@media (max-width: 899px) { .header-right--visitor { gap: 0.25rem; } }
+
+.header-home { display: none; }
+
+/* A phone (2026-12-09): two rows. The first has the mark and the name,
+   home, and the visitor's icons; the second is the bar, the whole width
+   of the screen. The bar is where a reader asks (the bottom bar's Ask tab
+   is gone), so it gets the room: it was ~226px between the mark and three
+   icons, and said only "Ask anything". At 390px the whole placeholder now
+   fits in English (TickerSearch measures it), with ~3px to spare: the
+   side paddings here and in .gmr-input are that tight on purpose.
+   Sticky with a negative top: the first row scrolls away with the page
+   and the bar stays at the top. Both heights are fixed so App.vue's
+   --bezel-h (6.25rem below 900px) is the header's height before any
+   scrolling. */
+@media (max-width: 899px) {
+  .app-header--ask-row {
+    --header-row1: 3rem;
+    top: calc(-1 * var(--header-row1));
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "home right" "search search";
+    gap: 0 0.5rem;
+    padding: 0 0.6rem 0.6rem;
+  }
+  .app-header--ask-row .header-brand--rail { display: none; }
+  .app-header--ask-row .header-home {
+    grid-area: home;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: var(--header-row1);
+    padding: 0 0.35rem 0 0.1rem;
+    border-radius: 9px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .app-header--ask-row .header-home:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .app-header--ask-row .header-right { grid-area: right; height: var(--header-row1); }
+  .app-header--ask-row .header-search { grid-area: search; max-width: none; }
+}
+
+/* The bar itself: a pill on the bezel, in both layouts. */
+.header-search :deep(.gmr-input) { height: 2.65rem; }
+@media (min-width: 900px) {
+  .header-search :deep(.gmr-input) { height: 2.4rem; }
+}
+
+.header-right { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; margin-left: auto; }
+
+/* The icons on the right are one quiet set on every width: round, no
+   frame, a wash on hover. They were four bordered squares of two sizes
+   (2026-12-09). The rules live here, not in each component, because the
+   look is the header's: LanguageMenu, ThemeToggle, NotificationBell,
+   SettingsMenu and the phone's log-in door are drawn only in this bar. */
+.header-right :deep(.header-icon-button),
+.header-right :deep(.bell-trigger),
+.header-right :deep(.settings-trigger) {
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 999px;
+  color: var(--text);
+}
+.header-right :deep(.header-icon-button:hover),
+.header-right :deep(.bell-trigger:hover),
+.header-right :deep(.settings-trigger:hover) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+@media (max-width: 899px) {
+  .header-right :deep(.profile-login) {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-color: transparent;
+    border-radius: 999px;
+  }
+  .header-right :deep(.profile-login:hover) {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
 
 /* The header gear is desktop-only, at the same 900px breakpoint where
-   the rail stops being a drawer.
-   Why: at 412px the bar had ~6px of slack. Adding the gear (32px + a
-   10px gap) took the search input from 206px to 167px, under the 200px
-   minimum responsive.spec.js enforces — a genuinely unusable search box
-   on a phone, not just a failing assertion. On a phone the same
-   preferences are on /account, which the drawer's account row opens
-   ("Log in · Settings" when signed out). */
+   the rail stops being a drawer. It was hidden because at 412px it took
+   the search box under the 200px responsive.spec.js enforces; the bar has
+   its own row now, but the same preferences are on /account, which the
+   drawer's account row opens ("Log in · Settings" when signed out). */
 @media (max-width: 899px) {
   .header-settings { display: none; }
 }

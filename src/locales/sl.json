@@ -2100,7 +2100,8 @@
     "home": "Domov",
     "ask": "Vprašaj",
     "more": "Več",
-    "tabs": "Glavni razdelki"
+    "tabs": "Glavni razdelki",
+    "take_part": "Sodeluj"
   },
   "not_found": {
     "back_to_home": "Nazaj na domačo stran",
@@ -3001,12 +3002,16 @@
       "intro_body": "Javni podatki o tem, kako se upravlja Evropa — naročila, podjetja, financiranje, lobiranje, zakoni — na enem mestu, da lahko vsako trditev preverite s številkami. Tukaj je 20-sekundni ogled.",
       "search_title": "Iščite karkoli",
       "search_body": "Podjetja, javni organi, naročila, regije. Ko kdo nekaj trdi, začnite tukaj.",
+      "ask_title": "Vprašajte karkoli",
+      "ask_body": "Vpišite vprašanje, trditev za preverjanje ali ime: podjetje, javni organ, regijo. Odgovori temeljijo na podatkih Dargle, vsaka številka pa je povezana s svojim virom.",
       "feed_title": "Zgodbe in poročila",
       "feed_body": "Podatkovne zgodbe skupnosti in poročila iz novih javnih evidenc, vsako s številkami, na katerih temelji.",
       "atlas_title": "Atlas",
       "atlas_body": "Evropa po regijah na enem zemljevidu: izdatki, financiranje in še več.",
       "assistant_title": "Vprašajte pomočnika",
       "assistant_body": "Odgovarja na podlagi podatkov Dargle in vsako številko poveže z njenim virom, da jo lahko preverite sami.",
+      "take_part_title": "Sodeluj",
+      "take_part_body": "Podpišite evropsko državljansko pobudo: oglejte si, kdo stoji za njo, koliko ljudi jo je podpisalo in kaj je sledilo.",
       "join_title": "Pridružite se",
       "join_body": "Z brezplačnim računom lahko pišete podatkovne zgodbe, sodelujete v razpravah, sledite temam in prejemate poročila.",
       "menu_title": "Vse drugo",

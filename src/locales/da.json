@@ -2100,7 +2100,8 @@
     "home": "Forside",
     "ask": "Spørg",
     "more": "Mere",
-    "tabs": "Hovedsektioner"
+    "tabs": "Hovedsektioner",
+    "take_part": "Deltag"
   },
   "not_found": {
     "back_to_home": "Tilbage til forsiden",
@@ -3001,12 +3002,16 @@
       "intro_body": "Offentlige data om, hvordan Europa styres — kontrakter, virksomheder, støtte, lobbyisme, love — samlet ét sted, så du kan holde en påstand op mod tallene. Her er en rundtur på 20 sekunder.",
       "search_title": "Søg efter alt",
       "search_body": "Virksomheder, offentlige myndigheder, kontrakter, regioner. Når nogen fremsætter en påstand, så start her.",
+      "ask_title": "Spørg om alt",
+      "ask_body": "Skriv et spørgsmål, en påstand, der skal tjekkes, eller et navn: en virksomhed, en offentlig myndighed, en region. Svarene kommer fra Dargles data, og hvert tal linker til sin kilde.",
       "feed_title": "Historier og briefinger",
       "feed_body": "Datahistorier fra fællesskabet og briefinger baseret på nye offentlige oplysninger, hver med tallene bag.",
       "atlas_title": "Atlas",
       "atlas_body": "Europa region for region på ét kort: udgifter, støtte og meget mere.",
       "assistant_title": "Spørg assistenten",
       "assistant_body": "Den svarer ud fra Dargles data og linker hvert tal til sin kilde, så du selv kan tjekke det.",
+      "take_part_title": "Deltag",
+      "take_part_body": "Skriv under på et europæisk borgerinitiativ: se, hvem der står bag, hvor mange der har skrevet under, og hvad der fulgte.",
       "join_title": "Vær med",
       "join_body": "Med en gratis konto kan du skrive datahistorier, deltage i diskussioner, følge emner og få briefinger.",
       "menu_title": "Alt det andet",

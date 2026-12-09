@@ -2100,7 +2100,8 @@
     "home": "Home",
     "ask": "Chiedi",
     "more": "Altro",
-    "tabs": "Sezioni principali"
+    "tabs": "Sezioni principali",
+    "take_part": "Partecipa"
   },
   "not_found": {
     "back_to_home": "Torna alla home",
@@ -3001,12 +3002,16 @@
       "intro_body": "Dati pubblici su come viene governata l'Europa — appalti, aziende, finanziamenti, lobbying, leggi — in un unico posto, così puoi verificare un'affermazione con i numeri. Ecco un giro di 20 secondi.",
       "search_title": "Cerca qualsiasi cosa",
       "search_body": "Aziende, enti pubblici, appalti, regioni. Quando qualcuno fa un'affermazione, parti da qui.",
+      "ask_title": "Chiedi qualsiasi cosa",
+      "ask_body": "Scrivi una domanda, un'affermazione da verificare o un nome: un'azienda, un ente pubblico, una regione. Le risposte vengono dai dati di Dargle, con ogni cifra collegata alla sua fonte.",
       "feed_title": "Storie e bollettini",
       "feed_body": "Storie di dati della community e bollettini tratti da nuovi documenti pubblici, ognuno con i numeri che lo sostengono.",
       "atlas_title": "L'Atlante",
       "atlas_body": "L'Europa regione per regione su un'unica mappa: spesa, finanziamenti e altro ancora.",
       "assistant_title": "Chiedi all'assistente",
       "assistant_body": "Risponde con i dati di Dargle e collega ogni cifra alla sua fonte, così puoi verificarla di persona.",
+      "take_part_title": "Partecipa",
+      "take_part_body": "Firma un'iniziativa dei cittadini europei: scopri chi la promuove, quante persone l'hanno firmata e cosa ne è seguito.",
       "join_title": "Partecipa",
       "join_body": "Con un account gratuito puoi scrivere storie di dati, partecipare alle discussioni, seguire argomenti e ricevere bollettini.",
       "menu_title": "Tutto il resto",

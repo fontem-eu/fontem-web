@@ -56,6 +56,22 @@ describe('TickerSearch navigation', () => {
     expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'carbon' }, state: { ask: true } })
   })
 
+  it('offers the ask arrow once there is something to ask, and it asks', async () => {
+    const router = makeRouter()
+    await router.push('/')
+    await router.isReady()
+    const push = vi.spyOn(router, 'push')
+    const w = mount(TickerSearch, { global: { plugins: [router] } })
+    expect(w.find('[data-testid="ticker-search-ask"]').exists()).toBe(false)
+    await w.find('input').setValue('   ')
+    expect(w.find('[data-testid="ticker-search-ask"]').exists()).toBe(false)
+    await w.find('input').setValue('who won the most contracts in Portugal?')
+    const ask = w.find('[data-testid="ticker-search-ask"]')
+    expect(ask.attributes('aria-label')).toBe('Ask')
+    await ask.trigger('click')
+    expect(push).toHaveBeenCalledWith({ path: '/search', query: { q: 'who won the most contracts in Portugal?' }, state: { ask: true } })
+  })
+
   it('a search that was in-flight cannot repopulate the dropdown after navigating', async () => {
     vi.useFakeTimers()
     let resolveSearch

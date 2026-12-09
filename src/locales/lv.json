@@ -2100,7 +2100,8 @@
     "home": "Sākums",
     "ask": "Jautāt",
     "more": "Vairāk",
-    "tabs": "Galvenās sadaļas"
+    "tabs": "Galvenās sadaļas",
+    "take_part": "Piedalīties"
   },
   "not_found": {
     "back_to_home": "Atpakaļ uz sākumu",
@@ -3001,12 +3002,16 @@
       "intro_body": "Publiski dati par to, kā tiek pārvaldīta Eiropa — līgumi, uzņēmumi, finansējums, lobēšana, likumi — vienuviet, lai jūs varētu jebkuru apgalvojumu pārbaudīt ar skaitļiem. Lūk, 20 sekunžu tūre.",
       "search_title": "Meklējiet jebko",
       "search_body": "Uzņēmumi, publiskās iestādes, līgumi, reģioni. Kad kāds kaut ko apgalvo, sāciet šeit.",
+      "ask_title": "Jautājiet jebko",
+      "ask_body": "Ierakstiet jautājumu, pārbaudāmu apgalvojumu vai nosaukumu: uzņēmumu, publisku iestādi, reģionu. Atbildes balstās uz Dargle datiem, un katrs skaitlis ir saistīts ar savu avotu.",
       "feed_title": "Stāsti un pārskati",
       "feed_body": "Kopienas datu stāsti un pārskati, kas veidoti no jauniem publiskiem ierakstiem, katrs ar skaitļiem, uz kuriem tas balstās.",
       "atlas_title": "Atlants",
       "atlas_body": "Eiropa pa reģioniem vienā kartē: izdevumi, finansējums un vēl daudz kas.",
       "assistant_title": "Jautājiet asistentam",
       "assistant_body": "Tas atbild, izmantojot Dargle datus, un katru skaitli saista ar tā avotu, lai jūs varētu to pārbaudīt paši.",
+      "take_part_title": "Piedalīties",
+      "take_part_body": "Parakstiet Eiropas pilsoņu iniciatīvu: skatiet, kas to rosina, cik cilvēku to parakstījuši un kas sekoja.",
       "join_title": "Pievienojieties",
       "join_body": "Ar bezmaksas kontu varat rakstīt datu stāstus, piedalīties diskusijās, sekot tēmām un saņemt pārskatus.",
       "menu_title": "Viss pārējais",

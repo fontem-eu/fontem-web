@@ -2100,7 +2100,8 @@
     "home": "Accueil",
     "ask": "Demander",
     "more": "Plus",
-    "tabs": "Rubriques principales"
+    "tabs": "Rubriques principales",
+    "take_part": "Participer"
   },
   "not_found": {
     "back_to_home": "Retour à l'accueil",
@@ -3001,12 +3002,16 @@
       "intro_body": "Des données publiques sur la façon dont l'Europe est gouvernée — marchés publics, entreprises, financements, lobbying, lois — réunies en un seul endroit, pour que vous puissiez confronter une affirmation aux chiffres. Voici un tour d'horizon en 20 secondes.",
       "search_title": "Tout rechercher",
       "search_body": "Entreprises, autorités publiques, marchés, régions. Quand quelqu'un avance une affirmation, commencez ici.",
+      "ask_title": "Posez votre question",
+      "ask_body": "Tapez une question, une affirmation à vérifier ou un nom : une entreprise, un organisme public, une région. Les réponses viennent des données de Dargle, chaque chiffre relié à sa source.",
       "feed_title": "Histoires et bulletins",
       "feed_body": "Des histoires de données écrites par la communauté et des bulletins tirés de nouveaux registres publics, chacun avec les chiffres qui le fondent.",
       "atlas_title": "L'Atlas",
       "atlas_body": "L'Europe, région par région, sur une seule carte : dépenses, financements et plus encore.",
       "assistant_title": "Interrogez l'assistant",
       "assistant_body": "Il répond à partir des données de Dargle et relie chaque chiffre à sa source, pour que vous puissiez vérifier par vous-même.",
+      "take_part_title": "Participer",
+      "take_part_body": "Signez une initiative citoyenne européenne : voyez qui la porte, combien l'ont signée et ce qui a suivi.",
       "join_title": "Participez",
       "join_body": "Un compte gratuit vous permet d'écrire des histoires de données, de participer aux discussions, de suivre des thèmes et de recevoir des bulletins.",
       "menu_title": "Tout le reste",

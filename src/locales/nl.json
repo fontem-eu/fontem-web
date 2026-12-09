@@ -2100,7 +2100,8 @@
     "home": "Start",
     "ask": "Vragen",
     "more": "Meer",
-    "tabs": "Hoofdonderdelen"
+    "tabs": "Hoofdonderdelen",
+    "take_part": "Meedoen"
   },
   "not_found": {
     "back_to_home": "Terug naar startpagina",
@@ -3001,12 +3002,16 @@
       "intro_body": "Openbare gegevens over hoe Europa wordt bestuurd — opdrachten, bedrijven, subsidies, lobbywerk, wetten — op één plek, zodat je een bewering aan de cijfers kunt toetsen. Hier is een rondleiding van 20 seconden.",
       "search_title": "Doorzoek alles",
       "search_body": "Bedrijven, overheidsinstanties, opdrachten, regio's. Beweert iemand iets? Begin dan hier.",
+      "ask_title": "Vraag wat je wilt",
+      "ask_body": "Typ een vraag, een bewering om te controleren of een naam: een bedrijf, een overheidsinstantie, een regio. De antwoorden komen uit de gegevens van Dargle, elk cijfer gekoppeld aan de bron.",
       "feed_title": "Verhalen en briefings",
       "feed_body": "Dataverhalen uit de community en briefings op basis van nieuwe openbare gegevens, elk met de cijfers erachter.",
       "atlas_title": "De Atlas",
       "atlas_body": "Europa regio voor regio op één kaart: uitgaven, financiering en meer.",
       "assistant_title": "Vraag het de assistent",
       "assistant_body": "Die antwoordt op basis van de gegevens van Dargle en koppelt elk cijfer aan de bron, zodat je het zelf kunt controleren.",
+      "take_part_title": "Meedoen",
+      "take_part_body": "Onderteken een Europees burgerinitiatief: zie wie erachter zit, hoeveel mensen hebben getekend en wat erop volgde.",
       "join_title": "Doe mee",
       "join_body": "Met een gratis account kun je dataverhalen schrijven, meedoen aan discussies, onderwerpen volgen en briefings ontvangen.",
       "menu_title": "Al het andere",
