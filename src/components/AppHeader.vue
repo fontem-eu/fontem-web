@@ -159,19 +159,23 @@ function onTickerSelect(symbol) {
    fits in English (TickerSearch measures it), with ~3px to spare: the
    side paddings here and in .gmr-input are that tight on purpose.
    Sticky with a negative top: the first row scrolls away with the page
-   and the bar stays at the top. Both heights are fixed so App.vue's
-   --bezel-h (6.25rem below 900px) is the header's height before any
-   scrolling. */
+   and the bar stays at the top. The bar's row has the same padding above
+   and below it, so once pinned the pill sits in an even band: the space
+   above it had been the first row's, and scrolled away with it, leaving
+   the pill against the top of the screen (owner, 2026-12-09). Every
+   height is fixed so App.vue's --bezel-h (6.6rem below 900px) is the
+   header's height before any scrolling. */
 @media (max-width: 899px) {
   .app-header--ask-row {
-    --header-row1: 3rem;
+    --header-row1: 2.75rem;
+    --header-pad: 0.6rem;
     top: calc(-1 * var(--header-row1));
     height: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "home right" "search search";
     gap: 0 0.5rem;
-    padding: 0 0.6rem 0.6rem;
+    padding: 0 0.6rem var(--header-pad);
   }
   .app-header--ask-row .header-brand--rail { display: none; }
   .app-header--ask-row .header-home {
@@ -188,7 +192,7 @@ function onTickerSelect(symbol) {
   }
   .app-header--ask-row .header-home:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .app-header--ask-row .header-right { grid-area: right; height: var(--header-row1); }
-  .app-header--ask-row .header-search { grid-area: search; max-width: none; }
+  .app-header--ask-row .header-search { grid-area: search; max-width: none; padding-top: var(--header-pad); }
 }
 
 /* The bar itself: a pill on the bezel, in both layouts. */

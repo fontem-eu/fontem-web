@@ -150,7 +150,7 @@ useVisibleViewportHeight()
   :root:has(.app-shell.shell-has-rail) { --tabbar-h: 3.5rem; }
   /* The header is two rows on a phone, the bar under the name (AppHeader):
      its height before the first row scrolls away. */
-  .app-shell.shell-has-rail { --bezel-h: 6.25rem; }
+  .app-shell.shell-has-rail { --bezel-h: 6.6rem; }
   .app-shell.shell-has-rail .app-content { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom, 0px)); }
 }
 @media (min-width: 900px) {
