@@ -12,12 +12,11 @@ Both must pass. Fix failures before committing.
 ## e2e — never against production
 The e2e suite is a **promotion gate**, not a health check. It writes data
 and registers accounts. CI runs it against **testing** before anything
-reaches staging, and against **staging** before anything is proposed for
-prod. Pointing it at fontem.eu is not something we do.
+reaches prod (there is no staging since 2026-12-09). Pointing it at
+fontem.eu is not something we do.
 
 ```
 BASE_URL=https://fontem.testing.void42.internal npm run test:e2e
-BASE_URL=https://fontem.staging.void42.internal npm run test:e2e
 ```
 
 ## Clean repo
@@ -30,18 +29,19 @@ sync silently reverts it.
 
 Merging to `main` builds an image tagged `v<short-sha>` and CI bumps
 `testing/fontem-web.yaml` in `gitops`; ArgoCD syncs testing. `promote.yml`
-then gates staging on the e2e suite passing against testing.
+in `gitops` then runs the e2e + Nuclei gate against testing and, if it is
+green, **commits the new version and digest to `fontem-prod-release`**
+(`prod/fontem-web.yaml`): that commit is the prod release, and ArgoCD
+rolls it out. It also promotes dast.
 
-Promotion to prod is `promote-prod.yml`: it runs e2e against staging, then
-opens a PR in **`fontem-prod-release`** (`prod/fontem-web.yaml`). That repo
-is branch protected — merge only via PR, and every PR is gated on the
-latest DAST scan verdict. `gitops/prod/` no longer exists; editing it is
-not a thing.
-
-Prod promotion is always the user's explicit call.
+The owner's rule since 2026-12-09: **whatever passes the testing gate goes
+to prod, with no staging and no release PR.** So a merge to `main` ships to
+production once the gate passes: treat merging accordingly. Only the
+`fontem-ci` bot may push to `fontem-prod-release` main; a person's change
+there (config, data tier) still goes through a PR gated on the latest DAST
+scan. `gitops/prod/` no longer exists; editing it is not a thing.
 
 - Production: https://fontem.eu  (namespace `fontem-prod`)
-- Staging: namespace `fontem-staging`
 - Testing: namespace `fontem-testing`
 
 Runtime-tunable article-quality heuristics live in `deployment/values.yaml`
