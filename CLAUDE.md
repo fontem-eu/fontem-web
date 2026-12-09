@@ -32,7 +32,8 @@ Merging to `main` builds an image tagged `v<short-sha>` and CI bumps
 in `gitops` then runs the e2e + Nuclei gate against testing and, if it is
 green, **commits the new version and digest to `fontem-prod-release`**
 (`prod/fontem-web.yaml`): that commit is the prod release, and ArgoCD
-rolls it out. It also promotes dast.
+rolls it out. dast gets every testing deploy straight away, gate or no gate
+(`dast-follows-testing.yml` in `gitops`).
 
 The owner's rule since 2026-12-09: **whatever passes the testing gate goes
 to prod, with no staging and no release PR.** So a merge to `main` ships to
