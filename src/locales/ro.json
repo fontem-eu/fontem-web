@@ -2100,7 +2100,8 @@
     "home": "Acasă",
     "ask": "Întreabă",
     "more": "Mai mult",
-    "tabs": "Secțiuni principale"
+    "tabs": "Secțiuni principale",
+    "take_part": "Implică-te"
   },
   "not_found": {
     "back_to_home": "Înapoi la pagina principală",
@@ -3001,12 +3002,16 @@
       "intro_body": "Date publice despre cum este guvernată Europa — contracte, companii, finanțări, lobby, legi — într-un singur loc, ca să puteți verifica o afirmație pe baza cifrelor. Iată un tur de 20 de secunde.",
       "search_title": "Căutați orice",
       "search_body": "Companii, autorități publice, contracte, regiuni. Când cineva face o afirmație, începeți de aici.",
+      "ask_title": "Întrebați orice",
+      "ask_body": "Scrieți o întrebare, o afirmație de verificat sau un nume: o companie, o autoritate publică, o regiune. Răspunsurile vin din datele Dargle, fiecare cifră legată de sursa ei.",
       "feed_title": "Povești și buletine",
       "feed_body": "Povești cu date de la comunitate și buletine întocmite din noi înregistrări publice, fiecare cu cifrele pe care se sprijină.",
       "atlas_title": "Atlasul",
       "atlas_body": "Europa, regiune cu regiune, pe o singură hartă: cheltuieli, finanțări și altele.",
       "assistant_title": "Întrebați asistentul",
       "assistant_body": "Răspunde pe baza datelor Dargle și leagă fiecare cifră de sursa ei, ca să o puteți verifica și dumneavoastră.",
+      "take_part_title": "Implică-te",
+      "take_part_body": "Semnați o inițiativă cetățenească europeană: vedeți cine o susține, câți au semnat-o și ce a urmat.",
       "join_title": "Alăturați-vă",
       "join_body": "Un cont gratuit vă permite să scrieți povești cu date, să participați la discuții, să urmăriți subiecte și să primiți buletine.",
       "menu_title": "Tot restul",

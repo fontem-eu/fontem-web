@@ -88,8 +88,8 @@ useVisibleViewportHeight()
         <AppFooter v-if="showFooter" />
       </div>
     </div>
-    <!-- On a phone, the menu: Home, Spending, Countries, Ask, More. Where
-         the rail is (900px and up) it is not drawn. -->
+    <!-- On a phone, the menu: Home, Spending, Countries, Take part, More.
+         Where the rail is (900px and up) it is not drawn. -->
     <MobileTabBar v-if="showSidebar" />
     <CookieConsentBanner />
     <ToastStack />
@@ -148,6 +148,9 @@ useVisibleViewportHeight()
 :root { --tabbar-h: 0px; }
 @media (max-width: 899px) {
   :root:has(.app-shell.shell-has-rail) { --tabbar-h: 3.5rem; }
+  /* The header is two rows on a phone, the bar under the name (AppHeader):
+     its height before the first row scrolls away. */
+  .app-shell.shell-has-rail { --bezel-h: 6.25rem; }
   .app-shell.shell-has-rail .app-content { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom, 0px)); }
 }
 @media (min-width: 900px) {

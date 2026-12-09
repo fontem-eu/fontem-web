@@ -2100,7 +2100,8 @@
     "home": "Home",
     "ask": "Ask",
     "more": "More",
-    "tabs": "Main sections"
+    "tabs": "Main sections",
+    "take_part": "Take part"
   },
   "not_found": {
     "back_to_home": "Back to home",
@@ -3001,12 +3002,16 @@
       "intro_body": "Public data on how Europe is run — contracts, companies, funding, lobbying, laws — in one place, so you can check a claim against the numbers. Here is a 20-second look around.",
       "search_title": "Search anything",
       "search_body": "Companies, public authorities, contracts, regions. When someone makes a claim, start here.",
+      "ask_title": "Ask anything",
+      "ask_body": "Type a question, a claim to check, or a name: a company, a public body, a region. Answers come from Dargle's data, each figure linked to its source.",
       "feed_title": "Stories and briefings",
       "feed_body": "Data stories by the community and briefings drawn from new public records, each with the numbers behind it.",
       "atlas_title": "The Atlas",
       "atlas_body": "Europe region by region on one map: spending, funding and more.",
       "assistant_title": "Ask the assistant",
       "assistant_body": "It answers from Dargle's data and links every figure to its source, so you can check it yourself.",
+      "take_part_title": "Take part",
+      "take_part_body": "Sign a European Citizens' Initiative: see who is behind it, how many have signed, and what followed.",
       "join_title": "Join in",
       "join_body": "A free account lets you write data stories, take part in discussions, follow topics and get briefings.",
       "menu_title": "Everything else",

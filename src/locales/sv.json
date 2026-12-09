@@ -2100,7 +2100,8 @@
     "home": "Hem",
     "ask": "Fråga",
     "more": "Mer",
-    "tabs": "Huvudavsnitt"
+    "tabs": "Huvudavsnitt",
+    "take_part": "Delta"
   },
   "not_found": {
     "back_to_home": "Tillbaka till start",
@@ -3001,12 +3002,16 @@
       "intro_body": "Offentliga data om hur Europa styrs — upphandlingar, företag, finansiering, lobbying, lagar — på ett ställe, så att du kan pröva ett påstående mot siffrorna. Här är en rundtur på 20 sekunder.",
       "search_title": "Sök efter vad som helst",
       "search_body": "Företag, myndigheter, kontrakt, regioner. När någon påstår något, börja här.",
+      "ask_title": "Fråga vad som helst",
+      "ask_body": "Skriv en fråga, ett påstående att kontrollera eller ett namn: ett företag, en myndighet, en region. Svaren kommer från Dargles data, med varje siffra länkad till sin källa.",
       "feed_title": "Berättelser och nyhetsbrev",
       "feed_body": "Databerättelser från gemenskapen och nyhetsbrev som bygger på nya offentliga uppgifter, alla med siffrorna bakom.",
       "atlas_title": "Atlasen",
       "atlas_body": "Europa region för region på en karta: utgifter, finansiering och mer.",
       "assistant_title": "Fråga assistenten",
       "assistant_body": "Den svarar utifrån Dargles data och länkar varje siffra till sin källa, så att du kan kontrollera själv.",
+      "take_part_title": "Delta",
+      "take_part_body": "Skriv under ett europeiskt medborgarinitiativ: se vem som står bakom det, hur många som har skrivit under och vad som hände sedan.",
       "join_title": "Var med",
       "join_body": "Med ett gratiskonto kan du skriva databerättelser, delta i diskussioner, följa ämnen och få nyhetsbrev.",
       "menu_title": "Allt annat",

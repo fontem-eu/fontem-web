@@ -2100,7 +2100,8 @@
     "home": "Start",
     "ask": "Fragen",
     "more": "Mehr",
-    "tabs": "Hauptbereiche"
+    "tabs": "Hauptbereiche",
+    "take_part": "Mitmachen"
   },
   "not_found": {
     "back_to_home": "Zurück zur Startseite",
@@ -3001,12 +3002,16 @@
       "intro_body": "Öffentliche Daten darüber, wie Europa regiert wird — Aufträge, Unternehmen, Fördermittel, Lobbyarbeit, Gesetze — an einem Ort, damit Sie Behauptungen anhand der Zahlen prüfen können. Hier ein kurzer Rundgang in 20 Sekunden.",
       "search_title": "Alles durchsuchen",
       "search_body": "Unternehmen, Behörden, Aufträge, Regionen. Wenn jemand etwas behauptet, fangen Sie hier an.",
+      "ask_title": "Fragen Sie, was Sie wollen",
+      "ask_body": "Geben Sie eine Frage, eine zu prüfende Behauptung oder einen Namen ein: ein Unternehmen, eine Behörde, eine Region. Die Antworten stammen aus den Daten von Dargle, jede Zahl mit ihrer Quelle verlinkt.",
       "feed_title": "Stories und Briefings",
       "feed_body": "Datengeschichten aus der Community und Briefings zu neu veröffentlichten öffentlichen Daten, jeweils mit den Zahlen dahinter.",
       "atlas_title": "Der Atlas",
       "atlas_body": "Europa Region für Region auf einer Karte: Ausgaben, Fördermittel und mehr.",
       "assistant_title": "Fragen Sie den Assistenten",
       "assistant_body": "Er antwortet mit den Daten von Dargle und verlinkt jede Zahl mit ihrer Quelle, damit Sie selbst nachprüfen können.",
+      "take_part_title": "Mitmachen",
+      "take_part_body": "Unterschreiben Sie eine Europäische Bürgerinitiative: Sehen Sie, wer dahintersteht, wie viele unterschrieben haben und was daraus folgte.",
       "join_title": "Machen Sie mit",
       "join_body": "Mit einem kostenlosen Konto können Sie Datengeschichten schreiben, an Diskussionen teilnehmen, Themen folgen und Briefings erhalten.",
       "menu_title": "Alles Weitere",

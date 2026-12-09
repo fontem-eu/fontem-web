@@ -2100,7 +2100,8 @@
     "home": "Domů",
     "ask": "Zeptat se",
     "more": "Více",
-    "tabs": "Hlavní sekce"
+    "tabs": "Hlavní sekce",
+    "take_part": "Zapojit se"
   },
   "not_found": {
     "back_to_home": "Zpět na domovskou stránku",
@@ -3001,12 +3002,16 @@
       "intro_body": "Veřejná data o tom, jak je Evropa řízena — zakázky, firmy, financování, lobbing, zákony — na jednom místě, abyste mohli každé tvrzení porovnat s čísly. Tady je 20sekundová prohlídka.",
       "search_title": "Hledejte cokoli",
       "search_body": "Firmy, veřejné instituce, zakázky, regiony. Když někdo něco tvrdí, začněte tady.",
+      "ask_title": "Zeptejte se na cokoli",
+      "ask_body": "Napište otázku, tvrzení k ověření nebo název: firmu, veřejnou instituci, region. Odpovědi vycházejí z dat Dargle a u každého čísla je odkaz na zdroj.",
       "feed_title": "Příběhy a přehledy",
       "feed_body": "Datové příběhy od komunity a přehledy z nových veřejných záznamů, vždy s čísly, o která se opírají.",
       "atlas_title": "Atlas",
       "atlas_body": "Evropa region po regionu na jedné mapě: výdaje, financování a další.",
       "assistant_title": "Zeptejte se asistenta",
       "assistant_body": "Odpovídá z dat Dargle a u každého čísla uvádí odkaz na zdroj, takže si ho můžete ověřit sami.",
+      "take_part_title": "Zapojit se",
+      "take_part_body": "Podepište evropskou občanskou iniciativu: podívejte se, kdo za ní stojí, kolik lidí ji podepsalo a co následovalo.",
       "join_title": "Zapojte se",
       "join_body": "S bezplatným účtem můžete psát datové příběhy, zapojit se do diskusí, sledovat témata a dostávat přehledy.",
       "menu_title": "Všechno ostatní",

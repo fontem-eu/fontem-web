@@ -2100,7 +2100,8 @@
     "home": "Start",
     "ask": "Zapytaj",
     "more": "Więcej",
-    "tabs": "Główne sekcje"
+    "tabs": "Główne sekcje",
+    "take_part": "Weź udział"
   },
   "not_found": {
     "back_to_home": "Powrót do strony głównej",
@@ -3001,12 +3002,16 @@
       "intro_body": "Publiczne dane o tym, jak rządzona jest Europa — zamówienia, firmy, finansowanie, lobbing, prawo — w jednym miejscu, by każde twierdzenie dało się zestawić z liczbami. Oto 20-sekundowy przegląd.",
       "search_title": "Szukaj czegokolwiek",
       "search_body": "Firmy, instytucje publiczne, zamówienia, regiony. Gdy ktoś coś twierdzi, zacznij tutaj.",
+      "ask_title": "Zapytaj o cokolwiek",
+      "ask_body": "Wpisz pytanie, twierdzenie do sprawdzenia albo nazwę: firmę, instytucję publiczną, region. Odpowiedzi pochodzą z danych Dargle, a każda liczba ma link do źródła.",
       "feed_title": "Historie i biuletyny",
       "feed_body": "Historie danych od społeczności i biuletyny oparte na nowych rejestrach publicznych, każde z liczbami, które za nimi stoją.",
       "atlas_title": "Atlas",
       "atlas_body": "Europa region po regionie na jednej mapie: wydatki, finansowanie i nie tylko.",
       "assistant_title": "Zapytaj asystenta",
       "assistant_body": "Odpowiada na podstawie danych Dargle i przy każdej liczbie podaje link do źródła, więc możesz to sprawdzić samodzielnie.",
+      "take_part_title": "Weź udział",
+      "take_part_body": "Podpisz europejską inicjatywę obywatelską: zobacz, kto za nią stoi, ile osób ją podpisało i co było dalej.",
       "join_title": "Dołącz",
       "join_body": "Darmowe konto pozwala pisać historie danych, brać udział w dyskusjach, obserwować tematy i otrzymywać biuletyny.",
       "menu_title": "Cała reszta",

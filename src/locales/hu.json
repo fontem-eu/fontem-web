@@ -2100,7 +2100,8 @@
     "home": "Kezdőlap",
     "ask": "Kérdezz",
     "more": "Több",
-    "tabs": "Fő részek"
+    "tabs": "Fő részek",
+    "take_part": "Részvétel"
   },
   "not_found": {
     "back_to_home": "Vissza a kezdőlapra",
@@ -3001,12 +3002,16 @@
       "intro_body": "Nyilvános adatok arról, hogyan irányítják Európát — szerződések, cégek, támogatások, lobbizás, jogszabályok — egy helyen, hogy bármely állítást összevethessen a számokkal. Íme egy 20 másodperces körbevezetés.",
       "search_title": "Keressen bármit",
       "search_body": "Cégek, közintézmények, szerződések, régiók. Ha valaki állít valamit, kezdje itt.",
+      "ask_title": "Kérdezzen bármit",
+      "ask_body": "Írjon be egy kérdést, egy ellenőrizendő állítást vagy egy nevet: céget, közintézményt, régiót. A válaszok a Dargle adataiból születnek, minden szám a forrásához kapcsolva.",
       "feed_title": "Történetek és tájékoztatók",
       "feed_body": "A közösség adattörténetei és új nyilvános adatokból készült tájékoztatók, mindegyik mögött a számokkal.",
       "atlas_title": "Az Atlasz",
       "atlas_body": "Európa régióról régióra egy térképen: kiadások, támogatások és még sok más.",
       "assistant_title": "Kérdezze az asszisztenst",
       "assistant_body": "A Dargle adataiból válaszol, és minden számot a forrásához kapcsol, így Ön is ellenőrizheti.",
+      "take_part_title": "Részvétel",
+      "take_part_body": "Írjon alá egy európai polgári kezdeményezést: nézze meg, ki áll mögötte, hányan írták alá, és mi lett a következménye.",
       "join_title": "Csatlakozzon",
       "join_body": "Ingyenes fiókkal adattörténeteket írhat, részt vehet beszélgetésekben, témákat követhet és tájékoztatókat kaphat.",
       "menu_title": "Minden más",

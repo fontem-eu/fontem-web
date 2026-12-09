@@ -13,7 +13,7 @@ const props = defineProps({
 const emit = defineEmits(['select'])
 
 const router = useRouter()
-const { t: translate } = useI18n()
+const { t: translate, locale } = useI18n()
 
 const searchContainer = ref(null)
 const anchorRef = ref(null)
@@ -24,27 +24,51 @@ function updateDropdownStyle() {
     dropdownStyle.value = {}
     return
   }
+  // Under the bar, edge to edge with it.
   const rect = anchorRef.value.getBoundingClientRect()
   dropdownStyle.value = {
     position: 'fixed',
-    top: `${rect.bottom + 4}px`,
-    left: '0.75rem',
-    right: '0.75rem',
-    width: 'auto',
+    top: `${rect.bottom + 6}px`,
+    left: `${rect.left}px`,
+    width: `${rect.width}px`,
   }
 }
 
 const query = ref('')
 
-// On a phone the box is a few words wide: the full placeholder would be cut off
-// mid-word, so it gets the short one.
+// The full placeholder says what the box is for ("Ask anything about Europe,
+// or check a claim"); where it would be cut off mid-word the box gets the
+// short one. Whether it fits is measured, in the language on screen, since
+// the bar is the whole width of a phone now (AppHeader, 2026-12-09): it fits
+// a 390px phone in English and not in German. Until it has been measured (and
+// in tests, where nothing has a width) a narrow screen gets the short one.
+const LONG = 'ticker_search.search_companies_public_entities_lobbyis'
+const SHORT = 'ticker_search.placeholder_short'
 const NARROW = '(max-width: 640px)'
 const narrow = ref(false)
 let narrowQuery = null
 const onNarrow = (e) => { narrow.value = e.matches }
-const placeholder = computed(() => translate(narrow.value
-  ? 'ticker_search.placeholder_short'
-  : 'ticker_search.search_companies_public_entities_lobbyis'))
+const inputRef = ref(null)
+const longFits = ref(null)
+let measureCanvas = null
+let resizeObserver = null
+function measurePlaceholder() {
+  const el = inputRef.value
+  if (!el || typeof getComputedStyle !== 'function') return
+  const cs = getComputedStyle(el)
+  const room = el.clientWidth - Number.parseFloat(cs.paddingLeft || '0') - Number.parseFloat(cs.paddingRight || '0')
+  if (!(room > 0)) return
+  measureCanvas ||= document.createElement('canvas')
+  const ctx = measureCanvas.getContext?.('2d')
+  if (!ctx) return
+  ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+  longFits.value = ctx.measureText(translate(LONG)).width <= room
+}
+watch(locale, () => nextTick(measurePlaceholder))
+const placeholder = computed(() => {
+  const long = longFits.value === null ? !narrow.value : longFits.value
+  return translate(long ? LONG : SHORT)
+})
 const results = ref([])
 const totalAvailable = ref(0)
 // 'idle' | 'searching' | 'done' | 'error'
@@ -223,11 +247,19 @@ onMounted(() => {
   narrowQuery?.addEventListener?.('change', onNarrow)
   document.addEventListener('click', onClickOutside)
   window.addEventListener('resize', updateDropdownStyle)
+  if (typeof ResizeObserver === 'function' && inputRef.value) {
+    resizeObserver = new ResizeObserver(() => measurePlaceholder())
+    resizeObserver.observe(inputRef.value)
+  }
+  measurePlaceholder()
+  // The web font changes the width once it arrives.
+  document.fonts?.ready?.then(measurePlaceholder)
 })
 onUnmounted(() => {
   document.removeEventListener('click', onClickOutside)
   window.removeEventListener('resize', updateDropdownStyle)
   narrowQuery?.removeEventListener?.('change', onNarrow)
+  resizeObserver?.disconnect()
 })
 </script>
 
@@ -237,7 +269,7 @@ onUnmounted(() => {
     <div ref="anchorRef" class="relative">
       <button
         type="button"
-        class="gmr-search-btn absolute left-1 top-1/2 -translate-y-1/2"
+        class="gmr-search-btn absolute top-1/2 -translate-y-1/2"
         style="color: var(--muted)"
         :aria-label="$t('ticker_search.search_the_knowledge_graph')"
         data-testid="ticker-search-btn"
@@ -251,8 +283,10 @@ onUnmounted(() => {
       </button>
       <input
         id="search"
+        ref="inputRef"
         v-model="query"
         type="search"
+        enterkeyhint="search"
         class="gmr-input"
         :placeholder="placeholder"
         autocomplete="off"
@@ -262,6 +296,21 @@ onUnmounted(() => {
         aria-autocomplete="list"
         @keydown="onKeyDown"
       />
+      <!-- Once there is something to send: the way to send it, for a reader
+           who does not know Enter asks (or has no Enter key to see). -->
+      <button
+        v-if="query.trim()"
+        type="button"
+        class="gmr-ask-btn"
+        :aria-label="$t('nav.ask')"
+        :title="$t('nav.ask')"
+        data-testid="ticker-search-ask"
+        @click="goToResults"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
 
       <!-- Results dropdown — floats over page content, never displaces it -->
       <ul
@@ -306,3 +355,34 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.gmr-search-btn {
+  left: 0.8rem;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.gmr-ask-btn {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.gmr-ask-btn:hover { filter: brightness(1.1); }
+.gmr-ask-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

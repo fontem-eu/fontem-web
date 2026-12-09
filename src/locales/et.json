@@ -2100,7 +2100,8 @@
     "home": "Avaleht",
     "ask": "Küsi",
     "more": "Rohkem",
-    "tabs": "Põhijaotised"
+    "tabs": "Põhijaotised",
+    "take_part": "Osale"
   },
   "not_found": {
     "back_to_home": "Tagasi avalehele",
@@ -3001,12 +3002,16 @@
       "intro_body": "Avalikud andmed selle kohta, kuidas Euroopat juhitakse — lepingud, ettevõtted, rahastus, lobitöö, seadused — ühes kohas, et saaksite väiteid numbritega kontrollida. Siin on 20-sekundiline ringkäik.",
       "search_title": "Otsige mida tahes",
       "search_body": "Ettevõtted, avaliku sektori asutused, lepingud, piirkonnad. Kui keegi midagi väidab, alustage siit.",
+      "ask_title": "Küsige mida tahes",
+      "ask_body": "Kirjutage küsimus, kontrollimist vajav väide või nimi: ettevõte, avaliku sektori asutus, piirkond. Vastused põhinevad Dargle'i andmetel ja iga arv on lingitud oma allikaga.",
       "feed_title": "Lood ja ülevaated",
       "feed_body": "Kogukonna andmelood ja uutest avalikest andmetest koostatud ülevaated, igaühel numbrid juures.",
       "atlas_title": "Atlas",
       "atlas_body": "Euroopa piirkonniti ühel kaardil: kulutused, rahastus ja palju muud.",
       "assistant_title": "Küsige assistendilt",
       "assistant_body": "See vastab Dargle'i andmete põhjal ja lingib iga arvu selle allikaga, et saaksite ise kontrollida.",
+      "take_part_title": "Osale",
+      "take_part_body": "Allkirjastage Euroopa kodanikualgatus: vaadake, kes on selle taga, kui palju on allkirju ja mis sellele järgnes.",
       "join_title": "Liituge",
       "join_body": "Tasuta kontoga saate kirjutada andmelugusid, osaleda aruteludes, jälgida teemasid ja saada ülevaateid.",
       "menu_title": "Kõik muu",

@@ -2,7 +2,7 @@
 /**
  * Collapsible left navigation rail. Desktop: icon rail that expands to
  * icon+label (state persisted). Mobile: off-canvas drawer over a scrim,
- * opened by the header hamburger. Account/settings sits at the bottom.
+ * opened by the bottom bar's More. Account/settings sits at the bottom.
  */
 import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
@@ -16,10 +16,12 @@ import StudioNav from './StudioNav.vue'
 import AnswersNav from './AnswersNav.vue'
 import { useSidebar } from '../composables/useSidebar.js'
 import { useMyAnswers } from '../composables/useMyAnswers.js'
+import { useAssistantOpen } from '../composables/useAssistantOpen.js'
 
 const route = useRoute()
 const { t } = useI18n()
 const { collapsed, mobileOpen, toggleCollapsed, closeMobile } = useSidebar()
+const { openAssistant } = useAssistantOpen()
 
 const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.value)
 // A visitor who has asked has answers of their own to get back to.
@@ -79,6 +81,10 @@ const navGroups = computed(() => {
     groups.push({ key: 'studio', items: [
       { key: 'studio', label: t('nav.studio'), path: '/studio', icon: 'studio' },
     ] }, { key: 'contribute', items: [
+      // Phones only: the bottom bar's Ask tab became Take part
+      // (2026-12-09), and the header's bar answers a question but keeps no
+      // conversation. Above 900px the assistant has its own button.
+      { key: 'assistant', label: t('assist.ai_assistant'), icon: 'assistant', action: openFromMenu, phoneOnly: true },
       { key: 'my-reports', label: t('nav.my_stories'), path: '/my-stories', icon: 'mystories' },
       { key: 'my-reviews', label: t('nav.my_reviews'), path: '/my-reviews', icon: 'mystories' },
       { key: 'my-briefings', label: t('nav.my_briefings'), path: '/briefings', icon: 'stories' },
@@ -86,6 +92,11 @@ const navGroups = computed(() => {
   }
   return groups
 })
+
+function openFromMenu() {
+  closeMobile()
+  openAssistant()
+}
 
 function isActive(path) {
   if (path === '/') return route.path === '/'
@@ -117,7 +128,19 @@ function isActive(path) {
       <template v-for="(group, gi) in navGroups" :key="group.key">
         <hr v-if="gi > 0" class="rail-sep" aria-hidden="true" >
         <template v-for="item in group.items" :key="item.key">
+          <button
+            v-if="item.action"
+            type="button"
+            class="rail-item"
+            :class="{ 'rail-item--phone': item.phoneOnly }"
+            :data-testid="'nav-' + item.key"
+            @click="item.action"
+          >
+            <RailIcon :name="item.icon" />
+            <span class="rail-label">{{ item.label }}</span>
+          </button>
           <router-link
+            v-else
             :to="item.path"
             class="rail-item"
             :class="{ active: isActive(item.path) }"
@@ -264,14 +287,21 @@ function isActive(path) {
 .rail--collapsed .rail-item { justify-content: center; gap: 0; padding: 0.55rem; }
 
 .rail-scrim { display: none; }
+/* An entry the drawer has and the rail does not: above 900px what it
+   opens has a button of its own. */
+@media (min-width: 900px) { .rail-item--phone { display: none; } }
 
 /* ── Mobile: off-canvas drawer ─────────────────────────────── */
 @media (max-width: 899px) {
+  /* A sheet from the left edge, over the header: on a phone the header is
+     two rows until the first one scrolls away (AppHeader), so no fixed
+     offset under it is right both ways. The sheet starts with the
+     wordmark, so the header is not missed while it is open. */
   .rail {
     position: fixed;
-    top: var(--bezel-h, 3.25rem);
+    top: 0;
     left: 0;
-    height: calc(100vh - var(--bezel-h, 3.25rem));
+    height: 100vh;
     /* svh is the viewport with the address bar SHOWING — the smallest
        it gets, and a CONSTANT. Sizing to it puts the rail's bottom rows
        on screen before any scrolling, and stops the rail resizing when
@@ -279,11 +309,11 @@ function isActive(path) {
        It was --visible-vh, which tracked the bar live: the rail grew as
        you scrolled, which is the gap that opened underneath it and why
        everything shifted. A static height cannot do that. */
-    height: calc(100svh - var(--bezel-h, 3.25rem));
+    height: 100svh;
     width: 15rem;
     transform: translateX(-100%);
     transition: transform 0.2s ease;
-    z-index: 60;
+    z-index: 74;
     box-shadow: 2px 0 12px rgba(0,0,0,0.18);
     /* The drawer ends above the tab bar (MobileTabBar), which stays over
        it so More can close what it opened. */
@@ -296,8 +326,8 @@ function isActive(path) {
   .rail--mobile-open { transform: translateX(0); }
   .rail-collapse-btn { display: none; } /* no icon-collapse on mobile */
   .rail-scrim {
-    display: block; position: fixed; inset: 0; top: var(--bezel-h, 3.25rem);
-    background: rgba(0,0,0,0.4); z-index: 55;
+    display: block; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 72;
   }
 }
 </style>
