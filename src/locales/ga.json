@@ -1711,7 +1711,8 @@
     "contracts": "Conarthaí",
     "business_map": "Léarscáil Ghnó",
     "discussions": "Plé",
-    "no_financial_data": "Níl sonraí airgeadais ar fáil don aonán seo."
+    "no_financial_data": "Níl sonraí airgeadais ar fáil don aonán seo.",
+    "ownership": "Úinéireacht"
   },
   "income": {
     "revenue_amp_net_income": "Ioncam &amp; ioncam glan"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Liosta comhdhlúite smachtbhannaí AE",
     "eu_transparency_register": "Clár trédhearcachta AE",
     "kohesio": "Kohesio",
-    "last_updated": "Nuashonraithe go deireanach: Samhain 2026",
+    "last_updated": "Nuashonraithe go deireanach: Nollaig 2026",
     "legal_basis": "Bunús dlí:",
-    "no_personal_data_of_individuals_is_store": "Ní stóráiltear aon sonraí pearsanta de dhaoine sa ghraf eolais.",
     "port": "Iniomparthacht",
     "privacy_policy": "Beartas príobháideachta",
     "rectify": "Ceartú",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Is ardán trédhearcachta sibhialta é Dargle a nascann sonraí soláthair phoiblí an AE, cláir úinéireachta corparáidí, agus maoiniú beartais comhtháthaithe le chéile i ngraf eolais aonair. Is é an sprioc atá aige ná caiteachas poiblí agus struchtúir chorparáideacha a dhéanamh níos éasca le fiosrú agus le tuiscint.",
     "data_in_the_knowledge_graph": "2. Sonraí sa ghraf eolais",
     "legal_entities": "eintitis dhlíthiúla",
-    "companies_public_authorities_and_organis": "(cuideachtaí, údaráis phoiblí, agus eagraíochtaí) — ní daoine nádúrtha iad. Comhbhailímid sonraí atá ar fáil go poiblí ó na foinsí seo a leanas:",
+    "companies_public_authorities_and_organis": "(comhlachtaí, údaráis phoiblí agus eagraíochtaí), agus leis na daoine a ainmníonn cláir phoiblí mar a scairshealbhóirí, a gcomhaltaí boird nó a sealbhóirí fógartha. Comhiomlánaímid sonraí atá ar fáil go poiblí ó na foinsí seo a leanas:",
     "global_lei_foundation_company_registry": "— sonraí chlár cuideachtaí an Global LEI Foundation",
     "eu_public_procurement_notices": "— fógraí soláthair phoiblí an AE agus dámhachtainí conartha",
     "eu_cohesion_policy_project_funding": "— maoiniú tionscadal beartais comhtháthaithe an AE",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Chun torthaí cuardaigh in aice leat a chur ar dtús, fiafraíonn an leathanach cuardaigh dár bhfreastalaí cén réigiún ina bhfuil tú, is dócha. Lorgaíonn an freastalaí do sheoladh IP i mbunachar sonraí a choinnítear ar ár bhfreastalaithe féin (IP to City Lite le DB-IP, faoi CC BY 4.0), ionas nach bhfaigheann aon seirbhís sheachtrach é, agus freagraíonn sé le réigiún. Ní shábháiltear an cuardach sin.",
     "location_use": "Ansin seolann do bhrabhsálaí an réigiún le gach cuardach: rangaítear torthaí ón réigiún sin níos airde, agus ní fhágtar aon rud ar lár. Ní choinnítear an réigiún i logaí ár bhfreastalaí. Ar an leathanach cuardaigh is féidir leat réigiún eile a roghnú nó an ghné seo a mhúchadh; fanann an rogha sin i do bhrabhsálaí.",
     "location_basis": "leas dlisteanach torthaí ábhartha a thaispeáint duit (Airt. 6(1)(f) RGCS).",
-    "exercise_rights_contact": "Chun aon cheann de na cearta seo a fheidhmiú, déan teagmháil linn ag {email}."
+    "exercise_rights_contact": "Chun aon cheann de na cearta seo a fheidhmiú, déan teagmháil linn ag {email}.",
+    "national_company_registers": "Cláir náisiúnta comhlachtaí",
+    "national_company_registers_desc": "— comhlachtaí lena scairshealbhóirí agus lena gcomhaltaí boird, daoine san áireamh (Clár Fiontar na Laitvia)",
+    "market_authority_filings": "Comhdaithe chuig údaráis mhargaidh",
+    "market_authority_filings_desc": "— sealúchais fhógartha i gcomhlachtaí liostaithe, daoine san áireamh (AMF na Fraince)",
+    "people_in_the_graph": "Maidir le duine, taispeánann Dargle an t-ainm, an náisiúntacht nó an tír, agus na róil agus na sealúchais a luann an fhoinse. Ní thaispeántar aitheantóirí a fhoilsíonn clár chun daoine a idirdhealú, amhail uimhreacha aitheantais náisiúnta agus dátaí breithe."
   },
   "procurement_theme": {
     "public_procurement": "Soláthar Poiblí",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Cé leis na cuideachtaí in {country}",
-    "lead": "An úinéireacht idir cuideachtaí atá ar eolas ag Dargle: scairshealbhóirí a ainmnítear i gcláir náisiúnta gnó, agus na máthairchuideachtaí a thuairiscíonn cuideachtaí do GLEIF. Ní lódáiltear úinéirí ar daoine iad.",
+    "lead": "Cé leis na comhlachtaí agus cé a stiúrann iad, chomh fada agus is eol do Dargle: scairshealbhóirí agus comhaltaí boird ainmnithe i gcláir náisiúnta gnó, sealbhóirí a fógraíodh d'údaráis mhargaidh, agus na máthairchomhlachtaí a thuairiscíonn comhlachtaí do GLEIF.",
     "kpi_companies": "Cuideachtaí in Dargle",
     "kpi_owned": "Le cuideachta úinéara aitheanta",
     "of_companies": "{share} díobh",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Cuideachtaí in {country} a bhfuil úinéir acu i ngach tír.",
     "owners_n": "úinéirí: {n}",
     "unknown_note": "I gcás {n} cuideachta, ní thugann easpórtáil an chláir tír na n-úinéirí; ní chomhairtear mar choigríche iad.",
-    "lower_bound": "Is íosmhéid gach figiúr: ní chomhairtear ach cuideachtaí atá ar eolas ag Dargle, agus fágtar úinéirí ar daoine iad ar lár d'aon ghnó.",
+    "lower_bound": "Is íosmhéid gach figiúr: ní áirítear ach comhlachtaí atá ag Dargle, agus ní ainmníonn ach na tíortha a luchtaíonn Dargle a gcláir a scairshealbhóirí agus a gcomhaltaí boird.",
     "sources": "Foinsí:",
     "empty": "Níl aon úinéireacht idir cuideachtaí ar eolas ag Dargle fós do {country}.",
-    "load_error": "Níorbh fhéidir na sonraí úinéireachta a lódáil."
+    "load_error": "Níorbh fhéidir na sonraí úinéireachta a lódáil.",
+    "kpi_people_owned": "Le duine i measc na scairshealbhóirí",
+    "kpi_people_directed": "Le duine ar an mbord",
+    "people_n": "{n} duine"
   },
   "widget_node": {
     "remove_widget": "Bain an ghiuirléid"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Infheistíocht phoiblí"
+  },
+  "company_ownership": {
+    "load_error": "Níorbh fhéidir na sonraí úinéireachta a luchtú.",
+    "empty": "Níl úinéirí, comhaltaí boird ná grúpa ar eolas ag Dargle don chomhlacht seo fós.",
+    "owners": "Úinéirí",
+    "owners_lead": "Cé aige a bhfuil scaireanna sa chomhlacht seo, mar a luann gach foinse é. Is é an sealbhas fógartha an fógra is déanaí ón sealbhóir, agus taispeántar é lena dháta; ní shuimítear sealúchais.",
+    "holdings": "Sealúchais",
+    "holdings_lead": "Comhlachtaí a bhfuil scaireanna ag an gcomhlacht seo iontu.",
+    "board_seats": "Suíocháin boird in áiteanna eile",
+    "parents": "Máthairchomhlachtaí",
+    "subsidiaries": "Fochuideachtaí ({n})",
+    "direct": "díreach",
+    "ultimate": "deiridh",
+    "declared": "Athruithe fógartha",
+    "declared_lead": "Fógraí faoi thairseacha a thrasnú maidir leis an gcomhlacht seo, an ceann is nuaí ar dtús, gach ceann lena dhoiciméad.",
+    "col_holder": "Sealbhóir",
+    "col_company": "Comhlacht",
+    "col_name": "Ainm",
+    "col_country": "Tír",
+    "col_stake": "Sealbhas",
+    "col_source": "Foinse",
+    "col_role": "Ról",
+    "col_date": "Dáta",
+    "col_change": "Athrú",
+    "col_thresholds": "Tairseacha trasnaithe",
+    "col_after": "Sealbhas ina dhiaidh",
+    "notice": "Fógra",
+    "pct_capital": "{pct} den chaipiteal",
+    "pct_votes": "{pct} de na vótaí",
+    "nominal": "ainmniúil {value} {currency}",
+    "as_of": "amhail {date}",
+    "showing": "{shown} as {total} á dtaispeáint.",
+    "show_former": "Taispeáin iarbhaill ({n})",
+    "hide_former": "Folaigh iarbhaill",
+    "up": "trasnaithe aníos",
+    "down": "trasnaithe síos",
+    "see_ownership": "Féach ar an úinéireacht",
+    "source_amf": "Fógra AMF",
+    "source_lv": "Clár na Laitvia"
   }
 }

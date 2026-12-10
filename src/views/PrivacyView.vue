@@ -20,8 +20,10 @@ onMounted(() => { document.title = 'Privacy Policy — Dargle' })
       <li><strong>{{ $t('privacy.kohesio') }}</strong> {{ $t('privacy.eu_cohesion_policy_project_funding') }}</li>
       <li><strong>{{ $t('privacy.eu_transparency_register') }}</strong> {{ $t('privacy.lobbying_organisations_registered_with_eu') }}</li>
       <li><strong>{{ $t('privacy.eu_consolidated_sanctions_list') }}</strong> {{ $t('privacy.sanctioned_entities_only') }}</li>
+      <li><strong>{{ $t('privacy.national_company_registers') }}</strong> {{ $t('privacy.national_company_registers_desc') }}</li>
+      <li><strong>{{ $t('privacy.market_authority_filings') }}</strong> {{ $t('privacy.market_authority_filings_desc') }}</li>
     </ul>
-    <p>{{ $t('privacy.no_personal_data_of_individuals_is_store') }}</p>
+    <p data-testid="privacy-people">{{ $t('privacy.people_in_the_graph') }}</p>
 
     <h2>{{ $t('privacy.your_account_data') }}</h2>
     <p>{{ $t('privacy.when_you_sign_in_we_collect_and_store') }}</p>

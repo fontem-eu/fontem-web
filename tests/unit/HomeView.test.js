@@ -177,6 +177,21 @@ describe('HomeView (ticker-detail host)', () => {
     expect(groupKeys).not.toContain('analysis')
   })
 
+  it('puts Ownership right after Profile in the overview group', async () => {
+    const { wrapper } = await mountAt('/company/GID-1/ownership')
+    const overview = wrapper.findComponent({ name: 'DataViewSelector' }).props('groups')
+      .find((g) => g.key === 'overview')
+    expect(overview.views.map((v) => v.key)).toEqual(['profile', 'ownership', 'graph', 'discussions'])
+    expect(wrapper.findComponent({ name: 'TickerFinancials' }).props('view')).toBe('ownership')
+  })
+
+  it('has no Ownership tab on an /authority URL (it is read by a company gmr_id)', async () => {
+    const { wrapper } = await mountAt('/authority/AUTH-1')
+    const overview = wrapper.findComponent({ name: 'DataViewSelector' }).props('groups')
+      .find((g) => g.key === 'overview')
+    expect(overview.views.map((v) => v.key)).not.toContain('ownership')
+  })
+
   it('does NOT include the gmr-long sub-view in any DataViewSelector group', async () => {
     const { wrapper } = await mountAt('/c/AAPL/fundamentals')
     const sel = wrapper.findComponent({ name: 'DataViewSelector' })

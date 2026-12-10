@@ -1711,7 +1711,8 @@
     "contracts": "Contracte",
     "business_map": "Hartă de afaceri",
     "discussions": "Discuții",
-    "no_financial_data": "Nu există date financiare disponibile pentru această entitate."
+    "no_financial_data": "Nu există date financiare disponibile pentru această entitate.",
+    "ownership": "Acționariat"
   },
   "income": {
     "revenue_amp_net_income": "Venituri &amp; profit net"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Lista consolidată a sancțiunilor UE",
     "eu_transparency_register": "Registrul de transparență UE",
     "kohesio": "Kohesio",
-    "last_updated": "Ultima actualizare: noiembrie 2026",
+    "last_updated": "Ultima actualizare: decembrie 2026",
     "legal_basis": "Temei juridic:",
-    "no_personal_data_of_individuals_is_store": "Nu sunt stocate date personale ale persoanelor fizice în graful de cunoștințe.",
     "port": "Portabilitate",
     "privacy_policy": "Politica de confidențialitate",
     "rectify": "Rectificare",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle este o platformă de transparență civică ce conectează datele privind achizițiile publice din UE, registrele de proprietate corporativă și finanțările din politica de coeziune într-un singur graf de cunoștințe. Scopul său este de a facilita explorarea și înțelegerea cheltuielilor publice și a structurilor corporative.",
     "data_in_the_knowledge_graph": "2. Datele din graful de cunoștințe",
     "legal_entities": "persoane juridice",
-    "companies_public_authorities_and_organis": "(companii, autorități publice și organizații) — nu persoane fizice. Agregăm date disponibile public din următoarele surse:",
+    "companies_public_authorities_and_organis": "(companii, autorități publice și organizații) și persoanelor pe care registrele publice le numesc drept asociați, administratori sau deținători declarați ai acestora. Agregăm date disponibile public din următoarele surse:",
     "global_lei_foundation_company_registry": "— date din registrul de companii al Global LEI Foundation",
     "eu_public_procurement_notices": "— anunțuri de achiziții publice și atribuiri de contracte din UE",
     "eu_cohesion_policy_project_funding": "— finanțarea proiectelor din politica de coeziune a UE",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Pentru a afișa mai întâi rezultatele căutării din apropierea dvs., pagina de căutare întreabă serverul nostru în ce regiune vă aflați probabil. Serverul caută adresa dvs. IP într-o bază de date păstrată pe propriile noastre servere (IP to City Lite de la DB-IP, sub licența CC BY 4.0), astfel încât niciun serviciu extern nu o primește, și răspunde cu o regiune. Această interogare nu este salvată.",
     "location_use": "Apoi browserul dvs. trimite regiunea odată cu fiecare căutare: rezultatele din acea regiune sunt clasate mai sus și nu este omis nimic. Regiunea nu este înregistrată în jurnalele serverului nostru. Pe pagina de căutare puteți alege o altă regiune sau puteți dezactiva această funcție; alegerea rămâne în browserul dvs.",
     "location_basis": "interesul legitim de a vă afișa rezultate relevante (art. 6 alin. (1) lit. (f) din RGPD).",
-    "exercise_rights_contact": "Pentru a exercita oricare dintre aceste drepturi, contactați-ne la {email}."
+    "exercise_rights_contact": "Pentru a exercita oricare dintre aceste drepturi, contactați-ne la {email}.",
+    "national_company_registers": "Registrele naționale ale comerțului",
+    "national_company_registers_desc": "— companii cu asociații și administratorii lor, inclusiv persoane (Registrul întreprinderilor din Letonia)",
+    "market_authority_filings": "Declarații către autoritățile de piață",
+    "market_authority_filings_desc": "— participații declarate în societăți cotate, inclusiv persoane (AMF din Franța)",
+    "people_in_the_graph": "Pentru o persoană, Dargle afișează numele, cetățenia sau țara, precum și funcțiile și participațiile indicate de sursă. Identificatorii pe care un registru îi publică pentru a deosebi persoanele, cum ar fi codurile numerice personale și datele nașterii, nu sunt afișați."
   },
   "procurement_theme": {
     "public_procurement": "Achiziții publice",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Cui aparțin firmele din {country}",
-    "lead": "Proprietatea între firme pe care o cunoaște Dargle: asociații menționați în registrele naționale ale comerțului și societățile-mamă pe care firmele le raportează la GLEIF. Proprietarii care sunt persoane nu sunt încărcați.",
+    "lead": "Cine deține și conduce companiile, în măsura în care știe Dargle: asociații și administratorii numiți în registrele naționale ale comerțului, deținătorii declarați autorităților de piață și societățile-mamă pe care companiile le raportează la GLEIF.",
     "kpi_companies": "Firme în Dargle",
     "kpi_owned": "Cu o firmă proprietară cunoscută",
     "of_companies": "{share} dintre ele",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Firme din {country} cu un proprietar în fiecare țară.",
     "owners_n": "proprietari: {n}",
     "unknown_note": "La {n} firme, exportul registrului nu indică țara proprietarilor; nu sunt numărate ca străine.",
-    "lower_bound": "Fiecare cifră este un minim: contează doar firmele pe care Dargle le cunoaște, iar proprietarii care sunt persoane sunt excluși intenționat.",
+    "lower_bound": "Fiecare cifră este o limită inferioară: se numără doar companiile pe care Dargle le cunoaște și doar țările ale căror registre le încarcă Dargle își numesc asociații și administratorii.",
     "sources": "Surse:",
     "empty": "Dargle nu cunoaște încă proprietate între firme pentru {country}.",
-    "load_error": "Datele despre proprietate nu au putut fi încărcate."
+    "load_error": "Datele despre proprietate nu au putut fi încărcate.",
+    "kpi_people_owned": "Cu o persoană printre asociați",
+    "kpi_people_directed": "Cu o persoană în consiliu",
+    "people_n": "{n} persoane"
   },
   "widget_node": {
     "remove_widget": "Elimină widgetul"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Investiții publice"
+  },
+  "company_ownership": {
+    "load_error": "Datele despre acționariat nu au putut fi încărcate.",
+    "empty": "Dargle nu cunoaște încă proprietari, administratori sau grup pentru această companie.",
+    "owners": "Proprietari",
+    "owners_lead": "Cine deține participații în această companie, așa cum indică fiecare sursă. O participație declarată este ultima declarație a deținătorului, afișată cu data ei; participațiile nu se adună.",
+    "holdings": "Participații",
+    "holdings_lead": "Companii în care această companie deține participații.",
+    "board_seats": "Mandate în alte consilii",
+    "parents": "Societăți-mamă",
+    "subsidiaries": "Filiale ({n})",
+    "direct": "directă",
+    "ultimate": "finală",
+    "declared": "Modificări declarate",
+    "declared_lead": "Notificări privind depășirea pragurilor referitoare la această companie, cele mai recente primele, fiecare cu documentul ei.",
+    "col_holder": "Deținător",
+    "col_company": "Companie",
+    "col_name": "Nume",
+    "col_country": "Țară",
+    "col_stake": "Participație",
+    "col_source": "Sursă",
+    "col_role": "Funcție",
+    "col_date": "Dată",
+    "col_change": "Modificare",
+    "col_thresholds": "Praguri depășite",
+    "col_after": "Deținere după",
+    "notice": "Notificare",
+    "pct_capital": "{pct} din capital",
+    "pct_votes": "{pct} din voturi",
+    "nominal": "nominal {value} {currency}",
+    "as_of": "la {date}",
+    "showing": "Se afișează {shown} din {total}.",
+    "show_former": "Afișează foștii ({n})",
+    "hide_former": "Ascunde foștii",
+    "up": "depășire în sus",
+    "down": "depășire în jos",
+    "see_ownership": "Vezi acționariatul",
+    "source_amf": "Declarație AMF",
+    "source_lv": "Registrul leton"
   }
 }

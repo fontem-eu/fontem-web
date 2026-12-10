@@ -1711,7 +1711,8 @@
     "contracts": "Ugovori",
     "business_map": "Poslovna karta",
     "discussions": "Rasprave",
-    "no_financial_data": "Za ovaj entitet nema dostupnih financijskih podataka."
+    "no_financial_data": "Za ovaj entitet nema dostupnih financijskih podataka.",
+    "ownership": "Vlasništvo"
   },
   "income": {
     "revenue_amp_net_income": "Prihod &amp; neto dobit"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Konsolidirani popis sankcija EU",
     "eu_transparency_register": "Registar transparentnosti EU",
     "kohesio": "Kohesio",
-    "last_updated": "Posljednje ažuriranje: studeni 2026.",
+    "last_updated": "Posljednje ažuriranje: prosinac 2026.",
     "legal_basis": "Pravna osnova:",
-    "no_personal_data_of_individuals_is_store": "Osobni podaci pojedinaca ne pohranjuju se u grafu znanja.",
     "port": "Prenosivost",
     "privacy_policy": "Pravila privatnosti",
     "rectify": "Ispravak",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle je platforma za građansku transparentnost koja povezuje podatke o javnoj nabavi EU-a, registre vlasništva nad trgovačkim društvima i sredstva kohezijske politike u jedinstveni graf znanja. Cilj joj je učiniti javnu potrošnju i korporativne strukture lakšima za istraživanje i razumijevanje.",
     "data_in_the_knowledge_graph": "2. Podaci u grafu znanja",
     "legal_entities": "pravne osobe",
-    "companies_public_authorities_and_organis": "(trgovačka društva, javna tijela i organizacije) — ne fizičke osobe. Prikupljamo javno dostupne podatke iz sljedećih izvora:",
+    "companies_public_authorities_and_organis": "(društva, tijela javne vlasti i organizacije) te na osobe koje javni registri navode kao njihove članove, članove uprave ili prijavljene imatelje. Prikupljamo javno dostupne podatke iz sljedećih izvora:",
     "global_lei_foundation_company_registry": "— podaci registra trgovačkih društava Global LEI Foundation",
     "eu_public_procurement_notices": "— obavijesti o javnoj nabavi EU-a i dodjele ugovora",
     "eu_cohesion_policy_project_funding": "— financiranje projekata kohezijske politike EU-a",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Kako bi se rezultati pretraživanja u vašoj blizini prikazivali prvi, stranica za pretraživanje pita naš poslužitelj u kojoj se regiji vjerojatno nalazite. Poslužitelj traži vašu IP adresu u bazi podataka koja se čuva na našim vlastitim poslužiteljima (IP to City Lite tvrtke DB-IP, pod licencijom CC BY 4.0), tako da je nijedna vanjska usluga ne prima, i odgovara regijom. Taj se upit ne sprema.",
     "location_use": "Vaš preglednik zatim šalje regiju uz svako pretraživanje: rezultati iz te regije rangiraju se više, a ništa se ne izostavlja. Regija se ne bilježi u zapisnicima našeg poslužitelja. Na stranici za pretraživanje možete odabrati drugu regiju ili isključiti ovu značajku; taj izbor ostaje u vašem pregledniku.",
     "location_basis": "legitimni interes prikazivanja relevantnih rezultata (čl. 6. st. 1. t. (f) GDPR-a).",
-    "exercise_rights_contact": "Za ostvarivanje bilo kojeg od ovih prava obratite nam se na {email}."
+    "exercise_rights_contact": "Za ostvarivanje bilo kojeg od ovih prava obratite nam se na {email}.",
+    "national_company_registers": "Nacionalni sudski registri",
+    "national_company_registers_desc": "— društva s članovima i članovima uprave, uključujući osobe (latvijski registar poduzeća)",
+    "market_authority_filings": "Prijave tijelima za nadzor tržišta",
+    "market_authority_filings_desc": "— prijavljeni udjeli u uvrštenim društvima, uključujući osobe (francuski AMF)",
+    "people_in_the_graph": "Za osobu Dargle prikazuje ime, državljanstvo ili državu te funkcije i udjele koje navodi izvor. Identifikatori koje registar objavljuje radi razlikovanja osoba, poput nacionalnih identifikacijskih brojeva i datuma rođenja, ne prikazuju se."
   },
   "procurement_theme": {
     "public_procurement": "Javna nabava",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Tko posjeduje tvrtke u zemlji {country}",
-    "lead": "Vlasništvo među tvrtkama koje Dargle poznaje: članovi društva navedeni u nacionalnim sudskim registrima i matična društva koja tvrtke prijavljuju GLEIF-u. Vlasnici koji su osobe ne učitavaju se.",
+    "lead": "Tko posjeduje i vodi društva, koliko Dargle zna: članovi i članovi uprave navedeni u nacionalnim sudskim registrima, imatelji prijavljeni tijelima za nadzor tržišta i matična društva koja društva prijavljuju GLEIF-u.",
     "kpi_companies": "Tvrtke u Dargleu",
     "kpi_owned": "S poznatom tvrtkom kao vlasnikom",
     "of_companies": "{share} od njih",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Tvrtke u zemlji {country} s vlasnikom u pojedinoj zemlji.",
     "owners_n": "vlasnika: {n}",
     "unknown_note": "Za {n} tvrtki izvoz registra ne navodi zemlju vlasnika; ne broje se kao strane.",
-    "lower_bound": "Svaki je broj donja granica: broje se samo tvrtke koje Dargle poznaje, a vlasnici koji su osobe namjerno su izostavljeni.",
+    "lower_bound": "Svaki je broj donja granica: broje se samo društva koja Dargle poznaje, a samo države čije registre Dargle učitava navode svoje članove i članove uprave.",
     "sources": "Izvori:",
     "empty": "Dargle još ne poznaje vlasništvo među tvrtkama za zemlju {country}.",
-    "load_error": "Podatke o vlasništvu nije bilo moguće učitati."
+    "load_error": "Podatke o vlasništvu nije bilo moguće učitati.",
+    "kpi_people_owned": "S osobom među članovima društva",
+    "kpi_people_directed": "S osobom u upravi",
+    "people_n": "{n} osoba"
   },
   "widget_node": {
     "remove_widget": "Ukloni widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Javna ulaganja"
+  },
+  "company_ownership": {
+    "load_error": "Podaci o vlasništvu nisu se mogli učitati.",
+    "empty": "Dargle još ne poznaje vlasnike, članove uprave ni grupu ovog društva.",
+    "owners": "Vlasnici",
+    "owners_lead": "Tko drži udjele u ovom društvu, kako navodi svaki izvor. Prijavljeni udio posljednja je prijava imatelja i prikazuje se s datumom; udjeli se ne zbrajaju.",
+    "holdings": "Ulaganja",
+    "holdings_lead": "Društva u kojima ovo društvo drži udjele.",
+    "board_seats": "Mjesta u drugim upravama",
+    "parents": "Matična društva",
+    "subsidiaries": "Ovisna društva ({n})",
+    "direct": "izravno",
+    "ultimate": "krajnje",
+    "declared": "Prijavljene promjene",
+    "declared_lead": "Obavijesti o prelasku pragova za ovo društvo, najnovije prve, svaka sa svojim dokumentom.",
+    "col_holder": "Imatelj",
+    "col_company": "Društvo",
+    "col_name": "Ime",
+    "col_country": "Država",
+    "col_stake": "Udio",
+    "col_source": "Izvor",
+    "col_role": "Funkcija",
+    "col_date": "Datum",
+    "col_change": "Promjena",
+    "col_thresholds": "Prijeđeni pragovi",
+    "col_after": "Udio nakon",
+    "notice": "Obavijest",
+    "pct_capital": "{pct} kapitala",
+    "pct_votes": "{pct} glasova",
+    "nominal": "nominalno {value} {currency}",
+    "as_of": "na dan {date}",
+    "showing": "Prikazano {shown} od {total}.",
+    "show_former": "Prikaži bivše ({n})",
+    "hide_former": "Sakrij bivše",
+    "up": "prijelaz prema gore",
+    "down": "prijelaz prema dolje",
+    "see_ownership": "Pogledaj vlasništvo",
+    "source_amf": "Prijava AMF-u",
+    "source_lv": "Latvijski registar"
   }
 }

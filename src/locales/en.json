@@ -1711,7 +1711,8 @@
     "contracts": "Contracts",
     "business_map": "Business Map",
     "discussions": "Discussions",
-    "no_financial_data": "No financial data available for this entity."
+    "no_financial_data": "No financial data available for this entity.",
+    "ownership": "Ownership"
   },
   "income": {
     "revenue_amp_net_income": "Revenue &amp; Net Income"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU Consolidated Sanctions List",
     "eu_transparency_register": "EU Transparency Register",
     "kohesio": "Kohesio",
-    "last_updated": "Last updated: November 2026",
+    "last_updated": "Last updated: December 2026",
     "legal_basis": "Legal basis:",
-    "no_personal_data_of_individuals_is_store": "No personal data of individuals is stored in the knowledge graph.",
     "port": "Port",
     "privacy_policy": "Privacy Policy",
     "rectify": "Rectify",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle is a civic transparency platform that connects EU public procurement data, corporate ownership registries, and cohesion policy funding into a single knowledge graph. Its goal is to make public spending and corporate structures easier to explore and understand.",
     "data_in_the_knowledge_graph": "2. Data in the knowledge graph",
     "legal_entities": "legal entities",
-    "companies_public_authorities_and_organis": "(companies, public authorities, and organisations) — not natural persons. We aggregate publicly available data from the following sources:",
+    "companies_public_authorities_and_organis": "(companies, public authorities and organisations), and to the people public registers name as their shareholders, board members or declared holders. We aggregate publicly available data from the following sources:",
     "global_lei_foundation_company_registry": "— Global LEI Foundation company registry data",
     "eu_public_procurement_notices": "— EU public procurement notices and contract awards",
     "eu_cohesion_policy_project_funding": "— EU cohesion policy project funding",
@@ -2347,7 +2347,12 @@
     "location_estimate": "To put search results near you first, the search page asks our server which region you are probably in. The server looks up your IP address in a database kept on our own servers (DB-IP's IP to City Lite, under CC BY 4.0), so no outside service receives it, and answers with a region. The lookup is not saved.",
     "location_use": "Your browser then sends the region with each search: results there rank higher, and nothing is left out. The region is kept out of our server logs. On the search page you can pick another region or turn this off; that choice stays in your browser.",
     "location_basis": "legitimate interest in showing you relevant results (Art. 6(1)(f) GDPR).",
-    "exercise_rights_contact": "To exercise any of these rights, contact us at {email}."
+    "exercise_rights_contact": "To exercise any of these rights, contact us at {email}.",
+    "national_company_registers": "National company registers",
+    "national_company_registers_desc": "— companies with their shareholders and board members, people included (Latvia's Register of Enterprises)",
+    "market_authority_filings": "Market authority filings",
+    "market_authority_filings_desc": "— holdings declared in listed companies, people included (France's AMF)",
+    "people_in_the_graph": "For a person, Dargle shows the name, nationality or country, and the roles and holdings the source states. Identifiers a register publishes to tell people apart, such as national ID numbers and birth dates, are not shown."
   },
   "procurement_theme": {
     "public_procurement": "Public Procurement",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Who owns companies in {country}",
-    "lead": "Ownership between companies that Dargle holds: shareholders named in national business registers, and the parents companies report to GLEIF. Owners who are people are not loaded.",
+    "lead": "Who owns and runs companies, as far as Dargle knows: shareholders and board members named in national business registers, holders declared to market authorities, and the parents companies report to GLEIF.",
     "kpi_companies": "Companies in Dargle",
     "kpi_owned": "With a known company owner",
     "of_companies": "{share} of them",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Companies in {country} with an owner in each country.",
     "owners_n": "owners: {n}",
     "unknown_note": "{n} companies have owners whose country the register export does not give; they are not counted as abroad.",
-    "lower_bound": "Every figure is a lower bound: only companies that Dargle holds count, and owners who are people are left out by design.",
+    "lower_bound": "Every figure is a lower bound: only companies that Dargle holds count, and only countries whose registers Dargle loads name their shareholders and board members.",
     "sources": "Sources:",
     "empty": "Dargle holds no ownership between companies for {country} yet.",
-    "load_error": "The ownership figures could not be loaded."
+    "load_error": "The ownership figures could not be loaded.",
+    "kpi_people_owned": "With a person among the shareholders",
+    "kpi_people_directed": "With a person on the board",
+    "people_n": "{n} people"
   },
   "widget_node": {
     "remove_widget": "Remove widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Public investment"
+  },
+  "company_ownership": {
+    "load_error": "The ownership data could not be loaded.",
+    "empty": "Dargle knows no owners, board members or group for this company yet.",
+    "owners": "Owners",
+    "owners_lead": "Who holds shares in this company, as each source states it. A declared stake is the holder's latest declaration, shown with its date; stakes are not added up.",
+    "holdings": "Holdings",
+    "holdings_lead": "Companies this company holds shares in.",
+    "board_seats": "Board seats elsewhere",
+    "parents": "Parent companies",
+    "subsidiaries": "Subsidiaries ({n})",
+    "direct": "direct",
+    "ultimate": "ultimate",
+    "declared": "Declared changes",
+    "declared_lead": "Threshold-crossing notices filed about this company, newest first, each with its document.",
+    "col_holder": "Holder",
+    "col_company": "Company",
+    "col_name": "Name",
+    "col_country": "Country",
+    "col_stake": "Stake",
+    "col_source": "Source",
+    "col_role": "Role",
+    "col_date": "Date",
+    "col_change": "Change",
+    "col_thresholds": "Thresholds crossed",
+    "col_after": "Held after",
+    "notice": "Notice",
+    "pct_capital": "{pct} of capital",
+    "pct_votes": "{pct} of votes",
+    "nominal": "nominal {value} {currency}",
+    "as_of": "as of {date}",
+    "showing": "Showing {shown} of {total}.",
+    "show_former": "Show former ({n})",
+    "hide_former": "Hide former",
+    "up": "crossed upward",
+    "down": "crossed downward",
+    "see_ownership": "See Ownership",
+    "source_amf": "AMF declaration",
+    "source_lv": "Latvian register"
   }
 }

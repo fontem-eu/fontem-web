@@ -28,7 +28,7 @@ const MARTINS = {
       role: 'BOARD_MEMBER', start_date: '2009-03-01', end_date: '2014-06-30', current: false },
     { kind: 'owner', gmr_id: 'c-1', company_name: 'SIA Rīgas Koki', country: 'LVA',
       shares_count: 600, shares_currency: 'EUR', start_date: '2019-05-02', end_date: null,
-      current: true },
+      current: true, source_dataset: 'lv_business_register' },
   ],
 }
 
@@ -72,6 +72,27 @@ describe('PersonView', () => {
     const seats = w.findAll('[data-testid="person-board-seat"]')
     expect(seats[1].find('[data-testid="person-former"]').exists()).toBe(true)
     expect(seats[0].find('[data-testid="person-former"]').exists()).toBe(false)
+  })
+
+  it('shows a declared stake by its percentages and date, and names each source', async () => {
+    api.getPerson.mockResolvedValue({
+      person: { gmr_id: 'p-9', name: 'Bernard Arnault', source_dataset: 'amf-bdif' },
+      roles: [{ kind: 'owner', gmr_id: 'lvmh', company_name: 'LVMH', pct_capital: 0.3,
+        pct_votes: 0.2, shares: 1_500_000, as_of: '2026-11-26', current: true,
+        source_dataset: 'amf-bdif' }],
+    })
+    const w = await mountView('p-9')
+    const stake = w.find('[data-testid="person-shareholding"]')
+    expect(stake.text()).toContain('0.3% of capital')
+    expect(stake.text()).toContain('0.2% of votes')
+    expect(stake.text()).toContain('as of 2026-11-26')
+    expect(stake.find('[data-testid="person-stake-source"]').text()).toBe('AMF declaration')
+    expect(w.find('[data-testid="person-fact-register"]').text()).toBe('AMF declaration')
+  })
+
+  it('names the register a shareholding comes from', async () => {
+    const w = await mountView()
+    expect(w.find('[data-testid="person-stake-source"]').text()).toBe('Latvian register')
   })
 
   it('never shows a personal identifier', async () => {

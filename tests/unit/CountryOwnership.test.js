@@ -105,6 +105,24 @@ describe('Ownership tab', () => {
     expect(text(wrapper, 'ownership-unknown')).toContain('4,428 companies')
   })
 
+  it('counts the companies people own a stake in or sit on the board of', async () => {
+    api.getCountryOwnership.mockResolvedValue({
+      ...LATVIA,
+      people: { companies_owned: 175137, shareholders: 308916,
+        companies_directed: 184281, board_members: 187437 },
+    })
+    const { wrapper } = await mountAt('/country/LVA/ownership')
+    expect(text(wrapper, 'ownership-kpi-people_owned')).toContain('175,137')
+    expect(text(wrapper, 'ownership-kpi-people_owned')).toContain('308,916 people')
+    expect(text(wrapper, 'ownership-kpi-people_directed')).toContain('184,281')
+    expect(text(wrapper, 'ownership-kpi-people_directed')).toContain('187,437 people')
+  })
+
+  it('has no people figures where no register names them', async () => {
+    const { wrapper } = await mountAt('/country/LVA/ownership')
+    expect(wrapper.find('[data-testid="ownership-kpi-people_owned"]').exists()).toBe(false)
+  })
+
   it('lists the largest owners with where they are and how each is known', async () => {
     const { wrapper } = await mountAt('/country/LVA/ownership')
     const rows = wrapper.findAll('[data-testid="ownership-groups"] li')

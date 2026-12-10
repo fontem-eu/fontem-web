@@ -1711,7 +1711,8 @@
     "contracts": "Kontrakt",
     "business_map": "Företagskarta",
     "discussions": "Diskussioner",
-    "no_financial_data": "Inga finansiella data finns för den här entiteten."
+    "no_financial_data": "Inga finansiella data finns för den här entiteten.",
+    "ownership": "Ägande"
   },
   "income": {
     "revenue_amp_net_income": "Intäkter &amp; nettoresultat"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU:s konsoliderade sanktionslista",
     "eu_transparency_register": "EU-transparensregister",
     "kohesio": "Kohesio",
-    "last_updated": "Senast uppdaterad: november 2026",
+    "last_updated": "Senast uppdaterad: december 2026",
     "legal_basis": "Rättslig grund:",
-    "no_personal_data_of_individuals_is_store": "Inga personuppgifter om individer lagras i kunskapsgrafen.",
     "port": "Portabilitet",
     "privacy_policy": "Integritetspolicy",
     "rectify": "Rättelse",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle är en plattform för medborgerlig transparens som kopplar samman EU:s data om offentlig upphandling, register över företagsägande och finansiering inom sammanhållningspolitiken till en enda kunskapsgraf. Målet är att göra offentliga utgifter och företagsstrukturer enklare att utforska och förstå.",
     "data_in_the_knowledge_graph": "2. Data i kunskapsgrafen",
     "legal_entities": "juridiska personer",
-    "companies_public_authorities_and_organis": "(företag, offentliga myndigheter och organisationer) — inte fysiska personer. Vi aggregerar allmänt tillgänglig data från följande källor:",
+    "companies_public_authorities_and_organis": "(företag, offentliga myndigheter och organisationer) och till de personer som offentliga register anger som deras delägare, styrelseledamöter eller anmälda innehavare. Vi sammanställer offentligt tillgängliga uppgifter från följande källor:",
     "global_lei_foundation_company_registry": "— företagsregisterdata från Global LEI Foundation",
     "eu_public_procurement_notices": "— EU:s meddelanden om offentlig upphandling och kontraktstilldelningar",
     "eu_cohesion_policy_project_funding": "— projektfinansiering inom EU:s sammanhållningspolitik",
@@ -2347,7 +2347,12 @@
     "location_estimate": "För att visa sökresultat nära dig först frågar söksidan vår server vilken region du troligen befinner dig i. Servern slår upp din IP-adress i en databas som finns på våra egna servrar (DB-IP:s IP to City Lite, under CC BY 4.0), så att ingen extern tjänst tar emot den, och svarar med en region. Uppslaget sparas inte.",
     "location_use": "Din webbläsare skickar sedan med regionen vid varje sökning: resultat där rankas högre, och inget utelämnas. Regionen hålls utanför våra serverloggar. På söksidan kan du välja en annan region eller stänga av detta; det valet stannar i din webbläsare.",
     "location_basis": "berättigat intresse av att visa dig relevanta resultat (art. 6.1 f i GDPR).",
-    "exercise_rights_contact": "Kontakta oss på {email} för att utöva någon av dessa rättigheter."
+    "exercise_rights_contact": "Kontakta oss på {email} för att utöva någon av dessa rättigheter.",
+    "national_company_registers": "Nationella företagsregister",
+    "national_company_registers_desc": "— företag med delägare och styrelseledamöter, personer inräknade (Lettlands företagsregister)",
+    "market_authority_filings": "Anmälningar till marknadsmyndigheter",
+    "market_authority_filings_desc": "— anmälda innehav i börsnoterade bolag, personer inräknade (Frankrikes AMF)",
+    "people_in_the_graph": "För en person visar Dargle namn, medborgarskap eller land samt de roller och innehav som källan anger. Identifierare som ett register publicerar för att skilja personer åt, till exempel nationella identitetsnummer och födelsedatum, visas inte."
   },
   "procurement_theme": {
     "public_procurement": "Offentlig upphandling",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Vem som äger företagen i {country}",
-    "lead": "Ägande mellan företag som Dargle känner till: delägare som anges i nationella företagsregister och de moderbolag som företag rapporterar till GLEIF. Ägare som är personer laddas inte.",
+    "lead": "Vem som äger och leder företag, såvitt Dargle vet: delägare och styrelseledamöter i nationella företagsregister, innehavare anmälda till marknadsmyndigheter och de moderbolag som företag rapporterar till GLEIF.",
     "kpi_companies": "Företag i Dargle",
     "kpi_owned": "Med ett känt företag som ägare",
     "of_companies": "{share} av dem",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Företag i {country} med en ägare i respektive land.",
     "owners_n": "ägare: {n}",
     "unknown_note": "För {n} företag anger registerexporten inte ägarnas land; de räknas inte som utländska.",
-    "lower_bound": "Varje siffra är en undre gräns: bara företag som Dargle känner till räknas, och ägare som är personer utelämnas avsiktligt.",
+    "lower_bound": "Varje siffra är en nedre gräns: bara företag som Dargle har räknas, och bara länder vars register Dargle laddar anger delägare och styrelseledamöter.",
     "sources": "Källor:",
     "empty": "Dargle känner ännu inte till något ägande mellan företag för {country}.",
-    "load_error": "Ägaruppgifterna kunde inte laddas."
+    "load_error": "Ägaruppgifterna kunde inte laddas.",
+    "kpi_people_owned": "Med en person bland delägarna",
+    "kpi_people_directed": "Med en person i styrelsen",
+    "people_n": "{n} personer"
   },
   "widget_node": {
     "remove_widget": "Ta bort widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Offentliga investeringar"
+  },
+  "company_ownership": {
+    "load_error": "Ägardata kunde inte laddas.",
+    "empty": "Dargle känner ännu inte till några ägare, styrelseledamöter eller koncern för detta företag.",
+    "owners": "Ägare",
+    "owners_lead": "Vem som äger andelar i detta företag, så som varje källa anger det. Ett anmält innehav är innehavarens senaste anmälan och visas med datum; innehav summeras inte.",
+    "holdings": "Innehav",
+    "holdings_lead": "Företag som detta företag äger andelar i.",
+    "board_seats": "Styrelseuppdrag på andra håll",
+    "parents": "Moderbolag",
+    "subsidiaries": "Dotterbolag ({n})",
+    "direct": "direkt",
+    "ultimate": "yttersta",
+    "declared": "Anmälda förändringar",
+    "declared_lead": "Flaggningsanmälningar om detta företag, nyaste först, var och en med sitt dokument.",
+    "col_holder": "Innehavare",
+    "col_company": "Företag",
+    "col_name": "Namn",
+    "col_country": "Land",
+    "col_stake": "Andel",
+    "col_source": "Källa",
+    "col_role": "Roll",
+    "col_date": "Datum",
+    "col_change": "Förändring",
+    "col_thresholds": "Passerade gränser",
+    "col_after": "Innehav efter",
+    "notice": "Anmälan",
+    "pct_capital": "{pct} av kapitalet",
+    "pct_votes": "{pct} av rösterna",
+    "nominal": "nominellt {value} {currency}",
+    "as_of": "per {date}",
+    "showing": "Visar {shown} av {total}.",
+    "show_former": "Visa tidigare ({n})",
+    "hide_former": "Dölj tidigare",
+    "up": "passerad uppåt",
+    "down": "passerad nedåt",
+    "see_ownership": "Visa ägande",
+    "source_amf": "AMF-anmälan",
+    "source_lv": "Lettiskt register"
   }
 }

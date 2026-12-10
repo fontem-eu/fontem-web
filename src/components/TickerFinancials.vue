@@ -16,6 +16,7 @@ import ProfilePanel from './ProfilePanel.vue'
 import GraphExplorer from './GraphExplorer.vue'
 import EntityNutsMap from './EntityNutsMap.vue'
 import DiscussionsPanel from './discussions/DiscussionsPanel.vue'
+import OwnershipPanel from './OwnershipPanel.vue'
 
 const props = defineProps({
   symbol: { type: String, required: true },
@@ -220,7 +221,7 @@ async function loadData(sym) {
   }, 15000)
 
   try {
-    if (props.view === 'contracts' || props.view === 'graph') {
+    if (['contracts', 'graph', 'ownership'].includes(props.view)) {
       await _loadPanelOnlyView(sym, id)
       return
     }
@@ -611,6 +612,15 @@ function isFundNegative(year, key) {
     <template v-else-if="state === 'done' && view === 'graph'">
       <div data-testid="graph-panel-wrap">
         <GraphExplorer :entity-id="companyGmrId || symbol" />
+      </div>
+    </template>
+
+    <!-- ── Ownership ───────────────────────────────────────── -->
+    <!-- Owners, holdings, board, group and declared changes, read over the
+         company's twins by fontem-api /companies/:id/ownership. -->
+    <template v-else-if="state === 'done' && view === 'ownership'">
+      <div data-testid="ownership-panel-wrap">
+        <OwnershipPanel :gmr-id="companyGmrId || symbol" />
       </div>
     </template>
 

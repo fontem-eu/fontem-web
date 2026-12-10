@@ -1711,7 +1711,8 @@
     "contracts": "Contratos",
     "business_map": "Mapa de negócios",
     "discussions": "Discussões",
-    "no_financial_data": "Não há dados financeiros disponíveis para esta entidade."
+    "no_financial_data": "Não há dados financeiros disponíveis para esta entidade.",
+    "ownership": "Propriedade"
   },
   "income": {
     "revenue_amp_net_income": "Receita &amp; lucro líquido"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Lista consolidada de sanções da UE",
     "eu_transparency_register": "Registo de transparência da UE",
     "kohesio": "Kohesio",
-    "last_updated": "Última atualização: novembro de 2026",
+    "last_updated": "Última atualização: dezembro de 2026",
     "legal_basis": "Base jurídica:",
-    "no_personal_data_of_individuals_is_store": "Não são armazenados dados pessoais de indivíduos no grafo de conhecimento.",
     "port": "Portabilidade",
     "privacy_policy": "Política de privacidade",
     "rectify": "Retificar",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "A Dargle é uma plataforma de transparência cívica que interliga dados da contratação pública da UE, registos de propriedade empresarial e financiamento da política de coesão num único grafo de conhecimento. O seu objetivo é tornar a despesa pública e as estruturas empresariais mais fáceis de explorar e compreender.",
     "data_in_the_knowledge_graph": "2. Dados no grafo de conhecimento",
     "legal_entities": "pessoas coletivas",
-    "companies_public_authorities_and_organis": "(empresas, autoridades públicas e organizações) — não pessoas singulares. Agregamos dados publicamente disponíveis a partir das seguintes fontes:",
+    "companies_public_authorities_and_organis": "(empresas, autoridades públicas e organizações) e às pessoas que os registos públicos indicam como seus sócios, membros dos órgãos sociais ou titulares declarados. Agregamos dados públicos das seguintes fontes:",
     "global_lei_foundation_company_registry": "— dados do registo de empresas da Global LEI Foundation",
     "eu_public_procurement_notices": "— anúncios de contratação pública da UE e adjudicações de contratos",
     "eu_cohesion_policy_project_funding": "— financiamento de projetos da política de coesão da UE",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Para mostrar primeiro os resultados de pesquisa perto de si, a página de pesquisa pergunta ao nosso servidor em que região é provável que se encontre. O servidor procura o seu endereço IP numa base de dados guardada nos nossos próprios servidores (IP to City Lite da DB-IP, sob a licença CC BY 4.0), pelo que nenhum serviço externo o recebe, e responde com uma região. A consulta não é guardada.",
     "location_use": "O seu navegador envia depois a região com cada pesquisa: os resultados dessa região ficam mais bem posicionados e nada é excluído. A região é mantida fora dos registos do nosso servidor. Na página de pesquisa, pode escolher outra região ou desativar esta funcionalidade; essa escolha fica no seu navegador.",
     "location_basis": "interesse legítimo em mostrar-lhe resultados relevantes (art. 6.º, n.º 1, alínea f), do RGPD).",
-    "exercise_rights_contact": "Para exercer qualquer um destes direitos, contacte-nos através de {email}."
+    "exercise_rights_contact": "Para exercer qualquer um destes direitos, contacte-nos através de {email}.",
+    "national_company_registers": "Registos comerciais nacionais",
+    "national_company_registers_desc": "— empresas com os seus sócios e membros dos órgãos sociais, incluindo pessoas (Registo de Empresas da Letónia)",
+    "market_authority_filings": "Comunicações às autoridades de mercado",
+    "market_authority_filings_desc": "— participações declaradas em sociedades cotadas, incluindo pessoas (AMF de França)",
+    "people_in_the_graph": "Para uma pessoa, o Dargle mostra o nome, a nacionalidade ou o país, e os cargos e participações que a fonte indica. Os identificadores que um registo publica para distinguir pessoas, como números de identificação nacionais e datas de nascimento, não são mostrados."
   },
   "procurement_theme": {
     "public_procurement": "Contratação pública",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Quem detém as empresas em {country}",
-    "lead": "A propriedade entre empresas que a Dargle conhece: sócios indicados nos registos comerciais nacionais e as empresas-mãe declaradas à GLEIF. Os proprietários que são pessoas não são carregados.",
+    "lead": "Quem detém e dirige as empresas, tanto quanto o Dargle sabe: sócios e membros dos órgãos sociais indicados nos registos comerciais nacionais, titulares declarados às autoridades de mercado e as empresas-mãe que as empresas comunicam à GLEIF.",
     "kpi_companies": "Empresas na Dargle",
     "kpi_owned": "Com uma empresa proprietária conhecida",
     "of_companies": "{share} delas",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Empresas em {country} com um proprietário em cada país.",
     "owners_n": "proprietários: {n}",
     "unknown_note": "Em {n} empresas a exportação do registo não indica o país dos proprietários; não são contadas como estrangeiras.",
-    "lower_bound": "Cada número é um mínimo: só contam as empresas que a Dargle conhece, e os proprietários que são pessoas ficam de fora de propósito.",
+    "lower_bound": "Cada valor é um mínimo: só contam as empresas que o Dargle conhece, e só os países cujos registos o Dargle carrega indicam os sócios e membros dos órgãos sociais.",
     "sources": "Fontes:",
     "empty": "A Dargle ainda não conhece propriedade entre empresas para {country}.",
-    "load_error": "Não foi possível carregar os dados de propriedade."
+    "load_error": "Não foi possível carregar os dados de propriedade.",
+    "kpi_people_owned": "Com uma pessoa entre os sócios",
+    "kpi_people_directed": "Com uma pessoa nos órgãos sociais",
+    "people_n": "{n} pessoas"
   },
   "widget_node": {
     "remove_widget": "Remover widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Investimento público"
+  },
+  "company_ownership": {
+    "load_error": "Não foi possível carregar os dados de propriedade.",
+    "empty": "O Dargle ainda não conhece proprietários, membros dos órgãos sociais nem grupo para esta empresa.",
+    "owners": "Proprietários",
+    "owners_lead": "Quem detém participações nesta empresa, tal como cada fonte indica. Uma participação declarada é a última declaração do titular, mostrada com a respetiva data; as participações não são somadas.",
+    "holdings": "Participações",
+    "holdings_lead": "Empresas em que esta empresa detém participações.",
+    "board_seats": "Cargos noutros órgãos",
+    "parents": "Empresas-mãe",
+    "subsidiaries": "Filiais ({n})",
+    "direct": "direta",
+    "ultimate": "última",
+    "declared": "Alterações declaradas",
+    "declared_lead": "Comunicações de ultrapassagem de limiares sobre esta empresa, da mais recente para a mais antiga, cada uma com o seu documento.",
+    "col_holder": "Titular",
+    "col_company": "Empresa",
+    "col_name": "Nome",
+    "col_country": "País",
+    "col_stake": "Participação",
+    "col_source": "Fonte",
+    "col_role": "Cargo",
+    "col_date": "Data",
+    "col_change": "Movimento",
+    "col_thresholds": "Limiares ultrapassados",
+    "col_after": "Detenção após",
+    "notice": "Comunicação",
+    "pct_capital": "{pct} do capital",
+    "pct_votes": "{pct} dos votos",
+    "nominal": "nominal {value} {currency}",
+    "as_of": "em {date}",
+    "showing": "A mostrar {shown} de {total}.",
+    "show_former": "Mostrar anteriores ({n})",
+    "hide_former": "Ocultar anteriores",
+    "up": "ultrapassagem para cima",
+    "down": "ultrapassagem para baixo",
+    "see_ownership": "Ver propriedade",
+    "source_amf": "Declaração AMF",
+    "source_lv": "Registo letão"
   }
 }

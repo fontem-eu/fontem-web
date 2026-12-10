@@ -1711,7 +1711,8 @@
     "contracts": "Kontrakty",
     "business_map": "Mapa działalności",
     "discussions": "Dyskusje",
-    "no_financial_data": "Brak danych finansowych dla tego podmiotu."
+    "no_financial_data": "Brak danych finansowych dla tego podmiotu.",
+    "ownership": "Własność"
   },
   "income": {
     "revenue_amp_net_income": "Przychody &amp; zysk netto"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Skonsolidowana lista sankcji UE",
     "eu_transparency_register": "Rejestr przejrzystości UE",
     "kohesio": "Kohesio",
-    "last_updated": "Ostatnia aktualizacja: listopad 2026",
+    "last_updated": "Ostatnia aktualizacja: grudzień 2026",
     "legal_basis": "Podstawa prawna:",
-    "no_personal_data_of_individuals_is_store": "W grafie wiedzy nie są przechowywane dane osobowe osób fizycznych.",
     "port": "Przenoszenie",
     "privacy_policy": "Polityka prywatności",
     "rectify": "Sprostowanie",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle to platforma transparentności obywatelskiej, która łączy dane o zamówieniach publicznych UE, rejestry własności korporacyjnej oraz finansowanie polityki spójności w jeden graf wiedzy. Jej celem jest ułatwienie eksploracji i zrozumienia wydatków publicznych oraz struktur korporacyjnych.",
     "data_in_the_knowledge_graph": "2. Dane w grafie wiedzy",
     "legal_entities": "podmioty prawne",
-    "companies_public_authorities_and_organis": "(spółki, organy publiczne i organizacje) — nie osoby fizyczne. Agregujemy publicznie dostępne dane z następujących źródeł:",
+    "companies_public_authorities_and_organis": "(firm, organów publicznych i organizacji) oraz osób, które rejestry publiczne wskazują jako ich wspólników, członków zarządu lub zgłoszonych posiadaczy. Gromadzimy publicznie dostępne dane z następujących źródeł:",
     "global_lei_foundation_company_registry": "— dane rejestrowe spółek Global LEI Foundation",
     "eu_public_procurement_notices": "— ogłoszenia o zamówieniach publicznych UE oraz udzielenia zamówień",
     "eu_cohesion_policy_project_funding": "— finansowanie projektów polityki spójności UE",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Aby wyświetlać najpierw wyniki wyszukiwania z Twojej okolicy, strona wyszukiwania pyta nasz serwer, w jakim regionie prawdopodobnie się znajdujesz. Serwer wyszukuje Twój adres IP w bazie danych przechowywanej na naszych własnych serwerach (IP to City Lite firmy DB-IP, na licencji CC BY 4.0), więc żadna zewnętrzna usługa go nie otrzymuje, i odpowiada, podając region. To sprawdzenie nie jest zapisywane.",
     "location_use": "Następnie Twoja przeglądarka wysyła region przy każdym wyszukiwaniu: wyniki z tego regionu są wyżej w rankingu, a nic nie jest pomijane. Region nie trafia do logów naszego serwera. Na stronie wyszukiwania możesz wybrać inny region lub wyłączyć tę funkcję; ten wybór pozostaje w Twojej przeglądarce.",
     "location_basis": "prawnie uzasadniony interes polegający na wyświetlaniu trafnych wyników (art. 6 ust. 1 lit. f RODO).",
-    "exercise_rights_contact": "Aby skorzystać z któregokolwiek z tych praw, skontaktuj się z nami pod adresem {email}."
+    "exercise_rights_contact": "Aby skorzystać z któregokolwiek z tych praw, skontaktuj się z nami pod adresem {email}.",
+    "national_company_registers": "Krajowe rejestry przedsiębiorstw",
+    "national_company_registers_desc": "— firmy wraz ze wspólnikami i członkami zarządu, także osobami (łotewski rejestr przedsiębiorstw)",
+    "market_authority_filings": "Zawiadomienia do organów nadzoru rynku",
+    "market_authority_filings_desc": "— zgłoszone pakiety w spółkach giełdowych, także osób (francuski AMF)",
+    "people_in_the_graph": "W przypadku osoby Dargle pokazuje imię i nazwisko, obywatelstwo lub kraj oraz funkcje i udziały podane przez źródło. Identyfikatory, które rejestr publikuje, by odróżnić osoby, takie jak krajowe numery identyfikacyjne i daty urodzenia, nie są pokazywane."
   },
   "procurement_theme": {
     "public_procurement": "Zamówienia publiczne",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Do kogo należą firmy w kraju {country}",
-    "lead": "Powiązania własnościowe między firmami, które zna Dargle: wspólnicy wymienieni w krajowych rejestrach przedsiębiorców oraz spółki dominujące zgłaszane przez firmy do GLEIF. Właściciele będący osobami nie są wczytywani.",
+    "lead": "Kto posiada i prowadzi firmy, na ile wie Dargle: wspólnicy i członkowie zarządu wskazani w krajowych rejestrach przedsiębiorstw, posiadacze zgłoszeni organom nadzoru rynku oraz spółki dominujące, które firmy zgłaszają do GLEIF.",
     "kpi_companies": "Firmy w Dargle",
     "kpi_owned": "Ze znaną firmą jako właścicielem",
     "of_companies": "{share} z nich",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Firmy w kraju {country} z właścicielem w danym kraju.",
     "owners_n": "właściciele: {n}",
     "unknown_note": "W przypadku {n} firm eksport rejestru nie podaje kraju właścicieli; nie są liczone jako zagraniczne.",
-    "lower_bound": "Każda liczba to dolna granica: liczą się tylko firmy znane Dargle, a właściciele będący osobami są celowo pominięci.",
+    "lower_bound": "Każda liczba to dolna granica: liczą się tylko firmy znane Dargle i tylko kraje, których rejestry Dargle wczytuje, wskazują wspólników i członków zarządu.",
     "sources": "Źródła:",
     "empty": "Dargle nie zna jeszcze powiązań własnościowych między firmami dla kraju {country}.",
-    "load_error": "Nie udało się wczytać danych o własności."
+    "load_error": "Nie udało się wczytać danych o własności.",
+    "kpi_people_owned": "Z osobą wśród wspólników",
+    "kpi_people_directed": "Z osobą w zarządzie",
+    "people_n": "{n} osób"
   },
   "widget_node": {
     "remove_widget": "Usuń widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Inwestycje publiczne"
+  },
+  "company_ownership": {
+    "load_error": "Nie udało się wczytać danych o własności.",
+    "empty": "Dargle nie zna jeszcze właścicieli, członków zarządu ani grupy tej firmy.",
+    "owners": "Właściciele",
+    "owners_lead": "Kto posiada udziały w tej firmie, według każdego źródła. Zgłoszony pakiet to ostatnie zawiadomienie posiadacza, pokazane z datą; pakietów się nie sumuje.",
+    "holdings": "Udziały w innych firmach",
+    "holdings_lead": "Firmy, w których ta firma posiada udziały.",
+    "board_seats": "Miejsca w innych zarządach",
+    "parents": "Spółki dominujące",
+    "subsidiaries": "Spółki zależne ({n})",
+    "direct": "bezpośrednia",
+    "ultimate": "najwyższa",
+    "declared": "Zgłoszone zmiany",
+    "declared_lead": "Zawiadomienia o przekroczeniu progów dotyczące tej firmy, od najnowszych, każde z dokumentem.",
+    "col_holder": "Posiadacz",
+    "col_company": "Firma",
+    "col_name": "Imię i nazwisko",
+    "col_country": "Kraj",
+    "col_stake": "Udział",
+    "col_source": "Źródło",
+    "col_role": "Funkcja",
+    "col_date": "Data",
+    "col_change": "Zmiana",
+    "col_thresholds": "Przekroczone progi",
+    "col_after": "Stan po",
+    "notice": "Zawiadomienie",
+    "pct_capital": "{pct} kapitału",
+    "pct_votes": "{pct} głosów",
+    "nominal": "nominalnie {value} {currency}",
+    "as_of": "na dzień {date}",
+    "showing": "Pokazano {shown} z {total}.",
+    "show_former": "Pokaż byłych ({n})",
+    "hide_former": "Ukryj byłych",
+    "up": "przekroczenie w górę",
+    "down": "przekroczenie w dół",
+    "see_ownership": "Zobacz własność",
+    "source_amf": "Zawiadomienie AMF",
+    "source_lv": "Rejestr łotewski"
   }
 }

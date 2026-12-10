@@ -1711,7 +1711,8 @@
     "contracts": "Lepingud",
     "business_map": "Ettevõtluskaart",
     "discussions": "Arutelud",
-    "no_financial_data": "Selle olemi kohta finantsandmed puuduvad."
+    "no_financial_data": "Selle olemi kohta finantsandmed puuduvad.",
+    "ownership": "Omandisuhted"
   },
   "income": {
     "revenue_amp_net_income": "Tulu &amp; puhaskasum"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EL konsolideeritud sanktsioonide loetelu",
     "eu_transparency_register": "EL läbipaistvusregister",
     "kohesio": "Kohesio",
-    "last_updated": "Viimati uuendatud: november 2026",
+    "last_updated": "Viimati uuendatud: detsember 2026",
     "legal_basis": "Õiguslik alus:",
-    "no_personal_data_of_individuals_is_store": "Eraisikute isikuandmeid teadmusgraafis ei säilitata.",
     "port": "Ülekantavus",
     "privacy_policy": "Privaatsuspoliitika",
     "rectify": "Parandamine",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle on kodanikuühiskonna läbipaistvusplatvorm, mis koondab ELi riigihangete andmed, ettevõtete omandiregistrid ja ühtekuuluvuspoliitika rahastuse ühte teadmusgraafi. Selle eesmärk on muuta avaliku sektori kulutused ja ettevõtete struktuurid lihtsamini uuritavaks ja mõistetavaks.",
     "data_in_the_knowledge_graph": "2. Andmed teadmusgraafis",
     "legal_entities": "juriidilised isikud",
-    "companies_public_authorities_and_organis": "(ettevõtted, ametiasutused ja organisatsioonid) — mitte füüsilised isikud. Koondame avalikult kättesaadavaid andmeid järgmistest allikatest:",
+    "companies_public_authorities_and_organis": "(ettevõtted, avalik-õiguslikud asutused ja organisatsioonid) ning isikutesse, keda avalikud registrid nimetavad nende osanike, juhatuse liikmete või teatatud omanikena. Koondame avalikult kättesaadavaid andmeid järgmistest allikatest:",
     "global_lei_foundation_company_registry": "— Global LEI Foundationi ettevõtete registriandmed",
     "eu_public_procurement_notices": "— ELi riigihangete teated ja lepingute sõlmimised",
     "eu_cohesion_policy_project_funding": "— ELi ühtekuuluvuspoliitika projektide rahastus",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Et kuvada esmalt teie lähedal olevad otsingutulemused, küsib otsinguleht meie serverilt, millises piirkonnas te tõenäoliselt asute. Server otsib teie IP-aadressi andmebaasist, mida hoitakse meie enda serverites (DB-IP andmebaas IP to City Lite, litsentsiga CC BY 4.0), nii et ükski väline teenus seda ei saa, ja vastab piirkonnaga. Seda päringut ei salvestata.",
     "location_use": "Seejärel saadab teie brauser piirkonna iga otsinguga kaasa: sealsed tulemused on järjestuses eespool ja midagi ei jäeta välja. Piirkonda meie serveri logidesse ei salvestata. Otsingulehel saate valida teise piirkonna või selle funktsiooni välja lülitada; see valik jääb teie brauserisse.",
     "location_basis": "õigustatud huvi näidata teile asjakohaseid tulemusi (IKÜM artikli 6 lõike 1 punkt f).",
-    "exercise_rights_contact": "Nende õiguste kasutamiseks võtke meiega ühendust aadressil {email}."
+    "exercise_rights_contact": "Nende õiguste kasutamiseks võtke meiega ühendust aadressil {email}.",
+    "national_company_registers": "Riiklikud äriregistrid",
+    "national_company_registers_desc": "— ettevõtted koos osanike ja juhatuse liikmetega, sh isikud (Läti ettevõtteregister)",
+    "market_authority_filings": "Teated turujärelevalvele",
+    "market_authority_filings_desc": "— börsiettevõtetes teatatud osalused, sh isikud (Prantsusmaa AMF)",
+    "people_in_the_graph": "Isiku kohta näitab Dargle nime, kodakondsust või riiki ning allika esitatud rolle ja osalusi. Tunnuseid, mida register avaldab isikute eristamiseks, näiteks riiklikke isikukoode ja sünnikuupäevi, ei näidata."
   },
   "procurement_theme": {
     "public_procurement": "Riigihanked",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Kellele kuuluvad ettevõtted riigis {country}",
-    "lead": "Ettevõtete vaheline omand, mida Dargle teab: riiklikes äriregistrites nimetatud osanikud ja emaettevõtted, mille ettevõtted GLEIFile teatavad. Füüsilisest isikust omanikke ei laadita.",
+    "lead": "Kes ettevõtteid omab ja juhib, niivõrd kui Dargle teab: riiklikes äriregistrites nimetatud osanikud ja juhatuse liikmed, turujärelevalvele teatatud omanikud ning emaettevõtted, mille ettevõtted GLEIF-ile teatavad.",
     "kpi_companies": "Ettevõtted Dargles",
     "kpi_owned": "Teadaoleva ettevõttest omanikuga",
     "of_companies": "{share} neist",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Ettevõtted riigis {country}, mille omanik on igas riigis.",
     "owners_n": "omanikke: {n}",
     "unknown_note": "{n} ettevõtte puhul ei näita registri eksport omanike riiki; neid ei loeta välismaisteks.",
-    "lower_bound": "Iga arv on alampiir: arvesse lähevad ainult Dargle teada ettevõtted ja füüsilisest isikust omanikud jäetakse teadlikult välja.",
+    "lower_bound": "Iga arv on alampiir: arvesse lähevad ainult Dargle'i teadaolevad ettevõtted ja ainult riigid, mille registreid Dargle laadib, nimetavad oma osanikke ja juhatuse liikmeid.",
     "sources": "Allikad:",
     "empty": "Dargle ei tea veel ettevõtete vahelist omandit riigis {country}.",
-    "load_error": "Omandiandmeid ei õnnestunud laadida."
+    "load_error": "Omandiandmeid ei õnnestunud laadida.",
+    "kpi_people_owned": "Isik osanike hulgas",
+    "kpi_people_directed": "Isik juhatuses",
+    "people_n": "{n} isikut"
   },
   "widget_node": {
     "remove_widget": "Eemalda vidin"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Avalikud investeeringud"
+  },
+  "company_ownership": {
+    "load_error": "Omandiandmeid ei õnnestunud laadida.",
+    "empty": "Dargle ei tea selle ettevõtte omanikke, juhatuse liikmeid ega kontserni veel.",
+    "owners": "Omanikud",
+    "owners_lead": "Kes omab selle ettevõtte osalusi, nii nagu iga allikas seda esitab. Teatatud osalus on omaniku viimane teade ja seda näidatakse koos kuupäevaga; osalusi kokku ei liideta.",
+    "holdings": "Osalused",
+    "holdings_lead": "Ettevõtted, milles see ettevõte omab osalust.",
+    "board_seats": "Juhatuse kohad mujal",
+    "parents": "Emaettevõtted",
+    "subsidiaries": "Tütarettevõtted ({n})",
+    "direct": "otsene",
+    "ultimate": "lõplik",
+    "declared": "Teatatud muutused",
+    "declared_lead": "Selle ettevõtte kohta esitatud künniste ületamise teated, uusimad eespool, igaüks koos dokumendiga.",
+    "col_holder": "Omanik",
+    "col_company": "Ettevõte",
+    "col_name": "Nimi",
+    "col_country": "Riik",
+    "col_stake": "Osalus",
+    "col_source": "Allikas",
+    "col_role": "Roll",
+    "col_date": "Kuupäev",
+    "col_change": "Muutus",
+    "col_thresholds": "Ületatud künnised",
+    "col_after": "Osalus pärast",
+    "notice": "Teade",
+    "pct_capital": "{pct} kapitalist",
+    "pct_votes": "{pct} häältest",
+    "nominal": "nimiväärtus {value} {currency}",
+    "as_of": "seisuga {date}",
+    "showing": "Näidatakse {shown} / {total}.",
+    "show_former": "Näita endisi ({n})",
+    "hide_former": "Peida endised",
+    "up": "ületatud ülespoole",
+    "down": "ületatud allapoole",
+    "see_ownership": "Vaata omandisuhteid",
+    "source_amf": "AMF-i teade",
+    "source_lv": "Läti register"
   }
 }

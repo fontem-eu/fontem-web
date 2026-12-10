@@ -1711,7 +1711,8 @@
     "contracts": "Zakázky",
     "business_map": "Mapa podniků",
     "discussions": "Diskuse",
-    "no_financial_data": "Pro tuto entitu nejsou k dispozici žádné finanční údaje."
+    "no_financial_data": "Pro tuto entitu nejsou k dispozici žádné finanční údaje.",
+    "ownership": "Vlastnictví"
   },
   "income": {
     "revenue_amp_net_income": "Tržby &amp; čistý zisk"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Konsolidovaný sankční seznam EU",
     "eu_transparency_register": "Rejstřík transparentnosti EU",
     "kohesio": "Kohesio",
-    "last_updated": "Poslední aktualizace: listopad 2026",
+    "last_updated": "Naposledy aktualizováno: prosinec 2026",
     "legal_basis": "Právní základ:",
-    "no_personal_data_of_individuals_is_store": "V znalostním grafu nejsou uloženy žádné osobní údaje jednotlivců.",
     "port": "Přenositelnost",
     "privacy_policy": "Zásady ochrany osobních údajů",
     "rectify": "Opravit",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle je platforma pro občanskou transparentnost, která propojuje data o veřejných zakázkách EU, rejstříky vlastnictví společností a financování z politiky soudržnosti do jednoho znalostního grafu. Jejím cílem je usnadnit prozkoumávání a pochopení veřejných výdajů a firemních struktur.",
     "data_in_the_knowledge_graph": "2. Data ve znalostním grafu",
     "legal_entities": "právnické osoby",
-    "companies_public_authorities_and_organis": "(společnosti, veřejné orgány a organizace) — nikoli fyzické osoby. Agregujeme veřejně dostupná data z následujících zdrojů:",
+    "companies_public_authorities_and_organis": "(společnosti, orgány veřejné moci a organizace) a k osobám, které veřejné rejstříky uvádějí jako jejich společníky, členy orgánů nebo oznámené držitele. Shromažďujeme veřejně dostupná data z následujících zdrojů:",
     "global_lei_foundation_company_registry": "— rejstřík společností Global LEI Foundation",
     "eu_public_procurement_notices": "— oznámení o veřejných zakázkách EU a zadání zakázek",
     "eu_cohesion_policy_project_funding": "— financování projektů z politiky soudržnosti EU",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Aby se výsledky vyhledávání z vašeho okolí zobrazovaly jako první, stránka vyhledávání se našeho serveru zeptá, ve kterém regionu se pravděpodobně nacházíte. Server vyhledá vaši IP adresu v databázi uložené na našich vlastních serverech (IP to City Lite od DB-IP, pod licencí CC BY 4.0), takže ji žádná externí služba neobdrží, a odpoví regionem. Toto vyhledání se neukládá.",
     "location_use": "Váš prohlížeč pak region odesílá s každým vyhledáváním: výsledky z tohoto regionu se řadí výše a nic se nevynechává. Region se nezaznamenává do protokolů našeho serveru. Na stránce vyhledávání si můžete zvolit jiný region nebo tuto funkci vypnout; tato volba zůstává ve vašem prohlížeči.",
     "location_basis": "oprávněný zájem na zobrazování relevantních výsledků (čl. 6 odst. 1 písm. f) GDPR).",
-    "exercise_rights_contact": "Chcete-li uplatnit kterékoli z těchto práv, kontaktujte nás na adrese {email}."
+    "exercise_rights_contact": "Chcete-li uplatnit kterékoli z těchto práv, kontaktujte nás na adrese {email}.",
+    "national_company_registers": "Národní obchodní rejstříky",
+    "national_company_registers_desc": "— společnosti s jejich společníky a členy orgánů, včetně osob (lotyšský rejstřík podniků)",
+    "market_authority_filings": "Oznámení orgánům dohledu nad trhem",
+    "market_authority_filings_desc": "— oznámené podíly v kótovaných společnostech, včetně osob (francouzský AMF)",
+    "people_in_the_graph": "U osoby Dargle zobrazuje jméno, státní příslušnost nebo zemi a funkce a podíly, které uvádí zdroj. Identifikátory, které rejstřík zveřejňuje k rozlišení osob, například rodná čísla a data narození, se nezobrazují."
   },
   "procurement_theme": {
     "public_procurement": "Veřejné zakázky",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Komu patří firmy v zemi {country}",
-    "lead": "Vlastnictví mezi firmami, které Dargle zná: společníci uvedení v národních obchodních rejstřících a mateřské společnosti, které firmy hlásí GLEIF. Vlastníci, kteří jsou osobami, se nenačítají.",
+    "lead": "Kdo vlastní a řídí společnosti, pokud Dargle ví: společníci a členové orgánů uvedení v národních obchodních rejstřících, držitelé oznámení orgánům dohledu nad trhem a mateřské společnosti, které společnosti hlásí GLEIF.",
     "kpi_companies": "Firmy v Dargle",
     "kpi_owned": "Se známou firmou jako vlastníkem",
     "of_companies": "{share} z nich",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Firmy v zemi {country} s vlastníkem v dané zemi.",
     "owners_n": "vlastníků: {n}",
     "unknown_note": "U {n} firem export rejstříku neuvádí zemi vlastníků; nepočítají se jako zahraniční.",
-    "lower_bound": "Každé číslo je dolní mez: počítají se jen firmy, které Dargle zná, a vlastníci, kteří jsou osobami, jsou záměrně vynecháni.",
+    "lower_bound": "Každé číslo je spodní hranice: počítají se jen společnosti, které Dargle zná, a jen země, jejichž rejstříky Dargle načítá, uvádějí své společníky a členy orgánů.",
     "sources": "Zdroje:",
     "empty": "Dargle zatím nezná žádné vlastnictví mezi firmami pro zemi {country}.",
-    "load_error": "Údaje o vlastnictví se nepodařilo načíst."
+    "load_error": "Údaje o vlastnictví se nepodařilo načíst.",
+    "kpi_people_owned": "S osobou mezi společníky",
+    "kpi_people_directed": "S osobou ve statutárním orgánu",
+    "people_n": "{n} osob"
   },
   "widget_node": {
     "remove_widget": "Odstranit widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Veřejné investice"
+  },
+  "company_ownership": {
+    "load_error": "Údaje o vlastnictví se nepodařilo načíst.",
+    "empty": "Dargle zatím nezná žádné vlastníky, členy orgánů ani skupinu této společnosti.",
+    "owners": "Vlastníci",
+    "owners_lead": "Kdo drží podíly v této společnosti, jak uvádí každý zdroj. Oznámený podíl je poslední oznámení držitele a zobrazuje se s datem; podíly se nesčítají.",
+    "holdings": "Majetkové účasti",
+    "holdings_lead": "Společnosti, ve kterých tato společnost drží podíly.",
+    "board_seats": "Místa v orgánech jinde",
+    "parents": "Mateřské společnosti",
+    "subsidiaries": "Dceřiné společnosti ({n})",
+    "direct": "přímá",
+    "ultimate": "konečná",
+    "declared": "Oznámené změny",
+    "declared_lead": "Oznámení o překročení prahů týkající se této společnosti, od nejnovějších, každé s dokumentem.",
+    "col_holder": "Držitel",
+    "col_company": "Společnost",
+    "col_name": "Jméno",
+    "col_country": "Země",
+    "col_stake": "Podíl",
+    "col_source": "Zdroj",
+    "col_role": "Funkce",
+    "col_date": "Datum",
+    "col_change": "Změna",
+    "col_thresholds": "Překročené prahy",
+    "col_after": "Držba poté",
+    "notice": "Oznámení",
+    "pct_capital": "{pct} kapitálu",
+    "pct_votes": "{pct} hlasů",
+    "nominal": "jmenovitě {value} {currency}",
+    "as_of": "k {date}",
+    "showing": "Zobrazeno {shown} z {total}.",
+    "show_former": "Zobrazit bývalé ({n})",
+    "hide_former": "Skrýt bývalé",
+    "up": "překročení směrem nahoru",
+    "down": "překročení směrem dolů",
+    "see_ownership": "Zobrazit vlastnictví",
+    "source_amf": "Oznámení AMF",
+    "source_lv": "Lotyšský rejstřík"
   }
 }

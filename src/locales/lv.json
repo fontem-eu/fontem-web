@@ -1711,7 +1711,8 @@
     "contracts": "Līgumi",
     "business_map": "Uzņēmumu karte",
     "discussions": "Diskusijas",
-    "no_financial_data": "Šai entītijai nav pieejamu finanšu datu."
+    "no_financial_data": "Šai entītijai nav pieejamu finanšu datu.",
+    "ownership": "Īpašumtiesības"
   },
   "income": {
     "revenue_amp_net_income": "Ieņēmumi &amp; neto ienākumi"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "ES konsolidētais sankciju saraksts",
     "eu_transparency_register": "ES caurspīdīguma reģistrs",
     "kohesio": "Kohesio",
-    "last_updated": "Pēdējoreiz atjaunināts: 2026. gada novembris",
+    "last_updated": "Pēdējoreiz atjaunināts: 2026. gada decembris",
     "legal_basis": "Tiesiskais pamats:",
-    "no_personal_data_of_individuals_is_store": "Fizisko personu personas dati zināšanu grafā netiek glabāti.",
     "port": "Pārnesamība",
     "privacy_policy": "Privātuma politika",
     "rectify": "Labošana",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle ir pilsoniskās pārredzamības platforma, kas apvieno ES publisko iepirkumu datus, uzņēmumu īpašumtiesību reģistrus un kohēzijas politikas finansējumu vienotā zināšanu grafā. Tās mērķis ir padarīt publiskos izdevumus un uzņēmumu struktūras vieglāk izpētāmus un saprotamus.",
     "data_in_the_knowledge_graph": "2. Dati zināšanu grafā",
     "legal_entities": "juridiskas personas",
-    "companies_public_authorities_and_organis": "(uzņēmumi, publiskās iestādes un organizācijas) — nevis fiziskas personas. Mēs apkopojam publiski pieejamos datus no šādiem avotiem:",
+    "companies_public_authorities_and_organis": "(uzņēmumiem, valsts iestādēm un organizācijām) un personām, kuras publiskie reģistri norāda kā to dalībniekus, valdes locekļus vai paziņotos turētājus. Mēs apkopojam publiski pieejamus datus no šādiem avotiem:",
     "global_lei_foundation_company_registry": "— Global LEI Foundation uzņēmumu reģistra dati",
     "eu_public_procurement_notices": "— ES publisko iepirkumu paziņojumi un līgumu piešķīrumi",
     "eu_cohesion_policy_project_funding": "— ES kohēzijas politikas projektu finansējums",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Lai meklēšanas rezultāti jūsu tuvumā tiktu rādīti vispirms, meklēšanas lapa jautā mūsu serverim, kurā reģionā jūs, visticamāk, atrodaties. Serveris meklē jūsu IP adresi datubāzē, kas tiek glabāta mūsu pašu serveros (DB-IP datubāze IP to City Lite, licence CC BY 4.0), tāpēc neviens ārējs pakalpojums to nesaņem, un atbild ar reģionu. Šis vaicājums netiek saglabāts.",
     "location_use": "Pēc tam jūsu pārlūkprogramma ar katru meklējumu nosūta reģionu: šī reģiona rezultāti tiek ierindoti augstāk, un nekas netiek izlaists. Reģions netiek ierakstīts mūsu servera žurnālos. Meklēšanas lapā varat izvēlēties citu reģionu vai izslēgt šo funkciju; šī izvēle paliek jūsu pārlūkprogrammā.",
     "location_basis": "leģitīmas intereses rādīt jums atbilstošus rezultātus (VDAR 6. panta 1. punkta f) apakšpunkts).",
-    "exercise_rights_contact": "Lai izmantotu jebkuru no šīm tiesībām, sazinieties ar mums: {email}."
+    "exercise_rights_contact": "Lai izmantotu jebkuru no šīm tiesībām, sazinieties ar mums: {email}.",
+    "national_company_registers": "Valstu uzņēmumu reģistri",
+    "national_company_registers_desc": "— uzņēmumi ar to dalībniekiem un valdes locekļiem, ieskaitot personas (Latvijas Uzņēmumu reģistrs)",
+    "market_authority_filings": "Paziņojumi tirgus uzraudzības iestādēm",
+    "market_authority_filings_desc": "— paziņotās līdzdalības biržā kotētos uzņēmumos, ieskaitot personas (Francijas AMF)",
+    "people_in_the_graph": "Par personu Dargle rāda vārdu, pilsonību vai valsti, kā arī avota norādītos amatus un līdzdalības. Identifikatori, ko reģistrs publicē personu nošķiršanai, piemēram, personas kodi un dzimšanas datumi, netiek rādīti."
   },
   "procurement_theme": {
     "public_procurement": "Publiskais iepirkums",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Kam pieder uzņēmumi valstī {country}",
-    "lead": "Uzņēmumu savstarpējās īpašumtiesības, ko Dargle zina: valstu komercreģistros norādītie dalībnieki un mātesuzņēmumi, ko uzņēmumi paziņo GLEIF. Īpašnieki, kas ir fiziskas personas, netiek ielādēti.",
+    "lead": "Kam pieder un kas vada uzņēmumus, ciktāl Dargle zina: dalībnieki un valdes locekļi, kas norādīti valstu uzņēmumu reģistros, tirgus uzraudzības iestādēm paziņotie turētāji un mātesuzņēmumi, ko uzņēmumi paziņo GLEIF.",
     "kpi_companies": "Uzņēmumi Dargle",
     "kpi_owned": "Ar zināmu uzņēmumu kā īpašnieku",
     "of_companies": "{share} no tiem",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Uzņēmumi valstī {country} ar īpašnieku katrā valstī.",
     "owners_n": "īpašnieki: {n}",
     "unknown_note": "{n} uzņēmumiem reģistra eksports nenorāda īpašnieku valsti; tie netiek skaitīti kā ārvalstu.",
-    "lower_bound": "Katrs skaitlis ir apakšējā robeža: tiek skaitīti tikai Dargle zināmie uzņēmumi, un īpašnieki, kas ir fiziskas personas, apzināti netiek iekļauti.",
+    "lower_bound": "Katrs skaitlis ir minimums: tiek skaitīti tikai Dargle zināmie uzņēmumi, un tikai valstis, kuru reģistrus Dargle ielādē, norāda savus dalībniekus un valdes locekļus.",
     "sources": "Avoti:",
     "empty": "Dargle vēl nezina uzņēmumu savstarpējās īpašumtiesības valstī {country}.",
-    "load_error": "Īpašumtiesību datus neizdevās ielādēt."
+    "load_error": "Īpašumtiesību datus neizdevās ielādēt.",
+    "kpi_people_owned": "Ar personu starp dalībniekiem",
+    "kpi_people_directed": "Ar personu valdē",
+    "people_n": "{n} personas"
   },
   "widget_node": {
     "remove_widget": "Noņemt logrīku"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Publiskie ieguldījumi"
+  },
+  "company_ownership": {
+    "load_error": "Īpašumtiesību datus neizdevās ielādēt.",
+    "empty": "Dargle vēl nezina šī uzņēmuma īpašniekus, valdes locekļus vai grupu.",
+    "owners": "Īpašnieki",
+    "owners_lead": "Kam pieder daļas šajā uzņēmumā, kā to norāda katrs avots. Paziņota līdzdalība ir turētāja pēdējais paziņojums, un tā tiek rādīta ar datumu; līdzdalības netiek saskaitītas.",
+    "holdings": "Līdzdalības",
+    "holdings_lead": "Uzņēmumi, kuros šim uzņēmumam pieder daļas.",
+    "board_seats": "Amati citu uzņēmumu valdēs",
+    "parents": "Mātesuzņēmumi",
+    "subsidiaries": "Meitasuzņēmumi ({n})",
+    "direct": "tiešs",
+    "ultimate": "galīgais",
+    "declared": "Paziņotās izmaiņas",
+    "declared_lead": "Paziņojumi par sliekšņu šķērsošanu saistībā ar šo uzņēmumu, jaunākie vispirms, katrs ar savu dokumentu.",
+    "col_holder": "Turētājs",
+    "col_company": "Uzņēmums",
+    "col_name": "Vārds",
+    "col_country": "Valsts",
+    "col_stake": "Līdzdalība",
+    "col_source": "Avots",
+    "col_role": "Amats",
+    "col_date": "Datums",
+    "col_change": "Izmaiņa",
+    "col_thresholds": "Šķērsotie sliekšņi",
+    "col_after": "Turējums pēc",
+    "notice": "Paziņojums",
+    "pct_capital": "{pct} no kapitāla",
+    "pct_votes": "{pct} no balsīm",
+    "nominal": "nominālvērtība {value} {currency}",
+    "as_of": "uz {date}",
+    "showing": "Rādīti {shown} no {total}.",
+    "show_former": "Rādīt bijušos ({n})",
+    "hide_former": "Paslēpt bijušos",
+    "up": "šķērsots uz augšu",
+    "down": "šķērsots uz leju",
+    "see_ownership": "Skatīt īpašumtiesības",
+    "source_amf": "AMF paziņojums",
+    "source_lv": "Latvijas reģistrs"
   }
 }
