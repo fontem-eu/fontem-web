@@ -1711,7 +1711,8 @@
     "contracts": "Opdrachten",
     "business_map": "Bedrijvenkaart",
     "discussions": "Discussies",
-    "no_financial_data": "Geen financiële gegevens beschikbaar voor deze entiteit."
+    "no_financial_data": "Geen financiële gegevens beschikbaar voor deze entiteit.",
+    "ownership": "Eigendom"
   },
   "income": {
     "revenue_amp_net_income": "Omzet &amp; nettowinst"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Geconsolideerde EU-sanctielijst",
     "eu_transparency_register": "EU-transparantieregister",
     "kohesio": "Kohesio",
-    "last_updated": "Laatst bijgewerkt: november 2026",
+    "last_updated": "Laatst bijgewerkt: december 2026",
     "legal_basis": "Rechtsgrondslag:",
-    "no_personal_data_of_individuals_is_store": "Er worden geen persoonsgegevens van individuen in de kennisgraf opgeslagen.",
     "port": "Overdraagbaarheid",
     "privacy_policy": "Privacybeleid",
     "rectify": "Rectificeren",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle is een platform voor maatschappelijke transparantie dat gegevens over EU-overheidsopdrachten, registers van bedrijfseigendom en financiering vanuit het cohesiebeleid samenbrengt in één kennisgraaf. Het doel is om overheidsuitgaven en bedrijfsstructuren gemakkelijker te verkennen en te begrijpen.",
     "data_in_the_knowledge_graph": "2. Gegevens in de kennisgraaf",
     "legal_entities": "rechtspersonen",
-    "companies_public_authorities_and_organis": "(bedrijven, overheidsinstanties en organisaties) — geen natuurlijke personen. Wij aggregeren openbaar beschikbare gegevens uit de volgende bronnen:",
+    "companies_public_authorities_and_organis": "(bedrijven, overheidsinstanties en organisaties) en op de personen die openbare registers noemen als hun aandeelhouders, bestuurders of gemelde houders. We verzamelen openbaar beschikbare gegevens uit de volgende bronnen:",
     "global_lei_foundation_company_registry": "— bedrijfsregistergegevens van de Global LEI Foundation",
     "eu_public_procurement_notices": "— aankondigingen van EU-overheidsopdrachten en gunningen",
     "eu_cohesion_policy_project_funding": "— projectfinanciering vanuit het EU-cohesiebeleid",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Om zoekresultaten bij u in de buurt eerst te tonen, vraagt de zoekpagina onze server in welke regio u zich waarschijnlijk bevindt. De server zoekt uw IP-adres op in een database die op onze eigen servers staat (IP to City Lite van DB-IP, onder CC BY 4.0), zodat geen externe dienst het ontvangt, en antwoordt met een regio. Het opzoeken wordt niet opgeslagen.",
     "location_use": "Uw browser stuurt de regio vervolgens mee met elke zoekopdracht: resultaten uit die regio komen hoger te staan en er wordt niets weggelaten. De regio komt niet in onze serverlogs terecht. Op de zoekpagina kunt u een andere regio kiezen of dit uitzetten; die keuze blijft in uw browser.",
     "location_basis": "gerechtvaardigd belang om u relevante resultaten te tonen (art. 6, lid 1, onder f, AVG).",
-    "exercise_rights_contact": "Neem contact met ons op via {email} om een van deze rechten uit te oefenen."
+    "exercise_rights_contact": "Neem contact met ons op via {email} om een van deze rechten uit te oefenen.",
+    "national_company_registers": "Nationale handelsregisters",
+    "national_company_registers_desc": "— bedrijven met hun aandeelhouders en bestuurders, personen inbegrepen (Lets ondernemingsregister)",
+    "market_authority_filings": "Meldingen aan markttoezichthouders",
+    "market_authority_filings_desc": "— gemelde deelnemingen in beursgenoteerde bedrijven, personen inbegrepen (Franse AMF)",
+    "people_in_the_graph": "Voor een persoon toont Dargle de naam, nationaliteit of het land, en de functies en deelnemingen die de bron vermeldt. Kenmerken die een register publiceert om personen te onderscheiden, zoals nationale identificatienummers en geboortedata, worden niet getoond."
   },
   "procurement_theme": {
     "public_procurement": "Overheidsopdrachten",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Van wie de bedrijven in {country} zijn",
-    "lead": "Eigendom tussen bedrijven dat Dargle kent: aandeelhouders die in nationale handelsregisters staan, en de moedermaatschappijen die bedrijven aan GLEIF melden. Eigenaren die personen zijn, worden niet geladen.",
+    "lead": "Wie bedrijven bezit en leidt, voor zover Dargle weet: aandeelhouders en bestuurders vermeld in nationale handelsregisters, houders gemeld bij markttoezichthouders en de moedermaatschappijen die bedrijven aan GLEIF melden.",
     "kpi_companies": "Bedrijven in Dargle",
     "kpi_owned": "Met een bekend bedrijf als eigenaar",
     "of_companies": "{share} daarvan",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Bedrijven in {country} met een eigenaar in elk land.",
     "owners_n": "eigenaren: {n}",
     "unknown_note": "Bij {n} bedrijven vermeldt de registerexport het land van de eigenaren niet; ze tellen niet als buitenland.",
-    "lower_bound": "Elk getal is een ondergrens: alleen bedrijven die Dargle kent tellen mee, en eigenaren die personen zijn blijven bewust buiten beschouwing.",
+    "lower_bound": "Elk cijfer is een ondergrens: alleen bedrijven die Dargle kent tellen mee, en alleen landen waarvan Dargle de registers laadt, noemen hun aandeelhouders en bestuurders.",
     "sources": "Bronnen:",
     "empty": "Dargle kent voor {country} nog geen eigendom tussen bedrijven.",
-    "load_error": "De eigendomsgegevens konden niet worden geladen."
+    "load_error": "De eigendomsgegevens konden niet worden geladen.",
+    "kpi_people_owned": "Met een persoon onder de aandeelhouders",
+    "kpi_people_directed": "Met een persoon in het bestuur",
+    "people_n": "{n} personen"
   },
   "widget_node": {
     "remove_widget": "Widget verwijderen"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Overheidsinvesteringen"
+  },
+  "company_ownership": {
+    "load_error": "De eigendomsgegevens konden niet worden geladen.",
+    "empty": "Dargle kent voor dit bedrijf nog geen eigenaren, bestuurders of groep.",
+    "owners": "Eigenaren",
+    "owners_lead": "Wie aandelen in dit bedrijf houdt, zoals elke bron het vermeldt. Een gemelde deelneming is de laatste melding van de houder, getoond met de datum; deelnemingen worden niet opgeteld.",
+    "holdings": "Deelnemingen",
+    "holdings_lead": "Bedrijven waarin dit bedrijf aandelen houdt.",
+    "board_seats": "Bestuurszetels elders",
+    "parents": "Moedermaatschappijen",
+    "subsidiaries": "Dochterondernemingen ({n})",
+    "direct": "rechtstreeks",
+    "ultimate": "uiteindelijk",
+    "declared": "Gemelde wijzigingen",
+    "declared_lead": "Meldingen van drempeloverschrijdingen over dit bedrijf, nieuwste eerst, elk met het document.",
+    "col_holder": "Houder",
+    "col_company": "Bedrijf",
+    "col_name": "Naam",
+    "col_country": "Land",
+    "col_stake": "Belang",
+    "col_source": "Bron",
+    "col_role": "Functie",
+    "col_date": "Datum",
+    "col_change": "Wijziging",
+    "col_thresholds": "Overschreden drempels",
+    "col_after": "Belang daarna",
+    "notice": "Melding",
+    "pct_capital": "{pct} van het kapitaal",
+    "pct_votes": "{pct} van de stemmen",
+    "nominal": "nominaal {value} {currency}",
+    "as_of": "per {date}",
+    "showing": "{shown} van {total} getoond.",
+    "show_former": "Eerdere tonen ({n})",
+    "hide_former": "Eerdere verbergen",
+    "up": "opwaarts overschreden",
+    "down": "neerwaarts overschreden",
+    "see_ownership": "Eigendom bekijken",
+    "source_amf": "AMF-melding",
+    "source_lv": "Lets register"
   }
 }

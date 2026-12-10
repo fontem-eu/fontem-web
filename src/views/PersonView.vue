@@ -13,8 +13,15 @@ import { useI18n } from 'vue-i18n'
 import { getPerson } from '../api/persons.js'
 
 const route = useRoute()
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const gmrId = computed(() => route.params.gmrId)
+
+/** The sources people come from, by their dataset name. */
+const SOURCE_LABELS = {
+  'amf-bdif': 'company_ownership.source_amf',
+  lv_business_register: 'company_ownership.source_lv',
+}
+const sourceLabel = (ds) => (SOURCE_LABELS[ds] ? t(SOURCE_LABELS[ds]) : ds)
 const state = ref('loading')
 const person = ref(null)
 const roles = ref([])
@@ -60,7 +67,7 @@ const facts = computed(() => {
   return [
     { key: 'nationality', label: 'person.nationality', value: countryName(p.nationality) },
     { key: 'country', label: 'data_quality.country', value: countryName(p.country) },
-    { key: 'register', label: 'person.register', value: p.source_dataset },
+    { key: 'register', label: 'person.register', value: sourceLabel(p.source_dataset) },
   ].filter((f) => f.value)
 })
 
@@ -68,9 +75,30 @@ const seats = computed(() => roles.value.filter((r) => r.kind === 'director'))
 const stakes = computed(() => roles.value.filter((r) => r.kind === 'owner'))
 
 function when(r) {
+  if (r.as_of) return { key: 'company_ownership.as_of', args: { date: r.as_of } }
   if (r.start_date && r.end_date) return { key: 'person.from_to', args: { from: r.start_date, to: r.end_date } }
   if (r.start_date) return { key: 'person.since', args: { date: r.start_date } }
   return null
+}
+
+const fmtPct = (x) => new Intl.NumberFormat(locale.value, {
+  style: 'percent', maximumFractionDigits: 2,
+}).format(x / 100)
+
+/** A stake as its source states it (docs/ownership-model.md in fontem-api):
+ *  a declaration's percentages of capital and votes, else a register's
+ *  share count, else the nominal value of the holding. */
+function stakeParts(r) {
+  const pctCapital = r.pct_capital ?? r.percentage
+  const parts = []
+  if (pctCapital != null) parts.push({ key: 'company_ownership.pct_capital', args: { pct: fmtPct(pctCapital) } })
+  if (r.pct_votes != null) parts.push({ key: 'company_ownership.pct_votes', args: { pct: fmtPct(r.pct_votes) } })
+  const shares = r.shares ?? r.shares_count
+  if (!parts.length && shares != null) parts.push({ key: 'person.shares', args: { count: shares.toLocaleString(locale.value) } })
+  if (!parts.length && r.shares_value != null) {
+    parts.push({ key: 'company_ownership.nominal', args: { value: r.shares_value, currency: r.shares_currency || '' } })
+  }
+  return parts
 }
 </script>
 
@@ -111,8 +139,9 @@ function when(r) {
         <ul v-if="stakes.length" class="ps-roles">
           <li v-for="r in stakes" :key="`${r.gmr_id}-${r.start_date}`" data-testid="person-shareholding">
             <router-link :to="`/company/${encodeURIComponent(r.gmr_id)}`" translate="no">{{ r.company_name || r.gmr_id }}</router-link>
-            <span v-if="r.shares_count != null" class="ps-role">{{ $t('person.shares', { count: r.shares_count.toLocaleString(locale) }) }}</span>
+            <span v-for="p in stakeParts(r)" :key="p.key" class="ps-role" data-testid="person-stake">{{ $t(p.key, p.args) }}</span>
             <span v-if="when(r)" class="ps-when">{{ $t(when(r).key, when(r).args) }}</span>
+            <span v-if="r.source_dataset" class="ps-source" data-testid="person-stake-source">{{ sourceLabel(r.source_dataset) }}</span>
             <span v-if="r.current === false" class="ps-former" data-testid="person-former">{{ $t('profile_panel.former') }}</span>
           </li>
         </ul>
@@ -136,6 +165,6 @@ function when(r) {
 .ps-roles { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .ps-roles li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .ps-role, .ps-when { font-size: .85rem; color: var(--text-muted, #666); }
-.ps-former { font-size: .75rem; padding: 1px 6px; border-radius: 8px; background: var(--chip-bg, #eee); }
+.ps-former, .ps-source { font-size: .75rem; padding: 1px 6px; border-radius: 8px; background: var(--chip-bg, #eee); }
 .ps-empty { color: var(--text-muted, #666); font-size: .9rem; }
 </style>

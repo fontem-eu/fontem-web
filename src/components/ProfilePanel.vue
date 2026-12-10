@@ -30,6 +30,9 @@ const profile = ref(null)
 const profileState = ref('loading')
 const groupExpanded = ref(false)
 
+/** The company's Ownership tab: owners, the whole board, group, declarations. */
+const ownershipHref = computed(() => `/company/${encodeURIComponent(props.gmrId || props.symbol)}/ownership`)
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // /api/companies/<id> answers 200 with a null name for an authority id —
@@ -167,6 +170,9 @@ watch(() => props.symbol, (sym) => {
           {{ $t('profile_panel.show_all') }} {{ profile.group.members.length }} {{ $t('profile_panel.entities') }}
         </button>
       </div>
+      <router-link :to="ownershipHref" class="pp-see-ownership" data-testid="profile-see-ownership-group">
+        {{ $t('company_ownership.see_ownership') }}
+      </router-link>
     </div>
 
     <!-- Directors (from Neo4j Person nodes) -->
@@ -185,6 +191,9 @@ watch(() => props.symbol, (sym) => {
           <span v-if="d.current === false" class="pp-director__former">{{ $t('profile_panel.former') }}</span>
         </div>
       </div>
+      <router-link :to="ownershipHref" class="pp-see-ownership" data-testid="profile-see-ownership-directors">
+        {{ $t('company_ownership.see_ownership') }}
+      </router-link>
     </div>
 
     <!-- An authority's company side: Recovery Fund, ownership, listings.
@@ -279,6 +288,8 @@ watch(() => props.symbol, (sym) => {
   background: none; border: 1px solid var(--border); border-radius: 4px;
   color: var(--accent); cursor: pointer; align-self: flex-start;
 }
+
+.pp-see-ownership { display: inline-block; margin-top: 0.5rem; font-size: 0.8rem; color: var(--accent); }
 
 .pp-directors { display: flex; flex-direction: column; gap: 0.3rem; }
 .pp-director {

@@ -1711,7 +1711,8 @@
     "contracts": "Sutartys",
     "business_map": "Verslo žemėlapis",
     "discussions": "Diskusijos",
-    "no_financial_data": "Šiai esybei finansinių duomenų nėra."
+    "no_financial_data": "Šiai esybei finansinių duomenų nėra.",
+    "ownership": "Nuosavybė"
   },
   "income": {
     "revenue_amp_net_income": "Pajamos &amp; grynasis pelnas"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "ES konsoliduotas sankcijų sąrašas",
     "eu_transparency_register": "ES skaidrumo registras",
     "kohesio": "Kohesio",
-    "last_updated": "Paskutinį kartą atnaujinta: 2026 m. lapkritis",
+    "last_updated": "Paskutinį kartą atnaujinta: 2026 m. gruodis",
     "legal_basis": "Teisinis pagrindas:",
-    "no_personal_data_of_individuals_is_store": "Fizinių asmenų asmens duomenys žinių grafe nesaugomi.",
     "port": "Perkeliamumas",
     "privacy_policy": "Privatumo politika",
     "rectify": "Ištaisymas",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle yra pilietinio skaidrumo platforma, jungianti ES viešųjų pirkimų duomenis, įmonių nuosavybės registrus ir sanglaudos politikos finansavimą į vieną žinių grafą. Jos tikslas – padaryti viešąsias išlaidas ir įmonių struktūras lengviau nagrinėjamas ir suprantamas.",
     "data_in_the_knowledge_graph": "2. Duomenys žinių grafe",
     "legal_entities": "juridiniai asmenys",
-    "companies_public_authorities_and_organis": "(įmonės, viešosios institucijos ir organizacijos) – ne fiziniai asmenys. Mes kaupiame viešai prieinamus duomenis iš šių šaltinių:",
+    "companies_public_authorities_and_organis": "(įmonėmis, valdžios institucijomis ir organizacijomis) ir su asmenimis, kuriuos vieši registrai nurodo kaip jų akcininkus, valdybos narius ar deklaruotus turėtojus. Renkame viešai prieinamus duomenis iš šių šaltinių:",
     "global_lei_foundation_company_registry": "— Global LEI Foundation įmonių registro duomenys",
     "eu_public_procurement_notices": "— ES viešųjų pirkimų skelbimai ir sutarčių sudarymai",
     "eu_cohesion_policy_project_funding": "— ES sanglaudos politikos projektų finansavimas",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Kad pirmiausia būtų rodomi netoli jūsų esantys paieškos rezultatai, paieškos puslapis paklausia mūsų serverio, kuriame regione greičiausiai esate. Serveris suranda jūsų IP adresą duomenų bazėje, laikomoje mūsų pačių serveriuose (DB-IP duomenų bazė IP to City Lite, licencija CC BY 4.0), todėl jo negauna jokia išorinė paslauga, ir atsako nurodydamas regioną. Ši užklausa neišsaugoma.",
     "location_use": "Tada jūsų naršyklė su kiekviena paieška siunčia regioną: to regiono rezultatai reitinguojami aukščiau, ir nieko neatmetama. Regionas neįrašomas į mūsų serverio žurnalus. Paieškos puslapyje galite pasirinkti kitą regioną arba išjungti šią funkciją; šis pasirinkimas lieka jūsų naršyklėje.",
     "location_basis": "teisėtas interesas rodyti jums aktualius rezultatus (BDAR 6 straipsnio 1 dalies f punktas).",
-    "exercise_rights_contact": "Norėdami pasinaudoti bet kuria iš šių teisių, susisiekite su mumis adresu {email}."
+    "exercise_rights_contact": "Norėdami pasinaudoti bet kuria iš šių teisių, susisiekite su mumis adresu {email}.",
+    "national_company_registers": "Nacionaliniai įmonių registrai",
+    "national_company_registers_desc": "— įmonės su akcininkais ir valdybos nariais, įskaitant asmenis (Latvijos įmonių registras)",
+    "market_authority_filings": "Pranešimai rinkos priežiūros institucijoms",
+    "market_authority_filings_desc": "— deklaruotos dalys biržinėse bendrovėse, įskaitant asmenis (Prancūzijos AMF)",
+    "people_in_the_graph": "Apie asmenį Dargle rodo vardą, pilietybę arba šalį ir šaltinio nurodytas pareigas bei dalis. Identifikatoriai, kuriuos registras skelbia asmenims atskirti, pavyzdžiui, asmens kodai ir gimimo datos, nerodomi."
   },
   "procurement_theme": {
     "public_procurement": "Viešieji pirkimai",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Kam priklauso įmonės šalyje {country}",
-    "lead": "Įmonių tarpusavio nuosavybė, kurią žino Dargle: nacionaliniuose įmonių registruose nurodyti dalininkai ir patronuojančiosios įmonės, kurias įmonės nurodo GLEIF. Savininkai, kurie yra asmenys, neįkeliami.",
+    "lead": "Kas valdo ir vadovauja įmonėms, kiek žino Dargle: nacionaliniuose įmonių registruose nurodyti akcininkai ir valdybos nariai, rinkos priežiūros institucijoms deklaruoti turėtojai ir patronuojančiosios įmonės, kurias įmonės nurodo GLEIF.",
     "kpi_companies": "Įmonės Dargle",
     "kpi_owned": "Su žinoma įmone savininke",
     "of_companies": "{share} iš jų",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Įmonės šalyje {country}, turinčios savininką kiekvienoje šalyje.",
     "owners_n": "savininkų: {n}",
     "unknown_note": "{n} įmonių atveju registro eksportas nenurodo savininkų šalies; jos neskaičiuojamos kaip užsienio.",
-    "lower_bound": "Kiekvienas skaičius yra apatinė riba: skaičiuojamos tik Dargle žinomos įmonės, o savininkai, kurie yra asmenys, sąmoningai neįtraukiami.",
+    "lower_bound": "Kiekvienas skaičius yra minimumas: skaičiuojamos tik Dargle žinomos įmonės, ir tik šalys, kurių registrus Dargle įkelia, nurodo akcininkus ir valdybos narius.",
     "sources": "Šaltiniai:",
     "empty": "Dargle dar nežino įmonių tarpusavio nuosavybės šalyje {country}.",
-    "load_error": "Nepavyko įkelti nuosavybės duomenų."
+    "load_error": "Nepavyko įkelti nuosavybės duomenų.",
+    "kpi_people_owned": "Su asmeniu tarp akcininkų",
+    "kpi_people_directed": "Su asmeniu valdyboje",
+    "people_n": "{n} asmenų"
   },
   "widget_node": {
     "remove_widget": "Pašalinti valdiklį"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Viešosios investicijos"
+  },
+  "company_ownership": {
+    "load_error": "Nepavyko įkelti nuosavybės duomenų.",
+    "empty": "Dargle dar nežino šios įmonės savininkų, valdybos narių ar grupės.",
+    "owners": "Savininkai",
+    "owners_lead": "Kas turi šios įmonės akcijų, kaip nurodo kiekvienas šaltinis. Deklaruota dalis yra paskutinis turėtojo pranešimas, rodomas su data; dalys nesumuojamos.",
+    "holdings": "Dalyvavimas kitose įmonėse",
+    "holdings_lead": "Įmonės, kurių akcijų turi ši įmonė.",
+    "board_seats": "Vietos kitų įmonių valdybose",
+    "parents": "Patronuojančiosios įmonės",
+    "subsidiaries": "Dukterinės įmonės ({n})",
+    "direct": "tiesioginė",
+    "ultimate": "galutinė",
+    "declared": "Deklaruoti pokyčiai",
+    "declared_lead": "Pranešimai apie ribų peržengimą, susiję su šia įmone, naujausi pirmiausia, kiekvienas su dokumentu.",
+    "col_holder": "Turėtojas",
+    "col_company": "Įmonė",
+    "col_name": "Vardas",
+    "col_country": "Šalis",
+    "col_stake": "Dalis",
+    "col_source": "Šaltinis",
+    "col_role": "Pareigos",
+    "col_date": "Data",
+    "col_change": "Pokytis",
+    "col_thresholds": "Peržengtos ribos",
+    "col_after": "Turima po",
+    "notice": "Pranešimas",
+    "pct_capital": "{pct} kapitalo",
+    "pct_votes": "{pct} balsų",
+    "nominal": "nominali vertė {value} {currency}",
+    "as_of": "{date} duomenimis",
+    "showing": "Rodoma {shown} iš {total}.",
+    "show_former": "Rodyti buvusius ({n})",
+    "hide_former": "Slėpti buvusius",
+    "up": "peržengta didėjant",
+    "down": "peržengta mažėjant",
+    "see_ownership": "Žiūrėti nuosavybę",
+    "source_amf": "AMF pranešimas",
+    "source_lv": "Latvijos registras"
   }
 }

@@ -55,6 +55,7 @@ const VIEW_GROUPS = [
     key: 'overview', label: 'home.overview',
     views: [
       { key: 'profile', label: 'home.profile' },
+      { key: 'ownership', label: 'home.ownership' },
       { key: 'graph', label: 'home.graph_explorer' },
       { key: 'discussions', label: 'home.discussions' },
     ],
@@ -172,7 +173,13 @@ const withCounts = (g) => (g.key !== 'overview' ? g : {
   views: g.views.map((v) => (v.key === 'discussions' ? { ...v, count: discussionCount.value } : v)),
 })
 
-const computedViewGroups = computed(() => VIEW_GROUPS.map(withCounts).flatMap((g) => {
+// Ownership is read by a company's gmr_id; a public body's page keeps its
+// company-side facts on Profile.
+const withoutOwnership = (g) => (g.key !== 'overview' || entityKind.value !== 'authority' ? g : {
+  ...g, views: g.views.filter((v) => v.key !== 'ownership'),
+})
+
+const computedViewGroups = computed(() => VIEW_GROUPS.map(withCounts).map(withoutOwnership).flatMap((g) => {
   if (g.key === 'financials' && entityKind.value === 'authority') {
     return []
   }

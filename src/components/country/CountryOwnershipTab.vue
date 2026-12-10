@@ -1,14 +1,17 @@
 <script setup>
 /**
  * Who owns a country's companies, as far as the graph knows, from
- * fontem-api /countries/:code/ownership. Company-to-company only:
+ * fontem-api /countries/:code/ownership:
  *
  * - shareholders a national business register names (FollowTheMoney
  *   exports, via OpenSanctions), a stake of any size;
- * - the direct or ultimate accounting parent a company reported to GLEIF.
+ * - holders declared to a market authority (France's AMF);
+ * - the direct or ultimate accounting parent a company reported to GLEIF;
+ * - people the registers name as shareholders or board members (shown since
+ *   the owner's decision of 2026-12-10), counted apart from the corporate
+ *   groups.
  *
- * Owners who are people are not loaded, so every figure is a lower bound;
- * the copy says so. An owner the graph holds as two records is one group,
+ * Every figure is a lower bound; the copy says so. An owner the graph holds as two records is one group,
  * and a company held as two records counts once (the API merges them).
  * Owners abroad that a register export gives no country for are counted
  * apart rather than as domestic.
@@ -33,7 +36,8 @@ async function load() {
   data.value = null
   try {
     data.value = await getCountryOwnership(props.country.code)
-    state.value = data.value?.owned?.owned ? 'ready' : 'empty'
+    const known = Boolean(data.value?.owned?.owned || data.value?.people?.companies_owned)
+    state.value = known ? 'ready' : 'empty'
   } catch {
     state.value = 'error'
   }
@@ -68,6 +72,17 @@ const kpis = computed(() => {
     sub: t('ownership.of_owned', { share: pct(ratio(o.foreign, o.owned)) }) })
   if (d.directed?.companies) {
     out.push({ key: 'directors', label: t('ownership.kpi_directors'), value: num(d.directed.companies) })
+  }
+  // People the registers name: companies with a person among the
+  // shareholders or on the board, and how many such people.
+  const people = d.people || {}
+  if (people.companies_owned) {
+    out.push({ key: 'people_owned', label: t('ownership.kpi_people_owned'),
+      value: num(people.companies_owned), sub: t('ownership.people_n', { n: num(people.shareholders) }) })
+  }
+  if (people.companies_directed) {
+    out.push({ key: 'people_directed', label: t('ownership.kpi_people_directed'),
+      value: num(people.companies_directed), sub: t('ownership.people_n', { n: num(people.board_members) }) })
   }
   return out
 })

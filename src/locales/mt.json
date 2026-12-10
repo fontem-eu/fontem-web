@@ -1711,7 +1711,8 @@
     "contracts": "Kuntratti",
     "business_map": "Mappa tan-Negozju",
     "discussions": "Diskussjonijiet",
-    "no_financial_data": "L-ebda data finanzjarja disponibbli għal din l-entità."
+    "no_financial_data": "L-ebda data finanzjarja disponibbli għal din l-entità.",
+    "ownership": "Sjieda"
   },
   "income": {
     "revenue_amp_net_income": "Dħul &amp; dħul nett"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "Lista konsolidata tas-sanzjonijiet tal-UE",
     "eu_transparency_register": "Reġistru tat-trasparenza tal-UE",
     "kohesio": "Kohesio",
-    "last_updated": "L-aħħar aġġornament: Novembru 2026",
+    "last_updated": "L-aħħar aġġornament: Diċembru 2026",
     "legal_basis": "Bażi legali:",
-    "no_personal_data_of_individuals_is_store": "L-ebda data personali ta' individwi ma tinżamm fil-graf tal-għarfien.",
     "port": "Portabbiltà",
     "privacy_policy": "Politika tal-privatezza",
     "rectify": "Rettifika",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle hija pjattaforma ta' trasparenza ċivika li tgħaqqad flimkien id-data tal-akkwist pubbliku tal-UE, ir-reġistri tas-sjieda korporattiva, u l-finanzjament tal-politika ta' koeżjoni f'graff tal-għarfien wieħed. L-għan tagħha huwa li tagħmel l-infiq pubbliku u l-istrutturi korporattivi eħfef biex jiġu esplorati u mifhuma.",
     "data_in_the_knowledge_graph": "2. Data fil-graff tal-għarfien",
     "legal_entities": "entitajiet legali",
-    "companies_public_authorities_and_organis": "(kumpaniji, awtoritajiet pubbliċi, u organizzazzjonijiet) — mhux persuni fiżiċi. Aħna naggregaw data disponibbli pubblikament mis-sorsi li ġejjin:",
+    "companies_public_authorities_and_organis": "(kumpaniji, awtoritajiet pubbliċi u organizzazzjonijiet), u lill-persuni li r-reġistri pubbliċi jsemmu bħala l-azzjonisti, il-membri tal-bord jew id-detenturi ddikjarati tagħhom. Niġbru data disponibbli pubblikament mis-sorsi li ġejjin:",
     "global_lei_foundation_company_registry": "— Data mir-reġistru tal-kumpaniji tal-Global LEI Foundation",
     "eu_public_procurement_notices": "— Avviżi tal-akkwist pubbliku tal-UE u għoti ta' kuntratti",
     "eu_cohesion_policy_project_funding": "— Finanzjament ta' proġetti tal-politika ta' koeżjoni tal-UE",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Biex ir-riżultati tat-tfittxija qribek jidhru l-ewwel, il-paġna tat-tfittxija tistaqsi lis-server tagħna f'liema reġjun x'aktarx tinsab. Is-server ifittex l-indirizz IP tiegħek f'database miżmuma fuq is-servers tagħna stess (IP to City Lite ta' DB-IP, taħt CC BY 4.0), għalhekk l-ebda servizz estern ma jirċevih, u jwieġeb b'reġjun. Din it-tfittxija ma tinħażinx.",
     "location_use": "Imbagħad il-browser tiegħek jibgħat ir-reġjun ma' kull tfittxija: ir-riżultati minn hemm jitpoġġew ogħla, u xejn ma jitħalla barra. Ir-reġjun ma jidħolx fil-logs tas-server tagħna. Fil-paġna tat-tfittxija tista' tagħżel reġjun ieħor jew titfi din il-funzjoni; dik l-għażla tibqa' fil-browser tiegħek.",
     "location_basis": "interess leġittimu li nuruk riżultati rilevanti (Art. 6(1)(f) GDPR).",
-    "exercise_rights_contact": "Biex teżerċita kwalunkwe wieħed minn dawn id-drittijiet, ikkuntattjana fuq {email}."
+    "exercise_rights_contact": "Biex teżerċita kwalunkwe wieħed minn dawn id-drittijiet, ikkuntattjana fuq {email}.",
+    "national_company_registers": "Reġistri nazzjonali tal-kumpaniji",
+    "national_company_registers_desc": "— kumpaniji bl-azzjonisti u l-membri tal-bord tagħhom, inklużi persuni (Reġistru tal-Intrapriżi tal-Latvja)",
+    "market_authority_filings": "Dikjarazzjonijiet lill-awtoritajiet tas-suq",
+    "market_authority_filings_desc": "— ishma ddikjarati f'kumpaniji kkwotati, inklużi persuni (l-AMF ta' Franza)",
+    "people_in_the_graph": "Għal persuna, Dargle juri l-isem, iċ-ċittadinanza jew il-pajjiż, u r-rwoli u l-ishma li jgħid is-sors. L-identifikaturi li reġistru jippubblika biex jiddistingwi bejn persuni, bħal numri tal-identità nazzjonali u dati tat-twelid, ma jintwerewx."
   },
   "procurement_theme": {
     "public_procurement": "Akkwist Pubbliku",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Min għandu l-kumpaniji f'{country}",
-    "lead": "Is-sjieda bejn kumpaniji li Dargle jaf biha: azzjonisti msemmija fir-reġistri nazzjonali tal-kumpaniji, u l-kumpaniji prinċipali li l-kumpaniji jirrappurtaw lil GLEIF. Sidien li huma persuni ma jitniżżlux.",
+    "lead": "Min għandu u jmexxi l-kumpaniji, sa fejn jaf Dargle: azzjonisti u membri tal-bord imsemmija fir-reġistri nazzjonali tal-kumpaniji, detenturi ddikjarati lill-awtoritajiet tas-suq, u l-kumpaniji prinċipali li l-kumpaniji jirrappurtaw lil GLEIF.",
     "kpi_companies": "Kumpaniji f'Dargle",
     "kpi_owned": "B'kumpanija sid magħrufa",
     "of_companies": "{share} minnhom",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Kumpaniji f'{country} b'sid f'kull pajjiż.",
     "owners_n": "sidien: {n}",
     "unknown_note": "Għal {n} kumpaniji l-esportazzjoni tar-reġistru ma tagħtix il-pajjiż tas-sidien; ma jingħaddux bħala barranin.",
-    "lower_bound": "Kull ċifra hija minimu: jingħaddu biss il-kumpaniji li Dargle jaf bihom, u s-sidien li huma persuni huma esklużi apposta.",
+    "lower_bound": "Kull ċifra hija minimu: jgħoddu biss il-kumpaniji li għandu Dargle, u biss il-pajjiżi li Dargle jtella' r-reġistri tagħhom isemmu l-azzjonisti u l-membri tal-bord tagħhom.",
     "sources": "Sorsi:",
     "empty": "Dargle għadu ma jaf b'ebda sjieda bejn kumpaniji għal {country}.",
-    "load_error": "Id-data dwar is-sjieda ma setgħetx titniżżel."
+    "load_error": "Id-data dwar is-sjieda ma setgħetx titniżżel.",
+    "kpi_people_owned": "B'persuna fost l-azzjonisti",
+    "kpi_people_directed": "B'persuna fuq il-bord",
+    "people_n": "{n} persuni"
   },
   "widget_node": {
     "remove_widget": "Neħħi l-widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Investiment pubbliku"
+  },
+  "company_ownership": {
+    "load_error": "Id-data dwar is-sjieda ma setgħetx tittella'.",
+    "empty": "Dargle għadu ma jaf l-ebda sid, membru tal-bord jew grupp għal din il-kumpanija.",
+    "owners": "Sidien",
+    "owners_lead": "Min għandu ishma f'din il-kumpanija, kif tgħid kull sors. Sehem iddikjarat huwa l-aħħar dikjarazzjoni tad-detentur, murija bid-data tagħha; l-ishma ma jingħaddux flimkien.",
+    "holdings": "Parteċipazzjonijiet",
+    "holdings_lead": "Kumpaniji li fihom din il-kumpanija għandha ishma.",
+    "board_seats": "Siġġijiet fuq bordijiet oħra",
+    "parents": "Kumpaniji prinċipali",
+    "subsidiaries": "Sussidjarji ({n})",
+    "direct": "dirett",
+    "ultimate": "aħħari",
+    "declared": "Bidliet iddikjarati",
+    "declared_lead": "Notifiki ta' qbiż ta' limiti dwar din il-kumpanija, l-aktar riċenti l-ewwel, kull waħda bid-dokument tagħha.",
+    "col_holder": "Detentur",
+    "col_company": "Kumpanija",
+    "col_name": "Isem",
+    "col_country": "Pajjiż",
+    "col_stake": "Sehem",
+    "col_source": "Sors",
+    "col_role": "Rwol",
+    "col_date": "Data",
+    "col_change": "Bidla",
+    "col_thresholds": "Limiti maqbuża",
+    "col_after": "Sehem wara",
+    "notice": "Notifika",
+    "pct_capital": "{pct} tal-kapital",
+    "pct_votes": "{pct} tal-voti",
+    "nominal": "nominali {value} {currency}",
+    "as_of": "sa {date}",
+    "showing": "Qed jintwerew {shown} minn {total}.",
+    "show_former": "Uri dawk ta' qabel ({n})",
+    "hide_former": "Aħbi dawk ta' qabel",
+    "up": "maqbuż 'il fuq",
+    "down": "maqbuż 'l isfel",
+    "see_ownership": "Ara s-sjieda",
+    "source_amf": "Dikjarazzjoni lill-AMF",
+    "source_lv": "Reġistru Latvjan"
   }
 }

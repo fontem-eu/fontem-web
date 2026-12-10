@@ -1711,7 +1711,8 @@
     "contracts": "Verträge",
     "business_map": "Unternehmenskarte",
     "discussions": "Diskussionen",
-    "no_financial_data": "Für diese Entität sind keine Finanzdaten verfügbar."
+    "no_financial_data": "Für diese Entität sind keine Finanzdaten verfügbar.",
+    "ownership": "Eigentum"
   },
   "income": {
     "revenue_amp_net_income": "Umsatz &amp; Nettogewinn"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU-Konsolidierte Sanktionsliste",
     "eu_transparency_register": "EU-Transparenzregister",
     "kohesio": "Kohesio",
-    "last_updated": "Zuletzt aktualisiert: November 2026",
+    "last_updated": "Zuletzt aktualisiert: Dezember 2026",
     "legal_basis": "Rechtsgrundlage:",
-    "no_personal_data_of_individuals_is_store": "Es werden keine personenbezogenen Daten von Einzelpersonen im Wissensgraphen gespeichert.",
     "port": "Portierbarkeit",
     "privacy_policy": "Datenschutzerklärung",
     "rectify": "Berichtigen",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle ist eine Plattform für zivilgesellschaftliche Transparenz, die Daten zur öffentlichen Auftragsvergabe der EU, Register über Unternehmenseigentum und Fördermittel der Kohäsionspolitik in einem einzigen Wissensgraphen verbindet. Ziel ist es, öffentliche Ausgaben und Unternehmensstrukturen leichter erkundbar und verständlich zu machen.",
     "data_in_the_knowledge_graph": "2. Daten im Wissensgraphen",
     "legal_entities": "juristische Personen",
-    "companies_public_authorities_and_organis": "(Unternehmen, Behörden und Organisationen) — keine natürlichen Personen. Wir aggregieren öffentlich verfügbare Daten aus den folgenden Quellen:",
+    "companies_public_authorities_and_organis": "(Unternehmen, Behörden und Organisationen) sowie auf die Personen, die öffentliche Register als ihre Gesellschafter, Organmitglieder oder gemeldeten Inhaber nennen. Wir führen öffentlich verfügbare Daten aus folgenden Quellen zusammen:",
     "global_lei_foundation_company_registry": "— Unternehmensregisterdaten der Global LEI Foundation",
     "eu_public_procurement_notices": "— EU-Bekanntmachungen zur öffentlichen Auftragsvergabe und Zuschläge",
     "eu_cohesion_policy_project_funding": "— Projektförderung im Rahmen der EU-Kohäsionspolitik",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Damit Suchergebnisse in Ihrer Nähe zuerst angezeigt werden, fragt die Suchseite unseren Server, in welcher Region Sie sich wahrscheinlich befinden. Der Server schlägt Ihre IP-Adresse in einer Datenbank nach, die auf unseren eigenen Servern liegt (IP to City Lite von DB-IP, unter CC BY 4.0), sodass kein externer Dienst sie erhält, und antwortet mit einer Region. Die Abfrage wird nicht gespeichert.",
     "location_use": "Ihr Browser sendet die Region dann bei jeder Suche mit: Ergebnisse aus dieser Region werden höher eingestuft, und nichts wird ausgelassen. Die Region wird nicht in unseren Serverprotokollen erfasst. Auf der Suchseite können Sie eine andere Region wählen oder diese Funktion ausschalten; diese Auswahl bleibt in Ihrem Browser.",
     "location_basis": "berechtigtes Interesse daran, Ihnen relevante Ergebnisse anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO).",
-    "exercise_rights_contact": "Um eines dieser Rechte auszuüben, kontaktieren Sie uns unter {email}."
+    "exercise_rights_contact": "Um eines dieser Rechte auszuüben, kontaktieren Sie uns unter {email}.",
+    "national_company_registers": "Nationale Handelsregister",
+    "national_company_registers_desc": "— Unternehmen mit ihren Gesellschaftern und Organmitgliedern, einschließlich Personen (lettisches Unternehmensregister)",
+    "market_authority_filings": "Meldungen an Marktaufsichtsbehörden",
+    "market_authority_filings_desc": "— gemeldete Beteiligungen an börsennotierten Unternehmen, einschließlich Personen (französische AMF)",
+    "people_in_the_graph": "Zu einer Person zeigt Dargle den Namen, die Staatsangehörigkeit oder das Land sowie die Funktionen und Beteiligungen, die die Quelle angibt. Kennungen, mit denen ein Register Personen unterscheidet, etwa nationale Identifikationsnummern und Geburtsdaten, werden nicht angezeigt."
   },
   "procurement_theme": {
     "public_procurement": "Öffentliche Auftragsvergabe",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Wem die Unternehmen in {country} gehören",
-    "lead": "Beteiligungen zwischen Unternehmen, die Dargle kennt: in nationalen Handelsregistern genannte Gesellschafter und die Muttergesellschaften, die Unternehmen an GLEIF melden. Eigentümer, die Personen sind, werden nicht geladen.",
+    "lead": "Wer Unternehmen besitzt und leitet, soweit Dargle es weiß: in nationalen Handelsregistern genannte Gesellschafter und Organmitglieder, bei Marktaufsichtsbehörden gemeldete Inhaber und die Muttergesellschaften, die Unternehmen an GLEIF melden.",
     "kpi_companies": "Unternehmen in Dargle",
     "kpi_owned": "Mit bekanntem Unternehmen als Eigentümer",
     "of_companies": "{share} davon",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Unternehmen in {country} mit einem Eigentümer im jeweiligen Land.",
     "owners_n": "Eigentümer: {n}",
     "unknown_note": "Bei {n} Unternehmen nennt der Registerexport das Land der Eigentümer nicht; sie zählen nicht als Ausland.",
-    "lower_bound": "Jede Zahl ist eine Untergrenze: Es zählen nur Unternehmen, die Dargle kennt, und Eigentümer, die Personen sind, bleiben bewusst außen vor.",
+    "lower_bound": "Jede Zahl ist eine Untergrenze: Es zählen nur Unternehmen, die Dargle führt, und nur Länder, deren Register Dargle lädt, nennen ihre Gesellschafter und Organmitglieder.",
     "sources": "Quellen:",
     "empty": "Dargle kennt für {country} noch keine Beteiligungen zwischen Unternehmen.",
-    "load_error": "Die Eigentumsangaben konnten nicht geladen werden."
+    "load_error": "Die Eigentumsangaben konnten nicht geladen werden.",
+    "kpi_people_owned": "Mit einer Person unter den Gesellschaftern",
+    "kpi_people_directed": "Mit einer Person im Leitungsorgan",
+    "people_n": "{n} Personen"
   },
   "widget_node": {
     "remove_widget": "Widget entfernen"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Öffentliche Investitionen"
+  },
+  "company_ownership": {
+    "load_error": "Die Eigentumsdaten konnten nicht geladen werden.",
+    "empty": "Dargle kennt für dieses Unternehmen noch keine Eigentümer, Organmitglieder oder Gruppe.",
+    "owners": "Eigentümer",
+    "owners_lead": "Wer Anteile an diesem Unternehmen hält, wie es jede Quelle angibt. Eine gemeldete Beteiligung ist die letzte Meldung des Inhabers und wird mit ihrem Datum gezeigt; Beteiligungen werden nicht addiert.",
+    "holdings": "Beteiligungen",
+    "holdings_lead": "Unternehmen, an denen dieses Unternehmen Anteile hält.",
+    "board_seats": "Mandate in anderen Organen",
+    "parents": "Muttergesellschaften",
+    "subsidiaries": "Tochtergesellschaften ({n})",
+    "direct": "direkt",
+    "ultimate": "oberste",
+    "declared": "Gemeldete Änderungen",
+    "declared_lead": "Meldungen über Schwellenüberschreitungen zu diesem Unternehmen, neueste zuerst, jeweils mit Dokument.",
+    "col_holder": "Inhaber",
+    "col_company": "Unternehmen",
+    "col_name": "Name",
+    "col_country": "Land",
+    "col_stake": "Beteiligung",
+    "col_source": "Quelle",
+    "col_role": "Funktion",
+    "col_date": "Datum",
+    "col_change": "Änderung",
+    "col_thresholds": "Überschrittene Schwellen",
+    "col_after": "Bestand danach",
+    "notice": "Meldung",
+    "pct_capital": "{pct} des Kapitals",
+    "pct_votes": "{pct} der Stimmrechte",
+    "nominal": "nominal {value} {currency}",
+    "as_of": "Stand {date}",
+    "showing": "{shown} von {total} angezeigt.",
+    "show_former": "Frühere anzeigen ({n})",
+    "hide_former": "Frühere ausblenden",
+    "up": "nach oben überschritten",
+    "down": "nach unten unterschritten",
+    "see_ownership": "Eigentum ansehen",
+    "source_amf": "AMF-Meldung",
+    "source_lv": "Lettisches Register"
   }
 }

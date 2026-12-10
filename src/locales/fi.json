@@ -1711,7 +1711,8 @@
     "contracts": "Sopimukset",
     "business_map": "Yrityskartta",
     "discussions": "Keskustelut",
-    "no_financial_data": "Tälle entiteetille ei ole saatavilla taloustietoja."
+    "no_financial_data": "Tälle entiteetille ei ole saatavilla taloustietoja.",
+    "ownership": "Omistus"
   },
   "income": {
     "revenue_amp_net_income": "Liikevaihto &amp; nettotulos"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU:n konsolidoitu pakoteluettelo",
     "eu_transparency_register": "EU:n avoimuusrekisteri",
     "kohesio": "Kohesio",
-    "last_updated": "Viimeksi päivitetty: marraskuu 2026",
+    "last_updated": "Päivitetty viimeksi: joulukuu 2026",
     "legal_basis": "Oikeusperusta:",
-    "no_personal_data_of_individuals_is_store": "Yksityishenkilöiden henkilötietoja ei tallenneta tietämysgraafiin.",
     "port": "Siirrettävyys",
     "privacy_policy": "Tietosuojakäytäntö",
     "rectify": "Oikaisu",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle on kansalaisyhteiskunnan avoimuusalusta, joka yhdistää EU:n julkisten hankintojen tiedot, yritysten omistusrekisterit ja koheesiopolitiikan rahoituksen yhdeksi tietämysgraafiksi. Sen tavoitteena on tehdä julkisten varojen käytöstä ja yritysrakenteista helpommin tarkasteltavia ja ymmärrettäviä.",
     "data_in_the_knowledge_graph": "2. Tietämysgraafin tiedot",
     "legal_entities": "oikeushenkilöt",
-    "companies_public_authorities_and_organis": "(yritykset, julkiset viranomaiset ja organisaatiot) — ei luonnollisia henkilöitä. Kokoamme julkisesti saatavilla olevaa tietoa seuraavista lähteistä:",
+    "companies_public_authorities_and_organis": "(yritykset, viranomaiset ja järjestöt) sekä henkilöihin, jotka julkiset rekisterit nimeävät niiden osakkaiksi, hallituksen jäseniksi tai ilmoitetuiksi omistajiksi. Kokoamme julkisesti saatavilla olevia tietoja seuraavista lähteistä:",
     "global_lei_foundation_company_registry": "— Global LEI Foundation -yritysrekisteritiedot",
     "eu_public_procurement_notices": "— EU:n julkisten hankintojen ilmoitukset ja hankintasopimukset",
     "eu_cohesion_policy_project_funding": "— EU:n koheesiopolitiikan hankerahoitus",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Jotta lähelläsi olevat hakutulokset näytettäisiin ensin, hakusivu kysyy palvelimeltamme, millä alueella todennäköisesti olet. Palvelin hakee IP-osoitteesi omilla palvelimillamme säilytettävästä tietokannasta (DB-IP:n IP to City Lite, lisenssi CC BY 4.0), joten mikään ulkopuolinen palvelu ei saa sitä, ja palauttaa alueen. Tätä hakua ei tallenneta.",
     "location_use": "Selaimesi lähettää sitten alueen jokaisen haun mukana: sen alueen tulokset sijoittuvat korkeammalle, eikä mitään jätetä pois. Aluetta ei kirjata palvelimemme lokeihin. Hakusivulla voit valita toisen alueen tai poistaa tämän toiminnon käytöstä; valinta säilyy selaimessasi.",
     "location_basis": "oikeutettu etu näyttää sinulle olennaisia tuloksia (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).",
-    "exercise_rights_contact": "Jos haluat käyttää jotakin näistä oikeuksista, ota yhteyttä osoitteeseen {email}."
+    "exercise_rights_contact": "Jos haluat käyttää jotakin näistä oikeuksista, ota yhteyttä osoitteeseen {email}.",
+    "national_company_registers": "Kansalliset kaupparekisterit",
+    "national_company_registers_desc": "— yritykset osakkaineen ja hallituksen jäsenineen, henkilöt mukaan lukien (Latvian yritysrekisteri)",
+    "market_authority_filings": "Ilmoitukset markkinavalvojille",
+    "market_authority_filings_desc": "— pörssiyhtiöissä ilmoitetut omistukset, henkilöt mukaan lukien (Ranskan AMF)",
+    "people_in_the_graph": "Henkilöstä Dargle näyttää nimen, kansalaisuuden tai maan sekä lähteen ilmoittamat tehtävät ja omistukset. Tunnisteita, joita rekisteri julkaisee henkilöiden erottamiseksi, kuten kansallisia henkilötunnuksia ja syntymäaikoja, ei näytetä."
   },
   "procurement_theme": {
     "public_procurement": "Julkiset hankinnat",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Kuka omistaa yritykset maassa {country}",
-    "lead": "Yritysten välinen omistus, jonka Dargle tuntee: kansallisiin kaupparekistereihin merkityt osakkaat ja emoyhtiöt, jotka yritykset ilmoittavat GLEIFille. Henkilöomistajia ei ladata.",
+    "lead": "Ketkä omistavat ja johtavat yrityksiä, sikäli kuin Dargle tietää: kansallisiin kaupparekistereihin merkityt osakkaat ja hallituksen jäsenet, markkinavalvojille ilmoitetut omistajat sekä emoyhtiöt, jotka yritykset ilmoittavat GLEIFille.",
     "kpi_companies": "Yritykset Darglessa",
     "kpi_owned": "Tunnettu yritys omistajana",
     "of_companies": "{share} niistä",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Yritykset maassa {country}, joiden omistaja on kussakin maassa.",
     "owners_n": "omistajia: {n}",
     "unknown_note": "{n} yrityksen kohdalla rekisterin vienti ei kerro omistajien maata; niitä ei lasketa ulkomaisiksi.",
-    "lower_bound": "Jokainen luku on alaraja: mukaan lasketaan vain Darglen tuntemat yritykset, ja henkilöomistajat jätetään tarkoituksella pois.",
+    "lower_bound": "Jokainen luku on alaraja: mukaan lasketaan vain Darglen tuntemat yritykset, ja vain maat, joiden rekisterit Dargle lataa, nimeävät osakkaansa ja hallituksen jäsenensä.",
     "sources": "Lähteet:",
     "empty": "Dargle ei vielä tunne yritysten välistä omistusta maassa {country}.",
-    "load_error": "Omistustietoja ei voitu ladata."
+    "load_error": "Omistustietoja ei voitu ladata.",
+    "kpi_people_owned": "Henkilö osakkaiden joukossa",
+    "kpi_people_directed": "Henkilö hallituksessa",
+    "people_n": "{n} henkilöä"
   },
   "widget_node": {
     "remove_widget": "Poista vimpain"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Julkiset investoinnit"
+  },
+  "company_ownership": {
+    "load_error": "Omistustietoja ei voitu ladata.",
+    "empty": "Dargle ei vielä tunne tämän yrityksen omistajia, hallituksen jäseniä tai konsernia.",
+    "owners": "Omistajat",
+    "owners_lead": "Ketkä omistavat osuuksia tästä yrityksestä kunkin lähteen mukaan. Ilmoitettu omistus on omistajan viimeisin ilmoitus, ja se näytetään päivämäärineen; omistuksia ei lasketa yhteen.",
+    "holdings": "Omistukset",
+    "holdings_lead": "Yritykset, joista tämä yritys omistaa osuuksia.",
+    "board_seats": "Hallituspaikat muualla",
+    "parents": "Emoyhtiöt",
+    "subsidiaries": "Tytäryhtiöt ({n})",
+    "direct": "suora",
+    "ultimate": "perimmäinen",
+    "declared": "Ilmoitetut muutokset",
+    "declared_lead": "Tätä yritystä koskevat liputusilmoitukset, uusin ensin, kukin asiakirjoineen.",
+    "col_holder": "Omistaja",
+    "col_company": "Yritys",
+    "col_name": "Nimi",
+    "col_country": "Maa",
+    "col_stake": "Osuus",
+    "col_source": "Lähde",
+    "col_role": "Tehtävä",
+    "col_date": "Päivämäärä",
+    "col_change": "Muutos",
+    "col_thresholds": "Ylitetyt rajat",
+    "col_after": "Omistus jälkeen",
+    "notice": "Ilmoitus",
+    "pct_capital": "{pct} pääomasta",
+    "pct_votes": "{pct} äänistä",
+    "nominal": "nimellisarvo {value} {currency}",
+    "as_of": "tilanne {date}",
+    "showing": "Näytetään {shown}/{total}.",
+    "show_former": "Näytä aiemmat ({n})",
+    "hide_former": "Piilota aiemmat",
+    "up": "ylitys ylöspäin",
+    "down": "alitus alaspäin",
+    "see_ownership": "Katso omistus",
+    "source_amf": "AMF-ilmoitus",
+    "source_lv": "Latvian rekisteri"
   }
 }

@@ -1711,7 +1711,8 @@
     "contracts": "Szerződések",
     "business_map": "Üzleti térkép",
     "discussions": "Beszélgetések",
-    "no_financial_data": "Ehhez az entitáshoz nem érhetők el pénzügyi adatok."
+    "no_financial_data": "Ehhez az entitáshoz nem érhetők el pénzügyi adatok.",
+    "ownership": "Tulajdonosi szerkezet"
   },
   "income": {
     "revenue_amp_net_income": "Árbevétel &amp; nettó jövedelem"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU konszolidált szankciós lista",
     "eu_transparency_register": "EU átláthatósági nyilvántartás",
     "kohesio": "Kohesio",
-    "last_updated": "Utoljára frissítve: 2026. november",
+    "last_updated": "Utolsó frissítés: 2026. december",
     "legal_basis": "Jogalap:",
-    "no_personal_data_of_individuals_is_store": "Természetes személyek személyes adatait nem tárolunk a tudásgráfban.",
     "port": "Hordozhatóság",
     "privacy_policy": "Adatvédelmi szabályzat",
     "rectify": "Helyesbítés",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "A Dargle egy civil átláthatósági platform, amely egyetlen tudásgráfba köti össze az EU közbeszerzési adatait, a vállalati tulajdonosi nyilvántartásokat és a kohéziós politika finanszírozását. Célja, hogy a közkiadások és a vállalati struktúrák könnyebben feltárhatók és érthetők legyenek.",
     "data_in_the_knowledge_graph": "2. Adatok a tudásgráfban",
     "legal_entities": "jogi személyek",
-    "companies_public_authorities_and_organis": "(vállalatok, hatóságok és szervezetek) — nem természetes személyek. A következő forrásokból származó, nyilvánosan elérhető adatokat aggregáljuk:",
+    "companies_public_authorities_and_organis": "(vállalatokra, közhatóságokra és szervezetekre), valamint azokra a személyekre, akiket a nyilvános nyilvántartások tagként, vezető tisztségviselőként vagy bejelentett tulajdonosként neveznek meg. Nyilvánosan elérhető adatokat gyűjtünk a következő forrásokból:",
     "global_lei_foundation_company_registry": "— A Global LEI Foundation cégnyilvántartási adatai",
     "eu_public_procurement_notices": "— EU közbeszerzési hirdetmények és szerződés-odaítélések",
     "eu_cohesion_policy_project_funding": "— EU kohéziós politikai projektfinanszírozás",
@@ -2347,7 +2347,12 @@
     "location_estimate": "Annak érdekében, hogy az Önhöz közeli keresési találatok jelenjenek meg először, a keresőoldal megkérdezi a szerverünket, hogy Ön valószínűleg melyik régióban tartózkodik. A szerver az Ön IP-címét egy saját szervereinken tárolt adatbázisban keresi ki (a DB-IP IP to City Lite adatbázisa, CC BY 4.0 licenc alatt), így azt semmilyen külső szolgáltatás nem kapja meg, majd egy régióval válaszol. A lekérdezést nem mentjük el.",
     "location_use": "Ezt követően a böngészője minden kereséshez elküldi a régiót: az ottani találatok előrébb kerülnek a rangsorban, és semmi sem marad ki. A régió nem kerül be a szerverünk naplóiba. A keresőoldalon másik régiót választhat, vagy kikapcsolhatja ezt a funkciót; ez a választás a böngészőjében marad.",
     "location_basis": "a releváns találatok megjelenítéséhez fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont).",
-    "exercise_rights_contact": "E jogok bármelyikének gyakorlásához írjon nekünk: {email}."
+    "exercise_rights_contact": "E jogok bármelyikének gyakorlásához írjon nekünk: {email}.",
+    "national_company_registers": "Nemzeti cégnyilvántartások",
+    "national_company_registers_desc": "— vállalatok a tagjaikkal és vezető tisztségviselőikkel, személyeket is beleértve (Lettország cégnyilvántartása)",
+    "market_authority_filings": "Bejelentések a piacfelügyeleteknek",
+    "market_authority_filings_desc": "— tőzsdei társaságokban bejelentett részesedések, személyeket is beleértve (francia AMF)",
+    "people_in_the_graph": "Egy személynél a Dargle a nevet, az állampolgárságot vagy az országot, valamint a forrás által közölt tisztségeket és részesedéseket mutatja. A nyilvántartás által a személyek megkülönböztetésére közzétett azonosítókat, például a nemzeti azonosító számokat és a születési dátumokat, nem jelenítjük meg."
   },
   "procurement_theme": {
     "public_procurement": "Közbeszerzés",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Kié a cégek ebben az országban: {country}",
-    "lead": "A cégek közötti tulajdon, amelyet a Dargle ismer: a nemzeti cégjegyzékekben szereplő tagok és az anyavállalatok, amelyeket a cégek a GLEIF-nek jelentenek. A természetes személy tulajdonosokat nem töltjük be.",
+    "lead": "Ki birtokolja és irányítja a vállalatokat, amennyire a Dargle tudja: a nemzeti cégnyilvántartásokban szereplő tagok és vezető tisztségviselők, a piacfelügyeleteknek bejelentett tulajdonosok és az anyavállalatok, amelyeket a vállalatok a GLEIF-nek jelentenek.",
     "kpi_companies": "Cégek a Dargle-ben",
     "kpi_owned": "Ismert cég tulajdonossal",
     "of_companies": "ezek {share}-a",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Cégek itt: {country}, amelyeknek az adott országban van tulajdonosuk.",
     "owners_n": "tulajdonosok: {n}",
     "unknown_note": "{n} cégnél a cégjegyzék exportja nem adja meg a tulajdonosok országát; ezek nem számítanak külföldinek.",
-    "lower_bound": "Minden szám alsó határ: csak a Dargle által ismert cégek számítanak, a természetes személy tulajdonosok pedig szándékosan kimaradnak.",
+    "lower_bound": "Minden szám alsó becslés: csak a Dargle által ismert vállalatok számítanak, és csak azoknak az országoknak a nyilvántartásai nevezik meg a tagokat és vezetőket, amelyeket a Dargle betölt.",
     "sources": "Források:",
     "empty": "A Dargle még nem ismer cégek közötti tulajdont itt: {country}.",
-    "load_error": "A tulajdoni adatokat nem sikerült betölteni."
+    "load_error": "A tulajdoni adatokat nem sikerült betölteni.",
+    "kpi_people_owned": "Személlyel a tagok között",
+    "kpi_people_directed": "Személlyel a vezetésben",
+    "people_n": "{n} személy"
   },
   "widget_node": {
     "remove_widget": "Widget eltávolítása"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Közberuházások"
+  },
+  "company_ownership": {
+    "load_error": "A tulajdonosi adatokat nem sikerült betölteni.",
+    "empty": "A Dargle még nem ismeri a vállalat tulajdonosait, vezető tisztségviselőit vagy csoportját.",
+    "owners": "Tulajdonosok",
+    "owners_lead": "Kinek van részesedése a vállalatban, ahogyan az egyes források közlik. A bejelentett részesedés a tulajdonos legutóbbi bejelentése, dátummal együtt jelenik meg; a részesedéseket nem adjuk össze.",
+    "holdings": "Részesedések",
+    "holdings_lead": "Vállalatok, amelyekben ennek a vállalatnak részesedése van.",
+    "board_seats": "Igazgatósági helyek máshol",
+    "parents": "Anyavállalatok",
+    "subsidiaries": "Leányvállalatok ({n})",
+    "direct": "közvetlen",
+    "ultimate": "végső",
+    "declared": "Bejelentett változások",
+    "declared_lead": "A vállalatot érintő küszöbátlépési bejelentések, a legújabbal kezdve, mindegyik a dokumentumával.",
+    "col_holder": "Tulajdonos",
+    "col_company": "Vállalat",
+    "col_name": "Név",
+    "col_country": "Ország",
+    "col_stake": "Részesedés",
+    "col_source": "Forrás",
+    "col_role": "Tisztség",
+    "col_date": "Dátum",
+    "col_change": "Változás",
+    "col_thresholds": "Átlépett küszöbök",
+    "col_after": "Állomány utána",
+    "notice": "Bejelentés",
+    "pct_capital": "a tőke {pct}-a",
+    "pct_votes": "a szavazatok {pct}-a",
+    "nominal": "névérték {value} {currency}",
+    "as_of": "{date} állapot szerint",
+    "showing": "{total} közül {shown} látható.",
+    "show_former": "Korábbiak mutatása ({n})",
+    "hide_former": "Korábbiak elrejtése",
+    "up": "felfelé átlépve",
+    "down": "lefelé átlépve",
+    "see_ownership": "Tulajdonosi szerkezet megtekintése",
+    "source_amf": "AMF-bejelentés",
+    "source_lv": "Lett nyilvántartás"
   }
 }

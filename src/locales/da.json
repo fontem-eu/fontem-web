@@ -1711,7 +1711,8 @@
     "contracts": "Kontrakter",
     "business_map": "Virksomhedskort",
     "discussions": "Diskussioner",
-    "no_financial_data": "Der er ingen finansielle data for denne entitet."
+    "no_financial_data": "Der er ingen finansielle data for denne entitet.",
+    "ownership": "Ejerskab"
   },
   "income": {
     "revenue_amp_net_income": "Omsætning &amp; nettoresultat"
@@ -2299,9 +2300,8 @@
     "eu_consolidated_sanctions_list": "EU's konsoliderede sanktionsliste",
     "eu_transparency_register": "EU-åbenhedsregister",
     "kohesio": "Kohesio",
-    "last_updated": "Senest opdateret: november 2026",
+    "last_updated": "Senest opdateret: december 2026",
     "legal_basis": "Retsgrundlag:",
-    "no_personal_data_of_individuals_is_store": "Ingen personoplysninger om enkeltpersoner opbevares i vidensgrafen.",
     "port": "Portabilitet",
     "privacy_policy": "Privatlivspolitik",
     "rectify": "Korriger",
@@ -2312,7 +2312,7 @@
     "dargle_is_a_civic_transparency_platform": "Dargle er en platform for borgergennemsigtighed, der forbinder data om EU's offentlige udbud, virksomhedsejerskabsregistre og finansiering under samhørighedspolitikken i én samlet vidensgraf. Formålet er at gøre offentlige udgifter og virksomhedsstrukturer lettere at udforske og forstå.",
     "data_in_the_knowledge_graph": "2. Data i vidensgrafen",
     "legal_entities": "juridiske enheder",
-    "companies_public_authorities_and_organis": "(virksomheder, offentlige myndigheder og organisationer) — ikke fysiske personer. Vi samler offentligt tilgængelige data fra følgende kilder:",
+    "companies_public_authorities_and_organis": "(virksomheder, offentlige myndigheder og organisationer) og til de personer, som offentlige registre nævner som deres ejere, bestyrelsesmedlemmer eller meddelte indehavere. Vi samler offentligt tilgængelige data fra følgende kilder:",
     "global_lei_foundation_company_registry": "— virksomhedsregisterdata fra Global LEI Foundation",
     "eu_public_procurement_notices": "— EU-udbudsbekendtgørelser og kontrakttildelinger",
     "eu_cohesion_policy_project_funding": "— projektfinansiering under EU's samhørighedspolitik",
@@ -2347,7 +2347,12 @@
     "location_estimate": "For at vise søgeresultater nær dig først spørger søgesiden vores server, hvilken region du sandsynligvis befinder dig i. Serveren slår din IP-adresse op i en database, der ligger på vores egne servere (DB-IP's IP to City Lite, under CC BY 4.0), så ingen ekstern tjeneste modtager den, og svarer med en region. Opslaget gemmes ikke.",
     "location_use": "Din browser sender derefter regionen med ved hver søgning: resultater dér rangeres højere, og intet udelades. Regionen holdes ude af vores serverlogfiler. På søgesiden kan du vælge en anden region eller slå dette fra; det valg forbliver i din browser.",
     "location_basis": "legitim interesse i at vise dig relevante resultater (art. 6, stk. 1, litra f), i GDPR).",
-    "exercise_rights_contact": "Kontakt os på {email} for at udøve nogen af disse rettigheder."
+    "exercise_rights_contact": "Kontakt os på {email} for at udøve nogen af disse rettigheder.",
+    "national_company_registers": "Nationale virksomhedsregistre",
+    "national_company_registers_desc": "— virksomheder med ejere og bestyrelsesmedlemmer, personer inkluderet (Letlands virksomhedsregister)",
+    "market_authority_filings": "Meddelelser til markedsmyndigheder",
+    "market_authority_filings_desc": "— meddelte ejerandele i børsnoterede selskaber, personer inkluderet (Frankrigs AMF)",
+    "people_in_the_graph": "For en person viser Dargle navn, nationalitet eller land samt de roller og ejerandele, kilden oplyser. Identifikatorer, som et register offentliggør for at skelne personer, såsom nationale identifikationsnumre og fødselsdatoer, vises ikke."
   },
   "procurement_theme": {
     "public_procurement": "Offentlige udbud",
@@ -3373,7 +3378,7 @@
   },
   "ownership": {
     "heading": "Hvem ejer virksomhederne i {country}",
-    "lead": "Ejerskab mellem virksomheder, som Dargle kender: kapitalejere nævnt i nationale virksomhedsregistre og de moderselskaber, virksomheder indberetter til GLEIF. Ejere, der er personer, indlæses ikke.",
+    "lead": "Hvem der ejer og leder virksomheder, så vidt Dargle ved: ejere og bestyrelsesmedlemmer i nationale virksomhedsregistre, indehavere meddelt til markedsmyndigheder og de moderselskaber, virksomheder indberetter til GLEIF.",
     "kpi_companies": "Virksomheder i Dargle",
     "kpi_owned": "Med en kendt virksomhed som ejer",
     "of_companies": "{share} af dem",
@@ -3391,10 +3396,13 @@
     "foreign_lead": "Virksomheder i {country} med en ejer i hvert land.",
     "owners_n": "ejere: {n}",
     "unknown_note": "For {n} virksomheder angiver registereksporten ikke ejernes land; de tælles ikke som udenlandske.",
-    "lower_bound": "Hvert tal er en nedre grænse: kun virksomheder, som Dargle kender, tæller med, og ejere, der er personer, er bevidst udeladt.",
+    "lower_bound": "Hvert tal er en nedre grænse: kun virksomheder, Dargle har, tæller med, og kun lande, hvis registre Dargle indlæser, oplyser ejere og bestyrelsesmedlemmer.",
     "sources": "Kilder:",
     "empty": "Dargle kender endnu intet ejerskab mellem virksomheder for {country}.",
-    "load_error": "Ejerskabsoplysningerne kunne ikke indlæses."
+    "load_error": "Ejerskabsoplysningerne kunne ikke indlæses.",
+    "kpi_people_owned": "Med en person blandt ejerne",
+    "kpi_people_directed": "Med en person i bestyrelsen",
+    "people_n": "{n} personer"
   },
   "widget_node": {
     "remove_widget": "Fjern widget"
@@ -3766,5 +3774,44 @@
   },
   "briefing_names": {
     "public_investment": "Offentlige investeringer"
+  },
+  "company_ownership": {
+    "load_error": "Ejerskabsdata kunne ikke indlæses.",
+    "empty": "Dargle kender endnu ingen ejere, bestyrelsesmedlemmer eller koncern for denne virksomhed.",
+    "owners": "Ejere",
+    "owners_lead": "Hvem der ejer andele i denne virksomhed, som hver kilde oplyser det. En meddelt ejerandel er indehaverens seneste meddelelse og vises med dato; andele lægges ikke sammen.",
+    "holdings": "Kapitalandele",
+    "holdings_lead": "Virksomheder, som denne virksomhed ejer andele i.",
+    "board_seats": "Bestyrelsesposter andre steder",
+    "parents": "Moderselskaber",
+    "subsidiaries": "Datterselskaber ({n})",
+    "direct": "direkte",
+    "ultimate": "øverste",
+    "declared": "Meddelte ændringer",
+    "declared_lead": "Meddelelser om tærskelpassager vedrørende denne virksomhed, nyeste først, hver med sit dokument.",
+    "col_holder": "Indehaver",
+    "col_company": "Virksomhed",
+    "col_name": "Navn",
+    "col_country": "Land",
+    "col_stake": "Andel",
+    "col_source": "Kilde",
+    "col_role": "Rolle",
+    "col_date": "Dato",
+    "col_change": "Ændring",
+    "col_thresholds": "Passerede tærskler",
+    "col_after": "Beholdning efter",
+    "notice": "Meddelelse",
+    "pct_capital": "{pct} af kapitalen",
+    "pct_votes": "{pct} af stemmerne",
+    "nominal": "nominelt {value} {currency}",
+    "as_of": "pr. {date}",
+    "showing": "Viser {shown} af {total}.",
+    "show_former": "Vis tidligere ({n})",
+    "hide_former": "Skjul tidligere",
+    "up": "passeret opad",
+    "down": "passeret nedad",
+    "see_ownership": "Se ejerskab",
+    "source_amf": "AMF-meddelelse",
+    "source_lv": "Lettisk register"
   }
 }
