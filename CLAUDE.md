@@ -29,9 +29,9 @@ sync silently reverts it.
 
 Merging to `main` builds an image tagged `v<short-sha>` and CI bumps
 `testing/fontem-web.yaml` in `gitops`; ArgoCD syncs testing. `promote.yml`
-in `gitops` then runs the e2e + Nuclei gate against testing, waits for a
-passing DAST report of exactly those images (about an hour), and, if both
-are green, **commits the new version and digest to `fontem-prod-release`**
+in `gitops` then runs the e2e + Nuclei gate against testing, checks that the
+latest DAST report (a daily scan of dast) passed and is under 3 days old,
+and, if both hold, **commits the new version and digest to `fontem-prod-release`**
 (`prod/fontem-web.yaml`): that commit is the prod release, and ArgoCD
 rolls it out. dast gets every testing deploy straight away, gate or no gate
 (`dast-follows-testing.yml` in `gitops`).
