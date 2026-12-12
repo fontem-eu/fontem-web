@@ -11,6 +11,7 @@ import DataConfidenceModal from './DataConfidenceModal.vue'
 import { contractValueBadness } from '../utils/dataQuality.js'
 import { withLang } from '../api/_lang.js'
 import { contractId, contractPath } from '../utils/contractPath.js'
+import { registerOf } from '../utils/contractRegister.js'
 import { useLang } from '../composables/useLang.js'
 
 const props = defineProps({
@@ -373,15 +374,16 @@ const topCpv = computed(() => {
                     :title="$t('contract.framework.badge_hint')"
                     :data-testid="`contract-framework-tag-${c.ted_notice_id ?? i}`"
                   >{{ $t('contract.framework.badge') }}</span>
-                  <!-- Portugal's register, not TED: a national contract that
-                       may have a TED twin (counted once). -->
+                  <!-- A national register (Portugal's BASE, France's DECP),
+                       not TED: a contract that may have a TED twin
+                       (counted once). -->
                   <span
-                    v-if="c.source === 'base-pt'"
+                    v-if="registerOf(c.source)"
                     class="ctag"
                     translate="no"
-                    :title="$t('contract.base.badge_hint')"
+                    :title="$t(`contract.${registerOf(c.source).texts}.badge_hint`)"
                     :data-testid="`contract-source-tag-${contractId(c) ?? i}`"
-                  >{{ 'BASE' }}</span>
+                  >{{ registerOf(c.source).tag }}</span>
               </td>
               <td class="num">{{ c.value_eur ? fmtEur(c.value_eur) : '—' }}<DataConfidenceIcon v-if="contractValueBadness(c)" :badness="contractValueBadness(c)" @click="confidenceContract = c" /><ErrataIcon v-if="c.value_before_eur != null" @click="errataContract = c" /></td>
               <td>
@@ -448,12 +450,12 @@ const topCpv = computed(() => {
               :data-testid="`contract-card-framework-tag-${c.ted_notice_id ?? i}`"
             >{{ $t('contract.framework.badge') }}</span>
             <span
-              v-if="c.source === 'base-pt'"
+              v-if="registerOf(c.source)"
               class="ctag"
               translate="no"
-              :title="$t('contract.base.badge_hint')"
+              :title="$t(`contract.${registerOf(c.source).texts}.badge_hint`)"
               :data-testid="`contract-card-source-tag-${contractId(c) ?? i}`"
-            >{{ 'BASE' }}</span>
+            >{{ registerOf(c.source).tag }}</span>
           </div>
           <div class="cc-meta">
             <template v-if="counterpartyFor(c).profileId">

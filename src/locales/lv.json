@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugāle (BASE)",
       "badge_hint": "Publicēts Portugāles publisko iepirkumu reģistrā (BASE)",
-      "badge_hint_both": "Publicēts TED un Portugāles publisko iepirkumu reģistrā (BASE)"
+      "badge_hint_both": "Publicēts TED un Portugāles publisko iepirkumu reģistrā (BASE)",
+      "heading": "Portugāles reģistrā (BASE)",
+      "lots_heading": "Tā daļas Portugāles reģistrā (BASE)",
+      "sources_agree": "Publicēts TED un Portugāles reģistrā (BASE); abi sakrīt visur, kur abi norāda vērtību.",
+      "sources_disagree": "Publicēts TED un Portugāles reģistrā (BASE). Kur tie atšķiras, tiek rādīta reģistra vērtība, atzīmēta ar karodziņu; atlasiet to, lai redzētu TED vērtību.",
+      "conflict_flag": "TED un reģistrs (BASE) šeit atšķiras — rādīt abus",
+      "conflict_source": "Portugāles reģistrs (BASE)"
+    },
+    "decp": {
+      "badge": "Francija (DECP)",
+      "badge_hint": "Publicēts Francijas publisko iepirkumu datos (DECP)",
+      "badge_hint_both": "Publicēts TED un Francijas publisko iepirkumu datos (DECP)",
+      "heading": "Francijas iepirkumu datos (DECP)",
+      "lots_heading": "Tā daļas Francijas iepirkumu datos (DECP)",
+      "sources_agree": "Publicēts TED un Francijas iepirkumu datos (DECP). Tiek rādītas TED vērtības; DECP papildina ar to, ko TED nenorāda.",
+      "sources_disagree": "Publicēts TED un Francijas iepirkumu datos (DECP). Kur tie atšķiras, tiek rādīta DECP vērtība, atzīmēta ar karodziņu; atlasiet to, lai redzētu TED vērtību.",
+      "conflict_flag": "TED un Francijas dati (DECP) šeit atšķiras — rādīt abus",
+      "conflict_source": "Francijas dati (DECP)"
     },
     "register": {
-      "heading": "Portugāles reģistrā (BASE)",
       "signed": "Parakstīts",
       "decision": "Lēmums par līguma piešķiršanu",
       "legal_basis": "Juridiskais pamats",
@@ -748,22 +764,27 @@
       "documents": "Iepirkuma dokumenti",
       "notice": "Paziņojums par līgumu",
       "open_link": "Atvērt",
-      "entry": "Ieraksts reģistrā"
+      "entry": "Ieraksts reģistrā",
+      "kind": "Veids",
+      "techniques": "Iepirkuma metode",
+      "execution": "Izpildes veids",
+      "duration": "Ilgums",
+      "price_form": "Cena",
+      "social": "Sociālie apsvērumi",
+      "environmental": "Vides apsvērumi",
+      "innovative": "Inovatīvs iepirkums",
+      "subcontracting": "Norādīti apakšuzņēmēji",
+      "group": "Piegādātāju apvienības forma",
+      "eu_origin": "ES izcelsmes īpatsvars",
+      "yes": "Jā"
     },
     "conflict": {
-      "flag_label": "TED un reģistrs (BASE) šeit atšķiras — rādīt abus",
       "heading": "Abas publikācijas atšķiras",
-      "source_base": "Portugāles reģistrs (BASE)",
       "shown": "parādīts",
       "difference": "Atšķirība no TED: {pct}"
     },
     "sources": {
-      "agree": "Publicēts TED un Portugāles reģistrā (BASE); abi sakrīt visur, kur abi norāda vērtību.",
-      "disagree": "Publicēts TED un Portugāles reģistrā (BASE). Kur tie atšķiras, tiek rādīta reģistra vērtība, atzīmēta ar karodziņu; atlasiet to, lai redzētu TED vērtību.",
       "counted_once": "Kopsummās šis līgums tiek ieskaitīts vienreiz."
-    },
-    "lots": {
-      "heading": "Tā daļas Portugāles reģistrā (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sankcijas",
     "why_flagged": "Kāpēc atzīmēts",
     "your_name": "jūsu vārds",
-    "contract_duplicates": "Dublēti līgumi (BASE ↔ TED)",
-    "base_procedure": "BASE iepirkuma procedūra",
+    "contract_duplicates": "Dublēti līgumi (BASE, DECP ↔ TED)",
     "ted_procedure": "TED iepirkuma procedūra",
     "same_procurement_count_once": "Tas pats iepirkums — skaitīt vienreiz",
     "different_procurements": "Dažādi iepirkumi — noraidīt",
@@ -1388,7 +1408,8 @@
     "winners": "Uzvarētāji",
     "base_price": "Bāzes cena",
     "award_notice": "Paziņojums par līguma slēgšanas tiesību piešķiršanu",
-    "contracts_total": "Līgumi kopā"
+    "contracts_total": "Līgumi kopā",
+    "register_procedure": "{register} iepirkuma procedūra"
   },
   "entity_side": {
     "entity_details": "Entītes informācija",

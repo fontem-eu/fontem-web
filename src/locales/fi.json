@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugali (BASE)",
       "badge_hint": "Julkaistu Portugalin julkisten hankintojen rekisterissä (BASE)",
-      "badge_hint_both": "Julkaistu TED:ssä ja Portugalin julkisten hankintojen rekisterissä (BASE)"
+      "badge_hint_both": "Julkaistu TED:ssä ja Portugalin julkisten hankintojen rekisterissä (BASE)",
+      "heading": "Portugalin rekisterissä (BASE)",
+      "lots_heading": "Sen osat Portugalin rekisterissä (BASE)",
+      "sources_agree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE); ne ovat yhtäpitäviä kaikkialla, missä molemmat ilmoittavat arvon.",
+      "sources_disagree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE). Missä ne eroavat, näytetään rekisterin arvo lipulla merkittynä; valitse lippu nähdäksesi TED:n arvon.",
+      "conflict_flag": "TED ja rekisteri (BASE) eroavat tässä – näytä molemmat",
+      "conflict_source": "Portugalin rekisteri (BASE)"
+    },
+    "decp": {
+      "badge": "Ranska (DECP)",
+      "badge_hint": "Julkaistu Ranskan julkisten hankintojen tiedoissa (DECP)",
+      "badge_hint_both": "Julkaistu TED:ssä ja Ranskan julkisten hankintojen tiedoissa (DECP)",
+      "heading": "Ranskan hankintatiedoissa (DECP)",
+      "lots_heading": "Sen osat Ranskan hankintatiedoissa (DECP)",
+      "sources_agree": "Julkaistu TED:ssä ja Ranskan hankintatiedoissa (DECP). Näytetään TED:n luvut; DECP täydentää ne tiedot, joita TED ei ilmoita.",
+      "sources_disagree": "Julkaistu TED:ssä ja Ranskan hankintatiedoissa (DECP). Missä ne eroavat, näytetään DECP:n arvo lipulla merkittynä; valitse lippu nähdäksesi TED:n arvon.",
+      "conflict_flag": "TED ja Ranskan tiedot (DECP) eroavat tässä – näytä molemmat",
+      "conflict_source": "Ranskan tiedot (DECP)"
     },
     "register": {
-      "heading": "Portugalin rekisterissä (BASE)",
       "signed": "Allekirjoitettu",
       "decision": "Hankintapäätös",
       "legal_basis": "Oikeusperusta",
@@ -748,22 +764,27 @@
       "documents": "Hankinta-asiakirjat",
       "notice": "Hankintailmoitus",
       "open_link": "Avaa",
-      "entry": "Merkintä rekisterissä"
+      "entry": "Merkintä rekisterissä",
+      "kind": "Hankintalaji",
+      "techniques": "Hankintatekniikka",
+      "execution": "Toteutustapa",
+      "duration": "Kesto",
+      "price_form": "Hinta",
+      "social": "Sosiaaliset näkökohdat",
+      "environmental": "Ympäristönäkökohdat",
+      "innovative": "Innovatiivinen hankinta",
+      "subcontracting": "Alihankkijoita ilmoitettu",
+      "group": "Ryhmittymän muoto",
+      "eu_origin": "EU-alkuperän osuus",
+      "yes": "Kyllä"
     },
     "conflict": {
-      "flag_label": "TED ja rekisteri (BASE) eroavat tässä – näytä molemmat",
       "heading": "Julkaisut eroavat toisistaan",
-      "source_base": "Portugalin rekisteri (BASE)",
       "shown": "näytetään",
       "difference": "Ero TED:iin: {pct}"
     },
     "sources": {
-      "agree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE); ne ovat yhtäpitäviä kaikkialla, missä molemmat ilmoittavat arvon.",
-      "disagree": "Julkaistu TED:ssä ja Portugalin rekisterissä (BASE). Missä ne eroavat, näytetään rekisterin arvo lipulla merkittynä; valitse lippu nähdäksesi TED:n arvon.",
       "counted_once": "Summat laskevat tämän sopimuksen kerran."
-    },
-    "lots": {
-      "heading": "Sen osat Portugalin rekisterissä (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Pakotteet",
     "why_flagged": "Miksi merkitty",
     "your_name": "nimesi",
-    "contract_duplicates": "Päällekkäiset sopimukset (BASE ↔ TED)",
-    "base_procedure": "Menettely BASEssa",
+    "contract_duplicates": "Päällekkäiset sopimukset (BASE, DECP ↔ TED)",
     "ted_procedure": "Menettely TEDissä",
     "same_procurement_count_once": "Sama hankinta — lasketaan kerran",
     "different_procurements": "Eri hankinnat — hylkää",
@@ -1388,7 +1408,8 @@
     "winners": "Voittajat",
     "base_price": "Pohjahinta",
     "award_notice": "Jälki-ilmoitus",
-    "contracts_total": "Sopimukset yhteensä"
+    "contracts_total": "Sopimukset yhteensä",
+    "register_procedure": "Menettely {register}ssa"
   },
   "entity_side": {
     "entity_details": "Entiteetin tiedot",

@@ -54,6 +54,7 @@ COPY src/ssr ./src/ssr
 # one is not, as #717's contractPath.js was (CrashLoopBackOff in testing,
 # 2026-10-29: ERR_MODULE_NOT_FOUND at startup).
 COPY src/utils/contractPath.js ./src/utils/contractPath.js
+COPY src/utils/contractRegister.js ./src/utils/contractRegister.js
 COPY src/utils/withheldSupplier.js ./src/utils/withheldSupplier.js
 COPY src/utils/foldText.js ./src/utils/foldText.js
 

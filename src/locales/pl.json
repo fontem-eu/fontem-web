@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugalia (BASE)",
       "badge_hint": "Opublikowano w portugalskim rejestrze zamówień publicznych (BASE)",
-      "badge_hint_both": "Opublikowano w TED i w portugalskim rejestrze zamówień publicznych (BASE)"
+      "badge_hint_both": "Opublikowano w TED i w portugalskim rejestrze zamówień publicznych (BASE)",
+      "heading": "W portugalskim rejestrze (BASE)",
+      "lots_heading": "Jej części w portugalskim rejestrze (BASE)",
+      "sources_agree": "Opublikowano w TED i w portugalskim rejestrze (BASE); oba źródła są zgodne wszędzie tam, gdzie oba podają wartość.",
+      "sources_disagree": "Opublikowano w TED i w portugalskim rejestrze (BASE). Tam, gdzie się różnią, wyświetlana jest wartość z rejestru, oznaczona flagą; wybierz ją, aby zobaczyć wartość z TED.",
+      "conflict_flag": "TED i rejestr (BASE) różnią się tutaj — pokaż oba",
+      "conflict_source": "Portugalski rejestr (BASE)"
+    },
+    "decp": {
+      "badge": "Francja (DECP)",
+      "badge_hint": "Opublikowano we francuskich danych o zamówieniach publicznych (DECP)",
+      "badge_hint_both": "Opublikowano w TED i we francuskich danych o zamówieniach publicznych (DECP)",
+      "heading": "We francuskich danych o zamówieniach (DECP)",
+      "lots_heading": "Jej części we francuskich danych o zamówieniach (DECP)",
+      "sources_agree": "Opublikowano w TED i we francuskich danych o zamówieniach (DECP). Wyświetlane są wartości z TED; DECP uzupełnia to, czego TED nie podaje.",
+      "sources_disagree": "Opublikowano w TED i we francuskich danych o zamówieniach (DECP). Tam, gdzie się różnią, wyświetlana jest wartość z DECP, oznaczona flagą; wybierz ją, aby zobaczyć wartość z TED.",
+      "conflict_flag": "TED i francuskie dane (DECP) różnią się tutaj — pokaż obie wartości",
+      "conflict_source": "Francuskie dane (DECP)"
     },
     "register": {
-      "heading": "W portugalskim rejestrze (BASE)",
       "signed": "Podpisano",
       "decision": "Decyzja o udzieleniu",
       "legal_basis": "Podstawa prawna",
@@ -748,22 +764,27 @@
       "documents": "Dokumenty zamówienia",
       "notice": "Ogłoszenie o zamówieniu",
       "open_link": "Otwórz",
-      "entry": "Wpis w rejestrze"
+      "entry": "Wpis w rejestrze",
+      "kind": "Rodzaj",
+      "techniques": "Technika zakupu",
+      "execution": "Sposób realizacji",
+      "duration": "Czas trwania",
+      "price_form": "Cena",
+      "social": "Aspekty społeczne",
+      "environmental": "Aspekty środowiskowe",
+      "innovative": "Zamówienie innowacyjne",
+      "subcontracting": "Zgłoszeni podwykonawcy",
+      "group": "Forma konsorcjum",
+      "eu_origin": "Udział pochodzący z UE",
+      "yes": "Tak"
     },
     "conflict": {
-      "flag_label": "TED i rejestr (BASE) różnią się tutaj — pokaż oba",
       "heading": "Obie publikacje się różnią",
-      "source_base": "Portugalski rejestr (BASE)",
       "shown": "wyświetlane",
       "difference": "Różnica względem TED: {pct}"
     },
     "sources": {
-      "agree": "Opublikowano w TED i w portugalskim rejestrze (BASE); oba źródła są zgodne wszędzie tam, gdzie oba podają wartość.",
-      "disagree": "Opublikowano w TED i w portugalskim rejestrze (BASE). Tam, gdzie się różnią, wyświetlana jest wartość z rejestru, oznaczona flagą; wybierz ją, aby zobaczyć wartość z TED.",
       "counted_once": "Sumy liczą tę umowę raz."
-    },
-    "lots": {
-      "heading": "Jej części w portugalskim rejestrze (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sankcje",
     "why_flagged": "Powód oznaczenia",
     "your_name": "Twoje imię i nazwisko",
-    "contract_duplicates": "Zduplikowane umowy (BASE ↔ TED)",
-    "base_procedure": "Postępowanie w BASE",
+    "contract_duplicates": "Zduplikowane umowy (BASE, DECP ↔ TED)",
     "ted_procedure": "Postępowanie w TED",
     "same_procurement_count_once": "To samo zamówienie — liczyć raz",
     "different_procurements": "Różne zamówienia — odrzuć",
@@ -1388,7 +1408,8 @@
     "winners": "Wykonawcy",
     "base_price": "Cena bazowa",
     "award_notice": "Ogłoszenie o udzieleniu zamówienia",
-    "contracts_total": "Suma umów"
+    "contracts_total": "Suma umów",
+    "register_procedure": "Postępowanie w {register}"
   },
   "entity_side": {
     "entity_details": "Szczegóły podmiotu",

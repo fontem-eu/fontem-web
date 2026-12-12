@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Offentliggjort i Portugals register over offentlige indkøb (BASE)",
-      "badge_hint_both": "Offentliggjort i TED og i det portugisiske register over offentlige udbud (BASE)"
+      "badge_hint_both": "Offentliggjort i TED og i det portugisiske register over offentlige udbud (BASE)",
+      "heading": "I Portugals register (BASE)",
+      "lots_heading": "Dens delkontrakter i det portugisiske register (BASE)",
+      "sources_agree": "Offentliggjort i TED og i det portugisiske register (BASE); de to stemmer overens, hvor begge angiver en værdi.",
+      "sources_disagree": "Offentliggjort i TED og i det portugisiske register (BASE). Hvor de er uenige, vises registrets værdi, markeret med et flag; vælg det for at se TED's.",
+      "conflict_flag": "TED og registret (BASE) er uenige her — vis begge",
+      "conflict_source": "Portugisisk register (BASE)"
+    },
+    "decp": {
+      "badge": "Frankrig (DECP)",
+      "badge_hint": "Offentliggjort i Frankrigs data om offentlige indkøb (DECP)",
+      "badge_hint_both": "Offentliggjort i TED og i Frankrigs data om offentlige indkøb (DECP)",
+      "heading": "I Frankrigs udbudsdata (DECP)",
+      "lots_heading": "Dens delkontrakter i Frankrigs udbudsdata (DECP)",
+      "sources_agree": "Offentliggjort i TED og i Frankrigs udbudsdata (DECP). TED's tal vises; DECP tilføjer det, som TED ikke angiver.",
+      "sources_disagree": "Offentliggjort i TED og i Frankrigs udbudsdata (DECP). Hvor de er uenige, vises DECP's værdi, markeret med et flag; vælg det for at se TED's.",
+      "conflict_flag": "TED og Frankrigs data (DECP) er uenige her — vis begge",
+      "conflict_source": "Frankrigs data (DECP)"
     },
     "register": {
-      "heading": "I Portugals register (BASE)",
       "signed": "Underskrevet",
       "decision": "Tildelingsbeslutning",
       "legal_basis": "Retsgrundlag",
@@ -748,22 +764,27 @@
       "documents": "Udbudsmateriale",
       "notice": "Udbudsbekendtgørelse",
       "open_link": "Åbn",
-      "entry": "Opslag i registret"
+      "entry": "Opslag i registret",
+      "kind": "Type",
+      "techniques": "Indkøbsteknik",
+      "execution": "Udførelsesmåde",
+      "duration": "Varighed",
+      "price_form": "Pris",
+      "social": "Sociale hensyn",
+      "environmental": "Miljøhensyn",
+      "innovative": "Innovativt indkøb",
+      "subcontracting": "Underleverandører angivet",
+      "group": "Konsortiets form",
+      "eu_origin": "Andel med EU-oprindelse",
+      "yes": "Ja"
     },
     "conflict": {
-      "flag_label": "TED og registret (BASE) er uenige her — vis begge",
       "heading": "De to offentliggørelser er uenige",
-      "source_base": "Portugisisk register (BASE)",
       "shown": "vist",
       "difference": "Forskel fra TED: {pct}"
     },
     "sources": {
-      "agree": "Offentliggjort i TED og i det portugisiske register (BASE); de to stemmer overens, hvor begge angiver en værdi.",
-      "disagree": "Offentliggjort i TED og i det portugisiske register (BASE). Hvor de er uenige, vises registrets værdi, markeret med et flag; vælg det for at se TED's.",
       "counted_once": "Totaler tæller denne kontrakt én gang."
-    },
-    "lots": {
-      "heading": "Dens delkontrakter i det portugisiske register (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanktioner",
     "why_flagged": "Hvorfor markeret",
     "your_name": "dit navn",
-    "contract_duplicates": "Dublerede kontrakter (BASE ↔ TED)",
-    "base_procedure": "Procedure i BASE",
+    "contract_duplicates": "Dublerede kontrakter (BASE, DECP ↔ TED)",
     "ted_procedure": "Procedure i TED",
     "same_procurement_count_once": "Samme udbud — tælles én gang",
     "different_procurements": "Forskellige udbud — afvis",
@@ -1388,7 +1408,8 @@
     "winners": "Vindere",
     "base_price": "Grundpris",
     "award_notice": "Bekendtgørelse om indgåede kontrakter",
-    "contracts_total": "Kontrakter i alt"
+    "contracts_total": "Kontrakter i alt",
+    "register_procedure": "Procedure i {register}"
   },
   "entity_side": {
     "entity_details": "Entitetsdetaljer",

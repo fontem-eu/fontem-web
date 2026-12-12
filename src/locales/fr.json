@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Publié dans le registre portugais des marchés publics (BASE)",
-      "badge_hint_both": "Publié dans TED et dans le registre portugais des marchés publics (BASE)"
+      "badge_hint_both": "Publié dans TED et dans le registre portugais des marchés publics (BASE)",
+      "heading": "Dans le registre portugais (BASE)",
+      "lots_heading": "Ses lots dans le registre portugais (BASE)",
+      "sources_agree": "Publié dans TED et dans le registre portugais (BASE) ; les deux concordent partout où chacun indique une valeur.",
+      "sources_disagree": "Publié dans TED et dans le registre portugais (BASE). Là où ils divergent, la valeur du registre est affichée, signalée par un drapeau ; sélectionnez-le pour voir celle de TED.",
+      "conflict_flag": "TED et le registre (BASE) divergent ici — afficher les deux",
+      "conflict_source": "Registre portugais (BASE)"
+    },
+    "decp": {
+      "badge": "France (DECP)",
+      "badge_hint": "Publié dans les données françaises de la commande publique (DECP)",
+      "badge_hint_both": "Publié dans TED et dans les données françaises de la commande publique (DECP)",
+      "heading": "Dans les données françaises de la commande publique (DECP)",
+      "lots_heading": "Ses lots dans les données françaises de la commande publique (DECP)",
+      "sources_agree": "Publié dans TED et dans les données françaises de la commande publique (DECP). Les chiffres affichés sont ceux de TED ; les DECP ajoutent ce que TED n'indique pas.",
+      "sources_disagree": "Publié dans TED et dans les données françaises de la commande publique (DECP). Là où ils divergent, la valeur des DECP est affichée, signalée par un drapeau ; sélectionnez-le pour voir celle de TED.",
+      "conflict_flag": "TED et les données françaises (DECP) divergent ici — afficher les deux",
+      "conflict_source": "Données françaises (DECP)"
     },
     "register": {
-      "heading": "Dans le registre portugais (BASE)",
       "signed": "Signé",
       "decision": "Décision d'attribution",
       "legal_basis": "Base juridique",
@@ -748,22 +764,27 @@
       "documents": "Documents de la consultation",
       "notice": "Avis de marché",
       "open_link": "Ouvrir",
-      "entry": "Fiche dans le registre"
+      "entry": "Fiche dans le registre",
+      "kind": "Type de marché",
+      "techniques": "Technique d'achat",
+      "execution": "Modalités d'exécution",
+      "duration": "Durée",
+      "price_form": "Forme du prix",
+      "social": "Considérations sociales",
+      "environmental": "Considérations environnementales",
+      "innovative": "Achat innovant",
+      "subcontracting": "Sous-traitants déclarés",
+      "group": "Forme du groupement",
+      "eu_origin": "Part d'origine UE",
+      "yes": "Oui"
     },
     "conflict": {
-      "flag_label": "TED et le registre (BASE) divergent ici — afficher les deux",
       "heading": "Les deux publications divergent",
-      "source_base": "Registre portugais (BASE)",
       "shown": "affiché",
       "difference": "Écart par rapport à TED : {pct}"
     },
     "sources": {
-      "agree": "Publié dans TED et dans le registre portugais (BASE) ; les deux concordent partout où chacun indique une valeur.",
-      "disagree": "Publié dans TED et dans le registre portugais (BASE). Là où ils divergent, la valeur du registre est affichée, signalée par un drapeau ; sélectionnez-le pour voir celle de TED.",
       "counted_once": "Les totaux comptent ce contrat une fois."
-    },
-    "lots": {
-      "heading": "Ses lots dans le registre portugais (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanctions",
     "why_flagged": "Raison du signalement",
     "your_name": "votre nom",
-    "contract_duplicates": "Contrats en double (BASE ↔ TED)",
-    "base_procedure": "Procédure BASE",
+    "contract_duplicates": "Contrats en double (BASE, DECP ↔ TED)",
     "ted_procedure": "Procédure TED",
     "same_procurement_count_once": "Même marché — compter une fois",
     "different_procurements": "Marchés différents — rejeter",
@@ -1388,7 +1408,8 @@
     "winners": "Attributaires",
     "base_price": "Prix de base",
     "award_notice": "Avis d'attribution",
-    "contracts_total": "Total des contrats"
+    "contracts_total": "Total des contrats",
+    "register_procedure": "Procédure {register}"
   },
   "entity_side": {
     "entity_details": "Détails de l'entité",

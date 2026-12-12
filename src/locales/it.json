@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portogallo (BASE)",
       "badge_hint": "Pubblicato nel registro portoghese degli appalti pubblici (BASE)",
-      "badge_hint_both": "Pubblicato in TED e nel registro portoghese degli appalti pubblici (BASE)"
+      "badge_hint_both": "Pubblicato in TED e nel registro portoghese degli appalti pubblici (BASE)",
+      "heading": "Nel registro portoghese (BASE)",
+      "lots_heading": "I suoi lotti nel registro portoghese (BASE)",
+      "sources_agree": "Pubblicato in TED e nel registro portoghese (BASE); i due concordano ovunque entrambi indichino un valore.",
+      "sources_disagree": "Pubblicato in TED e nel registro portoghese (BASE). Dove divergono, è mostrato il valore del registro, segnalato da una bandierina; selezionala per vedere quello di TED.",
+      "conflict_flag": "TED e il registro (BASE) divergono qui — mostra entrambi",
+      "conflict_source": "Registro portoghese (BASE)"
+    },
+    "decp": {
+      "badge": "Francia (DECP)",
+      "badge_hint": "Pubblicato nei dati francesi sugli appalti pubblici (DECP)",
+      "badge_hint_both": "Pubblicato in TED e nei dati francesi sugli appalti pubblici (DECP)",
+      "heading": "Nei dati francesi sugli appalti (DECP)",
+      "lots_heading": "I suoi lotti nei dati francesi sugli appalti (DECP)",
+      "sources_agree": "Pubblicato in TED e nei dati francesi sugli appalti (DECP). Sono mostrate le cifre di TED; DECP aggiunge ciò che TED non indica.",
+      "sources_disagree": "Pubblicato in TED e nei dati francesi sugli appalti (DECP). Dove divergono, è mostrato il valore di DECP, segnalato da una bandierina; selezionala per vedere quello di TED.",
+      "conflict_flag": "TED e i dati francesi (DECP) divergono qui — mostra entrambi",
+      "conflict_source": "Dati francesi (DECP)"
     },
     "register": {
-      "heading": "Nel registro portoghese (BASE)",
       "signed": "Firmato",
       "decision": "Decisione di aggiudicazione",
       "legal_basis": "Base giuridica",
@@ -748,22 +764,27 @@
       "documents": "Documenti di gara",
       "notice": "Bando di gara",
       "open_link": "Apri",
-      "entry": "Scheda nel registro"
+      "entry": "Scheda nel registro",
+      "kind": "Tipo",
+      "techniques": "Tecnica di acquisto",
+      "execution": "Modalità di esecuzione",
+      "duration": "Durata",
+      "price_form": "Prezzo",
+      "social": "Considerazioni sociali",
+      "environmental": "Considerazioni ambientali",
+      "innovative": "Acquisto innovativo",
+      "subcontracting": "Subappaltatori dichiarati",
+      "group": "Forma del raggruppamento",
+      "eu_origin": "Quota di origine UE",
+      "yes": "Sì"
     },
     "conflict": {
-      "flag_label": "TED e il registro (BASE) divergono qui — mostra entrambi",
       "heading": "Le due pubblicazioni divergono",
-      "source_base": "Registro portoghese (BASE)",
       "shown": "mostrato",
       "difference": "Differenza rispetto a TED: {pct}"
     },
     "sources": {
-      "agree": "Pubblicato in TED e nel registro portoghese (BASE); i due concordano ovunque entrambi indichino un valore.",
-      "disagree": "Pubblicato in TED e nel registro portoghese (BASE). Dove divergono, è mostrato il valore del registro, segnalato da una bandierina; selezionala per vedere quello di TED.",
       "counted_once": "I totali contano questo contratto una volta."
-    },
-    "lots": {
-      "heading": "I suoi lotti nel registro portoghese (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanzioni",
     "why_flagged": "Motivo della segnalazione",
     "your_name": "il Suo nome",
-    "contract_duplicates": "Contratti duplicati (BASE ↔ TED)",
-    "base_procedure": "Procedura BASE",
+    "contract_duplicates": "Contratti duplicati (BASE, DECP ↔ TED)",
     "ted_procedure": "Procedura TED",
     "same_procurement_count_once": "Stesso appalto — contare una volta",
     "different_procurements": "Appalti diversi — rifiuta",
@@ -1388,7 +1408,8 @@
     "winners": "Aggiudicatari",
     "base_price": "Prezzo a base d'asta",
     "award_notice": "Avviso di aggiudicazione",
-    "contracts_total": "Totale dei contratti"
+    "contracts_total": "Totale dei contratti",
+    "register_procedure": "Procedura {register}"
   },
   "entity_side": {
     "entity_details": "Dettagli entità",

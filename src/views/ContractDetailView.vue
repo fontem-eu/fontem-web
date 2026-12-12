@@ -7,6 +7,7 @@ import ThemeToggle from '../components/ThemeToggle.vue'
 import { fmtEur, fmtMoney } from '../utils/format.js'
 import { tedNoticeUrl } from '../utils/tedUrl.js'
 import { contractId, contractPath } from '../utils/contractPath.js'
+import { contractRegister, isRegisterPair } from '../utils/contractRegister.js'
 import { declaredName } from '../utils/withheldSupplier.js'
 import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
@@ -69,7 +70,7 @@ async function load() {
     // A register contract TED also publishes is that TED contract's page:
     // one contract, one address, whichever of its publications a link named.
     const canonical = contractId(body)
-    if (isPairBody(body) && canonical && canonical !== noticeId.value) {
+    if (isRegisterPair(body) && canonical && canonical !== noticeId.value) {
       router.replace({ path: contractPath(canonical), query: route.query, hash: route.hash })
     }
   } catch {
@@ -213,18 +214,15 @@ const showFramework = computed(() => (
 
 const tedHref = computed(() => contract.value && tedNoticeUrl(contract.value))
 
-// Portugal's public-procurement register (BASE). A contract only it
-// publishes has no TED notice: its page carries the register's own detail.
-// One TED also publishes is a single contract with a single page: the API
-// lays the register's reading over the TED one, shows the register's value
-// wherever the two disagree, and names each such field in `conflicts` with
-// both readings. Every disputed field carries a flag that opens them.
-function isPairBody(body) {
-  const sources = body?.sources || []
-  return sources.includes('ted') && sources.includes('base-pt')
-}
-const isPair = computed(() => isPairBody(contract.value))
-const isBase = computed(() => isPair.value || contract.value?.source === 'base-pt')
+// A national procurement register (Portugal's BASE, France's DECP). A
+// contract only it publishes has no TED notice: its page carries the
+// register's own detail. One TED also publishes is a single contract with a
+// single page: the API lays the two readings together, names each field they
+// disagree on in `conflicts` with both, and says which is shown. Every
+// disputed field carries a flag that opens them.
+const isPair = computed(() => isRegisterPair(contract.value))
+const source = computed(() => contractRegister(contract.value))
+const registerKey = (key) => `contract.${source.value.texts}.${key}`
 const register = computed(() => contract.value?.register || null)
 // The register's contracts behind a procedure TED publishes as one: its lots.
 const lots = computed(() => contract.value?.lots || [])
@@ -255,6 +253,9 @@ const conflictByField = computed(() => Object.fromEntries(
 const conflictOf = (field) => conflictByField.value[field] || null
 const hasConflicts = computed(() => Object.keys(conflictByField.value).length > 0)
 const day = (d) => (d ? String(d).substring(0, 10) : null)
+// Only what is so is worth a line: "no" is the rule for both.
+const yes = (flag) => (flag ? t('contract.register.yes') : null)
+const share = (part) => (part == null ? null : `${Math.round(part * 100)}%`)
 // The register's detail in display order; a fact it does not state is left
 // out rather than shown as empty.
 const registerFacts = computed(() => {
@@ -281,6 +282,19 @@ const registerFacts = computed(() => {
     { key: 'current-value', label: 'contract.register.current_value',
       value: r.modification_count && r.current_value != null ? fmtEur(r.current_value) : null },
     { key: 'lot', label: 'contract.register.lot', value: r.lot_title },
+    { key: 'kind', label: 'contract.register.kind', value: r.contract_type },
+    { key: 'techniques', label: 'contract.register.techniques', value: r.purchasing_techniques },
+    { key: 'execution', label: 'contract.register.execution', value: r.execution_terms },
+    { key: 'duration', label: 'contract.register.duration',
+      value: r.source === 'decp-fr' && r.execution_days ? t('contract.register.days', { n: r.execution_days }) : null },
+    { key: 'price-form', label: 'contract.register.price_form',
+      value: [r.price_form, r.price_types].filter(Boolean).join(' — ') || null },
+    { key: 'social', label: 'contract.register.social', value: r.social_considerations },
+    { key: 'environmental', label: 'contract.register.environmental', value: r.environmental_considerations },
+    { key: 'innovative', label: 'contract.register.innovative', value: yes(r.is_innovative) },
+    { key: 'subcontracting', label: 'contract.register.subcontracting', value: yes(r.subcontracting_declared) },
+    { key: 'group', label: 'contract.register.group', value: r.group_type },
+    { key: 'eu-origin', label: 'contract.register.eu_origin', value: share(r.eu_origin_share) },
     { key: 'framework', label: 'contract.register.framework', value: r.framework_title },
     { key: 'closed', label: 'contract.register.closed', value: closed },
     { key: 'documents', label: 'contract.register.documents', href: r.documents_url,
@@ -328,11 +342,11 @@ const registerFacts = computed(() => {
           :title="$t('contract.framework.badge_hint')"
         >{{ $t('contract.framework.badge') }}</span>
         <span
-          v-if="isBase"
+          v-if="source"
           class="badge badge-tag"
           data-testid="base-badge"
-          :title="isPair ? $t('contract.base.badge_hint_both') : $t('contract.base.badge_hint')"
-        >{{ $t('contract.base.badge') }}</span>
+          :title="$t(registerKey(isPair ? 'badge_hint_both' : 'badge_hint'))"
+        >{{ $t(registerKey('badge')) }}</span>
       </div>
       <!-- A machine translation is shown in the reader's language; what the
            buyer actually published stays one line below it. -->
@@ -354,7 +368,7 @@ v-for="f in flags" :key="f.key" :class="{ on: f.on }"
           </li>
           <li
 v-if="integrity.tenders_received != null"
-              data-testid="bidder-count">{{ integrity.tenders_received }} {{ $t('contract_detail.bidder_s') }}<ConflictFlag :conflict="conflictOf('tenders_received')" /></li>
+              data-testid="bidder-count">{{ integrity.tenders_received }} {{ $t('contract_detail.bidder_s') }}<ConflictFlag :conflict="conflictOf('tenders_received')" :register="source" /></li>
         </ul>
         <p class="cd-note">
           {{ $t('contract_detail.risk_indicators_note') }}
@@ -363,11 +377,11 @@ v-if="integrity.tenders_received != null"
 
       <dl class="cd-facts">
         <dt>{{ $t('contract_detail.value') }}</dt>
-        <dd data-testid="contract-value">{{ fmtMoney(contract.value_eur) }}<ConflictFlag :conflict="conflictOf('value_eur')" /></dd>
+        <dd data-testid="contract-value">{{ fmtMoney(contract.value_eur) }}<ConflictFlag :conflict="conflictOf('value_eur')" :register="source" /></dd>
         <dt>{{ $t('contract_detail.procedure') }}</dt>
-        <dd data-testid="contract-procedure">{{ procedureLabel }}<ConflictFlag :conflict="conflictOf('procedure_type')" /></dd>
+        <dd data-testid="contract-procedure">{{ procedureLabel }}<ConflictFlag :conflict="conflictOf('procedure_type')" :register="source" /></dd>
         <dt>{{ $t('contract_detail.award_criteria') }}</dt>
-        <dd data-testid="contract-award-criteria">{{ awardLabel }}<ConflictFlag :conflict="conflictOf('award_criterion_type')" /></dd>
+        <dd data-testid="contract-award-criteria">{{ awardLabel }}<ConflictFlag :conflict="conflictOf('award_criterion_type')" :register="source" /></dd>
         <dt>{{ $t('contract_detail.eu_funded') }}</dt><dd>{{ euFundedLabel }}</dd>
         <dt>{{ $t('contract_detail.buyer') }}</dt>
         <dd>
@@ -382,7 +396,7 @@ v-if="integrity.tenders_received != null"
           >{{ contract.authority.name }}</RouterLink>
           <span v-else :title="buyerHint">{{ contract.authority?.name }}</span>
           <template v-if="contract.authority?.country"> ({{ contract.authority.country }})</template>
-          <ConflictFlag :conflict="conflictOf('buyer')" />
+          <ConflictFlag :conflict="conflictOf('buyer')" :register="source" />
         </dd>
         <dt>{{ $t('contract_detail.contractor') }}</dt>
         <dd data-testid="contract-winners">
@@ -393,7 +407,7 @@ v-if="integrity.tenders_received != null"
                 <span v-else>{{ w.name }}</span>
               </li>
             </ul>
-            <ConflictFlag :conflict="conflictOf('winners')" />
+            <ConflictFlag :conflict="conflictOf('winners')" :register="source" />
           </template>
           <!-- No company, but the notice did put something in the name
                field: say so, and let the reader see exactly what was
@@ -419,12 +433,12 @@ v-if="integrity.tenders_received != null"
           <span v-else>—</span>
         </dd>
         <dt>{{ $t('contracts.cpv') }}</dt>
-        <dd data-testid="contract-cpv">{{ contract.cpv_main || '—' }}<ConflictFlag :conflict="conflictOf('cpv')" /></dd>
+        <dd data-testid="contract-cpv">{{ contract.cpv_main || '—' }}<ConflictFlag :conflict="conflictOf('cpv')" :register="source" /></dd>
         <dt>{{ $t('contract_detail.award_date') }}</dt><dd>{{ contract.award_date || '—' }}</dd>
       </dl>
-      <!-- Published in TED and in Portugal's register: one contract, shown once. -->
+      <!-- Published in TED and in a national register: one contract, shown once. -->
       <p v-if="isPair" class="cd-note cd-sources" data-testid="sources-note">
-        {{ hasConflicts ? $t('contract.sources.disagree') : $t('contract.sources.agree') }}
+        {{ $t(registerKey(hasConflicts ? 'sources_disagree' : 'sources_agree')) }}
         {{ $t('contract.sources.counted_once') }}
       </p>
 
@@ -483,9 +497,9 @@ v-if="frameworkSiblingsHidden > 0" class="cd-note"
         </template>
       </section>
 
-      <!-- What Portugal's register (BASE) records about its contract. -->
+      <!-- What the national register records about its contract. -->
       <section v-if="register" class="cd-register" data-testid="register-panel">
-        <h2 class="cd-fw-head">{{ $t('contract.register.heading') }}</h2>
+        <h2 class="cd-fw-head">{{ $t(registerKey('heading')) }}</h2>
         <dl class="cd-facts">
           <template v-for="f in registerFacts" :key="f.key">
             <dt>{{ $t(f.label) }}</dt>
@@ -498,9 +512,9 @@ v-if="frameworkSiblingsHidden > 0" class="cd-note"
       </section>
 
       <!-- The register's contracts behind the procedure: its lots, each with
-           its own entry in BASE. -->
+           its own entry there. -->
       <section v-if="lots.length > 1" class="cd-register" data-testid="lots-panel">
-        <h2 class="cd-fw-head">{{ $t('contract.lots.heading') }}</h2>
+        <h2 class="cd-fw-head">{{ $t(registerKey('lots_heading')) }}</h2>
         <ul class="cd-fw-siblings">
           <li v-for="(lot, i) in lots" :key="lot.contract_key || i" :data-testid="`lot-${i}`">
             <a

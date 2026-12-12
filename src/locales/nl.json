@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Gepubliceerd in het Portugese register van overheidsopdrachten (BASE)",
-      "badge_hint_both": "Gepubliceerd in TED en in het Portugese register van overheidsopdrachten (BASE)"
+      "badge_hint_both": "Gepubliceerd in TED en in het Portugese register van overheidsopdrachten (BASE)",
+      "heading": "In het Portugese register (BASE)",
+      "lots_heading": "De percelen in het Portugese register (BASE)",
+      "sources_agree": "Gepubliceerd in TED en in het Portugese register (BASE); beide stemmen overeen waar beide een waarde vermelden.",
+      "sources_disagree": "Gepubliceerd in TED en in het Portugese register (BASE). Waar ze verschillen, wordt de waarde uit het register getoond, gemarkeerd met een vlag; selecteer die om de waarde uit TED te zien.",
+      "conflict_flag": "TED en het register (BASE) verschillen hier — beide tonen",
+      "conflict_source": "Portugees register (BASE)"
+    },
+    "decp": {
+      "badge": "Frankrijk (DECP)",
+      "badge_hint": "Gepubliceerd in de Franse gegevens over overheidsopdrachten (DECP)",
+      "badge_hint_both": "Gepubliceerd in TED en in de Franse gegevens over overheidsopdrachten (DECP)",
+      "heading": "In de Franse aanbestedingsgegevens (DECP)",
+      "lots_heading": "De percelen in de Franse aanbestedingsgegevens (DECP)",
+      "sources_agree": "Gepubliceerd in TED en in de Franse aanbestedingsgegevens (DECP). De cijfers van TED worden getoond; DECP vult aan wat TED niet vermeldt.",
+      "sources_disagree": "Gepubliceerd in TED en in de Franse aanbestedingsgegevens (DECP). Waar ze verschillen, wordt de waarde uit DECP getoond, gemarkeerd met een vlag; selecteer die om de waarde uit TED te zien.",
+      "conflict_flag": "TED en de Franse gegevens (DECP) verschillen hier — beide tonen",
+      "conflict_source": "Franse gegevens (DECP)"
     },
     "register": {
-      "heading": "In het Portugese register (BASE)",
       "signed": "Ondertekend",
       "decision": "Gunningsbesluit",
       "legal_basis": "Rechtsgrond",
@@ -748,22 +764,27 @@
       "documents": "Aanbestedingsstukken",
       "notice": "Aankondiging van opdracht",
       "open_link": "Openen",
-      "entry": "Vermelding in het register"
+      "entry": "Vermelding in het register",
+      "kind": "Soort opdracht",
+      "techniques": "Inkooptechniek",
+      "execution": "Wijze van uitvoering",
+      "duration": "Looptijd",
+      "price_form": "Prijs",
+      "social": "Sociale overwegingen",
+      "environmental": "Milieuoverwegingen",
+      "innovative": "Innovatieve inkoop",
+      "subcontracting": "Onderaannemers opgegeven",
+      "group": "Vorm van de combinatie",
+      "eu_origin": "Aandeel met EU-oorsprong",
+      "yes": "Ja"
     },
     "conflict": {
-      "flag_label": "TED en het register (BASE) verschillen hier — beide tonen",
       "heading": "De twee publicaties verschillen",
-      "source_base": "Portugees register (BASE)",
       "shown": "getoond",
       "difference": "Verschil met TED: {pct}"
     },
     "sources": {
-      "agree": "Gepubliceerd in TED en in het Portugese register (BASE); beide stemmen overeen waar beide een waarde vermelden.",
-      "disagree": "Gepubliceerd in TED en in het Portugese register (BASE). Waar ze verschillen, wordt de waarde uit het register getoond, gemarkeerd met een vlag; selecteer die om de waarde uit TED te zien.",
       "counted_once": "Totalen tellen dit contract één keer."
-    },
-    "lots": {
-      "heading": "De percelen in het Portugese register (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sancties",
     "why_flagged": "Reden voor markering",
     "your_name": "uw naam",
-    "contract_duplicates": "Dubbele opdrachten (BASE ↔ TED)",
-    "base_procedure": "Procedure in BASE",
+    "contract_duplicates": "Dubbele opdrachten (BASE, DECP ↔ TED)",
     "ted_procedure": "Procedure in TED",
     "same_procurement_count_once": "Dezelfde aanbesteding — één keer tellen",
     "different_procurements": "Verschillende aanbestedingen — afwijzen",
@@ -1388,7 +1408,8 @@
     "winners": "Gegunde partijen",
     "base_price": "Basisprijs",
     "award_notice": "Aankondiging van gegunde opdracht",
-    "contracts_total": "Totaal van de opdrachten"
+    "contracts_total": "Totaal van de opdrachten",
+    "register_procedure": "Procedure in {register}"
   },
   "entity_side": {
     "entity_details": "Entiteitsdetails",

@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugalia (BASE)",
       "badge_hint": "Publicat în registrul portughez al achizițiilor publice (BASE)",
-      "badge_hint_both": "Publicat în TED și în registrul portughez al achizițiilor publice (BASE)"
+      "badge_hint_both": "Publicat în TED și în registrul portughez al achizițiilor publice (BASE)",
+      "heading": "În registrul portughez (BASE)",
+      "lots_heading": "Loturile sale în registrul portughez (BASE)",
+      "sources_agree": "Publicat în TED și în registrul portughez (BASE); cele două concordă oriunde ambele indică o valoare.",
+      "sources_disagree": "Publicat în TED și în registrul portughez (BASE). Unde diferă, se afișează valoarea din registru, marcată cu un steag; selectați-l pentru a vedea valoarea din TED.",
+      "conflict_flag": "TED și registrul (BASE) diferă aici — afișează ambele",
+      "conflict_source": "Registrul portughez (BASE)"
+    },
+    "decp": {
+      "badge": "Franța (DECP)",
+      "badge_hint": "Publicat în datele franceze privind achizițiile publice (DECP)",
+      "badge_hint_both": "Publicat în TED și în datele franceze privind achizițiile publice (DECP)",
+      "heading": "În datele franceze privind achizițiile (DECP)",
+      "lots_heading": "Loturile sale în datele franceze privind achizițiile (DECP)",
+      "sources_agree": "Publicat în TED și în datele franceze privind achizițiile (DECP). Se afișează cifrele din TED; DECP adaugă ceea ce TED nu indică.",
+      "sources_disagree": "Publicat în TED și în datele franceze privind achizițiile (DECP). Unde diferă, se afișează valoarea din DECP, marcată cu un steag; selectați-l pentru a vedea valoarea din TED.",
+      "conflict_flag": "TED și datele franceze (DECP) diferă aici — afișează ambele",
+      "conflict_source": "Datele franceze (DECP)"
     },
     "register": {
-      "heading": "În registrul portughez (BASE)",
       "signed": "Semnat",
       "decision": "Decizia de atribuire",
       "legal_basis": "Temei juridic",
@@ -748,22 +764,27 @@
       "documents": "Documentația de atribuire",
       "notice": "Anunț de participare",
       "open_link": "Deschide",
-      "entry": "Înregistrare în registru"
+      "entry": "Înregistrare în registru",
+      "kind": "Tip",
+      "techniques": "Tehnică de achiziție",
+      "execution": "Mod de executare",
+      "duration": "Durată",
+      "price_form": "Preț",
+      "social": "Considerente sociale",
+      "environmental": "Considerente de mediu",
+      "innovative": "Achiziție inovatoare",
+      "subcontracting": "Subcontractanți declarați",
+      "group": "Forma asocierii",
+      "eu_origin": "Pondere de origine UE",
+      "yes": "Da"
     },
     "conflict": {
-      "flag_label": "TED și registrul (BASE) diferă aici — afișează ambele",
       "heading": "Cele două publicări diferă",
-      "source_base": "Registrul portughez (BASE)",
       "shown": "afișat",
       "difference": "Diferență față de TED: {pct}"
     },
     "sources": {
-      "agree": "Publicat în TED și în registrul portughez (BASE); cele două concordă oriunde ambele indică o valoare.",
-      "disagree": "Publicat în TED și în registrul portughez (BASE). Unde diferă, se afișează valoarea din registru, marcată cu un steag; selectați-l pentru a vedea valoarea din TED.",
       "counted_once": "Totalurile numără acest contract o singură dată."
-    },
-    "lots": {
-      "heading": "Loturile sale în registrul portughez (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sancțiuni",
     "why_flagged": "Motivul marcării",
     "your_name": "numele dumneavoastră",
-    "contract_duplicates": "Contracte duplicate (BASE ↔ TED)",
-    "base_procedure": "Procedura din BASE",
+    "contract_duplicates": "Contracte duplicate (BASE, DECP ↔ TED)",
     "ted_procedure": "Procedura din TED",
     "same_procurement_count_once": "Aceeași achiziție — se numără o dată",
     "different_procurements": "Achiziții diferite — respinge",
@@ -1388,7 +1408,8 @@
     "winners": "Câștigători",
     "base_price": "Preț de bază",
     "award_notice": "Anunț de atribuire",
-    "contracts_total": "Totalul contractelor"
+    "contracts_total": "Totalul contractelor",
+    "register_procedure": "Procedura din {register}"
   },
   "entity_side": {
     "entity_details": "Detalii entitate",
