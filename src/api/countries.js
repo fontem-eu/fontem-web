@@ -97,3 +97,10 @@ export const getCountryRrfRecipients = (code) => getJson(`${path(code)}/rrf-reci
  * owners, the foreign owners' countries, and the sources.
  */
 export const getCountryOwnership = (code) => getJson(`${path(code)}/ownership`)
+
+/**
+ * What a country's public buyers awarded, per year: contracts in TED, in the
+ * national register only (BASE, DECP), without a call for tenders, and the
+ * largest buyers and suppliers. 404 where no contracts are known.
+ */
+export const getCountryContracts = (code) => getJson(`${path(code)}/contracts`)
