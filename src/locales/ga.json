@@ -728,10 +728,26 @@
     "base": {
       "badge": "An Phortaingéil (BASE)",
       "badge_hint": "Foilsithe i gclár soláthair phoiblí na Portaingéile (BASE)",
-      "badge_hint_both": "Foilsithe in TED agus i gclár soláthair phoiblí na Portaingéile (BASE)"
+      "badge_hint_both": "Foilsithe in TED agus i gclár soláthair phoiblí na Portaingéile (BASE)",
+      "heading": "I gclár na Portaingéile (BASE)",
+      "lots_heading": "A chuid codanna i gclár na Portaingéile (BASE)",
+      "sources_agree": "Foilsithe in TED agus i gclár na Portaingéile (BASE); aontaíonn an dá cheann cibé áit a luann an dá cheann luach.",
+      "sources_disagree": "Foilsithe in TED agus i gclár na Portaingéile (BASE). Nuair a easaontaíonn siad, taispeántar luach an chláir, marcáilte le bratach; roghnaigh í chun luach TED a fheiceáil.",
+      "conflict_flag": "Tá TED agus an clár (BASE) ag easaontú anseo — taispeáin an dá cheann",
+      "conflict_source": "Clár na Portaingéile (BASE)"
+    },
+    "decp": {
+      "badge": "An Fhrainc (DECP)",
+      "badge_hint": "Foilsithe i sonraí soláthair phoiblí na Fraince (DECP)",
+      "badge_hint_both": "Foilsithe in TED agus i sonraí soláthair phoiblí na Fraince (DECP)",
+      "heading": "I sonraí soláthair na Fraince (DECP)",
+      "lots_heading": "A chuid codanna i sonraí soláthair na Fraince (DECP)",
+      "sources_agree": "Foilsithe in TED agus i sonraí soláthair na Fraince (DECP). Taispeántar figiúirí TED; tugann DECP an t-eolas breise nach luann TED.",
+      "sources_disagree": "Foilsithe in TED agus i sonraí soláthair na Fraince (DECP). Nuair a easaontaíonn siad, taispeántar luach DECP, marcáilte le bratach; roghnaigh í chun luach TED a fheiceáil.",
+      "conflict_flag": "Tá TED agus sonraí na Fraince (DECP) ag easaontú anseo — taispeáin an dá cheann",
+      "conflict_source": "Sonraí na Fraince (DECP)"
     },
     "register": {
-      "heading": "I gclár na Portaingéile (BASE)",
       "signed": "Sínithe",
       "decision": "Cinneadh dámhachtana",
       "legal_basis": "Bunús dlí",
@@ -748,22 +764,27 @@
       "documents": "Doiciméid soláthair",
       "notice": "Fógra nós imeachta",
       "open_link": "Oscail",
-      "entry": "Iontráil sa chlár"
+      "entry": "Iontráil sa chlár",
+      "kind": "Cineál",
+      "techniques": "Teicníc soláthair",
+      "execution": "Modh comhlíonta",
+      "duration": "Fad",
+      "price_form": "Praghas",
+      "social": "Gnéithe sóisialta",
+      "environmental": "Gnéithe comhshaoil",
+      "innovative": "Soláthar nuálach",
+      "subcontracting": "Fochonraitheoirí dearbhaithe",
+      "group": "Foirm an ghrúpa",
+      "eu_origin": "Sciar de thionscnamh AE",
+      "yes": "Tá"
     },
     "conflict": {
-      "flag_label": "Tá TED agus an clár (BASE) ag easaontú anseo — taispeáin an dá cheann",
       "heading": "Tá an dá fhoilseachán ag easaontú",
-      "source_base": "Clár na Portaingéile (BASE)",
       "shown": "á thaispeáint",
       "difference": "Difríocht ó TED: {pct}"
     },
     "sources": {
-      "agree": "Foilsithe in TED agus i gclár na Portaingéile (BASE); aontaíonn an dá cheann cibé áit a luann an dá cheann luach.",
-      "disagree": "Foilsithe in TED agus i gclár na Portaingéile (BASE). Nuair a easaontaíonn siad, taispeántar luach an chláir, marcáilte le bratach; roghnaigh í chun luach TED a fheiceáil.",
       "counted_once": "Comhairtear an conradh seo uair amháin sna hiomláin."
-    },
-    "lots": {
-      "heading": "A chuid codanna i gclár na Portaingéile (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Smachtbhannaí",
     "why_flagged": "Cén fáth bratach",
     "your_name": "d'ainm",
-    "contract_duplicates": "Conarthaí dúblacha (BASE ↔ TED)",
-    "base_procedure": "Nós imeachta BASE",
+    "contract_duplicates": "Conarthaí dúblacha (BASE, DECP ↔ TED)",
     "ted_procedure": "Nós imeachta TED",
     "same_procurement_count_once": "An soláthar céanna — comhair uair amháin",
     "different_procurements": "Soláthairtí éagsúla — diúltaigh",
@@ -1388,7 +1408,8 @@
     "winners": "Buaiteoirí",
     "base_price": "Bunphraghas",
     "award_notice": "Fógra dámhachtana",
-    "contracts_total": "Iomlán na gconarthaí"
+    "contracts_total": "Iomlán na gconarthaí",
+    "register_procedure": "Nós imeachta {register}"
   },
   "entity_side": {
     "entity_details": "Sonraí an aonáin",

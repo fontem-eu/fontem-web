@@ -123,6 +123,23 @@ describe('ContractsPanel', () => {
     expect(wrapper.find('[data-testid="contract-source-tag-base-pt:11486932"]').text()).toBe('BASE')
   })
 
+  it('tags a French DECP contract with its own register', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => makeContractsResponse({
+        contracts: [makeContract({ ted_notice_id: null, contract_key: 'decp-fr:1',
+          source: 'decp-fr', title: 'Voirie' })],
+      }),
+    })
+    const wrapper = mount(ContractsPanel, {
+      props: { symbol: 'abc12345-1234-1234-1234-123456789abc' },
+    })
+    await flushPromises()
+    const tag = wrapper.find('[data-testid="contract-source-tag-decp-fr:1"]')
+    expect(tag.text()).toBe('DECP')
+    expect(tag.attributes('title')).toContain('France')
+  })
+
   it('shows contracts when API returns data (UUID symbol)', async () => {
     // UUID symbol — used directly as gmr_id, no ticker resolution needed
     mockFetch.mockResolvedValueOnce({

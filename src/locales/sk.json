@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugalsko (BASE)",
       "badge_hint": "Zverejnené v portugalskom registri verejného obstarávania (BASE)",
-      "badge_hint_both": "Zverejnené v TED a v portugalskom registri verejného obstarávania (BASE)"
+      "badge_hint_both": "Zverejnené v TED a v portugalskom registri verejného obstarávania (BASE)",
+      "heading": "V portugalskom registri (BASE)",
+      "lots_heading": "Jej časti v portugalskom registri (BASE)",
+      "sources_agree": "Zverejnené v TED a v portugalskom registri (BASE); oba zdroje sa zhodujú všade, kde oba uvádzajú hodnotu.",
+      "sources_disagree": "Zverejnené v TED a v portugalskom registri (BASE). Kde sa líšia, zobrazuje sa hodnota z registra označená vlajkou; vyberte ju a uvidíte hodnotu z TED.",
+      "conflict_flag": "TED a register (BASE) sa tu líšia — zobraziť oboje",
+      "conflict_source": "Portugalský register (BASE)"
+    },
+    "decp": {
+      "badge": "Francúzsko (DECP)",
+      "badge_hint": "Zverejnené vo francúzskych údajoch o verejnom obstarávaní (DECP)",
+      "badge_hint_both": "Zverejnené v TED a vo francúzskych údajoch o verejnom obstarávaní (DECP)",
+      "heading": "Vo francúzskych údajoch o obstarávaní (DECP)",
+      "lots_heading": "Jej časti vo francúzskych údajoch o obstarávaní (DECP)",
+      "sources_agree": "Zverejnené v TED a vo francúzskych údajoch o obstarávaní (DECP). Zobrazujú sa hodnoty z TED; DECP dopĺňa to, čo TED neuvádza.",
+      "sources_disagree": "Zverejnené v TED a vo francúzskych údajoch o obstarávaní (DECP). Kde sa líšia, zobrazuje sa hodnota z DECP označená vlajkou; vyberte ju a uvidíte hodnotu z TED.",
+      "conflict_flag": "TED a francúzske údaje (DECP) sa tu líšia — zobraziť oboje",
+      "conflict_source": "Francúzske údaje (DECP)"
     },
     "register": {
-      "heading": "V portugalskom registri (BASE)",
       "signed": "Podpísané",
       "decision": "Rozhodnutie o zadaní",
       "legal_basis": "Právny základ",
@@ -748,22 +764,27 @@
       "documents": "Súťažné podklady",
       "notice": "Oznámenie o vyhlásení",
       "open_link": "Otvoriť",
-      "entry": "Záznam v registri"
+      "entry": "Záznam v registri",
+      "kind": "Druh",
+      "techniques": "Technika obstarávania",
+      "execution": "Spôsob plnenia",
+      "duration": "Trvanie",
+      "price_form": "Cena",
+      "social": "Sociálne hľadiská",
+      "environmental": "Environmentálne hľadiská",
+      "innovative": "Nákup inovácií",
+      "subcontracting": "Uvedení subdodávatelia",
+      "group": "Forma skupiny dodávateľov",
+      "eu_origin": "Podiel s pôvodom v EÚ",
+      "yes": "Áno"
     },
     "conflict": {
-      "flag_label": "TED a register (BASE) sa tu líšia — zobraziť oboje",
       "heading": "Obe zverejnenia sa líšia",
-      "source_base": "Portugalský register (BASE)",
       "shown": "zobrazené",
       "difference": "Rozdiel oproti TED: {pct}"
     },
     "sources": {
-      "agree": "Zverejnené v TED a v portugalskom registri (BASE); oba zdroje sa zhodujú všade, kde oba uvádzajú hodnotu.",
-      "disagree": "Zverejnené v TED a v portugalskom registri (BASE). Kde sa líšia, zobrazuje sa hodnota z registra označená vlajkou; vyberte ju a uvidíte hodnotu z TED.",
       "counted_once": "Súčty počítajú túto zmluvu raz."
-    },
-    "lots": {
-      "heading": "Jej časti v portugalskom registri (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sankcie",
     "why_flagged": "Prečo označené",
     "your_name": "vaše meno",
-    "contract_duplicates": "Duplicitné zmluvy (BASE ↔ TED)",
-    "base_procedure": "Postup v BASE",
+    "contract_duplicates": "Duplicitné zmluvy (BASE, DECP ↔ TED)",
     "ted_procedure": "Postup v TED",
     "same_procurement_count_once": "Rovnaké obstarávanie — počítať raz",
     "different_procurements": "Rôzne obstarávania — zamietnuť",
@@ -1388,7 +1408,8 @@
     "winners": "Úspešní uchádzači",
     "base_price": "Základná cena",
     "award_notice": "Oznámenie o výsledku",
-    "contracts_total": "Spolu zmluvy"
+    "contracts_total": "Spolu zmluvy",
+    "register_procedure": "Postup v {register}"
   },
   "entity_side": {
     "entity_details": "Podrobnosti o entite",

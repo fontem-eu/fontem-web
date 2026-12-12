@@ -3,6 +3,7 @@ import { ref, onMounted, computed, watch } from 'vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { getAccessToken } from '../api/session.js'
 import { apiError } from '../api/apiError.js'
+import { registerOf } from '../utils/contractRegister.js'
 
 /**
  * These calls used to go straight to the consolidator, which nginx
@@ -27,7 +28,7 @@ function authHeaders() {
 //                   reviewed=false (always, regardless of tier — the
 //                   defamation cost of an auto-approved sanction
 //                   match is too high)
-//   - covered    : BASE (Portugal) procedures the cover matcher
+//   - covered    : register (BASE, DECP) procedures the cover matcher
 //                   proposes as the same procurement as a TED procedure;
 //                   approving counts the pair once (COVERED_BY)
 const MODES = [
@@ -116,7 +117,8 @@ function _normalise(row) {
       base: row.base,
       ted: row.ted,
       detections: [
-        { rule_name: 'contract_cover_v1', confidence: row.confidence,
+        { rule_name: registerTag(row) === 'DECP' ? 'contract_cover_fr_v1' : 'contract_cover_v1',
+          confidence: row.confidence,
           detected_at: row.detected_at },
       ],
       confidence: row.confidence,
@@ -170,7 +172,7 @@ async function decide(decision, fromId, toId) {
   persistReviewer()
   try {
     const body = await _postDecision(decision, fromId, toId)
-    message.value = decisionMessage(body.outcome, fromId, toId)
+    message.value = decisionMessage(body.outcome, fromId, toId, registerTag(selected.value))
     candidates.value = candidates.value.filter(
       (c) => c.key !== selected.value.key,
     )
@@ -212,7 +214,13 @@ async function _postDecision(decision, fromId, toId) {
   return res.json()
 }
 
-function decisionMessage(outcome, fromId, toId) {
+// The register a covered row's contracts come from; rows written before
+// the second register say nothing, and are BASE's.
+function registerTag(row) {
+  return (registerOf(row?.base?.[0]?.source) || registerOf('base-pt')).tag
+}
+
+function decisionMessage(outcome, fromId, toId, tag) {
   const f = (fromId || '').slice(0, 8)
   const t = (toId || '').slice(0, 8)
   switch (outcome) {
@@ -229,9 +237,9 @@ function decisionMessage(outcome, fromId, toId) {
     case 'manual_reject_relationship':
       return `Rejected — ${f}… → ${t}… relationship removed`
     case 'approved':
-      return `Confirmed — BASE ${fromId} is TED ${toId}; counted once`
+      return `Confirmed — ${tag} ${fromId} is TED ${toId}; counted once`
     case 'declined':
-      return `Declined — BASE ${fromId} and TED ${toId} are different procurements`
+      return `Declined — ${tag} ${fromId} and TED ${toId} are different procurements`
     default:
       return outcome
   }
@@ -385,7 +393,7 @@ function formatValue(v) {
         <!-- BASE procedure (its contracts) beside the TED procedure -->
         <div v-if="selected._mode === 'covered'" class="er-panels">
           <div class="er-panel er-panel--left">
-            <h3>{{ $t('entity_resolution.base_procedure') }}<span class="er-panel__id">{{ selected.from_id }}</span></h3>
+            <h3>{{ $t('entity_resolution.register_procedure', { register: registerTag(selected) }) }}<span class="er-panel__id">{{ selected.from_id }}</span></h3>
             <div class="er-field">
               <span class="er-field__label">{{ $t('entity_resolution.contracts_total') }}</span>
               <span class="er-field__value">{{ eur(baseTotal(selected.base)) }}</span>

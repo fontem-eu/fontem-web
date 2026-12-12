@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Published in Portugal's public procurement register (BASE)",
-      "badge_hint_both": "Published in TED and in Portugal's public procurement register (BASE)"
+      "badge_hint_both": "Published in TED and in Portugal's public procurement register (BASE)",
+      "heading": "In Portugal's register (BASE)",
+      "lots_heading": "Its lots in Portugal's register (BASE)",
+      "sources_agree": "Published in TED and in Portugal's register (BASE); the two agree wherever both state a value.",
+      "sources_disagree": "Published in TED and in Portugal's register (BASE). Where the two disagree, the register's value is shown, marked with a flag; select it to see TED's.",
+      "conflict_flag": "TED and the register (BASE) disagree here — show both",
+      "conflict_source": "Portugal's register (BASE)"
+    },
+    "decp": {
+      "badge": "France (DECP)",
+      "badge_hint": "Published in France's public procurement data (DECP)",
+      "badge_hint_both": "Published in TED and in France's public procurement data (DECP)",
+      "heading": "In France's procurement data (DECP)",
+      "lots_heading": "Its lots in France's procurement data (DECP)",
+      "sources_agree": "Published in TED and in France's procurement data (DECP). TED's figures are shown; DECP adds what TED does not state.",
+      "sources_disagree": "Published in TED and in France's procurement data (DECP). Where the two disagree, DECP's value is shown, marked with a flag; select it to see TED's.",
+      "conflict_flag": "TED and France's data (DECP) disagree here — show both",
+      "conflict_source": "France's data (DECP)"
     },
     "register": {
-      "heading": "In Portugal's register (BASE)",
       "signed": "Signed",
       "decision": "Award decision",
       "legal_basis": "Legal basis",
@@ -748,22 +764,27 @@
       "documents": "Procurement documents",
       "notice": "Procedure notice",
       "open_link": "Open",
-      "entry": "Entry in the register"
+      "entry": "Entry in the register",
+      "kind": "Type",
+      "techniques": "Purchasing technique",
+      "execution": "How it is carried out",
+      "duration": "Duration",
+      "price_form": "Price",
+      "social": "Social considerations",
+      "environmental": "Environmental considerations",
+      "innovative": "Innovative purchase",
+      "subcontracting": "Subcontractors declared",
+      "group": "Form of the group",
+      "eu_origin": "Share of EU origin",
+      "yes": "Yes"
     },
     "conflict": {
-      "flag_label": "TED and the register (BASE) disagree here — show both",
       "heading": "The two publications disagree",
-      "source_base": "Portugal's register (BASE)",
       "shown": "shown",
       "difference": "Difference from TED: {pct}"
     },
     "sources": {
-      "agree": "Published in TED and in Portugal's register (BASE); the two agree wherever both state a value.",
-      "disagree": "Published in TED and in Portugal's register (BASE). Where the two disagree, the register's value is shown, marked with a flag; select it to see TED's.",
       "counted_once": "Totals count this contract once."
-    },
-    "lots": {
-      "heading": "Its lots in Portugal's register (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanctions",
     "why_flagged": "Why flagged",
     "your_name": "your name",
-    "contract_duplicates": "Contract duplicates (BASE ↔ TED)",
-    "base_procedure": "BASE procedure",
+    "contract_duplicates": "Contract duplicates (BASE, DECP ↔ TED)",
     "ted_procedure": "TED procedure",
     "same_procurement_count_once": "Same procurement — count once",
     "different_procurements": "Different procurements — reject",
@@ -1388,7 +1408,8 @@
     "winners": "Winners",
     "base_price": "Base price",
     "award_notice": "Award notice",
-    "contracts_total": "Contracts total"
+    "contracts_total": "Contracts total",
+    "register_procedure": "{register} procedure"
   },
   "entity_side": {
     "entity_details": "Entity details",

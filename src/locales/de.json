@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Veröffentlicht im portugiesischen Register öffentlicher Aufträge (BASE)",
-      "badge_hint_both": "Veröffentlicht in TED und im portugiesischen Register öffentlicher Aufträge (BASE)"
+      "badge_hint_both": "Veröffentlicht in TED und im portugiesischen Register öffentlicher Aufträge (BASE)",
+      "heading": "Im portugiesischen Register (BASE)",
+      "lots_heading": "Seine Lose im portugiesischen Register (BASE)",
+      "sources_agree": "Veröffentlicht in TED und im portugiesischen Register (BASE); beide stimmen überall dort überein, wo beide einen Wert angeben.",
+      "sources_disagree": "Veröffentlicht in TED und im portugiesischen Register (BASE). Wo sie abweichen, wird der Wert des Registers angezeigt und mit einer Fahne markiert; wählen Sie sie aus, um den Wert aus TED zu sehen.",
+      "conflict_flag": "TED und das Register (BASE) weichen hier ab – beide anzeigen",
+      "conflict_source": "Portugiesisches Register (BASE)"
+    },
+    "decp": {
+      "badge": "Frankreich (DECP)",
+      "badge_hint": "Veröffentlicht in den französischen Daten zu öffentlichen Aufträgen (DECP)",
+      "badge_hint_both": "Veröffentlicht in TED und in den französischen Daten zu öffentlichen Aufträgen (DECP)",
+      "heading": "In den französischen Vergabedaten (DECP)",
+      "lots_heading": "Seine Lose in den französischen Vergabedaten (DECP)",
+      "sources_agree": "Veröffentlicht in TED und in den französischen Vergabedaten (DECP). Angezeigt werden die Werte aus TED; DECP ergänzt, was TED nicht angibt.",
+      "sources_disagree": "Veröffentlicht in TED und in den französischen Vergabedaten (DECP). Wo sie abweichen, wird der Wert aus DECP angezeigt und mit einer Fahne markiert; wählen Sie sie aus, um den Wert aus TED zu sehen.",
+      "conflict_flag": "TED und die französischen Daten (DECP) weichen hier ab – beide anzeigen",
+      "conflict_source": "Französische Daten (DECP)"
     },
     "register": {
-      "heading": "Im portugiesischen Register (BASE)",
       "signed": "Unterzeichnet",
       "decision": "Zuschlagsentscheidung",
       "legal_basis": "Rechtsgrundlage",
@@ -748,22 +764,27 @@
       "documents": "Vergabeunterlagen",
       "notice": "Auftragsbekanntmachung",
       "open_link": "Öffnen",
-      "entry": "Eintrag im Register"
+      "entry": "Eintrag im Register",
+      "kind": "Auftragsart",
+      "techniques": "Beschaffungstechnik",
+      "execution": "Art der Ausführung",
+      "duration": "Laufzeit",
+      "price_form": "Preis",
+      "social": "Soziale Aspekte",
+      "environmental": "Umweltaspekte",
+      "innovative": "Innovative Beschaffung",
+      "subcontracting": "Unterauftragnehmer angegeben",
+      "group": "Form der Bietergemeinschaft",
+      "eu_origin": "Anteil mit EU-Ursprung",
+      "yes": "Ja"
     },
     "conflict": {
-      "flag_label": "TED und das Register (BASE) weichen hier ab – beide anzeigen",
       "heading": "Die beiden Veröffentlichungen weichen ab",
-      "source_base": "Portugiesisches Register (BASE)",
       "shown": "angezeigt",
       "difference": "Abweichung von TED: {pct}"
     },
     "sources": {
-      "agree": "Veröffentlicht in TED und im portugiesischen Register (BASE); beide stimmen überall dort überein, wo beide einen Wert angeben.",
-      "disagree": "Veröffentlicht in TED und im portugiesischen Register (BASE). Wo sie abweichen, wird der Wert des Registers angezeigt und mit einer Fahne markiert; wählen Sie sie aus, um den Wert aus TED zu sehen.",
       "counted_once": "Summen zählen diesen Vertrag einmal."
-    },
-    "lots": {
-      "heading": "Seine Lose im portugiesischen Register (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanktionen",
     "why_flagged": "Warum gemeldet",
     "your_name": "Ihr Name",
-    "contract_duplicates": "Doppelte Verträge (BASE ↔ TED)",
-    "base_procedure": "Verfahren in BASE",
+    "contract_duplicates": "Doppelte Verträge (BASE, DECP ↔ TED)",
     "ted_procedure": "Verfahren in TED",
     "same_procurement_count_once": "Dieselbe Vergabe — einmal zählen",
     "different_procurements": "Verschiedene Vergaben — ablehnen",
@@ -1388,7 +1408,8 @@
     "winners": "Zuschlagsempfänger",
     "base_price": "Basispreis",
     "award_notice": "Vergabebekanntmachung",
-    "contracts_total": "Summe der Verträge"
+    "contracts_total": "Summe der Verträge",
+    "register_procedure": "Verfahren in {register}"
   },
   "entity_side": {
     "entity_details": "Entitätsdetails",

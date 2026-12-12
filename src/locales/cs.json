@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugalsko (BASE)",
       "badge_hint": "Zveřejněno v portugalském registru veřejných zakázek (BASE)",
-      "badge_hint_both": "Zveřejněno v TED a v portugalském registru veřejných zakázek (BASE)"
+      "badge_hint_both": "Zveřejněno v TED a v portugalském registru veřejných zakázek (BASE)",
+      "heading": "V portugalském registru (BASE)",
+      "lots_heading": "Její části v portugalském registru (BASE)",
+      "sources_agree": "Zveřejněno v TED a v portugalském registru (BASE); oba zdroje se shodují všude, kde oba uvádějí hodnotu.",
+      "sources_disagree": "Zveřejněno v TED a v portugalském registru (BASE). Kde se liší, zobrazuje se hodnota z registru označená vlajkou; vyberte ji a uvidíte hodnotu z TED.",
+      "conflict_flag": "TED a registr (BASE) se zde liší — zobrazit obojí",
+      "conflict_source": "Portugalský registr (BASE)"
+    },
+    "decp": {
+      "badge": "Francie (DECP)",
+      "badge_hint": "Zveřejněno ve francouzských datech o veřejných zakázkách (DECP)",
+      "badge_hint_both": "Zveřejněno v TED a ve francouzských datech o veřejných zakázkách (DECP)",
+      "heading": "Ve francouzských datech o zakázkách (DECP)",
+      "lots_heading": "Její části ve francouzských datech o zakázkách (DECP)",
+      "sources_agree": "Zveřejněno v TED a ve francouzských datech o zakázkách (DECP). Zobrazují se hodnoty z TED; DECP doplňuje to, co TED neuvádí.",
+      "sources_disagree": "Zveřejněno v TED a ve francouzských datech o zakázkách (DECP). Kde se liší, zobrazuje se hodnota z DECP označená vlajkou; vyberte ji a uvidíte hodnotu z TED.",
+      "conflict_flag": "TED a francouzská data (DECP) se zde liší — zobrazit obojí",
+      "conflict_source": "Francouzská data (DECP)"
     },
     "register": {
-      "heading": "V portugalském registru (BASE)",
       "signed": "Podepsáno",
       "decision": "Rozhodnutí o zadání",
       "legal_basis": "Právní základ",
@@ -748,22 +764,27 @@
       "documents": "Zadávací dokumentace",
       "notice": "Oznámení o zahájení řízení",
       "open_link": "Otevřít",
-      "entry": "Záznam v registru"
+      "entry": "Záznam v registru",
+      "kind": "Druh",
+      "techniques": "Technika zadávání",
+      "execution": "Způsob plnění",
+      "duration": "Doba trvání",
+      "price_form": "Cena",
+      "social": "Sociální hlediska",
+      "environmental": "Environmentální hlediska",
+      "innovative": "Nákup inovací",
+      "subcontracting": "Uvedení poddodavatelé",
+      "group": "Forma sdružení",
+      "eu_origin": "Podíl s původem v EU",
+      "yes": "Ano"
     },
     "conflict": {
-      "flag_label": "TED a registr (BASE) se zde liší — zobrazit obojí",
       "heading": "Obě zveřejnění se liší",
-      "source_base": "Portugalský registr (BASE)",
       "shown": "zobrazeno",
       "difference": "Rozdíl oproti TED: {pct}"
     },
     "sources": {
-      "agree": "Zveřejněno v TED a v portugalském registru (BASE); oba zdroje se shodují všude, kde oba uvádějí hodnotu.",
-      "disagree": "Zveřejněno v TED a v portugalském registru (BASE). Kde se liší, zobrazuje se hodnota z registru označená vlajkou; vyberte ji a uvidíte hodnotu z TED.",
       "counted_once": "Součty počítají tuto smlouvu jednou."
-    },
-    "lots": {
-      "heading": "Její části v portugalském registru (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sankce",
     "why_flagged": "Důvod označení",
     "your_name": "vaše jméno",
-    "contract_duplicates": "Duplicitní smlouvy (BASE ↔ TED)",
-    "base_procedure": "Řízení v BASE",
+    "contract_duplicates": "Duplicitní smlouvy (BASE, DECP ↔ TED)",
     "ted_procedure": "Řízení v TED",
     "same_procurement_count_once": "Stejná zakázka — počítat jednou",
     "different_procurements": "Různé zakázky — zamítnout",
@@ -1388,7 +1408,8 @@
     "winners": "Dodavatelé",
     "base_price": "Předpokládaná hodnota",
     "award_notice": "Oznámení o výsledku",
-    "contracts_total": "Součet smluv"
+    "contracts_total": "Součet smluv",
+    "register_procedure": "Řízení v {register}"
   },
   "entity_side": {
     "entity_details": "Detaily entity",

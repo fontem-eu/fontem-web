@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugalija (BASE)",
       "badge_hint": "Paskelbta Portugalijos viešųjų pirkimų registre (BASE)",
-      "badge_hint_both": "Paskelbta TED ir Portugalijos viešųjų pirkimų registre (BASE)"
+      "badge_hint_both": "Paskelbta TED ir Portugalijos viešųjų pirkimų registre (BASE)",
+      "heading": "Portugalijos registre (BASE)",
+      "lots_heading": "Jos pirkimo dalys Portugalijos registre (BASE)",
+      "sources_agree": "Paskelbta TED ir Portugalijos registre (BASE); abu sutampa visur, kur abu nurodo reikšmę.",
+      "sources_disagree": "Paskelbta TED ir Portugalijos registre (BASE). Kur jie nesutampa, rodoma registro reikšmė, pažymėta vėliavėle; pasirinkite ją, kad pamatytumėte TED reikšmę.",
+      "conflict_flag": "TED ir registras (BASE) čia nesutampa — rodyti abu",
+      "conflict_source": "Portugalijos registras (BASE)"
+    },
+    "decp": {
+      "badge": "Prancūzija (DECP)",
+      "badge_hint": "Paskelbta Prancūzijos viešųjų pirkimų duomenyse (DECP)",
+      "badge_hint_both": "Paskelbta TED ir Prancūzijos viešųjų pirkimų duomenyse (DECP)",
+      "heading": "Prancūzijos pirkimų duomenyse (DECP)",
+      "lots_heading": "Jos pirkimo dalys Prancūzijos pirkimų duomenyse (DECP)",
+      "sources_agree": "Paskelbta TED ir Prancūzijos pirkimų duomenyse (DECP). Rodomos TED reikšmės; DECP papildo tuo, ko TED nenurodo.",
+      "sources_disagree": "Paskelbta TED ir Prancūzijos pirkimų duomenyse (DECP). Kur jie nesutampa, rodoma DECP reikšmė, pažymėta vėliavėle; pasirinkite ją, kad pamatytumėte TED reikšmę.",
+      "conflict_flag": "TED ir Prancūzijos duomenys (DECP) čia nesutampa — rodyti abu",
+      "conflict_source": "Prancūzijos duomenys (DECP)"
     },
     "register": {
-      "heading": "Portugalijos registre (BASE)",
       "signed": "Pasirašyta",
       "decision": "Sprendimas sudaryti sutartį",
       "legal_basis": "Teisinis pagrindas",
@@ -748,22 +764,27 @@
       "documents": "Pirkimo dokumentai",
       "notice": "Skelbimas apie pirkimą",
       "open_link": "Atidaryti",
-      "entry": "Įrašas registre"
+      "entry": "Įrašas registre",
+      "kind": "Rūšis",
+      "techniques": "Pirkimo metodas",
+      "execution": "Vykdymo būdas",
+      "duration": "Trukmė",
+      "price_form": "Kaina",
+      "social": "Socialiniai aspektai",
+      "environmental": "Aplinkosaugos aspektai",
+      "innovative": "Inovatyvus pirkimas",
+      "subcontracting": "Nurodyti subtiekėjai",
+      "group": "Tiekėjų grupės forma",
+      "eu_origin": "ES kilmės dalis",
+      "yes": "Taip"
     },
     "conflict": {
-      "flag_label": "TED ir registras (BASE) čia nesutampa — rodyti abu",
       "heading": "Abu skelbimų duomenys nesutampa",
-      "source_base": "Portugalijos registras (BASE)",
       "shown": "rodoma",
       "difference": "Skirtumas nuo TED: {pct}"
     },
     "sources": {
-      "agree": "Paskelbta TED ir Portugalijos registre (BASE); abu sutampa visur, kur abu nurodo reikšmę.",
-      "disagree": "Paskelbta TED ir Portugalijos registre (BASE). Kur jie nesutampa, rodoma registro reikšmė, pažymėta vėliavėle; pasirinkite ją, kad pamatytumėte TED reikšmę.",
       "counted_once": "Sumose ši sutartis skaičiuojama vieną kartą."
-    },
-    "lots": {
-      "heading": "Jos pirkimo dalys Portugalijos registre (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sankcijos",
     "why_flagged": "Kodėl pažymėta",
     "your_name": "jūsų vardas",
-    "contract_duplicates": "Pasikartojančios sutartys (BASE ↔ TED)",
-    "base_procedure": "BASE procedūra",
+    "contract_duplicates": "Pasikartojančios sutartys (BASE, DECP ↔ TED)",
     "ted_procedure": "TED procedūra",
     "same_procurement_count_once": "Tas pats pirkimas — skaičiuoti kartą",
     "different_procurements": "Skirtingi pirkimai — atmesti",
@@ -1388,7 +1408,8 @@
     "winners": "Laimėtojai",
     "base_price": "Bazinė kaina",
     "award_notice": "Skelbimas apie sutarties sudarymą",
-    "contracts_total": "Iš viso sutarčių"
+    "contracts_total": "Iš viso sutarčių",
+    "register_procedure": "{register} procedūra"
   },
   "entity_side": {
     "entity_details": "Esybės informacija",

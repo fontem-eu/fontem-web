@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Publicado no Portal dos Contratos Públicos português (BASE)",
-      "badge_hint_both": "Publicado no TED e no Portal dos Contratos Públicos português (BASE)"
+      "badge_hint_both": "Publicado no TED e no Portal dos Contratos Públicos português (BASE)",
+      "heading": "No portal português (BASE)",
+      "lots_heading": "Os seus lotes no portal português (BASE)",
+      "sources_agree": "Publicado no TED e no portal português (BASE); os dois coincidem sempre que ambos indicam um valor.",
+      "sources_disagree": "Publicado no TED e no portal português (BASE). Onde divergem, mostra-se o valor do portal, assinalado com uma bandeira; selecione-a para ver o do TED.",
+      "conflict_flag": "O TED e o portal (BASE) divergem aqui — mostrar ambos",
+      "conflict_source": "Portal português (BASE)"
+    },
+    "decp": {
+      "badge": "França (DECP)",
+      "badge_hint": "Publicado nos dados franceses de contratação pública (DECP)",
+      "badge_hint_both": "Publicado no TED e nos dados franceses de contratação pública (DECP)",
+      "heading": "Nos dados franceses de contratação (DECP)",
+      "lots_heading": "Os seus lotes nos dados franceses de contratação (DECP)",
+      "sources_agree": "Publicado no TED e nos dados franceses de contratação (DECP). Mostram-se os valores do TED; os DECP acrescentam o que o TED não indica.",
+      "sources_disagree": "Publicado no TED e nos dados franceses de contratação (DECP). Onde divergem, mostra-se o valor dos DECP, assinalado com uma bandeira; selecione-a para ver o do TED.",
+      "conflict_flag": "O TED e os dados franceses (DECP) divergem aqui — mostrar ambos",
+      "conflict_source": "Dados franceses (DECP)"
     },
     "register": {
-      "heading": "No portal português (BASE)",
       "signed": "Celebrado",
       "decision": "Decisão de adjudicação",
       "legal_basis": "Fundamentação",
@@ -748,22 +764,27 @@
       "documents": "Peças do procedimento",
       "notice": "Anúncio do procedimento",
       "open_link": "Abrir",
-      "entry": "Registo no portal"
+      "entry": "Registo no portal",
+      "kind": "Tipo",
+      "techniques": "Técnica de contratação",
+      "execution": "Forma de execução",
+      "duration": "Duração",
+      "price_form": "Preço",
+      "social": "Considerações sociais",
+      "environmental": "Considerações ambientais",
+      "innovative": "Aquisição inovadora",
+      "subcontracting": "Subcontratados declarados",
+      "group": "Forma do agrupamento",
+      "eu_origin": "Percentagem de origem UE",
+      "yes": "Sim"
     },
     "conflict": {
-      "flag_label": "O TED e o portal (BASE) divergem aqui — mostrar ambos",
       "heading": "As duas publicações divergem",
-      "source_base": "Portal português (BASE)",
       "shown": "mostrado",
       "difference": "Diferença face ao TED: {pct}"
     },
     "sources": {
-      "agree": "Publicado no TED e no portal português (BASE); os dois coincidem sempre que ambos indicam um valor.",
-      "disagree": "Publicado no TED e no portal português (BASE). Onde divergem, mostra-se o valor do portal, assinalado com uma bandeira; selecione-a para ver o do TED.",
       "counted_once": "Os totais contam este contrato uma vez."
-    },
-    "lots": {
-      "heading": "Os seus lotes no portal português (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanções",
     "why_flagged": "Motivo da sinalização",
     "your_name": "o seu nome",
-    "contract_duplicates": "Contratos duplicados (BASE ↔ TED)",
-    "base_procedure": "Procedimento no BASE",
+    "contract_duplicates": "Contratos duplicados (BASE, DECP ↔ TED)",
     "ted_procedure": "Procedimento no TED",
     "same_procurement_count_once": "Mesmo procedimento — contar uma vez",
     "different_procurements": "Procedimentos diferentes — rejeitar",
@@ -1388,7 +1408,8 @@
     "winners": "Adjudicatários",
     "base_price": "Preço base",
     "award_notice": "Anúncio de adjudicação",
-    "contracts_total": "Total dos contratos"
+    "contracts_total": "Total dos contratos",
+    "register_procedure": "Procedimento no {register}"
   },
   "entity_side": {
     "entity_details": "Detalhes da entidade",

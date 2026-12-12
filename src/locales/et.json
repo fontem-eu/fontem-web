@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Avaldatud Portugali riigihangete registris (BASE)",
-      "badge_hint_both": "Avaldatud TEDis ja Portugali riigihangete registris (BASE)"
+      "badge_hint_both": "Avaldatud TEDis ja Portugali riigihangete registris (BASE)",
+      "heading": "Portugali registris (BASE)",
+      "lots_heading": "Selle osad Portugali registris (BASE)",
+      "sources_agree": "Avaldatud TEDis ja Portugali registris (BASE); need ühtivad kõikjal, kus mõlemad väärtuse esitavad.",
+      "sources_disagree": "Avaldatud TEDis ja Portugali registris (BASE). Kus need erinevad, kuvatakse registri väärtus, märgitud lipuga; valige see, et näha TEDi väärtust.",
+      "conflict_flag": "TED ja register (BASE) erinevad siin — näita mõlemat",
+      "conflict_source": "Portugali register (BASE)"
+    },
+    "decp": {
+      "badge": "Prantsusmaa (DECP)",
+      "badge_hint": "Avaldatud Prantsusmaa riigihangete andmetes (DECP)",
+      "badge_hint_both": "Avaldatud TEDis ja Prantsusmaa riigihangete andmetes (DECP)",
+      "heading": "Prantsusmaa hankeandmetes (DECP)",
+      "lots_heading": "Selle osad Prantsusmaa hankeandmetes (DECP)",
+      "sources_agree": "Avaldatud TEDis ja Prantsusmaa hankeandmetes (DECP). Kuvatakse TEDi väärtused; DECP lisab selle, mida TED ei esita.",
+      "sources_disagree": "Avaldatud TEDis ja Prantsusmaa hankeandmetes (DECP). Kus need erinevad, kuvatakse DECP väärtus, märgitud lipuga; valige see, et näha TEDi väärtust.",
+      "conflict_flag": "TED ja Prantsusmaa andmed (DECP) erinevad siin — näita mõlemat",
+      "conflict_source": "Prantsusmaa andmed (DECP)"
     },
     "register": {
-      "heading": "Portugali registris (BASE)",
       "signed": "Allkirjastatud",
       "decision": "Hankelepingu sõlmimise otsus",
       "legal_basis": "Õiguslik alus",
@@ -748,22 +764,27 @@
       "documents": "Hankedokumendid",
       "notice": "Hanketeade",
       "open_link": "Ava",
-      "entry": "Kirje registris"
+      "entry": "Kirje registris",
+      "kind": "Liik",
+      "techniques": "Hankemeetod",
+      "execution": "Täitmise viis",
+      "duration": "Kestus",
+      "price_form": "Hind",
+      "social": "Sotsiaalsed kaalutlused",
+      "environmental": "Keskkonnakaalutlused",
+      "innovative": "Innovatsioonihange",
+      "subcontracting": "Alltöövõtjad märgitud",
+      "group": "Konsortsiumi vorm",
+      "eu_origin": "ELi päritolu osakaal",
+      "yes": "Jah"
     },
     "conflict": {
-      "flag_label": "TED ja register (BASE) erinevad siin — näita mõlemat",
       "heading": "Kaks avaldamist erinevad",
-      "source_base": "Portugali register (BASE)",
       "shown": "kuvatud",
       "difference": "Erinevus TEDist: {pct}"
     },
     "sources": {
-      "agree": "Avaldatud TEDis ja Portugali registris (BASE); need ühtivad kõikjal, kus mõlemad väärtuse esitavad.",
-      "disagree": "Avaldatud TEDis ja Portugali registris (BASE). Kus need erinevad, kuvatakse registri väärtus, märgitud lipuga; valige see, et näha TEDi väärtust.",
       "counted_once": "Kogusummad arvestavad seda lepingut üks kord."
-    },
-    "lots": {
-      "heading": "Selle osad Portugali registris (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanktsioonid",
     "why_flagged": "Miks märgistatud",
     "your_name": "teie nimi",
-    "contract_duplicates": "Topeltlepingud (BASE ↔ TED)",
-    "base_procedure": "BASE-i menetlus",
+    "contract_duplicates": "Topeltlepingud (BASE, DECP ↔ TED)",
     "ted_procedure": "TED-i menetlus",
     "same_procurement_count_once": "Sama hange — loe üks kord",
     "different_procurements": "Erinevad hanked — lükka tagasi",
@@ -1388,7 +1408,8 @@
     "winners": "Edukad pakkujad",
     "base_price": "Alghind",
     "award_notice": "Hanke tulemuse teade",
-    "contracts_total": "Lepingud kokku"
+    "contracts_total": "Lepingud kokku",
+    "register_procedure": "{register}-i menetlus"
   },
   "entity_side": {
     "entity_details": "Olemi üksikasjad",

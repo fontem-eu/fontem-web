@@ -1,7 +1,8 @@
 <script setup>
 /**
- * A flag beside a value the contract's two publications — TED and
- * Portugal's register (BASE) — state differently. The page shows the
+ * A flag beside a value the contract's two publications — TED and a
+ * national register (`register`: utils/contractRegister.js) — state
+ * differently. The page shows the
  * register's reading; selecting the flag opens both, so the other is never
  * hidden. Either source can be wrong: TED values carry known scale and
  * entry errors, and the register is not free of them.
@@ -12,10 +13,12 @@
 import { ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-defineProps({
+const props = defineProps({
   conflict: { type: Object, default: null },
+  register: { type: Object, default: null },
 })
 const { t } = useI18n()
+const key = (name) => `contract.${props.register?.texts || 'base'}.${name}`
 const open = ref(false)
 const panelId = useId()
 const signed = (pct) => `${pct > 0 ? '+' : ''}${pct}%`
@@ -28,8 +31,8 @@ const signed = (pct) => `${pct > 0 ? '+' : ''}${pct}%`
       class="conflict-flag"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="panelId"
-      :title="t('contract.conflict.flag_label')"
-      :aria-label="t('contract.conflict.flag_label')"
+      :title="t(key('conflict_flag'))"
+      :aria-label="t(key('conflict_flag'))"
       :data-testid="`conflict-flag-${conflict.field}`"
       @click="open = !open"
     >
@@ -55,7 +58,7 @@ const signed = (pct) => `${pct > 0 ? '+' : ''}${pct}%`
     >
       <span class="conflict-head">{{ t('contract.conflict.heading') }}</span>
       <span class="conflict-row" data-testid="conflict-base">
-        <span class="conflict-src">{{ t('contract.conflict.source_base') }}</span>
+        <span class="conflict-src">{{ t(key('conflict_source')) }}</span>
         <span data-i18n-content>{{ conflict.base }}</span>
         <span class="conflict-shown">{{ t('contract.conflict.shown') }}</span>
       </span>

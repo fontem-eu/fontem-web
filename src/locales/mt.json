@@ -728,10 +728,26 @@
     "base": {
       "badge": "Il-Portugall (BASE)",
       "badge_hint": "Ippubblikat fir-reġistru Portugiż tal-akkwist pubbliku (BASE)",
-      "badge_hint_both": "Ippubblikat f'TED u fir-reġistru Portugiż tal-akkwist pubbliku (BASE)"
+      "badge_hint_both": "Ippubblikat f'TED u fir-reġistru Portugiż tal-akkwist pubbliku (BASE)",
+      "heading": "Fir-reġistru Portugiż (BASE)",
+      "lots_heading": "Il-lottijiet tiegħu fir-reġistru Portugiż (BASE)",
+      "sources_agree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE); it-tnejn jaqblu kull fejn it-tnejn jagħtu valur.",
+      "sources_disagree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE). Fejn ma jaqblux, jintwera l-valur tar-reġistru, immarkat b'bandiera; agħżilha biex tara dak ta' TED.",
+      "conflict_flag": "TED u r-reġistru (BASE) ma jaqblux hawn — uri t-tnejn",
+      "conflict_source": "Ir-reġistru Portugiż (BASE)"
+    },
+    "decp": {
+      "badge": "Franza (DECP)",
+      "badge_hint": "Ippubblikat fid-data Franċiża dwar l-akkwist pubbliku (DECP)",
+      "badge_hint_both": "Ippubblikat f'TED u fid-data Franċiża dwar l-akkwist pubbliku (DECP)",
+      "heading": "Fid-data Franċiża dwar l-akkwist (DECP)",
+      "lots_heading": "Il-lottijiet tiegħu fid-data Franċiża dwar l-akkwist (DECP)",
+      "sources_agree": "Ippubblikat f'TED u fid-data Franċiża dwar l-akkwist (DECP). Jintwerew iċ-ċifri ta' TED; DECP iżid dak li TED ma jagħtix.",
+      "sources_disagree": "Ippubblikat f'TED u fid-data Franċiża dwar l-akkwist (DECP). Fejn ma jaqblux, jintwera l-valur ta' DECP, immarkat b'bandiera; agħżilha biex tara dak ta' TED.",
+      "conflict_flag": "TED u d-data Franċiża (DECP) ma jaqblux hawn — uri t-tnejn",
+      "conflict_source": "Id-data Franċiża (DECP)"
     },
     "register": {
-      "heading": "Fir-reġistru Portugiż (BASE)",
       "signed": "Iffirmat",
       "decision": "Deċiżjoni tal-għoti",
       "legal_basis": "Bażi legali",
@@ -748,22 +764,27 @@
       "documents": "Dokumenti tal-akkwist",
       "notice": "Avviż tal-proċedura",
       "open_link": "Iftaħ",
-      "entry": "Daħla fir-reġistru"
+      "entry": "Daħla fir-reġistru",
+      "kind": "Tip",
+      "techniques": "Teknika tal-akkwist",
+      "execution": "Kif jitwettaq",
+      "duration": "Tul",
+      "price_form": "Prezz",
+      "social": "Kunsiderazzjonijiet soċjali",
+      "environmental": "Kunsiderazzjonijiet ambjentali",
+      "innovative": "Akkwist innovattiv",
+      "subcontracting": "Sottokuntratturi ddikjarati",
+      "group": "Forma tal-grupp",
+      "eu_origin": "Sehem ta' oriġini mill-UE",
+      "yes": "Iva"
     },
     "conflict": {
-      "flag_label": "TED u r-reġistru (BASE) ma jaqblux hawn — uri t-tnejn",
       "heading": "Iż-żewġ pubblikazzjonijiet ma jaqblux",
-      "source_base": "Ir-reġistru Portugiż (BASE)",
       "shown": "muri",
       "difference": "Differenza minn TED: {pct}"
     },
     "sources": {
-      "agree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE); it-tnejn jaqblu kull fejn it-tnejn jagħtu valur.",
-      "disagree": "Ippubblikat f'TED u fir-reġistru Portugiż (BASE). Fejn ma jaqblux, jintwera l-valur tar-reġistru, immarkat b'bandiera; agħżilha biex tara dak ta' TED.",
       "counted_once": "It-totali jgħoddu dan il-kuntratt darba."
-    },
-    "lots": {
-      "heading": "Il-lottijiet tiegħu fir-reġistru Portugiż (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanzjonijiet",
     "why_flagged": "Għala mmarkat",
     "your_name": "ismek",
-    "contract_duplicates": "Kuntratti duplikati (BASE ↔ TED)",
-    "base_procedure": "Proċedura BASE",
+    "contract_duplicates": "Kuntratti duplikati (BASE, DECP ↔ TED)",
     "ted_procedure": "Proċedura TED",
     "same_procurement_count_once": "L-istess akkwist — għodd darba",
     "different_procurements": "Akkwisti differenti — irrifjuta",
@@ -1388,7 +1408,8 @@
     "winners": "Rebbieħa",
     "base_price": "Prezz bażi",
     "award_notice": "Avviż ta' għoti",
-    "contracts_total": "Total tal-kuntratti"
+    "contracts_total": "Total tal-kuntratti",
+    "register_procedure": "Proċedura {register}"
   },
   "entity_side": {
     "entity_details": "Dettalji tal-entità",

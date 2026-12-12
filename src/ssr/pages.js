@@ -19,6 +19,7 @@
  */
 import { escapeHtml as esc } from './head.js'
 import { contractPath } from '../utils/contractPath.js'
+import { registerOf } from '../utils/contractRegister.js'
 import { declaredName } from '../utils/withheldSupplier.js'
 import { FILMS, filmMedia, filmPath, isFilm } from './films.js'
 
@@ -547,8 +548,8 @@ function contractFacts(c, ctx) {
     ['Main CPV code', esc(c.cpv_main || '')],
     ['Framework agreement', c.framework || integ.is_framework ? 'Part of a framework agreement' : ''],
     ['TED notice', c.ted_url ? ext(c.ted_url, notice) : esc(notice || '')],
-    // Portugal's register (BASE): its own entry for the contract.
-    ['Register entry', entry ? ext(entry, `BASE ${c.register.source_id || ''}`.trim()) : ''],
+    // A national register (Portugal's BASE, France's DECP): its own entry.
+    ['Register entry', entry ? ext(entry, `${registerOf(c.register.source || c.source)?.tag || ''} ${c.register.source_id || ''}`.trim()) : ''],
   ])
 }
 
@@ -561,7 +562,7 @@ function contractCrumbs(c, ctx, title) {
 }
 
 export function contractPage(c, ctx = {}) {
-  // A TED contract by its notice; a register's (Portugal's BASE), which has
+  // A TED contract by its notice; a register's (BASE, DECP), which has
   // none, by its contract_key ("base-pt:11486932").
   const id = c?.ted_notice_id || c?.contract_key
   if (!id) return notFoundPage('contract')

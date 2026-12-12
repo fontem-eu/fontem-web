@@ -143,6 +143,40 @@ describe('ContractDetailView — one contract, two publications', () => {
     expect(wrapper.find('[data-testid="ted-outlink"]').exists()).toBe(false)
   })
 
+  it("shows a French contract's register detail under its own name", async () => {
+    const { wrapper } = await mountAt('decp-fr:1', {
+      ted_notice_id: null, contract_key: 'decp-fr:1', source: 'decp-fr', sources: ['decp-fr'],
+      title: 'Réfection de la chaussée', value_eur: 50, integrity: {}, authority: { name: 'Ville' },
+      register: { source: 'decp-fr', contract_type: 'Travaux', price_form: 'Unitaire',
+        price_types: 'Définitif révisable', execution_days: 365, is_innovative: false,
+        subcontracting_declared: true, eu_origin_share: 0.4,
+        environmental_considerations: 'Clause environnementale',
+        source_url: 'https://colibre.fr/marches/1' },
+      lots: [], conflicts: [],
+    })
+    const fact = (key) => wrapper.find(`[data-testid="register-${key}"]`)
+    expect(wrapper.find('[data-testid="base-badge"]').text()).toBe('France (DECP)')
+    expect(wrapper.find('[data-testid="register-panel"] h2').text()).toContain('DECP')
+    expect(fact('kind').text()).toBe('Travaux')
+    expect(fact('price-form').text()).toBe('Unitaire — Définitif révisable')
+    expect(fact('duration').text()).toContain('365')
+    expect(fact('eu-origin').text()).toBe('40%')
+    expect(fact('environmental').text()).toBe('Clause environnementale')
+    expect(fact('subcontracting').exists()).toBe(true)
+    expect(fact('innovative').exists()).toBe(false)
+  })
+
+  it('names DECP, not BASE, on a French pair and its flags', async () => {
+    const { wrapper } = await mountAt('069439-2024', pair({
+      sources: ['ted', 'decp-fr'], conflicts: [{ field: 'tenders_received', ted: 1, base: 4 }],
+      lots: [LOT, { ...LOT, contract_key: 'decp-fr:2' }], register: { source: 'decp-fr' } }))
+    expect(wrapper.find('[data-testid="sources-note"]').text()).toContain('DECP')
+    expect(wrapper.find('[data-testid="lots-panel"] h2').text()).toContain('DECP')
+    await wrapper.find('[data-testid="conflict-flag-tenders_received"]').trigger('click')
+    expect(wrapper.find('[data-testid="conflict-base"]').text()).toContain('DECP')
+    expect(wrapper.text()).not.toContain('BASE')
+  })
+
   it('shows nothing of the kind for a contract published once in TED', async () => {
     const { wrapper } = await mountAt('1-2024', {
       ted_notice_id: '1-2024', title: 'X', integrity: {}, authority: { name: 'X' },

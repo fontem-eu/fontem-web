@@ -728,10 +728,26 @@
     "base": {
       "badge": "Portugal (BASE)",
       "badge_hint": "Publicerat i Portugals register över offentlig upphandling (BASE)",
-      "badge_hint_both": "Publicerat i TED och i det portugisiska registret över offentlig upphandling (BASE)"
+      "badge_hint_both": "Publicerat i TED och i det portugisiska registret över offentlig upphandling (BASE)",
+      "heading": "I Portugals register (BASE)",
+      "lots_heading": "Dess delar i det portugisiska registret (BASE)",
+      "sources_agree": "Publicerat i TED och i det portugisiska registret (BASE); de två stämmer överens där båda anger ett värde.",
+      "sources_disagree": "Publicerat i TED och i det portugisiska registret (BASE). Där de skiljer sig visas registrets värde, markerat med en flagga; välj den för att se TED:s.",
+      "conflict_flag": "TED och registret (BASE) skiljer sig här – visa båda",
+      "conflict_source": "Portugisiskt register (BASE)"
+    },
+    "decp": {
+      "badge": "Frankrike (DECP)",
+      "badge_hint": "Publicerat i Frankrikes data om offentlig upphandling (DECP)",
+      "badge_hint_both": "Publicerat i TED och i Frankrikes data om offentlig upphandling (DECP)",
+      "heading": "I Frankrikes upphandlingsdata (DECP)",
+      "lots_heading": "Dess delar i Frankrikes upphandlingsdata (DECP)",
+      "sources_agree": "Publicerat i TED och i Frankrikes upphandlingsdata (DECP). TED:s siffror visas; DECP lägger till det som TED inte anger.",
+      "sources_disagree": "Publicerat i TED och i Frankrikes upphandlingsdata (DECP). Där de skiljer sig visas DECP:s värde, markerat med en flagga; välj den för att se TED:s.",
+      "conflict_flag": "TED och Frankrikes data (DECP) skiljer sig här – visa båda",
+      "conflict_source": "Frankrikes data (DECP)"
     },
     "register": {
-      "heading": "I Portugals register (BASE)",
       "signed": "Undertecknat",
       "decision": "Tilldelningsbeslut",
       "legal_basis": "Rättslig grund",
@@ -748,22 +764,27 @@
       "documents": "Upphandlingsdokument",
       "notice": "Meddelande om upphandling",
       "open_link": "Öppna",
-      "entry": "Post i registret"
+      "entry": "Post i registret",
+      "kind": "Typ",
+      "techniques": "Upphandlingsteknik",
+      "execution": "Genomförande",
+      "duration": "Löptid",
+      "price_form": "Pris",
+      "social": "Sociala hänsyn",
+      "environmental": "Miljöhänsyn",
+      "innovative": "Innovationsupphandling",
+      "subcontracting": "Underleverantörer angivna",
+      "group": "Gruppens form",
+      "eu_origin": "Andel med EU-ursprung",
+      "yes": "Ja"
     },
     "conflict": {
-      "flag_label": "TED och registret (BASE) skiljer sig här – visa båda",
       "heading": "De två publiceringarna skiljer sig åt",
-      "source_base": "Portugisiskt register (BASE)",
       "shown": "visas",
       "difference": "Skillnad mot TED: {pct}"
     },
     "sources": {
-      "agree": "Publicerat i TED och i det portugisiska registret (BASE); de två stämmer överens där båda anger ett värde.",
-      "disagree": "Publicerat i TED och i det portugisiska registret (BASE). Där de skiljer sig visas registrets värde, markerat med en flagga; välj den för att se TED:s.",
       "counted_once": "Summor räknar detta kontrakt en gång."
-    },
-    "lots": {
-      "heading": "Dess delar i det portugisiska registret (BASE)"
     }
   },
   "contract_detail": {
@@ -1379,8 +1400,7 @@
     "sanctions": "Sanktioner",
     "why_flagged": "Varför flaggad",
     "your_name": "ditt namn",
-    "contract_duplicates": "Dubblerade kontrakt (BASE ↔ TED)",
-    "base_procedure": "Förfarande i BASE",
+    "contract_duplicates": "Dubblerade kontrakt (BASE, DECP ↔ TED)",
     "ted_procedure": "Förfarande i TED",
     "same_procurement_count_once": "Samma upphandling — räkna en gång",
     "different_procurements": "Olika upphandlingar — avvisa",
@@ -1388,7 +1408,8 @@
     "winners": "Vinnare",
     "base_price": "Grundpris",
     "award_notice": "Meddelande om tilldelning",
-    "contracts_total": "Kontrakt totalt"
+    "contracts_total": "Kontrakt totalt",
+    "register_procedure": "Förfarande i {register}"
   },
   "entity_side": {
     "entity_details": "Entitetsdetaljer",
