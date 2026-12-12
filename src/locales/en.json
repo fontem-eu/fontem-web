@@ -3861,6 +3861,7 @@
     "down": "crossed downward",
     "see_ownership": "See Ownership",
     "source_amf": "AMF declaration",
-    "source_lv": "Latvian register"
+    "source_lv": "Latvian register",
+    "source_inpi": "French register (INPI)"
   }
 }

@@ -3861,6 +3861,7 @@
     "down": "neerwaarts overschreden",
     "see_ownership": "Eigendom bekijken",
     "source_amf": "AMF-melding",
-    "source_lv": "Lets register"
+    "source_lv": "Lets register",
+    "source_inpi": "Frans register (INPI)"
   }
 }

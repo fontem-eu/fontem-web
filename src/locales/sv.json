@@ -3861,6 +3861,7 @@
     "down": "passerad nedåt",
     "see_ownership": "Visa ägande",
     "source_amf": "AMF-anmälan",
-    "source_lv": "Lettiskt register"
+    "source_lv": "Lettiskt register",
+    "source_inpi": "Franskt register (INPI)"
   }
 }

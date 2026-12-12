@@ -3861,6 +3861,7 @@
     "down": "prestop navzdol",
     "see_ownership": "Oglejte si lastništvo",
     "source_amf": "Prijava AMF",
-    "source_lv": "Latvijski register"
+    "source_lv": "Latvijski register",
+    "source_inpi": "Francoski register (INPI)"
   }
 }

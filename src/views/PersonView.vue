@@ -20,6 +20,7 @@ const gmrId = computed(() => route.params.gmrId)
 const SOURCE_LABELS = {
   'amf-bdif': 'company_ownership.source_amf',
   lv_business_register: 'company_ownership.source_lv',
+  'inpi-rne': 'company_ownership.source_inpi',
 }
 const sourceLabel = (ds) => (SOURCE_LABELS[ds] ? t(SOURCE_LABELS[ds]) : ds)
 const state = ref('loading')
