@@ -143,7 +143,7 @@ describe('FrontPage', () => {
     expect(local.findAll('.front-card-title').map((c) => c.text())).toEqual(['Contract pt2', 'Contract pt1', 'Contract pt3'])
     expect(getBriefing).toHaveBeenCalledWith('public-investment', { nuts: ['PT'], volume: 10 })
     const links = local.findAll('a[data-testid^="front-country-"]').map((a) => a.attributes('href'))
-    expect(links).toEqual(['/country/PRT', '/country/PRT/imports', '/country/PRT/wealth', '/country/PRT/finance', '/country/PRT/ownership', '/spending'])
+    expect(links).toEqual(['/country/PRT', '/country/PRT/imports', '/country/PRT/wealth', '/country/PRT/finance', '/country/PRT/contracts', '/country/PRT/ownership', '/spending'])
   })
 
   it('names up to the winners the briefing lists, and counts the rest', async () => {

@@ -24,6 +24,7 @@ import ShareableChart from '../components/charts/ShareableChart.vue'
 import CountryTradeTab from '../components/country/CountryTradeTab.vue'
 import CountryWealthTab from '../components/country/CountryWealthTab.vue'
 import CountryFinanceTab from '../components/country/CountryFinanceTab.vue'
+import CountryContractsTab from '../components/country/CountryContractsTab.vue'
 import CountryOwnershipTab from '../components/country/CountryOwnershipTab.vue'
 import GranularityToggle from '../components/country/GranularityToggle.vue'
 import CountryEvents from '../components/country/CountryEvents.vue'
@@ -40,8 +41,10 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 const code = computed(() => String(route.params.code || '').toUpperCase())
-const STATS_VIEWS = { wealth: 'country.wealth', finance: 'country.finance', ownership: 'country.ownership' }
-const view = computed(() => (['imports', 'exports', 'wealth', 'finance', 'ownership'].includes(route.params.view)
+const STATS_VIEWS = {
+  wealth: 'country.wealth', finance: 'country.finance', contracts: 'country.contracts', ownership: 'country.ownership',
+}
+const view = computed(() => (['imports', 'exports', ...Object.keys(STATS_VIEWS)].includes(route.params.view)
   ? route.params.view : 'overview'))
 
 const country = ref(null)
@@ -92,10 +95,12 @@ const tabs = computed(() => [
     label: t(mirror.value ? 'country.mirror_imports' : 'country.imports') },
   { key: 'exports', to: `/country/${code.value}/exports`,
     label: t(mirror.value ? 'country.mirror_exports' : 'country.exports') },
-  // Wealth and public-finance statistics exist for the member states only.
+  // Wealth, public-finance statistics and public contracts exist for the
+  // member states only.
   ...(mirror.value ? [] : [
     { key: 'wealth', to: `/country/${code.value}/wealth`, label: t('country.wealth') },
     { key: 'finance', to: `/country/${code.value}/finance`, label: t('country.finance') },
+    { key: 'contracts', to: `/country/${code.value}/contracts`, label: t('country.contracts') },
   ]),
   // Company ownership comes from GLEIF for every country, and from the
   // national registers loaded so far.
@@ -249,6 +254,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
       <CountryTradeTab v-else-if="view === 'exports'" :country="country" flow="export" />
       <CountryWealthTab v-else-if="view === 'wealth'" :country="country" :name="name" />
       <CountryFinanceTab v-else-if="view === 'finance'" :country="country" :name="name" />
+      <CountryContractsTab v-else-if="view === 'contracts'" :country="country" :name="name" />
       <CountryOwnershipTab v-else-if="view === 'ownership'" :country="country" :name="name" />
 
       <section v-else class="cv-overview" data-testid="country-overview">

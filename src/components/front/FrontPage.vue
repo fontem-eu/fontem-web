@@ -75,6 +75,7 @@ const countryLinks = computed(() => {
     ...(MEMBER_STATES.has(here.value.a3) ? [
       { key: 'wealth', to: `${base}/wealth`, label: t('country.wealth') },
       { key: 'finance', to: `${base}/finance`, label: t('country.finance') },
+      { key: 'contracts', to: `${base}/contracts`, label: t('country.contracts') },
     ] : []),
     { key: 'ownership', to: `${base}/ownership`, label: t('country.ownership') },
     { key: 'spending', to: '/spending', label: t('front.who_wins') },
