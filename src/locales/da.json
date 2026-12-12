@@ -3861,6 +3861,7 @@
     "down": "passeret nedad",
     "see_ownership": "Se ejerskab",
     "source_amf": "AMF-meddelelse",
-    "source_lv": "Lettisk register"
+    "source_lv": "Lettisk register",
+    "source_inpi": "Fransk register (INPI)"
   }
 }

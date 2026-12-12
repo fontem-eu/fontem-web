@@ -3861,6 +3861,7 @@
     "down": "franchissement à la baisse",
     "see_ownership": "Voir l'actionnariat",
     "source_amf": "Déclaration AMF",
-    "source_lv": "Registre letton"
+    "source_lv": "Registre letton",
+    "source_inpi": "Registre français (INPI)"
   }
 }

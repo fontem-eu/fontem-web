@@ -3861,6 +3861,7 @@
     "down": "lefelé átlépve",
     "see_ownership": "Tulajdonosi szerkezet megtekintése",
     "source_amf": "AMF-bejelentés",
-    "source_lv": "Lett nyilvántartás"
+    "source_lv": "Lett nyilvántartás",
+    "source_inpi": "Francia nyilvántartás (INPI)"
   }
 }

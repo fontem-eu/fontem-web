@@ -143,6 +143,20 @@ describe('OwnershipPanel', () => {
     expect(link.text()).toBe('226C2001')
   })
 
+  it("names INPI's register, whose partners and officers come without a share or a date", async () => {
+    const party = { kind: 'person', id: 'p-9', name: 'Anne Roux', country: null }
+    const role = 'Gérant et associé indéfiniment responsable'
+    api.getCompanyOwnership.mockResolvedValue({ ...DIOR,
+      owners: { total: 1, items: [{ party, via: 'dior', stake: { role, current: true, source_dataset: 'inpi-rne' } }] },
+      directors: { total: 1, items: [{ party, via: 'dior', seat: { role, current: true, source_dataset: 'inpi-rne' } }] } })
+    const w = await mountPanel()
+    for (const list of ['owners', 'directors']) {
+      const row = w.find(`[data-testid="ownership-${list}-row"]`)
+      expect(row.text()).toContain('French register (INPI)')
+      expect(row.text()).not.toMatch(/NaN|null|undefined|%/)
+    }
+  })
+
   it('hides empty sections and names the sources', async () => {
     const w = await mountPanel()
     expect(w.find('[data-testid="ownership-board_seats"]').exists()).toBe(false)
