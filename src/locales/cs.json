@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Věta místo názvu",
       "generic_name_is_placeholder": "Zástupný text místo názvu",
       "generic_org_is_form_placeholder": "Nevyplněný formulář: zástupný název, registrační číslo ze samých nul",
+      "fr_supplier_protected": "Zadavatel označil dodavatele za chráněný údaj",
+      "fr_supplier_filler_number": "Výplňové číslo místo identifikačního čísla firmy",
       "unknown": "Není název firmy"
     },
     "withheld_declared_name": "Název uvedený u vítězné nabídky",

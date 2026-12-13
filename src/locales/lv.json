@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Teikums nosaukuma vietā",
       "generic_name_is_placeholder": "Vietturis nosaukuma vietā",
       "generic_org_is_form_placeholder": "Neaizpildīta veidlapa: viettura nosaukums, reģistrācijas numurs no vienām nullēm",
+      "fr_supplier_protected": "Pircējs piegādātāju norāda kā aizsargātus datus",
+      "fr_supplier_filler_number": "Aizpildījuma numurs uzņēmuma numura vietā",
       "unknown": "Nav uzņēmuma nosaukums"
     },
     "withheld_declared_name": "Uzvarējušajam piedāvājumam norādītais nosaukums",

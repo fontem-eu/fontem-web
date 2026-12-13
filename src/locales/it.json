@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Una frase al posto di un nome",
       "generic_name_is_placeholder": "Un segnaposto al posto di un nome",
       "generic_org_is_form_placeholder": "Modulo non compilato: nome segnaposto, numero di registrazione tutto a zero",
+      "fr_supplier_protected": "L'acquirente indica il fornitore come dato protetto",
+      "fr_supplier_filler_number": "Un numero riempitivo al posto del numero dell'impresa",
       "unknown": "Non è una ragione sociale"
     },
     "withheld_declared_name": "Nome indicato per l'offerta aggiudicataria",

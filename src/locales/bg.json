@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Изречение вместо име",
       "generic_name_is_placeholder": "Заместващ текст вместо име",
       "generic_org_is_form_placeholder": "Непопълнен формуляр: заместващо име, регистрационен номер само от нули",
+      "fr_supplier_protected": "Възложителят е отбелязал доставчика като защитени данни",
+      "fr_supplier_filler_number": "Запълващ номер вместо номер на фирма",
       "unknown": "Не е име на фирма"
     },
     "withheld_declared_name": "Име, посочено за спечелилата оферта",

@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Sakinys vietoj pavadinimo",
       "generic_name_is_placeholder": "Užpildas vietoj pavadinimo",
       "generic_org_is_form_placeholder": "Neužpildyta forma: pavadinimas-užpildas, registracijos numeris iš vienų nulių",
+      "fr_supplier_protected": "Pirkėjas tiekėją nurodo kaip saugomus duomenis",
+      "fr_supplier_filler_number": "Užpildomasis numeris vietoj įmonės kodo",
       "unknown": "Ne įmonės pavadinimas"
     },
     "withheld_declared_name": "Laimėjusiam pasiūlymui nurodytas pavadinimas",

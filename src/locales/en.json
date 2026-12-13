@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "A sentence instead of a name",
       "generic_name_is_placeholder": "A placeholder instead of a name",
       "generic_org_is_form_placeholder": "Unfilled form template: placeholder name, zero registration number",
+      "fr_supplier_protected": "The buyer marks the supplier as protected data",
+      "fr_supplier_filler_number": "A filler number instead of a company number",
       "unknown": "Not a company name"
     },
     "withheld_declared_name": "Name given for the winning bid",

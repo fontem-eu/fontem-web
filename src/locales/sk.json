@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Veta namiesto názvu",
       "generic_name_is_placeholder": "Zástupný text namiesto názvu",
       "generic_org_is_form_placeholder": "Nevyplnený formulár: zástupný názov, registračné číslo zo samých núl",
+      "fr_supplier_protected": "Obstarávateľ označil dodávateľa za chránený údaj",
+      "fr_supplier_filler_number": "Výplňové číslo namiesto identifikačného čísla firmy",
       "unknown": "Nie je názov firmy"
     },
     "withheld_declared_name": "Názov uvedený pri víťaznej ponuke",

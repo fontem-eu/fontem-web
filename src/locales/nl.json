@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Een zin in plaats van een naam",
       "generic_name_is_placeholder": "Een tijdelijke aanduiding in plaats van een naam",
       "generic_org_is_form_placeholder": "Niet-ingevuld formulier: standaardnaam, registratienummer met alleen nullen",
+      "fr_supplier_protected": "De aanbesteder merkt de leverancier aan als beschermd gegeven",
+      "fr_supplier_filler_number": "Een opvulnummer in plaats van een bedrijfsnummer",
       "unknown": "Geen bedrijfsnaam"
     },
     "withheld_declared_name": "Naam opgegeven bij de winnende inschrijving",

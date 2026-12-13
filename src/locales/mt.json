@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Sentenza minflok isem",
       "generic_name_is_placeholder": "Test proviżorju minflok isem",
       "generic_org_is_form_placeholder": "Formola mhux mimlija: isem proviżorju, numru tar-reġistrazzjoni kollu żerijiet",
+      "fr_supplier_protected": "Ix-xerrej jimmarka lill-fornitur bħala dejta protetta",
+      "fr_supplier_filler_number": "Numru tal-mili minflok in-numru tal-kumpanija",
       "unknown": "Mhux isem ta' kumpanija"
     },
     "withheld_declared_name": "Isem mogħti għall-offerta rebbieħa",
