@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Zdanie zamiast nazwy",
       "generic_name_is_placeholder": "Tekst zastępczy zamiast nazwy",
       "generic_org_is_form_placeholder": "Niewypełniony formularz: nazwa zastępcza, numer rejestrowy z samych zer",
+      "fr_supplier_protected": "Zamawiający oznaczył dostawcę jako dane chronione",
+      "fr_supplier_filler_number": "Numer zastępczy zamiast numeru przedsiębiorstwa",
       "unknown": "To nie jest nazwa firmy"
     },
     "withheld_declared_name": "Nazwa podana dla zwycięskiej oferty",

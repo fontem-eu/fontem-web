@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Uma frase em vez de um nome",
       "generic_name_is_placeholder": "Um texto de preenchimento em vez de um nome",
       "generic_org_is_form_placeholder": "Formulário por preencher: nome de preenchimento, número de registo só com zeros",
+      "fr_supplier_protected": "O comprador indica o fornecedor como dado protegido",
+      "fr_supplier_filler_number": "Um número de preenchimento em vez do número da empresa",
       "unknown": "Não é o nome de uma empresa"
     },
     "withheld_declared_name": "Nome indicado para a proposta vencedora",

@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Une phrase à la place d'un nom",
       "generic_name_is_placeholder": "Un texte de substitution à la place d'un nom",
       "generic_org_is_form_placeholder": "Formulaire non rempli : nom de substitution, numéro d'immatriculation composé de zéros",
+      "fr_supplier_protected": "L'acheteur déclare le fournisseur comme donnée protégée",
+      "fr_supplier_filler_number": "Un numéro de remplissage à la place d'un numéro d'entreprise",
       "unknown": "Pas un nom d'entreprise"
     },
     "withheld_declared_name": "Nom indiqué pour l'offre retenue",

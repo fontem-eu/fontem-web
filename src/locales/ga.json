@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Abairt in ionad ainm",
       "generic_name_is_placeholder": "Ionadchoinneálaí in ionad ainm",
       "generic_org_is_form_placeholder": "Foirm gan líonadh: ainm ionadchoinneálaí, uimhir chláraithe nach bhfuil inti ach nialais",
+      "fr_supplier_protected": "Marcálann an ceannaitheoir an soláthraí mar shonraí cosanta",
+      "fr_supplier_filler_number": "Uimhir líonta in ionad uimhir chuideachta",
       "unknown": "Ní ainm cuideachta é"
     },
     "withheld_declared_name": "Ainm a tugadh don tairiscint a bhuaigh",

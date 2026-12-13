@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Lause nime asemel",
       "generic_name_is_placeholder": "Kohatäide nime asemel",
       "generic_org_is_form_placeholder": "Täitmata vorm: kohatäitenimi, ainult nullidest koosnev registrikood",
+      "fr_supplier_protected": "Ostja on märkinud tarnija kaitstud andmeks",
+      "fr_supplier_filler_number": "Täitenumber ettevõtte registrikoodi asemel",
       "unknown": "Pole ettevõtte nimi"
     },
     "withheld_declared_name": "Eduka pakkumise juures märgitud nimi",

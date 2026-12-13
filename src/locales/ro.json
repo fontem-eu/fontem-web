@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "O propoziție în locul unui nume",
       "generic_name_is_placeholder": "Un text substituent în locul unui nume",
       "generic_org_is_form_placeholder": "Formular necompletat: nume substituent, număr de înregistrare format doar din zerouri",
+      "fr_supplier_protected": "Achizitorul marchează furnizorul ca dată protejată",
+      "fr_supplier_filler_number": "Un număr de umplutură în locul numărului firmei",
       "unknown": "Nu este numele unei societăți"
     },
     "withheld_declared_name": "Denumirea indicată pentru oferta câștigătoare",

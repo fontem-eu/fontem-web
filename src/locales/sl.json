@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Stavek namesto imena",
       "generic_name_is_placeholder": "Nadomestno besedilo namesto imena",
       "generic_org_is_form_placeholder": "Neizpolnjen obrazec: nadomestno ime, registrska številka iz samih ničel",
+      "fr_supplier_protected": "Naročnik je dobavitelja označil kot zaščiten podatek",
+      "fr_supplier_filler_number": "Nadomestna številka namesto številke podjetja",
       "unknown": "Ni ime podjetja"
     },
     "withheld_declared_name": "Ime, navedeno pri izbrani ponudbi",

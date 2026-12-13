@@ -708,6 +708,8 @@
       "generic_name_is_sentence": "Rečenica umjesto naziva",
       "generic_name_is_placeholder": "Rezervirani tekst umjesto naziva",
       "generic_org_is_form_placeholder": "Neispunjeni obrazac: rezervirani naziv, registarski broj od samih nula",
+      "fr_supplier_protected": "Naručitelj je dobavljača označio kao zaštićen podatak",
+      "fr_supplier_filler_number": "Zamjenski broj umjesto broja tvrtke",
       "unknown": "Nije naziv tvrtke"
     },
     "withheld_declared_name": "Naziv naveden za odabranu ponudu",
