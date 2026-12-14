@@ -130,7 +130,7 @@ describe('route-to-key map is exact', () => {
     ['/', 'home'], ['/about', 'about'], ['/privacy', 'privacy'],
     ['/data-quality', 'data_quality'], ['/sparql', 'sparql'],
     ['/communications', 'communications'], ['/map', 'map'],
-    ['/spending', 'spending'], ['/login', 'login'],
+    ['/spending', 'spending'], ['/login', 'login'], ['/debates', 'debates'],
   ]
 
   function makeFullHarness() {

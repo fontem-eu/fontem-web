@@ -13,6 +13,7 @@ const ROUTE_TO_KEY = {
   '/sources': 'sources',
   '/map': 'map',
   '/spending': 'spending',
+  '/debates': 'debates',
   '/login': 'login',
 }
 
