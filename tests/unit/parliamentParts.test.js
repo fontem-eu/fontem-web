@@ -37,6 +37,9 @@ describe('PoliticianIdentity', () => {
     expect(by(put(PoliticianIdentity, { person }), 'politician-former').text()).toBe('Former member of the European Parliament')
     expect(by(put(PoliticianIdentity, { person, size: 'page' }), 'politician-former').exists()).toBe(false)
     expect(by(put(PoliticianIdentity, { person: KELLER }), 'politician-former').exists()).toBe(false)
+    // A head of state who addressed the Parliament never sat in it.
+    const guest = { name: 'Gitanas Nausėda', is_member: false, in_office: false, role: 'President of Lithuania' }
+    expect(by(put(PoliticianIdentity, { person: guest }), 'politician-former').exists()).toBe(false)
   })
 
   it('gives someone from outside the Parliament their role in place of an affiliation', () => {

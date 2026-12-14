@@ -26,7 +26,7 @@ const props = defineProps({
 const { t, locale } = useI18n()
 const group = computed(() => props.person.group || '')
 // Their own page says it in a sentence.
-const former = computed(() => props.size === 'card' && props.person.in_office === false)
+const former = computed(() => props.size === 'card' && Boolean(props.person.is_member) && props.person.in_office === false)
 const country = computed(() => {
   const code = props.person.country
   if (!code) return null
