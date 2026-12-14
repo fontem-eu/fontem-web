@@ -2126,7 +2126,8 @@
     "ask": "Kérdezz",
     "more": "Több",
     "tabs": "Fő részek",
-    "take_part": "Részvétel"
+    "take_part": "Részvétel",
+    "debates": "Viták"
   },
   "not_found": {
     "back_to_home": "Vissza a kezdőlapra",
@@ -2643,7 +2644,8 @@
       "legislation": "Jogszabályok",
       "petition": "Petíciók",
       "wikidata": "Wikidata",
-      "dataset": "Adatkészletek"
+      "dataset": "Adatkészletek",
+      "politician": "Politikusok"
     },
     "region_level": {
       "0": "Ország…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Mit vásárol Európa"
   },
   "briefing_names": {
-    "public_investment": "Közberuházások"
+    "public_investment": "Közberuházások",
+    "eu_parliament": "Az Európai Parlament vitái"
   },
   "company_ownership": {
     "load_error": "A tulajdonosi adatokat nem sikerült betölteni.",
@@ -3869,5 +3872,57 @@
     "source_amf": "AMF-bejelentés",
     "source_lv": "Lett nyilvántartás",
     "source_inpi": "Francia nyilvántartás (INPI)"
+  },
+  "parliament": {
+    "politician": "Politikus",
+    "member": "Európai parlamenti képviselő",
+    "former_member": "Volt európai parlamenti képviselő",
+    "earlier": "Korábbi pártok és képviselőcsoportok",
+    "official_page": "Oldala a Parlamentnél",
+    "source_note": "Az Európai Parlament nyilvános irataiból.",
+    "speeches": "Felszólalások",
+    "debates": "Viták",
+    "votes": "Szavazások",
+    "votes_note": "Név szerinti szavazások teljes szövegekről. A kézfelemeléses szavazás nem hagy neveket.",
+    "every_vote": "A módosításokról szóló szavazások is",
+    "position": {
+      "for": "Mellette",
+      "against": "Ellene",
+      "abstention": "Tartózkodott"
+    },
+    "outcome": {
+      "adopted": "Elfogadva",
+      "rejected": "Elutasítva",
+      "lapsed": "Tárgytalan"
+    },
+    "result": "{for} mellette, {against} ellene, {abstention} tartózkodás",
+    "meant": "Utólag jelezte, hogy így kívánt szavazni: „{position}”",
+    "law": "Uniós jogszabály: {celex}",
+    "kind": {
+      "written_statement": "Írásban",
+      "vote_explanation": "A szavazat indokolása"
+    },
+    "nothing": "Még nincs bejegyzés.",
+    "not_found": "Nincs ilyen bejegyzés.",
+    "load_error": "Nem sikerült betölteni. Próbálja újra.",
+    "show_all": "Az egész megjelenítése",
+    "show_less": "Kevesebb megjelenítése",
+    "show_original": "Az eredeti megjelenítése ({language})",
+    "show_translation": "Az angol fordítás megjelenítése",
+    "translated_by_machine": "Gépi fordítás angolra, közzétette az Európai Parlament",
+    "translated": "Az Európai Parlament által közzétett angol fordítás",
+    "official_report": "Hivatalos jegyzőkönyv",
+    "times_spoken": "Felszólalások száma: {n}",
+    "n_speakers": "Felszólalók: {n}",
+    "n_speeches": "Felszólalások: {n}",
+    "became_law": "Uniós jogszabály lett belőle",
+    "debates_title": "Viták az Európai Parlamentben",
+    "debates_sub": "Ami a plenáris ülésen elhangzik, szóról szóra, és ahogyan a képviselők szavaznak.",
+    "all_debates": "Minden vita",
+    "who_spoke": "Kik szólaltak fel, képviselőcsoportonként",
+    "no_group": "Bizottság, Tanács és mások",
+    "laws": "Az ebből született uniós jogszabály",
+    "final_votes": "Hogyan szavazott a Parlament",
+    "what_was_said": "Ami elhangzott"
   }
 }

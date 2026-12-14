@@ -64,7 +64,7 @@ const to = computed(() => (Array.isArray(facets.value.to) ? facets.value.to : []
 const toMore = computed(() => Number(facets.value.to_more) || 0)
 
 /** True once the query gave us parts; false for a sentence-only item. */
-const structured = computed(() => Boolean(from.value || to.value.length))
+const structured = computed(() => Boolean(from.value || to.value.length || isDebate.value))
 
 /** What a lobby works for: the tweet-long summary of its goals, in the
  *  reader's language or the goals' own (facets.machine_summary_lang). */
@@ -76,7 +76,14 @@ const machineSummaryLang = computed(() => facets.value.machine_summary_lang || u
 const repeatsHeadline = computed(() => facets.value.kind === 'lobby'
   && !to.value.length && from.value === headline.value)
 
+/** A debate has people where a contract has money. */
+const isDebate = computed(() => facets.value.kind === 'debate')
+const speakers = computed(() => (isDebate.value && facets.value.speakers
+  ? t('parliament.n_speakers', { n: new Intl.NumberFormat(locale.value).format(facets.value.speakers) })
+  : ''))
+
 const value = computed(() => {
+  if (isDebate.value) return ''
   const v = facets.value.value_eur ?? props.item.rank_value
   if (v == null || !Number.isFinite(Number(v))) return ''
   try {
@@ -148,7 +155,7 @@ const link = computed(() => props.item._link || { kind: 'none' })
       <span class="bcard-src" data-testid="feed-briefing-source">{{ source }}</span>
       <time v-if="date" class="bcard-date">{{ date }}</time>
       <span
-        v-if="item._where"
+        v-if="item._where && !isDebate"
         class="bcard-where"
         :data-testid="`feed-briefing-where-${item.item_id}`"
       >{{ item._where }}</span>
@@ -187,7 +194,8 @@ const link = computed(() => props.item._link || { kind: 'none' })
       <span class="bcard-summary-note">{{ t('lobbyist.machine_summary') }}</span>
     </p>
 
-    <p v-if="value || integrity || modified" class="bcard-figures">
+    <p v-if="value || integrity || modified || speakers" class="bcard-figures">
+      <strong v-if="speakers" class="bcard-value" :data-testid="`feed-briefing-speakers-${item.item_id}`">{{ speakers }}</strong>
       <strong v-if="value" class="bcard-value" :data-testid="`feed-briefing-value-${item.item_id}`">{{ value }}</strong>
       <span
         v-if="modified"
@@ -210,7 +218,7 @@ const link = computed(() => props.item._link || { kind: 'none' })
          composed stands in, and it doubles as the link if nothing above
          could. -->
     <p
-      v-if="structured && !repeatsHeadline"
+      v-if="structured && !repeatsHeadline && !isDebate"
       class="bcard-relation"
       :data-testid="`feed-briefing-relation-${item.item_id}`"
     >

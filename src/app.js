@@ -30,6 +30,9 @@ import UserProfileView from './views/UserProfileView.vue'
 import ContractDetailView from './views/ContractDetailView.vue'
 import LobbyistView from './views/LobbyistView.vue'
 import PersonView from './views/PersonView.vue'
+import PoliticianView from './views/PoliticianView.vue'
+import DebatesView from './views/DebatesView.vue'
+import DebateView from './views/DebateView.vue'
 import CountryView from './views/CountryView.vue'
 import CountriesView from './views/CountriesView.vue'
 import DiscussionView from './views/DiscussionView.vue'
@@ -240,6 +243,11 @@ const ROUTES = [
   // Petitions — first-class civic data, peer of data stories.
   { path: '/petitions', component: PetitionsView },
   { path: '/petitions/:id', component: PetitionDetailView },
+
+  // The European Parliament's plenary: debates, and who speaks in them.
+  { path: '/debates', component: DebatesView },
+  { path: '/debates/:id', component: DebateView },
+  { path: '/politician/:id', component: PoliticianView },
 
   // Data stories — canonical paths. Legacy /reports* paths redirect
   // for one release so external links and bookmarks keep working.

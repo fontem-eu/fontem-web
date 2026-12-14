@@ -10,11 +10,19 @@
  *
  * Each section paginates independently with its own "Show more" button,
  * following the load-more pattern used by SearchView.
+ *
+ * After them, the European Parliament's latest debates: the page is the
+ * phone's Take part tab, and what is being debated is what one would take
+ * part in. The whole list is /debates.
  */
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { fetchPetitions } from '../api/petitions.js'
+import { listDebates } from '../api/parliament.js'
 import { useLang } from '../composables/useLang.js'
+import { usePagedList } from '../composables/usePagedList.js'
+import DebateRow from '../components/parliament/DebateRow.vue'
+import PagedList from '../components/parliament/PagedList.vue'
 
 const { t } = useI18n()
 const { lang: uiLang } = useLang()
@@ -117,15 +125,23 @@ const sections = computed(() => [
   },
 ])
 
+// A failure here costs this section alone: PagedList says so in its place.
+const DEBATES_SHOWN = 5
+const debates = usePagedList(async () => ({
+  ...(await listDebates({ limit: DEBATES_SHOWN })), has_more: false,
+}))
+
 onMounted(() => {
   loadCollecting(true)
   loadReached(true)
+  debates.reset()
 })
 // Titles and summaries come in the reader's language: a new UI language
 // reloads both sections from the start.
 watch(uiLang, () => {
   loadCollecting(true)
   loadReached(true)
+  debates.reset()
 })
 </script>
 
@@ -192,6 +208,15 @@ watch(uiLang, () => {
         {{ sec.loading ? t('petitions.loading') : t('petitions.show_more') }}
       </button>
     </section>
+
+    <section class="pt-section" data-testid="section-debates">
+      <h2 class="pt-section-title">{{ t('parliament.debates_title') }}</h2>
+      <p class="pt-sub">{{ t('parliament.debates_sub') }}</p>
+      <PagedList v-slot="{ item }" :list="debates" name="debates">
+        <DebateRow :debate="item" />
+      </PagedList>
+      <RouterLink class="pt-all" to="/debates" data-testid="all-debates">{{ t('parliament.all_debates') }}</RouterLink>
+    </section>
   </main>
 </template>
 
@@ -220,5 +245,6 @@ watch(uiLang, () => {
   border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; color: var(--text); font-size: 0.88rem;
 }
 .pt-more:disabled { opacity: 0.5; cursor: not-allowed; }
+.pt-all { display: inline-block; margin-top: 1rem; color: var(--accent); }
 .pt-error { color: #c0392b; }
 </style>

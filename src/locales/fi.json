@@ -2126,7 +2126,8 @@
     "ask": "Kysy",
     "more": "Lisää",
     "tabs": "Pääosiot",
-    "take_part": "Osallistu"
+    "take_part": "Osallistu",
+    "debates": "Keskustelut"
   },
   "not_found": {
     "back_to_home": "Takaisin etusivulle",
@@ -2643,7 +2644,8 @@
       "legislation": "Lainsäädäntö",
       "petition": "Vetoomukset",
       "wikidata": "Wikidata",
-      "dataset": "Tietoaineistot"
+      "dataset": "Tietoaineistot",
+      "politician": "Poliitikot"
     },
     "region_level": {
       "0": "Maa…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Mitä Eurooppa hankkii"
   },
   "briefing_names": {
-    "public_investment": "Julkiset investoinnit"
+    "public_investment": "Julkiset investoinnit",
+    "eu_parliament": "Euroopan parlamentin keskustelut"
   },
   "company_ownership": {
     "load_error": "Omistustietoja ei voitu ladata.",
@@ -3869,5 +3872,57 @@
     "source_amf": "AMF-ilmoitus",
     "source_lv": "Latvian rekisteri",
     "source_inpi": "Ranskan rekisteri (INPI)"
+  },
+  "parliament": {
+    "politician": "Poliitikko",
+    "member": "Euroopan parlamentin jäsen",
+    "former_member": "Euroopan parlamentin entinen jäsen",
+    "earlier": "Aiemmat puolueet ja ryhmät",
+    "official_page": "Sivu parlamentin sivustolla",
+    "source_note": "Euroopan parlamentin julkisista asiakirjoista.",
+    "speeches": "Puheenvuorot",
+    "debates": "Keskustelut",
+    "votes": "Äänestykset",
+    "votes_note": "Nimenhuutoäänestykset kokonaisista teksteistä. Kättennostoäänestyksestä ei jää nimiä.",
+    "every_vote": "Näytä myös äänestykset tarkistuksista",
+    "position": {
+      "for": "Puolesta",
+      "against": "Vastaan",
+      "abstention": "Tyhjää"
+    },
+    "outcome": {
+      "adopted": "Hyväksytty",
+      "rejected": "Hylätty",
+      "lapsed": "Rauennut"
+    },
+    "result": "{for} puolesta, {against} vastaan, {abstention} tyhjää",
+    "meant": "Ilmoitti jälkikäteen aikoneensa äänestää ”{position}”",
+    "law": "EU-laki: {celex}",
+    "kind": {
+      "written_statement": "Kirjallisesti",
+      "vote_explanation": "Äänestysselitys"
+    },
+    "nothing": "Ei vielä merkintöjä.",
+    "not_found": "Tällaista merkintää ei ole.",
+    "load_error": "Lataaminen epäonnistui. Yritä uudelleen.",
+    "show_all": "Näytä kaikki",
+    "show_less": "Näytä vähemmän",
+    "show_original": "Näytä alkuperäinen ({language})",
+    "show_translation": "Näytä englanninkielinen käännös",
+    "translated_by_machine": "Konekäännös englanniksi, julkaissut Euroopan parlamentti",
+    "translated": "Euroopan parlamentin julkaisema englanninkielinen käännös",
+    "official_report": "Virallinen pöytäkirja",
+    "times_spoken": "Puheenvuoroja käytetty: {n}",
+    "n_speakers": "Puhujia: {n}",
+    "n_speeches": "Puheenvuoroja: {n}",
+    "became_law": "Johti EU-lakiin",
+    "debates_title": "Keskustelut Euroopan parlamentissa",
+    "debates_sub": "Mitä täysistunnossa sanotaan, sana sanalta, ja miten jäsenet äänestävät.",
+    "all_debates": "Kaikki keskustelut",
+    "who_spoke": "Ketkä puhuivat, poliittisen ryhmän mukaan",
+    "no_group": "Komissio, neuvosto ja muut",
+    "laws": "EU-laki, johon se johti",
+    "final_votes": "Miten parlamentti äänesti",
+    "what_was_said": "Mitä sanottiin"
   }
 }

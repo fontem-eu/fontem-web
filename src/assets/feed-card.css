@@ -50,17 +50,20 @@
    dark dusk ground.
      blue  — public investment (a briefing group)
      amber — corporate influence (a briefing group)
+     teal  — the European Parliament's debates (a briefing group)
      plum  — data stories, RESERVED: no briefing group may take it, so
              that "plum" always means "a person wrote this". It echoes
              the ESEF badge plum already in the palette. */
 .bcard--public-investment { --bcard-accent: #2f80c9; }
 .bcard--corporate-influence { --bcard-accent: #b8741a; }
+.bcard--eu-parliament { --bcard-accent: #1f7f78; }
 .bcard--story { --bcard-accent: #6b4a86; }
-/* Dusk: the same three hues, lifted until the label reads on the dark
+/* Dusk: the same hues, lifted until the label reads on the dark
    surface (about 6:1). At their daylight values the plum measured 2.2:1
    there — a label you could not read. */
 .dark .bcard--public-investment { --bcard-accent: #6aa9e3; }
 .dark .bcard--corporate-influence { --bcard-accent: #d9974a; }
+.dark .bcard--eu-parliament { --bcard-accent: #5fbdb4; }
 .dark .bcard--story { --bcard-accent: #b995d9; }
 
 .bcard-head {

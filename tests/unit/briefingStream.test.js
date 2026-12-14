@@ -22,7 +22,7 @@ const { listBriefings, getBriefing, listMyWatches } = await import('../../src/ap
 const { fetchClientRegion } = await import('../../src/api/geo.js')
 const {
   loadBriefingStream, anonymousWatches, mergeBriefingItems,
-  DEFAULT_LOCAL_VOLUME, DEFAULT_EU_VOLUME, DEFAULT_BRIEFING_SLUG, loadThemeStream,
+  DEFAULT_LOCAL_VOLUME, DEFAULT_EU_VOLUME, DEFAULT_BRIEFING_SLUG, DEBATES_SLUG, loadThemeStream,
 } = await import('../../src/composables/useBriefingStream.js')
 
 const PI = { id: 'b1', slug: 'public-investment', name: 'Public investment' }
@@ -169,6 +169,56 @@ describe('loadBriefingStream — signed in', () => {
   // signed-in reader a THINNER landing page than a stranger gets. The
   // seed is now the floor for everyone; see the 'signed in with nothing
   // watched' group above.
+})
+
+
+describe('loadBriefingStream — the briefings everyone starts with', () => {
+  const EP = { id: 'b3', slug: DEBATES_SLUG, name: 'European Parliament', default_volume: 5 }
+  const mine = (over = {}) => ({ group_id: 'b3', nuts: [], volume_per_week: 5, origin: 'default', ...over })
+  const asked = () => getBriefing.mock.calls.map(([slug, scope]) => `${slug} ${scope.nuts.join('+') || 'EU'} ${scope.volume}`).sort()
+
+  beforeEach(() => listBriefings.mockResolvedValue([PI, CI, EP]))
+
+  it('gives a visitor the debates beside public investment, EU-wide', async () => {
+    await loadBriefingStream(false)
+    expect(asked()).toEqual(['eu-parliament EU 5', 'public-investment EU 3', 'public-investment PT 10'])
+  })
+
+  it('gives a new account, which chose nothing yet, the same as a visitor', async () => {
+    listMyWatches.mockResolvedValue([mine()])
+    await loadBriefingStream(true)
+    expect(asked()).toEqual(['eu-parliament EU 5', 'public-investment EU 3', 'public-investment PT 10'])
+  })
+
+  it('reads only the watches of someone who chose one, the debates included', async () => {
+    listMyWatches.mockResolvedValue([mine(), { group_id: 'b2', nuts: ['ES'], volume_per_week: 5, origin: 'reader' }])
+    await loadBriefingStream(true)
+    expect(asked()).toEqual(['corporate-influence ES 5', 'eu-parliament EU 5'])
+  })
+
+  it('takes a changed default for a choice', async () => {
+    listMyWatches.mockResolvedValue([mine({ nuts: ['PT'], volume_per_week: 10, origin: 'reader' })])
+    await loadBriefingStream(true)
+    expect(asked()).toEqual(['eu-parliament PT 10'])
+  })
+
+  it('leaves the debates out for a member who removed them', async () => {
+    listMyWatches.mockResolvedValue([])
+    await loadBriefingStream(true)
+    expect(asked()).toEqual(['public-investment EU 3', 'public-investment PT 10'])
+  })
+
+  it('shows the debates among newer contracts, not under all of them', async () => {
+    const contracts = Array.from({ length: 12 }, (_, i) => item(`c${i}`, `2026-12-${20 - i}`))
+    getBriefing.mockImplementation(async (slug, { nuts }) => {
+      if (slug === DEBATES_SLUG) return { items: [item('d1', '2026-11-26'), item('d0', '2026-11-25')] }
+      return { items: nuts.length ? contracts : [] }
+    })
+    const ids = (await loadBriefingStream(false)).map((i) => i.item_id)
+    expect(ids.indexOf('d1')).toBe(4)
+    expect(ids.indexOf('d0')).toBe(9)
+    expect(ids).toHaveLength(14)
+  })
 })
 
 

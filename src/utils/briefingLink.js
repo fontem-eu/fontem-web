@@ -51,7 +51,7 @@ const SITE_HOSTS = new Set([
  */
 const ENTITY_PREFIXES = new Set([
   'company', 'contract', 'authority', 'lobbyist',
-  'person', 'nuts', 'cohesion', 'sanctioned',
+  'person', 'nuts', 'cohesion', 'sanctioned', 'politician',
 ])
 
 /**

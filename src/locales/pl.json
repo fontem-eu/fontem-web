@@ -2126,7 +2126,8 @@
     "ask": "Zapytaj",
     "more": "Więcej",
     "tabs": "Główne sekcje",
-    "take_part": "Weź udział"
+    "take_part": "Weź udział",
+    "debates": "Debaty"
   },
   "not_found": {
     "back_to_home": "Powrót do strony głównej",
@@ -2643,7 +2644,8 @@
       "legislation": "Prawodawstwo",
       "petition": "Petycje",
       "wikidata": "Wikidata",
-      "dataset": "Zbiory danych"
+      "dataset": "Zbiory danych",
+      "politician": "Politycy"
     },
     "region_level": {
       "0": "Kraj…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Co kupuje Europa"
   },
   "briefing_names": {
-    "public_investment": "Inwestycje publiczne"
+    "public_investment": "Inwestycje publiczne",
+    "eu_parliament": "Debaty Parlamentu Europejskiego"
   },
   "company_ownership": {
     "load_error": "Nie udało się wczytać danych o własności.",
@@ -3869,5 +3872,57 @@
     "source_amf": "Zawiadomienie AMF",
     "source_lv": "Rejestr łotewski",
     "source_inpi": "Rejestr francuski (INPI)"
+  },
+  "parliament": {
+    "politician": "Polityk",
+    "member": "Poseł do Parlamentu Europejskiego",
+    "former_member": "Były poseł do Parlamentu Europejskiego",
+    "earlier": "Wcześniejsze partie i grupy",
+    "official_page": "Strona w Parlamencie",
+    "source_note": "Z publicznych dokumentów Parlamentu Europejskiego.",
+    "speeches": "Wystąpienia",
+    "debates": "Debaty",
+    "votes": "Głosowania",
+    "votes_note": "Głosowania imienne nad całymi tekstami. Głosowanie przez podniesienie ręki nie zostawia nazwisk.",
+    "every_vote": "Uwzględnij głosowania nad poprawkami",
+    "position": {
+      "for": "Za",
+      "against": "Przeciw",
+      "abstention": "Wstrzymanie się"
+    },
+    "outcome": {
+      "adopted": "Przyjęto",
+      "rejected": "Odrzucono",
+      "lapsed": "Bezprzedmiotowe"
+    },
+    "result": "{for} za, {against} przeciw, {abstention} wstrzymało się",
+    "meant": "Zadeklarowano później zamiar głosowania „{position}”",
+    "law": "Prawo UE: {celex}",
+    "kind": {
+      "written_statement": "Na piśmie",
+      "vote_explanation": "Wyjaśnienie dotyczące głosowania"
+    },
+    "nothing": "Na razie brak zapisów.",
+    "not_found": "Taki wpis nie istnieje.",
+    "load_error": "Nie udało się wczytać. Spróbuj ponownie.",
+    "show_all": "Pokaż wszystko",
+    "show_less": "Pokaż mniej",
+    "show_original": "Pokaż oryginał ({language})",
+    "show_translation": "Pokaż tłumaczenie na angielski",
+    "translated_by_machine": "Tłumaczenie maszynowe na angielski, opublikowane przez Parlament Europejski",
+    "translated": "Tłumaczenie na angielski opublikowane przez Parlament Europejski",
+    "official_report": "Oficjalne sprawozdanie",
+    "times_spoken": "Liczba wypowiedzi: {n}",
+    "n_speakers": "Mówcy: {n}",
+    "n_speeches": "Wystąpienia: {n}",
+    "became_law": "Doprowadziło do prawa UE",
+    "debates_title": "Debaty w Parlamencie Europejskim",
+    "debates_sub": "Co mówi się na posiedzeniach plenarnych, słowo w słowo, i jak głosują posłowie.",
+    "all_debates": "Wszystkie debaty",
+    "who_spoke": "Kto zabrał głos, według grup politycznych",
+    "no_group": "Komisja, Rada i inni",
+    "laws": "Prawo UE, do którego doprowadziło",
+    "final_votes": "Jak głosował Parlament",
+    "what_was_said": "Co powiedziano"
   }
 }

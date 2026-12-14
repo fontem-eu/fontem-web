@@ -36,11 +36,12 @@ const TABS = [
 ]
 
 // A country page is under Countries; a company or a contract is what
-// Spending leads to; a petition is a way to take part.
+// Spending leads to; a petition is a way to take part, and what Parliament
+// debates is listed under the petitions.
 const UNDER = {
   countries: ['/countries', '/country/'],
   spending: ['/spending', '/company/', '/authority/', '/contract/', '/search'],
-  'take-part': ['/petitions'],
+  'take-part': ['/petitions', '/debates', '/politician/'],
 }
 
 const current = computed(() => {

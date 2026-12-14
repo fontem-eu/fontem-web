@@ -609,3 +609,27 @@ describe('one list on one scale', () => {
     expect(w.find('[data-testid="facet-company"]').element.closest('label').textContent).toContain('12,000+')
   })
 })
+
+describe('SearchView — politicians', () => {
+  it('shows a politician on their own card, with group, party and country, and opens their page', async () => {
+    searchGraph.mockResolvedValue({
+      results: [{
+        type: 'politician', id: '22858', title: 'Fabienne Keller', subtitle: '', context: '', country: 'FRA', date: null, score: 0,
+        meta: { group: 'Renew', group_name: 'Renew Europe Group', party: 'Horizons', is_member: true },
+      }],
+      counts: { politician: 1 },
+      has_more: false,
+    })
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'keller', types: 'politician' })
+    const result = w.find('[data-testid="result-politician"]')
+    const card = w.find('a[href="/politician/22858"]')
+    expect(result.exists()).toBe(true)
+    expect(card.find('.result-type').text()).toBe('Politicians')
+    expect(card.find('[data-testid="politician-name"]').text()).toBe('Fabienne Keller')
+    expect(card.find('[data-testid="group-badge"]').text()).toBe('Renew')
+    expect(card.find('[data-testid="politician-party"]').text()).toBe('Horizons')
+    expect(card.find('[data-testid="politician-country"]').text()).toContain('France')
+    expect(w.find('[data-testid="facet-politician"]').exists()).toBe(true)
+  })
+})
