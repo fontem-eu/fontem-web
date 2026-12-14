@@ -2642,7 +2642,8 @@
       "story": "Dátové príbehy",
       "legislation": "Legislatíva",
       "petition": "Petície",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Súbory údajov"
     },
     "region_level": {
       "0": "Krajina…",
@@ -2662,7 +2663,10 @@
       "how": "Ako to funguje"
     },
     "contracts_won": "Získané zákazky: {n}",
-    "contracts_awarded": "Zadané zákazky: {n}"
+    "contracts_awarded": "Zadané zákazky: {n}",
+    "matched": "Zhoda: {text}",
+    "also_named": "Tiež: {names}",
+    "partial": "Niektoré zdroje neodpovedali včas, preto môžu výsledky chýbať."
   },
   "share": {
     "add": "Pridať",

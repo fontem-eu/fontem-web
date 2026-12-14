@@ -2642,7 +2642,8 @@
       "story": "Reportaje de date",
       "legislation": "Legislație",
       "petition": "Petiții",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Seturi de date"
     },
     "region_level": {
       "0": "Țară…",
@@ -2662,7 +2663,10 @@
       "how": "Cum funcționează"
     },
     "contracts_won": "Contracte câștigate: {n}",
-    "contracts_awarded": "Contracte atribuite: {n}"
+    "contracts_awarded": "Contracte atribuite: {n}",
+    "matched": "Corespunde cu: {text}",
+    "also_named": "De asemenea: {names}",
+    "partial": "Unele surse nu au răspuns la timp, așa că pot lipsi rezultate."
   },
   "share": {
     "add": "Adaugă",

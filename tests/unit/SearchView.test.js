@@ -48,6 +48,7 @@ function makeRouter() {
       { path: '/stories/:id', component: { template: '<div/>' } },
       { path: '/lobbyist/:disclosureId', component: { template: '<div/>' } },
       { path: '/petitions/:id', component: { template: '<div/>' } },
+      { path: '/map', component: { template: '<div/>' } },
       { path: '/privacy', component: { template: '<div/>' } },
     ],
   })
@@ -542,5 +543,69 @@ describe('SearchView — Wikidata items', () => {
     await w.find('[data-testid="advanced-toggle"]').trigger('click')
     expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(true)
     expect(w.find('[data-testid="facet-person"]').exists()).toBe(true)
+  })
+})
+
+describe('one list on one scale', () => {
+  const graphPage = (over = {}) => ({
+    mode: 'stores', partial: [], has_more: false, counts: { company: 12000, dataset: 1 },
+    results: [
+      { type: 'dataset', id: 'crim_off_cat', title: 'Recorded offences', subtitle: '', context: '', score: 1.7,
+        matched: 'Violações', meta: { source: 'eurostat', time_min: '2008-01-01', time_max: '2024-01-01' } },
+      { type: 'company', id: 'g1', title: 'Violac Lda', subtitle: '', context: '', score: 0.4,
+        other_names: ['Violac SA'], meta: {} },
+    ],
+    ...over,
+  })
+  const story = { id: 's1', title: 'Onde as violações são registadas', abstract: '', score: 1.1 }
+  const order = (w) => w.findAll('.result-card').map((c) => c.find('.result-title').text())
+
+  it('puts a story where its score puts it', async () => {
+    searchGraph.mockResolvedValue(graphPage())
+    searchStories.mockResolvedValue([story])
+    const { w } = await mountAt({ q: 'violações' })
+    expect(order(w)).toEqual(['Recorded offences', 'Onde as violações são registadas', 'Violac Lda'])
+  })
+
+  it('keeps stories first when the API has no common scale', async () => {
+    searchGraph.mockResolvedValue(graphPage({ mode: 'hybrid' }))
+    searchStories.mockResolvedValue([story])
+    const { w } = await mountAt({ q: 'violações' })
+    expect(order(w)[0]).toBe('Onde as violações são registadas')
+  })
+
+  it('says why a result is there, and opens a data set on the map', async () => {
+    searchGraph.mockResolvedValue(graphPage())
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'violações' })
+    const card = w.find('[data-testid="result-dataset"]')
+    expect(card.find('[data-testid="result-matched"]').text()).toContain('Violações')
+    expect(card.find('[data-testid="result-context"]').text()).toBe('Eurostat · 2008–2024')
+    expect(card.find('.result-card').attributes('href')).toBe('/map?dataset=crim_off_cat')
+    expect(w.find('[data-testid="result-names"]').text()).toContain('Violac SA')
+  })
+
+  it('offers data sets only where they are searched', async () => {
+    searchStories.mockResolvedValue([])
+    for (const [mode, dataset, wikidata] of [['stores', true, false], ['hybrid', false, true]]) {
+      searchGraph.mockResolvedValue(graphPage({ mode }))
+      const { w } = await mountAt({ q: 'violações', types: 'company' })
+      expect(w.find('[data-testid="facet-dataset"]').exists()).toBe(dataset)
+      expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(wikidata)
+    }
+  })
+
+  it('says when a source did not answer', async () => {
+    searchGraph.mockResolvedValue(graphPage({ partial: ['contract'] }))
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'violações' })
+    expect(w.find('[data-testid="search-partial"]').text()).toBe(t('search.partial'))
+  })
+
+  it('marks a count the store stopped at', async () => {
+    searchGraph.mockResolvedValue(graphPage())
+    searchStories.mockResolvedValue([])
+    const { w } = await mountAt({ q: 'violações', types: 'company,dataset' })
+    expect(w.find('[data-testid="facet-company"]').element.closest('label').textContent).toContain('12,000+')
   })
 })

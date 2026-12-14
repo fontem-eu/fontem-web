@@ -4,7 +4,7 @@
  * Fans out to the two backends the platform exposes:
  *   - the graph API (`/api/search/results`) for companies, public bodies,
  *     lobbyists, petitions, contracts, cohesion projects, sanctioned
- *     entities, legal acts and Wikidata items;
+ *     entities, legal acts and data sets;
  *   - the community API (`/capi/data-stories/search`) for public data stories,
  *     which is visibility-aware for the signed-in viewer.
  *

@@ -2642,7 +2642,8 @@
       "story": "Andmelood",
       "legislation": "Õigusaktid",
       "petition": "Petitsioonid",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Andmekogumid"
     },
     "region_level": {
       "0": "Riik…",
@@ -2662,7 +2663,10 @@
       "how": "Kuidas see töötab"
     },
     "contracts_won": "Võidetud lepingud: {n}",
-    "contracts_awarded": "Sõlmitud lepingud: {n}"
+    "contracts_awarded": "Sõlmitud lepingud: {n}",
+    "matched": "Vaste: {text}",
+    "also_named": "Ka: {names}",
+    "partial": "Mõni allikas ei vastanud õigel ajal, seega võib tulemusi puududa."
   },
   "share": {
     "add": "Lisa",

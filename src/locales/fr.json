@@ -2642,7 +2642,8 @@
       "story": "Récits de données",
       "legislation": "Législation",
       "petition": "Pétitions",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Jeux de données"
     },
     "region_level": {
       "0": "Pays…",
@@ -2662,7 +2663,10 @@
       "how": "Comment ça marche"
     },
     "contracts_won": "Marchés remportés : {n}",
-    "contracts_awarded": "Marchés attribués : {n}"
+    "contracts_awarded": "Marchés attribués : {n}",
+    "matched": "Correspond à : {text}",
+    "also_named": "Aussi : {names}",
+    "partial": "Certaines sources n’ont pas répondu à temps ; des résultats peuvent manquer."
   },
   "share": {
     "add": "Ajouter",

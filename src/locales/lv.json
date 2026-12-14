@@ -2642,7 +2642,8 @@
       "story": "Datu stāsti",
       "legislation": "Tiesību akti",
       "petition": "Petīcijas",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Datu kopas"
     },
     "region_level": {
       "0": "Valsts…",
@@ -2662,7 +2663,10 @@
       "how": "Kā tas darbojas"
     },
     "contracts_won": "Iegūtie līgumi: {n}",
-    "contracts_awarded": "Piešķirtie līgumi: {n}"
+    "contracts_awarded": "Piešķirtie līgumi: {n}",
+    "matched": "Atbilst: {text}",
+    "also_named": "Arī: {names}",
+    "partial": "Daži avoti laikus neatbildēja, tāpēc var trūkt rezultātu."
   },
   "share": {
     "add": "Pievienot",

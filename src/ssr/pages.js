@@ -767,6 +767,7 @@ const TYPE_LABEL = {
   company: 'Company', authority: 'Public body', contract: 'Contract', eu_lobbying: 'Lobbyist',
   lobbyist: 'Lobbyist', eu_cohesion: 'EU grant', cohesion: 'EU grant', petition: 'Petition',
   story: 'Data story', person: 'Person', sanction: 'Sanctioned entity', fund: 'Fund', legislation: 'EU law',
+  dataset: 'Data set',
 }
 
 const RESULT_PATH = {
@@ -778,6 +779,7 @@ const RESULT_PATH = {
   eu_cohesion: paths.grant,
   cohesion: paths.grant,
   petition: paths.petition,
+  dataset: (code) => `/map?dataset=${encodeURIComponent(code)}`,
 }
 
 function resultLink(r, name) {

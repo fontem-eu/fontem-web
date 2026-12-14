@@ -2642,7 +2642,8 @@
       "story": "Datafortællinger",
       "legislation": "Lovgivning",
       "petition": "Underskriftindsamlinger",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Datasæt"
     },
     "region_level": {
       "0": "Land…",
@@ -2662,7 +2663,10 @@
       "how": "Sådan virker det"
     },
     "contracts_won": "Vundne kontrakter: {n}",
-    "contracts_awarded": "Tildelte kontrakter: {n}"
+    "contracts_awarded": "Tildelte kontrakter: {n}",
+    "matched": "Matcher: {text}",
+    "also_named": "Også: {names}",
+    "partial": "Nogle kilder svarede ikke i tide, så der kan mangle resultater."
   },
   "share": {
     "add": "Tilføj",

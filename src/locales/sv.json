@@ -2642,7 +2642,8 @@
       "story": "Databerättelser",
       "legislation": "Lagstiftning",
       "petition": "Petitioner",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Datamängder"
     },
     "region_level": {
       "0": "Land…",
@@ -2662,7 +2663,10 @@
       "how": "Så fungerar det"
     },
     "contracts_won": "Vunna kontrakt: {n}",
-    "contracts_awarded": "Tilldelade kontrakt: {n}"
+    "contracts_awarded": "Tilldelade kontrakt: {n}",
+    "matched": "Matchar: {text}",
+    "also_named": "Även: {names}",
+    "partial": "Vissa källor svarade inte i tid, så resultat kan saknas."
   },
   "share": {
     "add": "Lägg till",

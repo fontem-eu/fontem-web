@@ -2642,7 +2642,8 @@
       "story": "Stejjer tad-data",
       "legislation": "Leġiżlazzjoni",
       "petition": "Petizzjonijiet",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Settijiet ta’ data"
     },
     "region_level": {
       "0": "Pajjiż…",
@@ -2662,7 +2663,10 @@
       "how": "Kif jaħdem dan"
     },
     "contracts_won": "Kuntratti mirbuħa: {n}",
-    "contracts_awarded": "Kuntratti mogħtija: {n}"
+    "contracts_awarded": "Kuntratti mogħtija: {n}",
+    "matched": "Jaqbel ma’: {text}",
+    "also_named": "Ukoll: {names}",
+    "partial": "Xi sorsi ma weġbux fil-ħin, għalhekk jistgħu jkunu neqsin xi riżultati."
   },
   "share": {
     "add": "Żid",

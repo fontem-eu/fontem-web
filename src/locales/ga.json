@@ -2642,7 +2642,8 @@
       "story": "Scéalta sonraí",
       "legislation": "Reachtaíocht",
       "petition": "Achainíocha",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Tacair sonraí"
     },
     "region_level": {
       "0": "Tír…",
@@ -2662,7 +2663,10 @@
       "how": "Conas a oibríonn sé seo"
     },
     "contracts_won": "Conarthaí a buadh: {n}",
-    "contracts_awarded": "Conarthaí a dámhadh: {n}"
+    "contracts_awarded": "Conarthaí a dámhadh: {n}",
+    "matched": "Meaitseálann le: {text}",
+    "also_named": "Freisin: {names}",
+    "partial": "Níor fhreagair roinnt foinsí in am, mar sin d’fhéadfadh torthaí a bheith ar iarraidh."
   },
   "share": {
     "add": "Cuir leis",
