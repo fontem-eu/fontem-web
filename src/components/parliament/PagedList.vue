@@ -1,6 +1,7 @@
 <script setup>
 /** The frame of a list from usePagedList: its rows, and what stands in for
- *  them while loading, when there are none, and when they could not load. */
+ *  them while loading, when there are none, and when they could not load.
+ *  The slot is what one row shows; the list item around it is here. */
 import { useI18n } from 'vue-i18n'
 
 defineProps({
@@ -13,7 +14,9 @@ const { t } = useI18n()
 <template>
   <div :data-testid="`list-${name}`">
     <ul v-if="list.items.value.length" class="pl">
-      <slot v-for="item in list.items.value" :item="item" />
+      <li v-for="(item, i) in list.items.value" :key="item.speech_id || item.vote_id || item.debate_id || i">
+        <slot :item="item" />
+      </li>
     </ul>
     <p v-else-if="!list.loading.value && !list.failed.value" class="pl-note" :data-testid="`empty-${name}`">{{ t('parliament.nothing') }}</p>
     <p v-if="list.loading.value" class="pl-note">{{ t('app.loading') }}</p>

@@ -84,19 +84,21 @@ const most = computed(() => Math.max(1, ...groups.value.map((g) => g.speakers)))
 
       <section v-if="found.votes.length" class="de-section" data-testid="debate-votes">
         <h2>{{ t('parliament.final_votes') }}</h2>
-        <ul class="de-votes"><VoteRow v-for="v in found.votes" :key="v.vote_id" :vote="v" /></ul>
+        <ul class="de-votes">
+          <li v-for="v in found.votes" :key="v.vote_id"><VoteRow :vote="v" /></li>
+        </ul>
       </section>
 
       <section class="de-section">
         <h2>{{ t('parliament.what_was_said') }}</h2>
         <PagedList v-slot="{ item }" :list="speeches" name="speeches">
-          <li class="de-speech" data-testid="debate-speech">
+          <div class="de-speech" data-testid="debate-speech">
             <router-link class="de-speaker" :to="`/politician/${encodeURIComponent(item.speaker.person_id)}`">
               <PoliticianIdentity :person="item.speaker" />
             </router-link>
             <p v-if="item.kind !== 'speech'" class="de-kind">{{ t(`parliament.kind.${item.kind}`) }}</p>
             <SpeechText :speech="item" />
-          </li>
+          </div>
         </PagedList>
       </section>
     </template>

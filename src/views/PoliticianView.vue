@@ -151,13 +151,13 @@ const tabs = computed(() => [
 
       <section id="pv-panel" role="tabpanel" :aria-labelledby="`pv-tab-${tab}`">
         <PagedList v-if="tab === 'speeches'" v-slot="{ item }" :list="speeches" name="speeches">
-          <li class="pv-speech" data-testid="politician-speech">
+          <div class="pv-speech" data-testid="politician-speech">
             <p class="pv-speech-head">
               <router-link v-if="item.debate" :to="`/debates/${encodeURIComponent(item.debate.debate_id)}`">{{ item.debate.title }}</router-link>
               <span class="pv-when">{{ dayLabel(item.date, locale) }}<template v-if="item.kind !== 'speech'"> · {{ t(`parliament.kind.${item.kind}`) }}</template></span>
             </p>
             <SpeechText :speech="item" />
-          </li>
+          </div>
         </PagedList>
         <PagedList v-else-if="tab === 'debates'" v-slot="{ item }" :list="debates" name="debates">
           <DebateRow :debate="item" />

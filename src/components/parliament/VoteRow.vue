@@ -25,7 +25,7 @@ const title = computed(() => props.vote.procedures?.[0]?.title || props.vote.tit
 </script>
 
 <template>
-  <li class="vr" data-testid="vote-row">
+  <div class="vr" data-testid="vote-row">
     <span
       v-if="vote.position"
       class="vr-position"
@@ -47,12 +47,12 @@ const title = computed(() => props.vote.procedures?.[0]?.title || props.vote.tit
         <a :href="law.url" target="_blank" rel="noopener noreferrer" :title="law.title || undefined">{{ t('parliament.law', { celex: law.celex }) }}</a>
       </p>
     </div>
-  </li>
+  </div>
 </template>
 
 <style scoped>
 .vr { display: flex; gap: 0.9rem; padding: 0.8rem 0; border-top: 1px solid var(--border); }
-.vr:first-child { border-top: 0; }
+li:first-child > .vr { border-top: 0; }
 .vr-position {
   flex: none; align-self: flex-start; min-width: 5.2rem; text-align: center; padding: 0.15rem 0.5rem;
   border: 1px solid currentColor; border-radius: 6px; font-size: 0.8rem; font-weight: 700;

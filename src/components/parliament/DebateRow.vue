@@ -9,7 +9,7 @@ const number = (n) => new Intl.NumberFormat(locale.value).format(n)
 </script>
 
 <template>
-  <li class="dr" data-testid="debate-row">
+  <div class="dr" data-testid="debate-row">
     <router-link class="dr-title" :to="`/debates/${encodeURIComponent(debate.debate_id)}`">{{ debate.title }}</router-link>
     <p class="dr-line">
       <span>{{ dayLabel(debate.date, locale) }}</span>
@@ -18,7 +18,7 @@ const number = (n) => new Intl.NumberFormat(locale.value).format(n)
       <span v-if="debate.speeches">{{ t('parliament.n_speeches', { n: number(debate.speeches) }) }}</span>
       <span v-if="debate.laws?.length" data-testid="debate-law">{{ t('parliament.became_law') }}</span>
     </p>
-  </li>
+  </div>
 </template>
 
 <style scoped>

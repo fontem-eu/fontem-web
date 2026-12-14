@@ -10,7 +10,8 @@ import { apiError } from './apiError.js'
 
 async function get(path, params = {}) {
   const query = new URLSearchParams(params).toString()
-  const res = await fetchRetrying(withLang(`/api${path}${query ? `?${query}` : ''}`))
+  const url = query ? `/api${path}?${query}` : `/api${path}`
+  const res = await fetchRetrying(withLang(url))
   if (!res.ok) throw await apiError(res)
   return res.json()
 }
