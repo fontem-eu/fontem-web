@@ -2643,7 +2643,10 @@
       "legislation": "Legislation",
       "petition": "Petitions",
       "wikidata": "Wikidata",
-      "dataset": "Data sets"
+      "dataset": "Data sets",
+      "politician": "Politicians",
+      "debate": "Parliamentary debates",
+      "procedure": "Legislative procedures"
     },
     "region_level": {
       "0": "Country…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Contracts awarded: {n}",
     "matched": "Matches: {text}",
     "also_named": "Also: {names}",
-    "partial": "Some sources did not answer in time, so results may be missing."
+    "partial": "Some sources did not answer in time, so results may be missing.",
+    "speeches": "Speeches: {n}",
+    "votes": "Votes: {n}"
   },
   "share": {
     "add": "Add",

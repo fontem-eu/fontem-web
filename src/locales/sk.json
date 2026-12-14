@@ -2643,7 +2643,10 @@
       "legislation": "Legislatíva",
       "petition": "Petície",
       "wikidata": "Wikidata",
-      "dataset": "Súbory údajov"
+      "dataset": "Súbory údajov",
+      "politician": "Politici",
+      "debate": "Parlamentné rozpravy",
+      "procedure": "Legislatívne postupy"
     },
     "region_level": {
       "0": "Krajina…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Zadané zákazky: {n}",
     "matched": "Zhoda: {text}",
     "also_named": "Tiež: {names}",
-    "partial": "Niektoré zdroje neodpovedali včas, preto môžu výsledky chýbať."
+    "partial": "Niektoré zdroje neodpovedali včas, preto môžu výsledky chýbať.",
+    "speeches": "Vystúpenia: {n}",
+    "votes": "Hlasovania: {n}"
   },
   "share": {
     "add": "Pridať",

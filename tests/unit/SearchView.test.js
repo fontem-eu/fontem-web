@@ -608,4 +608,26 @@ describe('one list on one scale', () => {
     const { w } = await mountAt({ q: 'violações', types: 'company,dataset' })
     expect(w.find('[data-testid="facet-company"]').element.closest('label').textContent).toContain('12,000+')
   })
+
+  it('opens the Parliament\'s records on the Parliament\'s site', async () => {
+    searchStories.mockResolvedValue([])
+    searchGraph.mockResolvedValue(graphPage({ results: [
+      { type: 'debate', id: 'd1', title: 'Animal welfare', subtitle: '', context: '', date: '2023-03-16', score: 2,
+        matched: 'Niels Fuglsang: Animals are sentient', meta: { speeches: 41, url: 'https://www.europarl.europa.eu/d' } },
+      { type: 'politician', id: '101585', title: 'Niels Fuglsang', subtitle: '', context: '', country: 'DNK', score: 1.5,
+        meta: { party_name: 'Socialdemokratiet', group: 'S&D', url: 'https://www.europarl.europa.eu/m' } },
+      { type: 'procedure', id: '2025-0419', title: 'Amending Regulation', subtitle: '', context: '2025/0419(COD)', score: 1,
+        meta: { votes: 31, url: 'https://oeil.europarl.europa.eu/p' } },
+      { type: 'politician', id: '7', title: 'A Commissioner', subtitle: '', context: '', score: 0.5, meta: { role: 'Member of the Commission' } },
+    ] }))
+    const { w } = await mountAt({ q: 'animals' })
+    const [debate, member, procedure, commissioner] = w.findAll('.result-card')
+    expect(debate.attributes('href')).toBe('https://www.europarl.europa.eu/d')
+    expect(debate.text()).toContain(t('search.speeches', { n: 41 }))
+    expect(debate.text()).toContain('Niels Fuglsang: Animals are sentient')
+    expect(member.text()).toContain('Socialdemokratiet · S&D')
+    expect(procedure.text()).toContain(t('search.votes', { n: 31 }))
+    expect(commissioner.element.tagName).toBe('DIV')
+    expect(commissioner.text()).toContain('Member of the Commission')
+  })
 })

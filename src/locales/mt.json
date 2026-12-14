@@ -2643,7 +2643,10 @@
       "legislation": "Leġiżlazzjoni",
       "petition": "Petizzjonijiet",
       "wikidata": "Wikidata",
-      "dataset": "Settijiet ta’ data"
+      "dataset": "Settijiet ta’ data",
+      "politician": "Politiċi",
+      "debate": "Dibattiti parlamentari",
+      "procedure": "Proċeduri leġiżlattivi"
     },
     "region_level": {
       "0": "Pajjiż…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Kuntratti mogħtija: {n}",
     "matched": "Jaqbel ma’: {text}",
     "also_named": "Ukoll: {names}",
-    "partial": "Xi sorsi ma weġbux fil-ħin, għalhekk jistgħu jkunu neqsin xi riżultati."
+    "partial": "Xi sorsi ma weġbux fil-ħin, għalhekk jistgħu jkunu neqsin xi riżultati.",
+    "speeches": "Diskorsi: {n}",
+    "votes": "Votazzjonijiet: {n}"
   },
   "share": {
     "add": "Żid",

@@ -2643,7 +2643,10 @@
       "legislation": "Lagstiftning",
       "petition": "Petitioner",
       "wikidata": "Wikidata",
-      "dataset": "Datamängder"
+      "dataset": "Datamängder",
+      "politician": "Politiker",
+      "debate": "Parlamentsdebatter",
+      "procedure": "Lagstiftningsförfaranden"
     },
     "region_level": {
       "0": "Land…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Tilldelade kontrakt: {n}",
     "matched": "Matchar: {text}",
     "also_named": "Även: {names}",
-    "partial": "Vissa källor svarade inte i tid, så resultat kan saknas."
+    "partial": "Vissa källor svarade inte i tid, så resultat kan saknas.",
+    "speeches": "Anföranden: {n}",
+    "votes": "Omröstningar: {n}"
   },
   "share": {
     "add": "Lägg till",

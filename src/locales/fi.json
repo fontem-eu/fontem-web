@@ -2643,7 +2643,10 @@
       "legislation": "Lainsäädäntö",
       "petition": "Vetoomukset",
       "wikidata": "Wikidata",
-      "dataset": "Tietoaineistot"
+      "dataset": "Tietoaineistot",
+      "politician": "Poliitikot",
+      "debate": "Parlamenttikeskustelut",
+      "procedure": "Lainsäädäntömenettelyt"
     },
     "region_level": {
       "0": "Maa…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Myönnetyt sopimukset: {n}",
     "matched": "Osuma: {text}",
     "also_named": "Myös: {names}",
-    "partial": "Kaikki lähteet eivät vastanneet ajoissa, joten tuloksia voi puuttua."
+    "partial": "Kaikki lähteet eivät vastanneet ajoissa, joten tuloksia voi puuttua.",
+    "speeches": "Puheenvuoroja: {n}",
+    "votes": "Äänestyksiä: {n}"
   },
   "share": {
     "add": "Lisää",

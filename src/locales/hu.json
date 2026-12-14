@@ -2643,7 +2643,10 @@
       "legislation": "Jogszabályok",
       "petition": "Petíciók",
       "wikidata": "Wikidata",
-      "dataset": "Adatkészletek"
+      "dataset": "Adatkészletek",
+      "politician": "Politikusok",
+      "debate": "Parlamenti viták",
+      "procedure": "Jogalkotási eljárások"
     },
     "region_level": {
       "0": "Ország…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Odaítélt szerződések: {n}",
     "matched": "Találat: {text}",
     "also_named": "Más néven: {names}",
-    "partial": "Néhány forrás nem válaszolt időben, ezért hiányozhatnak találatok."
+    "partial": "Néhány forrás nem válaszolt időben, ezért hiányozhatnak találatok.",
+    "speeches": "Felszólalások: {n}",
+    "votes": "Szavazások: {n}"
   },
   "share": {
     "add": "Hozzáadás",

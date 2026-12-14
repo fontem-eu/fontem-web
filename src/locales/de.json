@@ -2643,7 +2643,10 @@
       "legislation": "Rechtsvorschriften",
       "petition": "Petitionen",
       "wikidata": "Wikidata",
-      "dataset": "Datensätze"
+      "dataset": "Datensätze",
+      "politician": "Politiker/-innen",
+      "debate": "Parlamentsdebatten",
+      "procedure": "Gesetzgebungsverfahren"
     },
     "region_level": {
       "0": "Land…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Vergebene Aufträge: {n}",
     "matched": "Treffer: {text}",
     "also_named": "Auch: {names}",
-    "partial": "Einige Quellen haben nicht rechtzeitig geantwortet; es können Ergebnisse fehlen."
+    "partial": "Einige Quellen haben nicht rechtzeitig geantwortet; es können Ergebnisse fehlen.",
+    "speeches": "Reden: {n}",
+    "votes": "Abstimmungen: {n}"
   },
   "share": {
     "add": "Hinzufügen",

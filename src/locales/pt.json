@@ -2643,7 +2643,10 @@
       "legislation": "Legislação",
       "petition": "Petições",
       "wikidata": "Wikidata",
-      "dataset": "Conjuntos de dados"
+      "dataset": "Conjuntos de dados",
+      "politician": "Políticos",
+      "debate": "Debates parlamentares",
+      "procedure": "Processos legislativos"
     },
     "region_level": {
       "0": "País…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Contratos adjudicados: {n}",
     "matched": "Corresponde a: {text}",
     "also_named": "Também: {names}",
-    "partial": "Algumas fontes não responderam a tempo, pelo que podem faltar resultados."
+    "partial": "Algumas fontes não responderam a tempo, pelo que podem faltar resultados.",
+    "speeches": "Intervenções: {n}",
+    "votes": "Votações: {n}"
   },
   "share": {
     "add": "Adicionar",

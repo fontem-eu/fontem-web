@@ -2643,7 +2643,10 @@
       "legislation": "Legislație",
       "petition": "Petiții",
       "wikidata": "Wikidata",
-      "dataset": "Seturi de date"
+      "dataset": "Seturi de date",
+      "politician": "Politicieni",
+      "debate": "Dezbateri parlamentare",
+      "procedure": "Proceduri legislative"
     },
     "region_level": {
       "0": "Țară…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Contracte atribuite: {n}",
     "matched": "Corespunde cu: {text}",
     "also_named": "De asemenea: {names}",
-    "partial": "Unele surse nu au răspuns la timp, așa că pot lipsi rezultate."
+    "partial": "Unele surse nu au răspuns la timp, așa că pot lipsi rezultate.",
+    "speeches": "Intervenții: {n}",
+    "votes": "Voturi: {n}"
   },
   "share": {
     "add": "Adaugă",

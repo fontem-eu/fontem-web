@@ -2643,7 +2643,10 @@
       "legislation": "Lovgivning",
       "petition": "Underskriftindsamlinger",
       "wikidata": "Wikidata",
-      "dataset": "Datasæt"
+      "dataset": "Datasæt",
+      "politician": "Politikere",
+      "debate": "Parlamentsdebatter",
+      "procedure": "Lovgivningsprocedurer"
     },
     "region_level": {
       "0": "Land…",
@@ -2666,7 +2669,9 @@
     "contracts_awarded": "Tildelte kontrakter: {n}",
     "matched": "Matcher: {text}",
     "also_named": "Også: {names}",
-    "partial": "Nogle kilder svarede ikke i tide, så der kan mangle resultater."
+    "partial": "Nogle kilder svarede ikke i tide, så der kan mangle resultater.",
+    "speeches": "Taler: {n}",
+    "votes": "Afstemninger: {n}"
   },
   "share": {
     "add": "Tilføj",
