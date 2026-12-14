@@ -2050,7 +2050,8 @@
       "privacy": "Jak Dargle nakládá s osobními údaji: co se uchovává, jak dlouho a jaká máte práva.",
       "sources": "Všechny zdroje dat, které Dargle používá: k čemu a jak, s vydavatelem, licencí a požadovanou citací.",
       "sparql": "Dotazujte se přes SPARQL na otevřené datové sady, které Dargle zrcadlí — právo EU z EUR-Lex (CELLAR), EuroVoc a Wikidata.",
-      "spending": "Hledejte EU společnosti, zadávající orgány, lobbisty a projekty financované EU. Plus co je velké ve vaší zemi."
+      "spending": "Hledejte EU společnosti, zadávající orgány, lobbisty a projekty financované EU. Plus co je velké ve vaší zemi.",
+      "debates": "Co se říká na plenárním zasedání, slovo od slova, a jak poslanci hlasují."
     },
     "title": {
       "about": "O projektu — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Jak Dargle nakládá s osobními údaji: co se uchovává, jak dlouho a jaká máte práva.",
       "sources": "Zdroje dat — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Výdaje — EU zadávání veřejných zakázek na Dargle"
+      "spending": "Výdaje — EU zadávání veřejných zakázek na Dargle",
+      "debates": "Rozpravy v Evropském parlamentu — Dargle"
     }
   },
   "moderation": {

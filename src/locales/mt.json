@@ -2050,7 +2050,8 @@
       "privacy": "Kif Dargle jimmaniġġja d-data personali: x'jinżamm, għal kemm żmien u d-drittijiet tiegħek.",
       "sources": "Is-sorsi kollha tad-data ta' Dargle: għalxiex u kif nużawhom, bil-pubblikatur, il-liċenzja u l-kwotazzjoni mitluba.",
       "sparql": "Fittex permezz ta' SPARQL fis-settijiet tad-data miftuħa li Dargle jżomm kopja tagħhom — il-liġi tal-UE minn EUR-Lex (CELLAR), EuroVoc u Wikidata.",
-      "spending": "Fittex kumpaniji tal-UE, awtoritajiet kontraenti, lobbyists u proġetti ffinanzjati mill-UE. Plus dak li hu kbir f'pajjiżek."
+      "spending": "Fittex kumpaniji tal-UE, awtoritajiet kontraenti, lobbyists u proġetti ffinanzjati mill-UE. Plus dak li hu kbir f'pajjiżek.",
+      "debates": "X'jingħad fil-plenarja, kelma b'kelma, u kif jivvutaw il-membri."
     },
     "title": {
       "about": "Dwar — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Kif Dargle jimmaniġġja d-data personali: x'jinżamm, għal kemm żmien u d-drittijiet tiegħek.",
       "sources": "Sorsi tad-data — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Nefqa — akkwist pubbliku tal-UE fuq Dargle"
+      "spending": "Nefqa — akkwist pubbliku tal-UE fuq Dargle",
+      "debates": "Dibattiti fil-Parlament Ewropew — Dargle"
     }
   },
   "moderation": {

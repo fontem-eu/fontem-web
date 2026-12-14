@@ -2050,7 +2050,8 @@
       "privacy": "Hogyan kezeli a Dargle a személyes adatokat: mit őrzünk meg, meddig, és milyen jogai vannak.",
       "sources": "A Dargle összes adatforrása: mire és hogyan használjuk őket, a kiadóval, a licenccel és a kért hivatkozással.",
       "sparql": "Kérdezze le SPARQL-lel a Dargle által tükrözött nyílt adatkészleteket — az uniós jogot az EUR-Lexből (CELLAR), az EuroVocot és a Wikidatát.",
-      "spending": "Keress EU vállalatokat, ajánlatkérőket, lobbistákat és EU-finanszírozású projekteket. Plusz ami nagy a te országodban."
+      "spending": "Keress EU vállalatokat, ajánlatkérőket, lobbistákat és EU-finanszírozású projekteket. Plusz ami nagy a te országodban.",
+      "debates": "Ami a plenáris ülésen elhangzik, szóról szóra, és ahogyan a képviselők szavaznak."
     },
     "title": {
       "about": "Rólunk — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Hogyan kezeli a Dargle a személyes adatokat: mit őrzünk meg, meddig, és milyen jogai vannak.",
       "sources": "Adatforrások — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Kiadások — EU közbeszerzések a Dargle"
+      "spending": "Kiadások — EU közbeszerzések a Dargle",
+      "debates": "Viták az Európai Parlamentben — Dargle"
     }
   },
   "moderation": {

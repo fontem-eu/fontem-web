@@ -2050,7 +2050,8 @@
       "privacy": "Come Dargle tratta i dati personali: cosa viene conservato, per quanto tempo e quali sono i tuoi diritti.",
       "sources": "Tutte le fonti dei dati di Dargle: a cosa servono e come le usiamo, con editore, licenza e la citazione richiesta.",
       "sparql": "Interroga via SPARQL i dataset aperti di cui Dargle mantiene una copia: il diritto dell'UE da EUR-Lex (CELLAR), EuroVoc e Wikidata.",
-      "spending": "Cerca aziende UE, autorità appaltanti, lobbisti e progetti finanziati dall'UE. Più ciò che è grande nel tuo paese."
+      "spending": "Cerca aziende UE, autorità appaltanti, lobbisti e progetti finanziati dall'UE. Più ciò che è grande nel tuo paese.",
+      "debates": "Ciò che si dice in plenaria, parola per parola, e come votano i deputati."
     },
     "title": {
       "about": "Informazioni — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Come Dargle tratta i dati personali: cosa viene conservato, per quanto tempo e quali sono i tuoi diritti.",
       "sources": "Fonti dei dati — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Spesa — appalti pubblici UE su Dargle"
+      "spending": "Spesa — appalti pubblici UE su Dargle",
+      "debates": "Dibattiti al Parlamento europeo — Dargle"
     }
   },
   "moderation": {
