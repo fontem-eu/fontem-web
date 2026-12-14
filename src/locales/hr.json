@@ -2642,7 +2642,8 @@
       "story": "Podatkovne priče",
       "legislation": "Zakonodavstvo",
       "petition": "Peticije",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Skupovi podataka"
     },
     "region_level": {
       "0": "Država…",
@@ -2662,7 +2663,10 @@
       "how": "Kako ovo radi"
     },
     "contracts_won": "Dobiveni ugovori: {n}",
-    "contracts_awarded": "Dodijeljeni ugovori: {n}"
+    "contracts_awarded": "Dodijeljeni ugovori: {n}",
+    "matched": "Podudara se s: {text}",
+    "also_named": "Također: {names}",
+    "partial": "Neki izvori nisu odgovorili na vrijeme pa rezultati mogu biti nepotpuni."
   },
   "share": {
     "add": "Dodaj",

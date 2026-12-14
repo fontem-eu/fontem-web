@@ -2642,7 +2642,8 @@
       "story": "Data stories",
       "legislation": "Legislation",
       "petition": "Petitions",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Data sets"
     },
     "region_level": {
       "0": "Country…",
@@ -2662,7 +2663,10 @@
       "how": "How this works"
     },
     "contracts_won": "Contracts won: {n}",
-    "contracts_awarded": "Contracts awarded: {n}"
+    "contracts_awarded": "Contracts awarded: {n}",
+    "matched": "Matches: {text}",
+    "also_named": "Also: {names}",
+    "partial": "Some sources did not answer in time, so results may be missing."
   },
   "share": {
     "add": "Add",

@@ -37,7 +37,7 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
-const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'wikidata']
+const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'dataset', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -56,9 +56,13 @@ const dateTo = ref(route.query.date_to || '')
 const showAdvanced = ref(Boolean(route.query.nuts || route.query.date_from
   || route.query.date_to || (route.query.types && parseTypes(route.query.types).length < ALL_TYPES.length)))
 
-const graphResults = ref([])
-const storyResults = ref([])
+const results = ref([])
 const counts = ref({})
+// The kinds whose store did not answer this search in time.
+const partial = ref([])
+// Whether the API asked the stores themselves: every result, a story's
+// included, then carries a score on one scale (fontem-api src/search).
+const oneScale = ref(false)
 const loading = ref(false)
 const error = ref('')
 const hasMore = ref(false)
@@ -112,8 +116,8 @@ async function onNearEstimate() {
   runSearch(true)
 }
 
-const merged = computed(() => {
-  const stories = storyResults.value.map((s) => ({
+function storyCard(s) {
+  return {
     type: 'story',
     id: s.id,
     title: s.title,
@@ -121,11 +125,24 @@ const merged = computed(() => {
     context: '',
     date: s.created_at || s.updated_at || null,
     country: null,
-  }))
-  return [...stories, ...graphResults.value]
-})
+    score: s.score || 0,
+  }
+}
 
-const typeCount = (tp) => counts.value[tp] ?? 0
+// One page of both services' results. On one scale they are one list, best
+// first; without it (the API still reading its Postgres copy) stories lead.
+function inOrder(graph, stories) {
+  const cards = [...stories.map(storyCard), ...graph]
+  return oneScale.value ? cards.sort((a, b) => b.score - a.score) : cards
+}
+
+// A store stops counting at this many matches.
+const COUNT_CAP = 10_000
+function typeCount(tp) {
+  const n = counts.value[tp] ?? 0
+  const shown = new Intl.NumberFormat(locale.value).format(n)
+  return oneScale.value && n >= COUNT_CAP ? `${shown}+` : shown
+}
 
 // A result's country, once, by name: the graph API sends a company's
 // alpha-3 both as its subtitle and as its country, and a card read
@@ -146,8 +163,16 @@ function eur(v) {
 
 // The contextual line shown under a card: the backend `context` where present,
 // else a formatted contract value.
+const PUBLISHERS = {
+  eurostat: 'Eurostat', ecb: 'ECB', oecd: 'OECD', undp: 'UNDP', wid: 'WID', taxobs: 'EU Tax Observatory',
+}
+function datasetContext({ source, time_min: from, time_max: to } = {}) {
+  const years = [from, to].filter(Boolean).map((d) => String(d).slice(0, 4))
+  return [PUBLISHERS[source] || source, [...new Set(years)].join('–')].filter(Boolean).join(' · ')
+}
 function cardContext(r) {
   if (r.context) return r.context
+  if (r.type === 'dataset') return datasetContext(r.meta)
   if (r.type === 'contract' && r.meta?.value_eur) return eur(r.meta.value_eur)
   return ''
 }
@@ -204,6 +229,7 @@ function cardLink(r) {
   // website).
   if (r.type === 'lobbyist') return { to: `/lobbyist/${encodeURIComponent(r.id)}` }
   if (r.type === 'petition') return { to: `/petitions/${encodeURIComponent(r.id)}` }
+  if (r.type === 'dataset') return { to: { path: '/map', query: { dataset: r.id } } }
   if (r.type === 'wikidata') return wikidataLink(r)
   return null
 }
@@ -234,7 +260,7 @@ function cardBind(r) {
 
 async function runSearch(reset = true) {
   const q = submittedQuery.value
-  if (!q) { graphResults.value = []; storyResults.value = []; counts.value = {}; return }
+  if (!q) { results.value = []; counts.value = {}; partial.value = []; return }
   noteMilestone('searched')
   if (reset) offset.value = 0
   loading.value = true
@@ -260,13 +286,10 @@ async function runSearch(reset = true) {
         })
         : Promise.resolve([]),
     ])
-    if (reset) {
-      graphResults.value = g.results || []
-      storyResults.value = s || []
-    } else {
-      graphResults.value = [...graphResults.value, ...(g.results || [])]
-      storyResults.value = [...storyResults.value, ...(s || [])]
-    }
+    oneScale.value = g.mode === 'stores'
+    partial.value = g.partial || []
+    const page = inOrder(g.results || [], s || [])
+    results.value = reset ? page : [...results.value, ...page]
     counts.value = { ...(g.counts || {}), story: (s || []).length }
     hasMore.value = Boolean(g.has_more) || (s || []).length >= LIMIT
   } catch (e) {
@@ -436,14 +459,15 @@ onMounted(async () => {
       </aside>
 
       <section class="search-results" data-testid="search-results">
+        <p v-if="partial.length" class="search-status" data-testid="search-partial">{{ t('search.partial') }}</p>
         <p v-if="error" class="search-error" data-testid="search-error">{{ error }}</p>
-        <p v-else-if="loading && !merged.length" class="search-status">{{ t('search.loading') }}</p>
-        <p v-else-if="submittedQuery && !merged.length" class="search-status" data-testid="search-empty">
+        <p v-else-if="loading && !results.length" class="search-status">{{ t('search.loading') }}</p>
+        <p v-else-if="submittedQuery && !results.length" class="search-status" data-testid="search-empty">
           {{ t('search.no_results') }}
         </p>
 
-        <ul v-if="merged.length" class="result-list">
-          <li v-for="(r, i) in merged" :key="`${r.type}-${r.id}-${i}`" :data-testid="`result-${r.type}`">
+        <ul v-if="results.length" class="result-list">
+          <li v-for="(r, i) in results" :key="`${r.type}-${r.id}-${i}`" :data-testid="`result-${r.type}`">
             <component
               :is="cardTag(r)"
               v-bind="cardBind(r)"
@@ -463,6 +487,8 @@ onMounted(async () => {
                   data-testid="result-machine-summary"
                 >{{ t('search.machine_summary') }}</p>
                 <p v-if="cardContext(r)" class="result-context" data-testid="result-context">{{ cardContext(r) }}</p>
+                <p v-if="r.matched" class="result-context" data-testid="result-matched">{{ t('search.matched', { text: r.matched }) }}</p>
+                <p v-else-if="r.other_names?.length" class="result-context" data-testid="result-names">{{ t('search.also_named', { names: r.other_names.join(' · ') }) }}</p>
                 <p v-if="figuresOf(r)" class="result-figures" data-testid="result-figures">{{ figuresOf(r) }}</p>
                 <p class="result-meta">
                   <span v-if="r.country" class="result-country" data-testid="result-country"><span v-if="countryOf(r).flag" aria-hidden="true">{{ countryOf(r).flag + ' ' }}</span>{{ countryOf(r).name }}</span>
@@ -474,7 +500,7 @@ onMounted(async () => {
         </ul>
 
         <button
-          v-if="hasMore && merged.length"
+          v-if="hasMore && results.length"
           type="button"
           class="load-more"
           data-testid="load-more"

@@ -2642,7 +2642,8 @@
       "story": "Reportajes de datos",
       "legislation": "Legislación",
       "petition": "Peticiones",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Conjuntos de datos"
     },
     "region_level": {
       "0": "País…",
@@ -2662,7 +2663,10 @@
       "how": "Cómo funciona"
     },
     "contracts_won": "Contratos ganados: {n}",
-    "contracts_awarded": "Contratos adjudicados: {n}"
+    "contracts_awarded": "Contratos adjudicados: {n}",
+    "matched": "Coincide con: {text}",
+    "also_named": "También: {names}",
+    "partial": "Algunas fuentes no respondieron a tiempo, por lo que pueden faltar resultados."
   },
   "share": {
     "add": "Añadir",

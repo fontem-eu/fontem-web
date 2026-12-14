@@ -2642,7 +2642,8 @@
       "story": "Duomenų istorijos",
       "legislation": "Teisės aktai",
       "petition": "Peticijos",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Duomenų rinkiniai"
     },
     "region_level": {
       "0": "Šalis…",
@@ -2662,7 +2663,10 @@
       "how": "Kaip tai veikia"
     },
     "contracts_won": "Laimėtos sutartys: {n}",
-    "contracts_awarded": "Skirtos sutartys: {n}"
+    "contracts_awarded": "Skirtos sutartys: {n}",
+    "matched": "Atitinka: {text}",
+    "also_named": "Taip pat: {names}",
+    "partial": "Kai kurie šaltiniai laiku neatsakė, todėl gali trūkti rezultatų."
   },
   "share": {
     "add": "Pridėti",

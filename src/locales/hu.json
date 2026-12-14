@@ -2642,7 +2642,8 @@
       "story": "Adattörténetek",
       "legislation": "Jogszabályok",
       "petition": "Petíciók",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Adatkészletek"
     },
     "region_level": {
       "0": "Ország…",
@@ -2662,7 +2663,10 @@
       "how": "Hogyan működik"
     },
     "contracts_won": "Elnyert szerződések: {n}",
-    "contracts_awarded": "Odaítélt szerződések: {n}"
+    "contracts_awarded": "Odaítélt szerződések: {n}",
+    "matched": "Találat: {text}",
+    "also_named": "Más néven: {names}",
+    "partial": "Néhány forrás nem válaszolt időben, ezért hiányozhatnak találatok."
   },
   "share": {
     "add": "Hozzáadás",

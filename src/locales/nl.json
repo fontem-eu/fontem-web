@@ -2642,7 +2642,8 @@
       "story": "Dataverhalen",
       "legislation": "Wetgeving",
       "petition": "Petities",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Gegevenssets"
     },
     "region_level": {
       "0": "Land…",
@@ -2662,7 +2663,10 @@
       "how": "Hoe dit werkt"
     },
     "contracts_won": "Gewonnen opdrachten: {n}",
-    "contracts_awarded": "Gegunde opdrachten: {n}"
+    "contracts_awarded": "Gegunde opdrachten: {n}",
+    "matched": "Komt overeen met: {text}",
+    "also_named": "Ook: {names}",
+    "partial": "Sommige bronnen antwoordden niet op tijd, dus er kunnen resultaten ontbreken."
   },
   "share": {
     "add": "Toevoegen",

@@ -2642,7 +2642,8 @@
       "story": "Datengeschichten",
       "legislation": "Rechtsvorschriften",
       "petition": "Petitionen",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Datensätze"
     },
     "region_level": {
       "0": "Land…",
@@ -2662,7 +2663,10 @@
       "how": "So funktioniert das"
     },
     "contracts_won": "Gewonnene Aufträge: {n}",
-    "contracts_awarded": "Vergebene Aufträge: {n}"
+    "contracts_awarded": "Vergebene Aufträge: {n}",
+    "matched": "Treffer: {text}",
+    "also_named": "Auch: {names}",
+    "partial": "Einige Quellen haben nicht rechtzeitig geantwortet; es können Ergebnisse fehlen."
   },
   "share": {
     "add": "Hinzufügen",

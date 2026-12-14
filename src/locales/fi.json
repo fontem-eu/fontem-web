@@ -2642,7 +2642,8 @@
       "story": "Datatarinat",
       "legislation": "Lainsäädäntö",
       "petition": "Vetoomukset",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Tietoaineistot"
     },
     "region_level": {
       "0": "Maa…",
@@ -2662,7 +2663,10 @@
       "how": "Miten tämä toimii"
     },
     "contracts_won": "Voitetut sopimukset: {n}",
-    "contracts_awarded": "Myönnetyt sopimukset: {n}"
+    "contracts_awarded": "Myönnetyt sopimukset: {n}",
+    "matched": "Osuma: {text}",
+    "also_named": "Myös: {names}",
+    "partial": "Kaikki lähteet eivät vastanneet ajoissa, joten tuloksia voi puuttua."
   },
   "share": {
     "add": "Lisää",

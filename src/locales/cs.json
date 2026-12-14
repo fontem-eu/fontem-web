@@ -2642,7 +2642,8 @@
       "story": "Datové příběhy",
       "legislation": "Legislativa",
       "petition": "Petice",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Datové sady"
     },
     "region_level": {
       "0": "Země…",
@@ -2662,7 +2663,10 @@
       "how": "Jak to funguje"
     },
     "contracts_won": "Získané zakázky: {n}",
-    "contracts_awarded": "Zadané zakázky: {n}"
+    "contracts_awarded": "Zadané zakázky: {n}",
+    "matched": "Shoda: {text}",
+    "also_named": "Také: {names}",
+    "partial": "Některé zdroje neodpověděly včas, výsledky proto mohou být neúplné."
   },
   "share": {
     "add": "Přidat",

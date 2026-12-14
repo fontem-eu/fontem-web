@@ -2642,7 +2642,8 @@
       "story": "Истории с данни",
       "legislation": "Законодателство",
       "petition": "Петиции",
-      "wikidata": "Wikidata"
+      "wikidata": "Wikidata",
+      "dataset": "Набори от данни"
     },
     "region_level": {
       "0": "Държава…",
@@ -2662,7 +2663,10 @@
       "how": "Как работи това"
     },
     "contracts_won": "Спечелени поръчки: {n}",
-    "contracts_awarded": "Възложени поръчки: {n}"
+    "contracts_awarded": "Възложени поръчки: {n}",
+    "matched": "Съвпада с: {text}",
+    "also_named": "Също: {names}",
+    "partial": "Някои източници не отговориха навреме, затова може да липсват резултати."
   },
   "share": {
     "add": "Добави",
