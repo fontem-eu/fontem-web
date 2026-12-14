@@ -4,7 +4,7 @@
  *
  * Reached by submitting the header search bar. Fans out to the graph API
  * (companies, public bodies, lobbyists, petitions, contracts, cohesion
- * projects, sanctioned entities, legal acts, Wikidata items) and the
+ * projects, sanctioned entities, legal acts, debates, data sets) and the
  * community API (public data stories) in parallel, and renders one faceted
  * result list. All filter state lives in the URL query so a search is
  * shareable and survives back/forward.
@@ -39,7 +39,7 @@ const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
 const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
-  'debate', 'procedure', 'dataset', 'wikidata']
+  'debate', 'procedure', 'dataset']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -62,9 +62,6 @@ const results = ref([])
 const counts = ref({})
 // The kinds whose store did not answer this search in time.
 const partial = ref([])
-// Whether the API asked the stores themselves: every result, a story's
-// included, then carries a score on one scale (fontem-api src/search).
-const oneScale = ref(false)
 const loading = ref(false)
 const error = ref('')
 const hasMore = ref(false)
@@ -131,26 +128,17 @@ function storyCard(s) {
   }
 }
 
-// One page of both services' results. On one scale they are one list, best
-// first; without it (the API still reading its Postgres copy) stories lead.
+// One page of both services' results: every result is scored on one scale.
 function inOrder(graph, stories) {
-  const cards = [...stories.map(storyCard), ...graph]
-  return oneScale.value ? cards.sort((a, b) => b.score - a.score) : cards
+  return [...stories.map(storyCard), ...graph].sort((a, b) => b.score - a.score)
 }
-
-// The kinds worth offering: some only where the API asks the stores
-// themselves, and Wikidata items only where it does not (asked of the stores,
-// an item is a way to find its entity, not a result).
-const STORES_ONLY = ['debate', 'procedure', 'dataset']
-const offeredTypes = computed(() => ALL_TYPES.filter((tp) => (
-  STORES_ONLY.includes(tp) ? oneScale.value : tp !== 'wikidata' || !oneScale.value)))
 
 // A store stops counting at this many matches.
 const COUNT_CAP = 10_000
 function typeCount(tp) {
   const n = counts.value[tp] ?? 0
   const shown = new Intl.NumberFormat(locale.value).format(n)
-  return oneScale.value && n >= COUNT_CAP ? `${shown}+` : shown
+  return n >= COUNT_CAP ? `${shown}+` : shown
 }
 
 // A result's country, once, by name: the graph API sends a company's
@@ -199,19 +187,6 @@ function figuresOf(r) {
   return f.value_eur > 0 ? `${count} · ${eur(f.value_eur)}` : count
 }
 
-// The pages a Wikidata item's card can open: the entity it describes.
-const WIKIDATA_LINKED_ROUTES = { company: 'company', authority: 'authority', eu_lobbying: 'lobbyist' }
-
-// A Wikidata item opens on the page of the entity it describes; one that
-// describes nothing with a page here opens on Wikidata.
-function wikidataLink(r) {
-  for (const l of r.meta?.links || []) {
-    const route = WIKIDATA_LINKED_ROUTES[l.type]
-    if (route && l.id) return { to: `/${route}/${encodeURIComponent(l.id)}` }
-  }
-  return r.meta?.url ? { href: r.meta.url, external: true } : null
-}
-
 // Where a result card links to. Internal detail pages return { to }; external
 // sources (a legal act on EUR-Lex) return { href, external }.
 // Types with no destination (sanction) return null → non-clickable.
@@ -245,7 +220,6 @@ function cardLink(r) {
   if (r.type === 'lobbyist') return { to: `/lobbyist/${encodeURIComponent(r.id)}` }
   if (r.type === 'petition') return { to: `/petitions/${encodeURIComponent(r.id)}` }
   if (r.type === 'dataset') return { to: { path: '/map', query: { dataset: r.id } } }
-  if (r.type === 'wikidata') return wikidataLink(r)
   return null
 }
 
@@ -305,7 +279,6 @@ async function runSearch(reset = true) {
         })
         : Promise.resolve([]),
     ])
-    oneScale.value = g.mode === 'stores'
     partial.value = g.partial || []
     const page = inOrder(g.results || [], s || [])
     results.value = reset ? page : [...results.value, ...page]
@@ -440,7 +413,7 @@ onMounted(async () => {
           <div class="adv-group">
             <span class="adv-group-title">{{ t('search.filter_by_type') }}</span>
             <ul class="facet-list">
-              <li v-for="tp in offeredTypes" :key="tp">
+              <li v-for="tp in ALL_TYPES" :key="tp">
                 <label class="facet-check">
                   <input
                     type="checkbox"
