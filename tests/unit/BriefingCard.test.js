@@ -197,3 +197,26 @@ describe('BriefingCard — what a lobby works for', () => {
     expect(c.find(`[data-testid="feed-briefing-relation-${CONTRACT.item_id}"]`).exists()).toBe(true)
   })
 })
+
+describe('BriefingCard — a debate', () => {
+  const DEBATE = {
+    item_id: 'd1', item_time: '2026-11-25T00:00:00+00:00', rank_value: 61, title: 'Wildfires: the European Parliament debated it',
+    _from: 'European Parliament', _group: 'eu-parliament', _where: 'Portugal, Spain and 12 more',
+    _link: { kind: 'internal', to: '/debates/MTG-PL-1' },
+    facets: { kind: 'debate', headline: 'Wildfires', speakers: 61, speeches: 74 },
+  }
+
+  it('shows what was debated and how many spoke, never its rank as money', () => {
+    const w = card(DEBATE)
+    expect(w.find('[data-testid="feed-briefing-what-d1"]').text()).toBe('Wildfires')
+    expect(w.find('[data-testid="feed-briefing-speakers-d1"]').text()).toBe('Speakers: 61')
+    expect(w.find('[data-testid="feed-briefing-value-d1"]').exists()).toBe(false)
+    expect(w.text()).not.toContain('€')
+  })
+
+  it('names no place and no parties: it has neither', () => {
+    const w = card(DEBATE)
+    expect(w.find('[data-testid="feed-briefing-where-d1"]').exists()).toBe(false)
+    expect(w.find('[data-testid="feed-briefing-relation-d1"]').exists()).toBe(false)
+  })
+})

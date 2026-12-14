@@ -2126,7 +2126,8 @@
     "ask": "Klausti",
     "more": "Daugiau",
     "tabs": "Pagrindiniai skyriai",
-    "take_part": "Dalyvauti"
+    "take_part": "Dalyvauti",
+    "debates": "Diskusijos"
   },
   "not_found": {
     "back_to_home": "Atgal į pradžią",
@@ -2670,7 +2671,6 @@
     "matched": "Atitinka: {text}",
     "also_named": "Taip pat: {names}",
     "partial": "Kai kurie šaltiniai laiku neatsakė, todėl gali trūkti rezultatų.",
-    "speeches": "Kalbos: {n}",
     "votes": "Balsavimai: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Ką perka Europa"
   },
   "briefing_names": {
-    "public_investment": "Viešosios investicijos"
+    "public_investment": "Viešosios investicijos",
+    "eu_parliament": "Europos Parlamento diskusijos"
   },
   "company_ownership": {
     "load_error": "Nepavyko įkelti nuosavybės duomenų.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF pranešimas",
     "source_lv": "Latvijos registras",
     "source_inpi": "Prancūzijos registras (INPI)"
+  },
+  "parliament": {
+    "politician": "Politikas",
+    "member": "Europos Parlamento narys",
+    "former_member": "Buvęs Europos Parlamento narys",
+    "earlier": "Ankstesnės partijos ir frakcijos",
+    "official_page": "Puslapis Parlamento svetainėje",
+    "source_note": "Iš viešų Europos Parlamento dokumentų.",
+    "speeches": "Kalbos",
+    "debates": "Diskusijos",
+    "votes": "Balsavimai",
+    "votes_note": "Vardiniai balsavimai dėl visų tekstų. Balsuojant rankos pakėlimu pavardžių nelieka.",
+    "every_vote": "Įtraukti balsavimus dėl pakeitimų",
+    "position": {
+      "for": "Už",
+      "against": "Prieš",
+      "abstention": "Susilaikė"
+    },
+    "outcome": {
+      "adopted": "Priimta",
+      "rejected": "Atmesta",
+      "lapsed": "Neteko galios"
+    },
+    "result": "{for} už, {against} prieš, {abstention} susilaikė",
+    "meant": "Vėliau pareikštas ketinimas balsuoti „{position}“",
+    "law": "ES teisės aktas: {celex}",
+    "kind": {
+      "written_statement": "Raštu",
+      "vote_explanation": "Paaiškinimas dėl balsavimo"
+    },
+    "nothing": "Įrašų dar nėra.",
+    "not_found": "Tokio įrašo nėra.",
+    "load_error": "Nepavyko įkelti. Bandykite dar kartą.",
+    "show_all": "Rodyti viską",
+    "show_less": "Rodyti mažiau",
+    "show_original": "Rodyti originalą ({language})",
+    "show_translation": "Rodyti vertimą į anglų kalbą",
+    "translated_by_machine": "Mašininis vertimas į anglų kalbą, paskelbtas Europos Parlamento",
+    "translated": "Europos Parlamento paskelbtas vertimas į anglų kalbą",
+    "official_report": "Oficiali stenograma",
+    "times_spoken": "Pasisakymų skaičius: {n}",
+    "n_speakers": "Kalbėtojai: {n}",
+    "n_speeches": "Kalbos: {n}",
+    "became_law": "Tapo ES teisės aktu",
+    "debates_title": "Diskusijos Europos Parlamente",
+    "debates_sub": "Kas sakoma plenariniame posėdyje, žodis žodin, ir kaip balsuoja nariai.",
+    "all_debates": "Visos diskusijos",
+    "who_spoke": "Kas kalbėjo, pagal frakcijas",
+    "no_group": "Komisija, Taryba ir kiti",
+    "laws": "ES teisės aktas, kuriuo tai baigėsi",
+    "final_votes": "Kaip balsavo Parlamentas",
+    "what_was_said": "Kas buvo pasakyta"
   }
 }

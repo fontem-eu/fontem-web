@@ -14,7 +14,7 @@
  * filter that matches nothing, and everything still *looks* fine —
  * tests/unit/cachedViews.test.js pins the pairing.
  */
-export const CACHED_VIEWS = ['FeedView', 'BriefingsView']
+export const CACHED_VIEWS = ['FeedView', 'BriefingsView', 'DebatesView']
 
 /**
  * The key a routed view is rendered under.

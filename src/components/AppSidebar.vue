@@ -31,7 +31,8 @@ const showAnswersNav = computed(() => authed.value || myAnswers.items.value.leng
 const user = computed(() => currentUser.value)
 
 // Sections (2026-12-05, after comparing the site with a news portal's):
-//   read     Home (the front page and the feed), Answers, Petitions
+//   read     Home (the front page and the feed), Answers, Petitions, the
+//            European Parliament's debates
 //   explore  Spending, Countries, Atlas: where you look things up
 //   data     Dashboards, Catalogue: how good the data is, and where it
 //            comes from
@@ -66,6 +67,7 @@ const navGroups = computed(() => {
       { key: 'feed', label: t('nav.home'), path: '/', icon: 'home' },
       { key: 'answers', label: t('nav.answers'), path: '/answers', icon: 'answers' },
       { key: 'petitions', label: t('nav.petitions'), path: '/petitions', icon: 'petitions' },
+      { key: 'debates', label: t('nav.debates'), path: '/debates', icon: 'debates' },
     ] },
     { key: 'explore', items: [
       { key: 'spending', label: t('nav.spending'), path: '/spending', icon: 'spending' },

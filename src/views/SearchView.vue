@@ -29,6 +29,7 @@ import AskAnswer from '../components/AskAnswer.vue'
 import { noteMilestone } from '../composables/useOnboarding.js'
 import { useSearchNear } from '../composables/useSearchNear.js'
 import { fetchNutsRegions } from '../api/nuts.js'
+import PoliticianIdentity from '../components/parliament/PoliticianIdentity.vue'
 import { alpha2Of } from '../utils/countryCodes.js'
 import { countryName, flagOf } from '../components/country/countryNames.js'
 
@@ -37,8 +38,8 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
-const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
-  'politician', 'debate', 'procedure', 'dataset', 'wikidata']
+const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
+  'debate', 'procedure', 'dataset', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -140,7 +141,7 @@ function inOrder(graph, stories) {
 // The kinds worth offering: some only where the API asks the stores
 // themselves, and Wikidata items only where it does not (asked of the stores,
 // an item is a way to find its entity, not a result).
-const STORES_ONLY = ['politician', 'debate', 'procedure', 'dataset']
+const STORES_ONLY = ['debate', 'procedure', 'dataset']
 const offeredTypes = computed(() => ALL_TYPES.filter((tp) => (
   STORES_ONLY.includes(tp) ? oneScale.value : tp !== 'wikidata' || !oneScale.value)))
 
@@ -179,15 +180,10 @@ function datasetContext({ source, time_min: from, time_max: to } = {}) {
   return [PUBLISHERS[source] || source, [...new Set(years)].join('–')].filter(Boolean).join(' · ')
 }
 const count = (n) => new Intl.NumberFormat(locale.value).format(n)
-// A politician's party and group, or the office they held.
-function politicianContext({ party_name: party, party: partyCode, group, role } = {}) {
-  return [party || partyCode, group].filter(Boolean).join(' · ') || role || ''
-}
 function cardContext(r) {
   if (r.context) return r.context
   if (r.type === 'dataset') return datasetContext(r.meta)
-  if (r.type === 'debate' && r.meta?.speeches) return t('search.speeches', { n: count(r.meta.speeches) })
-  if (r.type === 'politician') return politicianContext(r.meta)
+  if (r.type === 'debate' && r.meta?.speeches) return t('parliament.n_speeches', { n: count(r.meta.speeches) })
   if (r.type === 'contract' && r.meta?.value_eur) return eur(r.meta.value_eur)
   return ''
 }
@@ -229,6 +225,10 @@ function cardLink(r) {
   if (r.type === 'company') return { to: `/company/${encodeURIComponent(r.id)}` }
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
   if (r.type === 'person') return { to: `/person/${encodeURIComponent(r.id)}` }
+  if (r.type === 'politician') return { to: `/politician/${encodeURIComponent(r.id)}` }
+  if (r.type === 'debate') return { to: `/debates/${encodeURIComponent(r.id)}` }
+  // A procedure has no page here: its file at the Parliament's observatory.
+  if (r.type === 'procedure' && r.meta?.url) return { href: r.meta.url, external: true }
   if (r.type === 'contract') return { to: contractPath(r.id) }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
   // A cohesion project opens on its own grant page, which names who received
@@ -244,11 +244,6 @@ function cardLink(r) {
   // website).
   if (r.type === 'lobbyist') return { to: `/lobbyist/${encodeURIComponent(r.id)}` }
   if (r.type === 'petition') return { to: `/petitions/${encodeURIComponent(r.id)}` }
-  // The Parliament's own pages, until these have one here: a member, the
-  // verbatim report of a debate, a procedure's file.
-  if (['politician', 'debate', 'procedure'].includes(r.type) && r.meta?.url) {
-    return { href: r.meta.url, external: true }
-  }
   if (r.type === 'dataset') return { to: { path: '/map', query: { dataset: r.id } } }
   if (r.type === 'wikidata') return wikidataLink(r)
   return null
@@ -260,6 +255,10 @@ function originalHint(r) {
   const key = r.type === 'authority' ? 'title_translation.name_hint' : 'title_translation.hint'
   return t(key, { original: r.title_original })
 }
+
+// A politician's card is their own (PoliticianIdentity): initials ringed in
+// their group's colour, the group, the party and the country.
+const politicianOf = (r) => ({ ...r.meta, name: r.title, country: r.country })
 
 // The tag + attributes to render the whole card as its link.
 function cardTag(r) {
@@ -495,7 +494,8 @@ onMounted(async () => {
               :class="{ 'result-card--link': cardLink(r) }"
             >
               <span class="result-type" :class="`type-${r.type}`">{{ t(`search.type.${r.type}`) }}</span>
-              <div class="result-body">
+              <PoliticianIdentity v-if="r.type === 'politician'" :person="politicianOf(r)" class="result-body" />
+              <div v-else class="result-body">
                 <span class="result-title" :title="originalHint(r)">
                   {{ r.title }}
                   <span v-if="cardLink(r)?.external" class="result-ext" aria-hidden="true">↗</span>

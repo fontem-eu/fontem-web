@@ -766,9 +766,8 @@ export function countryPage(raw) {
 const TYPE_LABEL = {
   company: 'Company', authority: 'Public body', contract: 'Contract', eu_lobbying: 'Lobbyist',
   lobbyist: 'Lobbyist', eu_cohesion: 'EU grant', cohesion: 'EU grant', petition: 'Petition',
-  story: 'Data story', person: 'Person', sanction: 'Sanctioned entity', fund: 'Fund', legislation: 'EU law',
-  dataset: 'Data set', politician: 'Politician', debate: 'European Parliament debate',
-  procedure: 'Legislative procedure',
+  story: 'Data story', person: 'Person', politician: 'Politician', sanction: 'Sanctioned entity', fund: 'Fund', legislation: 'EU law',
+  dataset: 'Data set', debate: 'European Parliament debate', procedure: 'Legislative procedure',
 }
 
 const RESULT_PATH = {
@@ -781,11 +780,13 @@ const RESULT_PATH = {
   cohesion: paths.grant,
   petition: paths.petition,
   dataset: (code) => `/map?dataset=${encodeURIComponent(code)}`,
+  politician: (id) => `/politician/${encodeURIComponent(id)}`,
+  debate: (id) => `/debates/${encodeURIComponent(id)}`,
 }
 
 function resultLink(r, name) {
   if (r.type === 'legislation') return ext(r.meta?.eurlex_url, name) || esc(name)
-  if (['politician', 'debate', 'procedure'].includes(r.type)) return ext(r.meta?.url, name) || esc(name)
+  if (r.type === 'procedure') return ext(r.meta?.url, name) || esc(name)
   const href = RESULT_PATH[r.type]?.(r.id)
   return href ? link(href, name) : esc(name)
 }

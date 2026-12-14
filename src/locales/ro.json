@@ -2126,7 +2126,8 @@
     "ask": "Întreabă",
     "more": "Mai mult",
     "tabs": "Secțiuni principale",
-    "take_part": "Implică-te"
+    "take_part": "Implică-te",
+    "debates": "Dezbateri"
   },
   "not_found": {
     "back_to_home": "Înapoi la pagina principală",
@@ -2670,7 +2671,6 @@
     "matched": "Corespunde cu: {text}",
     "also_named": "De asemenea: {names}",
     "partial": "Unele surse nu au răspuns la timp, așa că pot lipsi rezultate.",
-    "speeches": "Intervenții: {n}",
     "votes": "Voturi: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Ce cumpără Europa"
   },
   "briefing_names": {
-    "public_investment": "Investiții publice"
+    "public_investment": "Investiții publice",
+    "eu_parliament": "Dezbaterile Parlamentului European"
   },
   "company_ownership": {
     "load_error": "Datele despre acționariat nu au putut fi încărcate.",
@@ -3874,5 +3875,57 @@
     "source_amf": "Declarație AMF",
     "source_lv": "Registrul leton",
     "source_inpi": "Registrul francez (INPI)"
+  },
+  "parliament": {
+    "politician": "Politician",
+    "member": "Membru al Parlamentului European",
+    "former_member": "Fost membru al Parlamentului European",
+    "earlier": "Partide și grupuri anterioare",
+    "official_page": "Pagina sa la Parlament",
+    "source_note": "Din documentele publice ale Parlamentului European.",
+    "speeches": "Intervenții",
+    "debates": "Dezbateri",
+    "votes": "Voturi",
+    "votes_note": "Voturi nominale asupra unor texte întregi. Votul prin ridicarea mâinii nu lasă nume.",
+    "every_vote": "Include voturile asupra amendamentelor",
+    "position": {
+      "for": "Pentru",
+      "against": "Împotrivă",
+      "abstention": "Abținere"
+    },
+    "outcome": {
+      "adopted": "Adoptat",
+      "rejected": "Respins",
+      "lapsed": "Caduc"
+    },
+    "result": "{for} pentru, {against} împotrivă, {abstention} abțineri",
+    "meant": "A declarat ulterior că a vrut să voteze „{position}”",
+    "law": "Legea UE: {celex}",
+    "kind": {
+      "written_statement": "În scris",
+      "vote_explanation": "Explicație a votului"
+    },
+    "nothing": "Deocamdată nu există înregistrări.",
+    "not_found": "Această înregistrare nu există.",
+    "load_error": "Încărcarea a eșuat. Încercați din nou.",
+    "show_all": "Arată tot",
+    "show_less": "Arată mai puțin",
+    "show_original": "Arată originalul ({language})",
+    "show_translation": "Arată traducerea în engleză",
+    "translated_by_machine": "Traducere automată în engleză, publicată de Parlamentul European",
+    "translated": "Traducere în engleză publicată de Parlamentul European",
+    "official_report": "Stenograma oficială",
+    "times_spoken": "Luări de cuvânt: {n}",
+    "n_speakers": "Vorbitori: {n}",
+    "n_speeches": "Intervenții: {n}",
+    "became_law": "A dus la o lege a UE",
+    "debates_title": "Dezbateri în Parlamentul European",
+    "debates_sub": "Ce se spune în plen, cuvânt cu cuvânt, și cum votează deputații.",
+    "all_debates": "Toate dezbaterile",
+    "who_spoke": "Cine a vorbit, pe grupuri politice",
+    "no_group": "Comisia, Consiliul și alții",
+    "laws": "Legea UE la care a dus",
+    "final_votes": "Cum a votat Parlamentul",
+    "what_was_said": "Ce s-a spus"
   }
 }

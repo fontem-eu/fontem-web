@@ -2126,7 +2126,8 @@
     "ask": "Fragen",
     "more": "Mehr",
     "tabs": "Hauptbereiche",
-    "take_part": "Mitmachen"
+    "take_part": "Mitmachen",
+    "debates": "Debatten"
   },
   "not_found": {
     "back_to_home": "Zurück zur Startseite",
@@ -2644,7 +2645,7 @@
       "petition": "Petitionen",
       "wikidata": "Wikidata",
       "dataset": "Datensätze",
-      "politician": "Politiker/-innen",
+      "politician": "Politiker",
       "debate": "Parlamentsdebatten",
       "procedure": "Gesetzgebungsverfahren"
     },
@@ -2670,7 +2671,6 @@
     "matched": "Treffer: {text}",
     "also_named": "Auch: {names}",
     "partial": "Einige Quellen haben nicht rechtzeitig geantwortet; es können Ergebnisse fehlen.",
-    "speeches": "Reden: {n}",
     "votes": "Abstimmungen: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Was Europa einkauft"
   },
   "briefing_names": {
-    "public_investment": "Öffentliche Investitionen"
+    "public_investment": "Öffentliche Investitionen",
+    "eu_parliament": "Debatten im Europäischen Parlament"
   },
   "company_ownership": {
     "load_error": "Die Eigentumsdaten konnten nicht geladen werden.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF-Meldung",
     "source_lv": "Lettisches Register",
     "source_inpi": "Französisches Register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politiker",
+    "member": "Mitglied des Europäischen Parlaments",
+    "former_member": "Ehemaliges Mitglied des Europäischen Parlaments",
+    "earlier": "Frühere Parteien und Fraktionen",
+    "official_page": "Seite beim Parlament",
+    "source_note": "Aus den öffentlichen Aufzeichnungen des Europäischen Parlaments.",
+    "speeches": "Reden",
+    "debates": "Debatten",
+    "votes": "Abstimmungsverhalten",
+    "votes_note": "Namentliche Abstimmungen über ganze Texte. Bei Handzeichen werden keine Namen erfasst.",
+    "every_vote": "Abstimmungen über Änderungsanträge einbeziehen",
+    "position": {
+      "for": "Dafür",
+      "against": "Dagegen",
+      "abstention": "Enthalten"
+    },
+    "outcome": {
+      "adopted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "lapsed": "Hinfällig"
+    },
+    "result": "{for} dafür, {against} dagegen, {abstention} Enthaltungen",
+    "meant": "Erklärte später, „{position}“ stimmen zu wollen",
+    "law": "EU-Recht: {celex}",
+    "kind": {
+      "written_statement": "Schriftlich",
+      "vote_explanation": "Erklärung zur Abstimmung"
+    },
+    "nothing": "Noch nichts verzeichnet.",
+    "not_found": "Diesen Eintrag gibt es nicht.",
+    "load_error": "Das konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "show_all": "Alles anzeigen",
+    "show_less": "Weniger anzeigen",
+    "show_original": "Original anzeigen ({language})",
+    "show_translation": "Englische Übersetzung anzeigen",
+    "translated_by_machine": "Maschinelle Übersetzung ins Englische, veröffentlicht vom Europäischen Parlament",
+    "translated": "Englische Übersetzung, veröffentlicht vom Europäischen Parlament",
+    "official_report": "Offizieller Bericht",
+    "times_spoken": "Wortmeldungen: {n}",
+    "n_speakers": "Redner: {n}",
+    "n_speeches": "Reden: {n}",
+    "became_law": "Führte zu EU-Recht",
+    "debates_title": "Debatten im Europäischen Parlament",
+    "debates_sub": "Was im Plenum gesagt wird, Wort für Wort, und wie die Abgeordneten abstimmen.",
+    "all_debates": "Alle Debatten",
+    "who_spoke": "Wer sprach, nach Fraktion",
+    "no_group": "Kommission, Rat und andere",
+    "laws": "Das daraus entstandene EU-Recht",
+    "final_votes": "Wie das Parlament abstimmte",
+    "what_was_said": "Was gesagt wurde"
   }
 }

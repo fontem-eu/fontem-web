@@ -2126,7 +2126,8 @@
     "ask": "Jautāt",
     "more": "Vairāk",
     "tabs": "Galvenās sadaļas",
-    "take_part": "Piedalīties"
+    "take_part": "Piedalīties",
+    "debates": "Debates"
   },
   "not_found": {
     "back_to_home": "Atpakaļ uz sākumu",
@@ -2670,7 +2671,6 @@
     "matched": "Atbilst: {text}",
     "also_named": "Arī: {names}",
     "partial": "Daži avoti laikus neatbildēja, tāpēc var trūkt rezultātu.",
-    "speeches": "Runas: {n}",
     "votes": "Balsojumi: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Ko Eiropa iepērk"
   },
   "briefing_names": {
-    "public_investment": "Publiskie ieguldījumi"
+    "public_investment": "Publiskie ieguldījumi",
+    "eu_parliament": "Eiropas Parlamenta debates"
   },
   "company_ownership": {
     "load_error": "Īpašumtiesību datus neizdevās ielādēt.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF paziņojums",
     "source_lv": "Latvijas reģistrs",
     "source_inpi": "Francijas reģistrs (INPI)"
+  },
+  "parliament": {
+    "politician": "Politiķis",
+    "member": "Eiropas Parlamenta deputāts",
+    "former_member": "Bijušais Eiropas Parlamenta deputāts",
+    "earlier": "Iepriekšējās partijas un grupas",
+    "official_page": "Lapa Parlamenta vietnē",
+    "source_note": "No Eiropas Parlamenta publiskajiem dokumentiem.",
+    "speeches": "Uzstāšanās",
+    "debates": "Debates",
+    "votes": "Balsojumi",
+    "votes_note": "Balsojumi pēc saraksta par pilniem tekstiem. Balsojot ar rokas pacelšanu, vārdi nepaliek.",
+    "every_vote": "Iekļaut balsojumus par grozījumiem",
+    "position": {
+      "for": "Par",
+      "against": "Pret",
+      "abstention": "Atturējās"
+    },
+    "outcome": {
+      "adopted": "Pieņemts",
+      "rejected": "Noraidīts",
+      "lapsed": "Zaudējis spēku"
+    },
+    "result": "{for} par, {against} pret, {abstention} atturējās",
+    "meant": "Vēlāk paziņots nodoms balsot “{position}”",
+    "law": "ES tiesību akts: {celex}",
+    "kind": {
+      "written_statement": "Rakstiski",
+      "vote_explanation": "Balsojuma skaidrojums"
+    },
+    "nothing": "Pagaidām nav ierakstu.",
+    "not_found": "Šāda ieraksta nav.",
+    "load_error": "Neizdevās ielādēt. Mēģiniet vēlreiz.",
+    "show_all": "Rādīt visu",
+    "show_less": "Rādīt mazāk",
+    "show_original": "Rādīt oriģinālu ({language})",
+    "show_translation": "Rādīt tulkojumu angļu valodā",
+    "translated_by_machine": "Mašīntulkojums angļu valodā, ko publicējis Eiropas Parlaments",
+    "translated": "Eiropas Parlamenta publicēts tulkojums angļu valodā",
+    "official_report": "Oficiālā stenogramma",
+    "times_spoken": "Uzstāšanās reizes: {n}",
+    "n_speakers": "Runātāji: {n}",
+    "n_speeches": "Uzstāšanās: {n}",
+    "became_law": "Rezultātā pieņemts ES tiesību akts",
+    "debates_title": "Debates Eiropas Parlamentā",
+    "debates_sub": "Ko saka plenārsēdē, vārdu pa vārdam, un kā deputāti balso.",
+    "all_debates": "Visas debates",
+    "who_spoke": "Kas runāja, pa politiskajām grupām",
+    "no_group": "Komisija, Padome un citi",
+    "laws": "ES tiesību akts, pie kura tas noveda",
+    "final_votes": "Kā balsoja Parlaments",
+    "what_was_said": "Kas tika teikts"
   }
 }

@@ -2126,7 +2126,8 @@
     "ask": "Fiafraigh",
     "more": "Tuilleadh",
     "tabs": "Príomhrannóga",
-    "take_part": "Glac páirt"
+    "take_part": "Glac páirt",
+    "debates": "Díospóireachtaí"
   },
   "not_found": {
     "back_to_home": "Ar ais abhaile",
@@ -2670,7 +2671,6 @@
     "matched": "Meaitseálann le: {text}",
     "also_named": "Freisin: {names}",
     "partial": "Níor fhreagair roinnt foinsí in am, mar sin d’fhéadfadh torthaí a bheith ar iarraidh.",
-    "speeches": "Óráidí: {n}",
     "votes": "Vótaí: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Cad atá á cheannach ag an Eoraip"
   },
   "briefing_names": {
-    "public_investment": "Infheistíocht phoiblí"
+    "public_investment": "Infheistíocht phoiblí",
+    "eu_parliament": "Díospóireachtaí Pharlaimint na hEorpa"
   },
   "company_ownership": {
     "load_error": "Níorbh fhéidir na sonraí úinéireachta a luchtú.",
@@ -3874,5 +3875,57 @@
     "source_amf": "Fógra AMF",
     "source_lv": "Clár na Laitvia",
     "source_inpi": "Clár na Fraince (INPI)"
+  },
+  "parliament": {
+    "politician": "Polaiteoir",
+    "member": "Feisire de Pharlaimint na hEorpa",
+    "former_member": "Iarfheisire de Pharlaimint na hEorpa",
+    "earlier": "Páirtithe agus grúpaí roimhe seo",
+    "official_page": "An leathanach ag an bParlaimint",
+    "source_note": "Ó thaifid phoiblí Pharlaimint na hEorpa.",
+    "speeches": "Óráidí",
+    "debates": "Díospóireachtaí",
+    "votes": "Taifead vótála",
+    "votes_note": "Vótaí le glaoch rolla ar théacsanna iomlána. Ní fhágann vóta trí lámha a ardú aon ainmneacha.",
+    "every_vote": "Cuir vótaí ar leasuithe san áireamh",
+    "position": {
+      "for": "Ar son",
+      "against": "In aghaidh",
+      "abstention": "Staonadh"
+    },
+    "outcome": {
+      "adopted": "Glactha",
+      "rejected": "Diúltaithe",
+      "lapsed": "As feidhm"
+    },
+    "result": "{for} ar son, {against} in aghaidh, {abstention} staonadh",
+    "meant": "Dearbhaíodh ina dhiaidh sin gur theastaigh vótáil “{position}”",
+    "law": "Dlí an Aontais: {celex}",
+    "kind": {
+      "written_statement": "I scríbhinn",
+      "vote_explanation": "Míniú ar vóta"
+    },
+    "nothing": "Níl aon rud ar taifead fós.",
+    "not_found": "Níl a leithéid de thaifead ann.",
+    "load_error": "Níorbh fhéidir é seo a lódáil. Bain triail eile as.",
+    "show_all": "Taispeáin gach rud",
+    "show_less": "Taispeáin níos lú",
+    "show_original": "Taispeáin an bunleagan ({language})",
+    "show_translation": "Taispeáin an t-aistriúchán Béarla",
+    "translated_by_machine": "Meaisínaistriúchán go Béarla, arna fhoilsiú ag Parlaimint na hEorpa",
+    "translated": "Aistriúchán Béarla arna fhoilsiú ag Parlaimint na hEorpa",
+    "official_report": "Tuarascáil oifigiúil",
+    "times_spoken": "Líon uaireanta cainte: {n}",
+    "n_speakers": "Cainteoirí: {n}",
+    "n_speeches": "Óráidí: {n}",
+    "became_law": "Dlí an Aontais mar thoradh air",
+    "debates_title": "Díospóireachtaí i bParlaimint na hEorpa",
+    "debates_sub": "Cad a deirtear sa suí iomlánach, focal ar fhocal, agus conas a vótálann na Feisirí.",
+    "all_debates": "Gach díospóireacht",
+    "who_spoke": "Cé a labhair, de réir grúpa polaitiúil",
+    "no_group": "An Coimisiún, an Chomhairle agus eile",
+    "laws": "Dlí an Aontais a tháinig as",
+    "final_votes": "Conas a vótáil an Pharlaimint",
+    "what_was_said": "Cad a dúradh"
   }
 }

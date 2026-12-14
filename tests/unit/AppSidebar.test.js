@@ -44,12 +44,13 @@ describe('AppSidebar (nav rail)', () => {
   it('shows visitors three sections: what to read, where to look things up, and the data', async () => {
     const { wrapper } = await mountAt('/')
     expect(groupsOf(wrapper)).toEqual([
-      ['feed', 'answers', 'petitions'],
+      ['feed', 'answers', 'petitions', 'debates'],
       ['spending', 'countries', 'atlas'],
       ['dashboards', 'catalogue'],
     ])
     expect(wrapper.find('[data-testid="nav-feed"]').text()).toBe('Home')
     expect(wrapper.find('[data-testid="nav-answers"]').attributes('href')).toBe('/answers')
+    expect(wrapper.find('[data-testid="nav-debates"]').attributes('href')).toBe('/debates')
     // The public answers are for everyone; the list of your own is not.
     expect(wrapper.find('[data-testid="answers-nav"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="nav-spending"]').attributes('href')).toBe('/spending')
@@ -67,7 +68,7 @@ describe('AppSidebar (nav rail)', () => {
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
     expect(groups).toHaveLength(5)
-    expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
+    expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'debates', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
     expect(groups[3]).toEqual(['studio'])
     expect(groups[4].slice(0, 2)).toEqual(['assistant', 'my-reports'])
   })

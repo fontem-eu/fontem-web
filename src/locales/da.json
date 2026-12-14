@@ -2126,7 +2126,8 @@
     "ask": "Spørg",
     "more": "Mere",
     "tabs": "Hovedsektioner",
-    "take_part": "Deltag"
+    "take_part": "Deltag",
+    "debates": "Debatter"
   },
   "not_found": {
     "back_to_home": "Tilbage til forsiden",
@@ -2670,7 +2671,6 @@
     "matched": "Matcher: {text}",
     "also_named": "Også: {names}",
     "partial": "Nogle kilder svarede ikke i tide, så der kan mangle resultater.",
-    "speeches": "Taler: {n}",
     "votes": "Afstemninger: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Hvad Europa køber"
   },
   "briefing_names": {
-    "public_investment": "Offentlige investeringer"
+    "public_investment": "Offentlige investeringer",
+    "eu_parliament": "Europa-Parlamentets debatter"
   },
   "company_ownership": {
     "load_error": "Ejerskabsdata kunne ikke indlæses.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF-meddelelse",
     "source_lv": "Lettisk register",
     "source_inpi": "Fransk register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politiker",
+    "member": "Medlem af Europa-Parlamentet",
+    "former_member": "Tidligere medlem af Europa-Parlamentet",
+    "earlier": "Tidligere partier og grupper",
+    "official_page": "Side hos Parlamentet",
+    "source_note": "Fra Europa-Parlamentets offentlige dokumenter.",
+    "speeches": "Indlæg",
+    "debates": "Debatter",
+    "votes": "Afstemninger",
+    "votes_note": "Afstemninger ved navneopråb om hele tekster. Håndsoprækning efterlader ingen navne.",
+    "every_vote": "Medtag afstemninger om ændringsforslag",
+    "position": {
+      "for": "For",
+      "against": "Imod",
+      "abstention": "Undlod at stemme"
+    },
+    "outcome": {
+      "adopted": "Vedtaget",
+      "rejected": "Forkastet",
+      "lapsed": "Bortfaldet"
+    },
+    "result": "{for} for, {against} imod, {abstention} undlod at stemme",
+    "meant": "Erklærede senere at ville have stemt »{position}«",
+    "law": "EU-lov: {celex}",
+    "kind": {
+      "written_statement": "Skriftligt",
+      "vote_explanation": "Stemmeforklaring"
+    },
+    "nothing": "Intet registreret endnu.",
+    "not_found": "Denne post findes ikke.",
+    "load_error": "Det kunne ikke indlæses. Prøv igen.",
+    "show_all": "Vis alt",
+    "show_less": "Vis mindre",
+    "show_original": "Vis originalen ({language})",
+    "show_translation": "Vis den engelske oversættelse",
+    "translated_by_machine": "Maskinoversættelse til engelsk, offentliggjort af Europa-Parlamentet",
+    "translated": "Engelsk oversættelse offentliggjort af Europa-Parlamentet",
+    "official_report": "Officielt referat",
+    "times_spoken": "Antal gange på talerstolen: {n}",
+    "n_speakers": "Talere: {n}",
+    "n_speeches": "Indlæg: {n}",
+    "became_law": "Førte til EU-lov",
+    "debates_title": "Debatter i Europa-Parlamentet",
+    "debates_sub": "Hvad der siges på plenarmødet, ord for ord, og hvordan medlemmerne stemmer.",
+    "all_debates": "Alle debatter",
+    "who_spoke": "Hvem talte, efter politisk gruppe",
+    "no_group": "Kommissionen, Rådet og andre",
+    "laws": "Den EU-lov, det førte til",
+    "final_votes": "Sådan stemte Parlamentet",
+    "what_was_said": "Hvad der blev sagt"
   }
 }

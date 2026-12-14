@@ -2126,7 +2126,8 @@
     "ask": "Küsi",
     "more": "Rohkem",
     "tabs": "Põhijaotised",
-    "take_part": "Osale"
+    "take_part": "Osale",
+    "debates": "Arutelud"
   },
   "not_found": {
     "back_to_home": "Tagasi avalehele",
@@ -2670,7 +2671,6 @@
     "matched": "Vaste: {text}",
     "also_named": "Ka: {names}",
     "partial": "Mõni allikas ei vastanud õigel ajal, seega võib tulemusi puududa.",
-    "speeches": "Sõnavõtte: {n}",
     "votes": "Hääletusi: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Mida Euroopa ostab"
   },
   "briefing_names": {
-    "public_investment": "Avalikud investeeringud"
+    "public_investment": "Avalikud investeeringud",
+    "eu_parliament": "Euroopa Parlamendi arutelud"
   },
   "company_ownership": {
     "load_error": "Omandiandmeid ei õnnestunud laadida.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF-i teade",
     "source_lv": "Läti register",
     "source_inpi": "Prantsuse register (INPI)"
+  },
+  "parliament": {
+    "politician": "Poliitik",
+    "member": "Euroopa Parlamendi liige",
+    "former_member": "Euroopa Parlamendi endine liige",
+    "earlier": "Varasemad erakonnad ja fraktsioonid",
+    "official_page": "Leht parlamendi veebisaidil",
+    "source_note": "Euroopa Parlamendi avalikest dokumentidest.",
+    "speeches": "Sõnavõtud",
+    "debates": "Arutelud",
+    "votes": "Hääletused",
+    "votes_note": "Nimelised hääletused tervete tekstide üle. Käetõstmisega hääletusest nimesid ei jää.",
+    "every_vote": "Kaasa ka muudatusettepanekute hääletused",
+    "position": {
+      "for": "Poolt",
+      "against": "Vastu",
+      "abstention": "Erapooletu"
+    },
+    "outcome": {
+      "adopted": "Vastu võetud",
+      "rejected": "Tagasi lükatud",
+      "lapsed": "Kehtetuks muutunud"
+    },
+    "result": "{for} poolt, {against} vastu, {abstention} erapooletut",
+    "meant": "Teatas hiljem soovist hääletada „{position}“",
+    "law": "ELi õigusakt: {celex}",
+    "kind": {
+      "written_statement": "Kirjalikult",
+      "vote_explanation": "Selgitus hääletuse kohta"
+    },
+    "nothing": "Kandeid veel ei ole.",
+    "not_found": "Sellist kirjet ei ole.",
+    "load_error": "Laadimine ebaõnnestus. Proovige uuesti.",
+    "show_all": "Näita kõike",
+    "show_less": "Näita vähem",
+    "show_original": "Näita originaali ({language})",
+    "show_translation": "Näita ingliskeelset tõlget",
+    "translated_by_machine": "Masintõlge inglise keelde, avaldanud Euroopa Parlament",
+    "translated": "Euroopa Parlamendi avaldatud ingliskeelne tõlge",
+    "official_report": "Ametlik stenogramm",
+    "times_spoken": "Sõnavõttude arv: {n}",
+    "n_speakers": "Kõnelejaid: {n}",
+    "n_speeches": "Sõnavõtte: {n}",
+    "became_law": "Viis ELi õigusaktini",
+    "debates_title": "Arutelud Euroopa Parlamendis",
+    "debates_sub": "Mida täiskogul öeldakse, sõna-sõnalt, ja kuidas liikmed hääletavad.",
+    "all_debates": "Kõik arutelud",
+    "who_spoke": "Kes kõnelesid, fraktsioonide kaupa",
+    "no_group": "Komisjon, nõukogu ja teised",
+    "laws": "ELi õigusakt, milleni see viis",
+    "final_votes": "Kuidas parlament hääletas",
+    "what_was_said": "Mida öeldi"
   }
 }

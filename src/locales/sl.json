@@ -2126,7 +2126,8 @@
     "ask": "Vprašaj",
     "more": "Več",
     "tabs": "Glavni razdelki",
-    "take_part": "Sodeluj"
+    "take_part": "Sodeluj",
+    "debates": "Razprave"
   },
   "not_found": {
     "back_to_home": "Nazaj na domačo stran",
@@ -2670,7 +2671,6 @@
     "matched": "Ujema se z: {text}",
     "also_named": "Tudi: {names}",
     "partial": "Nekateri viri niso odgovorili pravočasno, zato lahko manjkajo rezultati.",
-    "speeches": "Govori: {n}",
     "votes": "Glasovanja: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Kaj kupuje Evropa"
   },
   "briefing_names": {
-    "public_investment": "Javne naložbe"
+    "public_investment": "Javne naložbe",
+    "eu_parliament": "Razprave Evropskega parlamenta"
   },
   "company_ownership": {
     "load_error": "Podatkov o lastništvu ni bilo mogoče naložiti.",
@@ -3874,5 +3875,57 @@
     "source_amf": "Prijava AMF",
     "source_lv": "Latvijski register",
     "source_inpi": "Francoski register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politik",
+    "member": "Poslanec Evropskega parlamenta",
+    "former_member": "Nekdanji poslanec Evropskega parlamenta",
+    "earlier": "Prejšnje stranke in skupine",
+    "official_page": "Stran v Parlamentu",
+    "source_note": "Iz javnih zapisov Evropskega parlamenta.",
+    "speeches": "Govori",
+    "debates": "Razprave",
+    "votes": "Glasovanja",
+    "votes_note": "Poimenska glasovanja o celotnih besedilih. Glasovanje z dvigom rok ne pusti imen.",
+    "every_vote": "Vključi glasovanja o predlogih sprememb",
+    "position": {
+      "for": "Za",
+      "against": "Proti",
+      "abstention": "Vzdržan"
+    },
+    "outcome": {
+      "adopted": "Sprejeto",
+      "rejected": "Zavrnjeno",
+      "lapsed": "Brezpredmetno"
+    },
+    "result": "{for} za, {against} proti, {abstention} vzdržanih",
+    "meant": "Naknadno izražen namen glasovati »{position}«",
+    "law": "Zakonodaja EU: {celex}",
+    "kind": {
+      "written_statement": "V pisni obliki",
+      "vote_explanation": "Obrazložitev glasovanja"
+    },
+    "nothing": "Zapisov še ni.",
+    "not_found": "Tega zapisa ni.",
+    "load_error": "Nalaganje ni uspelo. Poskusite znova.",
+    "show_all": "Prikaži vse",
+    "show_less": "Prikaži manj",
+    "show_original": "Prikaži izvirnik ({language})",
+    "show_translation": "Prikaži angleški prevod",
+    "translated_by_machine": "Strojni prevod v angleščino, objavil Evropski parlament",
+    "translated": "Angleški prevod, ki ga je objavil Evropski parlament",
+    "official_report": "Uradni zapis",
+    "times_spoken": "Število nastopov: {n}",
+    "n_speakers": "Govorniki: {n}",
+    "n_speeches": "Govori: {n}",
+    "became_law": "Pripeljalo do zakonodaje EU",
+    "debates_title": "Razprave v Evropskem parlamentu",
+    "debates_sub": "Kaj je povedano na plenarnem zasedanju, beseda za besedo, in kako poslanci glasujejo.",
+    "all_debates": "Vse razprave",
+    "who_spoke": "Kdo je govoril, po političnih skupinah",
+    "no_group": "Komisija, Svet in drugi",
+    "laws": "Zakonodaja EU, do katere je pripeljalo",
+    "final_votes": "Kako je glasoval Parlament",
+    "what_was_said": "Kaj je bilo povedano"
   }
 }

@@ -7,7 +7,12 @@
  *   - signed out → a public default, so the feed is not empty for
  *                  someone who has never subscribed to anything
  *
- * The signed-out default is deliberately small and local-first: ten a
+ * The signed-out default is two things. Every briefing the platform marks as
+ * one everyone starts with (`default_volume`), EU-wide at that volume: the
+ * European Parliament's debates. A new account is given the same one as a
+ * watch (`origin: 'default'`), to change or remove. And, for a reader who has
+ * chosen nothing yet, public investment, which is
+ * deliberately small and local-first: ten a
  * week of public investment from the country we can see you connecting
  * from, and three a week from the EU as a whole. A local award and a
  * European one are different kinds of news, which is why they are two
@@ -22,9 +27,12 @@
  */
 import { getBriefing, listBriefings, listMyWatches } from '../api/community.js'
 import { fetchClientRegion } from '../api/geo.js'
+import { spreadLate } from '../utils/feedOrder.js'
 
 /** The briefing a signed-out reader is seeded with. */
 export const DEFAULT_BRIEFING_SLUG = 'public-investment'
+/** The European Parliament's debates. */
+export const DEBATES_SLUG = 'eu-parliament'
 /** Per week, from the reader's own country. */
 export const DEFAULT_LOCAL_VOLUME = 10
 /** Per week, from the EU as a whole. */
@@ -88,22 +96,42 @@ export async function loadBriefingStream(authed) {
 
   if (authed) {
     const watches = await listMyWatches()
-    if (watches.length) {
-      const lists = await Promise.all(watches.map(async (w) => {
-        const b = briefings.find((x) => x.id === w.group_id)
-        if (!b) return []
-        const [items] = await fetchFor(b.slug, b.name, [w])
-        return items
-      }))
-      return mergeBriefingItems(lists)
-    }
+    const watched = await watchedItems(briefings, watches)
+    // Watches they asked for: those, and nothing else.
+    if (watches.some((w) => w.origin !== 'default')) return inOrder([watched])
+    // Only what sign-up gave them, so nothing chosen yet: that, and the
+    // public seed a stranger gets.
+    if (watches.length) return inOrder([watched, await publicInvestment(briefings)])
     // Signed in and watching nothing yet: fall through to the public
     // seed below. Reading it as "wants no briefings" gave a signed-in
     // reader a THINNER landing page than a stranger gets, which is
     // backwards — subscribing to nothing is the state everyone starts
-    // in, not a preference.
+    // in, not a preference. Without the default briefings, though: a new
+    // account holds those as watches, so holding none is having removed them.
+    return inOrder([await publicInvestment(briefings)])
   }
 
+  return inOrder(await Promise.all([
+    publicInvestment(briefings),
+    ...briefings.filter((b) => b.default_volume).map(async (b) => (
+      (await fetchFor(b.slug, b.name, [{ nuts: [], volume_per_week: b.default_volume }])).flat())),
+  ]))
+}
+
+/** Items of the watches a reader holds, each tagged with its briefing. */
+async function watchedItems(briefings, watches) {
+  const lists = await Promise.all(watches.map(async (w) => {
+    const b = briefings.find((x) => x.id === w.group_id)
+    return b ? (await fetchFor(b.slug, b.name, [w])).flat() : []
+  }))
+  return lists.flat()
+}
+
+/** Merged newest first, with the debates spread through the rest. */
+const inOrder = (lists) => spreadLate(mergeBriefingItems(lists), (i) => i._group === DEBATES_SLUG)
+
+/** The public-investment seed: the reader's country, and the EU. */
+async function publicInvestment(briefings) {
   const seed = briefings.find((b) => b.slug === DEFAULT_BRIEFING_SLUG)
   if (!seed) return []
   let nuts0 = null
@@ -114,7 +142,7 @@ export async function loadBriefingStream(authed) {
     // or a country the database does not cover. The EU-wide watch below
     // still gives the reader something.
   }
-  return mergeBriefingItems(await fetchFor(seed.slug, seed.name, anonymousWatches(nuts0)))
+  return (await fetchFor(seed.slug, seed.name, anonymousWatches(nuts0))).flat()
 }
 
 /**

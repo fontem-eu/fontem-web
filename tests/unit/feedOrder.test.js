@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { STORY_EVERY, feedKey, interleaveFeed } from '../../src/utils/feedOrder.js'
+import { LATE_EVERY, STORY_EVERY, feedKey, interleaveFeed, spreadLate } from '../../src/utils/feedOrder.js'
 
 const briefings = (n) => Array.from({ length: n }, (_, i) => ({ item_id: `b${i}`, _from: 'B' }))
 const stories = (n) => Array.from({ length: n }, (_, i) => ({ id: `s${i}` }))
@@ -86,5 +86,33 @@ describe('interleaveFeed while more stories are still to come', () => {
 
   it('without briefings, shows whatever stories are loaded', () => {
     expect(shape(interleaveFeed([], stories(4), 5, { storiesComplete: false }))).toBe('ssss')
+  })
+})
+
+describe('spreadLate', () => {
+  // Debates are published up to two weeks after they were held.
+  const items = (others, late) => [
+    ...Array.from({ length: others }, (_, i) => ({ item_id: `b${i}` })),
+    ...Array.from({ length: late }, (_, i) => ({ item_id: `d${i}`, late: true })),
+  ]
+  const ids = (out) => out.map((i) => i.item_id).join(' ')
+
+  it('puts one late item after every N others, each kind in its own order', () => {
+    expect(ids(spreadLate(items(5, 2), (i) => i.late, 2))).toBe('b0 b1 d0 b2 b3 d1 b4')
+  })
+
+  it('keeps every item: the late ones left over come last', () => {
+    expect(ids(spreadLate(items(2, 3), (i) => i.late, 2))).toBe('b0 b1 d0 d1 d2')
+  })
+
+  it('leaves a list of one kind as it is', () => {
+    const only = items(3, 0)
+    expect(spreadLate(only, (i) => i.late)).toEqual(only)
+    expect(ids(spreadLate(items(0, 2), (i) => i.late))).toBe('d0 d1')
+    expect(spreadLate([], () => true)).toEqual([])
+  })
+
+  it('shows the first one within the first screen of a phone or two', () => {
+    expect(LATE_EVERY).toBeLessThanOrEqual(5)
   })
 })

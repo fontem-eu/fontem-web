@@ -64,6 +64,9 @@ export const ROUTE_DESCRIPTIONS = {
   '/briefings': 'Browse briefings — curated subjects you can watch to get new findings as they appear.',
   '/petitions': 'Browse and sign public petitions.',
   '/petitions/:id': 'A single petition, with its signatures and status.',
+  '/debates': "Browse the European Parliament's plenary debates, newest first.",
+  '/debates/:id': 'One debate of the European Parliament: who spoke, what was said word for word, and the votes and laws that came of it.',
+  '/politician/:id': 'A politician in the European Parliament: their political group and party, what they said in plenary, the debates they took part in and how they voted.',
 
   '/map': 'Atlas: geographic view of the data by region.',
   '/spending': 'Public spending overview and search.',

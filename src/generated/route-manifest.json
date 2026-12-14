@@ -260,6 +260,17 @@
       "description": "Raw triple counts in the graph store."
     },
     {
+      "path": "/debates",
+      "description": "Browse the European Parliament's plenary debates, newest first."
+    },
+    {
+      "path": "/debates/:id",
+      "params": [
+        "id"
+      ],
+      "description": "One debate of the European Parliament: who spoke, what was said word for word, and the votes and laws that came of it."
+    },
+    {
       "path": "/development",
       "redirects_to": "/communications"
     },
@@ -382,6 +393,13 @@
         "id"
       ],
       "description": "A single petition, with its signatures and status."
+    },
+    {
+      "path": "/politician/:id",
+      "params": [
+        "id"
+      ],
+      "description": "A politician in the European Parliament: their political group and party, what they said in plenary, the debates they took part in and how they voted."
     },
     {
       "path": "/privacy",

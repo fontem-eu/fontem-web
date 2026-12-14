@@ -2126,7 +2126,8 @@
     "ask": "Fråga",
     "more": "Mer",
     "tabs": "Huvudavsnitt",
-    "take_part": "Delta"
+    "take_part": "Delta",
+    "debates": "Debatter"
   },
   "not_found": {
     "back_to_home": "Tillbaka till start",
@@ -2670,7 +2671,6 @@
     "matched": "Matchar: {text}",
     "also_named": "Även: {names}",
     "partial": "Vissa källor svarade inte i tid, så resultat kan saknas.",
-    "speeches": "Anföranden: {n}",
     "votes": "Omröstningar: {n}"
   },
   "share": {
@@ -3833,7 +3833,8 @@
     "themes_title": "Vad Europa köper"
   },
   "briefing_names": {
-    "public_investment": "Offentliga investeringar"
+    "public_investment": "Offentliga investeringar",
+    "eu_parliament": "Europaparlamentets debatter"
   },
   "company_ownership": {
     "load_error": "Ägardata kunde inte laddas.",
@@ -3874,5 +3875,57 @@
     "source_amf": "AMF-anmälan",
     "source_lv": "Lettiskt register",
     "source_inpi": "Franskt register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politiker",
+    "member": "Ledamot av Europaparlamentet",
+    "former_member": "Tidigare ledamot av Europaparlamentet",
+    "earlier": "Tidigare partier och grupper",
+    "official_page": "Sida hos parlamentet",
+    "source_note": "Ur Europaparlamentets offentliga handlingar.",
+    "speeches": "Anföranden",
+    "debates": "Debatter",
+    "votes": "Röstningar",
+    "votes_note": "Omröstningar med namnupprop om hela texter. Handuppräckning lämnar inga namn.",
+    "every_vote": "Ta med omröstningar om ändringsförslag",
+    "position": {
+      "for": "För",
+      "against": "Emot",
+      "abstention": "Avstod"
+    },
+    "outcome": {
+      "adopted": "Antagen",
+      "rejected": "Förkastad",
+      "lapsed": "Bortfallen"
+    },
+    "result": "{for} för, {against} emot, {abstention} avstod",
+    "meant": "Förklarade i efterhand sin avsikt att rösta ”{position}”",
+    "law": "EU-lag: {celex}",
+    "kind": {
+      "written_statement": "Skriftligt",
+      "vote_explanation": "Röstförklaring"
+    },
+    "nothing": "Inget registrerat ännu.",
+    "not_found": "Den posten finns inte.",
+    "load_error": "Det gick inte att läsa in. Försök igen.",
+    "show_all": "Visa allt",
+    "show_less": "Visa mindre",
+    "show_original": "Visa originalet ({language})",
+    "show_translation": "Visa den engelska översättningen",
+    "translated_by_machine": "Maskinöversättning till engelska, publicerad av Europaparlamentet",
+    "translated": "Engelsk översättning publicerad av Europaparlamentet",
+    "official_report": "Officiellt protokoll",
+    "times_spoken": "Antal inlägg: {n}",
+    "n_speakers": "Talare: {n}",
+    "n_speeches": "Anföranden: {n}",
+    "became_law": "Ledde till EU-lag",
+    "debates_title": "Debatter i Europaparlamentet",
+    "debates_sub": "Vad som sägs i plenum, ord för ord, och hur ledamöterna röstar.",
+    "all_debates": "Alla debatter",
+    "who_spoke": "Vilka som talade, per politisk grupp",
+    "no_group": "Kommissionen, rådet och övriga",
+    "laws": "EU-lagen det ledde till",
+    "final_votes": "Så röstade parlamentet",
+    "what_was_said": "Vad som sades"
   }
 }
