@@ -136,6 +136,12 @@ function inOrder(graph, stories) {
   return oneScale.value ? cards.sort((a, b) => b.score - a.score) : cards
 }
 
+// The kinds worth offering: data sets only where the API searches them, and
+// Wikidata items only where it lists them (asked of the stores, an item is a
+// way to find its entity, not a result).
+const offeredTypes = computed(() => ALL_TYPES.filter((tp) => (
+  tp === 'dataset' ? oneScale.value : tp !== 'wikidata' || !oneScale.value)))
+
 // A store stops counting at this many matches.
 const COUNT_CAP = 10_000
 function typeCount(tp) {
@@ -421,7 +427,7 @@ onMounted(async () => {
           <div class="adv-group">
             <span class="adv-group-title">{{ t('search.filter_by_type') }}</span>
             <ul class="facet-list">
-              <li v-for="tp in ALL_TYPES" :key="tp">
+              <li v-for="tp in offeredTypes" :key="tp">
                 <label class="facet-check">
                   <input
                     type="checkbox"

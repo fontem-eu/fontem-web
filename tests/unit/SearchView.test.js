@@ -585,6 +585,16 @@ describe('one list on one scale', () => {
     expect(w.find('[data-testid="result-names"]').text()).toContain('Violac SA')
   })
 
+  it('offers data sets only where they are searched', async () => {
+    searchStories.mockResolvedValue([])
+    for (const [mode, dataset, wikidata] of [['stores', true, false], ['hybrid', false, true]]) {
+      searchGraph.mockResolvedValue(graphPage({ mode }))
+      const { w } = await mountAt({ q: 'violações', types: 'company' })
+      expect(w.find('[data-testid="facet-dataset"]').exists()).toBe(dataset)
+      expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(wikidata)
+    }
+  })
+
   it('says when a source did not answer', async () => {
     searchGraph.mockResolvedValue(graphPage({ partial: ['contract'] }))
     searchStories.mockResolvedValue([])
