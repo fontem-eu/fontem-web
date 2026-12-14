@@ -29,6 +29,7 @@ import AskAnswer from '../components/AskAnswer.vue'
 import { noteMilestone } from '../composables/useOnboarding.js'
 import { useSearchNear } from '../composables/useSearchNear.js'
 import { fetchNutsRegions } from '../api/nuts.js'
+import PoliticianIdentity from '../components/parliament/PoliticianIdentity.vue'
 import { alpha2Of } from '../utils/countryCodes.js'
 import { countryName, flagOf } from '../components/country/countryNames.js'
 
@@ -37,7 +38,7 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
-const GRAPH_TYPES = ['company', 'authority', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'dataset', 'wikidata']
+const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'dataset', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -220,6 +221,7 @@ function cardLink(r) {
   if (r.type === 'company') return { to: `/company/${encodeURIComponent(r.id)}` }
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
   if (r.type === 'person') return { to: `/person/${encodeURIComponent(r.id)}` }
+  if (r.type === 'politician') return { to: `/politician/${encodeURIComponent(r.id)}` }
   if (r.type === 'contract') return { to: contractPath(r.id) }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
   // A cohesion project opens on its own grant page, which names who received
@@ -246,6 +248,10 @@ function originalHint(r) {
   const key = r.type === 'authority' ? 'title_translation.name_hint' : 'title_translation.hint'
   return t(key, { original: r.title_original })
 }
+
+// A politician's card is their own (PoliticianIdentity): initials ringed in
+// their group's colour, the group, the party and the country.
+const politicianOf = (r) => ({ ...r.meta, name: r.title, country: r.country })
 
 // The tag + attributes to render the whole card as its link.
 function cardTag(r) {
@@ -481,7 +487,8 @@ onMounted(async () => {
               :class="{ 'result-card--link': cardLink(r) }"
             >
               <span class="result-type" :class="`type-${r.type}`">{{ t(`search.type.${r.type}`) }}</span>
-              <div class="result-body">
+              <PoliticianIdentity v-if="r.type === 'politician'" :person="politicianOf(r)" class="result-body" />
+              <div v-else class="result-body">
                 <span class="result-title" :title="originalHint(r)">
                   {{ r.title }}
                   <span v-if="cardLink(r)?.external" class="result-ext" aria-hidden="true">↗</span>

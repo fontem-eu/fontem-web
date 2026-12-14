@@ -12,7 +12,7 @@ import { useAssistantOpen } from '../../src/composables/useAssistantOpen.js'
  * places a visitor comes for are now tabs under the thumb. Take part
  * replaced Ask (2026-12-09): the header's bar is where one asks.
  */
-const ROUTES = ['/', '/spending', '/countries', '/country/:code', '/company/:id', '/map', '/petitions', '/petitions/:id']
+const ROUTES = ['/', '/spending', '/countries', '/country/:code', '/company/:id', '/map', '/petitions', '/petitions/:id', '/debates', '/debates/:id', '/politician/:id']
 
 async function mountAt(path) {
   const router = createRouter({
@@ -55,6 +55,9 @@ describe('MobileTabBar', () => {
     expect(current((await mountAt('/company/c1')).wrapper)).toEqual(['tab-spending'])
     expect(current((await mountAt('/petitions')).wrapper)).toEqual(['tab-take-part'])
     expect(current((await mountAt('/petitions/eci-1')).wrapper)).toEqual(['tab-take-part'])
+    for (const path of ['/debates', '/debates/MTG-PL-1', '/politician/22858']) {
+      expect(current((await mountAt(path)).wrapper)).toEqual(['tab-take-part'])
+    }
     // A page none of the tabs leads to marks none of them.
     expect(current((await mountAt('/map')).wrapper)).toEqual([])
   })

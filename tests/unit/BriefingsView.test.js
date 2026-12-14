@@ -265,3 +265,21 @@ describe('BriefingsView — a preview in the reader\'s language', () => {
     expect(w.findAll('[data-testid="items-public-investment"] li')).toHaveLength(2)
   })
 })
+
+describe('BriefingsView — the Parliament\'s debates', () => {
+  it('names the briefing in words of ours and ranks a debate by speakers, not euros', async () => {
+    listBriefings.mockResolvedValue([{
+      id: 'g3', slug: 'eu-parliament', name: 'stored name', description: 'What is debated.', queries: [], default_volume: 5,
+    }])
+    getBriefing.mockResolvedValue({ items: [{
+      ...item('d1'), rank_value: 61, facets: { kind: 'debate', headline: 'Wildfires', speakers: 61, speeches: 74 },
+    }] })
+    const w = await mountView()
+    expect(w.find('[data-testid="briefing-eu-parliament"]').text()).toContain('European Parliament debates')
+    await open(w, 'eu-parliament')
+    const items = w.find('[data-testid="items-eu-parliament"]')
+    expect(items.text()).toContain('Speakers: 61')
+    expect(items.text()).not.toContain('€')
+    expect(items.find('.bf-chip').exists()).toBe(false)
+  })
+})

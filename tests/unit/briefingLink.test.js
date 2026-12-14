@@ -30,6 +30,12 @@ describe('briefingLink', () => {
     expect(to).not.toContain('fontem.eu')
   })
 
+  it('opens a debate here, and refuses a politician without an id', () => {
+    expect(briefingLink({ link: 'https://dargle.eu/debates/MTG-PL-2026-11-25-OJ-ITM-000010' }))
+      .toEqual({ kind: 'internal', to: '/debates/MTG-PL-2026-11-25-OJ-ITM-000010' })
+    expect(briefingLink({ link: 'https://dargle.eu/politician/' })).toEqual({ kind: 'none', to: null })
+  })
+
   it('treats the canonical dargle.eu host as internal', () => {
     expect(briefingLink({ link: 'https://dargle.eu/contract/abc123' }))
       .toEqual({ kind: 'internal', to: '/contract/abc123' })

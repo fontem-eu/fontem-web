@@ -2126,7 +2126,8 @@
     "ask": "Opýtať sa",
     "more": "Viac",
     "tabs": "Hlavné sekcie",
-    "take_part": "Zapojiť sa"
+    "take_part": "Zapojiť sa",
+    "debates": "Rozpravy"
   },
   "not_found": {
     "back_to_home": "Späť na domovskú stránku",
@@ -2643,7 +2644,8 @@
       "legislation": "Legislatíva",
       "petition": "Petície",
       "wikidata": "Wikidata",
-      "dataset": "Súbory údajov"
+      "dataset": "Súbory údajov",
+      "politician": "Politici"
     },
     "region_level": {
       "0": "Krajina…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Čo Európa nakupuje"
   },
   "briefing_names": {
-    "public_investment": "Verejné investície"
+    "public_investment": "Verejné investície",
+    "eu_parliament": "Rozpravy Európskeho parlamentu"
   },
   "company_ownership": {
     "load_error": "Údaje o vlastníctve sa nepodarilo načítať.",
@@ -3869,5 +3872,57 @@
     "source_amf": "Oznámenie AMF",
     "source_lv": "Lotyšský register",
     "source_inpi": "Francúzsky register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politik",
+    "member": "Poslanec Európskeho parlamentu",
+    "former_member": "Bývalý poslanec Európskeho parlamentu",
+    "earlier": "Predchádzajúce strany a skupiny",
+    "official_page": "Stránka v Parlamente",
+    "source_note": "Z verejných záznamov Európskeho parlamentu.",
+    "speeches": "Prejavy",
+    "debates": "Rozpravy",
+    "votes": "Hlasovania",
+    "votes_note": "Hlasovania podľa mien o celých textoch. Hlasovanie zdvihnutím ruky mená nezaznamenáva.",
+    "every_vote": "Zahrnúť hlasovania o pozmeňujúcich návrhoch",
+    "position": {
+      "for": "Za",
+      "against": "Proti",
+      "abstention": "Zdržanie sa"
+    },
+    "outcome": {
+      "adopted": "Prijaté",
+      "rejected": "Zamietnuté",
+      "lapsed": "Bezpredmetné"
+    },
+    "result": "{for} za, {against} proti, {abstention} sa zdržalo",
+    "meant": "Dodatočne vyhlásený úmysel hlasovať „{position}“",
+    "law": "Právo EÚ: {celex}",
+    "kind": {
+      "written_statement": "Písomne",
+      "vote_explanation": "Vysvetlenie hlasovania"
+    },
+    "nothing": "Zatiaľ žiadne záznamy.",
+    "not_found": "Taký záznam neexistuje.",
+    "load_error": "Načítanie zlyhalo. Skúste to znova.",
+    "show_all": "Zobraziť všetko",
+    "show_less": "Zobraziť menej",
+    "show_original": "Zobraziť originál ({language})",
+    "show_translation": "Zobraziť anglický preklad",
+    "translated_by_machine": "Strojový preklad do angličtiny, uverejnený Európskym parlamentom",
+    "translated": "Anglický preklad uverejnený Európskym parlamentom",
+    "official_report": "Oficiálny záznam",
+    "times_spoken": "Počet vystúpení: {n}",
+    "n_speakers": "Rečníci: {n}",
+    "n_speeches": "Prejavy: {n}",
+    "became_law": "Viedlo k právu EÚ",
+    "debates_title": "Rozpravy v Európskom parlamente",
+    "debates_sub": "Čo sa hovorí na plenárnej schôdzi, slovo od slova, a ako poslanci hlasujú.",
+    "all_debates": "Všetky rozpravy",
+    "who_spoke": "Kto hovoril, podľa politických skupín",
+    "no_group": "Komisia, Rada a iní",
+    "laws": "Právny predpis EÚ, ku ktorému to viedlo",
+    "final_votes": "Ako Parlament hlasoval",
+    "what_was_said": "Čo odznelo"
   }
 }

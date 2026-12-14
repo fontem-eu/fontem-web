@@ -2126,7 +2126,8 @@
     "ask": "Demander",
     "more": "Plus",
     "tabs": "Rubriques principales",
-    "take_part": "Participer"
+    "take_part": "Participer",
+    "debates": "Débats"
   },
   "not_found": {
     "back_to_home": "Retour à l'accueil",
@@ -2643,7 +2644,8 @@
       "legislation": "Législation",
       "petition": "Pétitions",
       "wikidata": "Wikidata",
-      "dataset": "Jeux de données"
+      "dataset": "Jeux de données",
+      "politician": "Personnalités politiques"
     },
     "region_level": {
       "0": "Pays…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Ce que l'Europe achète"
   },
   "briefing_names": {
-    "public_investment": "Investissement public"
+    "public_investment": "Investissement public",
+    "eu_parliament": "Débats du Parlement européen"
   },
   "company_ownership": {
     "load_error": "Les données d'actionnariat n'ont pas pu être chargées.",
@@ -3869,5 +3872,57 @@
     "source_amf": "Déclaration AMF",
     "source_lv": "Registre letton",
     "source_inpi": "Registre français (INPI)"
+  },
+  "parliament": {
+    "politician": "Personnalité politique",
+    "member": "Membre du Parlement européen",
+    "former_member": "Ancien membre du Parlement européen",
+    "earlier": "Partis et groupes précédents",
+    "official_page": "Sa page au Parlement",
+    "source_note": "D'après les archives publiques du Parlement européen.",
+    "speeches": "Interventions",
+    "debates": "Débats",
+    "votes": "Votes",
+    "votes_note": "Votes par appel nominal sur des textes entiers. Un vote à main levée ne laisse pas de noms.",
+    "every_vote": "Inclure les votes sur les amendements",
+    "position": {
+      "for": "Pour",
+      "against": "Contre",
+      "abstention": "Abstention"
+    },
+    "outcome": {
+      "adopted": "Adopté",
+      "rejected": "Rejeté",
+      "lapsed": "Caduc"
+    },
+    "result": "{for} pour, {against} contre, {abstention} abstentions",
+    "meant": "A déclaré ensuite avoir voulu voter « {position} »",
+    "law": "Loi de l'UE : {celex}",
+    "kind": {
+      "written_statement": "Par écrit",
+      "vote_explanation": "Explication de vote"
+    },
+    "nothing": "Rien d'enregistré pour l'instant.",
+    "not_found": "Cette entrée n'existe pas.",
+    "load_error": "Le chargement a échoué. Veuillez réessayer.",
+    "show_all": "Tout afficher",
+    "show_less": "Afficher moins",
+    "show_original": "Afficher l'original ({language})",
+    "show_translation": "Afficher la traduction en anglais",
+    "translated_by_machine": "Traduction automatique en anglais, publiée par le Parlement européen",
+    "translated": "Traduction en anglais publiée par le Parlement européen",
+    "official_report": "Compte rendu officiel",
+    "times_spoken": "Prises de parole : {n}",
+    "n_speakers": "Orateurs : {n}",
+    "n_speeches": "Interventions : {n}",
+    "became_law": "A abouti à une loi de l'UE",
+    "debates_title": "Débats au Parlement européen",
+    "debates_sub": "Ce qui se dit en séance plénière, mot pour mot, et comment votent les députés.",
+    "all_debates": "Tous les débats",
+    "who_spoke": "Qui a parlé, par groupe politique",
+    "no_group": "Commission, Conseil et autres",
+    "laws": "La loi de l'UE qui en est issue",
+    "final_votes": "Comment le Parlement a voté",
+    "what_was_said": "Ce qui a été dit"
   }
 }

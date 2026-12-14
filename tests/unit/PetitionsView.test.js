@@ -15,6 +15,9 @@ vi.mock('../../src/api/petitions.js', () => ({
   fetchPetitionDetail: (...a) => fetchPetitionDetail(...a),
 }))
 
+const listDebates = vi.fn()
+vi.mock('../../src/api/parliament.js', () => ({ listDebates: (...a) => listDebates(...a) }))
+
 import PetitionsView from '../../src/views/PetitionsView.vue'
 import PetitionDetailView from '../../src/views/PetitionDetailView.vue'
 import { useLang } from '../../src/composables/useLang.js'
@@ -25,6 +28,8 @@ function makeRouter() {
     routes: [
       { path: '/petitions', component: PetitionsView },
       { path: '/petitions/:id', component: PetitionDetailView },
+      { path: '/debates', component: { template: '<div />' } },
+      { path: '/debates/:id', component: { template: '<div />' } },
     ],
   })
 }
@@ -40,6 +45,7 @@ function stubBySection({ collecting = [], reached = [] }) {
 beforeEach(() => {
   fetchPetitions.mockReset()
   fetchPetitionDetail.mockReset()
+  listDebates.mockReset().mockResolvedValue({ total: 0, results: [] })
 })
 
 describe('PetitionsView', () => {
@@ -97,6 +103,40 @@ describe('PetitionsView', () => {
     await flushPromises()
     expect(fetchPetitions).toHaveBeenCalledWith(
       expect.objectContaining({ statuses: 'ONGOING', sort: 'supporters', limit: 3, offset: 3 }))
+  })
+})
+
+describe('PetitionsView — the Parliament\'s debates', () => {
+  const debates = Array.from({ length: 5 }, (_, i) => ({
+    debate_id: `MTG-PL-${i}`, title: `Debate ${i}`, date: '2026-11-25', speakers: 9, speeches: 9,
+  }))
+  async function mountPetitions() {
+    const router = makeRouter()
+    router.push('/petitions')
+    await router.isReady()
+    const w = mount(PetitionsView, { global: { plugins: [router, makeTestI18n()] } })
+    await flushPromises()
+    return w
+  }
+
+  it('come after the petitions: the latest five, and the way to all of them', async () => {
+    stubBySection({ reached: [{ petition_id: 'ECI(2024)000007', title: 'Stop Destroying Videogames', status: 'ANSWERED' }] })
+    listDebates.mockResolvedValue({ total: 4000, results: debates })
+    const w = await mountPetitions()
+    expect(listDebates).toHaveBeenCalledWith({ limit: 5 })
+    const section = w.find('[data-testid="section-debates"]')
+    expect(section.findAll('[data-testid="debate-row"]')).toHaveLength(5)
+    expect(section.find('[data-testid="more-debates"]').exists()).toBe(false)
+    expect(section.find('[data-testid="all-debates"]').attributes('href')).toBe('/debates')
+    expect(w.text().indexOf('Stop Destroying Videogames')).toBeLessThan(w.text().indexOf('Debate 0'))
+  })
+
+  it('cost the petitions nothing when they cannot be loaded', async () => {
+    stubBySection({ reached: [{ petition_id: 'ECI(2024)000007', title: 'Stop Destroying Videogames', status: 'ANSWERED' }] })
+    listDebates.mockRejectedValue(new Error('down'))
+    const w = await mountPetitions()
+    expect(w.text()).toContain('Stop Destroying Videogames')
+    expect(w.find('[data-testid="failed-debates"]').exists()).toBe(true)
   })
 })
 

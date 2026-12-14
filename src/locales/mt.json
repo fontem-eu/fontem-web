@@ -2126,7 +2126,8 @@
     "ask": "Staqsi",
     "more": "Aktar",
     "tabs": "Taqsimiet ewlenin",
-    "take_part": "Ipparteċipa"
+    "take_part": "Ipparteċipa",
+    "debates": "Dibattiti"
   },
   "not_found": {
     "back_to_home": "Lura lejn id-dar",
@@ -2643,7 +2644,8 @@
       "legislation": "Leġiżlazzjoni",
       "petition": "Petizzjonijiet",
       "wikidata": "Wikidata",
-      "dataset": "Settijiet ta’ data"
+      "dataset": "Settijiet ta’ data",
+      "politician": "Politiċi"
     },
     "region_level": {
       "0": "Pajjiż…",
@@ -3828,7 +3830,8 @@
     "themes_title": "X'qed tixtri l-Ewropa"
   },
   "briefing_names": {
-    "public_investment": "Investiment pubbliku"
+    "public_investment": "Investiment pubbliku",
+    "eu_parliament": "Dibattiti tal-Parlament Ewropew"
   },
   "company_ownership": {
     "load_error": "Id-data dwar is-sjieda ma setgħetx tittella'.",
@@ -3869,5 +3872,57 @@
     "source_amf": "Dikjarazzjoni lill-AMF",
     "source_lv": "Reġistru Latvjan",
     "source_inpi": "Reġistru Franċiż (INPI)"
+  },
+  "parliament": {
+    "politician": "Politiku",
+    "member": "Membru tal-Parlament Ewropew",
+    "former_member": "Eks membru tal-Parlament Ewropew",
+    "earlier": "Partiti u gruppi preċedenti",
+    "official_page": "Il-paġna fil-Parlament",
+    "source_note": "Mir-rekords pubbliċi tal-Parlament Ewropew.",
+    "speeches": "Diskorsi",
+    "debates": "Dibattiti",
+    "votes": "Rekord tal-votazzjonijiet",
+    "votes_note": "Votazzjonijiet b'sejħa tal-ismijiet fuq testi sħaħ. Votazzjoni b'wiri tal-idejn ma tħallix ismijiet.",
+    "every_vote": "Inkludi l-votazzjonijiet fuq l-emendi",
+    "position": {
+      "for": "Favur",
+      "against": "Kontra",
+      "abstention": "Astensjoni"
+    },
+    "outcome": {
+      "adopted": "Adottat",
+      "rejected": "Miċħud",
+      "lapsed": "Skadut"
+    },
+    "result": "{for} favur, {against} kontra, {abstention} astensjonijiet",
+    "meant": "Iddikjarat wara l-intenzjoni li jkun ivvutat “{position}”",
+    "law": "Liġi tal-UE: {celex}",
+    "kind": {
+      "written_statement": "Bil-miktub",
+      "vote_explanation": "Spjegazzjoni tal-vot"
+    },
+    "nothing": "Għadu ma hemm xejn irreġistrat.",
+    "not_found": "Ma hemmx rekord bħal dan.",
+    "load_error": "Ma setax jitgħabba. Erġa' pprova.",
+    "show_all": "Uri kollox",
+    "show_less": "Uri inqas",
+    "show_original": "Uri l-oriġinal ({language})",
+    "show_translation": "Uri t-traduzzjoni bl-Ingliż",
+    "translated_by_machine": "Traduzzjoni awtomatika għall-Ingliż, ippubblikata mill-Parlament Ewropew",
+    "translated": "Traduzzjoni bl-Ingliż ippubblikata mill-Parlament Ewropew",
+    "official_report": "Rapport uffiċjali",
+    "times_spoken": "Drabi li ħa l-kelma: {n}",
+    "n_speakers": "Kelliema: {n}",
+    "n_speeches": "Diskorsi: {n}",
+    "became_law": "Wassal għal liġi tal-UE",
+    "debates_title": "Dibattiti fil-Parlament Ewropew",
+    "debates_sub": "X'jingħad fil-plenarja, kelma b'kelma, u kif jivvutaw il-membri.",
+    "all_debates": "Id-dibattiti kollha",
+    "who_spoke": "Min tkellem, skont il-grupp politiku",
+    "no_group": "Il-Kummissjoni, il-Kunsill u oħrajn",
+    "laws": "Il-liġi tal-UE li wassal għaliha",
+    "final_votes": "Kif ivvota l-Parlament",
+    "what_was_said": "X'intqal"
   }
 }

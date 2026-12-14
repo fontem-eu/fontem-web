@@ -62,6 +62,33 @@ export function interleaveFeed(briefings, stories, every = STORY_EVERY, { storie
   return out
 }
 
+/** Findings between one late item and the next. */
+export const LATE_EVERY = 4
+
+/**
+ * Spread the items of a source that reports late through the others.
+ *
+ * The European Parliament publishes a debate up to two weeks after it. Put
+ * strictly by date, every debate sits under two weeks of contracts, pages
+ * down, and a reader who follows the debates never meets one. So each kind
+ * keeps its own order, newest first, and one late item follows every
+ * `every` others; the date on its card says how old it is.
+ *
+ * @param {object[]} items newest-first
+ * @param {(item: object) => boolean} isLate
+ */
+export function spreadLate(items, isLate, every = LATE_EVERY) {
+  const late = items.filter(isLate)
+  const rest = items.filter((i) => !isLate(i))
+  if (!late.length || !rest.length) return items
+  const out = []
+  rest.forEach((item, i) => {
+    out.push(item)
+    if ((i + 1) % every === 0 && late.length) out.push(late.shift())
+  })
+  return [...out, ...late]
+}
+
 /** Stable key for a feed entry, for `v-for`. */
 export function feedKey(entry) {
   return entry.kind === 'story'

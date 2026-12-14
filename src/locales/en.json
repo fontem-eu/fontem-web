@@ -2126,7 +2126,8 @@
     "ask": "Ask",
     "more": "More",
     "tabs": "Main sections",
-    "take_part": "Take part"
+    "take_part": "Take part",
+    "debates": "Debates"
   },
   "not_found": {
     "back_to_home": "Back to home",
@@ -2643,7 +2644,8 @@
       "legislation": "Legislation",
       "petition": "Petitions",
       "wikidata": "Wikidata",
-      "dataset": "Data sets"
+      "dataset": "Data sets",
+      "politician": "Politicians"
     },
     "region_level": {
       "0": "Country…",
@@ -3828,7 +3830,8 @@
     "themes_title": "What Europe is buying"
   },
   "briefing_names": {
-    "public_investment": "Public investment"
+    "public_investment": "Public investment",
+    "eu_parliament": "European Parliament debates"
   },
   "company_ownership": {
     "load_error": "The ownership data could not be loaded.",
@@ -3869,5 +3872,57 @@
     "source_amf": "AMF declaration",
     "source_lv": "Latvian register",
     "source_inpi": "French register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politician",
+    "member": "Member of the European Parliament",
+    "former_member": "Former member of the European Parliament",
+    "earlier": "Earlier parties and groups",
+    "official_page": "Their page at the Parliament",
+    "source_note": "From the European Parliament's public records.",
+    "speeches": "Speeches",
+    "debates": "Debates",
+    "votes": "Voting record",
+    "votes_note": "Roll-call votes on whole texts. A show of hands leaves no names.",
+    "every_vote": "Include votes on amendments",
+    "position": {
+      "for": "For",
+      "against": "Against",
+      "abstention": "Abstained"
+    },
+    "outcome": {
+      "adopted": "Adopted",
+      "rejected": "Rejected",
+      "lapsed": "Lapsed"
+    },
+    "result": "{for} for, {against} against, {abstention} abstained",
+    "meant": "Declared afterwards: meant to vote “{position}”",
+    "law": "EU law: {celex}",
+    "kind": {
+      "written_statement": "In writing",
+      "vote_explanation": "Explanation of vote"
+    },
+    "nothing": "Nothing on record yet.",
+    "not_found": "There is no such record.",
+    "load_error": "This could not be loaded. Please try again.",
+    "show_all": "Show all",
+    "show_less": "Show less",
+    "show_original": "Show the original ({language})",
+    "show_translation": "Show the English translation",
+    "translated_by_machine": "Machine translation into English, published by the European Parliament",
+    "translated": "English translation published by the European Parliament",
+    "official_report": "Official report",
+    "times_spoken": "Times spoken: {n}",
+    "n_speakers": "Speakers: {n}",
+    "n_speeches": "Speeches: {n}",
+    "became_law": "Led to EU law",
+    "debates_title": "Debates in the European Parliament",
+    "debates_sub": "What is said in plenary, word for word, and how members vote.",
+    "all_debates": "All debates",
+    "who_spoke": "Who spoke, by political group",
+    "no_group": "Commission, Council and others",
+    "laws": "The EU law it led to",
+    "final_votes": "How Parliament voted",
+    "what_was_said": "What was said"
   }
 }

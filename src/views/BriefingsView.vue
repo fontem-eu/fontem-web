@@ -21,6 +21,7 @@ import { isAuthed } from '../api/session.js'
 import NutsRegionInput from '../components/NutsRegionInput.vue'
 import { useNutsRegions } from '../composables/useNutsRegions.js'
 import { briefingLink } from '../utils/briefingLink.js'
+import { briefingName } from '../utils/briefingName.js'
 import { useLang } from '../composables/useLang.js'
 import {
   listBriefings, getBriefing, addWatch, adjustWatch, listMyWatches, unwatch,
@@ -33,7 +34,10 @@ defineOptions({ name: 'BriefingsView' })
 /** Template alias — the destination for one item's card. */
 const linkOf = briefingLink
 
-const { t } = useI18n()
+const i18n = useI18n()
+const { t } = i18n
+/** In the reader's language, where the platform names the briefing. */
+const nameOf = (b) => briefingName(i18n, b.slug, b.name)
 const { regions, load: loadRegions } = useNutsRegions()
 
 /** A subscription's scope, as a place rather than a classification code.
@@ -206,6 +210,15 @@ function fmtDate(iso) {
   return iso ? new Date(iso).toLocaleDateString() : ''
 }
 
+const isDebate = (item) => item.facets?.kind === 'debate'
+/** Where it is; a debate has most of the Union's countries in it. */
+const placesOf = (item) => (isDebate(item) ? [] : item.nuts)
+/** What an item is ranked by: a debate by its speakers, the rest by money. */
+function measureOf(item) {
+  if (isDebate(item)) return t('parliament.n_speakers', { n: item.facets.speakers })
+  return item.rank_value ? fmtValue(item.rank_value) : ''
+}
+
 function fmtValue(value) {
   if (value === null || value === undefined) return ''
   return new Intl.NumberFormat(undefined, {
@@ -233,7 +246,7 @@ function fmtValue(value) {
       <ul v-else class="bf-sub-list">
         <li v-for="{ watch, briefing } in subscriptions" :key="watch.id" class="bf-sub-row">
           <div class="bf-sub-head">
-            <span class="bf-sub-name">{{ briefing.name }}</span>
+            <span class="bf-sub-name">{{ nameOf(briefing) }}</span>
             <span class="bf-chips">
               <span v-for="r in watch.nuts" :key="r" class="bf-chip" :title="r">
                 {{ regionLabel(r) }}
@@ -302,7 +315,7 @@ v-for="b in briefings" :key="b.slug" class="bf-card"
 class="bf-card-head" :data-testid="`briefing-${b.slug}`"
                 :aria-expanded="expanded === b.slug" @click="toggle(b)">
           <span class="bf-card-title">
-            {{ b.name }}
+            {{ nameOf(b) }}
             <span
 v-if="countFor(b)" class="bf-chip is-watching"
                   :data-testid="`watching-${b.slug}`">
@@ -374,8 +387,8 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
               <span v-else class="bf-entry-title" :title="previewHint(item)">{{ previewText(item) }}</span>
               <p class="bf-entry-meta">
                 <time>{{ fmtDate(item.item_time) }}</time>
-                <span v-for="r in item.nuts" :key="r" class="bf-chip">{{ r }}</span>
-                <span v-if="item.rank_value" class="bf-value">{{ fmtValue(item.rank_value) }}</span>
+                <span v-for="r in placesOf(item)" :key="r" class="bf-chip">{{ r }}</span>
+                <span v-if="measureOf(item)" class="bf-value">{{ measureOf(item) }}</span>
               </p>
             </li>
           </ol>
@@ -407,7 +420,7 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
 .bf-card-head:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .bf-card-title { font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
 .bf-card-desc { font-size: 0.83rem; color: var(--muted); grid-column: 1; }
-.bf-caret { grid-row: 1 / span 2; align-self: center; color: var(--muted); }
+.bf-caret { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--muted); }
 .bf-card-body { padding: 0 1rem 1rem; display: grid; gap: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
 .bf-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
 .bf-field { display: grid; gap: 0.3rem; font-size: 0.8rem; color: var(--muted); flex: 1 1 240px; }

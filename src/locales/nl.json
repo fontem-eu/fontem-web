@@ -2126,7 +2126,8 @@
     "ask": "Vragen",
     "more": "Meer",
     "tabs": "Hoofdonderdelen",
-    "take_part": "Meedoen"
+    "take_part": "Meedoen",
+    "debates": "Debatten"
   },
   "not_found": {
     "back_to_home": "Terug naar startpagina",
@@ -2643,7 +2644,8 @@
       "legislation": "Wetgeving",
       "petition": "Petities",
       "wikidata": "Wikidata",
-      "dataset": "Gegevenssets"
+      "dataset": "Gegevenssets",
+      "politician": "Politici"
     },
     "region_level": {
       "0": "Land…",
@@ -3828,7 +3830,8 @@
     "themes_title": "Wat Europa inkoopt"
   },
   "briefing_names": {
-    "public_investment": "Overheidsinvesteringen"
+    "public_investment": "Overheidsinvesteringen",
+    "eu_parliament": "Debatten van het Europees Parlement"
   },
   "company_ownership": {
     "load_error": "De eigendomsgegevens konden niet worden geladen.",
@@ -3869,5 +3872,57 @@
     "source_amf": "AMF-melding",
     "source_lv": "Lets register",
     "source_inpi": "Frans register (INPI)"
+  },
+  "parliament": {
+    "politician": "Politicus",
+    "member": "Lid van het Europees Parlement",
+    "former_member": "Voormalig lid van het Europees Parlement",
+    "earlier": "Eerdere partijen en fracties",
+    "official_page": "Pagina bij het Parlement",
+    "source_note": "Uit de openbare verslagen van het Europees Parlement.",
+    "speeches": "Toespraken",
+    "debates": "Debatten",
+    "votes": "Stemgedrag",
+    "votes_note": "Hoofdelijke stemmingen over hele teksten. Bij handopsteken worden geen namen genoteerd.",
+    "every_vote": "Ook stemmingen over amendementen",
+    "position": {
+      "for": "Voor",
+      "against": "Tegen",
+      "abstention": "Onthouden"
+    },
+    "outcome": {
+      "adopted": "Aangenomen",
+      "rejected": "Verworpen",
+      "lapsed": "Vervallen"
+    },
+    "result": "{for} voor, {against} tegen, {abstention} onthoudingen",
+    "meant": "Verklaarde later ‘{position}’ te hebben willen stemmen",
+    "law": "EU-wet: {celex}",
+    "kind": {
+      "written_statement": "Schriftelijk",
+      "vote_explanation": "Stemverklaring"
+    },
+    "nothing": "Nog niets vastgelegd.",
+    "not_found": "Dit item bestaat niet.",
+    "load_error": "Laden is mislukt. Probeer het opnieuw.",
+    "show_all": "Alles tonen",
+    "show_less": "Minder tonen",
+    "show_original": "Origineel tonen ({language})",
+    "show_translation": "Engelse vertaling tonen",
+    "translated_by_machine": "Machinevertaling in het Engels, gepubliceerd door het Europees Parlement",
+    "translated": "Engelse vertaling, gepubliceerd door het Europees Parlement",
+    "official_report": "Officieel verslag",
+    "times_spoken": "Aantal keer gesproken: {n}",
+    "n_speakers": "Sprekers: {n}",
+    "n_speeches": "Toespraken: {n}",
+    "became_law": "Leidde tot EU-wetgeving",
+    "debates_title": "Debatten in het Europees Parlement",
+    "debates_sub": "Wat er in de plenaire vergadering wordt gezegd, woord voor woord, en hoe de leden stemmen.",
+    "all_debates": "Alle debatten",
+    "who_spoke": "Wie sprak, per fractie",
+    "no_group": "Commissie, Raad en anderen",
+    "laws": "De EU-wet waartoe het leidde",
+    "final_votes": "Hoe het Parlement stemde",
+    "what_was_said": "Wat er werd gezegd"
   }
 }

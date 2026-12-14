@@ -12,6 +12,7 @@ import { describe, it, expect } from 'vitest'
 import { CACHED_VIEWS, viewKey } from '../../src/router/cachedViews.js'
 import FeedView from '../../src/views/FeedView.vue'
 import BriefingsView from '../../src/views/BriefingsView.vue'
+import DebatesView from '../../src/views/DebatesView.vue'
 
 describe('cached views', () => {
   it('FeedView declares the name the include list looks for', () => {
@@ -24,10 +25,15 @@ describe('cached views', () => {
     expect(CACHED_VIEWS).toContain(BriefingsView.name)
   })
 
+  it('DebatesView declares the name the include list looks for', () => {
+    expect(DebatesView.name).toBe('DebatesView')
+    expect(CACHED_VIEWS).toContain(DebatesView.name)
+  })
+
   it('caches only the list views', () => {
     // Detail pages must not be cached: two different contracts share one
     // component, and a cached instance would show the previous contract.
-    expect(CACHED_VIEWS).toEqual(['FeedView', 'BriefingsView'])
+    expect(CACHED_VIEWS).toEqual(['FeedView', 'BriefingsView', 'DebatesView'])
   })
 })
 
