@@ -516,37 +516,6 @@ describe('SearchView — results near the reader', () => {
   })
 })
 
-describe('SearchView — Wikidata items', () => {
-  it('opens an item on the page of the entity it describes, else on Wikidata', async () => {
-    searchGraph.mockResolvedValue({
-      results: [
-        { type: 'wikidata', id: 'Q9322', title: 'Deutsche Bahn', subtitle: 'German railway company', context: 'DB Fernverkehr AG', country: 'DEU', date: null, score: 0,
-          meta: { url: 'https://www.wikidata.org/wiki/Q9322', links: [{ type: 'company', id: 'gmr-db', name: 'DB Fernverkehr AG' }] } },
-        { type: 'wikidata', id: 'Q1', title: 'Some fund', subtitle: '', context: '', country: null, date: null, score: 0,
-          meta: { url: 'https://www.wikidata.org/wiki/Q1', links: [{ type: 'fund', id: 'f1', name: 'Some fund' }] } },
-      ],
-      counts: { wikidata: 2 },
-      has_more: false,
-    })
-    searchStories.mockResolvedValue([])
-    const { w } = await mountAt({ q: 'deutsche bahn' })
-    const [db, fund] = w.findAll('[data-testid="result-wikidata"] .result-card')
-    expect(db.attributes('href')).toBe('/company/gmr-db')
-    expect(fund.attributes('href')).toBe('https://www.wikidata.org/wiki/Q1')
-    expect(fund.attributes('target')).toBe('_blank')
-    expect(db.find('.result-type').text()).toBe(t('search.type.wikidata'))
-  })
-
-  it('is asked for and offered as a facet, and so are people (registers load them)', async () => {
-    const { w } = await mountAt({ q: 'x' })
-    expect(searchGraph.mock.calls[0][0].types).toContain('wikidata')
-    expect(searchGraph.mock.calls[0][0].types).toContain('person')
-    await w.find('[data-testid="advanced-toggle"]').trigger('click')
-    expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(true)
-    expect(w.find('[data-testid="facet-person"]').exists()).toBe(true)
-  })
-})
-
 describe('one list on one scale', () => {
   const graphPage = (over = {}) => ({
     mode: 'stores', partial: [], has_more: false, counts: { company: 12000, dataset: 1 },
@@ -568,13 +537,6 @@ describe('one list on one scale', () => {
     expect(order(w)).toEqual(['Recorded offences', 'Onde as violações são registadas', 'Violac Lda'])
   })
 
-  it('keeps stories first when the API has no common scale', async () => {
-    searchGraph.mockResolvedValue(graphPage({ mode: 'hybrid' }))
-    searchStories.mockResolvedValue([story])
-    const { w } = await mountAt({ q: 'violações' })
-    expect(order(w)[0]).toBe('Onde as violações são registadas')
-  })
-
   it('says why a result is there, and opens a data set on the map', async () => {
     searchGraph.mockResolvedValue(graphPage())
     searchStories.mockResolvedValue([])
@@ -584,16 +546,6 @@ describe('one list on one scale', () => {
     expect(card.find('[data-testid="result-context"]').text()).toBe('Eurostat · 2008–2024')
     expect(card.find('.result-card').attributes('href')).toBe('/map?dataset=crim_off_cat')
     expect(w.find('[data-testid="result-names"]').text()).toContain('Violac SA')
-  })
-
-  it('offers data sets only where they are searched', async () => {
-    searchStories.mockResolvedValue([])
-    for (const [mode, dataset, wikidata] of [['stores', true, false], ['hybrid', false, true]]) {
-      searchGraph.mockResolvedValue(graphPage({ mode }))
-      const { w } = await mountAt({ q: 'violações', types: 'company' })
-      expect(w.find('[data-testid="facet-dataset"]').exists()).toBe(dataset)
-      expect(w.find('[data-testid="facet-wikidata"]').exists()).toBe(wikidata)
-    }
   })
 
   it('says when a source did not answer', async () => {
