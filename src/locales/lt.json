@@ -2050,7 +2050,8 @@
       "privacy": "Kaip Dargle tvarko asmens duomenis: kas saugoma, kiek laiko ir kokios yra jūsų teisės.",
       "sources": "Visi Dargle duomenų šaltiniai: kam ir kaip juos naudojame, su leidėju, licencija ir prašomu citavimu.",
       "sparql": "Teikite SPARQL užklausas atviriesiems duomenų rinkiniams, kurių kopijas laiko Dargle — ES teisei iš EUR-Lex (CELLAR), EuroVoc ir Vikiduomenims.",
-      "spending": "Ieškok ES įmonių, perkančiųjų institucijų, lobistų ir ES finansuojamų projektų. Plius kas didžiu tavo šalyje."
+      "spending": "Ieškok ES įmonių, perkančiųjų institucijų, lobistų ir ES finansuojamų projektų. Plius kas didžiu tavo šalyje.",
+      "debates": "Kas sakoma plenariniame posėdyje, žodis žodin, ir kaip balsuoja nariai."
     },
     "title": {
       "about": "Apie — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Kaip Dargle tvarko asmens duomenis: kas saugoma, kiek laiko ir kokios yra jūsų teisės.",
       "sources": "Duomenų šaltiniai — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Išlaidos — ES viešieji pirkimai Dargle'e"
+      "spending": "Išlaidos — ES viešieji pirkimai Dargle'e",
+      "debates": "Diskusijos Europos Parlamente — Dargle"
     }
   },
   "moderation": {

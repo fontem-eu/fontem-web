@@ -2050,7 +2050,8 @@
       "privacy": "Miten Dargle käsittelee henkilötietoja: mitä säilytetään, kuinka kauan ja mitkä ovat oikeutesi.",
       "sources": "Kaikki Darglen tietolähteet: mihin ja miten käytämme niitä, julkaisija, lisenssi ja pyydetty viittaustapa.",
       "sparql": "Tee SPARQL-kyselyjä Darglen peilaamiin avoimiin aineistoihin — EU-oikeuteen EUR-Lexistä (CELLAR), EuroVociin ja Wikidataan.",
-      "spending": "Etsi EU-yrityksiä, hankintayksiköitä, lobbareita ja EU-rahoitteisia hankkeita. Plus mikä maassasi on suurta."
+      "spending": "Etsi EU-yrityksiä, hankintayksiköitä, lobbareita ja EU-rahoitteisia hankkeita. Plus mikä maassasi on suurta.",
+      "debates": "Mitä täysistunnossa sanotaan, sana sanalta, ja miten jäsenet äänestävät."
     },
     "title": {
       "about": "Tietoja — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Miten Dargle käsittelee henkilötietoja: mitä säilytetään, kuinka kauan ja mitkä ovat oikeutesi.",
       "sources": "Tietolähteet — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Menot — EU:n julkiset hankinnat Dargle"
+      "spending": "Menot — EU:n julkiset hankinnat Dargle",
+      "debates": "Keskustelut Euroopan parlamentissa — Dargle"
     }
   },
   "moderation": {

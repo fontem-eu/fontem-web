@@ -2050,7 +2050,8 @@
       "privacy": "Kuidas Dargle isikuandmeid käsitleb: mida säilitatakse, kui kaua ja millised on teie õigused.",
       "sources": "Kõik Dargle'i andmeallikad: milleks ja kuidas me neid kasutame, koos väljaandja, litsentsi ja soovitud viitega.",
       "sparql": "Päri SPARQL-i kaudu Dargle'i peegeldatud avaandmestikke — ELi õigust EUR-Lexist (CELLAR), EuroVoci ja Wikidatat.",
-      "spending": "Otsi ELi ettevõtteid, hankivaid asutusi, lobiste ja ELi rahastatud projekte. Pluss see, mis on sinu riigis suur."
+      "spending": "Otsi ELi ettevõtteid, hankivaid asutusi, lobiste ja ELi rahastatud projekte. Pluss see, mis on sinu riigis suur.",
+      "debates": "Mida täiskogul öeldakse, sõna-sõnalt, ja kuidas liikmed hääletavad."
     },
     "title": {
       "about": "Teave — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Kuidas Dargle isikuandmeid käsitleb: mida säilitatakse, kui kaua ja millised on teie õigused.",
       "sources": "Andmeallikad — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Kulutused — ELi riigihanked Dargle"
+      "spending": "Kulutused — ELi riigihanked Dargle",
+      "debates": "Arutelud Euroopa Parlamendis — Dargle"
     }
   },
   "moderation": {

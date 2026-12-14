@@ -2050,7 +2050,8 @@
       "privacy": "Conas a láimhseálann Dargle sonraí pearsanta: cad a choinnítear, cé chomh fada, agus do chearta.",
       "sources": "Gach foinse sonraí a úsáideann Dargle: cad chuige agus conas, leis an bhfoilsitheoir, an ceadúnas agus an lua a iarrtar.",
       "sparql": "Déan iarratais SPARQL ar na tacair sonraí oscailte a scáthánaíonn Dargle — dlí an AE ó EUR-Lex (CELLAR), EuroVoc agus Wikidata.",
-      "spending": "Cuardaigh comhlachtaí AE, údaráis chonarthacha, brústocairí agus tionscadail mhaoinithe AE. Móide cad atá mór i do thír."
+      "spending": "Cuardaigh comhlachtaí AE, údaráis chonarthacha, brústocairí agus tionscadail mhaoinithe AE. Móide cad atá mór i do thír.",
+      "debates": "Cad a deirtear sa suí iomlánach, focal ar fhocal, agus conas a vótálann na Feisirí."
     },
     "title": {
       "about": "Maidir le — Dargle",
@@ -2063,7 +2064,8 @@
       "privacy": "Conas a láimhseálann Dargle sonraí pearsanta: cad a choinnítear, cé chomh fada, agus do chearta.",
       "sources": "Foinsí sonraí — Dargle",
       "sparql": "SPARQL — Dargle",
-      "spending": "Caiteachas — soláthar poiblí AE ar Dargle"
+      "spending": "Caiteachas — soláthar poiblí AE ar Dargle",
+      "debates": "Díospóireachtaí i bParlaimint na hEorpa — Dargle"
     }
   },
   "moderation": {
