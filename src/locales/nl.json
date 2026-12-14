@@ -2647,7 +2647,9 @@
       "petition": "Petities",
       "wikidata": "Wikidata",
       "dataset": "Gegevenssets",
-      "politician": "Politici"
+      "politician": "Politici",
+      "debate": "Parlementaire debatten",
+      "procedure": "Wetgevingsprocedures"
     },
     "region_level": {
       "0": "Land…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Gegunde opdrachten: {n}",
     "matched": "Komt overeen met: {text}",
     "also_named": "Ook: {names}",
-    "partial": "Sommige bronnen antwoordden niet op tijd, dus er kunnen resultaten ontbreken."
+    "partial": "Sommige bronnen antwoordden niet op tijd, dus er kunnen resultaten ontbreken.",
+    "votes": "Stemmingen: {n}"
   },
   "share": {
     "add": "Toevoegen",

@@ -38,7 +38,8 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
-const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation', 'dataset', 'wikidata']
+const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
+  'debate', 'procedure', 'dataset', 'wikidata']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -137,11 +138,12 @@ function inOrder(graph, stories) {
   return oneScale.value ? cards.sort((a, b) => b.score - a.score) : cards
 }
 
-// The kinds worth offering: data sets only where the API searches them, and
-// Wikidata items only where it lists them (asked of the stores, an item is a
-// way to find its entity, not a result).
+// The kinds worth offering: some only where the API asks the stores
+// themselves, and Wikidata items only where it does not (asked of the stores,
+// an item is a way to find its entity, not a result).
+const STORES_ONLY = ['debate', 'procedure', 'dataset']
 const offeredTypes = computed(() => ALL_TYPES.filter((tp) => (
-  tp === 'dataset' ? oneScale.value : tp !== 'wikidata' || !oneScale.value)))
+  STORES_ONLY.includes(tp) ? oneScale.value : tp !== 'wikidata' || !oneScale.value)))
 
 // A store stops counting at this many matches.
 const COUNT_CAP = 10_000
@@ -177,9 +179,11 @@ function datasetContext({ source, time_min: from, time_max: to } = {}) {
   const years = [from, to].filter(Boolean).map((d) => String(d).slice(0, 4))
   return [PUBLISHERS[source] || source, [...new Set(years)].join('–')].filter(Boolean).join(' · ')
 }
+const count = (n) => new Intl.NumberFormat(locale.value).format(n)
 function cardContext(r) {
   if (r.context) return r.context
   if (r.type === 'dataset') return datasetContext(r.meta)
+  if (r.type === 'debate' && r.meta?.speeches) return t('parliament.n_speeches', { n: count(r.meta.speeches) })
   if (r.type === 'contract' && r.meta?.value_eur) return eur(r.meta.value_eur)
   return ''
 }
@@ -222,6 +226,9 @@ function cardLink(r) {
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
   if (r.type === 'person') return { to: `/person/${encodeURIComponent(r.id)}` }
   if (r.type === 'politician') return { to: `/politician/${encodeURIComponent(r.id)}` }
+  if (r.type === 'debate') return { to: `/debates/${encodeURIComponent(r.id)}` }
+  // A procedure has no page here: its file at the Parliament's observatory.
+  if (r.type === 'procedure' && r.meta?.url) return { href: r.meta.url, external: true }
   if (r.type === 'contract') return { to: contractPath(r.id) }
   if (r.type === 'story') return { to: `/stories/${encodeURIComponent(r.id)}` }
   // A cohesion project opens on its own grant page, which names who received
@@ -502,6 +509,7 @@ onMounted(async () => {
                 <p v-if="cardContext(r)" class="result-context" data-testid="result-context">{{ cardContext(r) }}</p>
                 <p v-if="r.matched" class="result-context" data-testid="result-matched">{{ t('search.matched', { text: r.matched }) }}</p>
                 <p v-else-if="r.other_names?.length" class="result-context" data-testid="result-names">{{ t('search.also_named', { names: r.other_names.join(' · ') }) }}</p>
+                <p v-if="r.type === 'procedure' && r.meta?.votes" class="result-context" data-testid="result-votes">{{ t('search.votes', { n: count(r.meta.votes) }) }}</p>
                 <p v-if="figuresOf(r)" class="result-figures" data-testid="result-figures">{{ figuresOf(r) }}</p>
                 <p class="result-meta">
                   <span v-if="r.country" class="result-country" data-testid="result-country"><span v-if="countryOf(r).flag" aria-hidden="true">{{ countryOf(r).flag + ' ' }}</span>{{ countryOf(r).name }}</span>

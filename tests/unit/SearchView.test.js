@@ -48,6 +48,7 @@ function makeRouter() {
       { path: '/stories/:id', component: { template: '<div/>' } },
       { path: '/lobbyist/:disclosureId', component: { template: '<div/>' } },
       { path: '/petitions/:id', component: { template: '<div/>' } },
+      { path: '/debates/:id', component: { template: '<div/>' } },
       { path: '/map', component: { template: '<div/>' } },
       { path: '/privacy', component: { template: '<div/>' } },
     ],
@@ -607,6 +608,23 @@ describe('one list on one scale', () => {
     searchStories.mockResolvedValue([])
     const { w } = await mountAt({ q: 'violações', types: 'company,dataset' })
     expect(w.find('[data-testid="facet-company"]').element.closest('label').textContent).toContain('12,000+')
+  })
+
+  it('opens a debate here and a procedure at the Parliament', async () => {
+    searchStories.mockResolvedValue([])
+    searchGraph.mockResolvedValue(graphPage({ results: [
+      { type: 'debate', id: 'MTG-PL-2023-03-16-PVCRE-ITM-12', title: 'Animal welfare', subtitle: '', context: '', date: '2023-03-16', score: 2,
+        matched: 'Niels Fuglsang: Animals are sentient', meta: { speeches: 41 } },
+      { type: 'procedure', id: '2025-0419', title: 'Amending Regulation', subtitle: '', context: '2025/0419(COD)', score: 1,
+        meta: { votes: 31, url: 'https://oeil.europarl.europa.eu/p' } },
+    ] }))
+    const { w } = await mountAt({ q: 'animals' })
+    const [debate, procedure] = w.findAll('.result-card')
+    expect(debate.attributes('href')).toBe('/debates/MTG-PL-2023-03-16-PVCRE-ITM-12')
+    expect(debate.text()).toContain(t('parliament.n_speeches', { n: 41 }))
+    expect(debate.text()).toContain('Niels Fuglsang: Animals are sentient')
+    expect(procedure.attributes('href')).toBe('https://oeil.europarl.europa.eu/p')
+    expect(procedure.text()).toContain(t('search.votes', { n: 31 }))
   })
 })
 

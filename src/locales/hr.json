@@ -2647,7 +2647,9 @@
       "petition": "Peticije",
       "wikidata": "Wikidata",
       "dataset": "Skupovi podataka",
-      "politician": "Političari"
+      "politician": "Političari",
+      "debate": "Parlamentarne rasprave",
+      "procedure": "Zakonodavni postupci"
     },
     "region_level": {
       "0": "Država…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Dodijeljeni ugovori: {n}",
     "matched": "Podudara se s: {text}",
     "also_named": "Također: {names}",
-    "partial": "Neki izvori nisu odgovorili na vrijeme pa rezultati mogu biti nepotpuni."
+    "partial": "Neki izvori nisu odgovorili na vrijeme pa rezultati mogu biti nepotpuni.",
+    "votes": "Glasovanja: {n}"
   },
   "share": {
     "add": "Dodaj",

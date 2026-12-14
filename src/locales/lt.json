@@ -2647,7 +2647,9 @@
       "petition": "Peticijos",
       "wikidata": "Wikidata",
       "dataset": "Duomenų rinkiniai",
-      "politician": "Politikai"
+      "politician": "Politikai",
+      "debate": "Parlamento diskusijos",
+      "procedure": "Teisėkūros procedūros"
     },
     "region_level": {
       "0": "Šalis…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Skirtos sutartys: {n}",
     "matched": "Atitinka: {text}",
     "also_named": "Taip pat: {names}",
-    "partial": "Kai kurie šaltiniai laiku neatsakė, todėl gali trūkti rezultatų."
+    "partial": "Kai kurie šaltiniai laiku neatsakė, todėl gali trūkti rezultatų.",
+    "votes": "Balsavimai: {n}"
   },
   "share": {
     "add": "Pridėti",

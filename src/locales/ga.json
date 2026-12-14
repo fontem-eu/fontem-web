@@ -2647,7 +2647,9 @@
       "petition": "Achainíocha",
       "wikidata": "Wikidata",
       "dataset": "Tacair sonraí",
-      "politician": "Polaiteoirí"
+      "politician": "Polaiteoirí",
+      "debate": "Díospóireachtaí parlaiminte",
+      "procedure": "Nósanna imeachta reachtacha"
     },
     "region_level": {
       "0": "Tír…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Conarthaí a dámhadh: {n}",
     "matched": "Meaitseálann le: {text}",
     "also_named": "Freisin: {names}",
-    "partial": "Níor fhreagair roinnt foinsí in am, mar sin d’fhéadfadh torthaí a bheith ar iarraidh."
+    "partial": "Níor fhreagair roinnt foinsí in am, mar sin d’fhéadfadh torthaí a bheith ar iarraidh.",
+    "votes": "Vótaí: {n}"
   },
   "share": {
     "add": "Cuir leis",

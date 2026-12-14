@@ -2647,7 +2647,9 @@
       "petition": "Petycje",
       "wikidata": "Wikidata",
       "dataset": "Zbiory danych",
-      "politician": "Politycy"
+      "politician": "Politycy",
+      "debate": "Debaty parlamentarne",
+      "procedure": "Procedury ustawodawcze"
     },
     "region_level": {
       "0": "Kraj…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Udzielone zamówienia: {n}",
     "matched": "Pasuje do: {text}",
     "also_named": "Także: {names}",
-    "partial": "Niektóre źródła nie odpowiedziały na czas, więc może brakować wyników."
+    "partial": "Niektóre źródła nie odpowiedziały na czas, więc może brakować wyników.",
+    "votes": "Głosowania: {n}"
   },
   "share": {
     "add": "Dodaj",

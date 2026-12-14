@@ -2647,7 +2647,9 @@
       "petition": "Petice",
       "wikidata": "Wikidata",
       "dataset": "Datové sady",
-      "politician": "Politici"
+      "politician": "Politici",
+      "debate": "Parlamentní rozpravy",
+      "procedure": "Legislativní postupy"
     },
     "region_level": {
       "0": "Země…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Zadané zakázky: {n}",
     "matched": "Shoda: {text}",
     "also_named": "Také: {names}",
-    "partial": "Některé zdroje neodpověděly včas, výsledky proto mohou být neúplné."
+    "partial": "Některé zdroje neodpověděly včas, výsledky proto mohou být neúplné.",
+    "votes": "Hlasování: {n}"
   },
   "share": {
     "add": "Přidat",

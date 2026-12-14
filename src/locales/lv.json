@@ -2647,7 +2647,9 @@
       "petition": "Petīcijas",
       "wikidata": "Wikidata",
       "dataset": "Datu kopas",
-      "politician": "Politiķi"
+      "politician": "Politiķi",
+      "debate": "Parlamenta debates",
+      "procedure": "Likumdošanas procedūras"
     },
     "region_level": {
       "0": "Valsts…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Piešķirtie līgumi: {n}",
     "matched": "Atbilst: {text}",
     "also_named": "Arī: {names}",
-    "partial": "Daži avoti laikus neatbildēja, tāpēc var trūkt rezultātu."
+    "partial": "Daži avoti laikus neatbildēja, tāpēc var trūkt rezultātu.",
+    "votes": "Balsojumi: {n}"
   },
   "share": {
     "add": "Pievienot",

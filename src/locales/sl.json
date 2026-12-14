@@ -2647,7 +2647,9 @@
       "petition": "Peticije",
       "wikidata": "Wikidata",
       "dataset": "Nabori podatkov",
-      "politician": "Politiki"
+      "politician": "Politiki",
+      "debate": "Parlamentarne razprave",
+      "procedure": "Zakonodajni postopki"
     },
     "region_level": {
       "0": "Država…",
@@ -2670,7 +2672,8 @@
     "contracts_awarded": "Oddana naročila: {n}",
     "matched": "Ujema se z: {text}",
     "also_named": "Tudi: {names}",
-    "partial": "Nekateri viri niso odgovorili pravočasno, zato lahko manjkajo rezultati."
+    "partial": "Nekateri viri niso odgovorili pravočasno, zato lahko manjkajo rezultati.",
+    "votes": "Glasovanja: {n}"
   },
   "share": {
     "add": "Dodaj",
