@@ -64,6 +64,11 @@ describe('PoliticianView', () => {
     expect(by(w, 'politician-status').find('a').attributes('href')).toContain('europarl.europa.eu/meps')
   })
 
+  it('does not call a guest of the Parliament a politician', async () => {
+    api.getPolitician.mockResolvedValue({ ...KELLER, politician: { person_id: '1', name: 'A Guest', public_office: false } })
+    expect(by((await mountAt()).w, 'politician-eyebrow').exists()).toBe(false)
+  })
+
   it('lists only the affiliations that ended as earlier ones', async () => {
     const earlier = by((await mountAt()).w, 'politician-earlier')
     expect(earlier.findAll('li')).toHaveLength(1)

@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   answerHtml, answerPage, authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
-  grantPage, homePage, lobbyistPage, notFoundPage, searchPage, paths,
+  grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage, paths,
 } from '../../src/ssr/pages.js'
 import { classify, looksAutomated } from '../../src/ssr/routes.js'
 import { jsonForScript, renderHead } from '../../src/ssr/head.js'
@@ -238,6 +238,68 @@ describe('authority, contract, lobbyist, grant, country pages', () => {
   })
 })
 
+describe('politician page', () => {
+  const KELLER = {
+    politician: {
+      person_id: '22858', name: 'Fabienne Keller', is_member: true, in_office: true, public_office: true,
+      role: null, country: 'PRT', group: 'Renew', group_name: 'Renew Europe Group', party: 'Ren', party_name: 'Renaissance',
+      groups: [{ code: 'Renew', name: 'Renew Europe Group', start_date: '2024-07-16', end_date: null }],
+      parties: [{ code: 'Agir', name: 'Agir <b>', start_date: '2019-07-02', end_date: '2024-07-15' }],
+      source_url: 'https://www.europarl.europa.eu/meps/en/22858',
+    },
+    counts: { speeches: 103, debates: 88, final_votes: { for: 1883, against: 103, abstention: 31 } },
+  }
+  const LISTS = {
+    speeches: { results: [
+      { date: '2026-11-26', language: 'fr', text: 'Monsieur le Président', text_en: 'Mr President', translation_origin: 'machine',
+        debate: { debate_id: 'MTG-PL-2026-11-26-PVCRE-ITM-5', title: 'Ethical AI' } },
+      { date: '2026-11-25', language: 'fr', text: EVIL, text_en: null, debate: null },
+    ] },
+    debates: { results: [{ debate_id: 'MTG-PL-2026-11-25-PVCRE-ITM-5', date: '2026-11-25', title: 'Own resources' }] },
+    votes: { results: [{ date: '2026-11-26', title: 'Methane', position: 'against', outcome: 'adopted' }] },
+  }
+
+  it('says who they are, what they said and how they voted, and may be indexed', () => {
+    const p = politicianPage(KELLER, LISTS, ctx)
+    expect(p.robots).toBeUndefined()
+    expect(p.canonicalPath).toBe('/politician/22858')
+    expect(p.description).toContain('Fabienne Keller is a member of the European Parliament for Portugal, in the Renew Europe Group')
+    expect(p.html).toContain('103 speeches in 88 debates')
+    expect(p.html).toContain('1,883 for, 103 against, 31 abstained')
+    expect(p.html).toContain('href="/debates/MTG-PL-2026-11-26-PVCRE-ITM-5"')
+    expect(p.html).toContain('<td>Methane</td><td>Against</td><td>adopted</td>')
+    expect(p.html).toContain('Agir &lt;b&gt;, 2019-07-02 to 2024-07-15')
+    expect(p.jsonLd[0]).toMatchObject({ '@type': 'Person', jobTitle: 'Member of the European Parliament', sameAs: ['https://www.europarl.europa.eu/meps/en/22858'] })
+  })
+
+  it('labels a machine translation, and marks words left in their own language', () => {
+    const { html } = politicianPage(KELLER, LISTS, ctx)
+    expect(html).toContain('2026-11-26 (machine translation)</p><p>Mr President</p>')
+    expect(html).toContain('<p lang="fr">&lt;script&gt;')
+    expect(html).not.toContain('<script>alert(1)')
+  })
+
+  it('a former member is not called one now', () => {
+    const p = politicianPage({ ...KELLER, politician: { ...KELLER.politician, in_office: false, role: 'Member of the Commission' } }, {}, ctx)
+    expect(p.description).toContain('Fabienne Keller was a member')
+    expect(p.jsonLd[0].jobTitle).toBe('Member of the Commission')
+  })
+
+  it('a guest of the Parliament stays out of search engines', () => {
+    const guest = { person_id: '1', name: 'A Guest', is_member: false, public_office: false, role: 'Young Slovak born in 2004', groups: [], parties: [] }
+    const p = politicianPage({ politician: guest, counts: { speeches: 1, debates: 0 } }, {}, ctx)
+    expect(p.robots).toBe('noindex')
+    expect(p.jsonLd.some((x) => x['@type'] === 'Person')).toBe(false)
+    expect(p.html).toContain('<dd>1 speech</dd>')
+    // An API that does not say yet who holds an office opens nobody's page.
+    expect(politicianPage({ politician: { ...guest, public_office: undefined } }, {}, ctx).robots).toBe('noindex')
+  })
+
+  it('an unknown one is a 404', () => {
+    expect(politicianPage(null, {}, ctx).status).toBe(404)
+  })
+})
+
 describe('search page', () => {
   const graph = {
     results: [
@@ -308,6 +370,7 @@ describe('every page fits what a results page shows', () => {
       contractPage({ ted_notice_id: 'n', title: long }, ctx),
       lobbyistPage({ disclosure_id: '1', name: long, goals: long }, ctx),
       grantPage({ disclosure_id: 'Q', title: long, description: long }, ctx),
+      politicianPage({ politician: { person_id: '1', name: long, is_member: true } }, {}, ctx),
       searchPage(long, { results: [] }, [], ctx),
       notFoundPage(),
     ]) {
@@ -325,6 +388,7 @@ describe('classify', () => {
     expect(classify('/contract/317645-2017')).toEqual({ kind: 'contract', id: '317645-2017' })
     expect(classify('/lobbyist/123-45')).toEqual({ kind: 'lobbyist', id: '123-45' })
     expect(classify('/grant/Q1')).toEqual({ kind: 'grant', id: 'Q1' })
+    expect(classify('/politician/22858')).toEqual({ kind: 'politician', id: '22858' })
     expect(classify('/country/prt')).toEqual({ kind: 'country', id: 'prt' })
     expect(classify('/stories/s1')).toEqual({ kind: 'story', id: 's1' })
   })

@@ -2,8 +2,8 @@
  * Server-rendered reading pages for the entity routes.
  *
  * What a crawler or an LLM fetcher gets for /company/:id, /authority/:id,
- * /contract/:id, /lobbyist/:id, /grant/:id, /country/:code, /countries,
- * /search and the home page. None of them run JavaScript (Googlebot does,
+ * /contract/:id, /lobbyist/:id, /grant/:id, /politician/:id, /country/:code,
+ * /countries, /search and the home page. None of them run JavaScript (Googlebot does,
  * eventually and on its own budget), so before these existed every one of
  * those URLs answered with an empty shell and the site's title.
  *
@@ -73,6 +73,8 @@ export const paths = {
   story: (id) => `/stories/${seg(id)}`,
   answer: (id) => `/answers/${seg(id)}`,
   petition: (id) => `/petitions/${seg(id)}`,
+  politician: (id) => `/politician/${seg(id)}`,
+  debate: (id) => `/debates/${seg(id)}`,
 }
 
 // ── markup helpers ───────────────────────────────────────────────────
@@ -148,6 +150,7 @@ const NAV = [
 
 const SOURCES_NOTE = 'Built from primary sources: TED (EU public procurement), GLEIF, '
   + 'the EU Transparency Register, Kohesio (EU cohesion funding), the EU sanctions list, '
+  + 'the European Parliament, '
   + 'Eurostat and Wikidata.'
 
 function trail(crumbs) {
@@ -658,6 +661,106 @@ export function lobbyistPage(l, ctx = {}) {
   })
 }
 
+// ── politician ───────────────────────────────────────────────────────
+
+const SIDES = [['for', 'for'], ['against', 'against'], ['abstention', 'abstained']]
+
+/** Who they are, in one sentence: member or former member, country, group
+ *  and party, or the office they spoke from. */
+function politicianSentence(p, country) {
+  if (!p.is_member) {
+    return `${p.name}${p.role ? `, ${p.role},` : ''} has spoken in the European Parliament.`
+  }
+  const parts = [`${p.name} ${p.in_office ? 'is' : 'was'} a member of the European Parliament`]
+  if (country) parts.push(` for ${country}`)
+  if (p.group_name || p.group) parts.push(`, in the ${p.group_name || p.group}`)
+  if (p.party_name || p.party) parts.push(` (national party: ${p.party_name || p.party})`)
+  parts.push('.')
+  if (p.role) parts.push(` Role: ${p.role}.`)
+  return parts.join('')
+}
+
+function politicianCounts(counts) {
+  const votes = counts.final_votes || {}
+  const total = SIDES.reduce((sum, [side]) => sum + (votes[side] || 0), 0)
+  const spoke = `${int(counts.speeches)} ${counts.speeches === 1 ? 'speech' : 'speeches'}`
+  const where = counts.debates ? ` in ${int(counts.debates)} ${plural(counts.debates, 'debate')}` : ''
+  return {
+    said: counts.speeches ? spoke + where : '',
+    voted: total ? SIDES.map(([side, word]) => `${int(votes[side] || 0)} ${word}`).join(', ') : '',
+  }
+}
+
+/** What they said, in English where the Parliament has it, with its word for
+ *  who made the English: most of it is a machine's. */
+function speechItem(s) {
+  const english = s.text_en || ''
+  const where = s.debate ? link(paths.debate(s.debate.debate_id), s.debate.title || 'Debate') + ', ' : ''
+  const note = english && s.translation_origin === 'machine' ? ' (machine translation)' : ''
+  return el('p', where + esc(date(s.date)) + esc(note), ' class="sp-meta"')
+    + paragraph(english || s.text, 700, english ? '' : s.language)
+}
+
+function voteRow(v) {
+  const position = { for: 'For', against: 'Against', abstention: 'Abstained' }[v.position] || ''
+  return [esc(date(v.date)), esc(v.title || ''), esc(position), esc(v.outcome || '')]
+}
+
+function politicianJsonLd(p) {
+  const org = (name) => (name ? { '@type': 'Organization', name } : null)
+  return compact({
+    '@context': SCHEMA,
+    '@type': 'Person',
+    name: p.name,
+    url: CANONICAL + paths.politician(p.person_id),
+    jobTitle: p.role || (p.in_office ? 'Member of the European Parliament' : ''),
+    memberOf: [org(p.group_name), org(p.party_name)].filter(Boolean),
+    sameAs: isHttp(p.source_url) ? [p.source_url] : null,
+  })
+}
+
+/**
+ * A politician's public record. `public_office` false is someone who is
+ * none: the plenary hears guests too, a Holocaust survivor or a student, and
+ * their page must not be what a search for their name finds.
+ */
+export function politicianPage(profile, { speeches, debates, votes } = {}, ctx = {}) {
+  const p = profile?.politician
+  if (!p?.person_id || !p.name) return notFoundPage('politician')
+  const country = countryOf(ctx, p.country)
+  const sentence = politicianSentence(p, country)
+  const { said, voted } = politicianCounts(profile.counts || {})
+  const earlier = [...(p.groups || []), ...(p.parties || [])].filter((m) => m.end_date)
+    .sort((a, b) => b.end_date.localeCompare(a.end_date))
+    .map((m) => esc(`${m.name || m.code}, ${date(m.start_date)} to ${date(m.end_date)}`))
+  const body = el('h1', esc(p.name)) + lede(sentence)
+    + facts([
+      ['Role', esc(p.role || '')],
+      ['Country', countryLink(ctx, p.country)],
+      ['Political group', esc(p.group_name || p.group || '')],
+      ['National party', esc(p.party_name || p.party || '')],
+      ['In plenary', esc(said)],
+      ['Votes on whole texts', esc(voted)],
+      ['European Parliament', ext(p.source_url, 'Official page')],
+    ])
+    + section('Latest speeches', (speeches?.results || []).map(speechItem).join(''))
+    + section('Latest debates', list((debates?.results || [])
+      .map((d) => link(paths.debate(d.debate_id), d.title || d.debate_id) + esc(`, ${date(d.date)}`))))
+    + section('Latest votes on whole texts',
+      table(['Date', 'Text', 'Their vote', 'Outcome'], (votes?.results || []).map(voteRow)))
+    + section('Earlier groups and parties', list(earlier))
+    + el('p', esc('From the Parliament’s verbatim reports and roll calls. Votes by show of hands leave no names.'), ' class="sp-note"')
+  return page({
+    title: `${p.name} — European Parliament — Dargle`,
+    description: [sentence, said && `On Dargle: ${said}.`].filter(Boolean).join(' '),
+    canonicalPath: paths.politician(p.person_id),
+    robots: p.public_office ? undefined : 'noindex',
+    jsonLd: p.public_office ? [politicianJsonLd(p)] : [],
+    crumbs: [['Dargle', '/'], ['Debates', '/debates'], [p.name, paths.politician(p.person_id)]],
+    body,
+  })
+}
+
 // ── cohesion grant ───────────────────────────────────────────────────
 
 function grantSentence(g, country, who) {
@@ -780,8 +883,8 @@ const RESULT_PATH = {
   cohesion: paths.grant,
   petition: paths.petition,
   dataset: (code) => `/map?dataset=${encodeURIComponent(code)}`,
-  politician: (id) => `/politician/${encodeURIComponent(id)}`,
-  debate: (id) => `/debates/${encodeURIComponent(id)}`,
+  politician: paths.politician,
+  debate: paths.debate,
 }
 
 function resultLink(r, name) {
