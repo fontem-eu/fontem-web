@@ -1114,14 +1114,19 @@ function answerJsonLd(a, rev, url) {
  * app, which has the reader's session, takes it from there. Held answers
  * render but are kept out of indexes; only listed ones carry the QAPage.
  */
+/** The fact check's verdicts as a page without JavaScript says them. */
+const VERDICT_LABEL = {
+  supported: 'Supported', partly_supported: 'Partly supported', missing_context: 'Missing context',
+  not_supported: 'Not supported', cant_check: "Can't check yet", not_a_claim: 'Not a factual claim',
+}
+
 export function answerPage(a) {
   if (!a?.id || !a.question) return notFoundPage('answer')
   const rev = a.current || {}
   const path = paths.answer(a.id)
-  // Each quoted claim and what the data shows about it. Never a verdict:
-  // revisions kept before 2026-11-17 still carry one, and it stays unshown.
-  const claims = (rev.verdicts || []).map((c) => el('strong', esc(c.claim))
-    + (c.summary ? ` — ${esc(c.summary)}` : ''))
+  // Each quoted claim, the fact check's verdict on it and what the data shows.
+  const claims = (rev.verdicts || []).map((c) => (VERDICT_LABEL[c.verdict] ? esc(`${VERDICT_LABEL[c.verdict]}: `) : '')
+    + el('strong', esc(c.claim)) + (c.summary ? ` — ${esc(c.summary)}` : ''))
   const gaps = (rev.gaps || []).map((g) => esc(g.missing) + (g.dataset ? ` (${esc(g.dataset)})` : ''))
   const by = a.anonymous
     ? 'Asked without an account, and published by the person who asked.'

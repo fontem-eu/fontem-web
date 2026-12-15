@@ -3570,6 +3570,14 @@
     "sign_in": "Kirjaudu jatkaaksesi",
     "sign_in_for_more": "Kirjaudu sisään, niin voit kysyä lisää",
     "what_the_data_shows": "Mitä data näyttää",
+    "verdict": {
+      "supported": "Vahvistettu",
+      "partly_supported": "Osittain vahvistettu",
+      "missing_context": "Konteksti puuttuu",
+      "not_supported": "Ei vahvistettu",
+      "cant_check": "Ei vielä tarkistettavissa",
+      "not_a_claim": "Ei faktaväite"
+    },
     "allowance_left_day": "Tänään jäljellä {remaining}/{limit} ilmaista kysymystä",
     "allowance_left_week": "Tällä viikolla jäljellä {remaining}/{limit} ilmaista kysymystä",
     "allowance_left_month": "Tässä kuussa jäljellä {remaining}/{limit} ilmaista kysymystä"

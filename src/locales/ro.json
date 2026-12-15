@@ -3570,6 +3570,14 @@
     "sign_in": "Autentifică-te pentru a continua",
     "sign_in_for_more": "Conectați-vă pentru mai multe",
     "what_the_data_shows": "Ce arată datele",
+    "verdict": {
+      "supported": "Confirmat",
+      "partly_supported": "Parțial confirmat",
+      "missing_context": "Lipsește contextul",
+      "not_supported": "Neconfirmat",
+      "cant_check": "Încă neverificabil",
+      "not_a_claim": "Nu este o afirmație factuală"
+    },
     "allowance_left_day": "Au mai rămas {remaining} din {limit} întrebări gratuite astăzi",
     "allowance_left_week": "Au mai rămas {remaining} din {limit} întrebări gratuite săptămâna aceasta",
     "allowance_left_month": "Au mai rămas {remaining} din {limit} întrebări gratuite luna aceasta"

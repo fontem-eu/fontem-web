@@ -496,25 +496,25 @@ describe('answerPage', () => {
     expect(p.title.length).toBeLessThanOrEqual(60)
   })
 
-  it('shows each claim with what the data shows, and never a verdict', () => {
+  it('shows each claim with its verdict and what the data shows', () => {
     const p = answerPage(ANSWER)
     expect(p.html).toContain('<h2>What the data shows</h2>')
-    expect(p.html).toContain('<li><strong>Most</strong> — Yes.</li>')
-    expect(p.html).not.toContain('Verdicts')
-    expect(p.html).not.toContain('Supported')
-    expect(p.html).not.toContain('supported')
-    // Not in the structured data either, which is what a search engine keeps.
-    expect(JSON.stringify(p.jsonLd)).not.toMatch(/verdict|supported/i)
+    expect(p.html).toContain('<li>Supported: <strong>Most</strong> — Yes.</li>')
   })
 
-  it.each(['supported', 'partly_supported', 'missing_context', 'not_supported', 'cant_check', 'not_a_claim'])(
-    'a kept claim marked %s shows no label', (verdict) => {
-      const p = answerPage({ ...ANSWER, current: { ...ANSWER.current,
-        verdicts: [{ claim: 'A claim', verdict, summary: 'The data.' }] } })
-      expect(p.html).toContain('<li><strong>A claim</strong> — The data.</li>')
-      expect(p.html).not.toContain(verdict)
-      expect(p.html).not.toMatch(/Supported|Missing context|Can't check|Can&#39;t check|Not a factual claim/)
-    })
+  it.each([['not_supported', 'Not supported'], ['cant_check', 'Can&#39;t check yet'],
+    ['missing_context', 'Missing context']])('a claim the check found %s says so', (verdict, label) => {
+    const p = answerPage({ ...ANSWER, current: { ...ANSWER.current,
+      verdicts: [{ claim: 'A claim', verdict, summary: 'The data.' }] } })
+    expect(p.html).toContain(`<li>${label}: <strong>A claim</strong> — The data.</li>`)
+  })
+
+  it('a claim with no verdict, or one not known, has no label', () => {
+    const p = answerPage({ ...ANSWER, current: { ...ANSWER.current,
+      verdicts: [{ claim: 'A claim', summary: 'The data.' }, { claim: 'B', verdict: 'lie' }] } })
+    expect(p.html).toContain('<li><strong>A claim</strong> — The data.</li>')
+    expect(p.html).toContain('<li><strong>B</strong></li>')
+  })
 
   it('a claim without a summary shows the claim alone', () => {
     const p = answerPage({ ...ANSWER, current: { ...ANSWER.current, verdicts: [{ claim: 'Alone' }] } })

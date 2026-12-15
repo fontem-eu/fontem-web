@@ -3570,6 +3570,14 @@
     "sign_in": "Log in om verder te vragen",
     "sign_in_for_more": "Meld u aan voor meer",
     "what_the_data_shows": "Wat de data laten zien",
+    "verdict": {
+      "supported": "Bevestigd",
+      "partly_supported": "Deels bevestigd",
+      "missing_context": "Context ontbreekt",
+      "not_supported": "Niet bevestigd",
+      "cant_check": "Nog niet te controleren",
+      "not_a_claim": "Geen feitelijke bewering"
+    },
     "allowance_left_day": "Vandaag nog {remaining} van {limit} gratis vragen",
     "allowance_left_week": "Deze week nog {remaining} van {limit} gratis vragen",
     "allowance_left_month": "Deze maand nog {remaining} van {limit} gratis vragen"

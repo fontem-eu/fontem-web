@@ -3570,6 +3570,14 @@
     "sign_in": "Inicia sesión para seguir preguntando",
     "sign_in_for_more": "Inicie sesión para más",
     "what_the_data_shows": "Lo que muestran los datos",
+    "verdict": {
+      "supported": "Confirmado",
+      "partly_supported": "Parcialmente confirmado",
+      "missing_context": "Falta contexto",
+      "not_supported": "No confirmado",
+      "cant_check": "Aún no verificable",
+      "not_a_claim": "No es una afirmación factual"
+    },
     "allowance_left_day": "Quedan {remaining} de {limit} preguntas gratuitas hoy",
     "allowance_left_week": "Quedan {remaining} de {limit} preguntas gratuitas esta semana",
     "allowance_left_month": "Quedan {remaining} de {limit} preguntas gratuitas este mes"

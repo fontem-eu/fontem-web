@@ -3570,6 +3570,14 @@
     "sign_in": "Accedi per continuare a chiedere",
     "sign_in_for_more": "Accedi per chiedere di più",
     "what_the_data_shows": "Cosa mostrano i dati",
+    "verdict": {
+      "supported": "Confermato",
+      "partly_supported": "Parzialmente confermato",
+      "missing_context": "Manca il contesto",
+      "not_supported": "Non confermato",
+      "cant_check": "Non ancora verificabile",
+      "not_a_claim": "Non è un'affermazione fattuale"
+    },
     "allowance_left_day": "{remaining} domande gratuite su {limit} rimaste oggi",
     "allowance_left_week": "{remaining} domande gratuite su {limit} rimaste questa settimana",
     "allowance_left_month": "{remaining} domande gratuite su {limit} rimaste questo mese"

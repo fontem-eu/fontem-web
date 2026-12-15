@@ -3570,6 +3570,14 @@
     "sign_in": "Sign in to keep asking",
     "sign_in_for_more": "Sign in for more",
     "what_the_data_shows": "What the data shows",
+    "verdict": {
+      "supported": "Supported",
+      "partly_supported": "Partly supported",
+      "missing_context": "Missing context",
+      "not_supported": "Not supported",
+      "cant_check": "Can't check yet",
+      "not_a_claim": "Not a factual claim"
+    },
     "allowance_left_day": "{remaining} of {limit} free questions left today",
     "allowance_left_week": "{remaining} of {limit} free questions left this week",
     "allowance_left_month": "{remaining} of {limit} free questions left this month"

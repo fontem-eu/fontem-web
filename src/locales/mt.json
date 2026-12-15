@@ -3570,6 +3570,14 @@
     "sign_in": "Idħol biex tkompli tistaqsi",
     "sign_in_for_more": "Idħol biex tistaqsi aktar",
     "what_the_data_shows": "X'turi d-dejta",
+    "verdict": {
+      "supported": "Ikkonfermat",
+      "partly_supported": "Ikkonfermat parzjalment",
+      "missing_context": "Nieqes il-kuntest",
+      "not_supported": "Mhux ikkonfermat",
+      "cant_check": "Għadu ma jistax jiġi vverifikat",
+      "not_a_claim": "Mhix stqarrija fattwali"
+    },
     "allowance_left_day": "Fadal {remaining} minn {limit} domandi b'xejn illum",
     "allowance_left_week": "Fadal {remaining} minn {limit} domandi b'xejn din il-ġimgħa",
     "allowance_left_month": "Fadal {remaining} minn {limit} domandi b'xejn dan ix-xahar"

@@ -3570,6 +3570,14 @@
     "sign_in": "Piesakieties, lai jautātu tālāk",
     "sign_in_for_more": "Piesakieties, lai jautātu vairāk",
     "what_the_data_shows": "Ko rāda dati",
+    "verdict": {
+      "supported": "Apstiprināts",
+      "partly_supported": "Daļēji apstiprināts",
+      "missing_context": "Trūkst konteksta",
+      "not_supported": "Nav apstiprināts",
+      "cant_check": "Vēl nevar pārbaudīt",
+      "not_a_claim": "Nav faktu apgalvojums"
+    },
     "allowance_left_day": "Šodien atlikuši {remaining} no {limit} bezmaksas jautājumiem",
     "allowance_left_week": "Šonedēļ atlikuši {remaining} no {limit} bezmaksas jautājumiem",
     "allowance_left_month": "Šomēnes atlikuši {remaining} no {limit} bezmaksas jautājumiem"

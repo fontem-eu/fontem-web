@@ -3570,6 +3570,14 @@
     "sign_in": "Συνδεθείτε για να συνεχίσετε",
     "sign_in_for_more": "Συνδεθείτε για περισσότερα",
     "what_the_data_shows": "Τι δείχνουν τα δεδομένα",
+    "verdict": {
+      "supported": "Επιβεβαιώνεται",
+      "partly_supported": "Επιβεβαιώνεται εν μέρει",
+      "missing_context": "Λείπει πλαίσιο",
+      "not_supported": "Δεν επιβεβαιώνεται",
+      "cant_check": "Δεν ελέγχεται ακόμη",
+      "not_a_claim": "Δεν είναι πραγματολογικός ισχυρισμός"
+    },
     "allowance_left_day": "Απομένουν {remaining} από {limit} δωρεάν ερωτήσεις σήμερα",
     "allowance_left_week": "Απομένουν {remaining} από {limit} δωρεάν ερωτήσεις αυτή την εβδομάδα",
     "allowance_left_month": "Απομένουν {remaining} από {limit} δωρεάν ερωτήσεις αυτόν τον μήνα"
