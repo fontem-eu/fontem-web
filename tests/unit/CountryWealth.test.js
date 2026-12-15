@@ -23,6 +23,7 @@ vi.mock('../../src/api/countries.js', () => ({
   listCountries: vi.fn(),
   getCountryWealth: vi.fn(),
   listCountryWealth: vi.fn(),
+  listCountryIndicators: vi.fn(async () => ({})),
   getCountryRrfRecipients: vi.fn(),
   getCountryOwnership: vi.fn(),
 }))
@@ -31,6 +32,7 @@ import * as api from '../../src/api/countries.js'
 import CountryView from '../../src/views/CountryView.vue'
 import CountriesView from '../../src/views/CountriesView.vue'
 import StackedShareBars from '../../src/components/charts/StackedShareBars.vue'
+import { ladder, meanToMedian } from '../../src/utils/wealthLadder.js'
 import { ApiError } from '../../src/api/apiError.js'
 
 const member = (code, iso2, label) => ({
@@ -62,8 +64,9 @@ const FRANCE_ECB = {
   period: '2026-Q1', top10: 0.5464, top5: 0.4084, bottom50: 0.0496, gini: 0.7097,
   median_eur: 174423.68, mean_eur: 438079.53,
   history: [
-    { period: '2025-Q4', top10: 0.541, bottom50: 0.05 },
-    { period: '2026-Q1', top10: 0.5464, top5: 0.4084, bottom50: 0.0496, gini: 0.7097 },
+    { period: '2025-Q4', top10: 0.541, bottom50: 0.05, median_eur: 171000, mean_eur: 431000 },
+    { period: '2026-Q1', top10: 0.5464, top5: 0.4084, bottom50: 0.0496, gini: 0.7097,
+      median_eur: 174423.68, mean_eur: 438079.53 },
   ],
   composition_period: '2026-Q1',
   composition: [
@@ -126,7 +129,7 @@ describe('Wealth tab', () => {
     expect(ru.wrapper.find('[data-testid="country-tab-wealth"]').exists()).toBe(false)
   })
 
-  it('leads with the shares of the top and the bottom, and the average adult', async () => {
+  it('leads with the median adult beside the average, then the shares', async () => {
     const { wrapper } = await mountAt('/country/FRA/wealth')
     expect(api.getCountryWealth).toHaveBeenCalledWith('FRA')
     expect(text(wrapper, 'wealth-kpi-top10')).toContain('Top 10%')
@@ -134,34 +137,51 @@ describe('Wealth tab', () => {
     expect(text(wrapper, 'wealth-kpi-top1')).toContain('27.7%')
     expect(text(wrapper, 'wealth-kpi-bottom50')).toContain('Bottom 50%')
     expect(text(wrapper, 'wealth-kpi-bottom50')).toContain('4.8%')
+    // The median adult: what it takes to enter the middle 40%.
+    expect(text(wrapper, 'wealth-kpi-median')).toContain('Median per adult')
+    expect(text(wrapper, 'wealth-kpi-median')).toContain('€106K')
+    expect(text(wrapper, 'wealth-kpi-median')).toContain('53M adults')
     expect(text(wrapper, 'wealth-kpi-average')).toContain('€277K')
-    expect(text(wrapper, 'wealth-kpi-average')).toContain('53M adults')
+    expect(text(wrapper, 'wealth-kpi-average')).toContain('2.6× the median')
     // The trade page's "data through" chip says nothing about wealth.
     expect(wrapper.text()).not.toContain('Data through')
   })
 
-  it('lists the top group by group: how many people, what it takes to be one', async () => {
+  it('lists groups that do not overlap, adding up to all adults and all wealth', async () => {
     const { wrapper } = await mountAt('/country/FRA/wealth')
     const rows = wrapper.findAll('[data-testid="wealth-groups"] tbody tr').map((r) => r.text())
-    expect(rows[0]).toMatch(/^Bottom 50%/)
+    expect(rows.map((r) => r.match(/^(\S+ [\d.]+%)/)[1])).toEqual(
+      ['Bottom 50%', 'Middle 40%', 'Next 9%', 'Next 0.999%', 'Top 0.001%'])
     expect(rows[0]).toContain('—')
-    expect(rows[1]).toMatch(/^Middle 40%/)
+    // The next 9%: the top 10% without the top 1%, from the top 10%'s threshold.
+    expect(rows[2]).toContain('32.2%')
+    expect(rows[2]).toContain('€557K')
     const top = rows.at(-1)
-    expect(top).toMatch(/^Top 0\.001%/)
     expect(top).toContain('530')
     expect(top).toContain('€798.7M')
     expect(top).toContain('€1.5B')
+    const total = wrapper.find('[data-testid="wealth-groups"] tfoot tr').text()
+    expect(total).toContain('All adults')
+    expect(total).toContain('100%')
   })
 
-  it('sets the adults beside their wealth, bottom to top', async () => {
+  it('zooms into the top: each level adds up to the group it opens', async () => {
     const { wrapper } = await mountAt('/country/FRA/wealth')
-    const split = wrapper.findAllComponents(StackedShareBars)[0]
-    expect(split.props('parts').map((p) => p.label)).toEqual(
-      ['Bottom 50%', 'Middle 40%', 'Next 9%', 'Top 1%'])
-    const [adults, wealth] = split.props('rows')
-    expect(adults.parts.bottom / adults.parts.top).toBeCloseTo(50)
-    // The next 9% hold what the top 10% hold beyond the top 1%.
-    expect(wealth.parts.next / wealth.parts.top).toBeCloseTo((0.5988 - 0.2768) / 0.2768)
+    const all = wrapper.find('[data-testid="wealth-zoom-all"]')
+    expect(all.findAll('.wz-legend li').map((li) => li.text())).toEqual(
+      ['Bottom 50%4.8%', 'Middle 40%35.3%', 'Top 10%59.9%'])
+    const top10 = wrapper.find('[data-testid="wealth-zoom-p90p100"]')
+    expect(top10.text()).toContain('Zoom: Top 10%')
+    expect(top10.findAll('.wz-legend li').map((li) => li.text())).toEqual(['Next 9%32.2%', 'Top 1%27.7%'])
+    // 27.7% of all wealth is 46% of the top 10%'s 59.9%.
+    expect(top10.text()).toContain('The richest tenth of them holds 46% of their wealth')
+    const segs = top10.findAll('.wz-seg')
+    expect(Number(segs[1].element.style.flexGrow)).toBeCloseTo(0.2768 / 0.5988)
+    await segs[1].trigger('focus')
+    const tip = top10.find('.wz-tip').text()
+    expect(tip).toContain('Top 1%')
+    expect(tip).toContain('€2.3M')
+    expect(wrapper.find('[data-testid="wealth-zoom-p99p100"]').text()).toContain('Zoom: Top 1%')
   })
 
   it('charts the shares since the series begin', async () => {
@@ -174,17 +194,35 @@ describe('Wealth tab', () => {
     expect(series[2].points).toEqual([{ x: 2024, y: 0.0484 }])
   })
 
+  it('frames each source apart, saying whom it counts', async () => {
+    const { wrapper } = await mountAt('/country/FRA/wealth')
+    const wid = wrapper.find('[data-testid="wealth-src-wid"]')
+    const ecb = wrapper.find('[data-testid="wealth-src-ecb"]')
+    expect(text(wid, 'wealth-chips-wid')).toContain('Per adult, 20 and over')
+    expect(text(wid, 'wealth-chips-wid')).toContain('Euros at 2025 prices')
+    expect(text(ecb, 'wealth-chips-ecb')).toContain('Per household')
+    expect(text(ecb, 'wealth-chips-ecb')).toContain('Current euros')
+    // Nothing of one source inside the other's frame.
+    expect(wid.find('[data-testid="wealth-ecb-median"]').exists()).toBe(false)
+    expect(ecb.find('[data-testid="wealth-kpi-median"]').exists()).toBe(false)
+  })
+
   it('shows households apart, with what each wealth group owns', async () => {
     const { wrapper } = await mountAt('/country/FRA/wealth')
     expect(wrapper.text()).toContain('Wealth per household, 2026-Q1')
     expect(text(wrapper, 'wealth-ecb-top10')).toContain('54.6%')
     expect(text(wrapper, 'wealth-ecb-median')).toContain('€174K')
+    expect(text(wrapper, 'wealth-ecb-average')).toContain('€438K')
+    expect(text(wrapper, 'wealth-ecb-average')).toContain('2.5× the median')
     expect(text(wrapper, 'wealth-ecb-gini')).toContain('0.71')
-    const composition = wrapper.findAllComponents(StackedShareBars)[1]
+    const means = wrapper.findAllComponents({ name: 'MultiLineChart' })[1]
+    expect(means.props('series').map((s) => s.name)).toEqual(['Median', 'Average'])
+    expect(means.props('series')[0].points.at(-1)).toEqual({ x: '2026-Q1', y: 174423.68 })
+    const composition = wrapper.findAllComponents(StackedShareBars)[0]
     expect(composition.props('rows').map((r) => r.label)).toEqual(['Bottom 50%', 'Decile 6', 'Top 10%'])
     expect(composition.props('rows')[2].note).toBe('net €2.4M')
     expect(composition.props('parts')[0]).toMatchObject({ key: 'housing', label: 'Housing' })
-    const second = wrapper.findAllComponents({ name: 'MultiLineChart' })[1]
+    const second = wrapper.findAllComponents({ name: 'MultiLineChart' })[2]
     expect(second.props('series').map((s) => s.name)).toEqual(['Top 10%', 'Top 5%', 'Bottom 50%'])
     expect(wrapper.text()).toContain('Source: ECB statistics')
     expect(wrapper.text()).toContain('Source: WID.world')
@@ -269,5 +307,33 @@ describe('StackedShareBars', () => {
     await segs[1].trigger('focus')
     expect(wrapper.find('.ssb-tip').text()).toContain('B')
     expect(wrapper.find('.ssb-tip').text()).toContain('70%')
+  })
+})
+
+describe('wealth ladder', () => {
+  const G = (group, share, adults, average, threshold = null) => ({
+    group, share, adults, average_eur: average, threshold_eur: threshold,
+  })
+
+  it('splits each top group into its richest part and the rest, which add up to it', () => {
+    const { base, zooms, bands } = ladder([
+      G('p0p50', 0.05, 50, 10), G('p50p90', 0.35, 40, 100, 50), G('p90p100', 0.6, 10, 600, 300),
+      G('p99p100', 0.3, 1, 3000, 1500), G('p99.9p100', 0.15, 0.1, 15000, 7000),
+    ])
+    expect(base.map((g) => g.group)).toEqual(['p0p50', 'p50p90', 'p90p100'])
+    expect(zooms.map((z) => [z.parent.group, z.rest.group, z.child.group])).toEqual([
+      ['p90p100', 'p90p99', 'p99p100'], ['p99p100', 'p99p99.9', 'p99.9p100']])
+    const next9 = zooms[0].rest
+    expect(next9.share).toBeCloseTo(0.3)
+    expect(next9.adults).toBe(9)
+    expect(next9.average_eur).toBeCloseTo((600 * 10 - 3000) / 9)
+    expect(next9.threshold_eur).toBe(300)
+    expect(bands.map((g) => g.group)).toEqual(['p0p50', 'p50p90', 'p90p99', 'p99p99.9', 'p99.9p100'])
+    expect(bands.reduce((s, g) => s + g.share, 0)).toBeCloseTo(1)
+  })
+
+  it('says how many times the median the mean is', () => {
+    expect(meanToMedian(276751, 105702)).toBeCloseTo(2.62, 2)
+    expect(meanToMedian(276751, null)).toBeNull()
   })
 })
