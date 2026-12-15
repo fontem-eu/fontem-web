@@ -1,11 +1,12 @@
 /**
  * What the site tells people about where their questions go.
  *
- * The assistant runs on a public Nebius Token Factory endpoint, whose region is
- * "Global": Nebius picks where each request runs and it can be outside the EU.
- * The policy used to say "EU-based AI providers", which reads as a promise about
- * location that nobody here can keep, so it says what actually happens, in every
- * language, in both places a reader meets it.
+ * The assistant runs on Verda (Verda Cloud Oy, Finland) since 2026-12-15, the
+ * owner's choice over Nebius. Verda serves the model from Germany, states that
+ * it neither trains on nor stores what it is sent, and keeps it in memory for at
+ * most two hours (docs.verda.com/inference, trust.verda.com/faq). The policy
+ * says what actually happens, in every language, in both places a reader meets
+ * it, and nothing Verda does not state.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -19,18 +20,20 @@ const locales = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => (
 
 describe('where the assistant sends what you write', () => {
   it.each(locales.map((l) => [l.lang, l.messages]))('%s names the provider, in both places', (_lang, m) => {
-    expect(m.privacy.ai_provider).toContain('Nebius Token Factory')
-    expect(m.privacy.ai_provider).toContain('Nebius B.V')
-    // Not the literal name: Finnish inflects it ("Nebiukselle").
-    expect(m.assist.processing_notice).toMatch(/Nebi/)
+    expect(m.privacy.ai_provider).toContain('Verda Cloud Oy')
+    expect(m.privacy.ai_provider).not.toMatch(/Nebius/)
+    // The stem: Finnish and Estonian inflect it ("Verdalle", "Verdale").
+    expect(m.assist.processing_notice).toMatch(/Verda/)
+    expect(m.provider_keys.builtin_note).toMatch(/Verda/)
   })
 
-  it('says in English that the region is not ours to choose, and what is kept', () => {
+  it('says in English where it is processed, and what is kept', () => {
     const { privacy, assist } = locales.find((l) => l.lang === 'en').messages
-    expect(privacy.ai_provider).toContain('we cannot choose the region')
-    expect(privacy.ai_provider).toContain('outside the EU')
-    expect(privacy.ai_provider).toContain('stored in Finland')
-    expect(assist.processing_notice).toContain('outside the EU')
+    expect(privacy.ai_provider).toContain('in Germany')
+    expect(privacy.ai_provider).toContain('does not store them')
+    expect(privacy.ai_provider).toContain('at most two hours')
+    expect(privacy.ai_provider).toContain('does not use them to train AI models')
+    expect(assist.processing_notice).toContain('in Germany')
   })
 
   it('no longer promises an EU-based provider', () => {

@@ -79,7 +79,7 @@ describe('ProviderKeysCard', () => {
   })
 })
 
-// The built-in model is hosted (Nebius) and the same for everyone. It used to
+// The built-in model is hosted (Verda) and the same for everyone. It used to
 // be a small model on Dargle's own hardware, and the card said so.
 describe('ProviderKeysCard built-in model', () => {
   const HOSTED = { id: 'deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash', tokens_per_second: 60, context_tokens: 131072 }
@@ -95,7 +95,7 @@ describe('ProviderKeysCard built-in model', () => {
     await flushPromises()
     expect(w.get('[data-testid="provider-builtin"]').text()).toContain('DeepSeek V4.1 Flash')
     const text = w.text()
-    expect(text).toContain('Hosted for Dargle by Nebius')
+    expect(text).toContain('Hosted for Dargle by Verda')
     expect(text).toContain("leave Dargle's servers")
     expect(text).not.toMatch(/own hardware|small model|larger model|larger, faster/i)
   })
