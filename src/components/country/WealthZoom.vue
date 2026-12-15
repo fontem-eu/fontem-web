@@ -203,8 +203,8 @@ const isHovered = (level, row) => hover.value?.level === level.key && hover.valu
 .wz-legend strong { font-variant-numeric: tabular-nums; }
 .wz-legend i, .wz-tip i { width: 0.7rem; height: 0.7rem; border-radius: 2px; display: inline-block; }
 /* The band from the part a level opens to the bar below it. */
-.wz-band { display: block; width: calc(100% - 5.1rem); margin-left: 5.1rem; height: 1.4rem; }
-.wz-band { color: var(--muted); }
+.wz-band { display: block; width: calc(100% - 5.1rem); margin-left: 5.1rem; height: 1.4rem;
+  color: var(--muted); }
 .wz-band polygon { fill: currentColor; opacity: 0.16; }
 .wz-tip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); z-index: 5;
   display: flex; flex-direction: column; gap: 0.1rem; white-space: nowrap; pointer-events: none;
