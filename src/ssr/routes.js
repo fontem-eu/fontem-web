@@ -14,6 +14,7 @@ const ENTITY_ROUTES = [
   ['contract', /^\/contract\/([^/]+)\/?$/],
   ['lobbyist', /^\/lobbyist\/([^/]+)\/?$/],
   ['grant', /^\/grant\/([^/]+)\/?$/],
+  ['politician', /^\/politician\/([^/]+)\/?$/],
   ['country', /^\/country\/([^/]+)(?:\/[^/]+)?\/?$/],
 ]
 
@@ -31,8 +32,6 @@ const PRIVATE = [
   // A person a national company register names (Zucman Z2): searchable on
   // Dargle, kept out of search engines until the owner decides otherwise.
   /^\/person\//,
-  // The same for a politician, until the owner decides otherwise.
-  /^\/politician\//,
 ]
 
 function decode(s) {

@@ -105,7 +105,8 @@ const tabs = computed(() => [
 
     <template v-else>
       <header class="pv-head">
-        <p class="pv-eyebrow">{{ t('parliament.politician') }}</p>
+        <!-- Not over a guest of the Parliament, a survivor or a student. -->
+        <p v-if="person.public_office !== false" class="pv-eyebrow" data-testid="politician-eyebrow">{{ t('parliament.politician') }}</p>
         <PoliticianIdentity :person="person" size="page" name-tag="h1" />
         <p class="pv-note" data-testid="politician-status">
           <template v-if="status">{{ status }}. </template>{{ t('parliament.source_note') }}

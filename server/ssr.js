@@ -36,7 +36,7 @@ import { renderHead } from '../src/ssr/head.js'
 import { buildJsonLd } from '../src/ssr/jsonLd.js'
 import {
   answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage, filmPage,
-  grantPage, homePage, lobbyistPage, notFoundPage, searchPage,
+  grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage,
 } from '../src/ssr/pages.js'
 import { classify, looksAutomated } from '../src/ssr/routes.js'
 import { DEFAULT_DRAIN_MS, DEFAULT_GRACE_MS, installShutdown } from './shutdown.js'
@@ -202,6 +202,18 @@ async function buildPage(route, searchParams) {
       return lobbyistPage(await getJson(GRAPH, `/lobbyists/${enc(id)}?lang=en`), ctx)
     case 'grant':
       return grantPage(await getJson(GRAPH, `/cohesion-grants/${enc(id)}?lang=en`), ctx)
+    case 'politician': {
+      // The API answers 422 to anything else, which is no reason for a shell.
+      if (!/^\d{1,10}$/.test(id)) return notFoundPage('politician')
+      const of = `/politicians/${id}`
+      const [profile, speeches, debates, votes] = await Promise.all([
+        getJson(GRAPH, `${of}?lang=en`),
+        optionalJson(GRAPH, `${of}/speeches?limit=5&lang=en`),
+        optionalJson(GRAPH, `${of}/debates?limit=10&lang=en`),
+        optionalJson(GRAPH, `${of}/votes?limit=15&lang=en`),
+      ])
+      return politicianPage(profile, { speeches, debates, votes }, ctx)
+    }
     case 'countries':
       return countriesPage(list)
     case 'film':

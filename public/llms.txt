@@ -14,6 +14,7 @@ Dargle is a citizen initiative, funded by the individuals who develop it. It is 
 - [Public contract](https://dargle.eu/contract/{ted_notice_id}): buyer, supplier, value, award date, procedure, tenders received, link to the TED notice.
 - [Lobbyist](https://dargle.eu/lobbyist/{transparency_register_id}): category, declared lobbying spend, staff, goals, fields of interest, EU legislation followed, link to the register entry.
 - [EU cohesion grant](https://dargle.eu/grant/{kohesio_id}): beneficiaries, EU contribution and total budget, fund, programme, region, link to Kohesio.
+- [Politician](https://dargle.eu/politician/{id}): members of the European Parliament and others in office who spoke there: political group, national party, latest speeches and debates, how they voted. Ids are the Parliament's own. [All debates](https://dargle.eu/debates).
 - [Country](https://dargle.eu/country/{iso_alpha3}): trade in goods with the rest of the world, by year. [All countries](https://dargle.eu/countries).
 - [Data stories](https://dargle.eu/): analyses people have published on the platform, with their sources.
 
