@@ -669,7 +669,8 @@ const SIDES = [['for', 'for'], ['against', 'against'], ['abstention', 'abstained
  *  and party, or the office they spoke from. */
 function politicianSentence(p, country) {
   if (!p.is_member) {
-    return `${p.name}${p.role ? `, ${p.role},` : ''} has spoken in the European Parliament.`
+    const as = p.role ? `, ${p.role},` : ''
+    return p.name + as + ' has spoken in the European Parliament.'
   }
   const parts = [`${p.name} ${p.in_office ? 'is' : 'was'} a member of the European Parliament`]
   if (country) parts.push(` for ${country}`)
