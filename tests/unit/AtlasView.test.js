@@ -14,7 +14,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
+import { createI18n } from 'vue-i18n'
 import { makeTestI18n } from './helpers/i18n.js'
+import de from '../../src/locales/de.json'
+import en from '../../src/locales/en.json'
 
 const { mapInstance } = vi.hoisted(() => ({
   mapInstance: {
@@ -133,7 +136,7 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-async function mountAtlas(initialPath = '/atlas') {
+async function mountAtlas(initialPath = '/atlas', i18n = makeTestI18n()) {
   const { default: AtlasView } = await import('../../src/views/AtlasView.vue')
   const router = createRouter({
     history: createMemoryHistory(),
@@ -142,7 +145,7 @@ async function mountAtlas(initialPath = '/atlas') {
   await router.push(initialPath)
   await router.isReady()
   return mount(AtlasView, {
-    global: { plugins: [router, makeTestI18n()] },
+    global: { plugins: [router, i18n] },
     attachTo: document.body,
   })
 }
@@ -179,6 +182,22 @@ describe('AtlasView — dataset picker', () => {
     expect(labels).toEqual(['Economy', 'Population'])
     // Disabled dataset is excluded
     expect(sel.text()).not.toContain('Disabled')
+    w.unmount()
+  })
+
+  it('names the energy, environment and agriculture themes in the reader\'s language', async () => {
+    globalThis.fetch = makeFetch({ datasets: ['energy', 'environment', 'agriculture'].map((theme) => ({
+      code: `x_${theme}`, label: theme, theme, nuts_levels: [0], time_unit: 'year', enabled: true,
+    })) })
+    const german = createI18n({
+      legacy: false, locale: 'de', fallbackLocale: 'en', messages: { de, en },
+      missingWarn: false, fallbackWarn: false,
+    })
+    const w = await mountAtlas('/atlas', german)
+    await flushPromises()
+    const labels = w.find('[data-testid="atlas-dataset"]').findAll('optgroup')
+      .map((g) => g.attributes('label'))
+    expect(labels).toEqual(['Energie', 'Landwirtschaft', 'Umwelt'])
     w.unmount()
   })
 
