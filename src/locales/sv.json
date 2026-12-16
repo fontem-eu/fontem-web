@@ -3570,6 +3570,14 @@
     "sign_in": "Logga in för att fortsätta fråga",
     "sign_in_for_more": "Logga in för mer",
     "what_the_data_shows": "Vad data visar",
+    "verdict": {
+      "supported": "Bekräftat",
+      "partly_supported": "Delvis bekräftat",
+      "missing_context": "Saknar sammanhang",
+      "not_supported": "Inte bekräftat",
+      "cant_check": "Kan ännu inte kontrolleras",
+      "not_a_claim": "Inte ett faktapåstående"
+    },
     "allowance_left_day": "{remaining} av {limit} kostnadsfria frågor kvar i dag",
     "allowance_left_week": "{remaining} av {limit} kostnadsfria frågor kvar den här veckan",
     "allowance_left_month": "{remaining} av {limit} kostnadsfria frågor kvar den här månaden"

@@ -3570,6 +3570,14 @@
     "sign_in": "Log ind for at spørge videre",
     "sign_in_for_more": "Log ind for mere",
     "what_the_data_shows": "Hvad data viser",
+    "verdict": {
+      "supported": "Bekræftet",
+      "partly_supported": "Delvist bekræftet",
+      "missing_context": "Mangler kontekst",
+      "not_supported": "Ikke bekræftet",
+      "cant_check": "Kan endnu ikke tjekkes",
+      "not_a_claim": "Ikke en faktuel påstand"
+    },
     "allowance_left_day": "{remaining} af {limit} gratis spørgsmål tilbage i dag",
     "allowance_left_week": "{remaining} af {limit} gratis spørgsmål tilbage i denne uge",
     "allowance_left_month": "{remaining} af {limit} gratis spørgsmål tilbage i denne måned"

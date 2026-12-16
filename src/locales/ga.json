@@ -3570,6 +3570,14 @@
     "sign_in": "Sínigh isteach chun leanúint ar aghaidh",
     "sign_in_for_more": "Sínigh isteach le tuilleadh a fháil",
     "what_the_data_shows": "Cad a léiríonn na sonraí",
+    "verdict": {
+      "supported": "Deimhnithe",
+      "partly_supported": "Deimhnithe go páirteach",
+      "missing_context": "Comhthéacs in easnamh",
+      "not_supported": "Gan deimhniú",
+      "cant_check": "Ní féidir é a sheiceáil fós",
+      "not_a_claim": "Ní ráiteas fíorasach é"
+    },
     "allowance_left_day": "{remaining} as {limit} ceist saor in aisce fágtha inniu",
     "allowance_left_week": "{remaining} as {limit} ceist saor in aisce fágtha an tseachtain seo",
     "allowance_left_month": "{remaining} as {limit} ceist saor in aisce fágtha an mhí seo"

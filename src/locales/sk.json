@@ -3570,6 +3570,14 @@
     "sign_in": "Prihláste sa a pýtajte sa ďalej",
     "sign_in_for_more": "Prihláste sa a pýtajte sa viac",
     "what_the_data_shows": "Čo ukazujú dáta",
+    "verdict": {
+      "supported": "Potvrdené",
+      "partly_supported": "Čiastočne potvrdené",
+      "missing_context": "Chýba kontext",
+      "not_supported": "Nepotvrdené",
+      "cant_check": "Zatiaľ nemožno overiť",
+      "not_a_claim": "Nejde o faktické tvrdenie"
+    },
     "allowance_left_day": "Dnes zostáva {remaining} z {limit} bezplatných otázok",
     "allowance_left_week": "Tento týždeň zostáva {remaining} z {limit} bezplatných otázok",
     "allowance_left_month": "Tento mesiac zostáva {remaining} z {limit} bezplatných otázok"

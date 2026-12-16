@@ -3570,6 +3570,14 @@
     "sign_in": "Влезте, за да продължите",
     "sign_in_for_more": "Влезте за още",
     "what_the_data_shows": "Какво показват данните",
+    "verdict": {
+      "supported": "Потвърдено",
+      "partly_supported": "Частично потвърдено",
+      "missing_context": "Липсва контекст",
+      "not_supported": "Не е потвърдено",
+      "cant_check": "Още не може да се провери",
+      "not_a_claim": "Не е фактическо твърдение"
+    },
     "allowance_left_day": "Остават {remaining} от {limit} безплатни въпроса днес",
     "allowance_left_week": "Остават {remaining} от {limit} безплатни въпроса тази седмица",
     "allowance_left_month": "Остават {remaining} от {limit} безплатни въпроса този месец"

@@ -5,9 +5,9 @@
  * charts where the text placed them; how many figures traced to the data; and
  * the data it found missing.
  *
- * No verdict. Dargle shows the data and makes no judgement on a claim, so a
- * claim's `verdict` — still on answers kept before 2026-11-17 — is never
- * rendered, whether or not it is there.
+ * Each claim carries the fact check's verdict (since 2026-12-15): a label in
+ * the reader's language, coloured by what it says. Answers kept from
+ * 2026-11-17 to 2026-12-15 have none, and show the claim and summary alone.
  *
  * One renderer for both places an answer is read: streaming in above the
  * search results (AskAnswer) and kept on its own page (AnswerView). The
@@ -24,6 +24,9 @@ import { sanitizeMarkdown } from '../utils/sanitize.js'
 import { specToPipelineConfig } from '../composables/studioPlot.js'
 import PipelineEmbed from '../widgets/PipelineEmbed.vue'
 import ShareableChart from './charts/ShareableChart.vue'
+
+/** The verdicts a claim can carry; anything else is shown without a label. */
+const VERDICTS = ['supported', 'partly_supported', 'missing_context', 'not_supported', 'cant_check', 'not_a_claim']
 
 const props = defineProps({
   markdown: { type: String, default: '' },
@@ -88,6 +91,12 @@ const segments = computed(() => {
       <span class="ab-claims-title">{{ t('ask.what_the_data_shows') }}</span>
       <ul class="ab-claim-list" data-testid="ask-verdicts">
         <li v-for="(c, i) in verdicts" :key="i" class="ab-claim" data-testid="ask-claim">
+          <span
+            v-if="VERDICTS.includes(c.verdict)"
+            class="verdict-chip"
+            :class="`verdict-chip--${c.verdict}`"
+            :data-testid="`ask-verdict-${c.verdict}`"
+          >{{ t(`ask.verdict.${c.verdict}`) }}</span>
           <strong class="ab-claim-text">{{ c.claim }}</strong>
           <span v-if="c.summary" class="ab-claim-summary">{{ c.summary }}</span>
         </li>
@@ -131,6 +140,10 @@ const segments = computed(() => {
 .ab-claim-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .ab-claim { display: flex; flex-direction: column; gap: 0.15rem; padding-left: 0.6rem; border-left: 2px solid var(--border); }
 .ab-claim-text { font-weight: 600; }
+.verdict-chip { align-self: flex-start; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.verdict-chip--supported { border-color: #2e7d32; color: #2e7d32; }
+.verdict-chip--partly_supported, .verdict-chip--missing_context { border-color: #b26a00; color: #b26a00; }
+.verdict-chip--not_supported { border-color: #c0392b; color: #c0392b; }
 .ab-claim-summary { opacity: 0.85; line-height: 1.5; }
 .ab-text :deep(p) { margin: 0.4rem 0; line-height: 1.55; }
 .ab-text :deep(h2), .ab-text :deep(h3) { font-size: 1rem; margin: 1rem 0 0.3rem; }

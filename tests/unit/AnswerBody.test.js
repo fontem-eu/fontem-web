@@ -109,14 +109,19 @@ describe('AnswerBody claims', () => {
     expect(w.text()).toContain('What the data shows')
   })
 
-  it.each(VERDICTS)('never shows a verdict, even when a kept claim carries %s', (verdict) => {
+  it.each(VERDICTS.map((v, i) => [v, LABELS[i]]))('labels a claim the check found %s', (verdict, label) => {
     const w = claims([{ claim: 'A claim.', verdict, summary: 'What the data holds.' }])
-    expect(w.find('[data-testid="ask-claim"]').text()).toContain('A claim.')
-    expect(w.find('[data-testid="ask-claim"]').text()).toContain('What the data holds.')
-    expect(w.find(`[data-testid="ask-verdict-${verdict}"]`).exists()).toBe(false)
+    const item = w.find('[data-testid="ask-claim"]')
+    expect(item.find(`[data-testid="ask-verdict-${verdict}"]`).text()).toBe(label)
+    expect(item.text()).toContain('A claim.')
+    expect(item.text()).toContain('What the data holds.')
+  })
+
+  it('shows a claim without a verdict, or with one it does not know, without a label', () => {
+    const w = claims([{ claim: 'Old.', summary: 'From 2026-11-20.' }, { claim: 'Odd.', verdict: 'lie', summary: 's' }])
+    expect(w.findAll('[data-testid="ask-claim"]')).toHaveLength(2)
     expect(w.find('.verdict-chip').exists()).toBe(false)
-    expect(w.html()).not.toContain(verdict)
-    for (const label of LABELS) expect(w.text()).not.toContain(label)
+    expect(w.text()).not.toContain('lie')
   })
 
   it('shows nothing for a text with no claims', () => {

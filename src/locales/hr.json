@@ -3570,6 +3570,14 @@
     "sign_in": "Prijavite se za nastavak",
     "sign_in_for_more": "Prijavite se za više",
     "what_the_data_shows": "Što pokazuju podaci",
+    "verdict": {
+      "supported": "Potvrđeno",
+      "partly_supported": "Djelomično potvrđeno",
+      "missing_context": "Nedostaje kontekst",
+      "not_supported": "Nije potvrđeno",
+      "cant_check": "Još se ne može provjeriti",
+      "not_a_claim": "Nije činjenična tvrdnja"
+    },
     "allowance_left_day": "Danas je preostalo {remaining} od {limit} besplatnih pitanja",
     "allowance_left_week": "Ovaj tjedan preostalo je {remaining} od {limit} besplatnih pitanja",
     "allowance_left_month": "Ovaj mjesec preostalo je {remaining} od {limit} besplatnih pitanja"

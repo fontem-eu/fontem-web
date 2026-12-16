@@ -3570,6 +3570,14 @@
     "sign_in": "Logi sisse, et edasi küsida",
     "sign_in_for_more": "Logige sisse, et küsida rohkem",
     "what_the_data_shows": "Mida andmed näitavad",
+    "verdict": {
+      "supported": "Kinnitatud",
+      "partly_supported": "Osaliselt kinnitatud",
+      "missing_context": "Kontekst puudub",
+      "not_supported": "Ei ole kinnitatud",
+      "cant_check": "Veel ei saa kontrollida",
+      "not_a_claim": "Pole faktiväide"
+    },
     "allowance_left_day": "Täna on jäänud {remaining} tasuta küsimust {limit}-st",
     "allowance_left_week": "Sel nädalal on jäänud {remaining} tasuta küsimust {limit}-st",
     "allowance_left_month": "Sel kuul on jäänud {remaining} tasuta küsimust {limit}-st"

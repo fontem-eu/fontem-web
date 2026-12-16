@@ -3570,6 +3570,14 @@
     "sign_in": "Prisijunkite ir klauskite toliau",
     "sign_in_for_more": "Prisijunkite, kad galėtumėte klausti daugiau",
     "what_the_data_shows": "Ką rodo duomenys",
+    "verdict": {
+      "supported": "Patvirtinta",
+      "partly_supported": "Iš dalies patvirtinta",
+      "missing_context": "Trūksta konteksto",
+      "not_supported": "Nepatvirtinta",
+      "cant_check": "Kol kas nepatikrinama",
+      "not_a_claim": "Ne faktinis teiginys"
+    },
     "allowance_left_day": "Šiandien liko {remaining} iš {limit} nemokamų klausimų",
     "allowance_left_week": "Šią savaitę liko {remaining} iš {limit} nemokamų klausimų",
     "allowance_left_month": "Šį mėnesį liko {remaining} iš {limit} nemokamų klausimų"

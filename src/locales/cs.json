@@ -3570,6 +3570,14 @@
     "sign_in": "Přihlaste se a ptejte se dál",
     "sign_in_for_more": "Přihlaste se pro více",
     "what_the_data_shows": "Co ukazují data",
+    "verdict": {
+      "supported": "Potvrzeno",
+      "partly_supported": "Částečně potvrzeno",
+      "missing_context": "Chybí kontext",
+      "not_supported": "Nepotvrzeno",
+      "cant_check": "Zatím nelze ověřit",
+      "not_a_claim": "Nejde o faktické tvrzení"
+    },
     "allowance_left_day": "Dnes zbývá {remaining} z {limit} bezplatných otázek",
     "allowance_left_week": "Tento týden zbývá {remaining} z {limit} bezplatných otázek",
     "allowance_left_month": "Tento měsíc zbývá {remaining} z {limit} bezplatných otázek"
