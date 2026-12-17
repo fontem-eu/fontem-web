@@ -3954,6 +3954,29 @@
     "no_group": "Bizottság, Tanács és mások",
     "laws": "Az ebből született uniós jogszabály",
     "final_votes": "Hogyan szavazott a Parlament",
-    "what_was_said": "Ami elhangzott"
+    "what_was_said": "Ami elhangzott",
+    "checks": {
+      "title": "Tényellenőrzés",
+      "tab": "Tényellenőrzés",
+      "in_speech": "Ellenőrzött állítások: {n}",
+      "in_debate": "A Dargle által ebben a vitában ellenőrzött állítások: {n}",
+      "how": "Hogyan ellenőrizte a Dargle",
+      "note": "A Dargle MI-je ellenőrizte nyilvános adatok alapján. Az ítélet az elhangzottakra vonatkozik, nem a felszólalóra, és tévedhet: mindegyiknél látható, hogyan ellenőrizték.",
+      "tone": {
+        "true": "Alátámasztott",
+        "false": "Nem alátámasztott",
+        "undecided": "Eldöntetlen"
+      },
+      "verdict": {
+        "supported": "Az adatok alátámasztják",
+        "not_supported": "Az adatok nem támasztják alá",
+        "partly_supported": "Részben alátámasztott",
+        "missing_context": "Hiányzik a kontextus",
+        "cant_check": "A Dargle ezt nem tudja ellenőrizni",
+        "out_of_scope": "Nincs a Dargle adataiban",
+        "not_a_claim": "Nem ellenőrizhető állítás"
+      },
+      "open": "{n}. állítás: {verdict}"
+    }
   }
 }

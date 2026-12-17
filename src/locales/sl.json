@@ -3954,6 +3954,29 @@
     "no_group": "Komisija, Svet in drugi",
     "laws": "Zakonodaja EU, do katere je pripeljalo",
     "final_votes": "Kako je glasoval Parlament",
-    "what_was_said": "Kaj je bilo povedano"
+    "what_was_said": "Kaj je bilo povedano",
+    "checks": {
+      "title": "Preverjanje dejstev",
+      "tab": "Preverjanje dejstev",
+      "in_speech": "Preverjene trditve: {n}",
+      "in_debate": "Trditve, ki jih je Dargle preveril v tej razpravi: {n}",
+      "how": "Kako je Dargle to preveril",
+      "note": "Preveril Darglov UI na podlagi javnih podatkov. Ocena se nanaša na izrečeno, ne na govornika, in je lahko napačna: pri vsaki je prikazano, kako je bila preverjena.",
+      "tone": {
+        "true": "Potrjeno",
+        "false": "Nepotrjeno",
+        "undecided": "Neodločeno"
+      },
+      "verdict": {
+        "supported": "Podatki potrjujejo",
+        "not_supported": "Podatki ne potrjujejo",
+        "partly_supported": "Delno potrjeno",
+        "missing_context": "Manjka kontekst",
+        "cant_check": "Dargle tega ne more preveriti",
+        "out_of_scope": "Ni v podatkih Dargla",
+        "not_a_claim": "Ni preverljiva trditev"
+      },
+      "open": "Trditev {n}: {verdict}"
+    }
   }
 }

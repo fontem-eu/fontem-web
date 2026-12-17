@@ -9,8 +9,10 @@ import { makeTestI18n } from './helpers/i18n.js'
 vi.mock('../../src/api/parliament.js', () => ({
   getPolitician: vi.fn(), getPoliticianSpeeches: vi.fn(), getPoliticianDebates: vi.fn(), getPoliticianVotes: vi.fn(),
 }))
+vi.mock('../../src/api/parliamentChecks.js', () => ({ getPoliticianChecks: vi.fn() }))
 
 import * as api from '../../src/api/parliament.js'
+import * as checksApi from '../../src/api/parliamentChecks.js'
 import PoliticianView from '../../src/views/PoliticianView.vue'
 import { ApiError } from '../../src/api/apiError.js'
 
@@ -31,6 +33,12 @@ const SPEECH = { speech_id: 's1', kind: 'speech', date: '2026-11-25', language: 
 const VOTE = { vote_id: 'v1', date: '2026-11-25', title: 'Soil', final: true, position: 'for', votes_for: 1, votes_against: 2, votes_abstention: 3 }
 
 const page = (results, has_more = false) => ({ results, has_more })
+const NONE_CHECKED = { true: 0, false: 0, undecided: 0, checked: 0 }
+const CHECKED = {
+  speech_id: 's1', debate_id: DEBATE.debate_id, date: '2026-12-15', quote: 'Les prix ont augmenté de 30 %.',
+  quote_en: 'Prices rose by 30%.', claim: 'French prices rose by 30% since 2021.', verdict: 'not_supported',
+  tone: 'false', summary: 'HICP: 18.2% from 2021 to 2025.', answer_id: 'a7',
+}
 const by = (w, id) => w.find(`[data-testid="${id}"]`)
 
 beforeEach(() => {
@@ -39,13 +47,15 @@ beforeEach(() => {
   api.getPoliticianSpeeches.mockResolvedValue(page([SPEECH]))
   api.getPoliticianDebates.mockResolvedValue(page([{ ...DEBATE, contributions: 2 }]))
   api.getPoliticianVotes.mockResolvedValue(page([VOTE]))
+  checksApi.getPoliticianChecks.mockResolvedValue({ ...page([]), counts: NONE_CHECKED })
 })
 
 async function mountAt(path = '/politician/22858') {
   const blank = { template: '<div />' }
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/politician/:id', component: PoliticianView }, { path: '/debates/:id', component: blank }],
+    routes: [{ path: '/politician/:id', component: PoliticianView }, { path: '/debates/:id', component: blank },
+      { path: '/answers/:id', component: blank }],
   })
   await router.push(path)
   await router.isReady()
@@ -133,5 +143,37 @@ describe('PoliticianView', () => {
     api.getPolitician.mockRejectedValue(new Error('down'))
     const broken = by((await mountAt()).w, 'politician-missing').text()
     expect(missing).not.toBe(broken)
+  })
+})
+
+describe('PoliticianView fact checks', () => {
+  it('shows how their checked claims fared, by colour, and lists them in a tab', async () => {
+    checksApi.getPoliticianChecks.mockResolvedValue({ ...page([CHECKED]), counts: { true: 3, false: 1, undecided: 4, checked: 8 } })
+    const { w } = await mountAt()
+    expect(by(w, 'politician-checks-true').text()).toBe('Supported: 3')
+    expect(by(w, 'politician-checks-false').text()).toBe('Not supported: 1')
+    expect(by(w, 'politician-checks-undecided').text()).toBe('Undecided: 4')
+    expect(by(w, 'politician-checks').text()).toContain('not about the speaker')
+    await by(w, 'politician-tab-checks').trigger('click')
+    await flushPromises()
+    const item = by(w, 'politician-check')
+    expect(item.text()).toContain('Not supported by the data')
+    expect(item.text()).toContain('French prices rose by 30% since 2021.')
+    expect(item.text()).toContain('Les prix ont augmenté de 30 %.')
+    expect(item.find('a[href="/answers/a7"]').exists()).toBe(true)
+    expect(item.find(`a[href="/debates/${DEBATE.debate_id}"]`).exists()).toBe(true)
+  })
+
+  it('has no score and no tab for someone nothing was checked of', async () => {
+    const { w } = await mountAt()
+    expect(by(w, 'politician-checks').exists()).toBe(false)
+    expect(by(w, 'politician-tab-checks').exists()).toBe(false)
+  })
+
+  it('reads the same when the checks cannot be had', async () => {
+    checksApi.getPoliticianChecks.mockRejectedValue(new Error('down'))
+    const { w } = await mountAt()
+    expect(by(w, 'politician-tally').exists()).toBe(true)
+    expect(by(w, 'politician-checks').exists()).toBe(false)
   })
 })

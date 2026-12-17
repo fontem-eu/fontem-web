@@ -3954,6 +3954,29 @@
     "no_group": "Comissão, Conselho e outros",
     "laws": "A lei da UE a que deu origem",
     "final_votes": "Como votou o Parlamento",
-    "what_was_said": "O que foi dito"
+    "what_was_said": "O que foi dito",
+    "checks": {
+      "title": "Verificações",
+      "tab": "Verificações",
+      "in_speech": "Afirmações verificadas: {n}",
+      "in_debate": "Afirmações verificadas pelo Dargle neste debate: {n}",
+      "how": "Como o Dargle verificou",
+      "note": "Verificado pela IA do Dargle com dados públicos. Um veredito diz respeito ao que foi dito, não a quem o disse, e pode estar errado: cada um mostra como foi verificado.",
+      "tone": {
+        "true": "Confirmado",
+        "false": "Não confirmado",
+        "undecided": "Indeciso"
+      },
+      "verdict": {
+        "supported": "Confirmado pelos dados",
+        "not_supported": "Não confirmado pelos dados",
+        "partly_supported": "Parcialmente confirmado",
+        "missing_context": "Falta contexto",
+        "cant_check": "O Dargle não consegue verificar isto",
+        "out_of_scope": "Fora dos dados do Dargle",
+        "not_a_claim": "Não é uma afirmação verificável"
+      },
+      "open": "Afirmação {n}: {verdict}"
+    }
   }
 }

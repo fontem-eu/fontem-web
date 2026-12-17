@@ -3954,6 +3954,29 @@
     "no_group": "Kommissionen, rådet och övriga",
     "laws": "EU-lagen det ledde till",
     "final_votes": "Så röstade parlamentet",
-    "what_was_said": "Vad som sades"
+    "what_was_said": "Vad som sades",
+    "checks": {
+      "title": "Faktagranskning",
+      "tab": "Faktagranskning",
+      "in_speech": "Granskade påståenden: {n}",
+      "in_debate": "Påståenden som Dargle granskade i den här debatten: {n}",
+      "how": "Så granskade Dargle det",
+      "note": "Granskat av Dargles AI mot offentliga data. Ett utlåtande gäller det som sades, inte talaren, och kan vara fel: vid varje syns hur det granskades.",
+      "tone": {
+        "true": "Stöds",
+        "false": "Stöds inte",
+        "undecided": "Oavgjort"
+      },
+      "verdict": {
+        "supported": "Stöds av data",
+        "not_supported": "Stöds inte av data",
+        "partly_supported": "Stöds delvis",
+        "missing_context": "Sammanhang saknas",
+        "cant_check": "Dargle kan inte granska det",
+        "out_of_scope": "Inte i Dargles data",
+        "not_a_claim": "Inget granskningsbart påstående"
+      },
+      "open": "Påstående {n}: {verdict}"
+    }
   }
 }

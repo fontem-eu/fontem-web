@@ -1,8 +1,9 @@
 <script setup>
 /**
  * A politician: who they are and which group and party they belong to, what
- * they said in the European Parliament, the debates they took part in and
- * how they voted.
+ * they said in the European Parliament, the debates they took part in, how
+ * they voted, and how what they said fared when Dargle checked it against the
+ * data (supported, not supported, or undecided), each check one click away.
  *
  * Everything here is the Parliament's public record. Their life outside it
  * is not: the API holds no birth date, address or contact, and this page
@@ -14,6 +15,7 @@ import { useI18n } from 'vue-i18n'
 import {
   getPolitician, getPoliticianDebates, getPoliticianSpeeches, getPoliticianVotes,
 } from '../api/parliament.js'
+import { getPoliticianChecks } from '../api/parliamentChecks.js'
 import { useLang } from '../composables/useLang.js'
 import { usePagedList } from '../composables/usePagedList.js'
 import DebateRow from '../components/parliament/DebateRow.vue'
@@ -38,7 +40,21 @@ const everyVote = ref(false)
 const speeches = usePagedList((offset) => getPoliticianSpeeches(id.value, { offset }))
 const debates = usePagedList((offset) => getPoliticianDebates(id.value, { offset }))
 const votes = usePagedList((offset) => getPoliticianVotes(id.value, { offset, final: !everyVote.value }))
-const LISTS = { speeches, debates, votes }
+const checks = usePagedList((offset) => getPoliticianChecks(id.value, { offset }))
+const LISTS = { speeches, debates, votes, checks }
+/** Their checked claims by colour (community-api src/parliament_checks). */
+const NO_CHECKS = { true: 0, false: 0, undecided: 0, checked: 0 }
+const checkCounts = ref(NO_CHECKS)
+
+async function loadCheckCounts(mine) {
+  checkCounts.value = NO_CHECKS
+  try {
+    const body = await getPoliticianChecks(mine, { limit: 1 })
+    if (mine === id.value) checkCounts.value = { ...NO_CHECKS, ...body.counts }
+  } catch {
+    // The checks are extra: the page reads the same without them.
+  }
+}
 
 // The tab is in the URL, so a voting record can be linked to.
 const tab = computed(() => (Object.hasOwn(LISTS, route.query.tab) ? route.query.tab : 'speeches'))
@@ -64,6 +80,7 @@ async function load() {
     state.value = 'ready'
     document.title = `${body.politician.name} | Dargle`
     show(tab.value)
+    loadCheckCounts(mine)
   } catch (err) {
     if (mine === id.value) state.value = err?.status === 404 || err?.status === 422 ? 'notfound' : 'error'
   }
@@ -89,10 +106,15 @@ const earlier = computed(() => [...(person.value?.parties || []), ...(person.val
   .filter((m) => m.end_date)
   .sort((a, b) => b.end_date.localeCompare(a.end_date)))
 
+const TONES = ['true', 'false', 'undecided']
+const checkShare = (tone) => `${(100 * checkCounts.value[tone]) / (checkCounts.value.checked || 1)}%`
+
 const tabs = computed(() => [
   { key: 'speeches', label: t('parliament.speeches'), count: counts.value.speeches },
   { key: 'debates', label: t('parliament.debates'), count: counts.value.debates },
   { key: 'votes', label: t('parliament.votes'), count: null },
+  ...(checkCounts.value.checked || tab.value === 'checks'
+    ? [{ key: 'checks', label: t('parliament.checks.tab'), count: checkCounts.value.checked }] : []),
 ])
 </script>
 
@@ -135,6 +157,20 @@ const tabs = computed(() => [
         </p>
       </section>
 
+      <section v-if="checkCounts.checked" class="pv-checks" data-testid="politician-checks" :aria-label="t('parliament.checks.title')">
+        <h2 class="pv-checks-title">{{ t('parliament.checks.title') }}</h2>
+        <div class="pv-bar" aria-hidden="true">
+          <span v-for="tone in TONES" :key="tone" :class="`pv-tone-${tone}`" :style="{ width: checkShare(tone) }" />
+        </div>
+        <p class="pv-legend">
+          <span v-for="tone in TONES" :key="tone" :data-testid="`politician-checks-${tone}`">
+            <span class="pv-key" :class="`pv-tone-${tone}`" aria-hidden="true" />
+            {{ t(`parliament.checks.tone.${tone}`) }}: <strong>{{ number(checkCounts[tone]) }}</strong>
+          </span>
+        </p>
+        <p class="pv-note">{{ t('parliament.checks.note') }}</p>
+      </section>
+
       <div class="pv-tabs" role="tablist" :aria-label="person.name">
         <button
           v-for="x in tabs"
@@ -158,6 +194,18 @@ const tabs = computed(() => [
               <span class="pv-when">{{ dayLabel(item.date, locale) }}<template v-if="item.kind !== 'speech'"> · {{ t(`parliament.kind.${item.kind}`) }}</template></span>
             </p>
             <SpeechText :speech="item" />
+          </div>
+        </PagedList>
+        <PagedList v-else-if="tab === 'checks'" v-slot="{ item }" :list="checks" name="checks">
+          <div class="pv-check" data-testid="politician-check">
+            <p class="pv-check-head">
+              <span class="pv-verdict" :class="`pv-soft-${item.tone}`">{{ t(`parliament.checks.verdict.${item.verdict}`) }}</span>
+              <router-link :to="`/debates/${encodeURIComponent(item.debate_id)}`">{{ dayLabel(item.date, locale) }}</router-link>
+            </p>
+            <p class="pv-check-claim" lang="en">{{ item.claim }}</p>
+            <blockquote v-if="item.quote" class="pv-check-quote">{{ item.quote }}</blockquote>
+            <p v-if="item.summary" class="pv-check-summary" lang="en">{{ item.summary }}</p>
+            <router-link v-if="item.answer_id" class="pv-check-how" :to="`/answers/${encodeURIComponent(item.answer_id)}`">{{ t('parliament.checks.how') }}</router-link>
           </div>
         </PagedList>
         <PagedList v-else-if="tab === 'debates'" v-slot="{ item }" :list="debates" name="debates">
@@ -208,5 +256,21 @@ const tabs = computed(() => [
 .pv-speech-head { display: flex; flex-direction: column; gap: 0.15rem; margin: 0 0 0.6rem; }
 .pv-speech-head a { font-weight: 600; color: var(--text); text-decoration: none; }
 .pv-speech-head a:hover { color: var(--accent); text-decoration: underline; }
+.pv-checks { margin: 0 0 1.5rem; }
+.pv-checks-title { margin: 0 0 0.5rem; font-size: 1rem; }
+.pv-tone-true { background: #3f9a55; }
+.pv-tone-false { background: #c34848; }
+.pv-tone-undecided { background: #8c8f94; }
+.pv-soft-true { background: rgba(63, 154, 85, 0.2); }
+.pv-soft-false { background: rgba(195, 72, 72, 0.2); }
+.pv-soft-undecided { background: rgba(140, 143, 148, 0.22); }
+.pv-check { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; background: var(--surface); }
+.pv-check-head { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; margin: 0 0 0.4rem; font-size: 0.85rem; }
+.pv-check-head a { color: var(--muted); }
+.pv-verdict { padding: 0 0.45rem; border-radius: 4px; font-weight: 600; font-size: 0.8rem; }
+.pv-check-claim { margin: 0 0 0.35rem; font-weight: 600; }
+.pv-check-quote { margin: 0 0 0.35rem; padding-inline-start: 0.7rem; border-inline-start: 3px solid var(--border); font-style: italic; color: var(--muted); }
+.pv-check-summary { margin: 0 0 0.35rem; font-size: 0.88rem; }
+.pv-check-how { font-size: 0.85rem; color: var(--accent); }
 .pv-every { display: inline-flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; font-size: 0.88rem; cursor: pointer; }
 </style>

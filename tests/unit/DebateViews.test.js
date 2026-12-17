@@ -7,8 +7,10 @@ import { makeTestI18n } from './helpers/i18n.js'
 vi.mock('../../src/api/parliament.js', () => ({
   listDebates: vi.fn(), getDebate: vi.fn(), getDebateSpeeches: vi.fn(),
 }))
+vi.mock('../../src/api/parliamentChecks.js', () => ({ getDebateChecks: vi.fn() }))
 
 import * as api from '../../src/api/parliament.js'
+import * as checksApi from '../../src/api/parliamentChecks.js'
 import DebatesView from '../../src/views/DebatesView.vue'
 import DebateView from '../../src/views/DebateView.vue'
 import { ApiError } from '../../src/api/apiError.js'
@@ -32,6 +34,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   api.getDebate.mockResolvedValue(FOUND)
   api.getDebateSpeeches.mockResolvedValue({ results: [SPEECH], has_more: false })
+  checksApi.getDebateChecks.mockResolvedValue({ results: [] })
 })
 
 async function mountAt(path, view) {
@@ -40,6 +43,7 @@ async function mountAt(path, view) {
     routes: [
       { path: '/debates', component: DebatesView }, { path: '/debates/:id', component: DebateView },
       { path: '/politician/:id', component: { template: '<div />' } },
+      { path: '/answers/:id', component: { template: '<div />' } },
     ],
   })
   await router.push(path)
@@ -107,5 +111,29 @@ describe('DebateView', () => {
     api.getDebate.mockRejectedValue(new ApiError(404, 'no such record'))
     const w = await mountAt(`/debates/${ID}`, DebateView)
     expect(by(w, 'debate-missing').text()).toBe('There is no such record.')
+  })
+})
+
+describe('DebateView fact checks', () => {
+  const OTHER = { ...SPEECH, speech_id: 's2', text: 'Merci.', text_en: 'Thank you.' }
+  const CHECK = (tone, verdict) => ({ speech_id: 's1', quote: 'Madame.', quote_en: 'Madam.', claim: 'c', verdict, tone, summary: 's', answer_id: 'a1' })
+
+  it('marks the checked words in each speech, and counts them by colour', async () => {
+    api.getDebateSpeeches.mockResolvedValue({ results: [SPEECH, OTHER], has_more: false })
+    checksApi.getDebateChecks.mockResolvedValue({ results: [CHECK('true', 'supported')] })
+    const w = await mountAt(`/debates/${ID}`, DebateView)
+    expect(checksApi.getDebateChecks).toHaveBeenCalledWith(ID)
+    const speeches = w.findAll('[data-testid="debate-speech"]')
+    expect(speeches[0].findAll('[data-testid="speech-mark"]')).toHaveLength(1)
+    expect(speeches[1].findAll('[data-testid="speech-mark"]')).toHaveLength(0)
+    expect(by(w, 'debate-checks').text()).toContain('Claims Dargle checked in this debate: 1')
+    expect(by(w, 'debate-checks').text()).toContain('Supported: 1')
+  })
+
+  it('reads the same when the checks cannot be had', async () => {
+    checksApi.getDebateChecks.mockRejectedValue(new Error('down'))
+    const w = await mountAt(`/debates/${ID}`, DebateView)
+    expect(w.findAll('[data-testid="debate-speech"]')).toHaveLength(1)
+    expect(by(w, 'debate-checks').exists()).toBe(false)
   })
 })

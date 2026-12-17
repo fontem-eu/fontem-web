@@ -3954,6 +3954,29 @@
     "no_group": "Il-Kummissjoni, il-Kunsill u oħrajn",
     "laws": "Il-liġi tal-UE li wassal għaliha",
     "final_votes": "Kif ivvota l-Parlament",
-    "what_was_said": "X'intqal"
+    "what_was_said": "X'intqal",
+    "checks": {
+      "title": "Verifiki tal-fatti",
+      "tab": "Verifiki tal-fatti",
+      "in_speech": "Stqarrijiet ivverifikati: {n}",
+      "in_debate": "Stqarrijiet ivverifikati minn Dargle f'dan id-dibattitu: {n}",
+      "how": "Kif ivverifikah Dargle",
+      "note": "Ivverifikat mill-IA ta' Dargle abbażi ta' data pubblika. Verdett jirrigwarda dak li ntqal, mhux lill-kelliem, u jista' jkun żbaljat: ma' kull wieħed jidher kif ġie vverifikat.",
+      "tone": {
+        "true": "Ikkonfermat",
+        "false": "Mhux ikkonfermat",
+        "undecided": "Mhux deċiż"
+      },
+      "verdict": {
+        "supported": "Id-data tikkonfermah",
+        "not_supported": "Id-data ma tikkonfermahx",
+        "partly_supported": "Ikkonfermat parzjalment",
+        "missing_context": "Nieqes il-kuntest",
+        "cant_check": "Dargle ma jistax jivverifikah",
+        "out_of_scope": "Mhux fid-data ta' Dargle",
+        "not_a_claim": "Mhix stqarrija verifikabbli"
+      },
+      "open": "Stqarrija {n}: {verdict}"
+    }
   }
 }

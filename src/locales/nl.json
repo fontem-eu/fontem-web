@@ -3954,6 +3954,29 @@
     "no_group": "Commissie, Raad en anderen",
     "laws": "De EU-wet waartoe het leidde",
     "final_votes": "Hoe het Parlement stemde",
-    "what_was_said": "Wat er werd gezegd"
+    "what_was_said": "Wat er werd gezegd",
+    "checks": {
+      "title": "Factchecks",
+      "tab": "Factchecks",
+      "in_speech": "Gecontroleerde beweringen: {n}",
+      "in_debate": "Door Dargle gecontroleerde beweringen in dit debat: {n}",
+      "how": "Hoe Dargle het controleerde",
+      "note": "Gecontroleerd door Dargles AI aan de hand van openbare gegevens. Een oordeel gaat over wat er gezegd is, niet over de spreker, en kan onjuist zijn: bij elk staat hoe het is gecontroleerd.",
+      "tone": {
+        "true": "Ondersteund",
+        "false": "Niet ondersteund",
+        "undecided": "Onbeslist"
+      },
+      "verdict": {
+        "supported": "Ondersteund door de gegevens",
+        "not_supported": "Niet ondersteund door de gegevens",
+        "partly_supported": "Gedeeltelijk ondersteund",
+        "missing_context": "Context ontbreekt",
+        "cant_check": "Dargle kan dit niet controleren",
+        "out_of_scope": "Niet in de gegevens van Dargle",
+        "not_a_claim": "Geen controleerbare bewering"
+      },
+      "open": "Bewering {n}: {verdict}"
+    }
   }
 }

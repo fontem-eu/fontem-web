@@ -3954,6 +3954,29 @@
     "no_group": "An Coimisiún, an Chomhairle agus eile",
     "laws": "Dlí an Aontais a tháinig as",
     "final_votes": "Conas a vótáil an Pharlaimint",
-    "what_was_said": "Cad a dúradh"
+    "what_was_said": "Cad a dúradh",
+    "checks": {
+      "title": "Seiceálacha fíricí",
+      "tab": "Seiceálacha fíricí",
+      "in_speech": "Éilimh a seiceáladh: {n}",
+      "in_debate": "Éilimh a sheiceáil Dargle sa díospóireacht seo: {n}",
+      "how": "Conas a sheiceáil Dargle é",
+      "note": "Arna sheiceáil ag IS Dargle i gcoinne sonraí poiblí. Baineann breithiúnas leis an méid a dúradh, ní leis an gcainteoir, agus d'fhéadfadh sé a bheith mícheart: taispeántar le gach ceann conas a seiceáladh é.",
+      "tone": {
+        "true": "Tacaithe",
+        "false": "Gan tacaíocht",
+        "undecided": "Gan chinneadh"
+      },
+      "verdict": {
+        "supported": "Tacaíonn na sonraí leis",
+        "not_supported": "Ní thacaíonn na sonraí leis",
+        "partly_supported": "Tacaíocht pháirteach",
+        "missing_context": "Comhthéacs in easnamh",
+        "cant_check": "Ní féidir le Dargle é seo a sheiceáil",
+        "out_of_scope": "Níl sé i sonraí Dargle",
+        "not_a_claim": "Ní éileamh insheiceáilte é"
+      },
+      "open": "Éileamh {n}: {verdict}"
+    }
   }
 }
