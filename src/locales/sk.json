@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle to nemôže overiť",
         "out_of_scope": "Mimo údajov Dargle",
         "not_a_claim": "Nejde o overiteľné tvrdenie"
-      }
+      },
+      "open": "Tvrdenie {n}: {verdict}"
     }
   }
 }

@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle kan ikke tjekke det",
         "out_of_scope": "Ikke i Dargles data",
         "not_a_claim": "Ikke en påstand, der kan tjekkes"
-      }
+      },
+      "open": "Påstand {n}: {verdict}"
     }
   }
 }

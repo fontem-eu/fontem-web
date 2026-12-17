@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle ei saa seda kontrollida",
         "out_of_scope": "Pole Dargle'i andmetes",
         "not_a_claim": "Pole kontrollitav väide"
-      }
+      },
+      "open": "Väide {n}: {verdict}"
     }
   }
 }

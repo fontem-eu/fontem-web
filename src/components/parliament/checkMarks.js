@@ -9,7 +9,8 @@
  *
  * The result is the speech's paragraphs, as SpeechText shows them (one per
  * line, empty lines dropped), each a list of parts: plain words, or words
- * marked with the check they belong to.
+ * marked with the check they belong to; the last part of a mark has `end`,
+ * where the page puts the mark's button.
  */
 
 const QUOTES = {
@@ -75,9 +76,11 @@ export function markParagraphs(text, checks, quoteOf) {
   // Split at the line breaks, as the page shows one paragraph per line.
   const paragraphs = [[]]
   for (const part of parts) {
-    part.text.split('\n').forEach((piece, i) => {
+    const pieces = part.text.split('\n')
+    pieces.forEach((piece, i) => {
       if (i > 0) paragraphs.push([])
-      if (piece) paragraphs[paragraphs.length - 1].push({ text: piece, check: part.check })
+      const end = Boolean(part.check) && i === pieces.length - 1
+      if (piece) paragraphs.at(-1).push({ text: piece, check: part.check, end })
     })
   }
   return paragraphs.filter((p) => p.length)

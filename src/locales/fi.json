@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle ei voi tarkistaa tätä",
         "out_of_scope": "Ei Darglen tiedoissa",
         "not_a_claim": "Ei tarkistettava väite"
-      }
+      },
+      "open": "Väite {n}: {verdict}"
     }
   }
 }

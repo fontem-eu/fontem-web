@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle can't check this",
         "out_of_scope": "Not in Dargle's data",
         "not_a_claim": "Not a checkable claim"
-      }
+      },
+      "open": "Claim {n}: {verdict}"
     }
   }
 }

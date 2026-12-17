@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle to ne može provjeriti",
         "out_of_scope": "Nije u Dargleovim podacima",
         "not_a_claim": "Nije provjerljiva tvrdnja"
-      }
+      },
+      "open": "Tvrdnja {n}: {verdict}"
     }
   }
 }

@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle ma jistax jivverifikah",
         "out_of_scope": "Mhux fid-data ta' Dargle",
         "not_a_claim": "Mhix stqarrija verifikabbli"
-      }
+      },
+      "open": "Stqarrija {n}: {verdict}"
     }
   }
 }

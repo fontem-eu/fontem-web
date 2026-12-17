@@ -3975,7 +3975,8 @@
         "cant_check": "A Dargle ezt nem tudja ellenőrizni",
         "out_of_scope": "Nincs a Dargle adataiban",
         "not_a_claim": "Nem ellenőrizhető állítás"
-      }
+      },
+      "open": "{n}. állítás: {verdict}"
     }
   }
 }

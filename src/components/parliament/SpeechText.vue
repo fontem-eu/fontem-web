@@ -8,9 +8,9 @@
  *
  * `checks` are the claims Dargle fact-checked in it (api/parliamentChecks.js):
  * their words are marked green where the data supports them, red where it
- * does not, and grey where Dargle cannot decide. A mark opens the list of the
- * speech's checks at that claim: its verdict, what the data shows, and how it
- * was checked.
+ * does not, and grey where Dargle cannot decide. Each mark ends with its
+ * number, a button that opens the list of the speech's checks at that claim:
+ * its verdict, what the data shows, and how it was checked.
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -49,6 +49,8 @@ const tally = computed(() => TONES
   .map((tone) => ({ tone, n: props.checks.filter((c) => c.tone === tone).length }))
   .filter((x) => x.n))
 
+const numberOf = (check) => props.checks.indexOf(check) + 1
+
 function choose(check) {
   chosen.value = props.checks.indexOf(check)
   checksOpen.value = true
@@ -76,20 +78,23 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
     >
       <p v-for="(p, i) in paragraphs" :key="i">
         <template v-for="(part, j) in p" :key="j">
-          <mark
-            v-if="part.check"
-            class="sx-mark"
-            :class="`sx-mark--${part.check.tone}`"
-            role="button"
-            tabindex="0"
-            :title="t(`parliament.checks.verdict.${part.check.verdict}`)"
-            :aria-label="`${t(`parliament.checks.verdict.${part.check.verdict}`)}: ${part.text}`"
-            :data-tone="part.check.tone"
-            data-testid="speech-mark"
-            @click="choose(part.check)"
-            @keydown.enter.prevent="choose(part.check)"
-            @keydown.space.prevent="choose(part.check)"
-          >{{ part.text }}</mark>
+          <template v-if="part.check">
+            <mark
+              class="sx-mark"
+              :class="`sx-mark--${part.check.tone}`"
+              :title="t(`parliament.checks.verdict.${part.check.verdict}`)"
+              :data-tone="part.check.tone"
+              data-testid="speech-mark"
+            >{{ part.text }}</mark>
+            <sup v-if="part.end"><button
+              type="button"
+              class="sx-ref"
+              :class="`sx-mark--${part.check.tone}`"
+              :aria-label="t('parliament.checks.open', { n: numberOf(part.check), verdict: t(`parliament.checks.verdict.${part.check.verdict}`) })"
+              data-testid="speech-mark-open"
+              @click="choose(part.check)"
+            >{{ numberOf(part.check) }}</button></sup>
+          </template>
           <template v-else>{{ part.text }}</template>
         </template>
       </p>
@@ -103,7 +108,7 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
       </summary>
       <ul class="sx-list">
         <li v-for="(c, i) in checks" :key="i" class="sx-check" :class="{ 'sx-check--chosen': i === chosen }" data-testid="speech-check">
-          <span class="sx-verdict" :class="`sx-mark--${c.tone}`">{{ t(`parliament.checks.verdict.${c.verdict}`) }}</span>
+          <span class="sx-verdict" :class="`sx-mark--${c.tone}`">{{ i + 1 }} · {{ t(`parliament.checks.verdict.${c.verdict}`) }}</span>
           <span class="sx-claim" lang="en">{{ c.claim }}</span>
           <span v-if="c.summary" class="sx-summary" lang="en">{{ c.summary }}</span>
           <router-link v-if="c.answer_id" class="sx-how" :to="`/answers/${encodeURIComponent(c.answer_id)}`" data-testid="speech-check-how">{{ t('parliament.checks.how') }}</router-link>
@@ -134,11 +139,12 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
 .sx-foot a { color: var(--accent); }
 /* Green, red, grey: the verdict's colour, with a line under it for those who
    cannot tell the tints apart, and its name on hover and to screen readers. */
-.sx-mark { color: inherit; border-radius: 3px; padding: 0 1px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sx-mark { color: inherit; border-radius: 3px; padding: 0 1px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sx-ref { margin-inline-start: 1px; padding: 0 0.3rem; border: 0; border-radius: 999px; font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.4; color: inherit; cursor: pointer; }
+.sx-ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sx-mark--true { background: rgba(63, 154, 85, 0.2); text-decoration-color: #3f9a55; }
 .sx-mark--false { background: rgba(195, 72, 72, 0.2); text-decoration-color: #c34848; }
 .sx-mark--undecided { background: rgba(140, 143, 148, 0.22); text-decoration-color: #8c8f94; text-decoration-style: dashed; }
-.sx-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sx-checks { margin: 0.5rem 0 0; font-size: 0.85rem; }
 .sx-checks summary { cursor: pointer; color: var(--muted); }
 .sx-tally { margin-inline-start: 0.8rem; white-space: nowrap; }

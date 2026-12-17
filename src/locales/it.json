@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle non può verificarlo",
         "out_of_scope": "Non è nei dati di Dargle",
         "not_a_claim": "Non è un'affermazione verificabile"
-      }
+      },
+      "open": "Affermazione {n}: {verdict}"
     }
   }
 }

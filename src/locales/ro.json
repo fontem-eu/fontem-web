@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle nu poate verifica asta",
         "out_of_scope": "În afara datelor Dargle",
         "not_a_claim": "Nu este o afirmație verificabilă"
-      }
+      },
+      "open": "Afirmația {n}: {verdict}"
     }
   }
 }

@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle negali to patikrinti",
         "out_of_scope": "Nėra Dargle duomenyse",
         "not_a_claim": "Tai nėra tikrinamas teiginys"
-      }
+      },
+      "open": "Teiginys {n}: {verdict}"
     }
   }
 }

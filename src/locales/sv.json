@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle kan inte granska det",
         "out_of_scope": "Inte i Dargles data",
         "not_a_claim": "Inget granskningsbart påstående"
-      }
+      },
+      "open": "Påstående {n}: {verdict}"
     }
   }
 }

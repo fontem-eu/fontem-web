@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle to nemůže ověřit",
         "out_of_scope": "Mimo data Dargle",
         "not_a_claim": "Nejde o ověřitelné tvrzení"
-      }
+      },
+      "open": "Tvrzení {n}: {verdict}"
     }
   }
 }

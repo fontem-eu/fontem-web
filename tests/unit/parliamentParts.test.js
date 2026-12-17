@@ -129,10 +129,14 @@ describe('SpeechText with fact checks', () => {
     expect(marks(w)[0]).toEqual(['Die Preise stiegen um 30 %.', 'false'])
   })
 
-  it('opens the checks at a claim when its words are clicked, with how it was checked', async () => {
+  it('opens the checks at a claim from the button at the end of its words, with how it was checked', async () => {
     const w = put(SpeechText, { speech: SAID, checks: CHECKS })
     expect(by(w, 'speech-checks').attributes('open')).toBeUndefined()
-    await w.find('[data-testid="speech-mark"]').trigger('click')
+    const buttons = w.findAll('[data-testid="speech-mark-open"]')
+    expect(buttons.map((b) => b.text())).toEqual(['1', '2'])
+    expect(buttons[0].element.tagName).toBe('BUTTON')
+    expect(buttons[0].attributes('aria-label')).toBe('Claim 1: Not supported by the data')
+    await buttons[0].trigger('click')
     expect(by(w, 'speech-checks').attributes('open')).toBeDefined()
     const items = w.findAll('[data-testid="speech-check"]')
     expect(items[0].classes()).toContain('sx-check--chosen')

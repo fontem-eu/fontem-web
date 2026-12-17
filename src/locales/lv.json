@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle to nevar pārbaudīt",
         "out_of_scope": "Nav Dargle datos",
         "not_a_claim": "Nav pārbaudāms apgalvojums"
-      }
+      },
+      "open": "Apgalvojums {n}: {verdict}"
     }
   }
 }

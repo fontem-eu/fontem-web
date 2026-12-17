@@ -3975,7 +3975,8 @@
         "cant_check": "Ní féidir le Dargle é seo a sheiceáil",
         "out_of_scope": "Níl sé i sonraí Dargle",
         "not_a_claim": "Ní éileamh insheiceáilte é"
-      }
+      },
+      "open": "Éileamh {n}: {verdict}"
     }
   }
 }

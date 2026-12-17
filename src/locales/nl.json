@@ -3975,7 +3975,8 @@
         "cant_check": "Dargle kan dit niet controleren",
         "out_of_scope": "Niet in de gegevens van Dargle",
         "not_a_claim": "Geen controleerbare bewering"
-      }
+      },
+      "open": "Bewering {n}: {verdict}"
     }
   }
 }
