@@ -30,14 +30,14 @@ const hasEnglish = computed(() => Boolean(props.speech.text_en))
 
 const inEnglish = ref(false)
 const open = ref(false)
-/** The checks list, open, and the claim a mark opened it at. */
+/** The checks list, open, and the claim a mark opened it at (its place in `checks`). */
 const checksOpen = ref(false)
-const chosen = ref(null)
+const chosen = ref(-1)
 watch([() => props.speech.speech_id, reader], () => {
   inEnglish.value = hasEnglish.value && reader.value !== props.speech.language
   open.value = false
   checksOpen.value = false
-  chosen.value = null
+  chosen.value = -1
 }, { immediate: true })
 
 const text = computed(() => (inEnglish.value ? props.speech.text_en : props.speech.text) || '')
@@ -50,7 +50,7 @@ const tally = computed(() => TONES
   .filter((x) => x.n))
 
 function choose(check) {
-  chosen.value = check
+  chosen.value = props.checks.indexOf(check)
   checksOpen.value = true
 }
 const long = computed(() => text.value.length > LONG)
@@ -102,7 +102,7 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
         </span>
       </summary>
       <ul class="sx-list">
-        <li v-for="(c, i) in checks" :key="i" class="sx-check" :class="{ 'sx-check--chosen': c === chosen }" data-testid="speech-check">
+        <li v-for="(c, i) in checks" :key="i" class="sx-check" :class="{ 'sx-check--chosen': i === chosen }" data-testid="speech-check">
           <span class="sx-verdict" :class="`sx-mark--${c.tone}`">{{ t(`parliament.checks.verdict.${c.verdict}`) }}</span>
           <span class="sx-claim" lang="en">{{ c.claim }}</span>
           <span v-if="c.summary" class="sx-summary" lang="en">{{ c.summary }}</span>
