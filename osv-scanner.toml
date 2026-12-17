@@ -1,7 +1,11 @@
 # Scoped, documented ignores for the OSV lockfile gate (CI security job).
 # Remove entries as upstream patches land.
 #
-# Empty on purpose. GHSA-mh99-v99m-4gvg (brace-expansion unbounded
+# GHSA-mp7h-j8pr-w35w (vue-i18n) went on 2026-12-16: OSV corrected the record
+# on 2026-12-15 to "introduced 7.0.0, fixed 11.4.14", which no longer matches
+# the 11.4.24 the lockfile carries.
+#
+# GHSA-mh99-v99m-4gvg (brace-expansion unbounded
 # expansion) was ignored on the grounds that no 1.x/2.x backport existed
 # and 5.x's named-export API broke CJS consumers. That entry said
 # "revisit when upstream backports to 1.x/2.x", and they have: the tree
@@ -12,25 +16,15 @@
 
 [[IgnoredVulns]]
 id = "GHSA-fc5q-39xc-vjpf"
-ignoreUntil = 2026-12-17T00:00:00Z
+ignoreUntil = 2027-01-16T00:00:00Z
 reason = """picomatch ReDoS through single-branch repeated extglobs. No patched
 release exists: 4.0.7 is both the latest version and the last affected one
 (OSV, 2026-11-17). picomatch is build and test tooling only here (vite,
 vitest, tinyglobby/fdir, vue-router's unplugin build plugins); the shipped
 bundle does not contain it (vue-router's runtime dist does not import it,
 only its type definitions name it), and the patterns it matches are this
-repository's own config globs, never user input. Revisit when picomatch
-publishes a fix, or at the date above, whichever is first."""
-
-[[IgnoredVulns]]
-id = "GHSA-mp7h-j8pr-w35w"
-ignoreUntil = 2026-12-19T00:00:00Z
-reason = """vue-i18n prototype pollution through the locale argument of
-mergeLocaleMessage / mergeDateTimeFormat / mergeNumberFormat (CVE-2026-144409).
-The lockfile carries vue-i18n 11.4.23; the 9.x-11.x line is fixed in 11.4.14
-(OSV: introduced 9.0.0, fixed 11.4.14). The advisory's other entry covers
-7.x-8.x, which got no fix, and OSV stores it as introduced 7.0.0 with no end:
-GitHub's "< 9.0.0" bound lives only in database_specific, so osv-scanner
-matches every version from 7.0.0 up, ours included. Revisit when the record is
-corrected (osv-scanner will then report this ignore as unused) or at the date
-above, whichever is first."""
+repository's own config globs, never user input. Re-checked 2026-12-16: 4.0.7
+is still the latest release and last affected; a full build's client and SSR
+output contain no picomatch, and vue-router's runtime files do not import it
+(the SSR image carries it in node_modules, imported by nothing). Revisit when
+picomatch publishes a fix, or at the date above, whichever is first."""
