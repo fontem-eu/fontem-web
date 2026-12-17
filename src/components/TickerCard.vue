@@ -10,6 +10,7 @@ const emit = defineEmits(['select'])
 
 const isAuthority = computed(() => props.ticker._type === 'authority')
 const isPerson = computed(() => props.ticker._type === 'person')
+const isPolitician = computed(() => props.ticker._type === 'politician')
 
 // Navigate by ticker if listed, otherwise by gmr_id
 const selectValue = computed(() => props.ticker._navKey ?? props.ticker.ticker ?? props.ticker.symbol)
@@ -25,7 +26,7 @@ const realTicker = computed(() => {
 })
 
 const displaySymbol = computed(() => {
-  if (isAuthority.value || isPerson.value) return null
+  if (isAuthority.value || isPerson.value || isPolitician.value) return null
   return realTicker.value
 })
 
@@ -84,6 +85,7 @@ const meta = computed(() =>
 
     <!-- Entity type badges -->
     <span v-if="isPerson" class="badge badge-auth" data-testid="badge-person">{{ $t('ticker_card.person') }}</span>
+    <span v-else-if="isPolitician" class="badge badge-auth" data-testid="badge-politician">{{ $t('parliament.politician') }}</span>
     <span v-else-if="isAuthority" class="badge badge-auth" data-testid="badge-auth">{{ $t('ticker_card.authority') }}</span>
     <span v-else-if="isEsef" class="badge badge-esef" data-testid="badge-esef">{{ $t('app.esef') }}</span>
     <span v-else-if="realTicker" class="badge" :class="ticker.is_active ? 'badge-ok' : 'badge-ko'">
