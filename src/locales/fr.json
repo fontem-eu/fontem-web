@@ -3954,6 +3954,28 @@
     "no_group": "Commission, Conseil et autres",
     "laws": "La loi de l'UE qui en est issue",
     "final_votes": "Comment le Parlement a voté",
-    "what_was_said": "Ce qui a été dit"
+    "what_was_said": "Ce qui a été dit",
+    "checks": {
+      "title": "Vérifications",
+      "tab": "Vérifications",
+      "in_speech": "Affirmations vérifiées : {n}",
+      "in_debate": "Affirmations vérifiées par Dargle dans ce débat : {n}",
+      "how": "Comment Dargle l'a vérifié",
+      "note": "Vérifié par l'IA de Dargle à partir de données publiques. Un verdict porte sur ce qui a été dit, pas sur l'orateur, et peut être erroné : chacun montre comment il a été établi.",
+      "tone": {
+        "true": "Confirmé",
+        "false": "Non confirmé",
+        "undecided": "Indécis"
+      },
+      "verdict": {
+        "supported": "Confirmé par les données",
+        "not_supported": "Non confirmé par les données",
+        "partly_supported": "Partiellement confirmé",
+        "missing_context": "Contexte manquant",
+        "cant_check": "Dargle ne peut pas le vérifier",
+        "out_of_scope": "Absent des données de Dargle",
+        "not_a_claim": "Pas une affirmation vérifiable"
+      }
+    }
   }
 }

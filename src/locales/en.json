@@ -3954,6 +3954,28 @@
     "no_group": "Commission, Council and others",
     "laws": "The EU law it led to",
     "final_votes": "How Parliament voted",
-    "what_was_said": "What was said"
+    "what_was_said": "What was said",
+    "checks": {
+      "title": "Fact checks",
+      "tab": "Fact checks",
+      "in_speech": "Claims checked: {n}",
+      "in_debate": "Claims Dargle checked in this debate: {n}",
+      "how": "How Dargle checked it",
+      "note": "Checked by Dargle's AI against public data. A verdict is about what was said, not about the speaker, and it can be wrong: each one shows how it was checked.",
+      "tone": {
+        "true": "Supported",
+        "false": "Not supported",
+        "undecided": "Undecided"
+      },
+      "verdict": {
+        "supported": "Supported by the data",
+        "not_supported": "Not supported by the data",
+        "partly_supported": "Partly supported",
+        "missing_context": "Missing context",
+        "cant_check": "Dargle can't check this",
+        "out_of_scope": "Not in Dargle's data",
+        "not_a_claim": "Not a checkable claim"
+      }
+    }
   }
 }

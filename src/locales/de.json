@@ -3954,6 +3954,28 @@
     "no_group": "Kommission, Rat und andere",
     "laws": "Das daraus entstandene EU-Recht",
     "final_votes": "Wie das Parlament abstimmte",
-    "what_was_said": "Was gesagt wurde"
+    "what_was_said": "Was gesagt wurde",
+    "checks": {
+      "title": "Faktenchecks",
+      "tab": "Faktenchecks",
+      "in_speech": "Geprüfte Aussagen: {n}",
+      "in_debate": "Von Dargle geprüfte Aussagen in dieser Debatte: {n}",
+      "how": "Wie Dargle es geprüft hat",
+      "note": "Von Dargles KI anhand öffentlicher Daten geprüft. Ein Urteil betrifft das Gesagte, nicht die Person, und kann falsch sein: Bei jedem ist zu sehen, wie es geprüft wurde.",
+      "tone": {
+        "true": "Belegt",
+        "false": "Nicht belegt",
+        "undecided": "Unentschieden"
+      },
+      "verdict": {
+        "supported": "Von den Daten belegt",
+        "not_supported": "Von den Daten nicht belegt",
+        "partly_supported": "Teilweise belegt",
+        "missing_context": "Fehlender Kontext",
+        "cant_check": "Dargle kann das nicht prüfen",
+        "out_of_scope": "Nicht in Dargles Daten",
+        "not_a_claim": "Keine prüfbare Aussage"
+      }
+    }
   }
 }

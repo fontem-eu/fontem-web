@@ -103,6 +103,53 @@ describe('SpeechText', () => {
   })
 })
 
+describe('SpeechText with fact checks', () => {
+  const SAID = {
+    speech_id: 's9', kind: 'speech', language: 'de',
+    text: 'Die Preise stiegen um 30 %. Die Arbeitslosigkeit liegt bei 6 %.',
+    text_en: 'Prices rose by 30%. Unemployment is at 6%.', translation_origin: 'machine',
+  }
+  const CHECKS = [
+    { speech_id: 's9', quote: 'Die Preise stiegen um 30 %.', quote_en: 'Prices rose by 30%.', claim: 'German prices rose by 30%.',
+      verdict: 'not_supported', tone: 'false', summary: 'HICP: 21.4% from 2021 to 2025.', answer_id: 'a1' },
+    { speech_id: 's9', quote: 'Die Arbeitslosigkeit liegt bei 6 %.', quote_en: 'Unemployment is at 6%.', claim: 'German unemployment is 6%.',
+      verdict: 'cant_check', tone: 'undecided', summary: '', answer_id: null },
+  ]
+  const marks = (w) => w.findAll('[data-testid="speech-mark"]').map((m) => [m.text(), m.attributes('data-tone')])
+
+  it('marks the checked words in the English it opens in, red, green or grey', () => {
+    const w = put(SpeechText, { speech: SAID, checks: CHECKS })
+    expect(marks(w)).toEqual([['Prices rose by 30%.', 'false'], ['Unemployment is at 6%.', 'undecided']])
+    expect(w.find('[data-testid="speech-mark"]').attributes('title')).toBe('Not supported by the data')
+  })
+
+  it('marks the words as said in the original', async () => {
+    const w = put(SpeechText, { speech: SAID, checks: CHECKS })
+    await by(w, 'speech-language').trigger('click')
+    expect(marks(w)[0]).toEqual(['Die Preise stiegen um 30 %.', 'false'])
+  })
+
+  it('opens the checks at a claim when its words are clicked, with how it was checked', async () => {
+    const w = put(SpeechText, { speech: SAID, checks: CHECKS })
+    expect(by(w, 'speech-checks').attributes('open')).toBeUndefined()
+    await w.find('[data-testid="speech-mark"]').trigger('click')
+    expect(by(w, 'speech-checks').attributes('open')).toBeDefined()
+    const items = w.findAll('[data-testid="speech-check"]')
+    expect(items[0].classes()).toContain('sx-check--chosen')
+    expect(items[0].text()).toContain('HICP: 21.4% from 2021 to 2025.')
+    expect(items[0].findComponent(RouterLinkStub).props('to')).toBe('/answers/a1')
+    // A page the question check held is not linked.
+    expect(items[1].findComponent(RouterLinkStub).exists()).toBe(false)
+    expect(by(w, 'speech-checks').text()).toContain('Claims checked: 2')
+  })
+
+  it('shows no checks, and no marks, where nothing was checked', () => {
+    const w = put(SpeechText, { speech: SAID })
+    expect(by(w, 'speech-checks').exists()).toBe(false)
+    expect(w.findAll('[data-testid="speech-mark"]')).toHaveLength(0)
+  })
+})
+
 const VOTE = {
   vote_id: 'v1', date: '2026-11-25', title: 'A10-0211/2026', final: true, outcome: 'adopted',
   votes_for: 512, votes_against: 78, votes_abstention: 41,

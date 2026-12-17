@@ -3954,6 +3954,28 @@
     "no_group": "Komisija, Vijeće i ostali",
     "laws": "Zakon EU-a do kojeg je dovelo",
     "final_votes": "Kako je Parlament glasovao",
-    "what_was_said": "Što je rečeno"
+    "what_was_said": "Što je rečeno",
+    "checks": {
+      "title": "Provjera činjenica",
+      "tab": "Provjera činjenica",
+      "in_speech": "Provjerene tvrdnje: {n}",
+      "in_debate": "Tvrdnje koje je Dargle provjerio u ovoj raspravi: {n}",
+      "how": "Kako je Dargle to provjerio",
+      "note": "Provjerila Dargleova umjetna inteligencija na temelju javnih podataka. Ocjena se odnosi na izrečeno, a ne na govornika, i može biti pogrešna: uz svaku je prikazano kako je provjerena.",
+      "tone": {
+        "true": "Potvrđeno",
+        "false": "Nije potvrđeno",
+        "undecided": "Neodlučeno"
+      },
+      "verdict": {
+        "supported": "Podaci potvrđuju",
+        "not_supported": "Podaci ne potvrđuju",
+        "partly_supported": "Djelomično potvrđeno",
+        "missing_context": "Nedostaje kontekst",
+        "cant_check": "Dargle to ne može provjeriti",
+        "out_of_scope": "Nije u Dargleovim podacima",
+        "not_a_claim": "Nije provjerljiva tvrdnja"
+      }
+    }
   }
 }

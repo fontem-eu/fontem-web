@@ -3954,6 +3954,28 @@
     "no_group": "Komisija, Padome un citi",
     "laws": "ES tiesību akts, pie kura tas noveda",
     "final_votes": "Kā balsoja Parlaments",
-    "what_was_said": "Kas tika teikts"
+    "what_was_said": "Kas tika teikts",
+    "checks": {
+      "title": "Faktu pārbaude",
+      "tab": "Faktu pārbaude",
+      "in_speech": "Pārbaudītie apgalvojumi: {n}",
+      "in_debate": "Dargle šajās debatēs pārbaudītie apgalvojumi: {n}",
+      "how": "Kā Dargle to pārbaudīja",
+      "note": "Pārbaudījis Dargle mākslīgais intelekts, izmantojot publiskus datus. Vērtējums attiecas uz teikto, nevis uz runātāju, un tas var būt kļūdains: pie katra redzams, kā tas pārbaudīts.",
+      "tone": {
+        "true": "Apstiprināts",
+        "false": "Nav apstiprināts",
+        "undecided": "Neizšķirts"
+      },
+      "verdict": {
+        "supported": "Dati apstiprina",
+        "not_supported": "Dati neapstiprina",
+        "partly_supported": "Daļēji apstiprināts",
+        "missing_context": "Trūkst konteksta",
+        "cant_check": "Dargle to nevar pārbaudīt",
+        "out_of_scope": "Nav Dargle datos",
+        "not_a_claim": "Nav pārbaudāms apgalvojums"
+      }
+    }
   }
 }

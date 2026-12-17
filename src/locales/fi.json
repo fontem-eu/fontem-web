@@ -3954,6 +3954,28 @@
     "no_group": "Komissio, neuvosto ja muut",
     "laws": "EU-laki, johon se johti",
     "final_votes": "Miten parlamentti äänesti",
-    "what_was_said": "Mitä sanottiin"
+    "what_was_said": "Mitä sanottiin",
+    "checks": {
+      "title": "Faktantarkistukset",
+      "tab": "Faktantarkistukset",
+      "in_speech": "Tarkistetut väitteet: {n}",
+      "in_debate": "Dargle tarkisti tässä keskustelussa väitteitä: {n}",
+      "how": "Miten Dargle sen tarkisti",
+      "note": "Darglen tekoäly tarkisti julkisten tietojen perusteella. Arvio koskee sanottua, ei puhujaa, ja se voi olla väärä: jokaisesta näkee, miten se tarkistettiin.",
+      "tone": {
+        "true": "Tuettu",
+        "false": "Ei tuettu",
+        "undecided": "Ratkaisematon"
+      },
+      "verdict": {
+        "supported": "Tiedot tukevat",
+        "not_supported": "Tiedot eivät tue",
+        "partly_supported": "Osittain tuettu",
+        "missing_context": "Asiayhteys puuttuu",
+        "cant_check": "Dargle ei voi tarkistaa tätä",
+        "out_of_scope": "Ei Darglen tiedoissa",
+        "not_a_claim": "Ei tarkistettava väite"
+      }
+    }
   }
 }

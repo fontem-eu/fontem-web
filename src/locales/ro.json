@@ -3954,6 +3954,28 @@
     "no_group": "Comisia, Consiliul și alții",
     "laws": "Legea UE la care a dus",
     "final_votes": "Cum a votat Parlamentul",
-    "what_was_said": "Ce s-a spus"
+    "what_was_said": "Ce s-a spus",
+    "checks": {
+      "title": "Verificări",
+      "tab": "Verificări",
+      "in_speech": "Afirmații verificate: {n}",
+      "in_debate": "Afirmații verificate de Dargle în această dezbatere: {n}",
+      "how": "Cum a verificat Dargle",
+      "note": "Verificat de IA Dargle pe baza datelor publice. Un verdict privește ce s-a spus, nu vorbitorul, și poate fi greșit: la fiecare se vede cum a fost verificat.",
+      "tone": {
+        "true": "Confirmat",
+        "false": "Neconfirmat",
+        "undecided": "Nedecis"
+      },
+      "verdict": {
+        "supported": "Confirmat de date",
+        "not_supported": "Neconfirmat de date",
+        "partly_supported": "Parțial confirmat",
+        "missing_context": "Lipsește contextul",
+        "cant_check": "Dargle nu poate verifica asta",
+        "out_of_scope": "În afara datelor Dargle",
+        "not_a_claim": "Nu este o afirmație verificabilă"
+      }
+    }
   }
 }

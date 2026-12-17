@@ -3954,6 +3954,28 @@
     "no_group": "Komisia, Rada a iní",
     "laws": "Právny predpis EÚ, ku ktorému to viedlo",
     "final_votes": "Ako Parlament hlasoval",
-    "what_was_said": "Čo odznelo"
+    "what_was_said": "Čo odznelo",
+    "checks": {
+      "title": "Overovanie faktov",
+      "tab": "Overovanie faktov",
+      "in_speech": "Overené tvrdenia: {n}",
+      "in_debate": "Tvrdenia overené Dargle v tejto rozprave: {n}",
+      "how": "Ako to Dargle overil",
+      "note": "Overené umelou inteligenciou Dargle na základe verejných údajov. Verdikt sa týka toho, čo bolo povedané, nie rečníka, a môže byť chybný: pri každom je vidieť, ako bol overený.",
+      "tone": {
+        "true": "Potvrdené",
+        "false": "Nepotvrdené",
+        "undecided": "Nerozhodnuté"
+      },
+      "verdict": {
+        "supported": "Potvrdené údajmi",
+        "not_supported": "Údajmi nepotvrdené",
+        "partly_supported": "Čiastočne potvrdené",
+        "missing_context": "Chýba kontext",
+        "cant_check": "Dargle to nemôže overiť",
+        "out_of_scope": "Mimo údajov Dargle",
+        "not_a_claim": "Nejde o overiteľné tvrdenie"
+      }
+    }
   }
 }

@@ -3954,6 +3954,28 @@
     "no_group": "Komise, Rada a další",
     "laws": "Právní předpis EU, k němuž to vedlo",
     "final_votes": "Jak Parlament hlasoval",
-    "what_was_said": "Co zaznělo"
+    "what_was_said": "Co zaznělo",
+    "checks": {
+      "title": "Ověřování faktů",
+      "tab": "Ověřování faktů",
+      "in_speech": "Ověřená tvrzení: {n}",
+      "in_debate": "Tvrzení ověřená Dargle v této rozpravě: {n}",
+      "how": "Jak to Dargle ověřil",
+      "note": "Ověřeno umělou inteligencí Dargle na základě veřejných dat. Verdikt se týká toho, co bylo řečeno, ne řečníka, a může být chybný: u každého je vidět, jak byl ověřen.",
+      "tone": {
+        "true": "Potvrzeno",
+        "false": "Nepotvrzeno",
+        "undecided": "Nerozhodnuto"
+      },
+      "verdict": {
+        "supported": "Potvrzeno daty",
+        "not_supported": "Daty nepotvrzeno",
+        "partly_supported": "Částečně potvrzeno",
+        "missing_context": "Chybí kontext",
+        "cant_check": "Dargle to nemůže ověřit",
+        "out_of_scope": "Mimo data Dargle",
+        "not_a_claim": "Nejde o ověřitelné tvrzení"
+      }
+    }
   }
 }

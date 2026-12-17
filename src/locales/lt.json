@@ -3954,6 +3954,28 @@
     "no_group": "Komisija, Taryba ir kiti",
     "laws": "ES teisės aktas, kuriuo tai baigėsi",
     "final_votes": "Kaip balsavo Parlamentas",
-    "what_was_said": "Kas buvo pasakyta"
+    "what_was_said": "Kas buvo pasakyta",
+    "checks": {
+      "title": "Faktų tikrinimas",
+      "tab": "Faktų tikrinimas",
+      "in_speech": "Patikrinti teiginiai: {n}",
+      "in_debate": "Dargle šiose diskusijose patikrinti teiginiai: {n}",
+      "how": "Kaip Dargle tai patikrino",
+      "note": "Patikrino Dargle dirbtinis intelektas pagal viešus duomenis. Vertinimas susijęs su tuo, kas pasakyta, o ne su kalbėtoju, ir gali būti klaidingas: prie kiekvieno matyti, kaip jis patikrintas.",
+      "tone": {
+        "true": "Patvirtinta",
+        "false": "Nepatvirtinta",
+        "undecided": "Neišspręsta"
+      },
+      "verdict": {
+        "supported": "Duomenys patvirtina",
+        "not_supported": "Duomenys nepatvirtina",
+        "partly_supported": "Iš dalies patvirtinta",
+        "missing_context": "Trūksta konteksto",
+        "cant_check": "Dargle negali to patikrinti",
+        "out_of_scope": "Nėra Dargle duomenyse",
+        "not_a_claim": "Tai nėra tikrinamas teiginys"
+      }
+    }
   }
 }

@@ -3954,6 +3954,28 @@
     "no_group": "Komisja, Rada i inni",
     "laws": "Prawo UE, do którego doprowadziło",
     "final_votes": "Jak głosował Parlament",
-    "what_was_said": "Co powiedziano"
+    "what_was_said": "Co powiedziano",
+    "checks": {
+      "title": "Weryfikacja faktów",
+      "tab": "Weryfikacja faktów",
+      "in_speech": "Sprawdzone twierdzenia: {n}",
+      "in_debate": "Twierdzenia sprawdzone przez Dargle w tej debacie: {n}",
+      "how": "Jak Dargle to sprawdził",
+      "note": "Sprawdzone przez AI Dargle na podstawie danych publicznych. Werdykt dotyczy tego, co powiedziano, a nie mówcy, i może być błędny: przy każdym widać, jak go sprawdzono.",
+      "tone": {
+        "true": "Potwierdzone",
+        "false": "Niepotwierdzone",
+        "undecided": "Nierozstrzygnięte"
+      },
+      "verdict": {
+        "supported": "Potwierdzone przez dane",
+        "not_supported": "Niepotwierdzone przez dane",
+        "partly_supported": "Częściowo potwierdzone",
+        "missing_context": "Brak kontekstu",
+        "cant_check": "Dargle nie może tego sprawdzić",
+        "out_of_scope": "Poza danymi Dargle",
+        "not_a_claim": "To nie jest sprawdzalne twierdzenie"
+      }
+    }
   }
 }

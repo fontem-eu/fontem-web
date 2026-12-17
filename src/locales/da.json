@@ -3954,6 +3954,28 @@
     "no_group": "Kommissionen, Rådet og andre",
     "laws": "Den EU-lov, det førte til",
     "final_votes": "Sådan stemte Parlamentet",
-    "what_was_said": "Hvad der blev sagt"
+    "what_was_said": "Hvad der blev sagt",
+    "checks": {
+      "title": "Faktatjek",
+      "tab": "Faktatjek",
+      "in_speech": "Tjekkede påstande: {n}",
+      "in_debate": "Påstande, Dargle tjekkede i denne debat: {n}",
+      "how": "Sådan tjekkede Dargle det",
+      "note": "Tjekket af Dargles AI ud fra offentlige data. En vurdering gælder det sagte, ikke taleren, og den kan være forkert: ved hver kan du se, hvordan den blev tjekket.",
+      "tone": {
+        "true": "Understøttet",
+        "false": "Ikke understøttet",
+        "undecided": "Uafgjort"
+      },
+      "verdict": {
+        "supported": "Understøttet af data",
+        "not_supported": "Ikke understøttet af data",
+        "partly_supported": "Delvist understøttet",
+        "missing_context": "Mangler kontekst",
+        "cant_check": "Dargle kan ikke tjekke det",
+        "out_of_scope": "Ikke i Dargles data",
+        "not_a_claim": "Ikke en påstand, der kan tjekkes"
+      }
+    }
   }
 }
