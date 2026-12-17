@@ -3,7 +3,7 @@
  * autocomplete suggestion takes the user to /search?q=… (the core entry flow
  * into the dedicated results page).
  */
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import * as tickersApi from '../../src/api/tickers.js'
@@ -91,5 +91,53 @@ describe('TickerSearch navigation', () => {
     await flushPromises()
     expect(w.find('.gmr-results').exists()).toBe(false)
     vi.useRealTimers()
+  })
+
+  describe('a suggestion that is not a company opens its own page', () => {
+    // Fake time stays on until the test ends: Vue drops an event stamped
+    // before its handler was attached, and the card is attached at fake time.
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    async function suggest(found) {
+      vi.useFakeTimers()
+      vi.spyOn(tickersApi, 'searchAll').mockResolvedValue({ companies: [], authorities: [], persons: [], politicians: [], ...found })
+      const router = makeRouter()
+      await router.push('/')
+      await router.isReady()
+      const push = vi.spyOn(router, 'push')
+      const w = mount(TickerSearch, { global: { plugins: [router] } })
+      await w.find('input').setValue('gal')
+      await vi.advanceTimersByTimeAsync(300)
+      await flushPromises()
+      return { w, push }
+    }
+
+    it('a public body opens /authority/<id>, and the box does not hand it to the company route', async () => {
+      const { w, push } = await suggest({ authorities: [{ authority_id: 'auth 1', name: 'Câmara Municipal de Gaia', country: 'PRT' }] })
+      await w.find('button.gmr-card').trigger('click')
+      expect(push).toHaveBeenCalledWith('/authority/auth%201')
+      expect(w.emitted('select')).toBeUndefined()
+      expect(w.find('.gmr-results').exists()).toBe(false)
+    })
+
+    it('a person is named once and opens /person/<gmr_id>', async () => {
+      const { w, push } = await suggest({ persons: [{ person_id: 'gmr-p1', name: 'Modris Daugste', first_name: 'Modris', country: 'LVA' }] })
+      expect(w.find('.ticker-name').text()).toBe('Modris Daugste')
+      expect(w.find('[data-testid="badge-person"]').exists()).toBe(true)
+      await w.find('button.gmr-card').trigger('click')
+      expect(push).toHaveBeenCalledWith('/person/gmr-p1')
+    })
+
+    it('a Member of the European Parliament is offered as one, and opens /politician/<id>', async () => {
+      const { w, push } = await suggest({ politicians: [{ person_id: '124813', name: 'Kinga Gál', country: 'HUN' }] })
+      expect(w.find('[data-testid="badge-politician"]').exists()).toBe(true)
+      expect(w.find('.ticker-symbol').exists()).toBe(false)
+      await w.find('input').trigger('keydown', { key: 'ArrowDown' })
+      await w.find('input').trigger('keydown', { key: 'Enter' })
+      expect(push).toHaveBeenCalledWith('/politician/124813')
+    })
   })
 })

@@ -3,6 +3,7 @@ import { ref, watch, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { searchAll } from '../api/tickers.js'
+import { noteMilestone } from '../composables/useOnboarding.js'
 import TickerCard from './TickerCard.vue'
 
 const props = defineProps({
@@ -133,19 +134,21 @@ async function doSearch(q) {
       // wrong one.
       _navKey: c.gmr_id || c.ticker || c.symbol,
     }))
+    // The others open their own page, as on the search page: the company
+    // route (AppHeader's) would not know an authority, a person or a
+    // Member of the European Parliament.
+    const opens = (type, path, id) => ({ _type: type, _navKey: id, _to: `/${path}/${encodeURIComponent(id)}` })
     const authorities = (data.authorities || []).map((a) => ({
-      ...a,
-      _type: 'authority',
-      name: a.name,
-      _navKey: a.authority_id,
+      ...a, ...opens('authority', 'authority', a.authority_id),
     }))
+    const politicians = (data.politicians || []).map((p) => ({
+      ...p, ...opens('politician', 'politician', p.person_id),
+    }))
+    // `name` is the whole name.
     const persons = (data.persons || []).map((p) => ({
-      ...p,
-      _type: 'person',
-      name: `${p.first_name || ''} ${p.name || ''}`.trim(),
-      _navKey: p.person_id,
+      ...p, ...opens('person', 'person', p.person_id),
     }))
-    results.value = [...companies, ...authorities, ...persons]
+    results.value = [...companies, ...authorities, ...politicians, ...persons]
     totalAvailable.value = results.value.length
     state.value = 'done'
   } catch {
@@ -196,6 +199,18 @@ function resetSearch() {
   activeIndex.value = -1
 }
 
+// A suggestion taken: a company goes to the page that called the box (the
+// company page keeps the reader's tab), anything else to its own page.
+function choose(t) {
+  if (t._to) {
+    noteMilestone('searched')
+    router.push(t._to)
+  } else {
+    emit('select', t._navKey ?? t.ticker ?? t.symbol)
+  }
+  resetSearch()
+}
+
 // Navigate to the full results page — the escape hatch when no autocomplete
 // suggestion is the thing the user wants ("hits enter or search").
 function goToResults() {
@@ -211,9 +226,7 @@ function onKeyDown(event) {
   if (event.key === 'Enter') {
     event.preventDefault()
     if (activeIndex.value >= 0 && results.value.length) {
-      const t = results.value[activeIndex.value]
-      emit('select', t._navKey ?? t.ticker ?? t.symbol)
-      resetSearch()
+      choose(results.value[activeIndex.value])
     } else {
       goToResults()
     }
@@ -323,10 +336,10 @@ onUnmounted(() => {
         <TickerCard
           v-for="(t, i) in results"
           :id="`result-${i}`"
-          :key="t.symbol"
+          :key="`${t._type}:${t._navKey ?? t.symbol}`"
           :ticker="t"
           :selected="i === activeIndex"
-          @select="emit('select', $event); results = []; state = 'idle'; query = ''; activeIndex = -1"
+          @select="choose(t)"
         />
       </ul>
     </div>
