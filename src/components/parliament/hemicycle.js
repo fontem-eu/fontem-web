@@ -17,12 +17,10 @@ export function rowsFor(n) {
 function seatsPerRow(n, radii) {
   const total = radii.reduce((sum, r) => sum + r, 0)
   const counts = radii.map((r) => Math.floor((n * r) / total))
-  let left = n - counts.reduce((sum, c) => sum + c, 0)
-  // The seats rounding left over go to the outer rows, which have room.
-  for (let i = radii.length - 1; left > 0; i = (i - 1 + radii.length) % radii.length) {
-    counts[i] += 1
-    left -= 1
-  }
+  // The seats rounding left over go to the outer rows, which have room: one
+  // each from the back row inwards, as many as are left.
+  const left = n - counts.reduce((sum, c) => sum + c, 0)
+  for (let k = 0; k < left; k += 1) counts[radii.length - 1 - (k % radii.length)] += 1
   return counts
 }
 
