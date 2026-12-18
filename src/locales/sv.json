@@ -2132,7 +2132,8 @@
     "more": "Mer",
     "tabs": "Huvudavsnitt",
     "take_part": "Delta",
-    "debates": "Debatter"
+    "debates": "Debatter",
+    "parliament": "Europaparlamentet"
   },
   "not_found": {
     "back_to_home": "Tillbaka till start",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Inget granskningsbart påstående"
       },
       "open": "Påstående {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Europeiska unionen",
+      "title": "Europaparlamentet",
+      "lede": "Vad ledamöterna som valts i alla EU-länder har debatterat och röstat om – ur parlamentets egna protokoll.",
+      "members_from": "{seats} ledamöter från {countries} länder",
+      "term": "valperiod {n}, sedan {date}",
+      "last_sitting": "senaste sammanträde {date}",
+      "stat": {
+        "sittings": "Sammanträden",
+        "debates": "Debatter",
+        "speeches": "Anföranden",
+        "votes": "Omröstningar med namnupprop",
+        "adopted": "Antagna texter"
+      },
+      "stats_note": "Valperioden hittills. Antagna texter räknar omröstningarna om hela texter som gick igenom.",
+      "seats_title": "Platser per politisk grupp",
+      "seats_note": "Varje prick är en plats. Välj en grupp för att se dess ledamöter.",
+      "hemicycle_label": "{seats} platser: {groups}",
+      "seats_n": "{n} platser",
+      "countries_n": "från {n} länder",
+      "countries_title": "Platser per land",
+      "tab": {
+        "members": "Ledamöter",
+        "votes": "Omröstningar",
+        "debates": "Debatter"
+      },
+      "search": "Sök ledamöter efter namn",
+      "all_groups": "Alla grupper",
+      "all_countries": "Alla länder",
+      "status": "Nuvarande eller tidigare ledamöter",
+      "current": "Nuvarande",
+      "former": "Tidigare ledamöter",
+      "members_n": "Hittade ledamöter: {n}",
+      "until": "till {date}",
+      "votes_note": "Omröstningar om hela texter, nyaste först. Varje grupp visas med den ståndpunkt som de flesta av dess ledamöter intog; öppna en omröstning för hela rösträkningen.",
+      "how_groups_voted": "Hur varje grupp röstade",
+      "all_debates": "Alla debatter",
+      "no_group": "Ingen grupp"
     }
   }
 }

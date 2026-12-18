@@ -2132,7 +2132,8 @@
     "more": "Více",
     "tabs": "Hlavní sekce",
     "take_part": "Zapojit se",
-    "debates": "Rozpravy"
+    "debates": "Rozpravy",
+    "parliament": "Evropský parlament"
   },
   "not_found": {
     "back_to_home": "Zpět na domovskou stránku",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Nejde o ověřitelné tvrzení"
       },
       "open": "Tvrzení {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Evropská unie",
+      "title": "Evropský parlament",
+      "lede": "O čem jednali a jak hlasovali poslanci zvolení ve všech zemích EU, podle záznamů samotného Parlamentu.",
+      "members_from": "Poslanci: {seats}, země: {countries}",
+      "term": "volební období {n}, od {date}",
+      "last_sitting": "poslední zasedání {date}",
+      "stat": {
+        "sittings": "Zasedání",
+        "debates": "Rozpravy",
+        "speeches": "Projevy",
+        "votes": "Jmenovitá hlasování",
+        "adopted": "Přijaté texty"
+      },
+      "stats_note": "Dosavadní volební období. Přijaté texty počítají hlasování o celých textech, která prošla.",
+      "seats_title": "Křesla podle politických skupin",
+      "seats_note": "Každá tečka je jedno křeslo. Vyberte skupinu a uvidíte její členy.",
+      "hemicycle_label": "Křesla: {seats} – {groups}",
+      "seats_n": "Křesla: {n}",
+      "countries_n": "Země: {n}",
+      "countries_title": "Křesla podle zemí",
+      "tab": {
+        "members": "Poslanci",
+        "votes": "Hlasování",
+        "debates": "Rozpravy"
+      },
+      "search": "Hledat poslance podle jména",
+      "all_groups": "Všechny skupiny",
+      "all_countries": "Všechny země",
+      "status": "Současní nebo bývalí poslanci",
+      "current": "Současní",
+      "former": "Bývalí poslanci",
+      "members_n": "Nalezení poslanci: {n}",
+      "until": "do {date}",
+      "votes_note": "Hlasování o celých textech, od nejnovějších. U každé skupiny je uvedeno, jak hlasovala většina jejích členů; otevřete hlasování pro úplné výsledky.",
+      "how_groups_voted": "Jak hlasovaly jednotlivé skupiny",
+      "all_debates": "Všechny rozpravy",
+      "no_group": "Bez skupiny"
     }
   }
 }

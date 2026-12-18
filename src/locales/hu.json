@@ -2132,7 +2132,8 @@
     "more": "Több",
     "tabs": "Fő részek",
     "take_part": "Részvétel",
-    "debates": "Viták"
+    "debates": "Viták",
+    "parliament": "Európai Parlament"
   },
   "not_found": {
     "back_to_home": "Vissza a kezdőlapra",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Nem ellenőrizhető állítás"
       },
       "open": "{n}. állítás: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Európai Unió",
+      "title": "Az Európai Parlament",
+      "lede": "Miről vitáztak és hogyan szavaztak az EU minden országában megválasztott képviselők – a Parlament saját nyilvántartása alapján.",
+      "members_from": "{seats} képviselő {countries} országból",
+      "term": "{n}. ciklus, {date} óta",
+      "last_sitting": "utolsó ülés: {date}",
+      "stat": {
+        "sittings": "Ülések",
+        "debates": "Viták",
+        "speeches": "Felszólalások",
+        "votes": "Név szerinti szavazások",
+        "adopted": "Elfogadott szövegek"
+      },
+      "stats_note": "Az eddigi ciklus. Az elfogadott szövegek a teljes szövegekről tartott, sikeres szavazásokat számolják.",
+      "seats_title": "Helyek képviselőcsoportonként",
+      "seats_note": "Minden pont egy hely. Válasszon egy képviselőcsoportot a tagjai megtekintéséhez.",
+      "hemicycle_label": "{seats} hely: {groups}",
+      "seats_n": "{n} hely",
+      "countries_n": "{n} országból",
+      "countries_title": "Helyek országonként",
+      "tab": {
+        "members": "Képviselők",
+        "votes": "Szavazások",
+        "debates": "Viták"
+      },
+      "search": "Képviselő keresése név szerint",
+      "all_groups": "Minden képviselőcsoport",
+      "all_countries": "Minden ország",
+      "status": "Jelenlegi vagy korábbi képviselők",
+      "current": "Jelenlegi",
+      "former": "Korábbi képviselők",
+      "members_n": "Talált képviselők: {n}",
+      "until": "eddig: {date}",
+      "votes_note": "Szavazások teljes szövegekről, a legújabbak elöl. Minden képviselőcsoportnál a tagjai többségének álláspontja látható; a teljes eredményért nyissa meg a szavazást.",
+      "how_groups_voted": "Hogyan szavaztak a képviselőcsoportok",
+      "all_debates": "Minden vita",
+      "no_group": "Képviselőcsoport nélkül"
     }
   }
 }

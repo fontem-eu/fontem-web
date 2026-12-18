@@ -2132,7 +2132,8 @@
     "more": "Lisää",
     "tabs": "Pääosiot",
     "take_part": "Osallistu",
-    "debates": "Keskustelut"
+    "debates": "Keskustelut",
+    "parliament": "Euroopan parlamentti"
   },
   "not_found": {
     "back_to_home": "Takaisin etusivulle",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Ei tarkistettava väite"
       },
       "open": "Väite {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Euroopan unioni",
+      "title": "Euroopan parlamentti",
+      "lede": "Mistä kaikissa EU-maissa valitut jäsenet ovat keskustelleet ja äänestäneet – parlamentin omien pöytäkirjojen mukaan.",
+      "members_from": "Jäseniä: {seats}, maita: {countries}",
+      "term": "vaalikausi {n}, alkaen {date}",
+      "last_sitting": "viimeisin istunto {date}",
+      "stat": {
+        "sittings": "Istunnot",
+        "debates": "Keskustelut",
+        "speeches": "Puheenvuorot",
+        "votes": "Nimenhuutoäänestykset",
+        "adopted": "Hyväksytyt tekstit"
+      },
+      "stats_note": "Kuluva vaalikausi tähän asti. Hyväksytyt tekstit laskee kokonaisista teksteistä pidetyt äänestykset, jotka menivät läpi.",
+      "seats_title": "Paikat poliittisten ryhmien mukaan",
+      "seats_note": "Jokainen piste on yksi paikka. Valitse ryhmä nähdäksesi sen jäsenet.",
+      "hemicycle_label": "Paikkoja: {seats} – {groups}",
+      "seats_n": "Paikkoja: {n}",
+      "countries_n": "Maita: {n}",
+      "countries_title": "Paikat maittain",
+      "tab": {
+        "members": "Jäsenet",
+        "votes": "Äänestykset",
+        "debates": "Keskustelut"
+      },
+      "search": "Hae jäseniä nimellä",
+      "all_groups": "Kaikki ryhmät",
+      "all_countries": "Kaikki maat",
+      "status": "Nykyiset tai entiset jäsenet",
+      "current": "Nykyiset",
+      "former": "Entiset jäsenet",
+      "members_n": "Löydetyt jäsenet: {n}",
+      "until": "{date} asti",
+      "votes_note": "Äänestykset kokonaisista teksteistä, uusimmat ensin. Kunkin ryhmän kohdalla näkyy, miten sen jäsenten enemmistö äänesti; avaa äänestys nähdäksesi koko tuloksen.",
+      "how_groups_voted": "Miten kukin ryhmä äänesti",
+      "all_debates": "Kaikki keskustelut",
+      "no_group": "Ei ryhmää"
     }
   }
 }

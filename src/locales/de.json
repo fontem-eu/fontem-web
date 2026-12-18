@@ -2132,7 +2132,8 @@
     "more": "Mehr",
     "tabs": "Hauptbereiche",
     "take_part": "Mitmachen",
-    "debates": "Debatten"
+    "debates": "Debatten",
+    "parliament": "EU-Parlament"
   },
   "not_found": {
     "back_to_home": "Zurück zur Startseite",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Keine prüfbare Aussage"
       },
       "open": "Aussage {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Europäische Union",
+      "title": "Das Europäische Parlament",
+      "lede": "Worüber die in allen EU-Ländern gewählten Abgeordneten debattiert und abgestimmt haben – aus den eigenen Aufzeichnungen des Parlaments.",
+      "members_from": "{seats} Abgeordnete aus {countries} Ländern",
+      "term": "Wahlperiode {n}, seit {date}",
+      "last_sitting": "letzte Sitzung {date}",
+      "stat": {
+        "sittings": "Sitzungen",
+        "debates": "Debatten",
+        "speeches": "Reden",
+        "votes": "Namentliche Abstimmungen",
+        "adopted": "Angenommene Texte"
+      },
+      "stats_note": "Diese Wahlperiode bisher. Angenommene Texte zählt die erfolgreichen Abstimmungen über ganze Texte.",
+      "seats_title": "Sitze nach Fraktion",
+      "seats_note": "Jeder Punkt ist ein Sitz. Wählen Sie eine Fraktion, um ihre Mitglieder zu sehen.",
+      "hemicycle_label": "{seats} Sitze: {groups}",
+      "seats_n": "{n} Sitze",
+      "countries_n": "aus {n} Ländern",
+      "countries_title": "Sitze nach Land",
+      "tab": {
+        "members": "Abgeordnete",
+        "votes": "Abstimmungen",
+        "debates": "Debatten"
+      },
+      "search": "Abgeordnete nach Namen suchen",
+      "all_groups": "Alle Fraktionen",
+      "all_countries": "Alle Länder",
+      "status": "Aktuelle oder ehemalige Abgeordnete",
+      "current": "Aktuell im Amt",
+      "former": "Ehemalige Abgeordnete",
+      "members_n": "Gefundene Abgeordnete: {n}",
+      "until": "bis {date}",
+      "votes_note": "Abstimmungen über ganze Texte, die neuesten zuerst. Jede Fraktion wird mit der Seite gezeigt, für die die meisten ihrer Mitglieder stimmten; öffnen Sie eine Abstimmung für die vollständige Zählung.",
+      "how_groups_voted": "Wie die Fraktionen abstimmten",
+      "all_debates": "Alle Debatten",
+      "no_group": "Ohne Fraktion"
     }
   }
 }

@@ -32,6 +32,7 @@ import LobbyistView from './views/LobbyistView.vue'
 import PersonView from './views/PersonView.vue'
 import PoliticianView from './views/PoliticianView.vue'
 import DebatesView from './views/DebatesView.vue'
+import ParliamentView from './views/ParliamentView.vue'
 import DebateView from './views/DebateView.vue'
 import CountryView from './views/CountryView.vue'
 import CountriesView from './views/CountriesView.vue'
@@ -244,7 +245,9 @@ const ROUTES = [
   { path: '/petitions', component: PetitionsView },
   { path: '/petitions/:id', component: PetitionDetailView },
 
-  // The European Parliament's plenary: debates, and who speaks in them.
+  // The European Parliament: the whole of it (seats, members, votes) and its
+  // plenary's debates, and who speaks in them.
+  { path: '/parliament', component: ParliamentView },
   { path: '/debates', component: DebatesView },
   { path: '/debates/:id', component: DebateView },
   { path: '/politician/:id', component: PoliticianView },

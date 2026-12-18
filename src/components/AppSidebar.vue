@@ -32,7 +32,7 @@ const user = computed(() => currentUser.value)
 
 // Sections (2026-12-05, after comparing the site with a news portal's):
 //   read     Home (the front page and the feed), Answers, Petitions, the
-//            European Parliament's debates
+//            European Parliament (its seats, members, votes and debates)
 //   explore  Spending, Countries, Atlas: where you look things up
 //   data     Dashboards, Catalogue: how good the data is, and where it
 //            comes from
@@ -67,7 +67,9 @@ const navGroups = computed(() => {
       { key: 'feed', label: t('nav.home'), path: '/', icon: 'home' },
       { key: 'answers', label: t('nav.answers'), path: '/answers', icon: 'answers' },
       { key: 'petitions', label: t('nav.petitions'), path: '/petitions', icon: 'petitions' },
-      { key: 'debates', label: t('nav.debates'), path: '/debates', icon: 'debates' },
+      // The Parliament as a whole (2026-12-18): its seats, members, votes and
+      // debates; the debates list and a politician's page are under it.
+      { key: 'parliament', label: t('nav.parliament'), path: '/parliament', icon: 'parliament' },
     ] },
     { key: 'explore', items: [
       { key: 'spending', label: t('nav.spending'), path: '/spending', icon: 'spending' },
@@ -100,9 +102,13 @@ function openFromMenu() {
   openAssistant()
 }
 
+/** The pages an entry stands for besides its own: a debate or a politician
+ *  is part of the Parliament. */
+const ALSO = { '/parliament': ['/debates', '/politician/'] }
+
 function isActive(path) {
   if (path === '/') return route.path === '/'
-  return route.path.startsWith(path)
+  return [path, ...(ALSO[path] || [])].some((p) => route.path.startsWith(p))
 }
 </script>
 

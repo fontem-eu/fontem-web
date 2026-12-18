@@ -1,7 +1,8 @@
 /** The client of the graph API's parliament endpoints. */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import {
-  getDebate, getDebateSpeeches, getPolitician, getPoliticianVotes, listDebates,
+  getDebate, getDebateSpeeches, getParliament, getPolitician, getPoliticianVotes, listDebates,
+  listFinalVotes, listMembers,
 } from '../../src/api/parliament.js'
 
 const originalFetch = globalThis.fetch
@@ -32,6 +33,19 @@ describe('parliament API', () => {
     globalThis.fetch.mockClear()
     await getDebateSpeeches('MTG-PL-1')
     expect(asked().pathname).toBe('/api/debates/MTG-PL-1/speeches')
+  })
+
+  it('asks for the Parliament today, its members by the filters set, and its votes', async () => {
+    await getParliament()
+    expect(asked().pathname).toBe('/api/parliament/overview')
+    globalThis.fetch.mockClear()
+    await listMembers({ group: 'S&D', country: '', q: undefined, offset: 48 })
+    expect(asked().pathname).toBe('/api/parliament/members')
+    expect(Object.fromEntries(asked().searchParams)).toEqual({ status: 'current', group: 'S&D', limit: '48', offset: '48' })
+    globalThis.fetch.mockClear()
+    await listFinalVotes()
+    expect(asked().pathname).toBe('/api/parliament/votes')
+    expect(asked().searchParams.get('limit')).toBe('20')
   })
 
   it('throws the status, so a page can tell "no such" from "broken"', async () => {

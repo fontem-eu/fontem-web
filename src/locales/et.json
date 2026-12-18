@@ -2132,7 +2132,8 @@
     "more": "Rohkem",
     "tabs": "Põhijaotised",
     "take_part": "Osale",
-    "debates": "Arutelud"
+    "debates": "Arutelud",
+    "parliament": "Euroopa Parlament"
   },
   "not_found": {
     "back_to_home": "Tagasi avalehele",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Pole kontrollitav väide"
       },
       "open": "Väide {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Euroopa Liit",
+      "title": "Euroopa Parlament",
+      "lede": "Mille üle on arutlenud ja hääletanud kõigis ELi riikides valitud liikmed – parlamendi enda andmete põhjal.",
+      "members_from": "Liikmeid: {seats}, riike: {countries}",
+      "term": "ametiaeg {n}, alates {date}",
+      "last_sitting": "viimane istung {date}",
+      "stat": {
+        "sittings": "Istungid",
+        "debates": "Arutelud",
+        "speeches": "Sõnavõtud",
+        "votes": "Nimelised hääletused",
+        "adopted": "Vastu võetud tekstid"
+      },
+      "stats_note": "Käesolev ametiaeg seni. Vastu võetud tekstid loeb tervete tekstide üle peetud hääletusi, mis läksid läbi.",
+      "seats_title": "Kohad fraktsioonide kaupa",
+      "seats_note": "Iga punkt on üks koht. Valige fraktsioon, et näha selle liikmeid.",
+      "hemicycle_label": "Kohti: {seats} – {groups}",
+      "seats_n": "Kohti: {n}",
+      "countries_n": "Riike: {n}",
+      "countries_title": "Kohad riikide kaupa",
+      "tab": {
+        "members": "Liikmed",
+        "votes": "Hääletused",
+        "debates": "Arutelud"
+      },
+      "search": "Otsi liikmeid nime järgi",
+      "all_groups": "Kõik fraktsioonid",
+      "all_countries": "Kõik riigid",
+      "status": "Praegused või endised liikmed",
+      "current": "Praegused",
+      "former": "Endised liikmed",
+      "members_n": "Leitud liikmeid: {n}",
+      "until": "kuni {date}",
+      "votes_note": "Hääletused tervete tekstide üle, uusimad eespool. Iga fraktsiooni juures on näidatud, kuidas hääletas enamik selle liikmeid; avage hääletus, et näha täielikku tulemust.",
+      "how_groups_voted": "Kuidas iga fraktsioon hääletas",
+      "all_debates": "Kõik arutelud",
+      "no_group": "Fraktsioonita"
     }
   }
 }

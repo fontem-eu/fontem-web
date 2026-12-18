@@ -2132,7 +2132,8 @@
     "more": "Vairāk",
     "tabs": "Galvenās sadaļas",
     "take_part": "Piedalīties",
-    "debates": "Debates"
+    "debates": "Debates",
+    "parliament": "Eiropas Parlaments"
   },
   "not_found": {
     "back_to_home": "Atpakaļ uz sākumu",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Nav pārbaudāms apgalvojums"
       },
       "open": "Apgalvojums {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Eiropas Savienība",
+      "title": "Eiropas Parlaments",
+      "lede": "Par ko debatējuši un balsojuši visās ES valstīs ievēlētie deputāti – pēc paša Parlamenta ierakstiem.",
+      "members_from": "Deputāti: {seats}, valstis: {countries}",
+      "term": "sasaukums {n}, kopš {date}",
+      "last_sitting": "pēdējā sēde {date}",
+      "stat": {
+        "sittings": "Sēdes",
+        "debates": "Debates",
+        "speeches": "Runas",
+        "votes": "Balsojumi pēc saraksta",
+        "adopted": "Pieņemtie teksti"
+      },
+      "stats_note": "Pašreizējais sasaukums līdz šim. Pieņemtie teksti skaita balsojumus par veseliem tekstiem, kas tika pieņemti.",
+      "seats_title": "Vietas pa politiskajām grupām",
+      "seats_note": "Katrs punkts ir viena vieta. Izvēlieties grupu, lai redzētu tās locekļus.",
+      "hemicycle_label": "Vietas: {seats} – {groups}",
+      "seats_n": "Vietas: {n}",
+      "countries_n": "Valstis: {n}",
+      "countries_title": "Vietas pa valstīm",
+      "tab": {
+        "members": "Deputāti",
+        "votes": "Balsojumi",
+        "debates": "Debates"
+      },
+      "search": "Meklēt deputātus pēc vārda",
+      "all_groups": "Visas grupas",
+      "all_countries": "Visas valstis",
+      "status": "Pašreizējie vai bijušie deputāti",
+      "current": "Pašreizējie",
+      "former": "Bijušie deputāti",
+      "members_n": "Atrastie deputāti: {n}",
+      "until": "līdz {date}",
+      "votes_note": "Balsojumi par veseliem tekstiem, jaunākie vispirms. Pie katras grupas redzams, kā balsoja vairums tās locekļu; atveriet balsojumu, lai redzētu pilnu rezultātu.",
+      "how_groups_voted": "Kā balsoja katra grupa",
+      "all_debates": "Visas debates",
+      "no_group": "Bez grupas"
     }
   }
 }

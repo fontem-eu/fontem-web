@@ -2132,7 +2132,8 @@
     "more": "Više",
     "tabs": "Glavni odjeljci",
     "take_part": "Sudjeluj",
-    "debates": "Rasprave"
+    "debates": "Rasprave",
+    "parliament": "Europski parlament"
   },
   "not_found": {
     "back_to_home": "Natrag na početnu",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Nije provjerljiva tvrdnja"
       },
       "open": "Tvrdnja {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Europska unija",
+      "title": "Europski parlament",
+      "lede": "O čemu su raspravljali i glasovali zastupnici izabrani u svim državama EU-a, prema zapisima samog Parlamenta.",
+      "members_from": "Zastupnici: {seats}, države: {countries}",
+      "term": "saziv {n}, od {date}",
+      "last_sitting": "posljednja sjednica {date}",
+      "stat": {
+        "sittings": "Sjednice",
+        "debates": "Rasprave",
+        "speeches": "Govori",
+        "votes": "Poimenična glasovanja",
+        "adopted": "Usvojeni tekstovi"
+      },
+      "stats_note": "Dosadašnji dio saziva. Usvojeni tekstovi broje glasovanja o cijelim tekstovima koji su prošli.",
+      "seats_title": "Mjesta po klubovima zastupnika",
+      "seats_note": "Svaka točka je jedno mjesto. Odaberite klub da vidite njegove članove.",
+      "hemicycle_label": "Mjesta: {seats} – {groups}",
+      "seats_n": "Mjesta: {n}",
+      "countries_n": "Države: {n}",
+      "countries_title": "Mjesta po državama",
+      "tab": {
+        "members": "Zastupnici",
+        "votes": "Glasovanja",
+        "debates": "Rasprave"
+      },
+      "search": "Traži zastupnike po imenu",
+      "all_groups": "Svi klubovi",
+      "all_countries": "Sve države",
+      "status": "Sadašnji ili bivši zastupnici",
+      "current": "Sadašnji",
+      "former": "Bivši zastupnici",
+      "members_n": "Pronađeni zastupnici: {n}",
+      "until": "do {date}",
+      "votes_note": "Glasovanja o cijelim tekstovima, najprije najnovija. Uz svaki klub prikazano je kako je glasovala većina njegovih članova; otvorite glasovanje za puni rezultat.",
+      "how_groups_voted": "Kako je glasovao svaki klub",
+      "all_debates": "Sve rasprave",
+      "no_group": "Bez kluba"
     }
   }
 }

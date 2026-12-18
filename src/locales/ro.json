@@ -2132,7 +2132,8 @@
     "more": "Mai mult",
     "tabs": "Secțiuni principale",
     "take_part": "Implică-te",
-    "debates": "Dezbateri"
+    "debates": "Dezbateri",
+    "parliament": "Parlamentul European"
   },
   "not_found": {
     "back_to_home": "Înapoi la pagina principală",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Nu este o afirmație verificabilă"
       },
       "open": "Afirmația {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Uniunea Europeană",
+      "title": "Parlamentul European",
+      "lede": "Ce au dezbătut și votat deputații aleși în fiecare țară a UE, din înregistrările Parlamentului însuși.",
+      "members_from": "Deputați: {seats}, țări: {countries}",
+      "term": "legislatura {n}, din {date}",
+      "last_sitting": "ultima ședință: {date}",
+      "stat": {
+        "sittings": "Ședințe",
+        "debates": "Dezbateri",
+        "speeches": "Intervenții",
+        "votes": "Voturi prin apel nominal",
+        "adopted": "Texte adoptate"
+      },
+      "stats_note": "Legislatura de până acum. Textele adoptate numără voturile asupra textelor întregi care au trecut.",
+      "seats_title": "Locuri pe grupuri politice",
+      "seats_note": "Fiecare punct este un loc. Alegeți un grup pentru a-i vedea membrii.",
+      "hemicycle_label": "Locuri: {seats} – {groups}",
+      "seats_n": "Locuri: {n}",
+      "countries_n": "Țări: {n}",
+      "countries_title": "Locuri pe țări",
+      "tab": {
+        "members": "Deputați",
+        "votes": "Voturi",
+        "debates": "Dezbateri"
+      },
+      "search": "Căutați deputați după nume",
+      "all_groups": "Toate grupurile",
+      "all_countries": "Toate țările",
+      "status": "Deputați în funcție sau foști",
+      "current": "În funcție",
+      "former": "Foști deputați",
+      "members_n": "Deputați găsiți: {n}",
+      "until": "până la {date}",
+      "votes_note": "Voturi asupra textelor întregi, cele mai recente primele. Fiecare grup apare cu poziția majorității membrilor săi; deschideți un vot pentru numărătoarea completă.",
+      "how_groups_voted": "Cum a votat fiecare grup",
+      "all_debates": "Toate dezbaterile",
+      "no_group": "Fără grup"
     }
   }
 }

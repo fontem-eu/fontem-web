@@ -2132,7 +2132,8 @@
     "more": "Daugiau",
     "tabs": "Pagrindiniai skyriai",
     "take_part": "Dalyvauti",
-    "debates": "Diskusijos"
+    "debates": "Diskusijos",
+    "parliament": "Europos Parlamentas"
   },
   "not_found": {
     "back_to_home": "Atgal į pradžią",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Tai nėra tikrinamas teiginys"
       },
       "open": "Teiginys {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Europos Sąjunga",
+      "title": "Europos Parlamentas",
+      "lede": "Ką svarstė ir už ką balsavo visose ES šalyse išrinkti nariai – pagal paties Parlamento įrašus.",
+      "members_from": "Narių: {seats}, šalių: {countries}",
+      "term": "kadencija {n}, nuo {date}",
+      "last_sitting": "paskutinis posėdis {date}",
+      "stat": {
+        "sittings": "Posėdžiai",
+        "debates": "Diskusijos",
+        "speeches": "Kalbos",
+        "votes": "Vardiniai balsavimai",
+        "adopted": "Priimti tekstai"
+      },
+      "stats_note": "Ši kadencija iki šiol. Priimti tekstai – balsavimai dėl viso teksto, kurie buvo sėkmingi.",
+      "seats_title": "Vietos pagal frakcijas",
+      "seats_note": "Kiekvienas taškas – viena vieta. Pasirinkite frakciją, kad pamatytumėte jos narius.",
+      "hemicycle_label": "Vietų: {seats} – {groups}",
+      "seats_n": "Vietų: {n}",
+      "countries_n": "Šalių: {n}",
+      "countries_title": "Vietos pagal šalis",
+      "tab": {
+        "members": "Nariai",
+        "votes": "Balsavimai",
+        "debates": "Diskusijos"
+      },
+      "search": "Ieškoti narių pagal vardą",
+      "all_groups": "Visos frakcijos",
+      "all_countries": "Visos šalys",
+      "status": "Dabartiniai ar buvę nariai",
+      "current": "Dabartiniai",
+      "former": "Buvę nariai",
+      "members_n": "Rasta narių: {n}",
+      "until": "iki {date}",
+      "votes_note": "Balsavimai dėl viso teksto, naujausi pirmiau. Prie kiekvienos frakcijos nurodyta, kaip balsavo dauguma jos narių; atverkite balsavimą, kad pamatytumėte visą rezultatą.",
+      "how_groups_voted": "Kaip balsavo kiekviena frakcija",
+      "all_debates": "Visos diskusijos",
+      "no_group": "Be frakcijos"
     }
   }
 }

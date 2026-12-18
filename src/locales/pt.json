@@ -2132,7 +2132,8 @@
     "more": "Mais",
     "tabs": "Secções principais",
     "take_part": "Participar",
-    "debates": "Debates"
+    "debates": "Debates",
+    "parliament": "Parlamento Europeu"
   },
   "not_found": {
     "back_to_home": "Voltar ao início",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Não é uma afirmação verificável"
       },
       "open": "Afirmação {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "União Europeia",
+      "title": "O Parlamento Europeu",
+      "lede": "O que os deputados eleitos em cada país da UE têm debatido e votado, a partir dos registos do próprio Parlamento.",
+      "members_from": "{seats} deputados de {countries} países",
+      "term": "legislatura {n}, desde {date}",
+      "last_sitting": "última sessão a {date}",
+      "stat": {
+        "sittings": "Sessões",
+        "debates": "Debates",
+        "speeches": "Intervenções",
+        "votes": "Votações nominais",
+        "adopted": "Textos aprovados"
+      },
+      "stats_note": "Legislatura em curso. Textos aprovados conta as votações sobre textos completos que passaram.",
+      "seats_title": "Lugares por grupo político",
+      "seats_note": "Cada ponto é um lugar. Escolha um grupo para ver os seus membros.",
+      "hemicycle_label": "{seats} lugares: {groups}",
+      "seats_n": "{n} lugares",
+      "countries_n": "de {n} países",
+      "countries_title": "Lugares por país",
+      "tab": {
+        "members": "Deputados",
+        "votes": "Votações",
+        "debates": "Debates"
+      },
+      "search": "Procurar deputados pelo nome",
+      "all_groups": "Todos os grupos",
+      "all_countries": "Todos os países",
+      "status": "Deputados em funções ou anteriores",
+      "current": "Em funções",
+      "former": "Antigos deputados",
+      "members_n": "Deputados encontrados: {n}",
+      "until": "até {date}",
+      "votes_note": "Votações sobre textos completos, das mais recentes para as mais antigas. Cada grupo aparece com a posição da maioria dos seus membros; abra uma votação para ver a contagem completa.",
+      "how_groups_voted": "Como votou cada grupo",
+      "all_debates": "Todos os debates",
+      "no_group": "Sem grupo"
     }
   }
 }

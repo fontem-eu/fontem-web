@@ -41,7 +41,7 @@ const TABS = [
 const UNDER = {
   countries: ['/countries', '/country/'],
   spending: ['/spending', '/company/', '/authority/', '/contract/', '/search'],
-  'take-part': ['/petitions', '/debates', '/politician/'],
+  'take-part': ['/petitions', '/parliament', '/debates', '/politician/'],
 }
 
 const current = computed(() => {

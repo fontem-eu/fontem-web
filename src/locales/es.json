@@ -2132,7 +2132,8 @@
     "more": "Más",
     "tabs": "Secciones principales",
     "take_part": "Participar",
-    "debates": "Debates"
+    "debates": "Debates",
+    "parliament": "Parlamento Europeo"
   },
   "not_found": {
     "back_to_home": "Volver al inicio",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "No es una afirmación verificable"
       },
       "open": "Afirmación {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Unión Europea",
+      "title": "El Parlamento Europeo",
+      "lede": "Lo que los diputados elegidos en cada país de la UE han debatido y votado, según los registros del propio Parlamento.",
+      "members_from": "{seats} diputados de {countries} países",
+      "term": "legislatura {n}, desde el {date}",
+      "last_sitting": "última sesión el {date}",
+      "stat": {
+        "sittings": "Sesiones",
+        "debates": "Debates",
+        "speeches": "Intervenciones",
+        "votes": "Votaciones nominales",
+        "adopted": "Textos aprobados"
+      },
+      "stats_note": "Legislatura en curso. Textos aprobados cuenta las votaciones sobre textos completos que salieron adelante.",
+      "seats_title": "Escaños por grupo político",
+      "seats_note": "Cada punto es un escaño. Elija un grupo para ver a sus miembros.",
+      "hemicycle_label": "{seats} escaños: {groups}",
+      "seats_n": "{n} escaños",
+      "countries_n": "de {n} países",
+      "countries_title": "Escaños por país",
+      "tab": {
+        "members": "Diputados",
+        "votes": "Votaciones",
+        "debates": "Debates"
+      },
+      "search": "Buscar diputados por nombre",
+      "all_groups": "Todos los grupos",
+      "all_countries": "Todos los países",
+      "status": "Diputados en ejercicio o anteriores",
+      "current": "En ejercicio",
+      "former": "Antiguos diputados",
+      "members_n": "Diputados encontrados: {n}",
+      "until": "hasta el {date}",
+      "votes_note": "Votaciones sobre textos completos, de la más reciente a la más antigua. Cada grupo aparece con la opción que eligió la mayoría de sus miembros; abra una votación para ver el recuento completo.",
+      "how_groups_voted": "Cómo votó cada grupo",
+      "all_debates": "Todos los debates",
+      "no_group": "Sin grupo"
     }
   }
 }

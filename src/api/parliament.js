@@ -42,3 +42,29 @@ export const getDebate = (id) => get(`/debates/${one(id)}`)
 /** @returns {Promise<{results: object[], has_more: boolean}>} in order */
 export const getDebateSpeeches = (id, { limit = 20, offset = 0 } = {}) =>
   get(`/debates/${one(id)}/speeches`, { limit, offset })
+
+/**
+ * The Parliament today: its term, seats by group and by country, and what
+ * its plenary has done this term.
+ * @returns {Promise<{term: object, seats: object, activity: object}>}
+ */
+export const getParliament = () => get('/parliament/overview')
+
+/** Only the filters that are set: an empty one is no filter. */
+const given = (params) => Object.fromEntries(
+  Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== ''))
+
+/**
+ * Members sitting now (`current`), before (`former`) or both (`all`), by
+ * group, country (alpha-3) or name, alphabetically.
+ * @returns {Promise<{results: object[], total: number}>}
+ */
+export const listMembers = ({ status = 'current', group, country, q, limit = 48, offset = 0 } = {}) =>
+  get('/parliament/members', given({ status, group, country, q, limit, offset }))
+
+/**
+ * Roll calls on whole texts, newest first, with how each group voted.
+ * @returns {Promise<{results: object[], total: number}>}
+ */
+export const listFinalVotes = ({ limit = 20, offset = 0 } = {}) =>
+  get('/parliament/votes', { limit, offset })

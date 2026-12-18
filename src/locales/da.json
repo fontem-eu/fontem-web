@@ -2132,7 +2132,8 @@
     "more": "Mere",
     "tabs": "Hovedsektioner",
     "take_part": "Deltag",
-    "debates": "Debatter"
+    "debates": "Debatter",
+    "parliament": "Europa-Parlamentet"
   },
   "not_found": {
     "back_to_home": "Tilbage til forsiden",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Ikke en påstand, der kan tjekkes"
       },
       "open": "Påstand {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Den Europæiske Union",
+      "title": "Europa-Parlamentet",
+      "lede": "Hvad medlemmerne valgt i alle EU-lande har debatteret og stemt om – fra Parlamentets egne optegnelser.",
+      "members_from": "{seats} medlemmer fra {countries} lande",
+      "term": "valgperiode {n}, siden {date}",
+      "last_sitting": "seneste mødedag {date}",
+      "stat": {
+        "sittings": "Mødedage",
+        "debates": "Forhandlinger",
+        "speeches": "Indlæg",
+        "votes": "Afstemninger ved navneopråb",
+        "adopted": "Vedtagne tekster"
+      },
+      "stats_note": "Valgperioden indtil nu. Vedtagne tekster tæller afstemningerne om hele tekster, der blev vedtaget.",
+      "seats_title": "Pladser efter politisk gruppe",
+      "seats_note": "Hver prik er en plads. Vælg en gruppe for at se dens medlemmer.",
+      "hemicycle_label": "{seats} pladser: {groups}",
+      "seats_n": "{n} pladser",
+      "countries_n": "fra {n} lande",
+      "countries_title": "Pladser efter land",
+      "tab": {
+        "members": "Medlemmer",
+        "votes": "Afstemninger",
+        "debates": "Forhandlinger"
+      },
+      "search": "Søg efter medlemmer ved navn",
+      "all_groups": "Alle grupper",
+      "all_countries": "Alle lande",
+      "status": "Nuværende eller tidligere medlemmer",
+      "current": "Nuværende",
+      "former": "Tidligere medlemmer",
+      "members_n": "Fundne medlemmer: {n}",
+      "until": "indtil {date}",
+      "votes_note": "Afstemninger om hele tekster, nyeste først. Hver gruppe vises med den holdning, de fleste af dens medlemmer indtog; åbn en afstemning for hele optællingen.",
+      "how_groups_voted": "Hvordan hver gruppe stemte",
+      "all_debates": "Alle forhandlinger",
+      "no_group": "Ingen gruppe"
     }
   }
 }
