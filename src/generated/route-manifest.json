@@ -377,6 +377,10 @@
       "description": "Data stories you have written."
     },
     {
+      "path": "/parliament",
+      "description": "The European Parliament as a whole: seats by political group and by country, the members sitting now or before (filter with ?group=, ?country= alpha-3, ?q=, ?status=former), the latest votes on whole texts with how each group voted (?tab=votes), and the latest debates (?tab=debates)."
+    },
+    {
       "path": "/person/:gmrId",
       "params": [
         "gmrId"

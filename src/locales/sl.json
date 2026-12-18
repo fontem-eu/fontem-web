@@ -2132,7 +2132,8 @@
     "more": "Več",
     "tabs": "Glavni razdelki",
     "take_part": "Sodeluj",
-    "debates": "Razprave"
+    "debates": "Razprave",
+    "parliament": "Evropski parlament"
   },
   "not_found": {
     "back_to_home": "Nazaj na domačo stran",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Ni preverljiva trditev"
       },
       "open": "Trditev {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Evropska unija",
+      "title": "Evropski parlament",
+      "lede": "O čem so razpravljali in glasovali poslanci, izvoljeni v vseh državah EU, po zapisih samega Parlamenta.",
+      "members_from": "Poslanci: {seats}, države: {countries}",
+      "term": "mandat {n}, od {date}",
+      "last_sitting": "zadnje zasedanje {date}",
+      "stat": {
+        "sittings": "Zasedanja",
+        "debates": "Razprave",
+        "speeches": "Govori",
+        "votes": "Poimenska glasovanja",
+        "adopted": "Sprejeta besedila"
+      },
+      "stats_note": "Dosedanji del mandata. Sprejeta besedila štejejo glasovanja o celotnih besedilih, ki so bila sprejeta.",
+      "seats_title": "Sedeži po političnih skupinah",
+      "seats_note": "Vsaka pika je en sedež. Izberite skupino, da vidite njene člane.",
+      "hemicycle_label": "Sedeži: {seats} – {groups}",
+      "seats_n": "Sedeži: {n}",
+      "countries_n": "Države: {n}",
+      "countries_title": "Sedeži po državah",
+      "tab": {
+        "members": "Poslanci",
+        "votes": "Glasovanja",
+        "debates": "Razprave"
+      },
+      "search": "Iskanje poslancev po imenu",
+      "all_groups": "Vse skupine",
+      "all_countries": "Vse države",
+      "status": "Sedanji ali nekdanji poslanci",
+      "current": "Sedanji",
+      "former": "Nekdanji poslanci",
+      "members_n": "Najdeni poslanci: {n}",
+      "until": "do {date}",
+      "votes_note": "Glasovanja o celotnih besedilih, najprej najnovejša. Pri vsaki skupini je prikazano, kako je glasovala večina njenih članov; odprite glasovanje za celotno štetje.",
+      "how_groups_voted": "Kako je glasovala vsaka skupina",
+      "all_debates": "Vse razprave",
+      "no_group": "Brez skupine"
     }
   }
 }

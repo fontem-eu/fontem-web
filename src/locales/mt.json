@@ -2132,7 +2132,8 @@
     "more": "Aktar",
     "tabs": "Taqsimiet ewlenin",
     "take_part": "Ipparteċipa",
-    "debates": "Dibattiti"
+    "debates": "Dibattiti",
+    "parliament": "Il-Parlament Ewropew"
   },
   "not_found": {
     "back_to_home": "Lura lejn id-dar",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Mhix stqarrija verifikabbli"
       },
       "open": "Stqarrija {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "L-Unjoni Ewropea",
+      "title": "Il-Parlament Ewropew",
+      "lede": "X'iddibattew u x'ivvutaw il-membri eletti f'kull pajjiż tal-UE, mir-rekords tal-Parlament stess.",
+      "members_from": "Membri: {seats}, pajjiżi: {countries}",
+      "term": "leġiżlatura {n}, minn {date}",
+      "last_sitting": "l-aħħar seduta: {date}",
+      "stat": {
+        "sittings": "Seduti",
+        "debates": "Dibattiti",
+        "speeches": "Diskorsi",
+        "votes": "Votazzjonijiet b'sejħa tal-ismijiet",
+        "adopted": "Testi adottati"
+      },
+      "stats_note": "Il-leġiżlatura s'issa. It-testi adottati jgħoddu l-voti fuq testi sħaħ li għaddew.",
+      "seats_title": "Siġġijiet skont il-grupp politiku",
+      "seats_note": "Kull tikka hija siġġu. Agħżel grupp biex tara l-membri tiegħu.",
+      "hemicycle_label": "Siġġijiet: {seats} – {groups}",
+      "seats_n": "Siġġijiet: {n}",
+      "countries_n": "Pajjiżi: {n}",
+      "countries_title": "Siġġijiet skont il-pajjiż",
+      "tab": {
+        "members": "Membri",
+        "votes": "Voti",
+        "debates": "Dibattiti"
+      },
+      "search": "Fittex membri bl-isem",
+      "all_groups": "Il-gruppi kollha",
+      "all_countries": "Il-pajjiżi kollha",
+      "status": "Membri attwali jew preċedenti",
+      "current": "Attwali",
+      "former": "Ex membri",
+      "members_n": "Membri misjuba: {n}",
+      "until": "sa {date}",
+      "votes_note": "Voti fuq testi sħaħ, l-aktar riċenti l-ewwel. Kull grupp jidher bil-pożizzjoni li ħadet il-maġġoranza tal-membri tiegħu; iftaħ vot għall-għadd sħiħ.",
+      "how_groups_voted": "Kif ivvota kull grupp",
+      "all_debates": "Id-dibattiti kollha",
+      "no_group": "Mingħajr grupp"
     }
   }
 }

@@ -2132,7 +2132,8 @@
     "more": "Altro",
     "tabs": "Sezioni principali",
     "take_part": "Partecipa",
-    "debates": "Dibattiti"
+    "debates": "Dibattiti",
+    "parliament": "Parlamento europeo"
   },
   "not_found": {
     "back_to_home": "Torna alla home",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Non è un'affermazione verificabile"
       },
       "open": "Affermazione {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Unione europea",
+      "title": "Il Parlamento europeo",
+      "lede": "Che cosa hanno discusso e votato i deputati eletti in ogni paese dell'UE, dai registri del Parlamento stesso.",
+      "members_from": "{seats} deputati da {countries} paesi",
+      "term": "legislatura {n}, dal {date}",
+      "last_sitting": "ultima seduta il {date}",
+      "stat": {
+        "sittings": "Sedute",
+        "debates": "Discussioni",
+        "speeches": "Interventi",
+        "votes": "Votazioni per appello nominale",
+        "adopted": "Testi approvati"
+      },
+      "stats_note": "Legislatura in corso. Testi approvati conta le votazioni su testi interi che sono passate.",
+      "seats_title": "Seggi per gruppo politico",
+      "seats_note": "Ogni punto è un seggio. Scegli un gruppo per vederne i membri.",
+      "hemicycle_label": "{seats} seggi: {groups}",
+      "seats_n": "{n} seggi",
+      "countries_n": "da {n} paesi",
+      "countries_title": "Seggi per paese",
+      "tab": {
+        "members": "Deputati",
+        "votes": "Votazioni",
+        "debates": "Discussioni"
+      },
+      "search": "Cerca un deputato per nome",
+      "all_groups": "Tutti i gruppi",
+      "all_countries": "Tutti i paesi",
+      "status": "Deputati in carica o precedenti",
+      "current": "In carica",
+      "former": "Ex deputati",
+      "members_n": "Deputati trovati: {n}",
+      "until": "fino al {date}",
+      "votes_note": "Votazioni su testi interi, dalla più recente. Ogni gruppo è mostrato con la scelta della maggioranza dei suoi membri; apri una votazione per il conteggio completo.",
+      "how_groups_voted": "Come ha votato ogni gruppo",
+      "all_debates": "Tutte le discussioni",
+      "no_group": "Senza gruppo"
     }
   }
 }

@@ -2132,7 +2132,8 @@
     "more": "Tuilleadh",
     "tabs": "Príomhrannóga",
     "take_part": "Glac páirt",
-    "debates": "Díospóireachtaí"
+    "debates": "Díospóireachtaí",
+    "parliament": "Parlaimint na hEorpa"
   },
   "not_found": {
     "back_to_home": "Ar ais abhaile",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Ní éileamh insheiceáilte é"
       },
       "open": "Éileamh {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "An tAontas Eorpach",
+      "title": "Parlaimint na hEorpa",
+      "lede": "Na rudaí atá pléite agus vótáilte ag na comhaltaí a toghadh i ngach tír den AE, ó thaifid na Parlaiminte féin.",
+      "members_from": "Comhaltaí: {seats}, tíortha: {countries}",
+      "term": "téarma {n}, ó {date}",
+      "last_sitting": "an suí deireanach: {date}",
+      "stat": {
+        "sittings": "Suíonna",
+        "debates": "Díospóireachtaí",
+        "speeches": "Óráidí",
+        "votes": "Vótaí glao rolla",
+        "adopted": "Téacsanna a glacadh"
+      },
+      "stats_note": "An téarma seo go dtí seo. Comhaireann Téacsanna a glacadh na vótaí ar théacsanna iomlána ar glacadh leo.",
+      "seats_title": "Suíocháin de réir grúpa polaitiúil",
+      "seats_note": "Is suíochán é gach ponc. Roghnaigh grúpa chun a chomhaltaí a fheiceáil.",
+      "hemicycle_label": "Suíocháin: {seats} – {groups}",
+      "seats_n": "Suíocháin: {n}",
+      "countries_n": "Tíortha: {n}",
+      "countries_title": "Suíocháin de réir tíre",
+      "tab": {
+        "members": "Comhaltaí",
+        "votes": "Vótaí",
+        "debates": "Díospóireachtaí"
+      },
+      "search": "Cuardaigh comhaltaí de réir ainm",
+      "all_groups": "Gach grúpa",
+      "all_countries": "Gach tír",
+      "status": "Comhaltaí reatha nó iar-chomhaltaí",
+      "current": "Reatha",
+      "former": "Iar-chomhaltaí",
+      "members_n": "Comhaltaí a aimsíodh: {n}",
+      "until": "go dtí {date}",
+      "votes_note": "Vótaí ar théacsanna iomlána, an ceann is déanaí ar dtús. Taispeántar le gach grúpa an seasamh a ghlac tromlach a chomhaltaí; oscail vóta chun an comhaireamh iomlán a fheiceáil.",
+      "how_groups_voted": "Conas a vótáil gach grúpa",
+      "all_debates": "Gach díospóireacht",
+      "no_group": "Gan ghrúpa"
     }
   }
 }

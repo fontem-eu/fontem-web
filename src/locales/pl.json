@@ -2132,7 +2132,8 @@
     "more": "Więcej",
     "tabs": "Główne sekcje",
     "take_part": "Weź udział",
-    "debates": "Debaty"
+    "debates": "Debaty",
+    "parliament": "Parlament Europejski"
   },
   "not_found": {
     "back_to_home": "Powrót do strony głównej",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "To nie jest sprawdzalne twierdzenie"
       },
       "open": "Twierdzenie {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Unia Europejska",
+      "title": "Parlament Europejski",
+      "lede": "O czym debatowali i nad czym głosowali posłowie wybrani we wszystkich krajach UE – na podstawie zapisów samego Parlamentu.",
+      "members_from": "Posłowie: {seats}, kraje: {countries}",
+      "term": "kadencja {n}, od {date}",
+      "last_sitting": "ostatnie posiedzenie {date}",
+      "stat": {
+        "sittings": "Posiedzenia",
+        "debates": "Debaty",
+        "speeches": "Wystąpienia",
+        "votes": "Głosowania imienne",
+        "adopted": "Przyjęte teksty"
+      },
+      "stats_note": "Bieżąca kadencja. Przyjęte teksty to głosowania nad całymi tekstami zakończone przyjęciem.",
+      "seats_title": "Miejsca według grup politycznych",
+      "seats_note": "Każda kropka to jedno miejsce. Wybierz grupę, aby zobaczyć jej członków.",
+      "hemicycle_label": "Miejsca: {seats} – {groups}",
+      "seats_n": "Miejsca: {n}",
+      "countries_n": "Kraje: {n}",
+      "countries_title": "Miejsca według krajów",
+      "tab": {
+        "members": "Posłowie",
+        "votes": "Głosowania",
+        "debates": "Debaty"
+      },
+      "search": "Szukaj posłów po nazwisku",
+      "all_groups": "Wszystkie grupy",
+      "all_countries": "Wszystkie kraje",
+      "status": "Obecni lub byli posłowie",
+      "current": "Obecni posłowie",
+      "former": "Byli posłowie",
+      "members_n": "Znalezieni posłowie: {n}",
+      "until": "do {date}",
+      "votes_note": "Głosowania nad całymi tekstami, od najnowszych. Każda grupa jest pokazana ze stanowiskiem większości jej członków; otwórz głosowanie, aby zobaczyć pełne wyniki.",
+      "how_groups_voted": "Jak głosowała każda grupa",
+      "all_debates": "Wszystkie debaty",
+      "no_group": "Bez grupy"
     }
   }
 }

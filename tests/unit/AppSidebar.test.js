@@ -17,7 +17,7 @@ import AppSidebar from '../../src/components/AppSidebar.vue'
 function makeRouter() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: ['/', '/answers', '/answers/:id', '/stories-feed', '/petitions', '/spending', '/map', '/explore', '/data-quality', '/my-stories', '/my-reviews', '/briefings', '/my-briefings', '/account', '/studio', '/studio/p/:projectId'].map((p) => ({ path: p, component: { template: '<div />' } })),
+    routes: ['/', '/answers', '/answers/:id', '/stories-feed', '/petitions', '/spending', '/map', '/explore', '/data-quality', '/my-stories', '/my-reviews', '/briefings', '/my-briefings', '/account', '/studio', '/studio/p/:projectId', '/parliament', '/debates/:id', '/politician/:id'].map((p) => ({ path: p, component: { template: '<div />' } })),
   })
 }
 async function mountAt(path = '/') {
@@ -44,13 +44,14 @@ describe('AppSidebar (nav rail)', () => {
   it('shows visitors three sections: what to read, where to look things up, and the data', async () => {
     const { wrapper } = await mountAt('/')
     expect(groupsOf(wrapper)).toEqual([
-      ['feed', 'answers', 'petitions', 'debates'],
+      ['feed', 'answers', 'petitions', 'parliament'],
       ['spending', 'countries', 'atlas'],
       ['dashboards', 'catalogue'],
     ])
     expect(wrapper.find('[data-testid="nav-feed"]').text()).toBe('Home')
     expect(wrapper.find('[data-testid="nav-answers"]').attributes('href')).toBe('/answers')
-    expect(wrapper.find('[data-testid="nav-debates"]').attributes('href')).toBe('/debates')
+    expect(wrapper.find('[data-testid="nav-parliament"]').attributes('href')).toBe('/parliament')
+    expect(wrapper.find('[data-testid="nav-parliament"]').text()).toBe('EU Parliament')
     // The public answers are for everyone; the list of your own is not.
     expect(wrapper.find('[data-testid="answers-nav"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="nav-spending"]').attributes('href')).toBe('/spending')
@@ -63,12 +64,19 @@ describe('AppSidebar (nav rail)', () => {
     expect(wrapper.find('[data-testid="nav-my-reports"]').exists()).toBe(false)
   })
 
+  it('lights the Parliament entry on a debate and on a politician too', async () => {
+    for (const path of ['/parliament', '/debates/MTG-PL-1', '/politician/1']) {
+      const { wrapper } = await mountAt(path)
+      expect(wrapper.find('[data-testid="nav-parliament"]').classes()).toContain('active')
+    }
+  })
+
   it('gives Data Studio a section of its own when signed in, before the contribution entries', async () => {
     _internal.setAccessToken('test-token')
     const { wrapper } = await mountAt('/')
     const groups = groupsOf(wrapper)
     expect(groups).toHaveLength(5)
-    expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'debates', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
+    expect(groups.slice(0, 3).flat()).toEqual(['feed', 'answers', 'petitions', 'parliament', 'spending', 'countries', 'atlas', 'dashboards', 'catalogue'])
     expect(groups[3]).toEqual(['studio'])
     expect(groups[4].slice(0, 2)).toEqual(['assistant', 'my-reports'])
   })

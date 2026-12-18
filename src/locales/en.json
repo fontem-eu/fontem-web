@@ -2132,7 +2132,8 @@
     "more": "More",
     "tabs": "Main sections",
     "take_part": "Take part",
-    "debates": "Debates"
+    "debates": "Debates",
+    "parliament": "EU Parliament"
   },
   "not_found": {
     "back_to_home": "Back to home",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Not a checkable claim"
       },
       "open": "Claim {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "European Union",
+      "title": "The European Parliament",
+      "lede": "What the members elected in every EU country have been debating and voting, from the Parliament's own records.",
+      "members_from": "{seats} members from {countries} countries",
+      "term": "term {n}, since {date}",
+      "last_sitting": "last sitting {date}",
+      "stat": {
+        "sittings": "Sittings",
+        "debates": "Debates",
+        "speeches": "Speeches",
+        "votes": "Roll-call votes",
+        "adopted": "Texts adopted"
+      },
+      "stats_note": "This term so far. Texts adopted counts the votes on whole texts that passed.",
+      "seats_title": "Seats by political group",
+      "seats_note": "Each dot is a seat. Pick a group to see its members.",
+      "hemicycle_label": "{seats} seats: {groups}",
+      "seats_n": "{n} seats",
+      "countries_n": "from {n} countries",
+      "countries_title": "Seats by country",
+      "tab": {
+        "members": "Members",
+        "votes": "Votes",
+        "debates": "Debates"
+      },
+      "search": "Search members by name",
+      "all_groups": "All groups",
+      "all_countries": "All countries",
+      "status": "Members sitting now or before",
+      "current": "Sitting now",
+      "former": "Former members",
+      "members_n": "Members found: {n}",
+      "until": "until {date}",
+      "votes_note": "Votes on whole texts, newest first. Each group is shown with the side most of its members took; open a vote for the full count.",
+      "how_groups_voted": "How each group voted",
+      "all_debates": "All debates",
+      "no_group": "No group"
     }
   }
 }

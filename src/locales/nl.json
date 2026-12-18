@@ -2132,7 +2132,8 @@
     "more": "Meer",
     "tabs": "Hoofdonderdelen",
     "take_part": "Meedoen",
-    "debates": "Debatten"
+    "debates": "Debatten",
+    "parliament": "Europees Parlement"
   },
   "not_found": {
     "back_to_home": "Terug naar startpagina",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Geen controleerbare bewering"
       },
       "open": "Bewering {n}: {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Europese Unie",
+      "title": "Het Europees Parlement",
+      "lede": "Waarover de in elk EU-land gekozen leden hebben gedebatteerd en gestemd, uit de eigen verslagen van het Parlement.",
+      "members_from": "{seats} leden uit {countries} landen",
+      "term": "zittingsperiode {n}, sinds {date}",
+      "last_sitting": "laatste vergadering {date}",
+      "stat": {
+        "sittings": "Vergaderingen",
+        "debates": "Debatten",
+        "speeches": "Toespraken",
+        "votes": "Hoofdelijke stemmingen",
+        "adopted": "Aangenomen teksten"
+      },
+      "stats_note": "Deze zittingsperiode tot nu toe. Aangenomen teksten telt de stemmingen over volledige teksten die zijn aangenomen.",
+      "seats_title": "Zetels per fractie",
+      "seats_note": "Elke stip is een zetel. Kies een fractie om haar leden te zien.",
+      "hemicycle_label": "{seats} zetels: {groups}",
+      "seats_n": "{n} zetels",
+      "countries_n": "uit {n} landen",
+      "countries_title": "Zetels per land",
+      "tab": {
+        "members": "Leden",
+        "votes": "Stemmingen",
+        "debates": "Debatten"
+      },
+      "search": "Leden zoeken op naam",
+      "all_groups": "Alle fracties",
+      "all_countries": "Alle landen",
+      "status": "Huidige of voormalige leden",
+      "current": "Nu in functie",
+      "former": "Voormalige leden",
+      "members_n": "Gevonden leden: {n}",
+      "until": "tot {date}",
+      "votes_note": "Stemmingen over volledige teksten, de nieuwste eerst. Bij elke fractie staat de keuze van de meeste van haar leden; open een stemming voor de volledige telling.",
+      "how_groups_voted": "Hoe elke fractie stemde",
+      "all_debates": "Alle debatten",
+      "no_group": "Geen fractie"
     }
   }
 }

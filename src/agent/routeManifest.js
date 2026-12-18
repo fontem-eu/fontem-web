@@ -64,6 +64,7 @@ export const ROUTE_DESCRIPTIONS = {
   '/briefings': 'Browse briefings — curated subjects you can watch to get new findings as they appear.',
   '/petitions': 'Browse and sign public petitions.',
   '/petitions/:id': 'A single petition, with its signatures and status.',
+  '/parliament': "The European Parliament as a whole: seats by political group and by country, the members sitting now or before (filter with ?group=, ?country= alpha-3, ?q=, ?status=former), the latest votes on whole texts with how each group voted (?tab=votes), and the latest debates (?tab=debates).",
   '/debates': "Browse the European Parliament's plenary debates, newest first.",
   '/debates/:id': 'One debate of the European Parliament: who spoke, what was said word for word, and the votes and laws that came of it.',
   '/politician/:id': 'A politician in the European Parliament: their political group and party, what they said in plenary, the debates they took part in and how they voted.',

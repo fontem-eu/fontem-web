@@ -2132,7 +2132,8 @@
     "more": "Plus",
     "tabs": "Rubriques principales",
     "take_part": "Participer",
-    "debates": "Débats"
+    "debates": "Débats",
+    "parliament": "Parlement européen"
   },
   "not_found": {
     "back_to_home": "Retour à l'accueil",
@@ -3977,6 +3978,45 @@
         "not_a_claim": "Pas une affirmation vérifiable"
       },
       "open": "Affirmation {n} : {verdict}"
+    },
+    "hub": {
+      "eyebrow": "Union européenne",
+      "title": "Le Parlement européen",
+      "lede": "Ce que les députés élus dans chaque pays de l'UE ont débattu et voté, d'après les propres archives du Parlement.",
+      "members_from": "{seats} députés de {countries} pays",
+      "term": "législature {n}, depuis le {date}",
+      "last_sitting": "dernière séance le {date}",
+      "stat": {
+        "sittings": "Séances",
+        "debates": "Débats",
+        "speeches": "Interventions",
+        "votes": "Votes par appel nominal",
+        "adopted": "Textes adoptés"
+      },
+      "stats_note": "Législature en cours. Textes adoptés compte les votes sur des textes entiers qui ont été adoptés.",
+      "seats_title": "Sièges par groupe politique",
+      "seats_note": "Chaque point est un siège. Choisissez un groupe pour voir ses membres.",
+      "hemicycle_label": "{seats} sièges : {groups}",
+      "seats_n": "{n} sièges",
+      "countries_n": "de {n} pays",
+      "countries_title": "Sièges par pays",
+      "tab": {
+        "members": "Députés",
+        "votes": "Votes",
+        "debates": "Débats"
+      },
+      "search": "Rechercher un député par son nom",
+      "all_groups": "Tous les groupes",
+      "all_countries": "Tous les pays",
+      "status": "Députés en fonction ou anciens",
+      "current": "En fonction",
+      "former": "Anciens députés",
+      "members_n": "Députés trouvés : {n}",
+      "until": "jusqu'au {date}",
+      "votes_note": "Votes sur des textes entiers, du plus récent au plus ancien. Chaque groupe est indiqué avec le choix de la majorité de ses membres ; ouvrez un vote pour le décompte complet.",
+      "how_groups_voted": "Comment chaque groupe a voté",
+      "all_debates": "Tous les débats",
+      "no_group": "Sans groupe"
     }
   }
 }
