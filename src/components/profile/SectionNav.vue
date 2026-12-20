@@ -32,9 +32,12 @@ const emit = defineEmits(['go'])
 </template>
 
 <style scoped>
+/* Sticky at the top of a wide screen, where the app header scrolls away
+   with the page. Under 900px the header stays (its second row), so the row
+   stays in the page's flow there rather than slide under it. */
 .sn {
   position: sticky;
-  top: 3.25rem;
+  top: 0;
   z-index: 5;
   display: flex;
   gap: 0.35rem;
@@ -58,7 +61,7 @@ const emit = defineEmits(['go'])
 .sn-link:hover { border-color: var(--accent); }
 .sn-link--active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast, #fff); }
 .sn-count { margin-left: 0.3rem; font-size: 0.72rem; opacity: 0.75; }
-@media (max-width: 640px) {
+@media (max-width: 899px) {
   .sn { position: static; }
 }
 </style>

@@ -61,7 +61,7 @@ defineExpose({ reveal })
 .ps {
   padding: 1.5rem 0 0.5rem;
   border-top: 1px solid var(--border);
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 4rem;
 }
 .ps-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.85rem; }
 .ps-wait { border-radius: 0.5rem; background: color-mix(in srgb, var(--muted) 6%, transparent); }

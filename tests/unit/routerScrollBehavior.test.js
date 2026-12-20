@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from 'vitest'
 
-import { scrollBehavior } from '../../src/router/scrollBehavior.js'
+import { HASH_OFFSET_PX, scrollBehavior } from '../../src/router/scrollBehavior.js'
 
 describe('scrollBehavior', () => {
   it('returns to where the reader was on a back navigation', () => {
@@ -32,7 +32,9 @@ describe('scrollBehavior', () => {
   })
 
   it('honours an anchor on a fresh navigation', () => {
-    expect(scrollBehavior({ path: '/about', hash: '#team' }, {}, null)).toEqual({ el: '#team' })
+    // A little below the top: clear of an entity page's sticky row of links.
+    expect(scrollBehavior({ path: '/about', hash: '#team' }, {}, null))
+      .toEqual({ el: '#team', top: HASH_OFFSET_PX, behavior: 'smooth' })
   })
 
   it('survives a route object with no hash key at all', () => {
