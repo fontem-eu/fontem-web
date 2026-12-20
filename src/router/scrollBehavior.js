@@ -20,6 +20,11 @@
  */
 export function scrollBehavior(to, from, savedPosition) {
   if (savedPosition) return savedPosition
-  if (to?.hash) return { el: to.hash }
+  // An anchor lands a little below the top: an entity page's row of section
+  // links sticks there, and a heading under it would be hidden.
+  if (to?.hash) return { el: to.hash, top: HASH_OFFSET_PX, behavior: 'smooth' }
   return { top: 0 }
 }
+
+/** Clear of the sticky row of section links (SectionNav, about 3.2rem). */
+export const HASH_OFFSET_PX = 64

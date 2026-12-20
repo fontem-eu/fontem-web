@@ -196,8 +196,11 @@ function go(sectionId) {
     sectionRefs[s.id]?.reveal?.()
     if (s.id === sectionId) break
   }
+  active.value = sectionId
+  // A new hash scrolls by the router (scrollBehavior keeps the section clear
+  // of the row of links); the same hash again scrolls here.
   if (route.hash !== `#${sectionId}`) router.replace({ hash: `#${sectionId}` })
-  nextTick(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  else nextTick(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 }
 
 // A link to a section (/company/<id>#ownership) arrives before the page
@@ -214,6 +217,12 @@ function observeSections() {
   observer?.disconnect()
   if (typeof IntersectionObserver === 'undefined' || typeof document === 'undefined') return
   observer = new IntersectionObserver((entries) => {
+    // At the top of the page the reader is on its first section, however
+    // short it is.
+    if (window.scrollY < 40) {
+      active.value = sections.value[0]?.id || null
+      return
+    }
     const seen = entries.filter((x) => x.isIntersecting).map((x) => x.target.id)
     if (seen.length) active.value = seen[0]
   }, { rootMargin: '-35% 0px -60% 0px' })
@@ -222,7 +231,11 @@ function observeSections() {
     if (el) observer.observe(el)
   }
 }
-watch(() => sections.value.map((s) => s.id).join(), () => nextTick(observeSections))
+// Once the sections are on the page: the list can be known while the page
+// still shows "Loading…", and a section that appears or goes changes it.
+watch([state, () => sections.value.map((s) => s.id).join()], ([now]) => {
+  if (now === 'ready') nextTick(observeSections)
+})
 onBeforeUnmount(() => observer?.disconnect())
 
 // ── Header ──────────────────────────────────────────────────────────
