@@ -74,6 +74,11 @@ const FETCH_TIMEOUT_MS = Number(process.env.SSR_FETCH_TIMEOUT_MS || 3000)
 // once per cache period, not per visitor.
 const GRAPH_FETCH_TIMEOUT_MS = Number(process.env.SSR_GRAPH_FETCH_TIMEOUT_MS || 10_000)
 const RENDER_TIMEOUT_MS = Number(process.env.SSR_RENDER_TIMEOUT_MS || 5000)
+// A page's extras (accounts, ownership, Wikidata, regions…) each get this
+// long, less than a required read: a slow one costs its section, not the
+// page. Wikidata is asked after the profile names the item, so the two
+// waits add up, and both have to fit inside nginx's 15 s for this upstream.
+const EXTRA_FETCH_TIMEOUT_MS = Number(process.env.SSR_EXTRA_FETCH_TIMEOUT_MS || 4000)
 // Shutdown pacing. Kept as env knobs like the rest: the drain only has
 // to outlast endpoint propagation, and the deadline only has to outlast
 // the slowest render. Both must fit inside terminationGracePeriodSeconds.
@@ -139,9 +144,9 @@ async function fetchStory(id) {
  * exist), throws for anything else — the caller serves the shell, which
  * must not be confused with "not found" and turned into a 404.
  */
-async function getJson(origin, pathAndQuery) {
+async function getJson(origin, pathAndQuery, timeoutMs) {
   if (!origin) throw new Error('upstream not configured')
-  const ms = origin === GRAPH ? GRAPH_FETCH_TIMEOUT_MS : FETCH_TIMEOUT_MS
+  const ms = timeoutMs || (origin === GRAPH ? GRAPH_FETCH_TIMEOUT_MS : FETCH_TIMEOUT_MS)
   const res = await withTimeout(fetch(`${origin}${pathAndQuery}`), ms, pathAndQuery)
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`${pathAndQuery}: upstream ${res.status}`)
@@ -149,9 +154,9 @@ async function getJson(origin, pathAndQuery) {
 }
 
 /** Like getJson, for the optional extras on a page: absent rather than fatal. */
-async function optionalJson(origin, pathAndQuery) {
+async function optionalJson(origin, pathAndQuery, timeoutMs) {
   try {
-    return await getJson(origin, pathAndQuery)
+    return await getJson(origin, pathAndQuery, timeoutMs)
   } catch (err) {
     console.warn(`ssr: ${pathAndQuery}: ${err?.message || err}`)
     return null
@@ -171,6 +176,102 @@ async function countryList() {
 const enc = encodeURIComponent
 const GRAPH_TYPES = 'Company,Authority,Lobbyist,CohesionProject,Listing,SanctionedEntity,Person,NUTSRegion,WikidataItem,Disclosure'
 
+/** What Wikidata says about an item, or null: an extra, never fatal. */
+function wikidataOf(qid) {
+  return /^Q\d+$/.test(String(qid || ''))
+    ? optionalJson(GRAPH, `/wikidata/${qid}?lang=en`, EXTRA_FETCH_TIMEOUT_MS)
+    : Promise.resolve(null)
+}
+
+/** The item a company's HAS_WIKI edge names, when its profile carries none. */
+function wikidataQidOf(graph, centreId) {
+  const nodes = new Map((graph?.nodes || []).map((n) => [n.id, n]))
+  for (const e of graph?.edges || []) {
+    if (e.type !== 'HAS_WIKI') continue
+    const other = nodes.get(e.source === centreId ? e.target : e.source)
+    if (other?.properties?.qid) return other.properties.qid
+  }
+  return null
+}
+
+/** The public discussions about an entity, most voiced first, or null. */
+function discussionsOf(kind, id) {
+  return optionalJson(CAPI, `/discussions?entity_type=${kind}&entity_id=${enc(id)}&sort=voices&limit=10`,
+    EXTRA_FETCH_TIMEOUT_MS)
+}
+
+/** A company's page: its profile and every section the app shows, read at once. */
+async function buildCompany(id, ctx) {
+  const extra = (path) => optionalJson(GRAPH, path, EXTRA_FETCH_TIMEOUT_MS)
+  const profileP = getJson(GRAPH, `/companies/${enc(id)}?lang=en`)
+  const graphP = optionalJson(GRAPH, `/graph/${enc(id)}?depth=1&types=${GRAPH_TYPES}&lang=en`)
+  // Asked as soon as the profile names the item, beside the other reads;
+  // only a company whose profile names none waits for the graph's edge.
+  const wikidataP = profileP.then((p) => (p?.wikidata_qid
+    ? wikidataOf(p.wikidata_qid)
+    : graphP.then((g) => wikidataOf(wikidataQidOf(g, id))))).catch(() => null)
+  const rest = Promise.all([
+    graphP,
+    extra(`/companies/${enc(id)}/filings?limit=15&lang=en`),
+    extra(`/companies/${enc(id)}/market`),
+    extra(`/companies/${enc(id)}/contracts?limit=100&sort=value_desc&lang=en`),
+    extra(`/companies/${enc(id)}/ownership`),
+    extra(`/${enc(id)}/fundamentals?years=10&lang=en`),
+    extra(`/companies/${enc(id)}/cohesion-grants?limit=25&lang=en`),
+    extra(`/geo/entity/${enc(id)}/aggregate?level=0&metric=contracts&lang=en`),
+    discussionsOf('company', id),
+    wikidataP,
+  ])
+  // An unknown id is a 404 at once, not after the extras (which are already
+  // under way and never reject).
+  const profile = await profileP
+  if (!profile?.company_name) return companyPage(profile, null, ctx)
+  const [graph, filings, market, largest, ownership, fundamentals, grants, regions, discussions, wikidata] = await rest
+  return companyPage(profile, graph, ctx, {
+    filings, market, largest, ownership, fundamentals, grants, regions, discussions, wikidata,
+  })
+}
+
+/** A fund's page, with its listings, owners and Wikidata. */
+async function buildFund(id, ctx) {
+  const fundP = getJson(GRAPH, `/funds/${enc(id)}`)
+  const wikidataP = fundP.then((f) => wikidataOf(f?.wikidata_qid)).catch(() => null)
+  const rest = Promise.all([
+    optionalJson(GRAPH, `/companies/${enc(id)}/market`),
+    optionalJson(GRAPH, `/companies/${enc(id)}/ownership`, EXTRA_FETCH_TIMEOUT_MS),
+    wikidataP,
+  ])
+  const fund = await fundP
+  if (!fund?.name) return fundPage(fund, null, ctx)
+  const [market, ownership, wikidata] = await rest
+  return fundPage(fund, market, ctx, { ownership, wikidata })
+}
+
+/** A public body's page: what it bought, from whom, where, and what it won. */
+async function buildAuthority(id, ctx) {
+  const extra = (path) => optionalJson(GRAPH, path, EXTRA_FETCH_TIMEOUT_MS)
+  const of = `/authorities/${enc(id)}`
+  const profileP = getJson(GRAPH, `${of}?lang=en`)
+  // Both follow from the profile, and are asked beside the other reads.
+  const wikidataP = profileP.then((p) => wikidataOf(p?.wikidata_qid)).catch(() => null)
+  const winsP = profileP.then((p) => (p?.as_company?.gmr_id
+    ? extra(`/companies/${enc(p.as_company.gmr_id)}/contracts?limit=25&sort=value_desc&lang=en`)
+    : null)).catch(() => null)
+  const rest = Promise.all([
+    optionalJson(GRAPH, `${of}/contracts?limit=100&sort=value_desc&lang=en`),
+    extra(`${of}/contracts?limit=25&sort=recent&lang=en`),
+    extra(`/geo/entity/${enc(id)}/aggregate?level=2&metric=contracts&lang=en`),
+    extra(`/geo/entity/${enc(id)}/aggregate?level=0&metric=contracts&lang=en`),
+    discussionsOf('authority', id),
+    wikidataP,
+    winsP,
+  ])
+  const profile = await profileP
+  if (!profile?.authority_name) return authorityPage(profile, null, ctx)
+  const [largest, recent, regions, countries, discussions, wikidata, wins] = await rest
+  return authorityPage(profile, largest, ctx, { recent, regions, countries, discussions, wikidata, wins })
+}
+
 /** The page for one classified URL, or null when this server has none. */
 async function buildPage(route, searchParams) {
   const { names, list } = await countryList()
@@ -182,22 +283,6 @@ async function buildPage(route, searchParams) {
       const p = homePage(Array.isArray(stories) ? stories : [], list)
       return { ...p, jsonLd: buildJsonLd({ path: '/' }, { stories: Array.isArray(stories) ? stories : [] }) }
     }
-    case 'company': {
-      const [profile, graph, filings, market] = await Promise.all([
-        getJson(GRAPH, `/companies/${enc(id)}?lang=en`),
-        optionalJson(GRAPH, `/graph/${enc(id)}?depth=1&types=${GRAPH_TYPES}&lang=en`),
-        optionalJson(GRAPH, `/companies/${enc(id)}/filings?limit=15&lang=en`),
-        optionalJson(GRAPH, `/companies/${enc(id)}/market`),
-      ])
-      return companyPage(profile, graph, ctx, { filings, market })
-    }
-    case 'fund': {
-      const [fund, market] = await Promise.all([
-        getJson(GRAPH, `/funds/${enc(id)}`),
-        optionalJson(GRAPH, `/companies/${enc(id)}/market`),
-      ])
-      return fundPage(fund, market, ctx)
-    }
     case 'venue': {
       const mic = id.toUpperCase()
       if (!/^[A-Z0-9]{4}$/.test(mic)) return notFoundPage('venue')
@@ -207,17 +292,16 @@ async function buildPage(route, searchParams) {
       ])
       return venuePage(venue, issuers, ctx)
     }
+    case 'company':
+      return buildCompany(id, ctx)
+    case 'fund':
+      return buildFund(id, ctx)
+    case 'authority':
+      return buildAuthority(id, ctx)
     case 'act':
       return actPage(await getJson(GRAPH, `/legal-acts/${enc(id.toUpperCase())}?lang=en`))
     case 'sanction':
       return sanctionPage(await getJson(GRAPH, `/sanctions/${enc(id)}?lang=en`), ctx)
-    case 'authority': {
-      const [profile, top] = await Promise.all([
-        getJson(GRAPH, `/authorities/${enc(id)}?lang=en`),
-        optionalJson(GRAPH, `/authorities/${enc(id)}/contracts?limit=15&sort=value_desc&lang=en`),
-      ])
-      return authorityPage(profile, top, ctx)
-    }
     case 'answer':
       return answerPage(await getJson(CAPI, `/answers/${enc(id)}`))
     case 'contract':

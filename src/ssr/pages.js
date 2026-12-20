@@ -22,6 +22,7 @@ import { contractPath } from '../utils/contractPath.js'
 import { registerOf } from '../utils/contractRegister.js'
 import { declaredName } from '../utils/withheldSupplier.js'
 import { FILMS, filmMedia, filmPath, isFilm } from './films.js'
+import { CPV_DIVISIONS, cpvDivision } from './cpv.js'
 
 const CANONICAL = (globalThis.process?.env?.CANONICAL_URL || 'https://dargle.eu').replace(/\/$/, '')
 const SCHEMA = 'https://schema.org'
@@ -79,6 +80,8 @@ export const paths = {
   venue: (mic) => `/venue/${seg(mic)}`,
   act: (celex) => `/act/${seg(celex)}`,
   sanction: (id) => `/sanction/${seg(id)}`,
+  person: (id) => `/person/${seg(id)}`,
+  discussion: (id) => `/discussions/${seg(id)}`,
 }
 
 // ── markup helpers ───────────────────────────────────────────────────
@@ -297,6 +300,246 @@ function contractRows(contracts, { buyer = true, supplier = false } = {}) {
   })
 }
 
+// ── what the profile endpoints add ───────────────────────────────────
+//
+// The app's sections, read from the same endpoints: who owns and runs the
+// entity, its accounts, what Wikidata says about it, whom it trades with and
+// in which sectors, where, its EU grants and its discussions. A section with
+// nothing to say is left out (section() drops an empty body).
+
+const pct = (v) => (isAmount(v) ? `${Number(v).toLocaleString('en-GB', { maximumFractionDigits: 2 })}%` : '')
+
+/** A compact amount in its own currency (EDGAR filers report in dollars). */
+function money(v, currency = 'EUR') {
+  if (!isAmount(v)) return ''
+  try {
+    // Both bounds: left to the default, the minimum differs between ICU
+    // versions ("US$3.0bn" on Node 22, "US$3bn" on 24).
+    return new Intl.NumberFormat('en-GB', {
+      style: 'currency', currency, notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1,
+    }).format(Number(v))
+  } catch {
+    return eurShort(v)
+  }
+}
+
+const PARTY_PATH = {
+  company: paths.company, fund: paths.fund, person: paths.person, authority: paths.authority,
+}
+
+/** An owner, holding, director or subsidiary, linked to its page when it has one. */
+function partyLink(p) {
+  const to = PARTY_PATH[p?.kind]
+  return p?.id && to ? link(to(p.id), p.name || '') : esc(p?.name || '')
+}
+
+const capitalise = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : '')
+
+// ── Wikidata
+
+function wikiValue(v) {
+  if (isHttp(v.url)) return ext(v.url, v.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
+  return esc(v.label || v.value || '')
+}
+
+/** A Wikidata statement's first plain value ("1987" for P571), or ''. */
+export function wikiFact(w, property) {
+  const fact = (w?.facts || []).find((f) => f.property === property)
+  const v = fact?.values?.[0]
+  return v ? String(v.value || v.label || v.url || '') : ''
+}
+
+function wikidataSection(w) {
+  const rows = (w?.facts || [])
+    .filter((f) => f.property !== 'P17' && f.values?.length)
+    .map((f) => [capitalise(f.label || f.property), f.values.slice(0, 8).map(wikiValue).join(', ')])
+  const intro = w?.description ? el('p', esc(`${capitalise(w.description)}.`)) : ''
+  if (!intro && !rows.length) return ''
+  const credit = el('p', esc('From ') + ext(w.url || wikidataUrl(w.qid), 'Wikidata') + esc(' (CC0).'), ' class="sp-source"')
+  return section('About', intro + facts(rows) + credit)
+}
+
+// ── accounts
+
+const FIN_COLUMNS = [
+  ['Revenue', 'revenue'], ['Gross profit', 'gross_profit'], ['Net income', 'net_income'],
+  ['Operating cash flow', 'operating_cashflow'], ['Free cash flow', 'free_cashflow'],
+  ['Total assets', 'total_assets'], ['Equity', 'equity'],
+]
+const FIN_SOURCES = {
+  esef: 'the annual financial reports it filed in ESEF, the EU single electronic format',
+  edgar: 'its filings with the US SEC (EDGAR)',
+}
+
+function financialYears(f) {
+  return (f?.per_year || []).filter((y) => FIN_COLUMNS.some(([, k]) => isAmount(y[k]))).slice(0, 10)
+}
+
+function marketFacts(f) {
+  const snap = f.market_snapshot || {}
+  const cur = snap.currency || f.currency || 'EUR'
+  const low = money(snap.week_52_low, cur)
+  const high = money(snap.week_52_high, cur)
+  const r = f.ratios_summary || {}
+  return facts([
+    ['Market capitalisation', esc(money(snap.market_cap, cur))],
+    ['Share price', esc(isAmount(snap.current_price) ? `${Number(snap.current_price).toFixed(2)} ${cur}` : '')],
+    ['52-week range', low && high ? esc(`${low} – ${high}`) : ''],
+    ['Return on equity (average)', esc(pct(r.avg_roe))],
+    ['Net margin (average)', esc(pct(r.avg_npm))],
+    ['Revenue growth (average a year)', esc(pct(r.avg_revenue_growth))],
+  ])
+}
+
+function financialsSection(f) {
+  const years = financialYears(f)
+  if (!years.length) return ''
+  const cur = f.currency || 'EUR'
+  const cols = FIN_COLUMNS.filter(([, k]) => years.some((y) => isAmount(y[k])))
+  const rows = years.map((y) => [esc(String(y.year)), ...cols.map(([, k]) => esc(money(y[k], y.currency || cur)))])
+  const source = FIN_SOURCES[f.data_source] ? el('p', esc(`From ${FIN_SOURCES[f.data_source]}.`), ' class="sp-source"') : ''
+  return section('Financials', table(['Year', ...cols.map(([h]) => h)], rows) + marketFacts(f) + source)
+}
+
+/** "In 2025 it reported revenue of €80.8B and net income of €10.9B." or ''. */
+function financialSentence(f) {
+  const y = financialYears(f)[0]
+  if (!y) return ''
+  const cur = y.currency || f.currency || 'EUR'
+  const parts = []
+  if (isAmount(y.revenue)) parts.push(`revenue of ${money(y.revenue, cur)}`)
+  if (isAmount(y.net_income)) parts.push(`net income of ${money(y.net_income, cur)}`)
+  return parts.length ? `In ${y.year} it reported ${parts.join(' and ')}.` : ''
+}
+
+// ── ownership
+
+const stakeRow = (x) => [partyLink(x.party), esc(pct(x.stake?.pct_capital)), esc(pct(x.stake?.pct_votes)), esc(date(x.stake?.as_of))]
+const seatItem = (x) => partyLink(x.party) + esc(x.seat?.role ? `, ${x.seat.role}` : '')
+const DIRECTION = { up: 'rose above', down: 'fell below' }
+
+function changeRow(c) {
+  const crossed = (c.thresholds || []).map((t) => `${t}%`).join(', ')
+  const what = [DIRECTION[c.direction], crossed].filter(Boolean).join(' ')
+  const notice = isHttp(c.url) ? ext(c.url, c.notice || 'notice') : esc(c.notice || '')
+  return [esc(date(c.date)), esc(c.holder || c.declarant || ''), esc(what), esc(pct(c.pct_capital)), notice]
+}
+
+function moreNote(shown, total, what) {
+  return Number(total) > shown ? el('p', esc(`Showing ${int(shown)} of ${int(total)} ${what}.`)) : ''
+}
+
+function subsidiariesSection(o) {
+  const subs = o.group?.subsidiaries || {}
+  const items = (subs.items || []).slice(0, 60)
+  return section('Subsidiaries', list(items.map((x) => partyLink(x.party))) + moreNote(items.length, subs.total, 'subsidiaries'))
+}
+
+function ownershipSections(o) {
+  if (!o) return ''
+  const stakeHead = ['Capital', 'Votes', 'As of']
+  const directors = (o.directors?.items || []).slice(0, 40)
+  const seats = (o.board_seats?.items || []).slice(0, 40)
+  const body = section('Shareholders', table(['Shareholder', ...stakeHead], (o.owners?.items || []).slice(0, 30).map(stakeRow)))
+    + section('Stakes it holds', table(['Company', ...stakeHead], (o.holdings?.items || []).slice(0, 30).map(stakeRow)))
+    + section('Parent companies', list((o.group?.parents || []).map((x) => partyLink(x.party))))
+    + subsidiariesSection(o)
+    + section('Board and management', list(directors.map(seatItem)) + moreNote(directors.length, o.directors?.total, 'people'))
+    + section('Board seats in other companies', list(seats.map(seatItem)) + moreNote(seats.length, o.board_seats?.total, 'seats'))
+    + section('Declared changes in its shareholding',
+      table(['Date', 'Holder', 'Threshold', 'Capital after', 'Notice'], (o.declared_changes || []).slice(0, 15).map(changeRow)))
+  if (!body) return ''
+  const sources = (o.sources || []).map((x) => ext(x.url, x.name) || esc(x.name || '')).filter(Boolean)
+  return body + (sources.length ? el('p', esc('Ownership from ') + sources.join(', ') + '.', ' class="sp-source"') : '')
+}
+
+// ── whom it trades with, in which sectors, where
+
+function counterpartyOf(c, side) {
+  return side === 'buyer'
+    ? party(c.authority, 'authority_id', c.authority_id, c.authority_name)
+    : party(c.contractor, 'gmr_id', c.contractor_gmr_id, c.contractor_name)
+}
+
+function tally(contracts, keyOf) {
+  const out = new Map()
+  for (const c of contracts) {
+    const key = keyOf(c)
+    if (!key) continue
+    const t = out.get(key.id) || { ...key, n: 0, eur: 0 }
+    t.n += 1
+    t.eur += c.value_quarantined || !isAmount(c.value_eur) ? 0 : Number(c.value_eur)
+    out.set(key.id, t)
+  }
+  return [...out.values()].sort((a, b) => b.eur - a.eur || b.n - a.n)
+}
+
+function counterpartyKey(c, side) {
+  const p = counterpartyOf(c, side)
+  return p.name ? { id: p.id || p.name, p } : null
+}
+
+function sectorKey(c) {
+  const d = cpvDivision(c.cpv)
+  return d ? { id: d, label: CPV_DIVISIONS[d] } : null
+}
+
+const countValueRow = (first, t) => [first, esc(int(t.n)), esc(t.eur ? eur(t.eur) : '')]
+
+/** Main buyers (or suppliers) and sectors, over the contracts the page read. */
+function tradeSections(largest, side) {
+  const rows = largest?.contracts || []
+  if (!rows.length) return ''
+  const toPath = side === 'buyer' ? paths.authority : paths.company
+  const who = tally(rows, (c) => counterpartyKey(c, side)).slice(0, 10)
+    .map((t) => countValueRow(partyCell(t.p, toPath), t))
+  const sectors = tally(rows, sectorKey).slice(0, 8).map((t) => countValueRow(esc(t.label), t))
+  const basis = rows.length < Number(largest.contract_count || 0)
+    ? el('p', esc(`Counted over its ${int(rows.length)} largest contracts by value.`), ' class="sp-source"') : ''
+  const head = side === 'buyer' ? 'Buyer' : 'Supplier'
+  return section(side === 'buyer' ? 'Main buyers' : 'Main suppliers', table([head, 'Contracts', 'Value'], who) + basis)
+    + section('Main sectors', table(['Sector (CPV division)', 'Contracts', 'Value'], sectors) + basis)
+}
+
+function regionsSection(geo, title) {
+  const rows = (geo?.regions || [])
+    .filter((r) => Number(r.value) > 0)
+    .sort((a, b) => Number(b.value) - Number(a.value))
+    .slice(0, 25)
+    .map((r) => [esc(r.label || r.nuts_code || ''), esc(int(r.value))])
+  return section(title, table(['Region', 'Contracts'], rows))
+}
+
+// ── EU grants and discussions
+
+function grantRow(g) {
+  const title = g.title || g.title_original || g.disclosure_id
+  return [
+    g.disclosure_id ? link(paths.grant(g.disclosure_id), title) : esc(title),
+    esc(g.programme || g.fund || ''),
+    esc(eur(g.eu_contribution)),
+    esc(g.year ? String(g.year) : ''),
+  ]
+}
+
+function grantsSection(grants, nodes) {
+  const items = (grants?.grants || []).slice(0, 25)
+  if (items.length) {
+    return section('EU cohesion funding', table(['Project', 'Programme', 'EU contribution', 'Year'], items.map(grantRow))
+      + moreNote(items.length, grants.grant_count, 'projects'))
+  }
+  return section('EU cohesion funding', list((nodes || []).slice(0, 25).map(disclosureLink)))
+}
+
+function discussionItem(t) {
+  const n = Number(t.comments || 0)
+  return link(paths.discussion(t.id), t.title || '') + esc(n ? ` — ${int(n)} ${plural(n, 'comment')}` : '')
+}
+
+function discussionsSection(d) {
+  return section('Discussions', list((d?.items || []).filter((t) => t.id && t.title).slice(0, 10).map(discussionItem)))
+}
+
 // ── company ──────────────────────────────────────────────────────────
 
 const LOBBYING_SYSTEMS = new Set(['eu-transparency-register', 'eu_lobbying', 'eu-lobbying', 'transparency-register'])
@@ -364,6 +607,8 @@ function companySentence(profile, c, country, extras = {}) {
   if (filed) parts.push(`It filed ${int(filed)} regulated ${plural(filed, 'document')} with France's AMF.`)
   const venues = extras.market?.operated_venues?.length || 0
   if (venues) parts.push(`It operates ${int(venues)} trading ${plural(venues, 'venue')}.`)
+  const accounts = financialSentence(extras.fundamentals)
+  if (accounts) parts.splice(1, 0, accounts)
   return parts.join(' ')
 }
 
@@ -422,36 +667,71 @@ function marketSections(market) {
     + section('Trading venues it operates', list(operated))
 }
 
+function directorsSection(profile, ownership) {
+  if (ownership?.directors?.items?.length) return ''  // ownershipSections names them, linked
+  const directors = (profile.directors || []).slice(0, 25).map((d) => esc([d.name, d.role].filter(Boolean).join(', ')))
+  return section('Directors', list(directors))
+}
+
+function groupSection(profile, ownership) {
+  if (ownership?.group?.subsidiaries?.items?.length) return ''  // listed as subsidiaries
+  const members = (profile.group?.members || []).filter((m) => m.gmr_id !== profile.gmr_id).slice(0, 50)
+  return section('Group members', list(members.map(groupMember)))
+}
+
+function contractsSections(profile, largest) {
+  const head = ['Contract', 'Buyer', 'Value', 'Awarded']
+  return section('Largest public contracts', table(head, contractRows((largest?.contracts || []).slice(0, 25))))
+    + section('Recent public contracts', table(head, contractRows(profile.recent_contracts)))
+    + tradeSections(largest, 'buyer')
+}
+
 function companySections(profile, c, extras = {}) {
   const listings = c.listings.map((l) => esc([l.label, l.properties?.isin, l.properties?.mic].filter(Boolean).join(' · ')))
-  const directors = (profile.directors || []).slice(0, 25).map((d) => esc([d.name, d.role].filter(Boolean).join(', ')))
-  const members = (profile.group?.members || []).filter((m) => m.gmr_id !== profile.gmr_id).slice(0, 50)
   const market = extras.market
     ? marketSections(extras.market)
     : section('Stock market listings', list(listings)) + section('Sanctions', list(c.sanctions.map((x) => esc(x.label))))
-  return section('Recent public contracts', table(['Contract', 'Buyer', 'Value', 'Awarded'], contractRows(profile.recent_contracts)))
+  return wikidataSection(extras.wikidata)
+    + financialsSection(extras.fundamentals)
+    + contractsSections(profile, extras.largest)
+    + regionsSection(extras.regions, 'Where its buyers are')
     + filingsSection(extras.filings)
     + market
+    + ownershipSections(extras.ownership)
+    + directorsSection(profile, extras.ownership)
+    + groupSection(profile, extras.ownership)
+    + grantsSection(extras.grants, c.grants)
     + section('Lobbying registrations', list(c.lobbying.map(disclosureLink)))
-    + section('EU cohesion funding', list(c.grants.slice(0, 25).map(disclosureLink)))
-    + section('Directors', list(directors))
-    + section('Group members', list(members.map(groupMember)))
+    + discussionsSection(extras.discussions)
 }
 
-function companyJsonLd(profile, centre) {
+/** The entity's own site and its Wikidata item, for sameAs. */
+function sameAsOf(qid, wikidata) {
+  const site = (wikidata?.facts || []).find((f) => f.property === 'P856')?.values?.[0]?.url
+  const out = [qid ? wikidataUrl(qid) : '', isHttp(site) ? site : ''].filter(Boolean)
+  return out.length ? out : null
+}
+
+function companyJsonLd(profile, centre, extras = {}) {
   const group = profile.group
   const inGroup = group?.root_id && group.root_id !== profile.gmr_id
+  const subs = (extras.ownership?.group?.subsidiaries?.items || []).slice(0, 20)
+    .filter((x) => x.party?.id && x.party.kind === 'company')
+    .map((x) => ({ '@type': 'Organization', name: x.party.name, url: CANONICAL + paths.company(x.party.id) }))
   return compact({
     '@context': SCHEMA,
     '@type': 'Organization',
     name: profile.company_name,
     url: CANONICAL + paths.company(profile.gmr_id),
+    description: extras.wikidata?.description ? capitalise(extras.wikidata.description) : null,
+    foundingDate: wikiFact(extras.wikidata, 'P571') || null,
     leiCode: centre.lei,
     address: address(profile.country, centre.city),
-    sameAs: profile.wikidata_qid ? [wikidataUrl(profile.wikidata_qid)] : null,
+    sameAs: sameAsOf(profile.wikidata_qid, extras.wikidata),
     parentOrganization: inGroup
       ? { '@type': 'Organization', name: group.root_name, url: CANONICAL + paths.company(group.root_id) }
       : null,
+    subOrganization: subs.length ? subs : null,
   })
 }
 
@@ -468,7 +748,7 @@ export function companyPage(profile, graph, ctx = {}, extras = {}) {
     title: `${name}${suffix} — Dargle`,
     description: sentence,
     canonicalPath: paths.company(id),
-    jsonLd: [companyJsonLd(profile, centre)],
+    jsonLd: [companyJsonLd(profile, centre, extras)],
     crumbs: [['Dargle', '/'], ...countryCrumb(ctx, profile.country), [name, paths.company(id)]],
     body: el('h1', esc(name)) + lede(sentence) + companyFacts(profile, centre, c, ctx) + companySections(profile, c, extras),
   })
@@ -510,7 +790,22 @@ function supplierFacts(side) {
   ]
 }
 
-export function authorityPage(profile, contracts, ctx = {}) {
+function authoritySections(profile, largest, extras = {}) {
+  const head = ['Contract', 'Supplier', 'Value', 'Awarded']
+  const asSupplier = { buyer: false, supplier: true }
+  const recent = extras.recent?.contracts?.length ? extras.recent.contracts : profile.recent_contracts
+  const regions = extras.regions?.regions?.length ? extras.regions : extras.countries
+  const wins = (extras.wins?.contracts || []).slice(0, 25)
+  return wikidataSection(extras.wikidata)
+    + section('Largest contracts', table(head, contractRows((largest?.contracts || []).slice(0, 25), asSupplier)))
+    + section('Most recent contracts', table(head, contractRows((recent || []).slice(0, 25), asSupplier)))
+    + tradeSections(largest, 'supplier')
+    + regionsSection(regions, 'Where its suppliers are')
+    + section('Contracts it won as a supplier', table(['Contract', 'Buyer', 'Value', 'Awarded'], contractRows(wins)))
+    + discussionsSection(extras.discussions)
+}
+
+export function authorityPage(profile, contracts, ctx = {}, extras = {}) {
   if (!profile?.authority_name) return notFoundPage('public body')
   const id = profile.authority_id
   const name = profile.authority_name
@@ -518,8 +813,6 @@ export function authorityPage(profile, contracts, ctx = {}) {
   const country = countryOf(ctx, profile.country)
   const n = Number(profile.contract_count || 0)
   const sentence = authoritySentence(profile, original, country)
-  const head = ['Contract', 'Supplier', 'Value', 'Awarded']
-  const asSupplier = { buyer: false, supplier: true }
   const body = el('h1', esc(name)) + sub(original) + lede(sentence)
     + facts([
       ['Country', countryLink(ctx, profile.country)],
@@ -528,16 +821,16 @@ export function authorityPage(profile, contracts, ctx = {}) {
       ...supplierFacts(profile.as_company),
       ['Wikidata', ext(wikidataUrl(profile.wikidata_qid), profile.wikidata_qid || '')],
     ])
-    + section('Largest contracts', table(head, contractRows(contracts?.contracts, asSupplier)))
-    + section('Most recent contracts', table(head, contractRows(profile.recent_contracts, asSupplier)))
+    + authoritySections(profile, contracts, extras)
   const org = compact({
     '@context': SCHEMA,
     '@type': 'GovernmentOrganization',
     name,
     alternateName: original,
     url: CANONICAL + paths.authority(id),
+    description: extras.wikidata?.description ? capitalise(extras.wikidata.description) : null,
     address: address(profile.country),
-    sameAs: profile.wikidata_qid ? [wikidataUrl(profile.wikidata_qid)] : null,
+    sameAs: sameAsOf(profile.wikidata_qid, extras.wikidata),
   })
   return page({
     title: `${name} — public contracts — Dargle`,
@@ -879,7 +1172,7 @@ function fundSentence(f, country, market) {
   return parts.join(' ')
 }
 
-export function fundPage(f, market, ctx = {}) {
+export function fundPage(f, market, ctx = {}, extras = {}) {
   if (!f?.name) return notFoundPage('fund')
   const country = countryOf(ctx, f.country)
   const sentence = fundSentence(f, country, market)
@@ -891,7 +1184,8 @@ export function fundPage(f, market, ctx = {}) {
       '@context': SCHEMA, '@type': 'Organization', additionalType: 'InvestmentFund', name: f.name,
       url: CANONICAL + paths.fund(f.gmr_id), leiCode: f.lei, address: address(f.country, f.city),
       alternateName: (f.aliases || []).slice(0, 5),
-      sameAs: f.wikidata_qid ? [wikidataUrl(f.wikidata_qid)] : null,
+      description: extras.wikidata?.description ? capitalise(extras.wikidata.description) : null,
+      sameAs: sameAsOf(f.wikidata_qid, extras.wikidata),
     })],
     crumbs: [['Dargle', '/'], ...countryCrumb(ctx, f.country), [f.name, paths.fund(f.gmr_id)]],
     body: el('h1', esc(f.name)) + lede(sentence) + facts([
@@ -903,7 +1197,7 @@ export function fundPage(f, market, ctx = {}) {
       ['Created', esc(date(f.entity_creation_date))],
       ['Address', esc([f.address, f.postal_code, f.city].filter(Boolean).join(', '))],
       ['Wikidata', ext(wikidataUrl(f.wikidata_qid), f.wikidata_qid || '')],
-    ]) + marketSections(market),
+    ]) + wikidataSection(extras.wikidata) + marketSections(market) + ownershipSections(extras.ownership),
   })
 }
 
