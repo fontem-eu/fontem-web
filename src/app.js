@@ -95,6 +95,11 @@ import StudioProjectView from './views/StudioProjectView.vue'
 import StudioQueryView from './views/StudioQueryView.vue'
 import StudioPlotView from './views/StudioPlotView.vue'
 import NotFoundView from './views/NotFoundView.vue'
+import EntityProfileView from './views/EntityProfileView.vue'
+import VenueView from './views/VenueView.vue'
+import LegalActView from './views/LegalActView.vue'
+import SanctionView from './views/SanctionView.vue'
+import { sectionOf, sectionRedirect } from './router/entityRoutes.js'
 import SearchView from './views/SearchView.vue'
 import AskView from './views/AskView.vue'
 import AnswerView from './views/AnswerView.vue'
@@ -269,18 +274,22 @@ const ROUTES = [
   { path: '/reports/:id', redirect: (to) => `/stories/${to.params.id}` },
   { path: '/reports/:id/edit', redirect: (to) => `/stories/${to.params.id}/edit` },
 
-  // Company views
-  // Semantic entity URLs — what search results link to and what the
-  // sitemap shards advertise. Both render the full entity page
-  // (HomeView), the same one /c/:ticker serves: profile, graph,
-  // financials, procurement and the business map. They used to point at
-  // two thinner one-off views, which is how the full page became
-  // unreachable from search.
-  //
-  // `:view?` so /company/<id> opens on the profile and deep links like
-  // /company/<id>/contracts still work.
-  { path: '/company/:gmr_id/:view?', component: HomeView },
-  { path: '/authority/:authority_id/:view?', component: HomeView },
+  // Entity pages: one URL per company, public body and investment fund,
+  // with everything known about it on the page (EntityProfileView). What
+  // search results link to and what the sitemap shards advertise. The old
+  // per-tab URLs (/company/<id>/ownership) redirect to the section that
+  // took the tab's place (#ownership).
+  { path: '/company/:gmr_id', component: EntityProfileView, meta: { entityKind: 'company' } },
+  { path: '/company/:gmr_id/:view', redirect: sectionRedirect('/company', 'gmr_id') },
+  { path: '/authority/:authority_id', component: EntityProfileView, meta: { entityKind: 'authority' } },
+  { path: '/authority/:authority_id/:view', redirect: sectionRedirect('/authority', 'authority_id') },
+  { path: '/fund/:gmr_id', component: EntityProfileView, meta: { entityKind: 'fund' } },
+  // A trading venue by its MIC, a legal act by its CELEX number, an entry
+  // of the EU sanctions list by its id: pages for what the graph links to
+  // and nothing showed before.
+  { path: '/venue/:mic', component: VenueView },
+  { path: '/act/:celex', component: LegalActView },
+  { path: '/sanction/:id', component: SanctionView },
   // Pre-eForms contracts are stored under their Official Journal reference
   // ("2019/S 200-484950"); their pages live under the publication number
   // ("484950-2019"), which carries no slash. A link built from the
@@ -319,8 +328,9 @@ const ROUTES = [
   { path: '/discussions', component: DiscussionsIndexView },
   // One discussion, on whichever entity it was started.
   { path: '/discussions/:id', component: DiscussionView },
-  { path: '/c/:ticker', redirect: (to) => `/c/${to.params.ticker}/profile` },
-  { path: '/c/:ticker/:view', component: HomeView },
+  // A ticker: its company's page, once the ticker is resolved (HomeView).
+  { path: '/c/:ticker', component: HomeView },
+  { path: '/c/:ticker/:view', redirect: (to) => ({ path: `/c/${encodeURIComponent(to.params.ticker)}`, hash: sectionOf('', '', to.params.view).hash }) },
 
   // 404 — must be last
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },

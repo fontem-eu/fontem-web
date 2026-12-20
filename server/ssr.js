@@ -35,7 +35,8 @@ import { fileURLToPath } from 'node:url'
 import { renderHead } from '../src/ssr/head.js'
 import { buildJsonLd } from '../src/ssr/jsonLd.js'
 import {
-  answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage, filmPage,
+  actPage, answerPage, authorityPage, companyPage, contractPage, countriesPage, countryPage, filmPage,
+  fundPage, sanctionPage, venuePage,
   grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage,
 } from '../src/ssr/pages.js'
 import { classify, looksAutomated } from '../src/ssr/routes.js'
@@ -181,12 +182,34 @@ async function buildPage(route, searchParams) {
       return { ...p, jsonLd: buildJsonLd({ path: '/' }, { stories: Array.isArray(stories) ? stories : [] }) }
     }
     case 'company': {
-      const [profile, graph] = await Promise.all([
+      const [profile, graph, filings, market] = await Promise.all([
         getJson(GRAPH, `/companies/${enc(id)}?lang=en`),
         optionalJson(GRAPH, `/graph/${enc(id)}?depth=1&types=${GRAPH_TYPES}&lang=en`),
+        optionalJson(GRAPH, `/companies/${enc(id)}/filings?limit=15&lang=en`),
+        optionalJson(GRAPH, `/companies/${enc(id)}/market`),
       ])
-      return companyPage(profile, graph, ctx)
+      return companyPage(profile, graph, ctx, { filings, market })
     }
+    case 'fund': {
+      const [fund, market] = await Promise.all([
+        getJson(GRAPH, `/funds/${enc(id)}`),
+        optionalJson(GRAPH, `/companies/${enc(id)}/market`),
+      ])
+      return fundPage(fund, market, ctx)
+    }
+    case 'venue': {
+      const mic = id.toUpperCase()
+      if (!/^[A-Z0-9]{4}$/.test(mic)) return notFoundPage('venue')
+      const [venue, issuers] = await Promise.all([
+        getJson(GRAPH, `/venues/${enc(mic)}`),
+        optionalJson(GRAPH, `/venues/${enc(mic)}/issuers?limit=50`),
+      ])
+      return venuePage(venue, issuers, ctx)
+    }
+    case 'act':
+      return actPage(await getJson(GRAPH, `/legal-acts/${enc(id.toUpperCase())}?lang=en`))
+    case 'sanction':
+      return sanctionPage(await getJson(GRAPH, `/sanctions/${enc(id)}?lang=en`), ctx)
     case 'authority': {
       const [profile, top] = await Promise.all([
         getJson(GRAPH, `/authorities/${enc(id)}?lang=en`),

@@ -232,6 +232,7 @@ function counterpartyFor(c) {
       label: c.contractor,
       country: c.contractor_country,
       profileId: c.contractor_gmr_id,
+      profilePath: c.contractor_gmr_id ? `/company/${encodeURIComponent(c.contractor_gmr_id)}` : null,
     }
   }
   // A supplier-less row on an authority profile: the notice named
@@ -249,6 +250,7 @@ function counterpartyFor(c) {
     original: c.authority_original || null,
     country: c.authority_country,
     profileId: c.authority_id,
+    profilePath: c.authority_id ? `/authority/${encodeURIComponent(c.authority_id)}` : null,
   }
 }
 
@@ -389,7 +391,7 @@ const topCpv = computed(() => {
               <td>
                 <template v-if="counterpartyFor(c).profileId">
                   <RouterLink
-                    :to="`/c/${counterpartyFor(c).profileId}/profile`"
+                    :to="counterpartyFor(c).profilePath"
                     class="counterparty-link"
                     :data-testid="`contract-counterparty-link-${c.ted_notice_id ?? i}`"
                     :title="counterpartyHint(c)"
@@ -460,7 +462,7 @@ const topCpv = computed(() => {
           <div class="cc-meta">
             <template v-if="counterpartyFor(c).profileId">
               <RouterLink
-                :to="`/c/${counterpartyFor(c).profileId}/profile`"
+                :to="counterpartyFor(c).profilePath"
                 class="counterparty-link"
                 :data-testid="`contract-card-counterparty-link-${c.ted_notice_id ?? i}`"
                 :title="counterpartyHint(c)"

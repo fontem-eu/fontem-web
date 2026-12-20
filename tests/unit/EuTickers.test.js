@@ -4,19 +4,15 @@
  * Covers:
  *  - TickerCard: emits full ticker (ASML.AS) for EU entries, shows ESEF badge
  *  - TickerSearch: keyboard nav emits full ticker for EU entries
- *  - HomeView: EU ticker hides Summary tab, redirects summary → fundamentals
  *  - TickerFinancials: shows ESEF badge in header for EU tickers
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import { createRouter, createMemoryHistory } from 'vue-router'
-import { makeTestI18n } from './helpers/i18n.js'
 
 import TickerCard from '../../src/components/TickerCard.vue'
 import TickerSearch from '../../src/components/TickerSearch.vue'
 import TickerFinancials from '../../src/components/TickerFinancials.vue'
-import HomeView from '../../src/views/HomeView.vue'
 import * as tickersApi from '../../src/api/tickers.js'
 import * as gmrApi from '../../src/api/gmr.js'
 
@@ -140,100 +136,6 @@ describe('TickerSearch — EU ticker keyboard nav', () => {
 
     await wrapper.find('button.gmr-card').trigger('click')
     expect(wrapper.emitted('select')[0]).toEqual(['ASML.AS'])
-  })
-})
-
-// ── HomeView — EU tab filtering ────────────────────────────────
-
-const TickerFinancialsStub = {
-  name: 'TickerFinancials',
-  template: '<div data-testid="ticker-financials" />',
-  props: ['symbol', 'view'],
-  emits: ['close'],
-}
-
-const DataViewSelectorStub = {
-  name: 'DataViewSelector',
-  template: '<div data-testid="data-view-selector" />',
-  props: ['modelValue', 'groups'],
-  emits: ['update:modelValue'],
-}
-
-const TickerSearchStub = {
-  name: 'TickerSearch',
-  template: '<div data-testid="ticker-search" />',
-  props: ['selectedSymbol'],
-  emits: ['select'],
-}
-
-function makeHomeRouter() {
-  return createRouter({
-    history: createMemoryHistory(),
-    routes: [
-      { path: '/', component: HomeView },
-      { path: '/c/:ticker', redirect: (to) => `/c/${to.params.ticker}/profile` },
-      { path: '/c/:ticker/:view', component: HomeView },
-    ],
-  })
-}
-
-async function mountHomeAt(path) {
-  const router = makeHomeRouter()
-  await router.push(path)
-  await router.isReady()
-  const wrapper = mount(HomeView, {
-    global: {
-      plugins: [router, makeTestI18n()],
-      stubs: {
-        TickerSearch: TickerSearchStub,
-        TickerFinancials: TickerFinancialsStub,
-        DataViewSelector: DataViewSelectorStub,
-        ThemeToggle: { template: '<div />' },
-      },
-    },
-  })
-  await flushPromises()
-  return { wrapper, router }
-}
-
-describe('HomeView — EU ticker routing', () => {
-  it('shows Summary in grouped nav for EU tickers', async () => {
-    const { wrapper } = await mountHomeAt('/c/ASML.AS/fundamentals')
-    const selector = wrapper.findComponent(DataViewSelectorStub)
-    const groups = selector.props('groups')
-    const allViews = groups.flatMap((g) => g.views)
-    expect(allViews.some((v) => v.key === 'summary')).toBe(true)
-  })
-
-  it('shows Summary in grouped nav for NA tickers', async () => {
-    const { wrapper } = await mountHomeAt('/c/AAPL/summary')
-    const selector = wrapper.findComponent(DataViewSelectorStub)
-    const groups = selector.props('groups')
-    const allViews = groups.flatMap((g) => g.views)
-    expect(allViews.some((v) => v.key === 'summary')).toBe(true)
-  })
-
-  it('shows summary view for EU ticker on /summary', async () => {
-    const { wrapper } = await mountHomeAt('/c/ASML.AS/summary')
-    const financials = wrapper.findComponent(TickerFinancialsStub)
-    expect(financials.props('view')).toBe('summary')
-  })
-
-  it('URL stays at /ASML.AS/summary (no redirect)', async () => {
-    const { router } = await mountHomeAt('/c/ASML.AS/summary')
-    await flushPromises()
-    expect(router.currentRoute.value.path).toBe('/c/ASML.AS/summary')
-  })
-
-  // The "select from the landing search" flow moved to PublicSpendingView
-  // — see tests/unit/PublicSpendingView.test.js. HomeView no longer
-  // hosts TickerSearch.
-
-  it('shows fundamentals view for EU ticker navigating to /fundamentals', async () => {
-    const { wrapper } = await mountHomeAt('/c/ASML.AS/fundamentals')
-    const financials = wrapper.findComponent(TickerFinancialsStub)
-    expect(financials.props('view')).toBe('fundamentals')
-    expect(financials.props('symbol')).toBe('ASML.AS')
   })
 })
 

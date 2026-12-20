@@ -28,6 +28,10 @@ export const NOT_NAVIGABLE = new Set([
   // the agent links contracts by the id the API gave it.
   '/contract/:year([0-9]{4})/:issue(S[^/]*)',
   '/forgot-password',   // auth utility: reached from /login, not navigated to
+  // An entity's old tab URLs: they redirect to a section of its one page.
+  '/company/:gmr_id/:view',
+  '/authority/:authority_id/:view',
+  '/c/:ticker/:view',
   '/reset-password',    // reached from an emailed token
   '/verify-email',      // reached from an emailed token
   '/admin',             // restricted; the agent should not steer users here
@@ -77,10 +81,13 @@ export const ROUTE_DESCRIPTIONS = {
   '/answers/:id': 'One structured answer: the question, the answer with its charts, and its versions.',
   '/sparql': 'Advanced: run SPARQL queries directly against the graph.',
 
-  '/c/:ticker': 'Company page by ticker symbol.',
-  '/c/:ticker/:view': 'A specific view of a company (summary, balance, cashflow, profile).',
-  '/authority/:authority_id/:view?': 'A contracting authority — profile, procurement and the graph around it.',
-  '/company/:gmr_id/:view?': 'A company — profile, financials, procurement, cohesion grants and the graph around it.',
+  '/c/:ticker': "A ticker symbol: opens the company's page on its figures.",
+  '/authority/:authority_id': 'A public body: everything known about it on one page — profile, contracts it awarded (and won, if it is also a company), filings, listings, ownership, map, graph and discussions. Add #contracts, #ownership, #map, #connections or #discussions to open a section.',
+  '/company/:gmr_id': 'A company: everything known about it on one page — profile, financials, regulated filings, listings and trading venues, sanctions, ownership, public contracts and grants, map, graph and discussions. Add #financials, #filings, #markets, #ownership, #contracts, #map, #connections or #discussions to open a section.',
+  '/fund/:gmr_id': 'An investment fund: its GLEIF record, listings, managers, umbrella, owners and holdings, and the graph around it.',
+  '/venue/:mic': 'A trading venue by its MIC: kind of market, operator, segments and the companies and funds whose securities trade on it.',
+  '/act/:celex': "An EU legal act by its CELEX number: Parliament's votes on it, lobbyists who follow it, sanctions under it, citizens' initiatives it decided, the acts it amends or is amended by, and a link to its text.",
+  '/sanction/:id': 'One entry of the EU sanctions list: names, regime, acts, countries concerned and the companies matched to it.',
   '/contract/:noticeId': 'A single public procurement contract, with its award details.',
   '/users/:id': 'A contributor profile.',
 

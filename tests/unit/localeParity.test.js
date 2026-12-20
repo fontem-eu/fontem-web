@@ -81,12 +81,13 @@ describe('locale parity', () => {
     'contracts.cpv', 'graph_explorer.json', 'graph_explorer.png', 'graph_explorer.svg',
     'triples_d_q.virtuoso_sparql_url', 'user_profile.link_url',
     'user_profile.email_address', 'etl_runs_d_q.cronjob',
+    'market.isin', 'fund.lei', 'legal_act.celex',
     // Units, ratios and terms of the trade written the same way across the EU.
     'admin.ai_ms', 'admin.ai_minutes', 'article_quality.minutes', 'atlas_legend.log',
     'valuation_panel.ev_ebitda', 'valuation_panel.ev_ebit', 'valuation_panel.ev_fcf',
     'summary_panel.beta', 'ticker_financials.beta', 'cashflow_panel.capex', 'connectedness_d_q.min',
     'overview_d_q.field_lei', 'ticker_financials.eps', 'ticker_financials.roe', 'source_health.dlq_pct',
-    'countries.km2',
+    'countries.km2', 'market.ticker',
     // Words most EU languages share.
     'lobbyist.interest_values.sport', 'country.partner',
     'discussions.category.spam', 'discussions.report_reasons.spam',

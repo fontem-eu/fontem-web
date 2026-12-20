@@ -74,7 +74,7 @@ describe('AuthorityTwinSummary', () => {
     const banner = w.find('[data-testid="twin-supplier-banner"]')
     expect(banner.text()).toContain('Mainly a supplier:')
     expect(w.find('[data-testid="twin-won-count"]').text()).toMatch(/^17 contracts won, €653\.8M$/)
-    expect(w.find('[data-testid="twin-see-wins"]').attributes('href')).toBe(`/authority/${AUTHORITY}/contracts`)
+    expect(w.find('[data-testid="twin-see-wins"]').attributes('href')).toBe(`/authority/${AUTHORITY}#contracts`)
     expect(w.find('[data-testid="twin-records"]').text())
       .toBe('Also on record as a company: SWIETELSKY Rail CZ s.r.o. · Swieteslky Rail CZ s.r.o.')
   })

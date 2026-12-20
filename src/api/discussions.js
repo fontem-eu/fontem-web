@@ -136,8 +136,8 @@ export function entityPath(entityType, entityId) {
   const id = encodeURIComponent(entityId)
   switch (entityType) {
     case 'story': return `/stories/${id}`
-    case 'company': return `/company/${id}/discussions`
-    case 'authority': return `/authority/${id}/discussions`
+    case 'company': return `/company/${id}#discussions`
+    case 'authority': return `/authority/${id}#discussions`
     case 'lobbyist': return `/lobbyist/${id}`
     case 'contract': return contractPath(entityId)
     case 'grant': return `/grant/${id}`

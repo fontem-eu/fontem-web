@@ -49,6 +49,10 @@ function makeRouter() {
       { path: '/lobbyist/:disclosureId', component: { template: '<div/>' } },
       { path: '/petitions/:id', component: { template: '<div/>' } },
       { path: '/debates/:id', component: { template: '<div/>' } },
+      { path: '/act/:celex', component: { template: '<div/>' } },
+      { path: '/sanction/:id', component: { template: '<div/>' } },
+      { path: '/fund/:gmr_id', component: { template: '<div/>' } },
+      { path: '/venue/:mic', component: { template: '<div/>' } },
       { path: '/map', component: { template: '<div/>' } },
       { path: '/privacy', component: { template: '<div/>' } },
     ],
@@ -293,7 +297,7 @@ describe('SearchView', () => {
 })
 
 describe('SearchView — legislation results', () => {
-  it('renders a legislation card with an external EUR-Lex link', async () => {
+  it("renders a legislation card linking to the act's page", async () => {
     searchGraph.mockResolvedValue({
       results: [
         {
@@ -308,12 +312,25 @@ describe('SearchView — legislation results', () => {
       has_more: false,
     })
     const { w } = await mountAt({ q: 'violence women', types: 'legislation' })
-    const ext = w.find('[data-testid="result-external-link"]')
-    expect(ext.exists()).toBe(true)
-    expect(ext.attributes('href')).toContain('CELEX:32024L1385')
-    expect(ext.attributes('target')).toBe('_blank')
-    expect(ext.attributes('rel')).toContain('noopener')
+    expect(w.find('[data-testid="result-external-link"]').exists()).toBe(false)
+    expect(w.find('[data-testid="result-legislation"] a').attributes('href')).toBe('/act/32024L1385')
     expect(w.text()).toContain('Directive (EU) 2024/1385')
+  })
+
+  it('a sanctions entry, a fund and a venue each open their page', async () => {
+    searchGraph.mockResolvedValue({
+      results: [
+        { type: 'sanction', id: 's1', title: 'Rosbank', score: 0 },
+        { type: 'fund', id: 'f1', title: 'ISHARES III', score: 0 },
+        { type: 'venue', id: 'XPAR', title: 'EURONEXT PARIS', score: 0 },
+      ],
+      counts: { sanction: 1, fund: 1, venue: 1 },
+      has_more: false,
+    })
+    const { w } = await mountAt({ q: 'x' })
+    expect(w.find('[data-testid="result-sanction"] a').attributes('href')).toBe('/sanction/s1')
+    expect(w.find('[data-testid="result-fund"] a').attributes('href')).toBe('/fund/f1')
+    expect(w.find('[data-testid="result-venue"] a').attributes('href')).toBe('/venue/XPAR')
   })
 
   it('requests the legislation type from the graph backend', async () => {

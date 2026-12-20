@@ -5,12 +5,17 @@
  * a slash or a space arrives as one segment and is decoded once here.
  */
 import { contractPath, isOjsReference } from '../utils/contractPath.js'
+import { sectionOf } from '../router/entityRoutes.js'
 
 const ENTITY_ROUTES = [
   ['story', /^\/stories\/([^/]+)\/?$/],
   ['answer', /^\/answers\/([0-9a-fA-F-]{36})\/?$/],
-  ['company', /^\/company\/([^/]+)(?:\/[^/]+)?\/?$/],
-  ['authority', /^\/authority\/([^/]+)(?:\/[^/]+)?\/?$/],
+  ['company', /^\/company\/([^/]+)\/?$/],
+  ['authority', /^\/authority\/([^/]+)\/?$/],
+  ['fund', /^\/fund\/([^/]+)\/?$/],
+  ['venue', /^\/venue\/([^/]+)\/?$/],
+  ['act', /^\/act\/([^/]+)\/?$/],
+  ['sanction', /^\/sanction\/([^/]+)\/?$/],
   ['contract', /^\/contract\/([^/]+)\/?$/],
   ['lobbyist', /^\/lobbyist\/([^/]+)\/?$/],
   ['grant', /^\/grant\/([^/]+)\/?$/],
@@ -55,6 +60,21 @@ function legacyContract(pathname) {
 }
 
 /**
+ * An old tab URL of an entity (/company/<id>/ownership): one page per
+ * entity now, so it moves to the section that took the tab's place.
+ */
+const TAB = /^\/(company|authority)\/([^/]+)\/([^/]+)\/?$/
+
+function oldTab(pathname) {
+  const m = TAB.exec(pathname)
+  if (!m) return null
+  const id = decode(m[2])
+  if (!id) return null
+  const { path, hash } = sectionOf(`/${m[1]}`, id, m[3])
+  return `${path}${hash}`
+}
+
+/**
  * @returns {{kind: string, id?: string, location?: string}}
  *   kind: 'home' | 'search' | 'countries' | 'film' | an ENTITY_ROUTES kind
  *         | 'redirect' (to location) | 'private'
@@ -62,7 +82,7 @@ function legacyContract(pathname) {
  */
 export function classify(pathname) {
   if (pathname === '/' || pathname === '') return { kind: 'home' }
-  const legacy = legacyContract(pathname)
+  const legacy = legacyContract(pathname) || oldTab(pathname)
   if (legacy) return { kind: 'redirect', location: legacy }
   if (/^\/search\/?$/.test(pathname)) return { kind: 'search' }
   if (/^\/countries\/?$/.test(pathname)) return { kind: 'countries' }

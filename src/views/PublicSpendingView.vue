@@ -220,7 +220,7 @@ function originalName(a) {
             <p class="ps-sub">{{ $t('public_spending.by_total_eu_procurement_contract_value_won') }}</p>
             <ol class="ps-names" data-testid="ps-companies">
               <li v-for="c in winners.companies" :key="c.id">
-                <router-link :to="`/c/${c.id}/profile`" :data-testid="`ps-company-${c.id}`">{{ c.name }}</router-link>
+                <router-link :to="`/company/${encodeURIComponent(c.id)}`" :data-testid="`ps-company-${c.id}`">{{ c.name }}</router-link>
                 <span class="ps-names-fig">{{ eur(c.total_value_eur) }}</span>
               </li>
             </ol>
@@ -228,7 +228,7 @@ function originalName(a) {
             <p class="ps-sub">{{ $t('public_spending.by_total_contract_value_awarded') }}</p>
             <ol class="ps-names" data-testid="ps-authorities">
               <li v-for="a in winners.authorities" :key="a.id">
-                <router-link :to="`/c/${a.id}/profile`" :title="originalName(a)" :data-testid="`ps-authority-${a.id}`">{{ a.name }}</router-link>
+                <router-link :to="`/authority/${encodeURIComponent(a.id)}`" :title="originalName(a)" :data-testid="`ps-authority-${a.id}`">{{ a.name }}</router-link>
                 <span class="ps-names-fig">{{ eur(a.total_value_eur) }}</span>
               </li>
             </ol>

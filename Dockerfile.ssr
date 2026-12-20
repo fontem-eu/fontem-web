@@ -57,6 +57,7 @@ COPY src/utils/contractPath.js ./src/utils/contractPath.js
 COPY src/utils/contractRegister.js ./src/utils/contractRegister.js
 COPY src/utils/withheldSupplier.js ./src/utils/withheldSupplier.js
 COPY src/utils/foldText.js ./src/utils/foldText.js
+COPY src/router/entityRoutes.js ./src/router/entityRoutes.js
 
 # Non-root, and NUMERIC. `USER node` is the same account (uid 1000 in
 # the node images) but Kubernetes cannot verify a non-numeric user

@@ -84,7 +84,9 @@ describe('isNavigable — the guard before we move the user', () => {
   it('accepts real routes, with params filled in', () => {
     expect(isNavigable('/', manifest)).toBe(true)
     expect(isNavigable('/map', manifest)).toBe(true)
-    expect(isNavigable('/c/AAPL/summary', manifest)).toBe(true)
+    expect(isNavigable('/c/AAPL', manifest)).toBe(true)
+    expect(isNavigable('/company/c1', manifest)).toBe(true)
+    expect(isNavigable('/act/32024R1689', manifest)).toBe(true)
     expect(isNavigable('/map?zoom=3', manifest)).toBe(true)
   })
 

@@ -180,12 +180,12 @@ describe('VoteRow', () => {
     expect(by(w, 'vote-meant').text()).toContain('Against')
   })
 
-  it('says which amendment a vote was on, and links the law', () => {
+  it("says which amendment a vote was on, and links the law's page", () => {
     const w = put(VoteRow, { vote: {
       ...VOTE, final: false, subject: 'Am 12', laws: [{ celex: '32026R0001', url: 'https://eur-lex.europa.eu/x' }],
     } })
     expect(w.text()).toContain('Am 12')
-    expect(w.find('a').attributes('href')).toBe('https://eur-lex.europa.eu/x')
+    expect(w.findComponent(RouterLinkStub).props('to')).toBe('/act/32026R0001')
   })
 
   it('leaves out an outcome it has no word for, rather than printing a code', () => {
