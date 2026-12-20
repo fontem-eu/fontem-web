@@ -14,7 +14,7 @@
  * discussions) mount when they come near the screen. A section with
  * nothing to say about this entity leaves the page and the section bar.
  */
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { withLang } from '../api/_lang.js'
@@ -210,33 +210,40 @@ watch(state, (now) => {
   if (now === 'ready' && target) nextTick(() => go(target))
 })
 
-// The section being read, for the section bar.
+// The section being read, for the section bar: the last one whose top has
+// passed a line a third of the way down the screen; at the top of the page,
+// the first, however short. Worked out on scroll (once a frame), which no
+// jump can skip past the way crossing events can.
 const active = ref('overview')
-let observer = null
-function observeSections() {
-  observer?.disconnect()
-  if (typeof IntersectionObserver === 'undefined' || typeof document === 'undefined') return
-  observer = new IntersectionObserver((entries) => {
-    // At the top of the page the reader is on its first section, however
-    // short it is.
-    if (window.scrollY < 40) {
-      active.value = sections.value[0]?.id || null
-      return
-    }
-    const seen = entries.filter((x) => x.isIntersecting).map((x) => x.target.id)
-    if (seen.length) active.value = seen[0]
-  }, { rootMargin: '-35% 0px -60% 0px' })
-  for (const s of sections.value) {
-    const el = document.getElementById(s.id)
-    if (el) observer.observe(el)
+function updateActive() {
+  const list = sections.value
+  if (!list.length || typeof window === 'undefined') return
+  if (window.scrollY < 40) {
+    active.value = list[0].id
+    return
   }
+  const line = window.innerHeight * 0.35
+  let current = list[0].id
+  for (const s of list) {
+    const el = document.getElementById(s.id)
+    if (el && el.getBoundingClientRect().top <= line) current = s.id
+  }
+  active.value = current
 }
-// Once the sections are on the page: the list can be known while the page
-// still shows "Loading…", and a section that appears or goes changes it.
-watch([state, () => sections.value.map((s) => s.id).join()], ([now]) => {
-  if (now === 'ready') nextTick(observeSections)
+let frame = 0
+function onScroll() {
+  if (frame) return
+  frame = requestAnimationFrame(() => { frame = 0; updateActive() })
+}
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  if (frame) cancelAnimationFrame(frame)
 })
-onBeforeUnmount(() => observer?.disconnect())
+// Once the sections are on the page, and when one appears or goes.
+watch([state, () => sections.value.map((s) => s.id).join()], ([now]) => {
+  if (now === 'ready') nextTick(updateActive)
+})
 
 // ── Header ──────────────────────────────────────────────────────────
 
