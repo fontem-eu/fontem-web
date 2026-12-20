@@ -200,9 +200,9 @@ describe('PublicSpendingView', () => {
 
   it('links winners and buyers to their profiles, the original name on hover', async () => {
     const { wrapper } = await mountPage()
-    expect(wrapper.find('[data-testid="ps-company-c1"]').attributes('href')).toBe('/c/c1/profile')
+    expect(wrapper.find('[data-testid="ps-company-c1"]').attributes('href')).toBe('/company/c1')
     const buyer = wrapper.find('[data-testid="ps-authority-a1"]')
-    expect(buyer.attributes('href')).toBe('/c/a1/profile')
+    expect(buyer.attributes('href')).toBe('/authority/a1')
     expect(buyer.attributes('title')).toContain('Município de X')
   })
 

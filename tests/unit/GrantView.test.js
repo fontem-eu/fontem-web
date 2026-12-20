@@ -62,7 +62,7 @@ describe('GrantView', () => {
     expect(w.find('[data-testid="grant-fact-eu_contribution"]').text()).toMatch(/11[.,\s]?899[.,\s]?055/)
     expect(w.find('[data-testid="grant-fact-cofinancing"]').text()).toBe('85%')
     const link = w.find('[data-testid="grant-beneficiaries"] a')
-    expect(link.attributes('href')).toBe('/company/048aa257-77af-520e-8b2b-0dfd27fcbae6/profile')
+    expect(link.attributes('href')).toBe('/company/048aa257-77af-520e-8b2b-0dfd27fcbae6')
     expect(w.find('[data-testid="grant-kohesio"]').attributes('href')).toBe(ASENOVGRAD.kohesio_url)
   })
 

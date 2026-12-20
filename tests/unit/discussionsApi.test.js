@@ -54,8 +54,8 @@ describe('requests', () => {
 describe('entityPath', () => {
   it.each([
     ['story', 's1', '/stories/s1'],
-    ['company', 'g1', '/company/g1/discussions'],
-    ['authority', 'a1', '/authority/a1/discussions'],
+    ['company', 'g1', '/company/g1#discussions'],
+    ['authority', 'a1', '/authority/a1#discussions'],
     ['lobbyist', '1-2', '/lobbyist/1-2'],
     ['contract', '013031-2020', '/contract/013031-2020'],
     ['grant', 'Q7447902', '/grant/Q7447902'],

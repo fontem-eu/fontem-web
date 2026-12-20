@@ -37,7 +37,7 @@ const records = computed(() => (props.asCompany.companies || []).map((c) => c.na
         ? $t('authority_twin.won_summary', { count, value: fmtEur(wonValue) }, won)
         : $t('authority_twin.won_count', { count }, won) }}</span>
       <RouterLink
-        :to="`/authority/${authorityId}/contracts`"
+        :to="`/authority/${authorityId}#contracts`"
         class="twin-summary__link"
         data-testid="twin-see-wins"
       >{{ $t('authority_twin.see_wins') }}</RouterLink>

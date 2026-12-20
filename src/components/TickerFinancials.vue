@@ -25,6 +25,9 @@ const props = defineProps({
   // out). An authority has no fundamentals and is no company, so neither
   // is asked for.
   kind: { type: String, default: null },
+  // Inside an entity's page (EntityProfileView): the page has the name and
+  // the links, so this shows only the figures.
+  embedded: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['close', 'company-resolved'])
@@ -403,7 +406,7 @@ function isFundNegative(year, key) {
 <template>
   <div class="gmr-fin" data-testid="financials-panel">
     <!-- ── Header ───────────────────────────────────────── -->
-    <div class="gmr-fin__header">
+    <div v-if="!embedded" class="gmr-fin__header">
       <div class="flex items-center gap-3 flex-wrap">
         <span
           class="gmr-fin__title"

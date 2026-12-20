@@ -94,19 +94,6 @@ test.describe('EU ticker — GALP.LS (Galp Energia)', () => {
 
   // ── View selector ────────────────────────────────────────────────────────
 
-  test('Summary tab is present for GALP.LS', async ({ page }) => {
-    await page.goto('/c/GALP.LS/fundamentals')
-    await page.locator('[data-testid="view-selector"]').waitFor({ timeout: 8000 })
-    await expect(page.locator('[data-testid="view-opt-summary"]')).toBeVisible()
-  })
-
-  test('Fundamentals tab is active for GALP.LS', async ({ page }) => {
-    await page.goto('/c/GALP.LS/fundamentals')
-    const btn = page.locator('[data-testid="view-opt-fundamentals"]')
-    await expect(btn).toBeVisible({ timeout: 8000 })
-    await expect(btn).toHaveClass(/dvs-view--active/)
-  })
-
   test('ESEF badge appears in the financials panel header for GALP.LS', async ({ page }) => {
     await page.goto('/c/GALP.LS/fundamentals')
     await page.locator('[data-testid="financials-panel"]').waitFor({ timeout: 12000 })

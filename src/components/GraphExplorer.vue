@@ -43,9 +43,13 @@ const pocketName = computed(() => {
 
 // ── State ────────────────────────────────────────────────────
 const depth = ref(1)
-const typeFilters = ref({
+// The kinds drawn. The four after Lobbyist got pages of their own on
+// 2026-12-20, so a node of theirs opens its page like a company's.
+const DEFAULT_TYPES = {
   Company: true, Contract: true, Authority: true, Person: true, Lobbyist: true,
-})
+  InvestmentFund: true, LegalAct: true, SanctionedEntity: true, Venue: true,
+}
+const typeFilters = ref({ ...DEFAULT_TYPES })
 const keyword = ref('')
 const timeRange = ref('12m') // '12m' | '3y' | '5y' | 'all'
 const edgeTypeFilters = ref({}) // populated dynamically from graph data
@@ -118,6 +122,10 @@ const NODE_STYLES = {
   Person:        { shape: 'triangle',         color: '#8b5cf6' },
   Lobbyist:      { shape: 'round-rectangle',  color: '#ec4899' },
   LobbyInterest: { shape: 'tag',             color: '#f472b6' },
+  InvestmentFund:   { shape: 'barrel',        color: '#0ea5e9' },
+  LegalAct:         { shape: 'rectangle',     color: '#64748b' },
+  SanctionedEntity: { shape: 'octagon',       color: '#dc2626' },
+  Venue:            { shape: 'pentagon',      color: '#14b8a6' },
   Unknown:       { shape: 'ellipse',          color: '#6b7280' },
 }
 
@@ -858,7 +866,7 @@ function saveView() {
 
 function restoreView(view) {
   depth.value = view.depth ?? 1
-  typeFilters.value = view.typeFilters ?? { Company: true, Contract: true, Authority: true, Person: true, Lobbyist: true }
+  typeFilters.value = { ...DEFAULT_TYPES, ...(view.typeFilters ?? {}) }
   keyword.value = view.keyword ?? ''
   if (view.centerId && view.centerId !== props.entityId) {
     emit('navigate', view.centerId)
@@ -883,11 +891,19 @@ function setAsCenter(nodeId) {
   emit('navigate', nodeId)
 }
 
+/** The page of a node, for the kinds that have one. */
+const PAGE_OF_TYPE = {
+  Company: '/company/', Authority: '/authority/', InvestmentFund: '/fund/', Lobbyist: '/lobbyist/',
+  LegalAct: '/act/', SanctionedEntity: '/sanction/', Venue: '/venue/',
+}
+const hasPage = (nodeType) => Boolean(PAGE_OF_TYPE[nodeType])
+
 function goToProfile(nodeId, nodeType) {
   tooltip.value = null
-  if (nodeType === 'Company') {
+  const prefix = PAGE_OF_TYPE[nodeType]
+  if (prefix) {
     window.location.hash = ''
-    window.location.pathname = `/c/${nodeId}/profile`
+    window.location.pathname = `${prefix}${encodeURIComponent(nodeId)}`
   }
 }
 
@@ -1325,7 +1341,7 @@ async function retryFetch() {
           {{ tooltip.isExpanded ? $t('graph_explorer.collapse') : tooltip.isCollapsed ? $t('graph_explorer.expand') : $t('graph_explorer.expand') }}
         </button>
         <button
-          v-if="tooltip.type === 'Company'"
+          v-if="hasPage(tooltip.type)"
           class="ge-tooltip__btn"
           data-testid="ge-go-profile"
           @click="goToProfile(tooltip.id, tooltip.type)"

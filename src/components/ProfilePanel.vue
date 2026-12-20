@@ -19,6 +19,10 @@ const props = defineProps({
   // company: the company record only feeds the cohesion grants, which
   // only companies have.
   entityKind: { type: String, default: null },
+  // On an entity's page (EntityProfileView) the page shows the name, and
+  // contracts and grants have sections of their own.
+  showHeader: { type: Boolean, default: true },
+  showActivity: { type: Boolean, default: true },
 })
 
 const pocketConfig = computed(() => ({ entityId: props.gmrId || props.symbol }))
@@ -30,8 +34,9 @@ const profile = ref(null)
 const profileState = ref('loading')
 const groupExpanded = ref(false)
 
-/** The company's Ownership tab: owners, the whole board, group, declarations. */
-const ownershipHref = computed(() => `/company/${encodeURIComponent(props.gmrId || props.symbol)}/ownership`)
+/** The Ownership section of the company's page: owners, the whole board,
+ *  group, declarations. */
+const ownershipHref = computed(() => `/company/${encodeURIComponent(props.gmrId || props.symbol)}#ownership`)
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -94,7 +99,7 @@ watch(() => props.symbol, (sym) => {
 <template>
   <div ref="rootRef" class="profile-panel" data-testid="profile-panel">
     <!-- Company info card -->
-    <div class="pp-header">
+    <div v-if="showHeader" class="pp-header">
       <div class="pp-header-top">
         <h2 class="pp-name">{{ companyName || profile?.company_name || symbol }}</h2>
         <PocketButton
@@ -201,8 +206,8 @@ watch(() => props.symbol, (sym) => {
          group and directors sit. -->
     <AuthorityTwinFacts v-if="asCompany" :as-company="asCompany" />
 
-    <!-- Procurement data (always shown) -->
-    <div class="pp-section">
+    <!-- Procurement data (shown unless the page has its own section) -->
+    <div v-if="showActivity" class="pp-section">
       <h3>{{ $t('app.eu_public_procurement') }}</h3>
       <div v-if="profile && profile.contract_count > 0" class="pp-procurement-summary">
         <span class="pp-stat__num">{{ profile.contract_count.toLocaleString() }} {{ $t('profile_panel.contracts') }}</span>
@@ -223,7 +228,7 @@ watch(() => props.symbol, (sym) => {
          not, so folding search into here would otherwise have quietly
          dropped cohesion money from every entity view. Keyed on a company
          gmr_id: a company's own, or an authority's company twin's. -->
-    <div v-if="cohesionId" class="pp-section">
+    <div v-if="showActivity && cohesionId" class="pp-section">
       <CohesionGrantsPanel :gmr-id="cohesionId" />
     </div>
   </div>

@@ -44,38 +44,15 @@ test.describe('Responsive layout — Android (Pixel 7, 412px)', () => {
 
   // ── Ticker detail layout ─────────────────────────────────────
 
-  test('ticker detail stacks view-selector above financials panel', async ({ page }) => {
-    await page.goto('/c/AAPL/fundamentals')
-    await page.locator('[data-testid="financials-panel"]').waitFor({ timeout: 10000 })
-
-    const selector = page.locator('[data-testid="view-selector"]')
-    const panel = page.locator('[data-testid="financials-panel"]')
-
-    const selBox = await selector.boundingBox()
-    const panelBox = await panel.boundingBox()
-
-    // On mobile the view selector should be ABOVE the financials panel
-    expect(selBox.y + selBox.height).toBeLessThanOrEqual(panelBox.y + 2)
+  test("an entity page's section links scroll sideways, the page does not", async ({ page }) => {
+    await page.goto('/authority/97cebd5c-0b1a-527b-b8fb-8053ee35f2a8')
+    await page.locator('[data-testid="section-nav"]').waitFor({ timeout: 15000 })
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
+    await page.locator('[data-testid="section-link-contracts"]').click()
+    await expect(page).toHaveURL(/#contracts$/)
   })
 
-  test('DataViewSelector shows dropdown on mobile', async ({ page }) => {
-    await page.goto('/c/AAPL/fundamentals')
-    await page.locator('[data-testid="view-selector"]').waitFor({ timeout: 10000 })
-    // Mobile shows a dropdown button instead of horizontal tabs
-    await expect(page.locator('[data-testid="view-dropdown-btn"]')).toBeVisible()
-  })
-
-  test('mobile dropdown shows all views when opened', async ({ page }) => {
-    await page.goto('/c/AAPL/fundamentals')
-    await page.locator('[data-testid="view-dropdown-btn"]').waitFor({ timeout: 10000 })
-    await page.locator('[data-testid="view-dropdown-btn"]').click()
-    const dropdown = page.locator('[data-testid="view-dropdown"]')
-    await expect(dropdown).toBeVisible()
-    // Scope assertions to the dropdown to avoid desktop nav duplicates
-    await expect(dropdown.locator('[data-testid="view-opt-fundamentals"]')).toBeVisible()
-    await expect(dropdown.locator('[data-testid="view-opt-contracts"]')).toBeVisible()
-    await expect(dropdown.locator('[data-testid="view-opt-gmr-long"]')).toBeVisible()
-  })
 
   test('ticker detail has no horizontal overflow', async ({ page }) => {
     await page.goto('/c/AAPL/fundamentals')
@@ -105,15 +82,6 @@ test.describe('Responsive layout — Android (Pixel 7, 412px)', () => {
 
     await expect(page).toHaveURL(/\/c\/AAPL\//, { timeout: 3000 })
     await expect(page.locator('[data-testid="financials-panel"]')).toBeVisible({ timeout: 10000 })
-  })
-
-  test('switching views via dropdown works on mobile', async ({ page }) => {
-    await page.goto('/c/AAPL/fundamentals')
-    await page.locator('[data-testid="view-dropdown-btn"]').waitFor({ timeout: 10000 })
-    await page.locator('[data-testid="view-dropdown-btn"]').click()
-    const dropdown = page.locator('[data-testid="view-dropdown"]')
-    await dropdown.locator('[data-testid="view-opt-income"]').click()
-    await expect(page).toHaveURL(/\/c\/AAPL\/income$/, { timeout: 3000 })
   })
 
   test('logo click navigates home on mobile', async ({ page }) => {

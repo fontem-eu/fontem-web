@@ -1,7 +1,7 @@
 <script setup>
 /**
  * One roll-call vote: what it was on, how it ended, and, on a politician's
- * page, how they voted. The laws that came of it link out to EUR-Lex.
+ * page, how they voted. The laws that came of it link to their pages.
  */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -44,7 +44,7 @@ const title = computed(() => props.vote.procedures?.[0]?.title || props.vote.tit
         {{ t('parliament.meant', { position: t(`parliament.position.${vote.meant}`) }) }}
       </p>
       <p v-for="law in vote.laws || []" :key="law.celex" class="vr-line">
-        <a :href="law.url" target="_blank" rel="noopener noreferrer" :title="law.title || undefined">{{ t('parliament.law', { celex: law.celex }) }}</a>
+        <router-link :to="`/act/${encodeURIComponent(law.celex)}`" :title="law.title || undefined">{{ t('parliament.law', { celex: law.celex }) }}</router-link>
       </p>
     </div>
   </div>

@@ -18,7 +18,8 @@ function makeRouter() {
     history: createMemoryHistory(),
     routes: [
       { path: '/', component: { template: '<div />' } },
-      { path: '/c/:id/profile', component: { template: '<div data-testid="profile-stub" />' } },
+      { path: '/company/:id', component: { template: '<div data-testid="profile-stub" />' } },
+      { path: '/authority/:id', component: { template: '<div data-testid="profile-stub" />' } },
       { path: '/contract/:noticeId', component: { template: '<div data-testid="contract-detail-stub" />' } },
     ],
   })
@@ -405,7 +406,7 @@ describe('ContractsPanel', () => {
   // profile page. Without these the user has no way to dig into the
   // other side of any contract.
 
-  it('links each authority cell to /c/<authority_id>/profile in company view', async () => {
+  it('links each authority cell to /authority/<authority_id> in company view', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () => makeContractsResponse({
@@ -423,12 +424,12 @@ describe('ContractsPanel', () => {
     const linkX = wrapper.find('[data-testid="contract-counterparty-link-r1"]')
     const linkY = wrapper.find('[data-testid="contract-counterparty-link-r2"]')
     expect(linkX.exists()).toBe(true)
-    expect(linkX.attributes('href')).toBe('/c/auth-x/profile')
+    expect(linkX.attributes('href')).toBe('/authority/auth-x')
     expect(linkX.text()).toContain('Ministry of X')
-    expect(linkY.attributes('href')).toBe('/c/auth-y/profile')
+    expect(linkY.attributes('href')).toBe('/authority/auth-y')
   })
 
-  it('links each contractor cell to /c/<contractor_gmr_id>/profile in authority view', async () => {
+  it('links each contractor cell to /company/<contractor_gmr_id> in authority view', async () => {
     // Company endpoint returns 0 → falls back to authority endpoint.
     mockFetch.mockResolvedValueOnce({
       ok: true,
@@ -445,7 +446,7 @@ describe('ContractsPanel', () => {
 
     const link = wrapper.find('[data-testid="contract-counterparty-link-789-2024"]')
     expect(link.exists()).toBe(true)
-    expect(link.attributes('href')).toBe('/c/company-busco/profile')
+    expect(link.attributes('href')).toBe('/company/company-busco')
     expect(link.text()).toContain('BusCo Ltd.')
   })
 

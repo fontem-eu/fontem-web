@@ -12,6 +12,7 @@ import { describe, it, expect } from 'vitest'
 import {
   answerHtml, answerPage, authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
   grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage, paths,
+  actPage, fundPage, sanctionPage, venuePage,
 } from '../../src/ssr/pages.js'
 import { classify, looksAutomated } from '../../src/ssr/routes.js'
 import { jsonForScript, renderHead } from '../../src/ssr/head.js'
@@ -383,7 +384,10 @@ describe('every page fits what a results page shows', () => {
 describe('classify', () => {
   it('picks the entity routes and decodes their id once', () => {
     expect(classify('/company/c1')).toEqual({ kind: 'company', id: 'c1' })
-    expect(classify('/company/c1/contracts')).toEqual({ kind: 'company', id: 'c1' })
+    expect(classify('/fund/f1')).toEqual({ kind: 'fund', id: 'f1' })
+    expect(classify('/venue/XPAR')).toEqual({ kind: 'venue', id: 'XPAR' })
+    expect(classify('/act/32024R1689')).toEqual({ kind: 'act', id: '32024R1689' })
+    expect(classify('/sanction/s1')).toEqual({ kind: 'sanction', id: 's1' })
     expect(classify('/authority/a1/')).toEqual({ kind: 'authority', id: 'a1' })
     expect(classify('/contract/317645-2017')).toEqual({ kind: 'contract', id: '317645-2017' })
     expect(classify('/lobbyist/123-45')).toEqual({ kind: 'lobbyist', id: '123-45' })
@@ -391,6 +395,14 @@ describe('classify', () => {
     expect(classify('/politician/22858')).toEqual({ kind: 'politician', id: '22858' })
     expect(classify('/country/prt')).toEqual({ kind: 'country', id: 'prt' })
     expect(classify('/stories/s1')).toEqual({ kind: 'story', id: 's1' })
+  })
+
+  it("moves an entity's old tab URL to the section that took its place", () => {
+    expect(classify('/company/c1/contracts')).toEqual({ kind: 'redirect', location: '/company/c1#contracts' })
+    expect(classify('/company/c1/income')).toEqual({ kind: 'redirect', location: '/company/c1#financials' })
+    expect(classify('/company/c1/profile')).toEqual({ kind: 'redirect', location: '/company/c1' })
+    expect(classify('/authority/a%2F1/graph/')).toEqual({ kind: 'redirect', location: '/authority/a%2F1#connections' })
+    expect(classify('/company/c1/nonsense')).toEqual({ kind: 'redirect', location: '/company/c1' })
   })
 
   it('sends a link built from an OJ S reference to the publication number', () => {
@@ -531,3 +543,91 @@ describe('answerPage', () => {
     expect(answerPage(null).status).toBe(404)
   })
 })
+
+describe('company page, everything on one page', () => {
+  const FILINGS = {
+    total: 1141,
+    items: [{ id: 'ACT/1', date: '2026-01-29', kind: 'Inside Information', kind_label: 'Inside Information',
+      title: 'RESULTATS ANNUELS 2025', title_lang: 'fr', url: 'https://echanges.dila.gouv.fr/x.pdf' }],
+  }
+  const MARKET = {
+    listings: { total: 1, rows: [{ isin: 'FR0000121014', ticker: 'MC', mic: 'XPAR', venue: 'EURONEXT PARIS', venue_known: true }] },
+    operated_venues: [{ mic: 'ALXP', name: 'EURONEXT GROWTH PARIS' }],
+    sanctions: [{ entity_id: 's1', name: 'ACME (sanctioned)' }],
+  }
+
+  it('lists the filings, the listings with their venues, venues operated and sanctions', () => {
+    const p = companyPage(COMPANY, GRAPH, ctx, { filings: FILINGS, market: MARKET })
+    expect(p.html).toContain('Regulated filings (France&#39;s AMF)')
+    expect(p.html).toContain('href="https://echanges.dila.gouv.fr/x.pdf"')
+    expect(p.html).toContain('lang="fr"')
+    expect(p.html).toContain('Showing the latest 1 of 1,141.')
+    expect(p.html).toContain('href="/venue/XPAR"')
+    expect(p.html).toContain('href="/venue/ALXP"')
+    expect(p.html).toContain('href="/sanction/s1"')
+    expect(p.html).toContain('It appears on the EU sanctions list. It filed 1,141 regulated documents')
+  })
+
+  it('reads as before when the extra reads are missing', () => {
+    const p = companyPage(COMPANY, GRAPH, ctx)
+    expect(p.html).not.toContain('Regulated filings')
+  })
+})
+
+describe('the new entity pages', () => {
+  it('a fund: canonical URL, facts, listings', () => {
+    const p = fundPage({ gmr_id: 'f1', name: 'ISHARES III', lei: 'L1', country: 'IRL', counts: { listings: 3 } },
+      { listings: { total: 3, rows: [{ isin: 'IE1', mic: 'XLON', venue: 'LSE', venue_known: true }] } }, ctx)
+    expect(p.canonicalPath).toBe('/fund/f1')
+    expect(p.html).toContain('<h1>ISHARES III</h1>')
+    expect(p.html).toContain('href="/venue/XLON"')
+    expect(p.jsonLd[0].leiCode).toBe('L1')
+    expect(fundPage(null).status).toBe(404)
+  })
+
+  it('a venue: its kind, operator and who trades there', () => {
+    const p = venuePage({ mic: 'XPAR', name: 'EURONEXT PARIS', market_category: 'RMKT', country: 'FRA',
+      operator: { kind: 'company', id: 'op1', name: 'EURONEXT PARIS SA' }, listings: 31, segments: [] },
+    { rows: [{ party: { kind: 'fund', id: 'f1', name: 'A FUND' }, listings: 2 }] }, ctx)
+    expect(p.description).toContain('is a regulated market')
+    expect(p.html).toContain('href="/company/op1"')
+    expect(p.html).toContain('href="/fund/f1"')
+    expect(venuePage(null).status).toBe(404)
+  })
+
+  it('a legal act: Legislation JSON-LD, votes, lobbyists, related acts', () => {
+    const p = actPage({
+      celex: '32024R1689', title: 'Artificial Intelligence Act', doc_type: 'Regulation', date_document: '2024-06-13',
+      in_force: 'true', eurlex_url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689',
+      lobbyists: { total: 1, rows: [{ id: 'l1', name: 'A Lobby' }] }, sanctions: { total: 0, rows: [] },
+      procedures: [{ label: '2021/0106(COD)', title: 'AI Act', votes: [{ date: '2024-03-13', votes_for: 523, votes_against: 46, votes_abstention: 49 }] }],
+      related: { amended_by: { total: 1, rows: [{ celex: '32025R0001', title: 'Amendment' }] } }, petitions: [],
+    })
+    expect(p.jsonLd[0]['@type']).toBe('Legislation')
+    expect(p.jsonLd[0].legislationLegalForce).toBe('InForce')
+    expect(p.html).toContain('href="/lobbyist/l1"')
+    expect(p.html).toContain('href="/act/32025R0001"')
+    expect(p.html).toContain('523 for, 46 against, 49 abstentions')
+    expect(p.description).toContain('1 lobbyist on the EU Transparency Register')
+  })
+
+  it("a sanctioned person's page is kept out of search engines; an entity's is not", () => {
+    const person = sanctionPage({ entity_id: 's1', name: EVIL, subject_type: 'person', aliases: [] }, ctx)
+    expect(person.robots).toBe('noindex')
+    expect(person.jsonLd.map((j) => j['@type'])).toEqual(['BreadcrumbList'])
+    expect(person.html).not.toContain('<script>alert(1)</script>')
+    const entity = sanctionPage({ entity_id: 's2', name: 'Rosbank', subject_type: 'entity', aliases: ['Rosbank PJSC'],
+      acts: [{ celex: '32014R0269', title: 'Regulation 269/2014' }] }, ctx)
+    expect(entity.robots).toBeUndefined()
+    expect(entity.html).toContain('href="/act/32014R0269"')
+    expect(sanctionPage(null).status).toBe(404)
+  })
+
+  it('paths for the new kinds encode their id as one segment', () => {
+    expect(paths.venue('XPAR')).toBe('/venue/XPAR')
+    expect(paths.act('32024R1689')).toBe('/act/32024R1689')
+    expect(paths.sanction('a/b')).toBe('/sanction/a%2Fb')
+    expect(paths.fund('f 1')).toBe('/fund/f%201')
+  })
+})
+

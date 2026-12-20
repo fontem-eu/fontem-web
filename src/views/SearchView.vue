@@ -38,8 +38,8 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 // People are the ones national company registers name (Zucman Z2).
-const GRAPH_TYPES = ['company', 'authority', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
-  'debate', 'procedure', 'dataset']
+const GRAPH_TYPES = ['company', 'authority', 'fund', 'politician', 'person', 'lobbyist', 'petition', 'contract', 'cohesion', 'sanction', 'legislation',
+  'debate', 'procedure', 'venue', 'dataset']
 const ALL_TYPES = [...GRAPH_TYPES, 'story']
 const LIMIT = 20
 
@@ -187,9 +187,9 @@ function figuresOf(r) {
   return f.value_eur > 0 ? `${count} · ${eur(f.value_eur)}` : count
 }
 
-// Where a result card links to. Internal detail pages return { to }; external
-// sources (a legal act on EUR-Lex) return { href, external }.
-// Types with no destination (sanction) return null → non-clickable.
+// Where a result card links to. Internal detail pages return { to }; an
+// external source (a procedure's file at the Parliament) returns
+// { href, external }. A type with no destination returns null → not a link.
 function cardLink(r) {
   // Both land on the full entity page — profile, graph, financials,
   // procurement, business map. Companies used to go to a thinner
@@ -199,6 +199,9 @@ function cardLink(r) {
   // the entity.
   if (r.type === 'company') return { to: `/company/${encodeURIComponent(r.id)}` }
   if (r.type === 'authority') return { to: `/authority/${encodeURIComponent(r.id)}` }
+  if (r.type === 'fund') return { to: `/fund/${encodeURIComponent(r.id)}` }
+  if (r.type === 'venue') return { to: `/venue/${encodeURIComponent(r.id)}` }
+  if (r.type === 'sanction') return { to: `/sanction/${encodeURIComponent(r.id)}` }
   if (r.type === 'person') return { to: `/person/${encodeURIComponent(r.id)}` }
   if (r.type === 'politician') return { to: `/politician/${encodeURIComponent(r.id)}` }
   if (r.type === 'debate') return { to: `/debates/${encodeURIComponent(r.id)}` }
@@ -210,10 +213,9 @@ function cardLink(r) {
   // the money. It used to link to that company, so a grant whose
   // beneficiary was unnamed (a fifth of them) had nowhere to go at all.
   if (r.type === 'cohesion') return { to: `/grant/${encodeURIComponent(r.id)}` }
-  // legislation → the act's authentic text on EUR-Lex (mirror provenance)
-  if (r.type === 'legislation' && r.meta?.eurlex_url) {
-    return { href: r.meta.eurlex_url, external: true }
-  }
+  // A legal act opens on its page: what it amends, the votes on it, who
+  // lobbies on it, who is sanctioned under it; the text is linked there.
+  if (r.type === 'legislation') return { to: `/act/${encodeURIComponent(r.id)}` }
   // A lobbyist and a petition open on their own page, which has their goals
   // or objectives in the reader's language (the lobbyist's page links its
   // website).

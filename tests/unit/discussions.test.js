@@ -268,7 +268,7 @@ describe('DiscussionView', () => {
     const w = await mountWith(DiscussionView, {}, `/discussions/${ID}`)
     expect(api.getDiscussion).toHaveBeenCalledWith(ID)
     expect(w.find('[data-testid="discussion-title"]').text()).toBe('Same winner?')
-    expect(w.find('[data-testid="discussion-entity"]').attributes('href')).toBe('/company/gmr-1/discussions')
+    expect(w.find('[data-testid="discussion-entity"]').attributes('href')).toBe('/company/gmr-1#discussions')
     const reply = w.find('[data-testid="post-p2"] [data-testid="post-p3"]')
     expect(reply.exists()).toBe(true)
     expect(w.find('[data-testid="post-publish"]').exists()).toBe(false)

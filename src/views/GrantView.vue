@@ -90,7 +90,7 @@ onMounted(load)
         <h2>{{ $t('grant.beneficiaries') }}</h2>
         <ul v-if="grant.beneficiaries?.length" class="gr-list" data-testid="grant-beneficiaries">
           <li v-for="b in grant.beneficiaries" :key="b.gmr_id">
-            <router-link :to="`/company/${b.gmr_id}/profile`">{{ b.name }}</router-link>
+            <router-link :to="`/company/${encodeURIComponent(b.gmr_id)}`">{{ b.name }}</router-link>
             <span v-if="b.country" class="gr-muted"> · {{ b.country }}</span>
           </li>
         </ul>

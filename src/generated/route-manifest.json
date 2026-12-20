@@ -20,6 +20,13 @@
       "description": "Account settings: display preferences, profile, and LLM provider keys."
     },
     {
+      "path": "/act/:celex",
+      "params": [
+        "celex"
+      ],
+      "description": "An EU legal act by its CELEX number: Parliament's votes on it, lobbyists who follow it, sanctions under it, citizens' initiatives it decided, the acts it amends or is amended by, and a link to its text."
+    },
+    {
       "path": "/activity",
       "requires_auth": true,
       "description": "Recent community activity."
@@ -88,12 +95,18 @@
       "redirects_to": "/map"
     },
     {
-      "path": "/authority/:authority_id/:view?",
+      "path": "/authority/:authority_id",
+      "params": [
+        "authority_id"
+      ],
+      "description": "A public body: everything known about it on one page — profile, contracts it awarded (and won, if it is also a company), filings, listings, ownership, map, graph and discussions. Add #contracts, #ownership, #map, #connections or #discussions to open a section."
+    },
+    {
+      "path": "/authority/:authority_id/:view",
       "params": [
         "authority_id",
         "view"
-      ],
-      "description": "A contracting authority — profile, procurement and the graph around it."
+      ]
     },
     {
       "path": "/briefings",
@@ -104,15 +117,14 @@
       "params": [
         "ticker"
       ],
-      "description": "Company page by ticker symbol."
+      "description": "A ticker symbol: opens the company's page on its figures."
     },
     {
       "path": "/c/:ticker/:view",
       "params": [
         "ticker",
         "view"
-      ],
-      "description": "A specific view of a company (summary, balance, cashflow, profile)."
+      ]
     },
     {
       "path": "/catalogue",
@@ -131,12 +143,18 @@
       "description": "One of Dargle's films in one language, as a share link opens it: the Communications page with that language picked."
     },
     {
-      "path": "/company/:gmr_id/:view?",
+      "path": "/company/:gmr_id",
+      "params": [
+        "gmr_id"
+      ],
+      "description": "A company: everything known about it on one page — profile, financials, regulated filings, listings and trading venues, sanctions, ownership, public contracts and grants, map, graph and discussions. Add #financials, #filings, #markets, #ownership, #contracts, #map, #connections or #discussions to open a section."
+    },
+    {
+      "path": "/company/:gmr_id/:view",
       "params": [
         "gmr_id",
         "view"
-      ],
-      "description": "A company — profile, financials, procurement, cohesion grants and the graph around it."
+      ]
     },
     {
       "path": "/contract/:noticeId",
@@ -304,6 +322,13 @@
       "path": "/forgot-password"
     },
     {
+      "path": "/fund/:gmr_id",
+      "params": [
+        "gmr_id"
+      ],
+      "description": "An investment fund: its GLEIF record, listings, managers, umbrella, owners and holdings, and the graph around it."
+    },
+    {
       "path": "/geo",
       "redirects_to": "/studio"
     },
@@ -436,6 +461,13 @@
       "path": "/reset-password"
     },
     {
+      "path": "/sanction/:id",
+      "params": [
+        "id"
+      ],
+      "description": "One entry of the EU sanctions list: names, regime, acts, countries concerned and the companies matched to it."
+    },
+    {
       "path": "/search",
       "description": "Full-text search across entities and stories."
     },
@@ -527,6 +559,13 @@
         "id"
       ],
       "description": "A contributor profile."
+    },
+    {
+      "path": "/venue/:mic",
+      "params": [
+        "mic"
+      ],
+      "description": "A trading venue by its MIC: kind of market, operator, segments and the companies and funds whose securities trade on it."
     },
     {
       "path": "/verify-email"

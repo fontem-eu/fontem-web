@@ -75,6 +75,10 @@ export const paths = {
   petition: (id) => `/petitions/${seg(id)}`,
   politician: (id) => `/politician/${seg(id)}`,
   debate: (id) => `/debates/${seg(id)}`,
+  fund: (id) => `/fund/${seg(id)}`,
+  venue: (mic) => `/venue/${seg(mic)}`,
+  act: (celex) => `/act/${seg(celex)}`,
+  sanction: (id) => `/sanction/${seg(id)}`,
 }
 
 // ── markup helpers ───────────────────────────────────────────────────
@@ -341,7 +345,7 @@ function disclosureLink(node) {
   return isGrant(node) ? link(paths.grant(id), node.label) : link(paths.lobbyist(id), node.label)
 }
 
-function companySentence(profile, c, country) {
+function companySentence(profile, c, country, extras = {}) {
   const n = Number(profile.contract_count || 0)
   const group = profile.group
   const where = country ? ` registered in ${country}` : ''
@@ -354,7 +358,12 @@ function companySentence(profile, c, country) {
   }
   if (c.lobbying.length) parts.push('It is on the EU Transparency Register.')
   if (c.grants.length) parts.push(`It received EU cohesion funding for ${int(c.grants.length)} ${plural(c.grants.length, 'project')}.`)
-  if (c.sanctions.length) parts.push('It appears on the EU sanctions list.')
+  const sanctioned = extras.market ? extras.market.sanctions?.length : c.sanctions.length
+  if (sanctioned) parts.push('It appears on the EU sanctions list.')
+  const filed = Number(extras.filings?.total || 0)
+  if (filed) parts.push(`It filed ${int(filed)} regulated ${plural(filed, 'document')} with France's AMF.`)
+  const venues = extras.market?.operated_venues?.length || 0
+  if (venues) parts.push(`It operates ${int(venues)} trading ${plural(venues, 'venue')}.`)
   return parts.join(' ')
 }
 
@@ -380,15 +389,50 @@ function groupMember(m) {
   return link(paths.company(m.gmr_id), m.name) + esc(count)
 }
 
-function companySections(profile, c) {
+/** A regulated filing as a line: date, kind, and the title linking to the document. */
+function filingItem(f) {
+  const head = esc([date(f.date), f.kind_label || f.kind].filter(Boolean).join(' — '))
+  const title = isHttp(f.url)
+    ? el('a', esc(f.title || ''), attr('href', f.url) + ' rel="nofollow noopener"' + (f.title_lang ? attr('lang', f.title_lang) : ''))
+    : esc(f.title || '')
+  return `${head}: ${title}`
+}
+
+function filingsSection(filings) {
+  const items = (filings?.items || []).map(filingItem)
+  if (!items.length) return ''
+  const more = Number(filings.total || 0) > items.length
+    ? el('p', esc(`Showing the latest ${int(items.length)} of ${int(filings.total)}.`)) : ''
+  return section("Regulated filings (France's AMF)", list(items) + more)
+}
+
+/** Listings with their venues, venues operated and sanctions entries, from /market. */
+function marketSections(market) {
+  if (!market) return ''
+  const listings = (market.listings?.rows || []).slice(0, 40).map((l) => [
+    esc(l.isin || ''), esc(l.ticker || ''),
+    l.venue_known ? link(paths.venue(l.mic), l.venue || l.mic) : esc(l.mic || ''),
+    esc(l.currency || ''),
+  ])
+  const operated = (market.operated_venues || []).map((v) => link(paths.venue(v.mic), `${v.name} (${v.mic})`))
+  const sanctions = (market.sanctions || []).map((x) => link(paths.sanction(x.entity_id), x.name))
+  return section('Sanctions', list(sanctions))
+    + section('Stock market listings', table(['ISIN', 'Ticker', 'Venue', 'Currency'], listings))
+    + section('Trading venues it operates', list(operated))
+}
+
+function companySections(profile, c, extras = {}) {
   const listings = c.listings.map((l) => esc([l.label, l.properties?.isin, l.properties?.mic].filter(Boolean).join(' · ')))
   const directors = (profile.directors || []).slice(0, 25).map((d) => esc([d.name, d.role].filter(Boolean).join(', ')))
   const members = (profile.group?.members || []).filter((m) => m.gmr_id !== profile.gmr_id).slice(0, 50)
+  const market = extras.market
+    ? marketSections(extras.market)
+    : section('Stock market listings', list(listings)) + section('Sanctions', list(c.sanctions.map((x) => esc(x.label))))
   return section('Recent public contracts', table(['Contract', 'Buyer', 'Value', 'Awarded'], contractRows(profile.recent_contracts)))
+    + filingsSection(extras.filings)
+    + market
     + section('Lobbying registrations', list(c.lobbying.map(disclosureLink)))
     + section('EU cohesion funding', list(c.grants.slice(0, 25).map(disclosureLink)))
-    + section('Stock market listings', list(listings))
-    + section('Sanctions', list(c.sanctions.map((s) => esc(s.label))))
     + section('Directors', list(directors))
     + section('Group members', list(members.map(groupMember)))
 }
@@ -410,14 +454,14 @@ function companyJsonLd(profile, centre) {
   })
 }
 
-export function companyPage(profile, graph, ctx = {}) {
+export function companyPage(profile, graph, ctx = {}, extras = {}) {
   if (!profile?.company_name) return notFoundPage('company')
   const id = profile.gmr_id
   const name = profile.company_name
   const country = countryOf(ctx, profile.country)
   const c = connections(graph, id)
   const centre = (graph?.nodes || []).find((n) => n.id === id)?.properties || {}
-  const sentence = companySentence(profile, c, country)
+  const sentence = companySentence(profile, c, country, extras)
   const suffix = country ? ` (${country})` : ''
   return page({
     title: `${name}${suffix} — Dargle`,
@@ -425,7 +469,7 @@ export function companyPage(profile, graph, ctx = {}) {
     canonicalPath: paths.company(id),
     jsonLd: [companyJsonLd(profile, centre)],
     crumbs: [['Dargle', '/'], ...countryCrumb(ctx, profile.country), [name, paths.company(id)]],
-    body: el('h1', esc(name)) + lede(sentence) + companyFacts(profile, centre, c, ctx) + companySections(profile, c),
+    body: el('h1', esc(name)) + lede(sentence) + companyFacts(profile, centre, c, ctx) + companySections(profile, c, extras),
   })
 }
 
@@ -822,6 +866,178 @@ export function grantPage(g, ctx = {}) {
 // ── countries ────────────────────────────────────────────────────────
 
 const countryItem = (c) => link(paths.country(c.code), cleanCountry(c.label))
+
+// ── investment fund ──────────────────────────────────────────────────
+
+function fundSentence(f, country, market) {
+  const parts = [`${f.name} is an investment fund${country ? ` registered in ${country}` : ''}.`]
+  const listed = Number(market?.listings?.total || f.counts?.listings || 0)
+  if (listed) parts.push(`Its units trade in ${int(listed)} ${plural(listed, 'listing')}.`)
+  if (f.counts?.sub_funds) parts.push(`It has ${int(f.counts.sub_funds)} ${plural(f.counts.sub_funds, 'sub-fund')}.`)
+  return parts.join(' ')
+}
+
+export function fundPage(f, market, ctx = {}) {
+  if (!f?.name) return notFoundPage('fund')
+  const country = countryOf(ctx, f.country)
+  const sentence = fundSentence(f, country, market)
+  return page({
+    title: `${f.name} — investment fund — Dargle`,
+    description: sentence,
+    canonicalPath: paths.fund(f.gmr_id),
+    jsonLd: [compact({
+      '@context': SCHEMA, '@type': 'Organization', additionalType: 'InvestmentFund', name: f.name,
+      url: CANONICAL + paths.fund(f.gmr_id), leiCode: f.lei, address: address(f.country, f.city),
+      alternateName: (f.aliases || []).slice(0, 5),
+      sameAs: f.wikidata_qid ? [wikidataUrl(f.wikidata_qid)] : null,
+    })],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, f.country), [f.name, paths.fund(f.gmr_id)]],
+    body: el('h1', esc(f.name)) + lede(sentence) + facts([
+      ['Country', countryLink(ctx, f.country)],
+      ['LEI', esc(f.lei || '')],
+      ['Fund type', esc(f.fund_type || '')],
+      ['Legal form', esc(f.legal_form || '')],
+      ['Status', esc(f.registration_status || '')],
+      ['Created', esc(date(f.entity_creation_date))],
+      ['Address', esc([f.address, f.postal_code, f.city].filter(Boolean).join(', '))],
+      ['Wikidata', ext(wikidataUrl(f.wikidata_qid), f.wikidata_qid || '')],
+    ]) + marketSections(market),
+  })
+}
+
+// ── trading venue ────────────────────────────────────────────────────
+
+const VENUE_KINDS = {
+  RMKT: 'regulated market', MLTF: 'multilateral trading facility', OTFS: 'organised trading facility',
+  SINT: 'systematic internaliser', ATSS: 'alternative trading system', APPA: 'approved publication arrangement',
+  CASP: 'crypto-asset service provider', DCMS: 'designated contract market', IDQS: 'inter-dealer quotation system',
+  RMOS: 'recognised market operator', SEFS: 'swap execution facility', TRFS: 'trade reporting facility',
+}
+
+export function venuePage(v, issuers, ctx = {}) {
+  if (!v?.mic) return notFoundPage('venue')
+  const country = countryOf(ctx, v.country)
+  const kind = VENUE_KINDS[v.market_category] || 'trading venue'
+  const parts = [`${v.name} (MIC ${v.mic}) is a ${kind}${country ? ` in ${country}` : ''}.`]
+  if (v.operator?.name || v.operator_name) parts.push(`It is operated by ${v.operator?.name || v.operator_name}.`)
+  if (v.listings) parts.push(`${int(v.listings)} ${plural(v.listings, 'listing')} trade on it.`)
+  const sentence = parts.join(' ')
+  const operator = v.operator?.id
+    ? link(v.operator.kind === 'fund' ? paths.fund(v.operator.id) : paths.company(v.operator.id), v.operator.name)
+    : esc(v.operator_name || '')
+  const who = (issuers?.rows || []).map((r) => link(
+    r.party.kind === 'fund' ? paths.fund(r.party.id) : paths.company(r.party.id),
+    r.party.name) + esc(` — ${int(r.listings)} ${plural(r.listings, 'listing')}`))
+  return page({
+    title: `${v.name} (${v.mic}) — Dargle`,
+    description: sentence,
+    canonicalPath: paths.venue(v.mic),
+    jsonLd: [compact({
+      '@context': SCHEMA, '@type': 'Organization', additionalType: 'https://www.iso20022.org/market-identifier-codes',
+      name: v.name, identifier: v.mic, url: CANONICAL + paths.venue(v.mic),
+      address: address(v.country, v.city),
+      parentOrganization: v.operator?.id ? { '@type': 'Organization', name: v.operator.name, url: CANONICAL + paths.company(v.operator.id) } : null,
+    })],
+    crumbs: [['Dargle', '/'], ...countryCrumb(ctx, v.country), [v.name, paths.venue(v.mic)]],
+    body: el('h1', esc(v.name)) + lede(sentence) + facts([
+      ['MIC', esc(v.mic)],
+      ['Kind of market', esc(kind)],
+      ['Operator', operator],
+      ['Part of', v.operating_venue ? link(paths.venue(v.operating_venue.mic), v.operating_venue.name) : ''],
+      ['Country', countryLink(ctx, v.country)],
+      ['City', esc(v.city || '')],
+      ['Status', esc(v.status || '')],
+      ['Website', v.website ? ext(`https://${String(v.website).toLowerCase().replace(/^https?:\/\//, '')}`, String(v.website).toLowerCase()) : ''],
+    ])
+      + section('Segments', list((v.segments || []).map((x) => link(paths.venue(x.mic), `${x.name} (${x.mic})`))))
+      + section('Who trades here', list(who)),
+  })
+}
+
+// ── legal act ────────────────────────────────────────────────────────
+
+const RELATION_TITLES = [
+  ['amends', 'Amends'], ['amended_by', 'Amended by'], ['based_on', 'Based on'], ['basis_for', 'Basis for'],
+  ['corrects', 'Corrects'], ['corrected_by', 'Corrected by'],
+  ['extends_validity_of', 'Extends the validity of'], ['validity_extended_by', 'Validity extended by'],
+  ['extends_application_of', 'Extends the application of'], ['application_extended_by', 'Application extended by'],
+]
+
+function actSentence(a) {
+  const parts = [`${a.title || a.celex} (CELEX ${a.celex}) is an EU ${String(a.doc_type || 'legal act').toLowerCase()}${a.date_document ? ` of ${a.date_document}` : ''}.`]
+  if (a.lobbyists?.total) parts.push(`${int(a.lobbyists.total)} ${plural(a.lobbyists.total, 'lobbyist')} on the EU Transparency Register say they follow it.`)
+  const n = Number(a.sanctions?.total || 0)
+  if (n) parts.push(`${int(n)} sanctions list ${n === 1 ? 'entry was' : 'entries were'} designated under it.`)
+  if (a.procedures?.length) parts.push('The European Parliament voted on the procedure that produced it.')
+  return parts.join(' ')
+}
+
+export function actPage(a) {
+  if (!a?.celex) return notFoundPage('act')
+  const sentence = actSentence(a)
+  const votes = (a.procedures || []).flatMap((p) => (p.votes || []).slice(0, 10).map((v) => esc(
+    `${date(v.date)} — ${v.title || p.title || p.label}: ${int(v.votes_for)} for, ${int(v.votes_against)} against, ${int(v.votes_abstention)} abstentions`)))
+  const related = RELATION_TITLES.map(([key, title]) => section(title, list(
+    (a.related?.[key]?.rows || []).slice(0, 25).map((o) => link(paths.act(o.celex), o.title || o.celex)))))
+  return page({
+    title: `${a.title || a.celex} — Dargle`,
+    description: sentence,
+    canonicalPath: paths.act(a.celex),
+    jsonLd: [compact({
+      '@context': SCHEMA, '@type': 'Legislation', name: a.title, legislationIdentifier: a.celex,
+      legislationDate: a.date_document, legislationType: a.doc_type, legislationJurisdiction: 'EU',
+      legislationLegalForce: a.in_force === 'true' ? 'InForce' : (a.in_force === 'false' ? 'NotInForce' : null),
+      url: CANONICAL + paths.act(a.celex), sameAs: [a.eurlex_url, a.eli].filter(isHttp),
+    })],
+    crumbs: [['Dargle', '/'], [a.celex, paths.act(a.celex)]],
+    body: el('h1', esc(a.title || a.celex)) + lede(sentence) + facts([
+      ['CELEX', esc(a.celex)],
+      ['Type', esc(a.doc_type || '')],
+      ['Date', esc(a.date_document || '')],
+      ['In force', esc(a.in_force === 'true' ? 'Yes' : (a.in_force === 'false' ? 'No' : ''))],
+      ['Text', ext(a.eurlex_url, 'EUR-Lex')],
+    ])
+      + section('How the European Parliament voted', list(votes))
+      + section('Lobbyists who follow it', list((a.lobbyists?.rows || []).slice(0, 50).map((l) => link(paths.lobbyist(l.id), l.name))))
+      + section('Sanctions designated under it', list((a.sanctions?.rows || []).filter((x) => x.subject_type !== 'person').slice(0, 50).map((x) => link(paths.sanction(x.entity_id), x.name))))
+      + section("Citizens' initiatives", list((a.petitions || []).map((x) => link(paths.petition(x.petition_id), x.title || x.petition_id))))
+      + related.join(''),
+  })
+}
+
+// ── sanctions list entry ─────────────────────────────────────────────
+
+export function sanctionPage(e, ctx = {}) {
+  if (!e?.entity_id) return notFoundPage('sanction')
+  const person = e.subject_type === 'person'
+  const where = e.nationality ? countryOf(ctx, e.nationality) : ''
+  const sentence = `${e.name} is on the EU sanctions list${e.sanction_regime ? ` (regime ${e.sanction_regime})` : ''}`
+    + `${e.designation_date ? `, designated on ${e.designation_date}` : ''}.`
+  return page({
+    title: `${e.name} — EU sanctions list — Dargle`,
+    description: sentence,
+    canonicalPath: paths.sanction(e.entity_id),
+    // A person's page stays out of search engines, as every person's does.
+    robots: person ? 'noindex' : undefined,
+    jsonLd: person ? [] : [compact({
+      '@context': SCHEMA, '@type': 'Organization', name: e.name, url: CANONICAL + paths.sanction(e.entity_id),
+      alternateName: (e.aliases || []).filter((x) => x !== e.name).slice(0, 10),
+    })],
+    crumbs: [['Dargle', '/'], [e.name, paths.sanction(e.entity_id)]],
+    body: el('h1', esc(e.name)) + lede(sentence) + facts([
+      ['Regime', esc(e.sanction_regime || '')],
+      ['Designated', esc(e.designation_date || '')],
+      ['EU reference', esc(e.eu_reference || '')],
+      ['Legal basis', esc(e.legal_basis || '')],
+      [person ? 'Nationality' : 'Country', esc(where)],
+      ['Reason', esc(e.listing_reason || '')],
+    ])
+      + section('Also known as', list((e.aliases || []).filter((x) => x !== e.name).slice(0, 30).map(esc)))
+      + section('Companies matched to it', list((e.matched || []).map((m) => link(m.kind === 'fund' ? paths.fund(m.id) : paths.company(m.id), m.name))))
+      + section('Legal acts', list((e.acts || []).map((x) => link(paths.act(x.celex), x.title || x.celex))))
+      + section('Countries concerned', list((e.countries || []).map((x) => countryLink(ctx, x.code)))),
+  })
+}
 
 export function countriesPage(countries) {
   const reporters = (countries || []).filter((c) => c.reporter)

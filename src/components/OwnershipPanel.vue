@@ -19,6 +19,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getCompanyOwnership } from '../api/companies.js'
+import { entityPath } from '../utils/entityPath.js'
 
 const props = defineProps({
   gmrId: { type: String, required: true },
@@ -56,14 +57,8 @@ const fmtPct = (x) => new Intl.NumberFormat(locale.value, {
   style: 'percent', maximumFractionDigits: 2,
 }).format(x / 100)
 
-/** Where a party's page is: a person's, a public body's, a company's. */
-function partyLink(party) {
-  if (!party?.id) return null
-  const id = encodeURIComponent(party.id)
-  if (party.kind === 'person') return `/person/${id}`
-  if (party.kind === 'authority') return `/authority/${id}`
-  return `/company/${id}`
-}
+/** Where a party's page is: a person's, a public body's, a fund's, a company's. */
+const partyLink = entityPath
 
 /** A stake as its source states it: percentages, else shares, else value. */
 function stakeText(stake) {
