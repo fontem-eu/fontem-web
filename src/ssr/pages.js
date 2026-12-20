@@ -313,8 +313,10 @@ const pct = (v) => (isAmount(v) ? `${Number(v).toLocaleString('en-GB', { maximum
 function money(v, currency = 'EUR') {
   if (!isAmount(v)) return ''
   try {
+    // Both bounds: left to the default, the minimum differs between ICU
+    // versions ("US$3.0bn" on Node 22, "US$3bn" on 24).
     return new Intl.NumberFormat('en-GB', {
-      style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1,
+      style: 'currency', currency, notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1,
     }).format(Number(v))
   } catch {
     return eurShort(v)

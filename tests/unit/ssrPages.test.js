@@ -741,7 +741,7 @@ describe('what the profile endpoints add', () => {
 
   it('states the accounts in the currency they were filed in', () => {
     const usd = companyPage(COMPANY, GRAPH, ctx, { fundamentals: { currency: 'USD', per_year: [{ year: 2024, revenue: 3e9 }] } })
-    expect(usd.html).toContain('<td>2024</td><td>US$3.0bn</td>')
+    expect(usd.html).toContain('<td>2024</td><td>US$3bn</td>')
   })
 })
 
