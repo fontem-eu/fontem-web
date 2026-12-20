@@ -32,6 +32,13 @@ const captureTarget = () => rootRef.value
 
 const state = ref('loading')
 const data = ref(null)
+// The first rows, then more on request. Every loaded contract (up to 100)
+// used to be drawn at once, which made a busy company's page a very long
+// scroll on a phone. The order is the one the header asks for, so "more"
+// always continues the same list.
+const FIRST_ROWS = 10
+const MORE_ROWS = 20
+const shown = ref(FIRST_ROWS)
 // The modification whose before→after modal is open (null = closed).
 const errataContract = ref(null)
 // The contract whose data-confidence modal is open (null = closed).
@@ -155,6 +162,7 @@ async function reloadSorted() {
 
 watch(() => props.symbol, (sym) => {
   resolved.value = null
+  shown.value = FIRST_ROWS
   if (sym) loadContracts(sym)
 }, { immediate: true })
 
@@ -198,6 +206,12 @@ const sortedContracts = computed(() => {
     return String(va).localeCompare(String(vb)) * dir
   })
 })
+
+const visibleContracts = computed(() => sortedContracts.value.slice(0, shown.value))
+const hiddenCount = computed(() => Math.max(0, sortedContracts.value.length - shown.value))
+function showMore() {
+  shown.value += MORE_ROWS
+}
 
 function indicator(key) {
   if (sortKey.value !== key) return ''
@@ -345,7 +359,7 @@ const topCpv = computed(() => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(c, i) in sortedContracts" :key="contractId(c) || `row-${i}`" :data-testid="`contract-row-${c.ted_notice_id ?? i}`">
+            <tr v-for="(c, i) in visibleContracts" :key="contractId(c) || `row-${i}`" :data-testid="`contract-row-${c.ted_notice_id ?? i}`">
               <td class="nowrap">{{ c.award_date?.substring(0, 10) || '—' }}</td>
               <td>
                   <!-- Only link when there is somewhere to link to. Most
@@ -426,7 +440,7 @@ const topCpv = computed(() => {
       <!-- Mobile: card list -->
       <div class="contracts-cards">
         <div
-          v-for="(c, i) in sortedContracts"
+          v-for="(c, i) in visibleContracts"
           :key="contractId(c) || `card-${i}`"
           class="contract-card"
           :data-testid="`contract-card-${c.ted_notice_id ?? i}`"
@@ -489,6 +503,14 @@ const topCpv = computed(() => {
           >{{ $t('contracts.view_details_link') }}</RouterLink>
         </div>
       </div>
+
+      <button
+        v-if="hiddenCount > 0"
+        type="button"
+        class="contracts-more"
+        data-testid="contracts-show-more"
+        @click="showMore"
+      >{{ $t('contracts.show_more', { shown: visibleContracts.length, total: sortedContracts.length }) }}</button>
     </div>
     <DataConfidenceModal
       :visible="confidenceContract != null"
@@ -599,6 +621,24 @@ const topCpv = computed(() => {
   border: 1px solid var(--border, #d0d7de);
   border-radius: 3px; padding: 0 0.25rem;
 }
+
+/* ── Show more ── */
+.contracts-more {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent, #0969da);
+  background: var(--surface, #f6f8fa);
+  border: 1px solid var(--border, #d0d7de);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.contracts-more:hover { border-color: var(--accent, #0969da); }
+.contracts-more:focus-visible { outline: 2px solid var(--accent, #0969da); outline-offset: 2px; }
 
 /* ── Responsive switch ── */
 @media (max-width: 640px) {

@@ -849,7 +849,8 @@
     "value": "Vrednost",
     "open_contract_details": "Odpri podrobnosti pogodbe {id}",
     "details_link": "Podrobnosti →",
-    "view_details_link": "Prikaži podrobnosti →"
+    "view_details_link": "Prikaži podrobnosti →",
+    "show_more": "Prikaži več ({shown} od {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Vrednost pogodb skozi čas (EUR)",

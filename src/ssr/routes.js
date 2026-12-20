@@ -102,7 +102,10 @@ export function classify(pathname) {
 const BOT = /bot|crawl|spider|slurp|fetch|scrape|python|curl|wget|httpx|go-http|java\/|headless/i
 
 /** Crawler-ish User-Agents. Only ever used to choose WHICH failure to
- *  send when the renderer is saturated — never what content to send. */
+ *  send when the renderer is saturated — never what content to send.
+ *  (server/crawlerPage.js is the other User-Agent check, and it changes no
+ *  content either: an indexing crawler gets the rendered page without the
+ *  app bundle that would replace it.) */
 export function looksAutomated(userAgent) {
   return BOT.test(String(userAgent || ''))
 }

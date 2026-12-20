@@ -794,3 +794,46 @@ describe('ContractsPanel — rows that are part of a framework agreement', () =>
       .toBeUndefined()
   })
 })
+
+describe('ContractsPanel — a short list, longer on request', () => {
+  afterEach(() => { mockFetch.mockReset() })
+
+  const rows = (n) => Array.from({ length: n }, (_, i) => makeContract({ ted_notice_id: `${i + 1}-2024` }))
+
+  async function mountRows(list) {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => makeContractsResponse({ contract_count: list.length, contracts: list }),
+    })
+    const wrapper = mount(ContractsPanel, {
+      props: { symbol: 'abc12345-1234-1234-1234-123456789abc', entityKind: 'company' },
+    })
+    await flushPromises()
+    return wrapper
+  }
+
+  it('opens on the first ten rows, in the table and in the cards', async () => {
+    const wrapper = await mountRows(rows(45))
+    expect(wrapper.findAll('[data-testid^="contract-row-"]')).toHaveLength(10)
+    expect(wrapper.findAll('[data-testid^="contract-card-"][class="contract-card"]')).toHaveLength(10)
+    expect(wrapper.find('[data-testid="contract-row-10-2024"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="contract-row-11-2024"]').exists()).toBe(false)
+    expect(wrapper.get('[data-testid="contracts-show-more"]').text()).toBe('Show more (10 of 45)')
+  })
+
+  it('shows twenty more per press and goes once every row is out', async () => {
+    const wrapper = await mountRows(rows(45))
+    await wrapper.get('[data-testid="contracts-show-more"]').trigger('click')
+    expect(wrapper.findAll('[data-testid^="contract-row-"]')).toHaveLength(30)
+    expect(wrapper.get('[data-testid="contracts-show-more"]').text()).toBe('Show more (30 of 45)')
+    await wrapper.get('[data-testid="contracts-show-more"]').trigger('click')
+    expect(wrapper.findAll('[data-testid^="contract-row-"]')).toHaveLength(45)
+    expect(wrapper.find('[data-testid="contracts-show-more"]').exists()).toBe(false)
+  })
+
+  it('offers nothing more when ten rows or fewer came back', async () => {
+    const wrapper = await mountRows(rows(10))
+    expect(wrapper.findAll('[data-testid^="contract-row-"]')).toHaveLength(10)
+    expect(wrapper.find('[data-testid="contracts-show-more"]').exists()).toBe(false)
+  })
+})

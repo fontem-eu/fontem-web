@@ -849,7 +849,8 @@
     "value": "Vērtība",
     "open_contract_details": "Atvērt līguma informāciju {id}",
     "details_link": "Sīkāk →",
-    "view_details_link": "Skatīt sīkāk →"
+    "view_details_link": "Skatīt sīkāk →",
+    "show_more": "Rādīt vairāk ({shown} no {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Līgumu vērtība laikā (EUR)",

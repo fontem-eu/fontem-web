@@ -42,6 +42,7 @@ import {
 import { classify, looksAutomated } from '../src/ssr/routes.js'
 import { DEFAULT_DRAIN_MS, DEFAULT_GRACE_MS, installShutdown } from './shutdown.js'
 import { previewCard } from './previewCard.js'
+import { crawlerPage, isIndexingCrawler } from './crawlerPage.js'
 import { shellFor } from './shellHead.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -332,17 +333,23 @@ async function main() {
       return
     }
 
-    const send = (html, { status = 200, cached = false, robots } = {}) => {
+    // `page`: html is a page this server rendered, not the SPA shell. A
+    // crawler gets a rendered page without the app bundle (crawlerPage.js);
+    // the shell is nothing without it, so it always keeps it.
+    const send = (html, { status = 200, cached = false, robots, page = false } = {}) => {
       res.writeHead(status, {
         'Content-Type': 'text/html; charset=utf-8',
         // Same posture as the static HTML: personalised once hydrated,
         // so never in a shared cache.
         'Cache-Control': 'no-store',
+        'Vary': 'User-Agent',
         'X-SSR-Cache': cached ? 'hit' : 'miss',
         ...(robots ? { 'X-Robots-Tag': robots } : {}),
       })
       // Set by the access gate, never by us: see previewCard.js.
-      res.end(req.headers['x-dargle-preview'] === '1' ? previewCard(html) : html)
+      if (req.headers['x-dargle-preview'] === '1') res.end(previewCard(html))
+      else if (page && isIndexingCrawler(req.headers['user-agent'])) res.end(crawlerPage(html))
+      else res.end(html)
     }
 
     const route = classify(url)
@@ -379,7 +386,7 @@ async function main() {
 
     const key = route.kind === 'search' ? `${url}${parsed.search}` : url
     const hit = cacheGet(key)
-    if (hit) { send(hit.html, { status: hit.status, robots: hit.robots, cached: true }); return }
+    if (hit) { send(hit.html, { status: hit.status, robots: hit.robots, cached: true, page: true }); return }
 
     if (inflight >= MAX_INFLIGHT) {
       if (looksAutomated(req.headers['user-agent'])) {
@@ -403,7 +410,7 @@ async function main() {
           out = { html: assemble(template, built), status: built.status, robots: built.robots }
           // A page built while an upstream did not answer is sent, not kept:
           // the next request asks again (pages.js searchPage).
-          if (built.transient) { send(out.html, { status: out.status, robots: out.robots }); return }
+          if (built.transient) { send(out.html, { status: out.status, robots: out.robots, page: true }); return }
         }
       }
       if (!out) { send(shell); return }
@@ -411,7 +418,7 @@ async function main() {
       // like stories: the short TTL.
       const ttl = ['story', 'home', 'answer'].includes(route.kind) ? CACHE_TTL_MS : ENTITY_CACHE_TTL_MS
       cacheSet(key, out, ttl)
-      send(out.html, { status: out.status, robots: out.robots })
+      send(out.html, { status: out.status, robots: out.robots, page: true })
     } catch (err) {
       // Renders must not take the page down. Serving the shell here is
       // the behaviour the site had before SSR existed.
