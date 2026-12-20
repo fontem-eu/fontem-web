@@ -392,8 +392,9 @@ function groupMember(m) {
 /** A regulated filing as a line: date, kind, and the title linking to the document. */
 function filingItem(f) {
   const head = esc([date(f.date), f.kind_label || f.kind].filter(Boolean).join(' — '))
+  const lang = f.title_lang ? attr('lang', f.title_lang) : ''
   const title = isHttp(f.url)
-    ? el('a', esc(f.title || ''), attr('href', f.url) + ' rel="nofollow noopener"' + (f.title_lang ? attr('lang', f.title_lang) : ''))
+    ? el('a', esc(f.title || ''), attr('href', f.url) + ' rel="nofollow noopener"' + lang)
     : esc(f.title || '')
   return `${head}: ${title}`
 }
@@ -870,7 +871,8 @@ const countryItem = (c) => link(paths.country(c.code), cleanCountry(c.label))
 // ── investment fund ──────────────────────────────────────────────────
 
 function fundSentence(f, country, market) {
-  const parts = [`${f.name} is an investment fund${country ? ` registered in ${country}` : ''}.`]
+  const where = country ? ` registered in ${country}` : ''
+  const parts = [`${f.name} is an investment fund${where}.`]
   const listed = Number(market?.listings?.total || f.counts?.listings || 0)
   if (listed) parts.push(`Its units trade in ${int(listed)} ${plural(listed, 'listing')}.`)
   if (f.counts?.sub_funds) parts.push(`It has ${int(f.counts.sub_funds)} ${plural(f.counts.sub_funds, 'sub-fund')}.`)
@@ -914,20 +916,21 @@ const VENUE_KINDS = {
   RMOS: 'recognised market operator', SEFS: 'swap execution facility', TRFS: 'trade reporting facility',
 }
 
+/** A company's or a fund's page, by the party's kind. */
+const holderPath = (party) => (party.kind === 'fund' ? paths.fund(party.id) : paths.company(party.id))
+
 export function venuePage(v, issuers, ctx = {}) {
   if (!v?.mic) return notFoundPage('venue')
   const country = countryOf(ctx, v.country)
   const kind = VENUE_KINDS[v.market_category] || 'trading venue'
-  const parts = [`${v.name} (MIC ${v.mic}) is a ${kind}${country ? ` in ${country}` : ''}.`]
+  const where = country ? ` in ${country}` : ''
+  const parts = [`${v.name} (MIC ${v.mic}) is a ${kind}${where}.`]
   if (v.operator?.name || v.operator_name) parts.push(`It is operated by ${v.operator?.name || v.operator_name}.`)
   if (v.listings) parts.push(`${int(v.listings)} ${plural(v.listings, 'listing')} trade on it.`)
   const sentence = parts.join(' ')
-  const operator = v.operator?.id
-    ? link(v.operator.kind === 'fund' ? paths.fund(v.operator.id) : paths.company(v.operator.id), v.operator.name)
-    : esc(v.operator_name || '')
-  const who = (issuers?.rows || []).map((r) => link(
-    r.party.kind === 'fund' ? paths.fund(r.party.id) : paths.company(r.party.id),
-    r.party.name) + esc(` — ${int(r.listings)} ${plural(r.listings, 'listing')}`))
+  const operator = v.operator?.id ? link(holderPath(v.operator), v.operator.name) : esc(v.operator_name || '')
+  const who = (issuers?.rows || []).map((r) => link(holderPath(r.party), r.party.name)
+    + esc(` — ${int(r.listings)} ${plural(r.listings, 'listing')}`))
   return page({
     title: `${v.name} (${v.mic}) — Dargle`,
     description: sentence,
@@ -963,8 +966,13 @@ const RELATION_TITLES = [
   ['extends_application_of', 'Extends the application of'], ['application_extended_by', 'Application extended by'],
 ]
 
+/** EUR-Lex's in_force flag: schema.org's legal force, and the word for it. */
+const IN_FORCE = { true: ['InForce', 'Yes'], false: ['NotInForce', 'No'] }
+
 function actSentence(a) {
-  const parts = [`${a.title || a.celex} (CELEX ${a.celex}) is an EU ${String(a.doc_type || 'legal act').toLowerCase()}${a.date_document ? ` of ${a.date_document}` : ''}.`]
+  const kind = String(a.doc_type || 'legal act').toLowerCase()
+  const when = a.date_document ? ` of ${a.date_document}` : ''
+  const parts = [`${a.title || a.celex} (CELEX ${a.celex}) is an EU ${kind}${when}.`]
   if (a.lobbyists?.total) parts.push(`${int(a.lobbyists.total)} ${plural(a.lobbyists.total, 'lobbyist')} on the EU Transparency Register say they follow it.`)
   const n = Number(a.sanctions?.total || 0)
   if (n) parts.push(`${int(n)} sanctions list ${n === 1 ? 'entry was' : 'entries were'} designated under it.`)
@@ -986,7 +994,7 @@ export function actPage(a) {
     jsonLd: [compact({
       '@context': SCHEMA, '@type': 'Legislation', name: a.title, legislationIdentifier: a.celex,
       legislationDate: a.date_document, legislationType: a.doc_type, legislationJurisdiction: 'EU',
-      legislationLegalForce: a.in_force === 'true' ? 'InForce' : (a.in_force === 'false' ? 'NotInForce' : null),
+      legislationLegalForce: IN_FORCE[a.in_force]?.[0] ?? null,
       url: CANONICAL + paths.act(a.celex), sameAs: [a.eurlex_url, a.eli].filter(isHttp),
     })],
     crumbs: [['Dargle', '/'], [a.celex, paths.act(a.celex)]],
@@ -994,7 +1002,7 @@ export function actPage(a) {
       ['CELEX', esc(a.celex)],
       ['Type', esc(a.doc_type || '')],
       ['Date', esc(a.date_document || '')],
-      ['In force', esc(a.in_force === 'true' ? 'Yes' : (a.in_force === 'false' ? 'No' : ''))],
+      ['In force', esc(IN_FORCE[a.in_force]?.[1] ?? '')],
       ['Text', ext(a.eurlex_url, 'EUR-Lex')],
     ])
       + section('How the European Parliament voted', list(votes))
@@ -1011,8 +1019,9 @@ export function sanctionPage(e, ctx = {}) {
   if (!e?.entity_id) return notFoundPage('sanction')
   const person = e.subject_type === 'person'
   const where = e.nationality ? countryOf(ctx, e.nationality) : ''
-  const sentence = `${e.name} is on the EU sanctions list${e.sanction_regime ? ` (regime ${e.sanction_regime})` : ''}`
-    + `${e.designation_date ? `, designated on ${e.designation_date}` : ''}.`
+  const regime = e.sanction_regime ? ` (regime ${e.sanction_regime})` : ''
+  const designated = e.designation_date ? `, designated on ${e.designation_date}` : ''
+  const sentence = `${e.name} is on the EU sanctions list${regime}${designated}.`
   return page({
     title: `${e.name} — EU sanctions list — Dargle`,
     description: sentence,

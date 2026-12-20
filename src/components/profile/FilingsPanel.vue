@@ -81,7 +81,8 @@ watch(uiLang, () => load())
     <template v-else>
       <p class="fp-lede">{{ $t('filings.lede', { n: total.toLocaleString(locale) }) }}</p>
 
-      <div v-if="kinds.length > 1" class="fp-kinds" role="group" :aria-label="$t('filings.by_kind')">
+      <fieldset v-if="kinds.length > 1" class="fp-kinds">
+        <legend class="fp-legend">{{ $t('filings.by_kind') }}</legend>
         <button
           type="button"
           class="fp-kind"
@@ -105,7 +106,7 @@ watch(uiLang, () => load())
           class="fp-more-kinds"
           @click="moreKinds = !moreKinds"
         >{{ moreKinds ? $t('filings.fewer_kinds') : $t('filings.more_kinds', { n: kinds.length - KINDS_SHOWN }) }}</button>
-      </div>
+      </fieldset>
 
       <ol class="fp-list" data-testid="filings-list">
         <li v-for="f in items" :key="f.id" class="fp-item">
@@ -146,7 +147,11 @@ watch(uiLang, () => load())
 <style scoped>
 .fp-muted { color: var(--muted); }
 .fp-lede { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
-.fp-kinds { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1rem; }
+.fp-kinds { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+.fp-legend {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 .fp-kind {
   font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 999px;
   border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer;
