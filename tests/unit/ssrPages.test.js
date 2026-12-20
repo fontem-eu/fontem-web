@@ -631,3 +631,165 @@ describe('the new entity pages', () => {
   })
 })
 
+
+describe('what the profile endpoints add', () => {
+  const FUNDAMENTALS = {
+    currency: 'EUR', data_source: 'esef',
+    market_snapshot: { market_cap: 179e9, current_price: 360.2, currency: 'EUR', week_52_low: 357, week_52_high: 654 },
+    ratios_summary: { avg_roe: 22.1356, avg_npm: 16.48 },
+    per_year: [
+      { year: 2025, revenue: 80.8e9, net_income: 10.9e9, total_assets: 142e9, equity: 67.5e9 },
+      { year: 2024, revenue: 84.7e9, net_income: 12.6e9, total_assets: 149e9, equity: 67.5e9 },
+    ],
+  }
+  const OWNERSHIP = {
+    owners: { total: 1, items: [{ party: { kind: 'company', id: 'd1', name: 'DIOR SE' }, stake: { pct_capital: 42.48, pct_votes: 56.38, as_of: '2026-11-26' } }] },
+    holdings: { total: 0, items: [] },
+    directors: { total: 1, items: [{ party: { kind: 'person', id: 'p9', name: 'Ann Smith' }, seat: { role: 'Administrateur' } }] },
+    board_seats: { total: 1, items: [{ party: { kind: 'company', id: 'k1', name: 'KENZO' }, seat: { role: 'Administrateur' } }] },
+    group: { parents: [], subsidiaries: { total: 70, items: [{ party: { kind: 'company', id: 's1', name: 'CELINE' } }] } },
+    declared_changes: [{ date: '2026-11-20', holder: 'Agache', direction: 'up', thresholds: [5], pct_capital: 7.28, notice: '226C2162', url: 'https://bdif.amf-france.org/x.pdf' }],
+    sources: [{ name: 'GLEIF Level 2', url: 'https://www.gleif.org/l2' }],
+  }
+  const WIKIDATA = {
+    qid: 'Q42', url: 'https://www.wikidata.org/wiki/Q42', description: 'french luxury conglomerate',
+    facts: [
+      { property: 'P571', label: 'inception', values: [{ value: '1987' }] },
+      { property: 'P17', label: 'country', values: [{ qid: 'Q142', label: 'France' }] },
+      { property: 'P856', label: 'official website', values: [{ url: 'https://www.acme.example/' }] },
+    ],
+  }
+  const LARGEST = {
+    contract_count: 40,
+    contracts: [
+      { ted_notice_id: 'n1', title: 'Fuel', value_eur: 5e6, cpv: '09134100', authority: 'Bundesamt', authority_id: 'a1' },
+      { ted_notice_id: 'n2', title: 'Fuel 2', value_eur: 2e6, cpv: '09130000', authority: 'Bundesamt', authority_id: 'a1' },
+      { ted_notice_id: 'n3', title: 'Roads', value_eur: 3e6, cpv: '45233120', authority: 'Stadt Köln', authority_id: 'a2' },
+      { ted_notice_id: 'n4', title: 'Held', value_eur: 9e9, value_quarantined: true, cpv: '45000000', authority: 'Stadt Köln', authority_id: 'a2' },
+    ],
+  }
+  const extras = {
+    fundamentals: FUNDAMENTALS, ownership: OWNERSHIP, wikidata: WIKIDATA, largest: LARGEST,
+    regions: { regions: [{ nuts_code: 'DE', label: 'Germany', value: 12 }, { nuts_code: 'AT', label: 'Austria', value: 0 }] },
+    grants: { grant_count: 1, grants: [{ disclosure_id: 'Q7', title: 'Innovation voucher', programme: 'Competitiveness CZ', eu_contribution: 3786, year: 2023 }] },
+    discussions: { items: [{ id: 'd77', title: 'Who pays for the fuel?', comments: 3 }] },
+  }
+  const p = companyPage(COMPANY, GRAPH, ctx, extras)
+
+  it('states the accounts, year by year, and says where they come from', () => {
+    expect(p.html).toContain('<h2>Financials</h2>')
+    expect(p.html).toContain('<td>2025</td><td>€80.8bn</td>')
+    expect(p.html).toContain('22.14%')
+    expect(p.html).toContain('ESEF')
+    expect(p.description).toMatch(/In 2025 it reported revenue of €80.8bn and net income of €10.9bn\./)
+  })
+
+  it('names owners with their stakes, and links people, subsidiaries and seats', () => {
+    expect(p.html).toContain('<a href="/company/d1">DIOR SE</a></td><td>42.48%</td><td>56.38%</td>')
+    expect(p.html).toContain('<a href="/person/p9">Ann Smith</a>, Administrateur')
+    expect(p.html).toContain('<a href="/company/s1">CELINE</a>')
+    expect(p.html).toContain('Showing 1 of 70 subsidiaries.')
+    expect(p.html).toContain('<a href="/company/k1">KENZO</a>')
+    expect(p.html).toContain('rose above 5%')
+    expect(p.html).toContain('href="https://bdif.amf-france.org/x.pdf"')
+    // The profile's own lists step aside for the linked ones.
+    expect(p.html).not.toContain('<h2>Directors</h2>')
+    expect(p.html).not.toContain('<h2>Group members</h2>')
+  })
+
+  it('says what Wikidata says, and carries it into the structured data', () => {
+    expect(p.html).toContain('<h2>About</h2>')
+    expect(p.html).toContain('French luxury conglomerate.')
+    expect(p.html).toContain('acme.example')
+    expect(p.html).not.toContain('<dt>Country</dt><dd>France</dd>') // the page's own country stands
+    const org = p.jsonLd.find((d) => d['@type'] === 'Organization')
+    expect(org.description).toBe('French luxury conglomerate')
+    expect(org.foundingDate).toBe('1987')
+    expect(org.sameAs).toEqual(['https://www.wikidata.org/wiki/Q42', 'https://www.acme.example/'])
+    expect(org.subOrganization).toEqual([{ '@type': 'Organization', name: 'CELINE', url: 'https://dargle.eu/company/s1' }])
+  })
+
+  it('ranks buyers and sectors by value, never counting a held-back value', () => {
+    expect(p.html).toContain('<h2>Main buyers</h2>')
+    expect(p.html).toContain('<a href="/authority/a1">Bundesamt</a></td><td>2</td><td>€7,000,000</td>')
+    expect(p.html).toContain('<a href="/authority/a2">Stadt Köln</a></td><td>2</td><td>€3,000,000</td>')
+    expect(p.html).toContain('Petroleum products, fuel, electricity and other sources of energy</td><td>2</td>')
+    expect(p.html).toContain('Construction work</td><td>2</td><td>€3,000,000</td>')
+    expect(p.html).toContain('Counted over its 4 largest contracts by value.')
+    expect(p.html).toContain('<h2>Largest public contracts</h2>')
+  })
+
+  it('lists regions with contracts, EU grants and discussions', () => {
+    expect(p.html).toContain('<td>Germany</td><td>12</td>')
+    expect(p.html).not.toContain('<td>Austria</td>')
+    expect(p.html).toContain('<a href="/grant/Q7">Innovation voucher</a></td><td>Competitiveness CZ</td><td>€3,786</td><td>2023</td>')
+    expect(p.html).toContain('<a href="/discussions/d77">Who pays for the fuel?</a> — 3 comments')
+  })
+
+  it('leaves out what it was not told, and escapes what it was', () => {
+    const bare = companyPage(COMPANY, GRAPH, ctx, {})
+    for (const h of ['Financials', 'About', 'Shareholders', 'Main buyers', 'Discussions']) {
+      expect(bare.html).not.toContain(`<h2>${h}</h2>`)
+    }
+    const evil = companyPage(COMPANY, GRAPH, ctx, {
+      ownership: { owners: { items: [{ party: { kind: 'company', id: 'x', name: EVIL }, stake: {} }] } },
+      wikidata: { description: EVIL, facts: [{ property: 'P1', label: EVIL, values: [{ value: EVIL }] }] },
+      discussions: { items: [{ id: 'd', title: EVIL }] },
+    })
+    expect(evil.html).not.toContain('<script>alert(1)</script>')
+  })
+
+  it('states the accounts in the currency they were filed in', () => {
+    const usd = companyPage(COMPANY, GRAPH, ctx, { fundamentals: { currency: 'USD', per_year: [{ year: 2024, revenue: 3e9 }] } })
+    expect(usd.html).toContain('<td>2024</td><td>US$3.0bn</td>')
+  })
+})
+
+describe('the public body page, in full', () => {
+  const PROFILE = {
+    authority_id: 'a1', authority_name: 'Bundesamt', country: 'DEU', contract_count: 40, total_spend_eur: 9e6,
+    recent_contracts: [{ ted_notice_id: 'old', title: 'Profile recent' }], wikidata_qid: 'Q5',
+    as_company: { gmr_id: 'c9', contract_count: 2, total_contract_value_eur: 1e6 },
+  }
+  const LARGEST = { contract_count: 40, contracts: [
+    { ted_notice_id: 'n1', title: 'Ships', value_eur: 8e6, cpv: '34500000', contractor: 'Werft AG', contractor_gmr_id: 'w1' },
+    { ted_notice_id: 'n2', title: 'Withheld', value_eur: 1e6, cpv: '34500000', contractor: null, supplier_withheld_count: 1 },
+  ] }
+  const p = authorityPage(PROFILE, LARGEST, ctx, {
+    recent: { contracts: [{ ted_notice_id: 'r1', title: 'Newest', contractor: 'Werft AG', contractor_gmr_id: 'w1' }] },
+    regions: { regions: [] },
+    countries: { regions: [{ nuts_code: 'DE', label: 'Germany', value: 30 }] },
+    wins: { contracts: [{ ted_notice_id: 'won1', title: 'Consulting', authority: 'Land Berlin', authority_id: 'b1', value_eur: 1e6 }] },
+    wikidata: { qid: 'Q5', description: 'federal agency', facts: [] },
+    discussions: { items: [] },
+  })
+
+  it('ranks its suppliers and sectors, skipping a supplier the notice withheld', () => {
+    expect(p.html).toContain('<h2>Main suppliers</h2>')
+    expect(p.html).toContain('<a href="/company/w1">Werft AG</a></td><td>1</td><td>€8,000,000</td>')
+    expect(p.html).toContain('Transport equipment and auxiliary products to transportation</td><td>2</td><td>€9,000,000</td>')
+  })
+
+  it('reads the recent list the page asked for, regions by country when none finer, and what it won', () => {
+    expect(p.html).toContain('<a href="/contract/r1">Newest</a>')
+    expect(p.html).not.toContain('Profile recent')
+    expect(p.html).toContain('<h2>Where its suppliers are</h2>')
+    expect(p.html).toContain('<td>Germany</td><td>30</td>')
+    expect(p.html).toContain('<h2>Contracts it won as a supplier</h2>')
+    expect(p.html).toContain('<a href="/authority/b1">Land Berlin</a>')
+    expect(p.html).toContain('Federal agency.')
+    expect(p.jsonLd[0].description).toBe('Federal agency')
+  })
+})
+
+describe('the fund page, with its owners and Wikidata', () => {
+  it('adds them when the endpoints have them', () => {
+    const p = fundPage({ gmr_id: 'f1', name: 'ISHARES III', country: 'IRL', wikidata_qid: 'Q8' }, null, ctx, {
+      ownership: { group: { parents: [{ party: { kind: 'fund', id: 'u1', name: 'ISHARES UMBRELLA' } }], subsidiaries: { items: [] } } },
+      wikidata: { qid: 'Q8', description: 'irish umbrella fund', facts: [] },
+    })
+    expect(p.html).toContain('<h2>Parent companies</h2>')
+    expect(p.html).toContain('<a href="/fund/u1">ISHARES UMBRELLA</a>')
+    expect(p.html).toContain('Irish umbrella fund.')
+  })
+})
