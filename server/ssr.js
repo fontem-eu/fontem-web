@@ -79,6 +79,13 @@ const RENDER_TIMEOUT_MS = Number(process.env.SSR_RENDER_TIMEOUT_MS || 5000)
 // page. Wikidata is asked after the profile names the item, so the two
 // waits add up, and both have to fit inside nginx's 15 s for this upstream.
 const EXTRA_FETCH_TIMEOUT_MS = Number(process.env.SSR_EXTRA_FETCH_TIMEOUT_MS || 4000)
+// Wikidata is read from the mirror in prod Virtuoso, which stalls now and
+// then (its readiness probe failed 427 times in 39 h, 2026-12-20). With the
+// extras' 4 s, every page naming an item waited the whole 4 s while it did:
+// 246 timeouts in 40 minutes, each page 4.3 s to a crawler. A read that runs
+// over still completes in fontem-api and lands in its hour-long cache, so
+// the next render has the section; this one goes without it.
+const WIKIDATA_FETCH_TIMEOUT_MS = Number(process.env.SSR_WIKIDATA_FETCH_TIMEOUT_MS || 2000)
 // Shutdown pacing. Kept as env knobs like the rest: the drain only has
 // to outlast endpoint propagation, and the deadline only has to outlast
 // the slowest render. Both must fit inside terminationGracePeriodSeconds.
@@ -179,7 +186,7 @@ const GRAPH_TYPES = 'Company,Authority,Lobbyist,CohesionProject,Listing,Sanction
 /** What Wikidata says about an item, or null: an extra, never fatal. */
 function wikidataOf(qid) {
   return /^Q\d+$/.test(String(qid || ''))
-    ? optionalJson(GRAPH, `/wikidata/${qid}?lang=en`, EXTRA_FETCH_TIMEOUT_MS)
+    ? optionalJson(GRAPH, `/wikidata/${qid}?lang=en`, WIKIDATA_FETCH_TIMEOUT_MS)
     : Promise.resolve(null)
 }
 
