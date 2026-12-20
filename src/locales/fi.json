@@ -849,7 +849,8 @@
     "value": "Arvo",
     "open_contract_details": "Avaa sopimuksen tiedot {id}",
     "details_link": "Tiedot →",
-    "view_details_link": "Näytä tiedot →"
+    "view_details_link": "Näytä tiedot →",
+    "show_more": "Näytä lisää ({shown} / {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Sopimusten arvo ajan kuluessa (EUR)",

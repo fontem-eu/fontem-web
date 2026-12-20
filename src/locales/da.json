@@ -849,7 +849,8 @@
     "value": "Værdi",
     "open_contract_details": "Åbn kontraktdetaljer {id}",
     "details_link": "Detaljer →",
-    "view_details_link": "Se detaljer →"
+    "view_details_link": "Se detaljer →",
+    "show_more": "Vis flere ({shown} af {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Kontraktværdi over tid (EUR)",

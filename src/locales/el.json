@@ -849,7 +849,8 @@
     "value": "Αξία",
     "open_contract_details": "Άνοιγμα λεπτομερειών της σύμβασης {id}",
     "details_link": "Λεπτομέρειες →",
-    "view_details_link": "Προβολή λεπτομερειών →"
+    "view_details_link": "Προβολή λεπτομερειών →",
+    "show_more": "Εμφάνιση περισσότερων ({shown} από {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Αξία σύμβασης στο χρόνο (EUR)",

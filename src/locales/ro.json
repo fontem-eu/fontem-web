@@ -849,7 +849,8 @@
     "value": "Valoare",
     "open_contract_details": "Deschide detaliile contractului {id}",
     "details_link": "Detalii →",
-    "view_details_link": "Vezi detaliile →"
+    "view_details_link": "Vezi detaliile →",
+    "show_more": "Afișează mai multe ({shown} din {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Valoarea contractelor în timp (EUR)",

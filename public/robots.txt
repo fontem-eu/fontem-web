@@ -7,7 +7,14 @@
 # assistants is at /llms.txt.
 #
 # The only disallow set is for routes that are either per-user (my-reports,
-# activity) or not useful in an index (admin tools, login, the JSON APIs).
+# activity) or not useful in an index (admin tools, login).
+#
+# The JSON APIs under /api/ and /capi/ are NOT disallowed, on purpose.
+# Search engines index a page after running its JavaScript, and the pages
+# the app draws in the browser load their data from those APIs. Disallowing
+# them left the renderer with "This page could not be loaded" on every
+# page it tried (2026-12-20). The API answers carry `X-Robots-Tag: noindex`,
+# so none of them is indexed as a page of its own.
 #
 # One group, every crawler named: the policy is the same for all of them,
 # and naming them makes any future difference an explicit edit rather than
@@ -40,7 +47,5 @@ Disallow: /ai-usage
 Disallow: /account
 Disallow: /login
 Disallow: /ask
-Disallow: /api/
-Disallow: /capi/
 
 Sitemap: https://dargle.eu/sitemap.xml

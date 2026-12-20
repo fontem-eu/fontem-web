@@ -849,7 +849,8 @@
     "value": "Érték",
     "open_contract_details": "A(z) {id} szerződés részleteinek megnyitása",
     "details_link": "Részletek →",
-    "view_details_link": "Részletek megtekintése →"
+    "view_details_link": "Részletek megtekintése →",
+    "show_more": "Több megjelenítése ({shown} / {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Szerződésérték az idő függvényében (EUR)",

@@ -849,7 +849,8 @@
     "value": "Value",
     "open_contract_details": "Open contract details {id}",
     "details_link": "Details →",
-    "view_details_link": "View details →"
+    "view_details_link": "View details →",
+    "show_more": "Show more ({shown} of {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Contract Value Over Time (EUR)",

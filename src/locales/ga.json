@@ -849,7 +849,8 @@
     "value": "Luach",
     "open_contract_details": "Oscail sonraí an chonartha {id}",
     "details_link": "Sonraí →",
-    "view_details_link": "Féach na sonraí →"
+    "view_details_link": "Féach na sonraí →",
+    "show_more": "Taispeáin tuilleadh ({shown} as {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Luach na gconarthaí thar am (EUR)",

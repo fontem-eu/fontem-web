@@ -849,7 +849,8 @@
     "value": "Valur",
     "open_contract_details": "Iftaħ id-dettalji tal-kuntratt {id}",
     "details_link": "Dettalji →",
-    "view_details_link": "Ara d-dettalji →"
+    "view_details_link": "Ara d-dettalji →",
+    "show_more": "Uri aktar ({shown} minn {total})"
   },
   "contracts_d_q": {
     "contract_value_over_time_eur": "Valur tal-kuntratt maż-żmien (EUR)",
