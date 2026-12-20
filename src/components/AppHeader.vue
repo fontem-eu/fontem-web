@@ -37,12 +37,13 @@ function onBrandClick() {
   else toggleMobile()
 }
 
+/** A picked result opens the entity's page: an id its page directly (the page
+ *  sorts out company, public body or fund), a ticker its company's page by
+ *  way of /c/<ticker>, on the figures. One page per entity since #1005. */
 function onTickerSelect(symbol) {
   noteMilestone('searched')
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(symbol)
-  const currentView = route.params.view
-  const view = isUuid ? 'profile' : (currentView || 'summary')
-  router.push('/c/' + symbol + '/' + view)
+  router.push(isUuid ? `/company/${encodeURIComponent(symbol)}` : `/c/${encodeURIComponent(symbol)}`)
 }
 </script>
 

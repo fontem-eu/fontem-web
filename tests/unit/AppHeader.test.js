@@ -8,7 +8,7 @@ import AppHeader from '../../src/components/AppHeader.vue'
 const TickerSearchStub = { name: 'TickerSearch', template: '<div data-testid="ticker-search" />', props: ['compact'], emits: ['select'] }
 
 function makeRouter() {
-  return createRouter({ history: createMemoryHistory(), routes: ['/', '/login', '/spending', '/map', '/my-stories', '/account', '/ai-usage', '/activity', '/c/:ticker/:view'].map((p) => ({ path: p, component: { template: '<div/>' } })) })
+  return createRouter({ history: createMemoryHistory(), routes: ['/', '/login', '/spending', '/map', '/my-stories', '/account', '/ai-usage', '/activity', '/c/:ticker', '/c/:ticker/:view', '/company/:gmr_id'].map((p) => ({ path: p, component: { template: '<div/>' } })) })
 }
 async function mountAt(path = '/') {
   const router = makeRouter(); await router.push(path); await router.isReady()
@@ -119,10 +119,13 @@ describe('AppHeader (bezel bar)', () => {
     const { wrapper } = await mountAt('/login')
     expect(wrapper.findComponent({ name: 'TickerSearch' }).exists()).toBe(false)
   })
-  it('preserves current view when selecting a ticker', async () => {
-    const { wrapper, router } = await mountAt('/c/AAPL/income')
+  it("opens a picked ticker's company page, and an id's entity page", async () => {
+    const { wrapper, router } = await mountAt('/spending')
     const pushSpy = vi.spyOn(router, 'push')
-    await wrapper.findComponent({ name: 'TickerSearch' }).vm.$emit('select', 'MSFT')
-    expect(pushSpy).toHaveBeenCalledWith('/c/MSFT/income')
+    const search = wrapper.findComponent({ name: 'TickerSearch' })
+    await search.vm.$emit('select', 'MSFT')
+    expect(pushSpy).toHaveBeenLastCalledWith('/c/MSFT')
+    await search.vm.$emit('select', '56ab66d0-e14a-59e5-9b82-e066e9483c45')
+    expect(pushSpy).toHaveBeenLastCalledWith('/company/56ab66d0-e14a-59e5-9b82-e066e9483c45')
   })
 })
