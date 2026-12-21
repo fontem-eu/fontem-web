@@ -82,18 +82,11 @@ describe('community.js silent refresh', () => {
       throw new Error(`unmatched mock: ${url}`)
     })
     vi.stubGlobal('fetch', fetchMock)
-    // Stub the redirect so the test environment doesn't blow up.
-    const origLocation = globalThis.location
-    delete globalThis.location
-    globalThis.location = { href: '' }
-    try {
-      await expect(getReport('abc')).rejects.toThrow(/Session expired/)
-      // Initial 401 attempt — exactly one. No replay because refresh
-      // failed; the user gets bounced to /login instead.
-      expect(originalCalls).toBe(1)
-    } finally {
-      globalThis.location = origLocation
-    }
+    // The redirect to /login is a navigation, which jsdom only logs.
+    await expect(getReport('abc')).rejects.toThrow(/Session expired/)
+    // Initial 401 attempt — exactly one. No replay because refresh
+    // failed; the user gets bounced to /login instead.
+    expect(originalCalls).toBe(1)
   })
 })
 

@@ -14,7 +14,7 @@ import { mount } from '@vue/test-utils'
 // maplibre-gl 6 has no default export — these are named. The mock
 // mirrors the real module's shape so it fails if that changes again.
 vi.mock('maplibre-gl', () => ({
-  Map: vi.fn(() => ({
+  Map: vi.fn(function () { return {
     addControl: vi.fn(), on: vi.fn(),
     once: vi.fn((e, cb) => { if (e === 'load') cb() }),
     addSource: vi.fn(), getSource: vi.fn(() => null),
@@ -22,7 +22,7 @@ vi.mock('maplibre-gl', () => ({
     getCanvas: vi.fn(() => ({ style: {} })),
     isStyleLoaded: vi.fn(() => true),
     setPaintProperty: vi.fn(), remove: vi.fn(),
-  })),
+  } }),
   // src/lib/maplibre.js points the library at its bundled worker on import.
   setWorkerUrl: vi.fn(),
   NavigationControl: vi.fn(),

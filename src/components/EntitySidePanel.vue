@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
       @click.stop
     >
       <div class="side-panel-header">
-        <span v-if="detail" class="cls-pill" :class="`cls-${detail.class.toLowerCase()}`">
+        <span v-if="detail?.class" class="cls-pill" :class="`cls-${detail.class.toLowerCase()}`">
           {{ detail.class }}
         </span>
         <button type="button" class="close-btn" data-testid="entity-side-panel-close" :aria-label="$t('app.close')" @click="close">×</button>

@@ -17,14 +17,19 @@ export default defineConfig({
     // the steady slowness AND the occasional 15s+ first-cold-import.
     testTimeout: 15000,
     retry: 2,
-    // Run all tests in a single forked process. Vitest's default
-    // multi-fork pool was thrashing the act-runner: workers timed out
-    // calling back to the main process for module-fetch with errors
-    // like `[vitest-worker]: Timeout calling "fetch" ...`. Single-fork
-    // is slower wall-clock but eliminates cross-process IPC contention
-    // entirely. Locally still parallelises by file via test isolation.
-    pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+    // Two processes, each test file in a VM context of its own, and a process
+    // replaced once it holds 1.5 GB. Every file used to run in one process
+    // (singleFork) that never gave memory back: with coverage on, `analyze`
+    // reached its 6 GB limit and was killed (exit 137), or slowed until the
+    // worker timed out (`Timeout calling "onTaskUpdate"`). A process per file
+    // (`forks`) also frees it, at about 2 s of start-up for each of 310 files.
+    pool: 'vmForks',
+    maxWorkers: 2,
+    vmMemoryLimit: '1500MB',
+    // Each test starts with no recorded calls. Vitest 4's restoreAllMocks()
+    // leaves a vi.fn()'s history alone and spyOn() on a spied method returns
+    // the same spy, so counts would run on from one test to the next.
+    clearMocks: true,
     coverage: {
       // Match the already-installed @vitest/coverage-istanbul — Vitest's
       // default provider is v8, which we don't ship and which pulled the

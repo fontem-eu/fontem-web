@@ -104,7 +104,7 @@ describe('CookieConsentBanner', () => {
     let observerCb
     const observe = vi.fn()
     const disconnect = vi.fn()
-    globalThis.ResizeObserver = vi.fn((cb) => {
+    globalThis.ResizeObserver = vi.fn(function (cb) {
       observerCb = cb
       return { observe, disconnect }
     })

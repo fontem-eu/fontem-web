@@ -242,7 +242,8 @@ describe('downloadElementAsImage — a chart is exported as a figure', () => {
     downloadElementAsImage(chart(), 'c', { format: 'svg' })
     const path = lastBlobText().match(/<path[^>]*>/)[0]
     expect(path).toMatch(/fill:\s*none/)
-    expect(path).toMatch(/stroke:\s*#123456/)
+    // As a browser computes it: rgb(), whatever the stylesheet wrote.
+    expect(path).toMatch(/stroke:\s*rgb\(18, 52, 86\)/)
     expect(lastBlobText().match(/<text[^>]*>2015/)[0]).toMatch(/font-size:\s*10px/)
     // Page-only attributes go: a file has no stylesheet for them to match.
     expect(lastBlobText()).not.toContain('class="ln"')

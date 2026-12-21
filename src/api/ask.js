@@ -29,7 +29,7 @@ export function parseSseBlock(block) {
     else if (line.startsWith('data:')) data.push(line.slice(5).trim())
   }
   if (!event) return null
-  let parsed = {}
+  let parsed
   try { parsed = data.length ? JSON.parse(data.join('\n')) : {} } catch { parsed = {} }
   return { event, data: parsed && typeof parsed === 'object' ? parsed : {} }
 }

@@ -10,6 +10,7 @@ export default defineConfig({
     include: ['tests/contract/**/*.pact.test.js', 'tests/contract/**/*.conformance.test.js'],
     testTimeout: 30000,
     pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+    maxWorkers: 1,
+    isolate: false,
   },
 })

@@ -112,7 +112,7 @@ describe('briefingLink', () => {
   it('refuses a javascript: link whatever the row says', () => {
     // Rows are query output, not user input, but a card turns one into
     // something a reader clicks — so the scheme gets checked here.
-    expect(briefingLink({ link: 'javascript:alert(1)' }))  // eslint-disable-line no-script-url
+    expect(briefingLink({ link: 'javascript:alert(1)' }))   
       .toEqual({ kind: 'none', to: null })
   })
 

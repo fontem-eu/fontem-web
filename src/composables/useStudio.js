@@ -200,7 +200,7 @@ function _tell(event, fresh) {
 }
 
 async function _refresh(pid, events) {
-  let fresh = null
+  let fresh
   try {
     fresh = await api.getProject(pid)
   } catch (e) {

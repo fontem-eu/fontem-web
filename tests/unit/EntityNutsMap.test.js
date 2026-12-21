@@ -36,7 +36,7 @@ const { mapInstance } = vi.hoisted(() => ({
 // maplibre-gl 6 has no default export — these are named. The mock
 // mirrors the real module's shape so it fails if that changes again.
 vi.mock('maplibre-gl', () => ({
-  Map: vi.fn(() => mapInstance),
+  Map: vi.fn(function () { return mapInstance }),
   // src/lib/maplibre.js points the library at its bundled worker on import.
   setWorkerUrl: vi.fn(),
   NavigationControl: vi.fn(),

@@ -1,8 +1,8 @@
 import { _internal } from '../../src/api/session.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
-// In single-fork vitest mode (poolOptions.forks.singleFork=true), the
-// module graph is shared across files. If another test file ran first
+// When files share a process (vitest.stryker.config.js, isolate: false) the
+// module graph is shared across them. If another test file ran first
 // and called vi.mock('../../src/api/community.js', () => ({...})), our
 // dynamic-import below gets that mocked partial module instead of the
 // real one. Explicit unmock pins the real module for this file.

@@ -227,7 +227,7 @@ function inlineSvgStyles(src, dst) {
 
 function svgSize(svg) {
   const rect = svg.getBoundingClientRect()
-  let vb = null
+  let vb
   try { vb = svg.viewBox?.baseVal || null } catch { vb = null }
   const w = rect.width || Number(svg.getAttribute('width')) || vb?.width || 600
   const h = rect.height || Number(svg.getAttribute('height')) || vb?.height || 300

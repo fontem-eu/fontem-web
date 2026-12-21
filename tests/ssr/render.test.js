@@ -11,14 +11,7 @@
  * components — if a regression drops content below the fold, this
  * fires.
  */
-import { describe, it, expect, vi, beforeAll } from 'vitest'
-
-// useAnalytics calls window.navigator at import time in some paths;
-// provide a stub before importing the app factory.
-beforeAll(() => {
-  globalThis.document = globalThis.document || { title: '' }
-  globalThis.window = globalThis.window || {}
-})
+import { describe, it, expect, vi } from 'vitest'
 
 // Mock the analytics composable — it expects a browser environment.
 vi.mock('../../src/composables/useAnalytics.js', () => ({
