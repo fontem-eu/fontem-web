@@ -269,7 +269,7 @@ describe('request conformance against the pinned API spec', () => {
 
   afterAll(() => {
     if (!findings.length) return
-    // eslint-disable-next-line no-console
+     
     console.warn(
       `\n⚠ contract sweep: ${findings.length} request(s) do not match the pinned spec:\n`
       + findings.map((f) => `   • ${f}`).join('\n')

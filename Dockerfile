@@ -36,7 +36,7 @@ RUN find dist/client/assets -name '*.wasm' -exec gzip -9 -k {} +
 FROM dockerhub.void42.internal/library/busybox:musl@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c AS busybox
 
 # ── Stage 3: serve — hardened distroless Chainguard nginx (nonroot uid 65532) ─
-FROM cgr.void42.internal/chainguard/nginx:latest@sha256:dbb76ce13d35ebf3d59a1d7bb9f3afc1cb294d420916b5ca045e62f9d6fce38f
+FROM cgr.void42.internal/chainguard/nginx:latest@sha256:d3a7b97eb956c84b4818456e886afa019629f66b0dee9265ce5fd78c8fbec714
 COPY --from=busybox /bin/busybox /usr/local/bin/busybox
 COPY --from=build /app/dist/client /usr/share/nginx/html
 COPY nginx.conf            /etc/nginx/templates/default.conf.template

@@ -175,7 +175,7 @@ async function loadConversationList() {
   // — and prompts stranded — on report pages.)
   if (!signedIn.value) return
   const ask = ++listRequest
-  let fresh = []
+  let fresh
   let page = null
   try {
     page = await listAssistConversations({ limit: LIST_PAGE_SIZE })
@@ -478,7 +478,7 @@ function noteSavedStory(r, bubble) {
 function markRefusedProposal(r) {
   const action = PROPOSAL_TOOL_ACTIONS[r?.tool]
   if (!action) return
-  let reason = ''
+  let reason
   try {
     const parsed = JSON.parse(r.result || '{}')
     if (!parsed || !parsed.error) return

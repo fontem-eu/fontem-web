@@ -11,7 +11,7 @@ const mapInstance = {
 // maplibre-gl 6 has no default export — these are named. The mock
 // mirrors the real module's shape so it fails if that changes again.
 vi.mock('maplibre-gl', () => ({
-  Map: vi.fn((opts) => { if (!opts?.container) throw new Error('container required'); return mapInstance }),
+  Map: vi.fn(function (opts) { if (!opts?.container) throw new Error('container required'); return mapInstance }),
   // src/lib/maplibre.js points the library at its bundled worker on import.
   setWorkerUrl: vi.fn(),
   NavigationControl: vi.fn(),

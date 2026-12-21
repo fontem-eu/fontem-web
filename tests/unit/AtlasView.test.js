@@ -43,7 +43,7 @@ const { mapInstance } = vi.hoisted(() => ({
 // maplibre-gl 6 has no default export — these are named. The mock
 // mirrors the real module's shape so it fails if that changes again.
 vi.mock('maplibre-gl', () => ({
-  Map: vi.fn((opts) => {
+  Map: vi.fn(function (opts) {
     if (!opts || !opts.container) {
       throw new Error(
         "Invalid type: 'container' must be a String or HTMLElement",

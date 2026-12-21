@@ -169,7 +169,7 @@ async function send() {
   }
   phase.value = 'checking'
   if (photos.value.length) await sendPhotos(post.id)
-  let checked = post
+  let checked
   try {
     checked = await waitForCheck(post.id, { intervalMs: props.pollMs, timeoutMs: props.pollTimeoutMs })
   } catch {

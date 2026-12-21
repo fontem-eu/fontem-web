@@ -50,7 +50,7 @@ vi.mock('d3', () => {
 // ── Mock ResizeObserver ───────────────────────────────────────
 
 const mockResizeObserver = { observe: vi.fn(), disconnect: vi.fn() }
-vi.stubGlobal('ResizeObserver', vi.fn(() => mockResizeObserver))
+vi.stubGlobal('ResizeObserver', vi.fn(function () { return mockResizeObserver }))
 
 // ── Fixture ───────────────────────────────────────────────────
 

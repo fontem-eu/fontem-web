@@ -133,7 +133,7 @@ export function clearAssistRequest() {
 export function studioTurnPayload() {
   const s = studioContext.value
   if (!s) return undefined
-  let q = null
+  let q
   try { q = s.getQuery() || null } catch { q = null }
   return {
     project_id: s.projectId,

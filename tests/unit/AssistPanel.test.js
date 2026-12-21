@@ -173,7 +173,6 @@ describe('AssistPanel — overlay teleport', () => {
     const w = mount(AssistPanel, {
       props: { reportContext: 'Test Report', reportId: 'report-1' },
       attachTo: document.body,
-      global: { stubs: { Teleport: { template: '<div><slot /></div>' } } },
     })
     await w.find('[data-testid="assist-toggle"]').trigger('click')
     await flushPromises()

@@ -157,7 +157,8 @@ onMounted(load)
     <!-- Only meaningful while the built-in is what runs. A stored key
          overrides it entirely, so offering a choice then would be a
          control that does nothing. -->
-    <div v-if="builtinModel && models.length > 1 && !credentials.length"
+    <div
+v-if="builtinModel && models.length > 1 && !credentials.length"
          class="pk-models" data-testid="builtin-model-choice">
       <button
         v-for="m in models" :key="m.id" type="button"

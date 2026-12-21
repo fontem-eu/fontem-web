@@ -18,7 +18,7 @@ vi.mock('maplibre-gl', () => {
   })
   // maplibre-gl 6 has no default export — these are named.
   // setWorkerUrl: src/lib/maplibre.js points the library at its bundled worker on import.
-  return { Map: vi.fn(makeMap), NavigationControl: vi.fn(() => ({})), setWorkerUrl: vi.fn() }
+  return { Map: vi.fn(function () { return makeMap() }), NavigationControl: vi.fn(function () { return {} }), setWorkerUrl: vi.fn() }
 })
 vi.mock('maplibre-gl/dist/maplibre-gl.css', () => ({}))
 const fetchBoundaries = vi.fn()

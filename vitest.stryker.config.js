@@ -69,6 +69,8 @@ export default defineConfig({
     testTimeout: 15000,
     retry: 2,
     pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+    maxWorkers: 1,
+    isolate: false,
+    clearMocks: true,
   },
 })
