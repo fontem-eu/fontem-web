@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Totalen tellen dit contract één keer."
+    },
+    "context": {
+      "pair_heading": "{buyer} en {supplier}",
+      "pair_contracts": "Andere opdrachten tussen beide",
+      "pair_none": "Er is geen andere opdracht tussen deze koper en deze opdrachtnemer geregistreerd.",
+      "period": "Gunningsdata",
+      "recent": "Meest recent",
+      "supplier_heading": "Overheidsopdrachten gegund aan {supplier}",
+      "contracts_won": "Gegunde opdrachten",
+      "buyers": "Kopers",
+      "top_buyers": "Meest voorkomende kopers",
+      "contracts": "Opdrachten",
+      "total_value": "Totale waarde",
+      "sector_heading": "Andere opdrachten van {buyer} in CPV-afdeling {division}",
+      "sector_none": "Er is geen andere opdracht van deze koper in deze CPV-afdeling geregistreerd.",
+      "suppliers": "Opdrachtnemers",
+      "counted": "Elke opdracht wordt één keer geteld, over alle registraties van dezelfde organisatie. Waarden die als onbetrouwbaar zijn gemarkeerd, tellen niet mee in de totalen."
     }
   },
   "contract_detail": {

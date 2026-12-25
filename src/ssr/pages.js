@@ -945,6 +945,12 @@ function supplierFact(c) {
   return `Not disclosed. Name given for the winning bid: ${quoted}`
 }
 
+/** "09300000 (Petroleum products, fuel, electricity …)": the code in words. */
+function cpvFact(code) {
+  const d = cpvDivision(code)
+  return d ? `${code} (${CPV_DIVISIONS[d]})` : (code || '')
+}
+
 function contractFacts(c, ctx) {
   const id = c.ted_notice_id
   const buyer = c.authority || {}
@@ -959,7 +965,7 @@ function contractFacts(c, ctx) {
     ['Awarded', esc(date(c.award_date))],
     ['Procedure', esc(c.procedure_type || integ.procedure_type || '')],
     ['Tenders received', integ.tenders_received ? esc(int(integ.tenders_received)) : ''],
-    ['Main CPV code', esc(c.cpv_main || '')],
+    ['Main CPV code', esc(cpvFact(c.cpv_main))],
     ['Framework agreement', c.framework || integ.is_framework ? 'Part of a framework agreement' : ''],
     ['TED notice', c.ted_url ? ext(c.ted_url, notice) : esc(notice || '')],
     // A national register (Portugal's BASE, France's DECP): its own entry.
@@ -975,7 +981,85 @@ function contractCrumbs(c, ctx, title) {
   return [['Dargle', '/'], ...countryCrumb(ctx, code), [title, paths.contract(id)]]
 }
 
-export function contractPage(c, ctx = {}) {
+// ── a contract among the others: the same sections as ContractContext.vue
+
+const contractRowLink = (row) => {
+  const id = row.ted_notice_id || row.contract_key
+  const title = row.title || 'Untitled contract'
+  return id ? link(paths.contract(id), title) : esc(title)
+}
+
+const worth = (v) => (isAmount(v) && Number(v) > 0 ? `, worth ${eur(v)} in all` : '')
+
+function between(p) {
+  const first = date(p.first)
+  const last = date(p.last)
+  if (!first) return ''
+  return first === last ? `, on ${first}` : `, between ${first} and ${last}`
+}
+
+function pairSection(x, buyer) {
+  const supplier = x.supplier?.name
+  if (!supplier) return ''
+  const p = x.pair || {}
+  const n = Number(p.contracts || 0)
+  const heading = `${buyer} and ${supplier}`
+  if (!n) return section(heading, el('p', esc(`No other contract between ${buyer} and ${supplier} is on record.`)))
+  const items = p.items || []
+  const shown = items.length < n ? ` The ${items.length} most recent:` : ''
+  const lead = `Besides this contract, ${buyer} has awarded ${supplier} ${int(n)} other ${plural(n, 'contract')}`
+    + `${worth(p.value_eur)}${between(p)}.${shown}`
+  return section(heading, el('p', esc(lead))
+    + table(['Awarded', 'Contract', 'Value'], items.map((r) => [esc(date(r.award_date)), contractRowLink(r), esc(eur(r.value_eur))])))
+}
+
+function supplierSection(x) {
+  const s = x.supplier
+  const n = Number(s?.contracts || 0)
+  if (!n) return ''
+  const buyers = Number(s.buyers || 0)
+  const lead = `${s.name} has won ${int(n)} public ${plural(n, 'contract')} on record${worth(s.value_eur)}, `
+    + `from ${int(buyers)} ${plural(buyers, 'buyer')}.`
+  const top = (s.top_buyers || []).map((b) => [
+    b.authority_id ? link(paths.authority(b.authority_id), b.name) : esc(b.name || ''),
+    esc(int(b.contracts)), esc(isAmount(b.value_eur) && Number(b.value_eur) > 0 ? eur(b.value_eur) : ''),
+  ])
+  const more = s.gmr_id ? el('p', esc('The full record: ') + link(paths.company(s.gmr_id), s.name) + '.') : ''
+  return section(`Public contracts won by ${s.name}`, el('p', esc(lead))
+    + (top.length ? el('h3', esc('Most frequent buyers')) + table(['Buyer', 'Contracts', 'Value'], top) : '')
+    + more)
+}
+
+function sectorSection(x, buyer) {
+  const code = x.cpv?.code
+  const d = cpvDivision(code)
+  if (!d) return ''
+  const sec = x.sector || {}
+  const n = Number(sec.contracts || 0)
+  const intro = `The contract's main CPV code, ${code}, falls in division ${d}: ${CPV_DIVISIONS[d]}.`
+  const heading = `Other contracts from ${buyer} in CPV division ${d}`
+  if (!n) return section(heading, el('p', esc(`${intro} No other contract from ${buyer} in this division is on record.`)))
+  const suppliers = Number(sec.suppliers || 0)
+  const lead = `${intro} ${buyer} has awarded ${int(n)} other ${plural(n, 'contract')} in this division`
+    + `${worth(sec.value_eur)}, to ${int(suppliers)} ${plural(suppliers, 'supplier')}. The most recent:`
+  const rows = (sec.items || []).map((r) => [
+    esc(date(r.award_date)), contractRowLink(r),
+    r.supplier?.gmr_id ? link(paths.company(r.supplier.gmr_id), r.supplier.name) : esc(r.supplier?.name || ''),
+    esc(eur(r.value_eur)),
+  ])
+  return section(heading, el('p', esc(lead)) + table(['Awarded', 'Contract', 'Supplier', 'Value'], rows))
+}
+
+/** What /contracts/{id}/context adds to the notice; '' without it. */
+export function contractContextSections(c, x) {
+  if (!x) return ''
+  const buyer = x.buyer?.name || c?.authority?.name || 'The buyer'
+  const body = pairSection(x, buyer) + supplierSection(x) + sectorSection(x, buyer)
+  return body ? body + el('p', esc('Each contract is counted once, across every record of the same organisation. '
+    + 'Values flagged as unreliable are left out of the totals.'), ' class="sp-source"') : ''
+}
+
+export function contractPage(c, ctx = {}, context = null) {
   // A TED contract by its notice; a register's (BASE, DECP), which has
   // none, by its contract_key ("base-pt:11486932").
   const id = c?.ted_notice_id || c?.contract_key
@@ -989,6 +1073,7 @@ export function contractPage(c, ctx = {}) {
   const body = el('h1', esc(title)) + sub(original) + lede(sentence) + contractFacts(c, ctx)
     + (c.description ? section('Description', paragraph(c.description, 2000)) : '')
     + quarantine
+    + contractContextSections(c, context)
   return page({
     minWords: MIN_INDEXED_WORDS,
     title: `${title} — Dargle`,

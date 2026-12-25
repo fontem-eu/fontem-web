@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Summat laskevat tämän sopimuksen kerran."
+    },
+    "context": {
+      "pair_heading": "{buyer} ja {supplier}",
+      "pair_contracts": "Muut sopimukset niiden välillä",
+      "pair_none": "Tämän ostajan ja tämän toimeksisaajan välillä ei ole kirjattu muita sopimuksia.",
+      "period": "Ratkaisupäivät",
+      "recent": "Uusimmat",
+      "supplier_heading": "{supplier}: voitetut julkiset hankinnat",
+      "contracts_won": "Voitetut sopimukset",
+      "buyers": "Ostajat",
+      "top_buyers": "Yleisimmät ostajat",
+      "contracts": "Sopimukset",
+      "total_value": "Kokonaisarvo",
+      "sector_heading": "{buyer}: muut sopimukset CPV-osastossa {division}",
+      "sector_none": "Tämän ostajan muita sopimuksia tässä CPV-osastossa ei ole kirjattu.",
+      "suppliers": "Toimeksisaajat",
+      "counted": "Jokainen sopimus lasketaan kerran saman organisaation kaikista tietueista. Epäluotettaviksi merkityt arvot jätetään summista pois."
     }
   },
   "contract_detail": {

@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Los totales cuentan este contrato una vez."
+    },
+    "context": {
+      "pair_heading": "{buyer} y {supplier}",
+      "pair_contracts": "Otros contratos entre ambos",
+      "pair_none": "No consta ningún otro contrato entre este comprador y este adjudicatario.",
+      "period": "Fechas de adjudicación",
+      "recent": "Los más recientes",
+      "supplier_heading": "Contratos públicos adjudicados a {supplier}",
+      "contracts_won": "Contratos adjudicados",
+      "buyers": "Compradores",
+      "top_buyers": "Compradores más frecuentes",
+      "contracts": "Contratos",
+      "total_value": "Valor total",
+      "sector_heading": "Otros contratos de {buyer} en la división CPV {division}",
+      "sector_none": "No consta ningún otro contrato de este comprador en esta división CPV.",
+      "suppliers": "Adjudicatarios",
+      "counted": "Cada contrato se cuenta una vez, en todos los registros de la misma organización. Los valores marcados como poco fiables no se incluyen en los totales."
     }
   },
   "contract_detail": {

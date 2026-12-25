@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Comhairtear an conradh seo uair amháin sna hiomláin."
+    },
+    "context": {
+      "pair_heading": "{buyer} agus {supplier}",
+      "pair_contracts": "Conarthaí eile eatarthu",
+      "pair_none": "Níl aon chonradh eile idir an ceannaitheoir seo agus an conraitheoir seo ar taifead.",
+      "period": "Dátaí dámhachtana",
+      "recent": "Na cinn is déanaí",
+      "supplier_heading": "Conarthaí poiblí a bhuaigh {supplier}",
+      "contracts_won": "Conarthaí a buadh",
+      "buyers": "Ceannaitheoirí",
+      "top_buyers": "Na ceannaitheoirí is minice",
+      "contracts": "Conarthaí",
+      "total_value": "Luach iomlán",
+      "sector_heading": "Conarthaí eile ó {buyer} i roinn CPV {division}",
+      "sector_none": "Níl aon chonradh eile ón gceannaitheoir seo sa roinn CPV seo ar taifead.",
+      "suppliers": "Conraitheoirí",
+      "counted": "Áirítear gach conradh uair amháin, thar gach taifead den eagraíocht chéanna. Fágtar luachanna atá marcáilte mar neamhiontaofa as na hiomláin."
     }
   },
   "contract_detail": {

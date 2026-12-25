@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Totaler tæller denne kontrakt én gang."
+    },
+    "context": {
+      "pair_heading": "{buyer} og {supplier}",
+      "pair_contracts": "Andre kontrakter mellem dem",
+      "pair_none": "Der er ikke registreret andre kontrakter mellem denne køber og denne kontrahent.",
+      "period": "Tildelingsdatoer",
+      "recent": "Seneste",
+      "supplier_heading": "Offentlige kontrakter vundet af {supplier}",
+      "contracts_won": "Vundne kontrakter",
+      "buyers": "Købere",
+      "top_buyers": "Hyppigste købere",
+      "contracts": "Kontrakter",
+      "total_value": "Samlet værdi",
+      "sector_heading": "Andre kontrakter fra {buyer} i CPV-afdeling {division}",
+      "sector_none": "Der er ikke registreret andre kontrakter fra denne køber i denne CPV-afdeling.",
+      "suppliers": "Kontrahenter",
+      "counted": "Hver kontrakt tælles én gang på tværs af alle registreringer af samme organisation. Værdier markeret som upålidelige indgår ikke i totalerne."
     }
   },
   "contract_detail": {

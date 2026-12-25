@@ -123,8 +123,11 @@ describe('ContractDetailView — one contract, two publications', () => {
     await flushPromises()
     expect(mockFetch.mock.calls[0][0]).toContain('/api/contracts/base-pt%3A11486932')
     expect(router.currentRoute.value.path).toBe('/contract/069439-2024')
-    const loads = mockFetch.mock.calls.filter(([url]) => String(url).startsWith('/api/contracts/'))
+    const urls = mockFetch.mock.calls.map(([url]) => String(url))
+    const loads = urls.filter((url) => url.startsWith('/api/contracts/') && !url.includes('/context'))
     expect(loads).toHaveLength(1)
+    // The context too is read once, for the pair's page.
+    expect(urls.filter((url) => url.includes('/context'))).toEqual(['/api/contracts/069439-2024/context'])
     // The discussions are the pair's, under its TED id.
     expect(mockFetch.mock.calls.some(([url]) => String(url).includes('entity_id=069439-2024'))).toBe(true)
     expect(wrapper.find('[data-testid="conflict-flag-value_eur"]').exists()).toBe(true)

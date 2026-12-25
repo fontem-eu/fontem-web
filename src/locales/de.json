@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Summen zählen diesen Vertrag einmal."
+    },
+    "context": {
+      "pair_heading": "{buyer} und {supplier}",
+      "pair_contracts": "Weitere Aufträge zwischen beiden",
+      "pair_none": "Kein weiterer Auftrag zwischen diesem Auftraggeber und diesem Auftragnehmer ist erfasst.",
+      "period": "Zuschlagsdaten",
+      "recent": "Die neuesten",
+      "supplier_heading": "Öffentliche Aufträge an {supplier}",
+      "contracts_won": "Erhaltene Aufträge",
+      "buyers": "Auftraggeber",
+      "top_buyers": "Häufigste Auftraggeber",
+      "contracts": "Aufträge",
+      "total_value": "Gesamtwert",
+      "sector_heading": "Weitere Aufträge von {buyer} in der CPV-Abteilung {division}",
+      "sector_none": "Kein weiterer Auftrag dieses Auftraggebers in dieser CPV-Abteilung ist erfasst.",
+      "suppliers": "Auftragnehmer",
+      "counted": "Jeder Auftrag wird einmal gezählt, über alle Einträge derselben Organisation hinweg. Als unzuverlässig markierte Werte fließen nicht in die Summen ein."
     }
   },
   "contract_detail": {

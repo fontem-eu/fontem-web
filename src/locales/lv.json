@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Kopsummās šis līgums tiek ieskaitīts vienreiz."
+    },
+    "context": {
+      "pair_heading": "{buyer} un {supplier}",
+      "pair_contracts": "Citi līgumi starp tiem",
+      "pair_none": "Citi līgumi starp šo pircēju un šo līgumslēdzēju nav reģistrēti.",
+      "period": "Piešķiršanas datumi",
+      "recent": "Jaunākie",
+      "supplier_heading": "{supplier}: iegūtie publiskā iepirkuma līgumi",
+      "contracts_won": "Iegūtie līgumi",
+      "buyers": "Pircēji",
+      "top_buyers": "Biežākie pircēji",
+      "contracts": "Līgumi",
+      "total_value": "Kopējā vērtība",
+      "sector_heading": "{buyer}: citi līgumi CPV nodaļā {division}",
+      "sector_none": "Citi šī pircēja līgumi šajā CPV nodaļā nav reģistrēti.",
+      "suppliers": "Līgumslēdzēji",
+      "counted": "Katrs līgums tiek skaitīts vienreiz, aptverot visus vienas organizācijas ierakstus. Vērtības, kas atzīmētas kā neuzticamas, kopsummās netiek iekļautas."
     }
   },
   "contract_detail": {

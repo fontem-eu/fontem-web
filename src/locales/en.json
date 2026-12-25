@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Totals count this contract once."
+    },
+    "context": {
+      "pair_heading": "{buyer} and {supplier}",
+      "pair_contracts": "Other contracts between them",
+      "pair_none": "No other contract between this buyer and this supplier is on record.",
+      "period": "Award dates",
+      "recent": "Most recent",
+      "supplier_heading": "Public contracts won by {supplier}",
+      "contracts_won": "Contracts won",
+      "buyers": "Buyers",
+      "top_buyers": "Most frequent buyers",
+      "contracts": "Contracts",
+      "total_value": "Total value",
+      "sector_heading": "Other contracts from {buyer} in CPV division {division}",
+      "sector_none": "No other contract from this buyer in this CPV division is on record.",
+      "suppliers": "Suppliers",
+      "counted": "Each contract is counted once, across every record of the same organisation. Values flagged as unreliable are left out of the totals."
     }
   },
   "contract_detail": {

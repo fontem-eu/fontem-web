@@ -13,6 +13,7 @@ import { withLang } from '../api/_lang.js'
 import { useLang } from '../composables/useLang.js'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 import ConflictFlag from '../components/ConflictFlag.vue'
+import ContractContext from '../components/ContractContext.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -532,6 +533,10 @@ v-if="frameworkSiblingsHidden > 0" class="cd-note"
           </li>
         </ul>
       </section>
+
+      <!-- Beyond the notice: this buyer and this supplier over the years, the
+           supplier's public contracts, the buyer's others in the sector. -->
+      <ContractContext :contract-key="contractId(contract) || noticeId" />
 
       <!-- The outward link to the original TED notice -->
       <a

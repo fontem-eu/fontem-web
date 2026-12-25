@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Kogusummad arvestavad seda lepingut üks kord."
+    },
+    "context": {
+      "pair_heading": "{buyer} ja {supplier}",
+      "pair_contracts": "Muud lepingud nende vahel",
+      "pair_none": "Selle ostja ja selle töövõtja vahel ei ole muid lepinguid registreeritud.",
+      "period": "Sõlmimise kuupäevad",
+      "recent": "Viimased",
+      "supplier_heading": "{supplier}: võidetud riigihankelepingud",
+      "contracts_won": "Võidetud lepingud",
+      "buyers": "Ostjad",
+      "top_buyers": "Sagedasimad ostjad",
+      "contracts": "Lepingud",
+      "total_value": "Koguväärtus",
+      "sector_heading": "{buyer}: muud lepingud CPV osas {division}",
+      "sector_none": "Selle ostja muid lepinguid selles CPV osas ei ole registreeritud.",
+      "suppliers": "Töövõtjad",
+      "counted": "Iga lepingut arvestatakse üks kord, hõlmates sama organisatsiooni kõiki kirjeid. Ebausaldusväärseks märgitud väärtused jäetakse summadest välja."
     }
   },
   "contract_detail": {

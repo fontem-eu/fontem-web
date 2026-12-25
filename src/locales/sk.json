@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Súčty počítajú túto zmluvu raz."
+    },
+    "context": {
+      "pair_heading": "{buyer} a {supplier}",
+      "pair_contracts": "Ďalšie zákazky medzi nimi",
+      "pair_none": "Nie je evidovaná žiadna iná zákazka medzi týmto kupujúcim a týmto dodávateľom.",
+      "period": "Dátumy zadania",
+      "recent": "Najnovšie",
+      "supplier_heading": "{supplier}: získané verejné zákazky",
+      "contracts_won": "Získané zákazky",
+      "buyers": "Kupujúci",
+      "top_buyers": "Najčastejší kupujúci",
+      "contracts": "Zákazky",
+      "total_value": "Celková hodnota",
+      "sector_heading": "{buyer}: ďalšie zákazky v oddiele CPV {division}",
+      "sector_none": "Nie je evidovaná žiadna iná zákazka tohto kupujúceho v tomto oddiele CPV.",
+      "suppliers": "Dodávatelia",
+      "counted": "Každá zákazka sa počíta raz, naprieč všetkými záznamami tej istej organizácie. Hodnoty označené ako nespoľahlivé sa do súčtov nezapočítavajú."
     }
   },
   "contract_detail": {

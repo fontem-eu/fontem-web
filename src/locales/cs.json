@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Součty počítají tuto smlouvu jednou."
+    },
+    "context": {
+      "pair_heading": "{buyer} a {supplier}",
+      "pair_contracts": "Další zakázky mezi nimi",
+      "pair_none": "Žádná jiná zakázka mezi tímto zadavatelem a tímto dodavatelem není evidována.",
+      "period": "Data zadání",
+      "recent": "Nejnovější",
+      "supplier_heading": "{supplier}: získané veřejné zakázky",
+      "contracts_won": "Získané zakázky",
+      "buyers": "Zadavatelé",
+      "top_buyers": "Nejčastější zadavatelé",
+      "contracts": "Zakázky",
+      "total_value": "Celková hodnota",
+      "sector_heading": "{buyer}: další zakázky v oddílu CPV {division}",
+      "sector_none": "Žádná jiná zakázka tohoto zadavatele v tomto oddílu CPV není evidována.",
+      "suppliers": "Dodavatelé",
+      "counted": "Každá zakázka se počítá jednou, napříč všemi záznamy téže organizace. Hodnoty označené jako nespolehlivé nejsou do součtů zahrnuty."
     }
   },
   "contract_detail": {

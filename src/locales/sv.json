@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Summor räknar detta kontrakt en gång."
+    },
+    "context": {
+      "pair_heading": "{buyer} och {supplier}",
+      "pair_contracts": "Andra kontrakt mellan dem",
+      "pair_none": "Inga andra kontrakt mellan denna köpare och denna leverantör finns registrerade.",
+      "period": "Tilldelningsdatum",
+      "recent": "Senaste",
+      "supplier_heading": "Offentliga kontrakt som tilldelats {supplier}",
+      "contracts_won": "Tilldelade kontrakt",
+      "buyers": "Köpare",
+      "top_buyers": "Vanligaste köpare",
+      "contracts": "Kontrakt",
+      "total_value": "Totalt värde",
+      "sector_heading": "Andra kontrakt från {buyer} i CPV-huvudgrupp {division}",
+      "sector_none": "Inga andra kontrakt från denna köpare i denna CPV-huvudgrupp finns registrerade.",
+      "suppliers": "Leverantörer",
+      "counted": "Varje kontrakt räknas en gång, över alla poster för samma organisation. Värden som flaggats som otillförlitliga ingår inte i summorna."
     }
   },
   "contract_detail": {
