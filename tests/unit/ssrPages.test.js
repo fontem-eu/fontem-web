@@ -814,6 +814,16 @@ describe('thin pages', () => {
   it('counts the words a page says, not its markup', () => {
     expect(wordCount('<p class="x">Two <a href="/y">words</a></p> &amp; — ·')).toBe(2)
     expect(wordCount('<td>€4,000,000</td><td>2023-08-08</td>')).toBe(2)
+    expect(wordCount('Citizens&#39; initiatives &quot;now&quot;')).toBe(3)
+  })
+
+  it('counts in one pass, however many unclosed "<" it is given', () => {
+    const t = Date.now()
+    expect(wordCount('<'.repeat(200_000) + ' word')).toBe(0)
+    // An unclosed tag runs to the end, as it would for a parser.
+    expect(wordCount('a <'.repeat(100_000))).toBe(1)
+    expect(wordCount('a <b> '.repeat(100_000))).toBe(100_000)
+    expect(Date.now() - t).toBeLessThan(1000)
   })
 
   it('a company with little to say is followed but not indexed', () => {

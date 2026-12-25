@@ -213,10 +213,51 @@ export function layout({ crumbs = [], body }) {
  */
 export const MIN_INDEXED_WORDS = 150
 
-/** Words in an HTML fragment: its text, tags and entities removed. */
+const ENTITY = /^&#?[a-z0-9]{1,8};/i
+const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u
+const SPACE = /\s/
+
+/**
+ * Words in an HTML fragment: runs of text with a letter or digit, tags and
+ * entities left out. One pass, no regular expression over the whole input:
+ * a tag pattern applied to text full of "<" backtracks (SonarQube
+ * javascript:S5852).
+ */
 export function wordCount(html) {
-  const text = String(html || '').replace(/<[^>]*>/g, ' ').replace(/&[#a-z0-9]+;/gi, ' ')
-  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  const s = String(html || '')
+  let count = 0
+  let inWord = false
+  let hasLetter = false
+  const close = () => {
+    if (inWord && hasLetter) count += 1
+    inWord = false
+    hasLetter = false
+  }
+  let i = 0
+  while (i < s.length) {
+    const ch = s[i]
+    if (ch === '<') {
+      close()
+      const end = s.indexOf('>', i)
+      i = end < 0 ? s.length : end + 1
+      continue
+    }
+    const entity = ch === '&' ? ENTITY.exec(s.slice(i, i + 11)) : null
+    if (entity) {
+      close()
+      i += entity[0].length
+      continue
+    }
+    if (SPACE.test(ch)) {
+      close()
+    } else {
+      inWord = true
+      hasLetter = hasLetter || LETTER_OR_DIGIT.test(ch)
+    }
+    i += 1
+  }
+  close()
+  return count
 }
 
 /**
