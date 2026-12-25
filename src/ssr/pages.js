@@ -195,7 +195,78 @@ export function layout({ crumbs = [], body }) {
   return el('div', HEADER + trail(crumbs) + el('main', body, ' class="sp-main"') + FOOTER, ' class="sp"')
 }
 
-function page({ status = 200, title, description, canonicalPath, jsonLd = [], crumbs = [], body, robots, ogImage, ogVideo }) {
+/**
+ * Fewest words a record's page must say to be offered to search engines.
+ *
+ * On 2026-12-24 Search Console listed more than half of what the sitemap
+ * submitted as "crawled, currently not indexed". Measured on 300 sitemap
+ * pages as Googlebot receives them (the text of <main>), the kinds Google
+ * passed over were the thin ones: contracts (median 74 words), funds (58),
+ * venues (50), most grants (134) and legal acts (124). A page that restates
+ * one notice in a template gives a search engine nothing to keep, and many
+ * such pages weigh on how it judges the rest of the site. Companies (median
+ * 503) and public bodies (818) were mostly well above the line.
+ *
+ * Below it a record's page asks not to be indexed but keeps its links
+ * followed, so the pages it links to are still found. The sitemap leaves
+ * the thin kinds out for the same reason (fontem-api sitemap_lists).
+ */
+export const MIN_INDEXED_WORDS = 150
+
+const ENTITY = /^&#?[a-z0-9]{1,8};/i
+const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u
+const SPACE = /\s/
+
+/**
+ * Words in an HTML fragment: runs of text with a letter or digit, tags and
+ * entities left out. One pass, no regular expression over the whole input:
+ * a tag pattern applied to text full of "<" backtracks (SonarQube
+ * javascript:S5852).
+ */
+export function wordCount(html) {
+  const s = String(html || '')
+  let count = 0
+  let inWord = false
+  let hasLetter = false
+  const close = () => {
+    if (inWord && hasLetter) count += 1
+    inWord = false
+    hasLetter = false
+  }
+  let i = 0
+  while (i < s.length) {
+    const ch = s[i]
+    if (ch === '<') {
+      close()
+      const end = s.indexOf('>', i)
+      i = end < 0 ? s.length : end + 1
+      continue
+    }
+    const entity = ch === '&' ? ENTITY.exec(s.slice(i, i + 11)) : null
+    if (entity) {
+      close()
+      i += entity[0].length
+      continue
+    }
+    if (SPACE.test(ch)) {
+      close()
+    } else {
+      inWord = true
+      hasLetter = hasLetter || LETTER_OR_DIGIT.test(ch)
+    }
+    i += 1
+  }
+  close()
+  return count
+}
+
+/**
+ * `minWords`: a record's page (a company, a contract...) passes
+ * MIN_INDEXED_WORDS; a thinner one is `noindex, follow`. A robots value
+ * given outright wins: it says why, which a word count cannot.
+ */
+function page({ status = 200, title, description, canonicalPath, jsonLd = [], crumbs = [], body, robots, minWords, ogImage, ogVideo }) {
+  const thin = !robots && minWords && wordCount(body) < minWords
   return {
     status,
     ogImage,
@@ -203,7 +274,7 @@ function page({ status = 200, title, description, canonicalPath, jsonLd = [], cr
     title: clamp(title, 60),
     description: clamp(description, 160),
     canonicalPath,
-    robots,
+    robots: thin ? 'noindex, follow' : robots,
     jsonLd: crumbs.length > 1 ? [...jsonLd, breadcrumbsJsonLd(crumbs)] : jsonLd,
     html: layout({ crumbs, body }),
   }
@@ -745,6 +816,7 @@ export function companyPage(profile, graph, ctx = {}, extras = {}) {
   const sentence = companySentence(profile, c, country, extras)
   const suffix = country ? ` (${country})` : ''
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${name}${suffix} — Dargle`,
     description: sentence,
     canonicalPath: paths.company(id),
@@ -833,6 +905,7 @@ export function authorityPage(profile, contracts, ctx = {}, extras = {}) {
     sameAs: sameAsOf(profile.wikidata_qid, extras.wikidata),
   })
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${name} — public contracts — Dargle`,
     description: sentence,
     canonicalPath: paths.authority(id),
@@ -917,6 +990,7 @@ export function contractPage(c, ctx = {}) {
     + (c.description ? section('Description', paragraph(c.description, 2000)) : '')
     + quarantine
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${title} — Dargle`,
     description: sentence,
     canonicalPath: paths.contract(id),
@@ -989,6 +1063,7 @@ export function lobbyistPage(l, ctx = {}) {
   const spendText = spendRange(l.declared_spend)
   const sentence = lobbyistSentence(l, country, spendText)
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${l.name} — EU lobbying — Dargle`,
     description: sentence,
     canonicalPath: paths.lobbyist(id),
@@ -1090,6 +1165,7 @@ export function politicianPage(profile, { speeches, debates, votes } = {}, ctx =
     + section('Earlier groups and parties', list(earlier))
     + el('p', esc('From the Parliament’s verbatim reports and roll calls. Votes by show of hands leave no names.'), ' class="sp-note"')
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${p.name} — European Parliament — Dargle`,
     description: [sentence, said && `On Dargle: ${said}.`].filter(Boolean).join(' '),
     canonicalPath: paths.politician(p.person_id),
@@ -1148,6 +1224,7 @@ export function grantPage(g, ctx = {}) {
     ])
     + (g.description ? section('Description', paragraph(g.description, 3000)) : '')
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${g.title} — EU funding — Dargle`,
     description: sentence,
     canonicalPath: paths.grant(id),
@@ -1177,6 +1254,7 @@ export function fundPage(f, market, ctx = {}, extras = {}) {
   const country = countryOf(ctx, f.country)
   const sentence = fundSentence(f, country, market)
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${f.name} — investment fund — Dargle`,
     description: sentence,
     canonicalPath: paths.fund(f.gmr_id),
@@ -1226,6 +1304,7 @@ export function venuePage(v, issuers, ctx = {}) {
   const who = (issuers?.rows || []).map((r) => link(holderPath(r.party), r.party.name)
     + esc(` — ${int(r.listings)} ${plural(r.listings, 'listing')}`))
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${v.name} (${v.mic}) — Dargle`,
     description: sentence,
     canonicalPath: paths.venue(v.mic),
@@ -1282,6 +1361,7 @@ export function actPage(a) {
   const related = RELATION_TITLES.map(([key, title]) => section(title, list(
     (a.related?.[key]?.rows || []).slice(0, 25).map((o) => link(paths.act(o.celex), o.title || o.celex)))))
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${a.title || a.celex} — Dargle`,
     description: sentence,
     canonicalPath: paths.act(a.celex),
@@ -1317,6 +1397,7 @@ export function sanctionPage(e, ctx = {}) {
   const designated = e.designation_date ? `, designated on ${e.designation_date}` : ''
   const sentence = `${e.name} is on the EU sanctions list${regime}${designated}.`
   return page({
+    minWords: MIN_INDEXED_WORDS,
     title: `${e.name} — EU sanctions list — Dargle`,
     description: sentence,
     canonicalPath: paths.sanction(e.entity_id),
