@@ -12,7 +12,7 @@ import { describe, it, expect } from 'vitest'
 import {
   answerHtml, answerPage, authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
   grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage, paths,
-  actPage, fundPage, sanctionPage, venuePage,
+  actPage, fundPage, sanctionPage, venuePage, MIN_INDEXED_WORDS, wordCount,
 } from '../../src/ssr/pages.js'
 import { classify, looksAutomated } from '../../src/ssr/routes.js'
 import { jsonForScript, renderHead } from '../../src/ssr/head.js'
@@ -261,7 +261,11 @@ describe('politician page', () => {
   }
 
   it('says who they are, what they said and how they voted, and may be indexed', () => {
-    const p = politicianPage(KELLER, LISTS, ctx)
+    // A real member's page runs to about a thousand words (2026-12-24 sample);
+    // a few dozen votes bring the fixture over the thin-page line.
+    const votes = Array.from({ length: 30 }, (_, i) => ({
+      date: '2026-11-20', title: `Resolution ${i} on methane emissions from energy`, position: 'for', outcome: 'adopted' }))
+    const p = politicianPage(KELLER, { ...LISTS, votes: { results: [...LISTS.votes.results, ...votes] } }, ctx)
     expect(p.robots).toBeUndefined()
     expect(p.canonicalPath).toBe('/politician/22858')
     expect(p.description).toContain('Fabienne Keller is a member of the European Parliament for Portugal, in the Renew Europe Group')
@@ -616,10 +620,15 @@ describe('the new entity pages', () => {
     expect(person.robots).toBe('noindex')
     expect(person.jsonLd.map((j) => j['@type'])).toEqual(['BreadcrumbList'])
     expect(person.html).not.toContain('<script>alert(1)</script>')
+    // An entity's page answers to the length rule like any record's.
     const entity = sanctionPage({ entity_id: 's2', name: 'Rosbank', subject_type: 'entity', aliases: ['Rosbank PJSC'],
       acts: [{ celex: '32014R0269', title: 'Regulation 269/2014' }] }, ctx)
-    expect(entity.robots).toBeUndefined()
+    expect(entity.robots).toBe('noindex, follow')
     expect(entity.html).toContain('href="/act/32014R0269"')
+    const aliases = Array.from({ length: 30 }, (_, i) => `Rosbank public joint stock company branch ${i}`)
+    const full = sanctionPage({ entity_id: 's2', name: 'Rosbank', subject_type: 'entity', aliases,
+      listing_reason: 'A bank owned by a sanctioned group, providing services to the defence sector.' }, ctx)
+    expect(full.robots).toBeUndefined()
     expect(sanctionPage(null).status).toBe(404)
   })
 
@@ -791,5 +800,49 @@ describe('the fund page, with its owners and Wikidata', () => {
     expect(p.html).toContain('<h2>Parent companies</h2>')
     expect(p.html).toContain('<a href="/fund/u1">ISHARES UMBRELLA</a>')
     expect(p.html).toContain('Irish umbrella fund.')
+  })
+})
+
+describe('thin pages', () => {
+  // 2026-12-24: Search Console left most thin record pages "crawled,
+  // currently not indexed". A record page under MIN_INDEXED_WORDS asks not
+  // to be indexed and keeps its links followed.
+  const contracts = (n) => Array.from({ length: n }, (_, i) => ({
+    ted_notice_id: `${100000 + i}-2023`, title: `Maintenance of municipal heating plants, lot ${i}`,
+    value_eur: 100_000 + i, award_date: '2023-08-08', authority: { authority_id: `a${i}`, name: `Stadt Musterhausen ${i}` } }))
+
+  it('counts the words a page says, not its markup', () => {
+    expect(wordCount('<p class="x">Two <a href="/y">words</a></p> &amp; — ·')).toBe(2)
+    expect(wordCount('<td>€4,000,000</td><td>2023-08-08</td>')).toBe(2)
+  })
+
+  it('a company with little to say is followed but not indexed', () => {
+    const p = companyPage({ gmr_id: 'c9', company_name: 'Tiny GmbH', country: 'DEU', contract_count: 1,
+      total_contract_value_eur: 10_000, recent_contracts: contracts(1) }, { nodes: [], edges: [] }, ctx)
+    expect(wordCount(p.html.split('<main')[1])).toBeLessThan(MIN_INDEXED_WORDS + 40)
+    expect(p.robots).toBe('noindex, follow')
+  })
+
+  it('a company with enough to say may be indexed', () => {
+    const p = companyPage({ ...COMPANY, recent_contracts: contracts(12) }, GRAPH, ctx)
+    expect(p.robots).toBeUndefined()
+  })
+
+  it('a contract that only restates its notice is followed but not indexed', () => {
+    const p = contractPage({ ted_notice_id: '024281-2014', title: 'Dostawa energii elektrycznej',
+      authority: { authority_id: 'a1', name: 'Politechnika Częstochowska' }, contractor: { gmr_id: 'c1', name: 'PGE Obrót S.A.' },
+      value_eur: 498_791, award_date: '2014-01-23', integrity: { tenders_received: 6 } }, ctx)
+    expect(p.robots).toBe('noindex, follow')
+  })
+
+  it('a robots value given outright wins over the count', () => {
+    expect(notFoundPage('company').robots).toBe('noindex')
+    const guest = sanctionPage({ entity_id: 's1', name: 'Someone', subject_type: 'person' }, ctx)
+    expect(guest.robots).toBe('noindex')
+  })
+
+  it('pages that are not records keep their own rules', () => {
+    expect(homePage([], []).robots).toBeUndefined()
+    expect(countriesPage([]).robots).toBeUndefined()
   })
 })
