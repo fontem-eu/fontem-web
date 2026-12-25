@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Sumose ši sutartis skaičiuojama vieną kartą."
+    },
+    "context": {
+      "pair_heading": "{buyer} ir {supplier}",
+      "pair_contracts": "Kitos jų tarpusavio sutartys",
+      "pair_none": "Kitų šio pirkėjo ir šio rangovo sutarčių neužregistruota.",
+      "period": "Sudarymo datos",
+      "recent": "Naujausios",
+      "supplier_heading": "{supplier}: laimėtos viešųjų pirkimų sutartys",
+      "contracts_won": "Laimėtos sutartys",
+      "buyers": "Pirkėjai",
+      "top_buyers": "Dažniausi pirkėjai",
+      "contracts": "Sutartys",
+      "total_value": "Bendra vertė",
+      "sector_heading": "{buyer}: kitos sutartys CPV skyriuje {division}",
+      "sector_none": "Kitų šio pirkėjo sutarčių šiame CPV skyriuje neužregistruota.",
+      "suppliers": "Rangovai",
+      "counted": "Kiekviena sutartis skaičiuojama vieną kartą, apimant visus tos pačios organizacijos įrašus. Nepatikimomis pažymėtos vertės į sumas neįtraukiamos."
     }
   },
   "contract_detail": {

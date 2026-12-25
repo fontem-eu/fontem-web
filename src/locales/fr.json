@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Les totaux comptent ce contrat une fois."
+    },
+    "context": {
+      "pair_heading": "{buyer} et {supplier}",
+      "pair_contracts": "Autres marchés entre eux",
+      "pair_none": "Aucun autre marché entre cet acheteur et ce titulaire n’est recensé.",
+      "period": "Dates d’attribution",
+      "recent": "Les plus récents",
+      "supplier_heading": "Marchés publics remportés par {supplier}",
+      "contracts_won": "Marchés remportés",
+      "buyers": "Acheteurs",
+      "top_buyers": "Acheteurs les plus fréquents",
+      "contracts": "Marchés",
+      "total_value": "Valeur totale",
+      "sector_heading": "Autres marchés de {buyer} dans la division CPV {division}",
+      "sector_none": "Aucun autre marché de cet acheteur dans cette division CPV n’est recensé.",
+      "suppliers": "Titulaires",
+      "counted": "Chaque marché est compté une fois, sur l’ensemble des fiches d’une même organisation. Les valeurs signalées comme peu fiables sont exclues des totaux."
     }
   },
   "contract_detail": {

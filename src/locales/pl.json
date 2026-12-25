@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Sumy liczą tę umowę raz."
+    },
+    "context": {
+      "pair_heading": "{buyer} i {supplier}",
+      "pair_contracts": "Inne zamówienia między nimi",
+      "pair_none": "Brak innych zarejestrowanych zamówień między tym zamawiającym a tym wykonawcą.",
+      "period": "Daty udzielenia",
+      "recent": "Najnowsze",
+      "supplier_heading": "{supplier}: wygrane zamówienia publiczne",
+      "contracts_won": "Wygrane zamówienia",
+      "buyers": "Zamawiający",
+      "top_buyers": "Najczęstsi zamawiający",
+      "contracts": "Zamówienia",
+      "total_value": "Łączna wartość",
+      "sector_heading": "{buyer}: inne zamówienia w dziale CPV {division}",
+      "sector_none": "Brak innych zarejestrowanych zamówień tego zamawiającego w tym dziale CPV.",
+      "suppliers": "Wykonawcy",
+      "counted": "Każde zamówienie liczone jest raz, we wszystkich rekordach tej samej organizacji. Wartości oznaczone jako niewiarygodne nie są wliczane do sum."
     }
   },
   "contract_detail": {

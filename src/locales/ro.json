@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Totalurile numără acest contract o singură dată."
+    },
+    "context": {
+      "pair_heading": "{buyer} și {supplier}",
+      "pair_contracts": "Alte contracte între ei",
+      "pair_none": "Nu este înregistrat niciun alt contract între acest cumpărător și acest contractant.",
+      "period": "Date de atribuire",
+      "recent": "Cele mai recente",
+      "supplier_heading": "Contracte publice câștigate de {supplier}",
+      "contracts_won": "Contracte câștigate",
+      "buyers": "Cumpărători",
+      "top_buyers": "Cei mai frecvenți cumpărători",
+      "contracts": "Contracte",
+      "total_value": "Valoare totală",
+      "sector_heading": "{buyer}: alte contracte în diviziunea CPV {division}",
+      "sector_none": "Nu este înregistrat niciun alt contract al acestui cumpărător în această diviziune CPV.",
+      "suppliers": "Contractanți",
+      "counted": "Fiecare contract este numărat o singură dată, în toate înregistrările aceleiași organizații. Valorile marcate ca nesigure sunt excluse din totaluri."
     }
   },
   "contract_detail": {

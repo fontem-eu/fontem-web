@@ -12,7 +12,7 @@ import { describe, it, expect } from 'vitest'
 import {
   answerHtml, answerPage, authorityPage, companyPage, connections, contractPage, countriesPage, countryPage,
   grantPage, homePage, lobbyistPage, notFoundPage, politicianPage, searchPage, paths,
-  actPage, fundPage, sanctionPage, venuePage, MIN_INDEXED_WORDS, wordCount,
+  actPage, fundPage, sanctionPage, venuePage, MIN_INDEXED_WORDS, wordCount, contractContextSections,
 } from '../../src/ssr/pages.js'
 import { classify, looksAutomated } from '../../src/ssr/routes.js'
 import { jsonForScript, renderHead } from '../../src/ssr/head.js'
@@ -839,10 +839,14 @@ describe('thin pages', () => {
   })
 
   it('a contract that only restates its notice is followed but not indexed', () => {
-    const p = contractPage({ ted_notice_id: '024281-2014', title: 'Dostawa energii elektrycznej',
-      authority: { authority_id: 'a1', name: 'Politechnika Częstochowska' }, contractor: { gmr_id: 'c1', name: 'PGE Obrót S.A.' },
-      value_eur: 498_791, award_date: '2014-01-23', integrity: { tenders_received: 6 } }, ctx)
+    const p = contractPage(CONTRACT_024281, ctx)
     expect(p.robots).toBe('noindex, follow')
+  })
+
+  it('a contract with what the record says around it may be indexed', () => {
+    const p = contractPage({ ...CONTRACT_024281, cpv_main: '09300000' }, ctx, CONTEXT_024281)
+    expect(wordCount(p.html.split('<main')[1])).toBeGreaterThan(MIN_INDEXED_WORDS + 50)
+    expect(p.robots).toBeUndefined()
   })
 
   it('a robots value given outright wins over the count', () => {
@@ -854,5 +858,105 @@ describe('thin pages', () => {
   it('pages that are not records keep their own rules', () => {
     expect(homePage([], []).robots).toBeUndefined()
     expect(countriesPage([]).robots).toBeUndefined()
+  })
+})
+
+// 024281-2014 as prod answered on 2026-12-25 (trimmed): the notice, then
+// what /contracts/{id}/context adds to it.
+const CONTRACT_024281 = {
+  ted_notice_id: '024281-2014', title: 'Dostawa energii elektrycznej',
+  authority: { authority_id: 'a1', name: 'Częstochowa University of Technology' },
+  contractor: { gmr_id: 'c1', name: 'PGE Obrót S.A.' },
+  value_eur: 498_791, award_date: '2014-01-23', integrity: { tenders_received: 6 },
+}
+const CONTEXT_024281 = {
+  ted_notice_id: '024281-2014', contract_key: '024281-2014',
+  cpv: { code: '09300000', division: '09' },
+  buyer: { authority_id: 'a1', name: 'Częstochowa University of Technology' },
+  supplier: {
+    gmr_id: 'c1', name: 'PGE Obrót S.A.', country: 'POL', contracts: 1210, value_eur: 2.5e8, buyers: 444,
+    top_buyers: [
+      { authority_id: 'b1', name: 'Grodzisk Mazowiecki Commune', contracts: 12, value_eur: 18_343_253.51 },
+      { authority_id: 'b2', name: 'Mazowiecka Energy Agency Ltd.', contracts: 9, value_eur: 20_000_053.38 },
+      { authority_id: 'b3', name: 'Nicolaus Copernicus University in Toruń', contracts: 8, value_eur: 10_562_924.74 },
+    ],
+  },
+  pair: {
+    contracts: 2, value_eur: 1_004_322.91, first: '2015-12-26', last: '2020-02-10',
+    items: [
+      { ted_notice_id: '064209-2020', contract_key: '064209-2020', award_date: '2020-02-10', value_eur: 599_609.36,
+        title: 'Dostawa energii elektrycznej do zasilania obiektów Politechniki Częstochowskiej' },
+      { ted_notice_id: '457457-2015', contract_key: '457457-2015', award_date: '2015-12-26', value_eur: 404_713.55,
+        title: 'Dostawa energii elektrycznej do zasilania obiektów Politechniki Częstochowskiej.' },
+    ],
+  },
+  sector: {
+    contracts: 14, value_eur: 3_200_000, suppliers: 4,
+    items: [
+      { ted_notice_id: null, contract_key: 'base-pt:1', award_date: '2021-03-01', value_eur: null, title: 'Gas fuel',
+        supplier: { gmr_id: 'c2', name: 'PGNiG Obrót Detaliczny' } },
+      { ted_notice_id: '1-2019', contract_key: '1-2019', award_date: '2019-01-01', value_eur: 120_000, title: 'Heating oil',
+        supplier: null },
+    ],
+  },
+}
+
+describe('a contract among the others', () => {
+  const html = (x = CONTEXT_024281) => contractContextSections(CONTRACT_024281, x)
+
+  it('tells what this buyer has awarded this supplier before and since', () => {
+    const out = html()
+    expect(out).toContain('<h2>Częstochowa University of Technology and PGE Obrót S.A.</h2>')
+    expect(out).toContain('Besides this contract, Częstochowa University of Technology has awarded PGE Obrót S.A. '
+      + '2 other contracts, worth €1,004,323 in all, between 2015-12-26 and 2020-02-10.')
+    expect(out).toContain('href="/contract/064209-2020"')
+    expect(out).toContain('€599,609')
+  })
+
+  it('says when the pair has nothing else together', () => {
+    const out = html({ ...CONTEXT_024281, pair: { contracts: 0, value_eur: 0, first: null, last: null, items: [] } })
+    expect(out).toContain('No other contract between Częstochowa University of Technology and PGE Obrót S.A. is on record.')
+  })
+
+  it('says how many it lists when there are more than it shows', () => {
+    const pair = { ...CONTEXT_024281.pair, contracts: 40, first: '2009-01-01' }
+    expect(html({ ...CONTEXT_024281, pair })).toContain('between 2009-01-01 and 2020-02-10. The 2 most recent:')
+  })
+
+  it('gives the supplier at a glance, its main buyers linked', () => {
+    const out = html()
+    expect(out).toContain('<h2>Public contracts won by PGE Obrót S.A.</h2>')
+    expect(out).toContain('PGE Obrót S.A. has won 1,210 public contracts on record, worth €250,000,000 in all, from 444 buyers.')
+    expect(out).toContain('href="/authority/b1">Grodzisk Mazowiecki Commune</a>')
+    expect(out).toContain('href="/company/c1">PGE Obrót S.A.</a>')
+  })
+
+  it('names the sector in words and lists the buyer\'s others in it', () => {
+    const out = html()
+    expect(out).toContain('<h2>Other contracts from Częstochowa University of Technology in CPV division 09</h2>')
+    expect(out).toContain('The contract&#39;s main CPV code, 09300000, falls in division 09: '
+      + 'Petroleum products, fuel, electricity and other sources of energy.')
+    expect(out).toContain('has awarded 14 other contracts in this division, worth €3,200,000 in all, to 4 suppliers.')
+    expect(out).toContain('href="/contract/base-pt%3A1"')
+    expect(out).toContain('href="/company/c2">PGNiG Obrót Detaliczny</a>')
+  })
+
+  it('leaves out what it has nothing for', () => {
+    const none = html({ ...CONTEXT_024281, supplier: null, cpv: { code: null, division: null } })
+    expect(none).toBe('')
+    expect(contractContextSections(CONTRACT_024281, null)).toBe('')
+    const noSector = html({ ...CONTEXT_024281, sector: { contracts: 0, value_eur: 0, suppliers: 0, items: [] } })
+    expect(noSector).toContain('No other contract from Częstochowa University of Technology in this division is on record.')
+  })
+
+  it('escapes what the record holds', () => {
+    const out = html({ ...CONTEXT_024281, buyer: { authority_id: 'a1', name: '<script>x</script>' } })
+    expect(out).not.toContain('<script>x')
+    expect(out).toContain('&lt;script&gt;x')
+  })
+
+  it('reads the main CPV code in words among the facts', () => {
+    const p = contractPage({ ...CONTRACT_024281, cpv_main: '09300000' }, ctx)
+    expect(p.html).toContain('09300000 (Petroleum products, fuel, electricity and other sources of energy)')
   })
 })

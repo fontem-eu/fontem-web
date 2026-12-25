@@ -311,8 +311,18 @@ async function buildPage(route, searchParams) {
       return sanctionPage(await getJson(GRAPH, `/sanctions/${enc(id)}?lang=en`), ctx)
     case 'answer':
       return answerPage(await getJson(CAPI, `/answers/${enc(id)}`))
-    case 'contract':
-      return contractPage(await getJson(GRAPH, `/contracts/${enc(id)}?lang=en`), ctx)
+    case 'contract': {
+      // The notice, and what the record says around it (absent, not fatal).
+      const [detail, context] = await Promise.all([
+        getJson(GRAPH, `/contracts/${enc(id)}?lang=en`),
+        optionalJson(GRAPH, `/contracts/${enc(id)}/context?lang=en`, EXTRA_FETCH_TIMEOUT_MS),
+      ])
+      const built = contractPage(detail, ctx, context)
+      // Built without its context (the endpoint did not answer in time):
+      // sent, not kept, so the next request asks again instead of serving
+      // the thinner page for the cache's ten minutes.
+      return detail && !context ? { ...built, transient: true } : built
+    }
     case 'lobbyist':
       return lobbyistPage(await getJson(GRAPH, `/lobbyists/${enc(id)}?lang=en`), ctx)
     case 'grant':

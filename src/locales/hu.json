@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Az összesítések ezt a szerződést egyszer számolják."
+    },
+    "context": {
+      "pair_heading": "{buyer} és {supplier}",
+      "pair_contracts": "További szerződések közöttük",
+      "pair_none": "Nincs nyilvántartva más szerződés e vevő és e szerződő fél között.",
+      "period": "Odaítélési dátumok",
+      "recent": "A legutóbbiak",
+      "supplier_heading": "{supplier}: elnyert közbeszerzési szerződések",
+      "contracts_won": "Elnyert szerződések",
+      "buyers": "Vevők",
+      "top_buyers": "Leggyakoribb vevők",
+      "contracts": "Szerződések",
+      "total_value": "Teljes érték",
+      "sector_heading": "{buyer}: további szerződések a(z) {division} CPV-ágazatban",
+      "sector_none": "Nincs nyilvántartva más szerződés e vevőtől ebben a CPV-ágazatban.",
+      "suppliers": "Szerződő felek",
+      "counted": "Minden szerződést egyszer számolunk, ugyanazon szervezet összes rekordjában. A megbízhatatlannak jelölt értékek nem számítanak bele az összegekbe."
     }
   },
   "contract_detail": {

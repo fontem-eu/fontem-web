@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "I totali contano questo contratto una volta."
+    },
+    "context": {
+      "pair_heading": "{buyer} e {supplier}",
+      "pair_contracts": "Altri contratti tra i due",
+      "pair_none": "Non risultano altri contratti tra questo acquirente e questo aggiudicatario.",
+      "period": "Date di aggiudicazione",
+      "recent": "I più recenti",
+      "supplier_heading": "Contratti pubblici aggiudicati a {supplier}",
+      "contracts_won": "Contratti aggiudicati",
+      "buyers": "Acquirenti",
+      "top_buyers": "Acquirenti più frequenti",
+      "contracts": "Contratti",
+      "total_value": "Valore totale",
+      "sector_heading": "Altri contratti di {buyer} nella divisione CPV {division}",
+      "sector_none": "Non risultano altri contratti di questo acquirente in questa divisione CPV.",
+      "suppliers": "Aggiudicatari",
+      "counted": "Ogni contratto è contato una volta, su tutti i record della stessa organizzazione. I valori segnalati come inaffidabili sono esclusi dai totali."
     }
   },
   "contract_detail": {

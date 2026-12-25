@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Seštevki to pogodbo štejejo enkrat."
+    },
+    "context": {
+      "pair_heading": "{buyer} in {supplier}",
+      "pair_contracts": "Druga naročila med njima",
+      "pair_none": "Drugo naročilo med tem kupcem in tem izvajalcem ni evidentirano.",
+      "period": "Datumi oddaje",
+      "recent": "Najnovejša",
+      "supplier_heading": "{supplier}: pridobljena javna naročila",
+      "contracts_won": "Pridobljena naročila",
+      "buyers": "Kupci",
+      "top_buyers": "Najpogostejši kupci",
+      "contracts": "Naročila",
+      "total_value": "Skupna vrednost",
+      "sector_heading": "{buyer}: druga naročila v oddelku CPV {division}",
+      "sector_none": "Drugo naročilo tega kupca v tem oddelku CPV ni evidentirano.",
+      "suppliers": "Izvajalci",
+      "counted": "Vsako naročilo se šteje enkrat, v vseh zapisih iste organizacije. Vrednosti, označene kot nezanesljive, niso vključene v vsote."
     }
   },
   "contract_detail": {

@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "It-totali jgħoddu dan il-kuntratt darba."
+    },
+    "context": {
+      "pair_heading": "{buyer} u {supplier}",
+      "pair_contracts": "Kuntratti oħra bejniethom",
+      "pair_none": "M’hemm reġistrat l-ebda kuntratt ieħor bejn dan ix-xerrej u dan il-kuntrattur.",
+      "period": "Dati tal-għoti",
+      "recent": "L-aktar reċenti",
+      "supplier_heading": "Kuntratti pubbliċi mirbuħa minn {supplier}",
+      "contracts_won": "Kuntratti mirbuħa",
+      "buyers": "Xerrejja",
+      "top_buyers": "L-aktar xerrejja frekwenti",
+      "contracts": "Kuntratti",
+      "total_value": "Valur totali",
+      "sector_heading": "Kuntratti oħra minn {buyer} fid-diviżjoni CPV {division}",
+      "sector_none": "M’hemm reġistrat l-ebda kuntratt ieħor minn dan ix-xerrej f’din id-diviżjoni CPV.",
+      "suppliers": "Kuntratturi",
+      "counted": "Kull kuntratt jingħadd darba waħda, fir-rekords kollha tal-istess organizzazzjoni. Il-valuri mmarkati bħala mhux affidabbli jitħallew barra mit-totali."
     }
   },
   "contract_detail": {

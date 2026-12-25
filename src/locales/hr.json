@@ -790,6 +790,23 @@
     },
     "sources": {
       "counted_once": "Zbrojevi ovaj ugovor broje jednom."
+    },
+    "context": {
+      "pair_heading": "{buyer} i {supplier}",
+      "pair_contracts": "Ostali ugovori između njih",
+      "pair_none": "Nije zabilježen nijedan drugi ugovor između ovog kupca i ovog ugovaratelja.",
+      "period": "Datumi dodjele",
+      "recent": "Najnoviji",
+      "supplier_heading": "{supplier}: dobiveni javni ugovori",
+      "contracts_won": "Dobiveni ugovori",
+      "buyers": "Kupci",
+      "top_buyers": "Najčešći kupci",
+      "contracts": "Ugovori",
+      "total_value": "Ukupna vrijednost",
+      "sector_heading": "{buyer}: ostali ugovori u CPV odjeljku {division}",
+      "sector_none": "Nije zabilježen nijedan drugi ugovor ovog kupca u ovom CPV odjeljku.",
+      "suppliers": "Ugovaratelji",
+      "counted": "Svaki ugovor broji se jednom, u svim zapisima iste organizacije. Vrijednosti označene kao nepouzdane nisu uključene u zbrojeve."
     }
   },
   "contract_detail": {
