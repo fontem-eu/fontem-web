@@ -16,7 +16,8 @@ import { divergingColor, inkFor, corrStrength } from '../../utils/vizPalette.js'
 import { useLang } from '../../composables/useLang.js'
 
 const props = defineProps({
-  vars: { type: Array, default: () => [] },
+  // Typed as the names they are, so `${vars[i]}` is known to be text.
+  vars: { type: /** @type {import('vue').PropType<string[]>} */ (Array), default: () => [] },
   matrix: { type: Array, default: () => [] },
 })
 
@@ -79,7 +80,10 @@ const thresholdHint = computed(() => {
 <template>
   <div class="cm" data-testid="corr-matrix">
     <div v-if="k < 2" class="cm-empty">{{ $t('corr_matrix.pick_at_least_two_numeric_columns') }}</div>
-    <svg v-else :viewBox="`0 0 ${W} ${H}`" class="cm-svg" preserveAspectRatio="xMidYMid meet">
+    <svg
+      v-else :viewBox="`0 0 ${W} ${H}`" class="cm-svg" preserveAspectRatio="xMidYMid meet"
+      :aria-label="$t('corr_matrix.pearson_r')"
+    >
       <!-- column headers (angled) -->
       <text
 v-for="(v, j) in vars" :key="'ch' + j"

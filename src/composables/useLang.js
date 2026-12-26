@@ -40,7 +40,7 @@ function applyLang(code, { persist = false } = {}) {
   // imperceptible). The first switch to a non-default locale
   // triggers the lazy-load via i18n.js.
   if (i18nInstance) {
-    activateLocale(i18nInstance, next)
+    void activateLocale(i18nInstance, next)
   }
 }
 
@@ -108,7 +108,7 @@ function init(i18n = null) {
     return
   }
   applyLang(DEFAULT_LANG)
-  detectGeoLang()
+  void detectGeoLang()
 }
 
 /**

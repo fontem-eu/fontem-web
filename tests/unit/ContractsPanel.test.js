@@ -296,7 +296,7 @@ describe('ContractsPanel', () => {
     const wrapper = mount(ContractsPanel, { props: { symbol: UUID } })
     await flushPromises()
 
-    const valueHeader = wrapper.findAll('th.sortable')[2]
+    const valueHeader = wrapper.findAll('th.sortable button')[2]
     await valueHeader.trigger('click')
     await flushPromises()
     expect(urls().at(-1)).toContain('sort=value_desc')
@@ -311,7 +311,7 @@ describe('ContractsPanel', () => {
     const wrapper = mount(ContractsPanel, { props: { symbol: UUID } })
     await flushPromises()
 
-    const dateHeader = wrapper.findAll('th.sortable')[0]
+    const dateHeader = wrapper.findAll('th.sortable button')[0]
     await dateHeader.trigger('click')       // already newest-first: flips to oldest
     await flushPromises()
     expect(urls().at(-1)).toContain('sort=oldest')
@@ -330,7 +330,7 @@ describe('ContractsPanel', () => {
     const wrapper = mount(ContractsPanel, { props: { symbol: UUID } })
     await flushPromises()
 
-    await wrapper.findAll('th.sortable')[2].trigger('click')
+    await wrapper.findAll('th.sortable button')[2].trigger('click')
     await flushPromises()
     const last = urls().at(-1)
     expect(last).toContain('/api/authorities/')
@@ -354,7 +354,7 @@ describe('ContractsPanel', () => {
     await flushPromises()
     const before = mockFetch.mock.calls.length
 
-    await wrapper.findAll('th.sortable')[1].trigger('click')   // Title
+    await wrapper.findAll('th.sortable button')[1].trigger('click')   // Title
     await flushPromises()
 
     const rows = wrapper.findAll('tbody tr')

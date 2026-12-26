@@ -56,7 +56,7 @@ const xKeys = computed(() => {
 
 const numDomain = computed(() => {
   const keys = xKeys.value
-  let lo = keys[0]; let hi = keys[keys.length - 1]
+  let lo = keys[0]; let hi = keys.at(-1)
   // events may sit past the data (e.g. laws newer than the series) —
   // stretch the numeric domain so their markers stay on the canvas.
   if (props.xIsNumeric) {
@@ -250,6 +250,7 @@ const tooltipLeftPct = computed(() => (hover.value ? (hover.value.px / W) * 100 
     <div v-else class="mlc-wrap">
       <svg
 ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMidYMid meet"
+           :aria-label="yLabel"
            @pointermove="onMove" @pointerdown="onMove" @mouseleave="hover = null">
         <g class="mlc-grid">
           <template v-for="t in yTicks" :key="'y' + t">

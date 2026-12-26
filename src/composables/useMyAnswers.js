@@ -68,7 +68,7 @@ watch(isAuthed, (now, before) => {
   if (now === before) return
   items.value = []
   loaded.value = false
-  if (now) refresh()
+  if (now) void refresh()
 })
 
 export function useMyAnswers() {

@@ -123,12 +123,14 @@ export const REPORT_REASONS = [
 export async function waitForCheck(postId, { intervalMs = 1500, timeoutMs = 45000, sleep } = {}) {
   const pause = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)))
   const deadline = Date.now() + timeoutMs
-  let post = await getPost(postId)
-  while (post?.status === 'pending' && Date.now() < deadline) {
+  // Each look waits for the one before it, so this recurses rather than
+  // awaiting in a loop.
+  const settled = async (post) => {
+    if (post?.status !== 'pending' || Date.now() >= deadline) return post
     await pause(intervalMs)
-    post = await getPost(postId)
+    return settled(await getPost(postId))
   }
-  return post
+  return settled(await getPost(postId))
 }
 
 /** Where a discussion's subject lives in the app. */

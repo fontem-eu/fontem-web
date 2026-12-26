@@ -275,6 +275,7 @@ v-if="editing === watch.id" class="bf-controls"
             <label class="bf-field">
               <span>{{ $t('briefings.your_region') }}</span>
               <NutsRegionInput
+                :label="$t('briefings.your_region')"
                 :model-value="draftOf(watch).region"
                 @update:model-value="(v) => { draftOf(watch).region = v }"
               />
@@ -331,6 +332,7 @@ v-if="countFor(b)" class="bf-chip is-watching"
             <label class="bf-field">
               <span>{{ $t('briefings.your_region') }}</span>
               <NutsRegionInput
+                :label="$t('briefings.your_region')"
                 :model-value="cardOf(b.slug).region"
                 @update:model-value="(v) => { cardOf(b.slug).region = v; refresh(b) }"
               />

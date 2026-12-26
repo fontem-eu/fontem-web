@@ -156,8 +156,8 @@ async function start(forcedRoute = null) {
     noteFailure(e)
   }
   progress.stop()
-  if (state.value === 'done') myAnswers.refresh()
-  if (state.value === 'done' || state.value === 'refused') loadAllowance()
+  if (state.value === 'done') void myAnswers.refresh()
+  if (state.value === 'done' || state.value === 'refused') void loadAllowance()
 }
 
 async function offer() {
@@ -181,8 +181,8 @@ watch(() => props.query, (q) => {
   controller?.abort()
   reset()
   if (!q) { state.value = 'hidden'; return }
-  if (props.autoStart) start()
-  else offer()
+  if (props.autoStart) void start()
+  else void offer()
 }, { immediate: true })
 
 onBeforeUnmount(() => controller?.abort())

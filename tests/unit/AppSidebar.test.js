@@ -236,4 +236,18 @@ describe('AppSidebar — briefings placement', () => {
     const { wrapper } = await mountAt('/')
     expect(wrapper.find('[data-testid="nav-my-briefings"]').exists()).toBe(false)
   })
+
+  it('closes the phone drawer from its scrim, a button the keyboard reaches too', async () => {
+    const { useSidebar } = await import('../../src/composables/useSidebar.js')
+    const { wrapper } = await mountAt('/')
+    useSidebar().openMobile()
+    await flushPromises()
+    const scrim = wrapper.find('[data-testid="rail-scrim"]')
+    expect(scrim.element.tagName).toBe('BUTTON')
+    expect(scrim.attributes('type')).toBe('button')
+    expect(scrim.attributes('aria-label')).toBe('Close')
+    await scrim.trigger('click')
+    expect(useSidebar().mobileOpen.value).toBe(false)
+    expect(wrapper.find('[data-testid="rail-scrim"]').exists()).toBe(false)
+  })
 })

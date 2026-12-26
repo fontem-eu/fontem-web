@@ -66,4 +66,25 @@ describe('EntitySidePanel', () => {
     expect(w.find('[data-testid="entity-side-panel-original"]').exists()).toBe(false)
     w.unmount()
   })
+
+  it('stays open on a click inside it, which goes no further, and closes on one beside it', async () => {
+    const w = await openOn(IRI)
+    const onDocClick = vi.fn()
+    document.addEventListener('click', onDocClick)
+    await w.find('[data-testid="entity-side-panel-label"]').trigger('click')
+    expect(w.find('[data-testid="entity-side-panel"]').exists()).toBe(true)
+    expect(onDocClick).not.toHaveBeenCalled()
+    await w.find('.side-panel-backdrop').trigger('click')
+    expect(w.find('[data-testid="entity-side-panel"]').exists()).toBe(false)
+    expect(onDocClick).toHaveBeenCalledTimes(1)
+    document.removeEventListener('click', onDocClick)
+    w.unmount()
+  })
+
+  it('closes on Escape pressed inside it', async () => {
+    const w = await openOn(IRI)
+    await w.find('[data-testid="entity-side-panel-close"]').trigger('keydown', { key: 'Escape' })
+    expect(w.find('[data-testid="entity-side-panel"]').exists()).toBe(false)
+    w.unmount()
+  })
 })

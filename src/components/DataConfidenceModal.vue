@@ -26,6 +26,7 @@ function onBackdrop(e) {
       class="dcm-backdrop"
       data-testid="confidence-backdrop"
       @click="onBackdrop"
+      @keydown.esc="emit('close')"
     >
       <div class="dcm-modal">
         <header class="dcm-header">

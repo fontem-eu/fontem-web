@@ -126,7 +126,7 @@ async function loadListings() {
 function selectListing(symbol) {
   if (symbol === selectedSymbol.value) return
   selectedSymbol.value = symbol
-  loadData()
+  void loadData()
 }
 
 async function loadData() {

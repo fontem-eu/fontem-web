@@ -62,4 +62,14 @@ describe('ContractModificationModal', () => {
     await w.find('.em-close').trigger('click')
     expect(w.emitted('close')).toHaveLength(1)
   })
+
+  it('emits close on Escape pressed in it, as on a click beside it', async () => {
+    const w = mountModal()
+    await w.find('.em-close').trigger('keydown', { key: 'Escape' })
+    expect(w.emitted('close')).toHaveLength(1)
+    await w.find('.em-modal').trigger('click')
+    expect(w.emitted('close')).toHaveLength(1)
+    await w.find('[data-testid="errata-backdrop"]').trigger('click')
+    expect(w.emitted('close')).toHaveLength(2)
+  })
 })

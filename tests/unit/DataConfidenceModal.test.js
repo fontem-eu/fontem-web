@@ -44,4 +44,14 @@ describe('DataConfidenceModal', () => {
     })
     expect(w.find('[data-testid="confidence-backdrop"]').exists()).toBe(false)
   })
+
+  it('emits close on Escape pressed in it', async () => {
+    const badness = contractValueBadness({ value_low_confidence: true, value_confidence: 0.31 })
+    const w = mount(DataConfidenceModal, {
+      props: { visible: true, contract, badness },
+      global: { stubs: { Teleport: true } },
+    })
+    await w.find('.dcm-close').trigger('keydown', { key: 'Escape' })
+    expect(w.emitted('close')).toHaveLength(1)
+  })
 })

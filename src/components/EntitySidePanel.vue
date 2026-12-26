@@ -50,12 +50,19 @@ function onMentionClick(e) {
 // The entity named in the reader's language: asked again when it changes.
 const { lang: uiLang } = useLang()
 watch(uiLang, () => {
-  if (open.value && lastIri) resolve(lastIri)
+  if (open.value && lastIri) void resolve(lastIri)
 })
 
 function close() {
   open.value = false
   lastIri = null
+}
+
+// A click beside the panel closes it; a click inside the panel goes no
+// further than the backdrop, as when the panel itself stopped it.
+function onBackdrop(e) {
+  if (e.target === e.currentTarget) close()
+  else e.stopPropagation()
 }
 
 function onKey(e) {
@@ -78,13 +85,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="open" class="side-panel-backdrop" @click="close">
+  <div v-if="open" class="side-panel-backdrop" @click="onBackdrop" @keydown.esc="close">
     <dialog
       class="side-panel"
       open
       :aria-label="$t('entity_side.entity_details')"
       data-testid="entity-side-panel"
-      @click.stop
     >
       <div class="side-panel-header">
         <span v-if="detail?.class" class="cls-pill" :class="`cls-${detail.class.toLowerCase()}`">

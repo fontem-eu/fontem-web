@@ -123,6 +123,12 @@ async function openInvPicker() {
     invStatus.value = err.message
   }
 }
+// A click beside the picker's card closes it; a click in the card goes no
+// further than the picker, as when the card itself stopped it.
+function onInvPickerClick(e) {
+  if (e.target === e.currentTarget) showInvPicker.value = false
+  else e.stopPropagation()
+}
 async function saveToInvestigation(investigationId) {
   try {
     await createVisualization({
@@ -215,8 +221,11 @@ async function saveToInvestigation(investigationId) {
     </button>
 
     <!-- Add-to-investigation picker -->
-    <div v-if="showInvPicker" class="pocket-prompt" data-testid="pocket-inv-picker" @click.self="showInvPicker = false">
-      <div class="pocket-prompt-card" @click.stop>
+    <div
+      v-if="showInvPicker" class="pocket-prompt" data-testid="pocket-inv-picker"
+      @click="onInvPickerClick" @keydown.esc="showInvPicker = false"
+    >
+      <div class="pocket-prompt-card">
         <span class="pocket-prompt-label">{{ $t('pocket_button.add_to_investigation') }}</span>
         <p v-if="invStatus" class="pocket-inv-status" data-testid="pocket-inv-status">{{ invStatus }}</p>
         <p v-if="!invOptions.length" class="pocket-inv-empty">{{ $t('investigations.empty') }}</p>

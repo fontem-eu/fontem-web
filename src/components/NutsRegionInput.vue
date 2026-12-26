@@ -45,6 +45,9 @@ const props = defineProps({
   /** Show the "Europe — all regions" option. */
   allowEverywhere: { type: Boolean, default: true },
   placeholder: { type: String, default: '' },
+  /** The input's accessible name, for a caller that labels it in words of
+   *  its own (BriefingsView: "Your region"). */
+  label: { type: String, default: '' },
 })
 const emit = defineEmits(['update:modelValue'])
 
@@ -218,7 +221,7 @@ onMounted(load)
 
 // Names are localised server-side, so a language switch needs a reload —
 // otherwise the picker keeps offering the previous language's names.
-watch(() => currentLang(), () => { load() })
+watch(() => currentLang(), () => { void load() })
 
 watch(() => props.modelValue, () => { if (!open.value) query.value = '' })
 watch(suggestions, () => { active.value = 0 })
@@ -238,7 +241,7 @@ function clear() {
   emit('update:modelValue', '')
   query.value = ''
   open.value = false
-  nextTick(() => inputEl.value?.focus())
+  void nextTick(() => inputEl.value?.focus())
 }
 
 function onKeydown(event) {
@@ -288,6 +291,7 @@ function onBlur() {
         role="combobox"
         autocomplete="off"
         data-testid="region-input"
+        :aria-label="label || undefined"
         :aria-expanded="open"
         :aria-controls="listId"
         :aria-activedescendant="open && suggestions[active] ? `${listId}-${active}` : undefined"

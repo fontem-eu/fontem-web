@@ -134,16 +134,20 @@ export function connectLive(handlers = {}, { fetchImpl, sleep, lastEventId = nul
     }
   }
 
-  ;(async () => {
-    while (!closed) {
-      let outcome
-      try {
-        outcome = await connectOnce()
-      } catch {
-        outcome = closed ? 'closed' : 'failed'
-      }
-      if (closed || outcome === 'signed-out') break
-      if (outcome === 'again') continue
+  // One connection at a time, until closed or signed out: each round starts
+  // the next once its line has ended (at once after a refreshed token, after
+  // a backoff otherwise). Started, not awaited, so the rounds do not pile up
+  // into one ever-longer promise chain on a tab left open for days.
+  async function round() {
+    if (closed) return
+    let outcome
+    try {
+      outcome = await connectOnce()
+    } catch {
+      outcome = closed ? 'closed' : 'failed'
+    }
+    if (closed || outcome === 'signed-out') return
+    if (outcome !== 'again') {
       const base = BACKOFF_MS[Math.min(failures, BACKOFF_MS.length - 1)]
       failures += 1
       // Jitter, so a deploy that drops every stream at once is not
@@ -151,7 +155,9 @@ export function connectLive(handlers = {}, { fetchImpl, sleep, lastEventId = nul
       // longer, taken from its id (no randomness needed, only spread).
       await wait(base + Math.floor(spread() * base * 0.3))
     }
-  })()
+    void round()
+  }
+  void round()
 
   return {
     close() {

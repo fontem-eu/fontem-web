@@ -163,7 +163,7 @@ async function reloadSorted() {
 watch(() => props.symbol, (sym) => {
   resolved.value = null
   shown.value = FIRST_ROWS
-  if (sym) loadContracts(sym)
+  if (sym) void loadContracts(sym)
 }, { immediate: true })
 
 // A new UI language means the titles in that language.
@@ -174,8 +174,8 @@ function fmtCount(n) {
   return Number(n).toLocaleString(uiLang.value || undefined)
 }
 watch(uiLang, () => {
-  if (resolved.value) reloadSorted()
-  else if (props.symbol) loadContracts(props.symbol)
+  if (resolved.value) void reloadSorted()
+  else if (props.symbol) void loadContracts(props.symbol)
 })
 
 function sortBy(key) {
@@ -187,7 +187,7 @@ function sortBy(key) {
     // usually read in: newest and largest first, names A→Z.
     sortAsc.value = !SERVER_SORTS[key]
   }
-  if (SERVER_SORTS[sortKey.value]) reloadSorted()
+  if (SERVER_SORTS[sortKey.value]) void reloadSorted()
 }
 
 const sortedContracts = computed(() => {
@@ -346,13 +346,16 @@ const topCpv = computed(() => {
         <table class="contracts-table" data-testid="contracts-table">
           <thead>
             <tr>
-              <th class="sortable" @click="sortBy('award_date')">{{ $t('contracts.date') }}{{ indicator('award_date') }}</th>
-              <th class="sortable" @click="sortBy('title')">{{ $t('contracts.title') }}{{ indicator('title') }}</th>
-              <th class="sortable" @click="sortBy('value_eur')">{{ $t('contracts.value') }}{{ indicator('value_eur') }}</th>
-              <th
-                class="sortable"
-                @click="sortBy(counterpartySortKey)"
-              >{{ counterpartyHeader }}{{ indicator(counterpartySortKey) }}</th>
+              <!-- A button in each sortable header, so the keyboard sorts too. -->
+              <th class="sortable"><button type="button" class="sort-btn" @click="sortBy('award_date')">{{ $t('contracts.date') }}{{ indicator('award_date') }}</button></th>
+              <th class="sortable"><button type="button" class="sort-btn" @click="sortBy('title')">{{ $t('contracts.title') }}{{ indicator('title') }}</button></th>
+              <th class="sortable"><button type="button" class="sort-btn" @click="sortBy('value_eur')">{{ $t('contracts.value') }}{{ indicator('value_eur') }}</button></th>
+              <th class="sortable">
+                <button
+                  type="button" class="sort-btn"
+                  @click="sortBy(counterpartySortKey)"
+                >{{ counterpartyHeader }}{{ indicator(counterpartySortKey) }}</button>
+              </th>
               <th>{{ $t('contracts.cpv') }}</th>
               <th>{{ $t('contracts.type') }}</th>
               <th>{{ $t('app.ted') }}</th>
@@ -564,8 +567,15 @@ const topCpv = computed(() => {
   border-bottom: 2px solid var(--border, #d0d7de);
   font-weight: 600; white-space: nowrap;
 }
-.contracts-table th.sortable { cursor: pointer; user-select: none; }
+.contracts-table th.sortable { padding: 0; user-select: none; }
 .contracts-table th.sortable:hover { color: var(--accent, #0969da); }
+/* The header cell's padding moves onto its button, so the whole cell still
+   sorts; the button otherwise takes the header's own look. */
+.contracts-table .sort-btn {
+  display: block; width: 100%; margin: 0; padding: 0.45rem 0.5rem;
+  border: 0; background: none; font: inherit; color: inherit;
+  text-align: inherit; white-space: inherit; cursor: pointer;
+}
 .contracts-table td {
   padding: 0.35rem 0.5rem;
   border-bottom: 1px solid var(--border, #d0d7de);

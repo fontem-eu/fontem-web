@@ -97,6 +97,17 @@ function _csv(columns, rows) {
   return `${head}\n${body}\n`
 }
 
+/** One source as a table on `conn`: its CSV registered, the table made afresh. */
+async function _loadSource(db, conn, s) {
+  const file = `${s.name}.csv`
+  const colDefs = s.columns.map((c, i) => `'${c.replaceAll("'", "''")}': '${_duckType(s.rows, i)}'`).join(', ')
+  await db.registerFileText(file, _csv(s.columns, s.rows))
+  await conn.query(`DROP TABLE IF EXISTS "${s.name}"`)
+  await conn.query(
+    `CREATE TABLE "${s.name}" AS SELECT * FROM read_csv('${file}', header=true, columns={${colDefs}}, nullstr='')`,
+  )
+}
+
 export function useDuckDB() {
   /**
    * sources: [{ name, columns, rows }] (rows = array-of-arrays)
@@ -106,15 +117,11 @@ export function useDuckDB() {
     const db = await _ensure()
     const conn = await db.connect()
     try {
-      for (const s of sources) {
-        const file = `${s.name}.csv`
-        const colDefs = s.columns.map((c, i) => `'${c.replaceAll("'", "''")}': '${_duckType(s.rows, i)}'`).join(', ')
-        await db.registerFileText(file, _csv(s.columns, s.rows))
-        await conn.query(`DROP TABLE IF EXISTS "${s.name}"`)
-        await conn.query(
-          `CREATE TABLE "${s.name}" AS SELECT * FROM read_csv('${file}', header=true, columns={${colDefs}}, nullstr='')`,
-        )
-      }
+      // One source after the other on the one connection: chained, and the
+      // chain awaited once.
+      let loaded = Promise.resolve()
+      for (const s of sources) loaded = loaded.then(() => _loadSource(db, conn, s))
+      await loaded
       const res = await conn.query(sql)
       const columns = res.schema.fields.map((f) => f.name)
       const rows = res.toArray().map((row) => columns.map((c) => _plain(row[c])))

@@ -48,7 +48,7 @@ async function toggleOpen() {
   open.value = !open.value
   if (!open.value) return
   updatePosition()
-  if (!state.loaded) load()
+  if (!state.loaded) void load()
   await nextTick()
   updatePosition()
 }
@@ -75,9 +75,9 @@ function target(n) {
 }
 
 function choose(n) {
-  readOne(n)
+  void readOne(n)
   close()
-  router.push(target(n))
+  void router.push(target(n))
 }
 
 function onDocumentClick(event) {

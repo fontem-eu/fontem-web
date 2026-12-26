@@ -45,7 +45,7 @@ function openMenu(kind, pid, id = null) {
   Object.assign(menu, { kind, pid, id: id || pid })
 }
 const closeMenu = () => { menu.kind = null; confirmId.value = null }
-function go(path) { closeMenu(); emit('navigate'); router.push(path) }
+function go(path) { closeMenu(); emit('navigate'); void router.push(path) }
 
 watch(() => route.params.projectId, (pid) => { if (pid) expanded[pid] = true }, { immediate: true })
 const activeProject = (pid) => route.params.projectId === pid
@@ -59,7 +59,7 @@ function activeBeyondLoaded() {
   const pid = route.params.projectId
   if (!pid) return null
   const p = studio.getProject(pid)
-  return p && p.created_by && p.created_by === currentUser.value?.id ? p : null
+  return p?.created_by && p.created_by === currentUser.value?.id ? p : null
 }
 const shownProjects = computed(() => {
   const all = allProjects.value
@@ -79,7 +79,7 @@ const activePlot = (plid) => route.params.plotId === plid
 function startRename(kind, pid, id, name) {
   Object.assign(editing, { kind, pid, id, buffer: name })
   closeMenu()
-  nextTick(() => { const el = document.querySelector('[data-testid="nav-rename"]'); el?.focus(); el?.select() })
+  void nextTick(() => { const el = document.querySelector('[data-testid="nav-rename"]'); el?.focus(); el?.select() })
 }
 async function commitRename() {
   const { kind, pid, id, buffer } = editing
@@ -126,7 +126,7 @@ async function doDelete(kind, pid, id) {
           <span class="chev" :class="{ open: isExpanded(p.id) }">▸</span>
         </button>
         <input
-v-if="isEditing('project', p.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
+v-if="isEditing('project', p.id)" v-model="editing.buffer" class="rename" :aria-label="$t('studio_nav.rename')" data-testid="nav-rename"
           @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
         <button v-else type="button" class="srow-label" data-testid="nav-project-name" @click="go(`/studio/p/${p.id}`)">{{ p.name }}<UnseenDot topic-type="data_project" :topic-id="p.id" /></button>
         <button type="button" class="dots" data-testid="nav-project-menu" :aria-label="$t('studio_nav.project_actions')" @click="openMenu('project', p.id)">⋯</button>
@@ -143,7 +143,7 @@ v-if="isEditing('project', p.id)" v-model="editing.buffer" class="rename" data-t
         <div v-for="q in p.queries" :key="q.id" data-testid="studio-nav-query">
           <div class="srow srow--child" :class="{ active: activeQuery(q.id) }">
             <input
-v-if="isEditing('query', q.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
+v-if="isEditing('query', q.id)" v-model="editing.buffer" class="rename" :aria-label="$t('studio_nav.rename')" data-testid="nav-rename"
               @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
             <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/q/${q.id}`)">{{ q.name }}<UnseenDot entity-type="data_query" :entity-id="q.id" /></button>
             <button type="button" class="dots" data-testid="nav-query-menu" :aria-label="$t('studio_nav.query_actions')" @click="openMenu('query', p.id, q.id)">⋯</button>
@@ -161,7 +161,7 @@ v-if="isEditing('query', q.id)" v-model="editing.buffer" class="rename" data-tes
         <div v-for="pl in p.plots" :key="pl.id" data-testid="studio-nav-plot">
           <div class="srow srow--child" :class="{ active: activePlot(pl.id) }">
             <input
-v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" data-testid="nav-rename"
+v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" :aria-label="$t('studio_nav.rename')" data-testid="nav-rename"
               @keyup.enter="commitRename" @keyup.esc="editing.kind = null" @blur="commitRename" />
             <button v-else type="button" class="srow-label" @click="go(`/studio/p/${p.id}/plot/${pl.id}`)">{{ pl.name }}<UnseenDot entity-type="data_plot" :entity-id="pl.id" /></button>
             <button type="button" class="dots" data-testid="nav-plot-menu" :aria-label="$t('studio_nav.plot_actions')" @click="openMenu('plot', p.id, pl.id)">⋯</button>

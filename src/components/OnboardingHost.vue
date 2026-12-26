@@ -88,7 +88,7 @@ watch(due, async (id) => {
 })
 
 function takeTour() {
-  router.push('/')
+  void router.push('/')
 }
 
 function declineTour() {

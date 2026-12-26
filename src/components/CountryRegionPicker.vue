@@ -69,6 +69,7 @@ onMounted(async () => {
   <select
     class="country-region-select"
     data-testid="country-region-select"
+    :aria-label="t('report_editor.region_label')"
     :value="selected"
     @change="onChange"
   >
