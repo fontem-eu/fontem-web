@@ -55,6 +55,13 @@ export default defineConfig({
     __INTLIFY_PROD_DEVTOOLS__: 'false',
   },
 
+  // Fonts are files, never inlined: the CSP's font-src is 'self', which
+  // blocks a font Vite inlines as a data: URL (a small @fontsource subset under
+  // the 4 KiB inline limit did, and the browser fell back to another face).
+  build: {
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf|eot)$/i.test(file) ? false : undefined),
+  },
+
   test: {
     environment: 'jsdom',
     setupFiles: ['./tests/setup.js'],
