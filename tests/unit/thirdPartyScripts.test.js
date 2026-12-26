@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -56,6 +57,20 @@ describe('security headers', () => {
     const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src'))
     expect(scriptSrc).not.toContain("'unsafe-inline'")
     expect(scriptSrc).not.toContain("'unsafe-eval'")
+  })
+
+  it("lets every inline script of the shell run: its hash is in script-src", () => {
+    // script-src allows inline scripts by hash only. Editing one in index.html
+    // (the anti-FOUC theme script, in #1032) without the new hash here left it
+    // blocked on every page view, and every reader who chose light got a flash.
+    const csp = headers.match(/add_header Content-Security-Policy "([^"]+)"/)[1]
+    const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src'))
+    const inline = [...read('index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+    expect(inline.length).toBeGreaterThan(0)
+    for (const body of inline) {
+      const hash = crypto.createHash('sha256').update(body, 'utf8').digest('base64')
+      expect(scriptSrc).toContain(`'sha256-${hash}'`)
+    }
   })
 
   it('keeps the clickjacking and object controls', () => {
