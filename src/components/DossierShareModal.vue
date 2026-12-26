@@ -57,7 +57,7 @@ async function remove(uid) {
 </script>
 
 <template>
-  <div class="dsm-overlay" data-testid="dossier-share-modal" @click.self="emit('close')">
+  <div class="dsm-overlay" data-testid="dossier-share-modal" @click.self="emit('close')" @keydown.esc="emit('close')">
     <div class="dsm-card">
       <h3>{{ $t('investigations.share_dossier') }}</h3>
       <p v-if="error" class="dsm-error" data-testid="dossier-share-error">{{ error }}</p>
@@ -85,10 +85,11 @@ async function remove(uid) {
           type="email"
           class="dsm-input"
           :placeholder="$t('investigations.invite_email')"
+          :aria-label="$t('investigations.invite_email')"
           data-testid="share-email-input"
           @keydown.enter="add"
         />
-        <select v-model="inviteLevel" class="dsm-select" data-testid="share-level">
+        <select v-model="inviteLevel" class="dsm-select" :aria-label="$t('investigations.role')" data-testid="share-level">
           <option value="viewer">{{ $t('investigations.level_viewer') }}</option>
           <option value="editor">{{ $t('investigations.level_editor') }}</option>
           <option value="owner">{{ $t('investigations.level_owner') }}</option>

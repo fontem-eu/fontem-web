@@ -27,10 +27,14 @@ export async function firstDrawnChart(root, timeoutMs, everyMs = 500) {
     const svg = body.querySelector('svg')
     return Boolean(svg && svg.querySelectorAll('path, rect, circle, line').length >= 3)
   }
-  for (let waited = 0; waited <= timeoutMs; waited += everyMs) {
+  // Look, wait, look again: one look after the other, so this recurses
+  // rather than awaiting in a loop.
+  const look = async (waited) => {
+    if (waited > timeoutMs) return null
     const body = Array.from(root()?.querySelectorAll('.shareable-chart .sc-body') || []).find(drawn)
     if (body) return body
     await new Promise((resolve) => setTimeout(resolve, everyMs))
+    return look(waited + everyMs)
   }
-  return null
+  return look(0)
 }

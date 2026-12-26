@@ -42,7 +42,7 @@ async function load({ append = false } = {}) {
 }
 
 function onPosted() {
-  load()
+  void load()
 }
 
 const empty = computed(() => state.value === 'done' && items.value.length === 0)

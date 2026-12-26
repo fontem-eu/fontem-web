@@ -238,7 +238,7 @@ function _onLive(event) {
   clearTimeout(batch.timer)
   batch.timer = setTimeout(() => {
     _pending.delete(pid)
-    _refresh(pid, batch.events)
+    void _refresh(pid, batch.events)
   }, COALESCE_MS)
   _pending.set(pid, batch)
 }
@@ -258,7 +258,7 @@ async function _onReset() {
       }
     } catch { /* the next change will try again */ }
   }
-  for (const pid of Object.keys(shared.value)) _refresh(pid, [])
+  for (const pid of Object.keys(shared.value)) void _refresh(pid, [])
 }
 
 function _wire() {

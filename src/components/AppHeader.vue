@@ -30,7 +30,7 @@ const authed = computed(() => typeof localStorage !== 'undefined' && isAuthed.va
 // branch here only answers a click the CSS no longer offers. On /login
 // there's no nav, so the mark just goes home.
 function onBrandClick() {
-  if (!hasNav.value) { router.push('/'); return }
+  if (!hasNav.value) { void router.push('/'); return }
   const mm = typeof globalThis !== 'undefined' && globalThis.matchMedia
   const wide = typeof mm === 'function' && mm('(min-width: 900px)').matches
   if (wide) toggleCollapsed()
@@ -43,7 +43,7 @@ function onBrandClick() {
 function onTickerSelect(symbol) {
   noteMilestone('searched')
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(symbol)
-  router.push(isUuid ? `/company/${encodeURIComponent(symbol)}` : `/c/${encodeURIComponent(symbol)}`)
+  void router.push(isUuid ? `/company/${encodeURIComponent(symbol)}` : `/c/${encodeURIComponent(symbol)}`)
 }
 </script>
 

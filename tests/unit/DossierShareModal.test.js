@@ -62,4 +62,12 @@ describe('DossierShareModal', () => {
     await flushPromises()
     expect(revokeDossierAccess).toHaveBeenCalledWith('d1', 'x')
   })
+
+  it('names its fields and closes on Escape pressed in it', async () => {
+    const w = await mountModal()
+    expect(w.find('[data-testid="share-email-input"]').attributes('aria-label')).toBe('Invite by email')
+    expect(w.find('[data-testid="share-level"]').attributes('aria-label')).toBe('Role')
+    await w.find('[data-testid="share-email-input"]').trigger('keydown', { key: 'Escape' })
+    expect(w.emitted('close')).toHaveLength(1)
+  })
 })

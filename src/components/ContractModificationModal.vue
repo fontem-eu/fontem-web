@@ -25,7 +25,7 @@ function pctChange(before, after) {
 // modification carries a before/after for; guard on a real before-value.
 const rows = computed(() => {
   const c = props.contract
-  if (!c || c.value_before_eur == null) return []
+  if (c?.value_before_eur == null) return []
   return [{
     field: t('errata.value'),
     before: fmtDual(c.value_before_original, c.value_currency, c.value_before_eur),
@@ -52,6 +52,7 @@ function onBackdrop(e) {
       class="em-backdrop"
       data-testid="errata-backdrop"
       @click="onBackdrop"
+      @keydown.esc="emit('close')"
     >
       <div class="em-modal">
         <header class="em-header">

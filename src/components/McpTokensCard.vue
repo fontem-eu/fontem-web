@@ -119,6 +119,7 @@ onMounted(load)
       <input
         v-model="label" class="mt-input" data-testid="mcp-token-label"
         :placeholder="$t('mcp_tokens.label_placeholder')"
+        :aria-label="$t('mcp_tokens.label_placeholder')"
       >
       <button type="submit" class="mt-btn mt-primary" :disabled="busy" data-testid="mcp-token-create">
         {{ busy ? $t('mcp_tokens.creating') : $t('mcp_tokens.create') }}

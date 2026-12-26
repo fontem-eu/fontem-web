@@ -107,6 +107,13 @@ beforeEach(() => {
 })
 
 describe('NutsRegionInput', () => {
+  it('takes its accessible name from the caller when given one, else leaves it to a <label>', async () => {
+    const named = await mountInput({ label: 'Your region' })
+    expect(named.find('[data-testid="region-input"]').attributes('aria-label')).toBe('Your region')
+    const plain = await mountInput()
+    expect(plain.find('[data-testid="region-input"]').attributes('aria-label')).toBeUndefined()
+  })
+
   it('offers countries before anything is typed', async () => {
     const w = await mountInput()
     await w.find('[data-testid="region-input"]').trigger('focus')

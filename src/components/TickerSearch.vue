@@ -204,7 +204,7 @@ function resetSearch() {
 function choose(t) {
   if (t._to) {
     noteMilestone('searched')
-    router.push(t._to)
+    void router.push(t._to)
   } else {
     emit('select', t._navKey ?? t.ticker ?? t.symbol)
   }
@@ -218,7 +218,7 @@ function goToResults() {
   if (!q) return
   // `ask`: the reader submitted this, so the results page may answer it
   // (AskAnswer); a link to the same URL only offers to.
-  router.push({ path: '/search', query: { q }, state: { ask: true } })
+  void router.push({ path: '/search', query: { q }, state: { ask: true } })
   resetSearch()
 }
 
@@ -266,7 +266,7 @@ onMounted(() => {
   }
   measurePlaceholder()
   // The web font changes the width once it arrives.
-  document.fonts?.ready?.then(measurePlaceholder)
+  void document.fonts?.ready?.then(measurePlaceholder)
 })
 onUnmounted(() => {
   document.removeEventListener('click', onClickOutside)

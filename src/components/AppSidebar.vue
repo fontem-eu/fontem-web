@@ -113,7 +113,12 @@ function isActive(path) {
 </script>
 
 <template>
-  <div v-if="mobileOpen" class="rail-scrim" data-testid="rail-scrim" @click="closeMobile" />
+  <!-- A button, so the drawer closes from the keyboard as it does on a tap
+       beside it; styled as the plain scrim it was. -->
+  <button
+    v-if="mobileOpen" type="button" class="rail-scrim" data-testid="rail-scrim"
+    :aria-label="$t('app.close')" @click="closeMobile"
+  />
   <aside
     class="rail"
     :class="{ 'rail--collapsed': collapsed, 'rail--mobile-open': mobileOpen }"
@@ -336,6 +341,8 @@ function isActive(path) {
   .rail-scrim {
     display: block; position: fixed; inset: 0;
     background: rgba(0,0,0,0.4); z-index: 72;
+    width: 100%; height: 100%; margin: 0; padding: 0;
+    border: 0; border-radius: 0; appearance: none;
   }
 }
 </style>

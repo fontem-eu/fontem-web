@@ -35,7 +35,7 @@ function act(item) {
 }
 
 function showMeAround() {
-  runTour('account', { t, onEnd: (outcome) => markTour('account', outcome) })
+  void runTour('account', { t, onEnd: (outcome) => markTour('account', outcome) })
 }
 </script>
 

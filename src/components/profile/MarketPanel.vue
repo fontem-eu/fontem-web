@@ -57,7 +57,7 @@ function category(code) {
 
 const n = (v) => Number(v || 0).toLocaleString(locale.value)
 
-watch(() => props.gmrId, () => { allRows.value = false; load() }, { immediate: true })
+watch(() => props.gmrId, () => { allRows.value = false; void load() }, { immediate: true })
 </script>
 
 <template>

@@ -39,7 +39,7 @@ export function useBack(fallback = '/') {
 
   function goBack() {
     if (cameFromApp) router.back()
-    else router.push(fallback)
+    else void router.push(fallback)
   }
 
   return { goBack, cameFromApp }

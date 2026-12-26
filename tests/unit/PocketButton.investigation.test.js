@@ -53,3 +53,36 @@ describe('PocketButton — Add to investigation', () => {
     expect(w.find('[data-testid="pocket-inv-picker"]').exists()).toBe(false)
   })
 })
+
+describe('PocketButton — the investigation picker closes', () => {
+  async function openPicker() {
+    listAllInvestigations.mockResolvedValue([{ id: 'inv-w', name: 'Writable', membership: { role: 'owner' } }])
+    const w = mount(PocketButton, { props: PROPS, attachTo: document.body })
+    await w.find('[data-testid="pocket-menu-btn"]').trigger('click')
+    await w.find('[data-testid="pocket-add-investigation-btn"]').trigger('click')
+    await flushPromises()
+    return w
+  }
+  const picker = (w) => w.find('[data-testid="pocket-inv-picker"]')
+
+  it('not on a click in its card, which goes no further, but on one beside it', async () => {
+    const w = await openPicker()
+    const onDocClick = vi.fn()
+    document.addEventListener('click', onDocClick)
+    await w.find('.pocket-prompt-card').trigger('click')
+    expect(picker(w).exists()).toBe(true)
+    expect(onDocClick).not.toHaveBeenCalled()
+    await picker(w).trigger('click')
+    expect(picker(w).exists()).toBe(false)
+    document.removeEventListener('click', onDocClick)
+    w.unmount()
+  })
+
+  it('on Escape pressed in it', async () => {
+    const w = await openPicker()
+    await w.find('[data-testid="pocket-inv-pick-inv-w"]').trigger('keydown', { key: 'Escape' })
+    expect(picker(w).exists()).toBe(false)
+    expect(createVisualization).not.toHaveBeenCalled()
+    w.unmount()
+  })
+})

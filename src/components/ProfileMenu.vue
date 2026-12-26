@@ -35,7 +35,7 @@ const privileged = computed(() => isPrivileged(user.value))
 
 function toggle() { open.value = !open.value }
 function close() { open.value = false }
-function go(path) { close(); router.push(path) }
+function go(path) { close(); void router.push(path) }
 function goProfile() { if (user.value?.id) go(`/users/${user.value.id}`) }
 
 async function onSignOut() { close(); await logout() }

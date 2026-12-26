@@ -30,23 +30,30 @@ function retryDelayMs(res, attempt) {
 
 let pending = 0
 
+/** Ask again after a 429, up to MAX_RETRIES times. One attempt after the
+ *  other (each waits out the last answer's backoff), so it recurses rather
+ *  than awaiting in a loop. */
+async function retryOn429(res, doFetch, attempt) {
+  if (res.status !== 429 || attempt >= MAX_RETRIES) return res
+  pending += 1
+  rateLimited.value = true
+  let next
+  try {
+    await new Promise((r) => setTimeout(r, retryDelayMs(res, attempt)))
+    next = await doFetch()
+  } finally {
+    pending -= 1
+    if (pending === 0) rateLimited.value = false
+  }
+  return retryOn429(next, doFetch, attempt + 1)
+}
+
 export async function fetchRetrying(url, init) {
   const method = (init?.method || 'GET').toUpperCase()
   // Same arity as the call site used: an explicit trailing `undefined`
   // is visible to spies and to exotic fetch shims alike.
   const doFetch = () => (init === undefined ? fetch(url) : fetch(url, init))
-  let res = await doFetch()
+  const res = await doFetch()
   if (method !== 'GET') return res
-  for (let attempt = 0; res.status === 429 && attempt < MAX_RETRIES; attempt++) {
-    pending += 1
-    rateLimited.value = true
-    try {
-      await new Promise((r) => setTimeout(r, retryDelayMs(res, attempt)))
-      res = await doFetch()
-    } finally {
-      pending -= 1
-      if (pending === 0) rateLimited.value = false
-    }
-  }
-  return res
+  return retryOn429(res, doFetch, 0)
 }

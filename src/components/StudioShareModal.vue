@@ -91,7 +91,7 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
 
 <template>
   <Teleport to="body">
-    <div class="sh-backdrop" data-testid="studio-share-backdrop" @click="onBackdrop">
+    <div class="sh-backdrop" data-testid="studio-share-backdrop" @click="onBackdrop" @keydown.esc="emit('close')">
       <div class="sh-modal" data-testid="studio-share-modal">
         <div class="sh-head">
           <h2>{{ $t('studio_share_modal.share') }} “{{ project.name }}”</h2>

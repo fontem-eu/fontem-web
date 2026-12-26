@@ -227,6 +227,20 @@ describe('PostComposer', () => {
     await w.find('[data-testid="composer-body"]').setValue('x')
     expect(w.find('[data-testid="composer-send"]').attributes('disabled')).toBeDefined()
   })
+
+  it('puts the focus in the text box when opened to write (autofocus), not otherwise', async () => {
+    signIn()
+    const r = router()
+    await r.isReady()
+    const opened = mount(PostComposer, { props: { discussionId: ID, autofocus: true }, global: { plugins: [r] }, attachTo: document.body })
+    const body = opened.find('[data-testid="composer-body"]')
+    expect(document.activeElement).toBe(body.element)
+    expect(body.attributes('autofocus')).toBeUndefined()
+    opened.unmount()
+    const plain = mount(PostComposer, { props: { discussionId: ID }, global: { plugins: [r] }, attachTo: document.body })
+    expect(document.activeElement).not.toBe(plain.find('[data-testid="composer-body"]').element)
+    plain.unmount()
+  })
 })
 
 // ── DiscussionsPanel ─────────────────────────────────────────

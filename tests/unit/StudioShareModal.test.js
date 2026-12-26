@@ -78,4 +78,16 @@ describe('StudioShareModal', () => {
     await w.find('[data-testid="studio-detach"]').trigger('click'); await flushPromises()
     expect(api.detachProject).toHaveBeenCalledWith('p1')
   })
+
+  it('emits close on Escape pressed in it', async () => {
+    api.__seed([{ id: 'p1', name: 'C', created_by: 'u', investigation_id: null, queries: [], plots: [] }])
+    listAllInvestigations.mockResolvedValue([])
+    const w = mount(StudioShareModal, {
+      props: { project: { id: 'p1', name: 'C', investigation_id: null } },
+      global: { stubs },
+    })
+    await flushPromises()
+    await w.find('[data-testid="studio-share-close"]').trigger('keydown', { key: 'Escape' })
+    expect(w.emitted('close')).toHaveLength(1)
+  })
 })

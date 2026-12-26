@@ -134,7 +134,7 @@ export function wireOnboarding({ t, toast }) {
       onEarned(event.entity_id, event.at)
     }
   })
-  onLiveReset(() => { if (isAuthed.value) load() })
+  onLiveReset(() => { if (isAuthed.value) void load() })
   watch(isAuthed, (authed, was) => {
     state.earned = {}
     state.tours = {}
@@ -144,7 +144,7 @@ export function wireOnboarding({ t, toast }) {
       for (const tour of ACCOUNT_TOURS) delete local().tours[tour]
       saveLocal()
     }
-    if (authed) load()
+    if (authed) void load()
   }, { immediate: true })
 }
 

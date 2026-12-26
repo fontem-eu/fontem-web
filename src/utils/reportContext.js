@@ -26,14 +26,38 @@
  * about).
  */
 
+/**
+ * What `s.replaceAll(/<[^>]+>/g, '')` leaves, found with indexOf: that
+ * pattern backtracks over text full of unclosed "<" (javascript:S8786).
+ * A "<" followed at once by ">" is no tag, as the pattern wants a
+ * character between them.
+ */
+function dropTags(s) {
+  let out = ''
+  let from = 0
+  let lt = s.indexOf('<')
+  while (lt !== -1) {
+    const gt = s.indexOf('>', lt + 1)
+    if (gt === -1) break
+    if (gt > lt + 1) {
+      out += s.slice(from, lt)
+      from = gt + 1
+    }
+    lt = s.indexOf('<', gt + 1)
+  }
+  return out + s.slice(from)
+}
+
 function stripHtml(html) {
   if (!html || typeof html !== 'string') return ''
-  // Turn <br> and block closes into newlines so paragraphs survive
+  // Turn <br> and block closes into newlines so paragraphs survive.
+  // `(?:\/\s*)?` rather than `\/?\s*`: two `\s*` either side of an optional
+  // slash compete for the same spaces and backtrack.
   let out = html
-    .replaceAll(/<\s*br\s*\/?\s*>/gi, '\n')
+    .replaceAll(/<\s*br\s*(?:\/\s*)?>/gi, '\n')
     .replaceAll(/<\/(p|div|h[1-6]|li)>/gi, '\n')
   // Drop everything else tag-ish
-  out = out.replaceAll(/<[^>]+>/g, '')
+  out = dropTags(out)
   // Decode the handful of entities tiptap emits
   out = out
     .replaceAll('&nbsp;', ' ')

@@ -153,6 +153,20 @@ describe('buildReportContext — html stripping details', () => {
     expect(oneSection('a<br><br>b')).toBe('## Section 1\n\na\n\nb')
   })
 
+  it('drops a tag from its "<" to the first ">", and only a tag', () => {
+    expect(oneSection('a <b <i>c</i>')).toBe('## Section 1\n\na c')
+    expect(oneSection('a<>b<i>c')).toBe('## Section 1\n\na<>bc')
+    expect(oneSection('a < b')).toBe('## Section 1\n\na < b')
+    expect(oneSection('<span title="x">a</span> <b')).toBe('## Section 1\n\na <b')
+  })
+
+  it('reads text full of unclosed "<" in one pass', () => {
+    const started = Date.now()
+    expect(oneSection(`${'<'.repeat(200000)}a`)).toBe(`## Section 1\n\n${'<'.repeat(200000)}a`)
+    expect(oneSection(`<br${' '.repeat(200000)}x`)).toBe(`## Section 1\n\n<br${' '.repeat(200000)}x`)
+    expect(Date.now() - started).toBeLessThan(1000)
+  })
+
   it('tolerates non-string section html without emitting junk', () => {
     expect(oneSection(123)).toBe('## Section 1')
     expect(oneSection('')).toBe('## Section 1')

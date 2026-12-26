@@ -76,6 +76,7 @@ onMounted(async () => {
       :key="level"
       class="nuts-select"
       :data-testid="`nuts-l${level}`"
+      :aria-label="t(`search.region_level.${level}`)"
       :disabled="!levelEnabled(level)"
       :value="nutsSel[level]"
       @change="onChange(level, $event.target.value)"

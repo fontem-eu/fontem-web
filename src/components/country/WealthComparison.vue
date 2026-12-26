@@ -47,7 +47,7 @@ const metrics = computed(() => METRICS.map((m) => ({
 const metric = computed(() => metrics.value.find((m) => m.key === route.query.wealth) || metrics.value[0])
 
 function choose(key) {
-  router.replace({ query: { ...route.query, wealth: key === 'top1' ? undefined : key } })
+  void router.replace({ query: { ...route.query, wealth: key === 'top1' ? undefined : key } })
 }
 
 const ranked = computed(() => {

@@ -43,9 +43,11 @@ function normaliseTag(raw) {
     .trim()
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/g, '-')
-    .replaceAll(/^-+|-+$/g, '')
+    // That step leaves no run of dashes, so a single one at either end is
+    // all there is to trim: no `-+$`, which backtracks over a long run.
+    .replaceAll(/^-|-$/g, '')
     .slice(0, 40)
-    .replace(/-+$/, '')
+    .replace(/-$/, '')
 }
 
 const suggestions = computed(() => {

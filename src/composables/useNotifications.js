@@ -70,7 +70,7 @@ function wire() {
   if (wired || globalThis.window === undefined) return
   wired = true
   onLiveChange((event) => {
-    if (event.entity_type === 'notification' || event.entity_type === 'achievement') refresh()
+    if (event.entity_type === 'notification' || event.entity_type === 'achievement') void refresh()
   })
   onLiveReset(refresh)
   watch(isAuthed, (authed) => {
@@ -78,7 +78,7 @@ function wire() {
     state.next = null
     state.loaded = false
     state.unread = 0
-    if (authed) refreshUnread()
+    if (authed) void refreshUnread()
   }, { immediate: true })
 }
 

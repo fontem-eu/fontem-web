@@ -84,14 +84,15 @@ function clearPhotos() {
 
 async function sendPhotos(postId) {
   const tally = { sent: 0, failed: 0 }
+  // One upload after the other, in the order they were picked: chained, and
+  // the chain awaited once.
+  let uploads = Promise.resolve()
   for (const p of photos.value) {
-    try {
-      await uploadPhoto(postId, p.file)
-      tally.sent += 1
-    } catch {
-      tally.failed += 1
-    }
+    uploads = uploads
+      .then(() => uploadPhoto(postId, p.file))
+      .then(() => { tally.sent += 1 }, () => { tally.failed += 1 })
   }
+  await uploads
   photosSent.value = tally
 }
 
@@ -116,7 +117,7 @@ function timeOf(iso) {
 
 const pauseMessage = computed(() => {
   const s = status.value
-  if (!s || s.can_post !== false) return ''
+  if (s?.can_post !== false) return ''
   if (s.reason === 'cooldown') return t('discussions.paused_cooldown', { time: timeOf(s.cooldown_until) })
   if (s.reason === 'pending') return t('discussions.paused_pending')
   return t('discussions.paused_hourly')
@@ -183,7 +184,7 @@ async function send() {
     body.value = ''
     clearPhotos()
   }
-  if (phase.value === 'blocked') loadStatus()
+  if (phase.value === 'blocked') void loadStatus()
   emit('posted', outcome.value)
 }
 
@@ -206,6 +207,13 @@ function again() {
 }
 
 onMounted(loadStatus)
+
+// Opened on purpose (Reply, Start a discussion): the text box takes the
+// focus once it is there. Done here rather than with an `autofocus`
+// attribute, which a browser ignores on an element added after the page
+// loaded once anything else has had the focus.
+const bodyEl = ref(null)
+onMounted(() => { if (props.autofocus) bodyEl.value?.focus() })
 </script>
 
 <template>
@@ -227,13 +235,13 @@ onMounted(loadStatus)
         data-testid="composer-title"
       >
       <textarea
+        ref="bodyEl"
         v-model="body"
         class="composer__body"
         :maxlength="MAX_BODY"
         :rows="starting ? 5 : 3"
         :placeholder="starting ? $t('discussions.body_placeholder') : $t('discussions.comment_placeholder')"
         :aria-label="$t('discussions.body_label')"
-        :autofocus="autofocus"
         data-testid="composer-body"
       />
       <div v-if="photosAllowed" class="composer__photos">
@@ -301,7 +309,8 @@ v-if="!appeal.open" type="button" class="composer__link" data-testid="composer-a
           <div v-else class="composer__appeal">
             <textarea
 v-model="appeal.note" rows="2" maxlength="1000"
-              :placeholder="$t('discussions.appeal_placeholder')" data-testid="composer-appeal-note" />
+              :placeholder="$t('discussions.appeal_placeholder')" :aria-label="$t('discussions.appeal_placeholder')"
+              data-testid="composer-appeal-note" />
             <p v-if="appeal.error" class="composer__error">{{ appeal.error }}</p>
             <button
 type="button" class="composer__send" :disabled="!appeal.note.trim()"

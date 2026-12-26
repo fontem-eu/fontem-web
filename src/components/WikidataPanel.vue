@@ -30,7 +30,7 @@ async function load(qid) {
   }
 }
 
-watch(() => [props.qid, uiLang.value], ([qid]) => { if (qid) load(qid) }, { immediate: true })
+watch(() => [props.qid, uiLang.value], ([qid]) => { if (qid) void load(qid) }, { immediate: true })
 
 const itemUrl = (qid) => `https://www.wikidata.org/wiki/${encodeURIComponent(qid)}`
 </script>

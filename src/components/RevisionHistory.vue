@@ -79,7 +79,7 @@ function when(iso) {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString()
 }
 
-watch(() => props.open, (isOpen) => { if (isOpen) loadHistory() }, { immediate: true })
+watch(() => props.open, (isOpen) => { if (isOpen) void loadHistory() }, { immediate: true })
 </script>
 
 <template>

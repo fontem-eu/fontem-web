@@ -37,7 +37,7 @@ const level = computed(() => {
 
 const freshnessText = computed(() => {
   const h = props.health
-  if (!h || h.age_hours == null) return t('source_health.no_runs')
+  if (h?.age_hours == null) return t('source_health.no_runs')
   const hrs = h.age_hours
   if (hrs < 1) return t('source_health.just_now')
   const ago = new Intl.RelativeTimeFormat(locale.value, { style: 'narrow' })
@@ -58,7 +58,7 @@ function exact(n) {
 
 const dlqText = computed(() => {
   const h = props.health
-  if (!h || !h.deadletter) return null
+  if (!h?.deadletter) return null
   const pct = new Intl.NumberFormat(locale.value, {
     style: 'percent', maximumFractionDigits: 2,
   }).format(h.deadletter_pct / 100)

@@ -47,7 +47,7 @@ function findActiveTable() {
   const sel = props.editor.view.state.selection
   // Walk up from the selection's anchor cell to the table element.
   let { node } = props.editor.view.domAtPos(sel.from)
-  while (node && node.nodeType === 1 && node.tagName !== 'TABLE') {
+  while (node?.nodeType === 1 && node.tagName !== 'TABLE') {
     node = node.parentElement
   }
   return node?.tagName === 'TABLE' ? node : null

@@ -93,4 +93,5 @@ const toasts = toast._toasts
   from { transform: translateY(8px); opacity: 0; }
   to   { transform: translateY(0); opacity: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
 </style>

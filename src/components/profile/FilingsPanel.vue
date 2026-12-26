@@ -56,7 +56,7 @@ async function load({ append = false } = {}) {
 
 function pick(k) {
   kind.value = kind.value === k ? null : k
-  load()
+  void load()
 }
 
 const shownKinds = computed(() => (moreKinds.value ? kinds.value : kinds.value.slice(0, KINDS_SHOWN)))
@@ -70,7 +70,7 @@ function date(value) {
   }
 }
 
-watch(() => props.gmrId, () => { kind.value = null; load() }, { immediate: true })
+watch(() => props.gmrId, () => { kind.value = null; void load() }, { immediate: true })
 watch(uiLang, () => load())
 </script>
 

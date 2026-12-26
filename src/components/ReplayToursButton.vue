@@ -18,7 +18,7 @@ const toast = useToast()
 async function replay() {
   await forgetTours()
   if (isAuthed.value) toast.info(t('tours.replayed'))
-  else router.push('/')
+  else void router.push('/')
 }
 </script>
 

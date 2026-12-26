@@ -40,7 +40,7 @@ function copyLink() {
     linkCopied.value = true
     clearTimeout(_copyTimer)
     _copyTimer = setTimeout(() => { linkCopied.value = false }, 1800)
-  })
+  }).catch(() => { /* clipboard refused: nothing is confirmed, the link stays in the address bar */ })
 }
 
 // EU tickers follow SYMBOL.EXCHANGE pattern (e.g. ASML.AS, SAP.DE)
@@ -261,7 +261,7 @@ watch(
     if (props.view === 'summary') {
       state.value = 'done'
       data.value = null
-      _resolveUuidEntity(sym, { profile: true }).then((info) => {
+      void _resolveUuidEntity(sym, { profile: true }).then((info) => {
         if (info?.company_name) {
           companyName.value = info.company_name
           nameOriginal.value = info.company_name_original ?? null

@@ -53,7 +53,7 @@ const granularity = computed(() => granularityOf(route.query))
 function select(changes) {
   const query = { ...route.query, ...changes }
   for (const k of Object.keys(query)) if (query[k] == null || query[k] === '') delete query[k]
-  router.replace({ query })
+  void router.replace({ query })
 }
 
 /** Narrow to a clicked row. */
