@@ -15,6 +15,8 @@
  * Stakes are never added up. A declaration (AMF) is the holder's latest,
  * filed when it crossed a threshold, so it can be years old: its date is
  * shown beside it. Former owners and seats are listed but folded away.
+ * An annual report's owners' table (info-financière) gives every dated
+ * stake: they unfold under the row, each linked to its page in the report.
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -30,6 +32,7 @@ const { t, locale } = useI18n()
 const state = ref('loading')
 const data = ref(null)
 const expanded = ref({})
+const history = ref({})
 const allSubsidiaries = ref(false)
 
 /** Subsidiaries shown before "show all". */
@@ -39,6 +42,7 @@ async function load() {
   state.value = 'loading'
   data.value = null
   expanded.value = {}
+  history.value = {}
   allSubsidiaries.value = false
   try {
     data.value = await getCompanyOwnership(props.gmrId)
@@ -72,13 +76,18 @@ function stakeText(stake) {
       value: stake.shares_value, currency: stake.shares_currency || '',
     }).trim())
   }
+  // A register's partner, with no share to state: what the register calls them.
+  if (!parts.length && stake.role) parts.push(stake.role)
   return parts.join(' · ')
 }
+
+/** A date an owners' table gives by its year only reads as the year. */
+const asOf = (rec) => (rec.year_only ? String(rec.as_of).slice(0, 4) : rec.as_of)
 
 /** A declaration's date, else the span the source gives. */
 function datesText(rec) {
   if (!rec) return ''
-  if (rec.as_of) return t('company_ownership.as_of', { date: rec.as_of })
+  if (rec.as_of) return t('company_ownership.as_of', { date: asOf(rec) })
   if (rec.valid_from && rec.valid_to) return t('person.from_to', { from: rec.valid_from, to: rec.valid_to })
   if (rec.valid_from) return t('person.since', { date: rec.valid_from })
   return ''
@@ -88,6 +97,7 @@ const SOURCE_LABELS = {
   'amf-bdif': 'company_ownership.source_amf',
   lv_business_register: 'company_ownership.source_lv',
   'inpi-rne': 'company_ownership.source_inpi',
+  'fr-info-financiere': 'company_ownership.source_infofin',
 }
 const sourceLabel = (ds) => (SOURCE_LABELS[ds] ? t(SOURCE_LABELS[ds]) : ds || '')
 
@@ -101,6 +111,11 @@ function rowsOf(key) {
 }
 const formerCount = (key) => (list(key).items || []).filter((r) => !isCurrent(r)).length
 const toggleFormer = (key) => { expanded.value = { ...expanded.value, [key]: !expanded.value[key] } }
+
+/** A stake's dates, newest first, when its source gives more than one. */
+const datedStakes = (row) => (row.stake?.history?.length > 1 ? row.stake.history : [])
+const rowKey = (key, row, i) => `${key}-${row.party?.id}-${i}`
+const toggleHistory = (k) => { history.value = { ...history.value, [k]: !history.value[k] } }
 
 const group = computed(() => data.value?.group || { parents: [], subsidiaries: EMPTY_LIST })
 const subsidiaries = computed(() => {
@@ -175,22 +190,58 @@ const consolidation = (c) => (c === 'ultimate' ? t('company_ownership.ultimate')
             </tr>
           </thead>
           <tbody>
-            <tr
-              v-for="(r, i) in rowsOf(s.key)"
-              :key="`${s.key}-${r.party?.id}-${i}`"
-              :class="{ 'own-row--former': !isCurrent(r) }"
-              :data-testid="`ownership-${s.key}-row`"
-            >
-              <td>
-                <router-link v-if="partyLink(r.party)" :to="partyLink(r.party)" translate="no">{{ r.party.name || r.party.id }}</router-link>
-                <span v-else translate="no">{{ r.party?.name }}</span>
-                <span v-if="!isCurrent(r)" class="own-former">{{ $t('profile_panel.former') }}</span>
-              </td>
-              <td translate="no">{{ r.party?.country }}</td>
-              <td>{{ stakeText(r.stake) }}</td>
-              <td class="own-date">{{ datesText(r.stake) }}</td>
-              <td><span class="own-chip">{{ sourceLabel(r.stake?.source_dataset) }}</span></td>
-            </tr>
+            <template v-for="(r, i) in rowsOf(s.key)" :key="rowKey(s.key, r, i)">
+              <tr
+                :class="{ 'own-row--former': !isCurrent(r) }"
+                :data-testid="`ownership-${s.key}-row`"
+              >
+                <td>
+                  <router-link v-if="partyLink(r.party)" :to="partyLink(r.party)" translate="no">{{ r.party.name || r.party.id }}</router-link>
+                  <span v-else translate="no">{{ r.party?.name }}</span>
+                  <span v-if="!isCurrent(r)" class="own-former">{{ $t('profile_panel.former') }}</span>
+                  <span v-for="g in r.stake?.groups || []" :key="g" class="own-group">{{ $t('company_ownership.in_group', { group: g }) }}</span>
+                </td>
+                <td translate="no">{{ r.party?.country }}</td>
+                <td>{{ stakeText(r.stake) }}</td>
+                <td class="own-date">
+                  {{ datesText(r.stake) }}
+                  <button
+                    v-if="datedStakes(r).length"
+                    type="button"
+                    class="own-toggle own-history-toggle"
+                    :aria-expanded="Boolean(history[rowKey(s.key, r, i)])"
+                    data-testid="ownership-history-toggle"
+                    @click="toggleHistory(rowKey(s.key, r, i))"
+                  >{{ history[rowKey(s.key, r, i)] ? $t('company_ownership.hide_dates') : $t('company_ownership.all_dates', { n: datedStakes(r).length }) }}</button>
+                </td>
+                <td>
+                  <a v-if="r.stake?.url" :href="r.stake.url" target="_blank" rel="noopener noreferrer" class="own-chip own-chip--link" data-testid="ownership-report-link">{{ sourceLabel(r.stake?.source_dataset) }}</a>
+                  <span v-else class="own-chip">{{ sourceLabel(r.stake?.source_dataset) }}</span>
+                </td>
+              </tr>
+              <tr v-if="history[rowKey(s.key, r, i)]" class="own-history" data-testid="ownership-history">
+                <td colspan="5">
+                  <table class="own-history-table">
+                    <thead>
+                      <tr>
+                        <th>{{ $t('company_ownership.col_date') }}</th>
+                        <th>{{ $t('company_ownership.col_stake') }}</th>
+                        <th>{{ $t('company_capital.col_shares') }}</th>
+                        <th>{{ $t('company_capital.col_document') }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="h in datedStakes(r)" :key="h.as_of" data-testid="ownership-history-row">
+                        <td class="own-date">{{ asOf(h) }}</td>
+                        <td>{{ stakeText({ pct_capital: h.pct_capital, pct_votes: h.pct_votes }) }}</td>
+                        <td>{{ h.shares != null ? fmtNumber(h.shares) : '' }}</td>
+                        <td><a v-if="h.url" :href="h.url" target="_blank" rel="noopener noreferrer">{{ $t('company_capital.pdf') }}</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </template>
           </tbody>
         </table>
         <p v-if="list(s.key).total > list(s.key).items.length" class="own-note">
@@ -352,6 +403,14 @@ const consolidation = (c) => (c === 'ultimate' ? t('company_ownership.ultimate')
 .own-former { margin-left: 6px; font-size: .75rem; color: var(--text-muted, #666); }
 .own-date { white-space: nowrap; }
 .own-chip { display: inline-block; font-size: .72rem; padding: 1px 6px; border-radius: 8px; background: var(--chip-bg, #eee); }
+.own-chip--link { color: inherit; text-decoration: underline; text-decoration-color: var(--link, #2563eb); }
+.own-group { display: block; font-size: .75rem; color: var(--text-muted, #666); }
+.own-history-toggle { display: block; margin-top: 2px; font-size: .78rem; }
+.own-history > td { padding: 0 8px 8px 24px; }
+.own-history-table { border-collapse: collapse; font-size: .82rem; }
+.own-history-table th { text-align: left; font-weight: 600; font-size: .75rem; color: var(--text-muted, #666); padding: 2px 10px 2px 0; }
+.own-history-table td { padding: 2px 10px 2px 0; }
+.own-history-table a { color: var(--link, #2563eb); }
 .own-note { font-size: .8rem; color: var(--text-muted, #666); margin: 4px 0 0; }
 .own-toggle { margin-top: 6px; font-size: .85rem; background: none; border: none; color: var(--link, #2563eb); cursor: pointer; padding: 0; }
 .own-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }

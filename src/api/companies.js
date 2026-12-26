@@ -20,3 +20,16 @@ export async function getCompanyOwnership(gmrId) {
   }
   return res.json()
 }
+
+/**
+ * A listed company's capital from its regulated filings (fontem-api
+ * GET /companies/:id/capital): shares and voting rights by date, the owners'
+ * tables of its annual reports, its buybacks. Each row links to its PDF page.
+ */
+export async function getCompanyCapital(gmrId) {
+  const res = await fetchRetrying(`${BASE}/${encodeURIComponent(gmrId)}/capital`)
+  if (!res.ok) {
+    throw await apiError(res)
+  }
+  return res.json()
+}

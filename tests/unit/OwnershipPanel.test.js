@@ -157,6 +157,60 @@ describe('OwnershipPanel', () => {
     }
   })
 
+  it("names INPI's partners by the role the register gives them", async () => {
+    const party = { kind: 'person', id: 'p-9', name: 'Anne Roux', country: null }
+    const role = 'Associé indéfiniment responsable'
+    api.getCompanyOwnership.mockResolvedValue({ ...DIOR,
+      owners: { total: 1, items: [{ party, via: 'dior', stake: { role, current: true, source_dataset: 'inpi-rne' } }] } })
+    const w = await mountPanel()
+    expect(w.find('[data-testid="ownership-owners-row"]').text()).toContain(role)
+  })
+
+  it("unfolds an owners' table stake by date, each linked to its page in the report", async () => {
+    const PDF = 'https://echanges.dila.gouv.fr/OPENDATA/AMF/'
+    const party = { kind: 'company', id: 'copernicus', name: 'Copernicus Wealth Management SA', country: null }
+    const stake = {
+      pct_capital: 6, pct_votes: 6, shares: 658392, as_of: '2021-12-31', year_only: false, current: true,
+      source_dataset: 'fr-info-financiere', groups: ['Concert Y'], url: `${PDF}a.pdf#page=164`,
+      history: [
+        { as_of: '2021-12-31', year_only: false, shares: 658392, pct_capital: 6, votes: null, pct_votes: 6, url: `${PDF}a.pdf#page=164` },
+        { as_of: '2019-12-31', year_only: true, shares: 620154, pct_capital: 8.98, votes: null, pct_votes: null, url: null },
+      ],
+    }
+    api.getCompanyOwnership.mockResolvedValue({ ...DIOR,
+      owners: { total: 2, items: [
+        { party, via: 'dior', stake },
+        { party: AGACHE, via: 'dior', stake: { pct_capital: 1, as_of: '2010-12-31', year_only: true, current: true,
+          source_dataset: 'fr-info-financiere' } },
+      ] } })
+    const w = await mountPanel()
+    const rows = w.findAll('[data-testid="ownership-owners-row"]')
+    expect(rows[0].text()).toContain('Annual report')
+    expect(rows[0].text()).toContain('counted in Concert Y')
+    expect(rows[0].find('[data-testid="ownership-report-link"]').attributes('href')).toBe(`${PDF}a.pdf#page=164`)
+    expect(rows[1].text()).toContain('as of 2010')           // a table dated by its year alone
+    expect(rows[1].text()).not.toContain('2010-12-31')
+    expect(rows[1].find('[data-testid="ownership-history-toggle"]').exists()).toBe(false)
+    expect(rows[1].find('[data-testid="ownership-report-link"]').exists()).toBe(false)
+
+    expect(w.find('[data-testid="ownership-history"]').exists()).toBe(false)
+    const toggle = rows[0].find('[data-testid="ownership-history-toggle"]')
+    expect(toggle.text()).toContain('All 2 dates')
+    await toggle.trigger('click')
+    const dated = w.findAll('[data-testid="ownership-history-row"]')
+    expect(dated).toHaveLength(2)
+    expect(dated[0].text()).toContain('2021-12-31')
+    expect(dated[0].text()).toContain('6% of capital')
+    expect(dated[0].text()).toContain('658,392')
+    expect(dated[0].find('a').attributes('href')).toBe(`${PDF}a.pdf#page=164`)
+    expect(dated[1].text()).toContain('2019')
+    expect(dated[1].text()).not.toContain('2019-12-31')
+    expect(dated[1].find('a').exists()).toBe(false)
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    await toggle.trigger('click')
+    expect(w.find('[data-testid="ownership-history"]').exists()).toBe(false)
+  })
+
   it('hides empty sections and names the sources', async () => {
     const w = await mountPanel()
     expect(w.find('[data-testid="ownership-board_seats"]').exists()).toBe(false)
