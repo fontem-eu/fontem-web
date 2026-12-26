@@ -31,98 +31,77 @@ describe('useTheme composable', () => {
     vi.restoreAllMocks()
   })
 
-  it('defaults to light when no localStorage entry and OS is light', () => {
+  it('defaults to dark when nothing is stored, whatever the OS prefers', () => {
+    mockMatchMedia(false)
     const { isDark, theme, init } = useTheme()
     init()
-    expect(theme.value).toBe('light')
+    expect(theme.value).toBe('dark')
+    expect(isDark.value).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+  })
+
+  it('stores nothing until the reader chooses', () => {
+    const { init } = useTheme()
+    init()
+    expect(localStorage.getItem('dargle-theme')).toBeNull()
+  })
+
+  it('respects a stored choice of light', () => {
+    localStorage.setItem('dargle-theme', 'light')
+    const { isDark, init } = useTheme()
+    init()
     expect(isDark.value).toBe(false)
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
-  it('applies dark mode when OS prefers dark (no saved preference)', () => {
-    mockMatchMedia(true)
+  it('respects a stored choice of dark', () => {
+    localStorage.setItem('dargle-theme', 'dark')
     const { isDark, init } = useTheme()
     init()
     expect(isDark.value).toBe(true)
-    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 
-  it('respects a saved "dark" preference over OS light preference', () => {
-    localStorage.setItem('gmr-theme', 'dark')
-    mockMatchMedia(false)
-    const { isDark, init } = useTheme()
-    init()
-    expect(isDark.value).toBe(true)
-    expect(document.documentElement.classList.contains('dark')).toBe(true)
-  })
-
-  it('respects a saved "light" preference over OS dark preference', () => {
+  it('ignores and clears the old key, which mixed choices with OS defaults', () => {
     localStorage.setItem('gmr-theme', 'light')
-    mockMatchMedia(true)
     const { isDark, init } = useTheme()
     init()
-    expect(isDark.value).toBe(false)
-    expect(document.documentElement.classList.contains('dark')).toBe(false)
+    expect(isDark.value).toBe(true)
+    expect(localStorage.getItem('gmr-theme')).toBeNull()
   })
 
-  it('toggles from light to dark', () => {
-    const { isDark, init, toggle } = useTheme()
+  it('falls back to the default for an unknown stored value', () => {
+    localStorage.setItem('dargle-theme', 'autumn')
+    const { theme, init } = useTheme()
     init()
-    expect(isDark.value).toBe(false)
-    toggle()
-    expect(isDark.value).toBe(true)
-    expect(document.documentElement.classList.contains('dark')).toBe(true)
-    expect(localStorage.getItem('gmr-theme')).toBe('dark')
+    expect(theme.value).toBe('dark')
+    expect(document.documentElement.classList.contains('autumn')).toBe(false)
   })
 
-  it('toggles from dark to light', () => {
-    localStorage.setItem('gmr-theme', 'dark')
+  it('toggles to light and remembers the choice', () => {
     const { isDark, init, toggle } = useTheme()
     init()
-    expect(isDark.value).toBe(true)
     toggle()
     expect(isDark.value).toBe(false)
     expect(document.documentElement.classList.contains('dark')).toBe(false)
-    expect(localStorage.getItem('gmr-theme')).toBe('light')
+    expect(localStorage.getItem('dargle-theme')).toBe('light')
+    toggle()
+    expect(isDark.value).toBe(true)
+    expect(localStorage.getItem('dargle-theme')).toBe('dark')
   })
 
-  it('persists the chosen theme in localStorage', () => {
-    const { init, toggle } = useTheme()
-    init()
-    expect(localStorage.getItem('gmr-theme')).toBe('light')
-    toggle()
-    expect(localStorage.getItem('gmr-theme')).toBe('dark')
-    toggle()
-    expect(localStorage.getItem('gmr-theme')).toBe('light')
-  })
-
-  it('defaults to light when matchMedia is undefined', () => {
+  it('works when matchMedia is undefined', () => {
     vi.stubGlobal('matchMedia', undefined)
     const { isDark, init } = useTheme()
     init()
-    expect(isDark.value).toBe(false)
-  })
-
-  // ── Migration from the retired "autumn" theme ────────────────
-
-  it('migrates a saved "autumn" preference to the new light theme', () => {
-    localStorage.setItem('gmr-theme', 'autumn')
-    const { theme, isDark, init } = useTheme()
-    init()
-    expect(theme.value).toBe('light')
-    expect(isDark.value).toBe(false)
-    // The retired .autumn class must not leak onto <html>
-    expect(document.documentElement.classList.contains('autumn')).toBe(false)
-    expect(document.documentElement.classList.contains('dark')).toBe(false)
-    // Migration persists: next read gets 'light', not 'autumn'
-    expect(localStorage.getItem('gmr-theme')).toBe('light')
+    expect(isDark.value).toBe(true)
   })
 
   it('setTheme ignores unknown names', () => {
     const { theme, setTheme, init } = useTheme()
     init()
-    setTheme('autumn')  // retired name is no longer accepted via setTheme
+    setTheme('autumn')
     setTheme('hot-pink')
-    expect(theme.value).toBe('light')
+    expect(theme.value).toBe('dark')
+    expect(localStorage.getItem('dargle-theme')).toBeNull()
   })
 })

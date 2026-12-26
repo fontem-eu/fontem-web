@@ -140,9 +140,9 @@ if (typeof document !== 'undefined') document.title = `${t('answers.index_title'
 .ai-question:hover { color: var(--accent); }
 .ai-summary { margin: 0.25rem 0; font-size: 0.9rem; opacity: 0.85; }
 .ai-meta, .ai-muted { font-size: 0.8rem; opacity: 0.7; margin: 0.2rem 0 0; }
-.ai-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--border); margin-right: 0.4rem; }
+.ai-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-right: 0.4rem; }
 .ai-badge--public { border-color: #2e7d32; color: #2e7d32; }
 .ai-badge--pending { border-color: #b26a00; color: #b26a00; }
 .ai-badge--removed { border-color: #c0392b; color: #c0392b; }
-.ai-more { margin-top: 1rem; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; color: var(--text); }
+.ai-more { margin-top: 1rem; background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.8rem; cursor: pointer; color: var(--text); }
 </style>

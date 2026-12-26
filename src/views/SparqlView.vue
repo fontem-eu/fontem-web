@@ -304,11 +304,11 @@ function cellIsIri(row, varName) {
 .sparql-hdr h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.25rem; }
 .sparql-sub { font-size: 0.9rem; color: var(--muted); margin: 0 0 1.75rem; line-height: 1.55; }
 
-.sparql-meta { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; background: var(--surface); margin-bottom: 2rem; }
+.sparql-meta { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; background: var(--surface); margin-bottom: 2rem; }
 .sparql-meta dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 1rem; margin: 0; font-size: 0.85rem; }
 .sparql-meta dt { color: var(--muted); font-weight: 600; }
 .sparql-meta dd { margin: 0; color: var(--text); }
-.sparql-meta code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.82rem; background: var(--bg); padding: 0.1rem 0.35rem; border-radius: 3px; }
+.sparql-meta code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg); padding: 0.1rem 0.35rem; border-radius: 3px; }
 
 /* ── Editor ───────────────────────────────────────────── */
 .sparql-editor-section { margin-bottom: 2rem; }
@@ -320,10 +320,10 @@ function cellIsIri(row, varName) {
   min-height: 14rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.5;
   tab-size: 2;
@@ -333,22 +333,22 @@ function cellIsIri(row, varName) {
 .sparql-editor:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
 .sparql-editor:disabled { opacity: 0.6; cursor: progress; }
 .sparql-actions { display: flex; align-items: center; gap: 0.6rem; margin: 0.75rem 0 1rem; }
-.sparql-run-btn { padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: var(--accent, #0a66c2); color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.sparql-run-btn { padding: 0.5rem 1rem; border: 0; border-radius: var(--radius); background: var(--cta); color: var(--on-cta); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .sparql-run-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.sparql-clear-btn { padding: 0.5rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+.sparql-clear-btn { padding: 0.5rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: 0.85rem; cursor: pointer; }
 .sparql-clear-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .sparql-elapsed { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
 
-.sparql-error { padding: 0.75rem 1rem; border-radius: 6px; background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.25); color: #b91c1c; font-size: 0.85rem; }
-.sparql-results-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.sparql-error { padding: 0.75rem 1rem; border-radius: var(--radius); background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.25); color: #b91c1c; font-size: 0.85rem; }
+.sparql-results-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .sparql-results-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-.sparql-results-table th { text-align: left; padding: 0.5rem 0.75rem; background: var(--bg); color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
-.sparql-results-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; font-family: ui-monospace, 'SF Mono', Menlo, monospace; word-break: break-word; }
+.sparql-results-table th { text-align: left; padding: 0.5rem 0.75rem; background: var(--bg); color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); font-family: var(--font-mono); }
+.sparql-results-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; font-family: var(--font-mono); word-break: break-word; }
 .sparql-results-table tr:last-child td { border-bottom: none; }
 .sparql-iri { color: var(--accent); text-decoration: none; }
 .sparql-iri:hover { text-decoration: underline; }
 .sparql-empty { color: var(--muted); padding: 1rem; text-align: center; }
-.sparql-results-empty { padding: 1rem; border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.sparql-results-empty { padding: 1rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: 0.85rem; text-align: center; }
 
 /* ── Examples ─────────────────────────────────────────── */
 .sparql-examples h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.4rem; }
@@ -356,8 +356,8 @@ function cellIsIri(row, varName) {
 .sparql-example { border-left: 2px solid var(--accent, #0a66c2); padding-left: 1rem; margin-bottom: 1.75rem; }
 .sparql-example-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.25rem; }
 .sparql-example-header h3 { font-size: 0.95rem; font-weight: 600; margin: 0; }
-.sparql-example-load { padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--accent); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+.sparql-example-load { padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--accent); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
 .sparql-example-load:hover { border-color: var(--accent); }
 .sparql-example-desc { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.5rem; }
-.sparql-example pre { margin: 0; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow-x: auto; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.78rem; line-height: 1.5; }
+.sparql-example pre { margin: 0; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; }
 </style>

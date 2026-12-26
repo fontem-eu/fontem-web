@@ -169,7 +169,7 @@ watch(() => props.modelValue, () => {
   flex-wrap: wrap;
   gap: 0.4rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   padding: 0.4rem;
   min-height: 2.4rem;
@@ -182,7 +182,7 @@ watch(() => props.modelValue, () => {
   background: var(--accent-bg, rgba(10, 102, 194, 0.12));
   color: var(--accent, #0a66c2);
   padding: 0.18rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -217,7 +217,7 @@ watch(() => props.modelValue, () => {
   z-index: 10;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   max-height: 14rem;
   overflow-y: auto;
@@ -237,7 +237,7 @@ watch(() => props.modelValue, () => {
   text-align: left;
 }
 .suggestion-btn:hover { background: var(--accent-bg, rgba(10, 102, 194, 0.08)); }
-.suggestion-tag { font-family: monospace; }
+.suggestion-tag { font-family: var(--font-mono); }
 .suggestion-count { color: var(--muted); font-size: 0.75rem; }
 
 .cap-hint { font-size: 0.75rem; color: var(--muted); margin: 0; }

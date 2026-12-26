@@ -185,7 +185,7 @@ function decline() {
 }
 .ccb-btn {
   padding: 0.45rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -200,9 +200,9 @@ function decline() {
   background: var(--bg);
 }
 .ccb-btn--accept {
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  color: #fff;
+  background: var(--cta);
+  border: 1px solid var(--cta);
+  color: var(--on-cta);
 }
 .ccb-btn--accept:hover {
   opacity: 0.9;

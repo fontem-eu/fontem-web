@@ -45,7 +45,7 @@ const view = ref('summary')
 <style scoped>
 .fs-views { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.75rem; }
 .fs-view {
-  font: inherit; font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 0.35rem;
+  font: inherit; font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: var(--radius);
   border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer;
 }
 .fs-view--on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }

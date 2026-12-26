@@ -331,7 +331,7 @@ type="button" class="composer__send" :disabled="!appeal.note.trim()"
 .composer { display: flex; flex-direction: column; gap: 0.45rem; }
 .composer__title, .composer__body, .composer__appeal textarea {
   width: 100%; box-sizing: border-box; padding: 0.5rem 0.6rem; font: inherit; font-size: 0.9rem;
-  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
 }
 .composer__title { font-weight: 600; }
 .composer__body { resize: vertical; min-height: 4rem; }
@@ -350,8 +350,8 @@ type="button" class="composer__send" :disabled="!appeal.note.trim()"
 .composer__actions { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-end; }
 .composer__count { font-size: 0.7rem; color: var(--muted); margin-right: auto; }
 .composer__send {
-  padding: 0.35rem 0.9rem; border: 1px solid var(--accent); background: var(--accent);
-  color: var(--bg); border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+  padding: 0.35rem 0.9rem; border: 1px solid var(--cta); background: var(--cta);
+  color: var(--bg); border-radius: var(--radius); font-size: 0.85rem; cursor: pointer;
 }
 .composer__send:disabled { opacity: 0.5; cursor: default; }
 .composer__cancel, .composer__link {
@@ -368,13 +368,13 @@ type="button" class="composer__send" :disabled="!appeal.note.trim()"
   border-radius: 50%; animation: composer-spin 0.9s linear infinite;
 }
 @keyframes composer-spin { to { transform: rotate(360deg); } }
-.composer__outcome { font-size: 0.85rem; padding: 0.6rem 0.75rem; border-radius: 6px; border: 1px solid var(--border); }
+.composer__outcome { font-size: 0.85rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); border: 1px solid var(--border); }
 .composer__outcome p { margin: 0 0 0.35rem; }
 .composer__outcome--blocked { border-color: var(--negative); }
 .composer__reason { font-style: italic; }
 .composer__chip {
   display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.45rem; margin-right: 0.3rem;
-  border: 1px solid var(--border); border-radius: 999px; color: var(--muted);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--muted);
 }
 .composer__appeal { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.35rem; }
 @media (prefers-reduced-motion: reduce) { .composer__spinner { animation: none; } }

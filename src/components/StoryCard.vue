@@ -18,7 +18,7 @@ import UnseenDot from './UnseenDot.vue'
  *   byline    who wrote it
  *
  * A briefing item is produced by a query; a story is written by a
- * person. The plum rule in the margin is reserved for the latter and no
+ * person. The gold rule in the margin is reserved for the latter and no
  * briefing group may use it, so the colour alone answers "did someone
  * write this?". The ◆ and the word "Data story" carry the same answer
  * for a reader who cannot use the colour.

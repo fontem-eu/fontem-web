@@ -402,7 +402,7 @@ const consolidation = (c) => (c === 'ultimate' ? t('company_ownership.ultimate')
 .own-row--former { opacity: .6; }
 .own-former { margin-left: 6px; font-size: .75rem; color: var(--text-muted, #666); }
 .own-date { white-space: nowrap; }
-.own-chip { display: inline-block; font-size: .72rem; padding: 1px 6px; border-radius: 8px; background: var(--chip-bg, #eee); }
+.own-chip { display: inline-block; font-size: .72rem; padding: 1px 6px; border-radius: var(--radius); background: var(--chip-bg, #eee); }
 .own-chip--link { color: inherit; text-decoration: underline; text-decoration-color: var(--link, #2563eb); }
 .own-group { display: block; font-size: .75rem; color: var(--text-muted, #666); }
 .own-history-toggle { display: block; margin-top: 2px; font-size: .78rem; }

@@ -192,14 +192,14 @@ function formatDate(dateStr) {
   padding: 0.4rem 0.85rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   color: var(--muted);
   cursor: pointer;
 }
 .mod-tab.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 .mod-error {
@@ -246,7 +246,7 @@ function formatDate(dateStr) {
 .mod-action-btn {
   padding: 0.35rem 0.7rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.8rem;
   cursor: pointer;
   color: #fff;

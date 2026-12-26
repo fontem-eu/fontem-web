@@ -52,13 +52,13 @@ const hl = HighlightStyle.define([
 ])
 
 const theme = EditorView.theme({
-  '&': { fontSize: '0.85rem', backgroundColor: 'var(--bg)', color: 'var(--text)', borderRadius: '8px' },
+  '&': { fontSize: '0.85rem', backgroundColor: 'var(--bg)', color: 'var(--text)', borderRadius: 'var(--radius)' },
   '&.cm-focused': { outline: '1px solid var(--accent)' },
-  '.cm-content': { fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', padding: '0.6rem 0' },
+  '.cm-content': { fontFamily: 'var(--font-mono)', padding: '0.6rem 0' },
   '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--muted)', border: 'none' },
   '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--accent) 6%, transparent)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent' },
-  '.cm-tooltip': { backgroundColor: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text)' },
+  '.cm-tooltip': { backgroundColor: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', color: 'var(--text)' },
   '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: 'color-mix(in srgb, var(--accent) 22%, transparent)', color: 'var(--text)' },
   '.cm-completionIcon': { paddingRight: '1.1em', opacity: '0.8' },
   '.cm-completionDetail': { color: 'var(--muted)', fontStyle: 'normal', marginLeft: '0.6em' },
@@ -196,7 +196,7 @@ watch(() => props.lang, async (lang) => {
 .qeditor {
   --cm-kw: #7c3aed; --cm-entity: #0369a1; --cm-prop: #0e7490; --cm-str: #15803d;
   --cm-num: #b45309; --cm-cmt: #6b7280; --cm-var: var(--text); --cm-fn: #9333ea; --cm-punct: var(--muted);
-  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
   background: var(--bg);
 }
 .qeditor :deep(.cm-editor) { max-height: 22rem; }

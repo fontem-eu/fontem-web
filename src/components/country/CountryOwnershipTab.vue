@@ -193,7 +193,7 @@ v-for="f in foreign" :key="f.country" class="co-bar co-bar-foreign"
 .co-err { color: #dc2626; }
 .co-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
 .co-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .co-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .co-kpi-label, .co-kpi-sub { font-size: 0.78rem; color: var(--muted); }
 .co-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
@@ -204,7 +204,7 @@ v-for="f in foreign" :key="f.country" class="co-bar co-bar-foreign"
 .co-name { color: inherit; }
 .co-where { color: var(--muted); font-size: 0.78rem; }
 .co-chip { font-size: 0.7rem; color: var(--muted); padding: 0 0.35rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 999px; white-space: nowrap; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius-sm); white-space: nowrap; }
 .co-bar-track { height: 0.7rem; background: var(--surface-2, rgba(127, 127, 127, 0.1)); border-radius: 4px; }
 .co-bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; min-width: 2px; }
 .co-bar-value { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }

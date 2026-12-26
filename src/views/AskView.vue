@@ -137,7 +137,7 @@ onMounted(() => {
 .ask-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
 .ask-field textarea, .ask-field input {
   font: inherit; font-weight: 400; padding: 0.5rem 0.6rem; border: 1px solid var(--border);
-  border-radius: 8px; background: var(--bg); color: var(--text); box-sizing: border-box; width: 100%;
+  border-radius: var(--radius); background: var(--bg); color: var(--text); box-sizing: border-box; width: 100%;
 }
 .ask-field textarea { resize: vertical; }
 .ask-note { font-size: 0.88rem; opacity: 0.85; margin: 0; }
@@ -145,8 +145,8 @@ onMounted(() => {
 .ask-source-url { overflow-wrap: anywhere; opacity: 0.8; }
 .ask-link { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.85rem; text-decoration: underline; padding: 0; }
 .ask-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.ask-btn { align-self: flex-start; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer; color: var(--text); font-size: 0.92rem; }
-.ask-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.ask-btn { align-self: flex-start; background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.9rem; cursor: pointer; color: var(--text); font-size: 0.92rem; }
+.ask-btn--primary { background: var(--cta); border-color: var(--cta); color: var(--on-cta); font-weight: 600; }
 .ask-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .ask-asked-quote { margin: 0 0 1rem; padding: 0.4rem 0.8rem; border-left: 3px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.9; }
 </style>

@@ -131,23 +131,23 @@ onMounted(load)
 </template>
 
 <style scoped>
-.mt-card { border: 1px solid var(--bezel-border); border-radius: 10px; padding: 1rem; margin-block: 1rem; }
+.mt-card { border: 1px solid var(--bezel-border); border-radius: var(--radius); padding: 1rem; margin-block: 1rem; }
 .mt-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.35rem; }
 .mt-intro { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.8rem; }
-.mt-fresh { border: 1px solid var(--accent); border-radius: 8px; padding: 0.7rem; margin-bottom: 0.9rem; }
+.mt-fresh { border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.7rem; margin-bottom: 0.9rem; }
 .mt-fresh-warn { font-size: 0.82rem; margin: 0 0 0.5rem; font-weight: 600; }
 .mt-token { display: block; word-break: break-all; font-size: 0.8rem; padding: 0.5rem;
-            background: var(--bezel); border-radius: 6px; margin-bottom: 0.5rem; }
+            background: var(--bezel); border-radius: var(--radius); margin-bottom: 0.5rem; }
 .mt-fresh-actions { display: flex; gap: 0.4rem; }
 .mt-list { list-style: none; padding: 0; margin: 0 0 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
 .mt-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-           padding: 0.5rem 0.6rem; border: 1px solid var(--bezel-border); border-radius: 8px; }
+           padding: 0.5rem 0.6rem; border: 1px solid var(--bezel-border); border-radius: var(--radius); }
 .mt-meta { color: var(--muted); font-size: 0.78rem; margin-left: 0.5rem; }
 .mt-empty { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.9rem; }
 .mt-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .mt-input { flex: 1; min-width: 12rem; padding: 0.45rem 0.55rem; border: 1px solid var(--bezel-border);
-            border-radius: 7px; background: var(--bg); color: var(--text); }
-.mt-btn { padding: 0.45rem 0.8rem; border-radius: 7px; border: 1px solid var(--bezel-border);
+            border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.mt-btn { padding: 0.45rem 0.8rem; border-radius: var(--radius); border: 1px solid var(--bezel-border);
           background: transparent; color: var(--text); cursor: pointer; }
 .mt-primary { border-color: var(--accent); }
 .mt-btn[disabled] { opacity: 0.6; cursor: default; }

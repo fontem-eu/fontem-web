@@ -55,13 +55,13 @@ const title = computed(() => props.vote.procedures?.[0]?.title || props.vote.tit
 li:first-child > .vr { border-top: 0; }
 .vr-position {
   flex: none; align-self: flex-start; min-width: 5.2rem; text-align: center; padding: 0.15rem 0.5rem;
-  border: 1px solid currentColor; border-radius: 6px; font-size: 0.8rem; font-weight: 700;
+  border: 1px solid currentColor; border-radius: var(--radius); font-size: 0.8rem; font-weight: 700;
 }
 .vr-position--for { color: #2d7a3e; }
 .vr-position--against { color: #b03030; }
 .vr-position--abstention { color: var(--muted); }
-:global(.dark) .vr-position--for { color: #7cc98d; }
-:global(.dark) .vr-position--against { color: #f09a9a; }
+:global(.dark .vr-position--for) { color: #7cc98d; }
+:global(.dark .vr-position--against) { color: #f09a9a; }
 .vr-body { min-width: 0; }
 .vr-title { margin: 0; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .vr-line { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0.2rem 0 0; font-size: 0.83rem; color: var(--muted); }

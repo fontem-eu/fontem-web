@@ -22,7 +22,7 @@ const number = (n) => new Intl.NumberFormat(locale.value).format(n)
 </template>
 
 <style scoped>
-.dr { border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; background: var(--surface, transparent); }
+.dr { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem; background: var(--surface, transparent); }
 .dr-title { font-weight: 600; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
 .dr-title:hover { color: var(--accent); text-decoration: underline; }
 .dr-line { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--muted); }

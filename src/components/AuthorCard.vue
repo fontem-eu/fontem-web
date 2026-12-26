@@ -46,7 +46,7 @@ const avatarPosition = `${props.author.avatar_x ?? 50}% ${props.author.avatar_y 
 .author-card {
   display: flex; gap: 1rem; align-items: flex-start;
   margin: 2.5rem 0 1rem; padding: 1.25rem;
-  border: 1px solid var(--border); border-radius: 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface, transparent);
 }
 .author-card-avatar { flex: 0 0 auto; display: inline-flex; }

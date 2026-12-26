@@ -261,39 +261,39 @@ async function deleteInv(content) {
 .invd-back { font-size: 0.85rem; color: var(--accent); text-decoration: none; }
 .invd-header { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0 0.25rem; }
 .invd-header h1 { font-size: 1.3rem; font-weight: 700; }
-.invd-role { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.invd-role { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.15rem 0.6rem; }
 .invd-desc { color: var(--muted); margin-bottom: 1.5rem; }
 .invd-error { color: #dc2626; padding: 0.5rem 0; }
 .invd-msg { color: var(--muted); padding: 1rem 0; }
 .invd-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
 .invd-members { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
-.invd-member { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; }
+.invd-member { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); }
 .invd-member-id { font-weight: 600; color: var(--text); }
 .invd-member-role { font-size: 0.7rem; color: var(--accent); }
 .invd-cap { font-size: 0.72rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.25rem; }
 .invd-remove { margin-left: auto; border: none; background: none; color: #dc2626; font-size: 1.1rem; cursor: pointer; }
 .invd-invite { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.5rem; border-top: 1px solid var(--border); }
 .invd-input { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.85rem; }
-.inv-primary { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
+.inv-primary { background: var(--cta); color: var(--on-cta); border: none; border-radius: var(--radius); padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
 .invd-empty { color: var(--muted); font-size: 0.85rem; }
 .invd-stories { list-style: none; padding: 0; margin: 0; }
 .invd-story { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; }
 .invd-story-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .invd-role-select { font-size: 0.8rem; padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
-.invd-delete-btn { margin-left: auto; border: 1px solid var(--border); background: none; color: #dc2626; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; font-size: 0.8rem; }
-.invd-confirm { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #dc2626; border-radius: 6px; font-size: 0.85rem; }
-.invd-danger { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
+.invd-delete-btn { margin-left: auto; border: 1px solid var(--border); background: none; color: #dc2626; border-radius: var(--radius); padding: 0.3rem 0.7rem; cursor: pointer; font-size: 0.8rem; }
+.invd-confirm { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #dc2626; border-radius: var(--radius); font-size: 0.85rem; }
+.invd-danger { background: #dc2626; color: #fff; border: none; border-radius: var(--radius); padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
 .invd-cancel { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.82rem; }
 .invd-viz-type { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; margin-right: 0.4rem; }
 .invd-dps { display: flex; flex-direction: column; gap: 1.1rem; }
-.invd-dp { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; background: var(--surface); }
+.invd-dp { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem; background: var(--surface); }
 .invd-dp-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
 .invd-dp-link { font-weight: 700; color: var(--text); text-decoration: none; }
 .invd-dp-link:hover { color: var(--accent); text-decoration: underline; }
 .invd-dp-meta { font-size: 0.76rem; color: var(--muted); flex: 1; }
-.invd-dp-detach { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 0.75rem; padding: 0.15rem 0.5rem; cursor: pointer; }
+.invd-dp-detach { background: none; border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted); font-size: 0.75rem; padding: 0.15rem 0.5rem; cursor: pointer; }
 .invd-dp-detach:hover { color: #dc2626; border-color: #dc262655; }
 .invd-dp-plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; }
-.invd-dp-plot { margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem; background: var(--bg); }
+.invd-dp-plot { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem; background: var(--bg); }
 .invd-dp-plot-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
 </style>

@@ -443,19 +443,19 @@ watch(uiLang, () => load())
 <style scoped>
 .ep { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
 .ep-msg { color: var(--muted); padding: 2rem 0; }
-.ep-retry { margin-left: 0.5rem; font: inherit; border: 1px solid var(--border); border-radius: 0.35rem; background: none; color: var(--text); cursor: pointer; }
+.ep-retry { margin-left: 0.5rem; font: inherit; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; }
 .ep-head { margin: 0 0 0.75rem; }
 .ep-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--muted); margin: 0 0 0.2rem; }
 .ep-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .ep-title { font-size: 1.65rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
 .ep-copy {
   flex: 0 0 auto; font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; margin-top: 0.3rem;
-  border: 1px solid var(--border); border-radius: 0.35rem; background: none; color: var(--muted); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--muted); cursor: pointer;
 }
 .ep-sub { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .ep-sub a { color: var(--accent); text-decoration: none; }
 .ep-sanctioned {
-  display: inline-block; margin: 0.6rem 0 0; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.82rem;
+  display: inline-block; margin: 0.6rem 0 0; padding: 0.2rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.82rem;
   border: 1px solid color-mix(in srgb, var(--negative) 60%, transparent);
   background: color-mix(in srgb, var(--negative) 10%, transparent);
 }

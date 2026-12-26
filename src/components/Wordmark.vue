@@ -1,14 +1,16 @@
 <script setup>
 /**
- * The Dargle wordmark — two-tone, theme-aware.
+ * The Dargle wordmark — two-tone, theme-aware, set in title case
+ * ("Dargle", Manrope 700) since the 2026-12-26 redesign; the all-caps
+ * DARGLE in Inter 800 it replaced read as austere.
  *
  * The split is not decorative and not a syllable break: the three
  * groups spell the motto's initials.
  *
- *     D        ARG        LE
+ *     D        arg        le
  *     Discover  ARGue     Learn · Enjoy
  *
- * So `ARG` carries the second colour — argument is the middle of the
+ * So `arg` carries the second colour — argument is the middle of the
  * name and the middle of the idea — while `D` and `LE` share the first.
  * Read the coloured groups and you have read the motto.
  *
@@ -30,7 +32,7 @@
  * so the mark adapts to light and dark without per-theme markup.
  *
  * The wrapper carries the accessible name and the three spans are
- * aria-hidden, or a screen reader reads out "D, ARG, LE". The letters are
+ * aria-hidden, or a screen reader reads out "D, arg, le". The letters are
  * mustache literals under translate="no": a name, not platform text.
  */
 defineProps({
@@ -44,14 +46,15 @@ defineProps({
     <span class="wordmark-a" aria-hidden="true">{{ 'D' }}</span><span
       class="wordmark-b"
       aria-hidden="true"
-    >{{ 'ARG' }}</span><span class="wordmark-a" aria-hidden="true">{{ 'LE' }}</span>
+    >{{ 'arg' }}</span><span class="wordmark-a" aria-hidden="true">{{ 'le' }}</span>
   </span>
 </template>
 
 <style scoped>
 .wordmark {
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
   user-select: none;
@@ -60,13 +63,12 @@ defineProps({
 .wordmark-b { color: var(--brand-secondary); }
 
 .wordmark--sm {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 .wordmark--lg {
-  font-size: 2.5rem;
-  letter-spacing: -0.02em;
+  font-size: 2.75rem;
 }
 @media (min-width: 640px) {
-  .wordmark--lg { font-size: 3rem; }
+  .wordmark--lg { font-size: 3.25rem; }
 }
 </style>

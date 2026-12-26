@@ -1005,7 +1005,7 @@ async function save({ quiet = false } = {}) {
   flex-shrink: 0;
   padding: 0.3rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -1015,9 +1015,9 @@ async function save({ quiet = false } = {}) {
 .kebab-btn:hover { border-color: var(--accent); color: var(--accent); }
 .region-meta { position: relative; font-size: 0.8rem; }
 .region-summary { cursor: pointer; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); list-style: none; white-space: nowrap; }
-.region-picker-wrap { position: absolute; z-index: 20; margin-top: 0.3rem; width: 240px; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.region-picker-wrap { position: absolute; z-index: 20; margin-top: 0.3rem; width: 240px; padding: 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
 .visibility-select { padding: 0.35rem 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.8rem; border-radius: 4px; }
-.save-btn { padding: 0.4rem 1rem; background: var(--accent); color: #fff; border: none; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
+.save-btn { padding: 0.4rem 1rem; background: var(--cta); color: var(--on-cta); border: none; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
 .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .error-bar { padding: 0.5rem 0.75rem; margin-bottom: 1rem; background: #fee2e2; color: #991b1b; border-radius: 4px; font-size: 0.8rem; }
 .stale-bar {
@@ -1049,7 +1049,7 @@ async function save({ quiet = false } = {}) {
 .tag-editor-slot { margin-bottom: 1.2rem; }
 .abstract-input:focus { border-color: var(--accent); }
 
-.editor-body { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); min-height: 400px; overflow: hidden; }
+.editor-body { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-height: 400px; overflow: hidden; }
 /* Two-column layout under the toolbar: editor on the left, chapter
    rail on the right. Rail collapses below 1024 px (its own media
    query). `min-width: 0` keeps the editor from blowing past the
@@ -1077,7 +1077,7 @@ async function save({ quiet = false } = {}) {
 
 /* Modal */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; width: 90%; max-width: 400px; }
+.modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; width: 90%; max-width: 400px; }
 .modal-content h3 { margin: 0 0 1rem; font-size: 1rem; color: var(--text); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
 .modal-actions button { padding: 0.35rem 0.75rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.8rem; border-radius: 4px; cursor: pointer; }
@@ -1115,7 +1115,7 @@ async function save({ quiet = false } = {}) {
     padding: 0.6rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
   }
   /* Full-width, left-aligned controls inside the dropdown panel. */

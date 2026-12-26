@@ -145,7 +145,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
   min-width: 160px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   padding: 4px 0;
 }

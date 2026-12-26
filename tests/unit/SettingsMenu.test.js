@@ -86,7 +86,7 @@ describe('SettingsMenu', () => {
     await openMenu(w)
     inMenu('[data-testid="settings-theme"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
-    expect(['light', 'dark']).toContain(localStorage.getItem('gmr-theme'))
+    expect(['light', 'dark']).toContain(localStorage.getItem('dargle-theme'))
   })
 
   it('carries no account rows — identity lives in ProfileMenu', async () => {

@@ -119,7 +119,7 @@ async function copyLink() {
 
 <style scoped>
 .vis {
-  border: 1px solid var(--border); border-radius: 12px; padding: 0.65rem 0.85rem; margin: 0.75rem 0;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0.65rem 0.85rem; margin: 0.75rem 0;
   background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .vis--public { border-color: #2e7d32; background: color-mix(in srgb, #2e7d32 7%, transparent); }
@@ -135,9 +135,9 @@ async function copyLink() {
 .vis-actions { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; margin-left: auto; }
 .vis-btn {
   display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid var(--border);
-  border-radius: 8px; padding: 0.4rem 0.75rem; cursor: pointer; color: var(--text); font: inherit; font-size: 0.88rem;
+  border-radius: var(--radius); padding: 0.4rem 0.75rem; cursor: pointer; color: var(--text); font: inherit; font-size: 0.88rem;
 }
-.vis-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.vis-btn--primary { background: var(--cta); border-color: var(--cta); color: var(--on-cta); font-weight: 600; }
 .vis-btn:disabled { opacity: 0.6; cursor: progress; }
 .vis-confirm { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
 .vis-confirm p { margin: 0.3rem 0 0.6rem; line-height: 1.45; }

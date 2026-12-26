@@ -228,21 +228,21 @@ watch(uiLang, () => {
 .pt-section { margin-bottom: 2rem; }
 .pt-section-title { font-size: 1.15rem; margin: 0 0 0.75rem; }
 .pt-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.pt-card { border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; background: var(--surface, transparent); }
+.pt-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem; background: var(--surface, transparent); }
 .pt-title { font-weight: 600; color: var(--text); text-decoration: none; }
 .pt-title:hover { color: var(--accent); text-decoration: underline; }
 .pt-summary { margin: 0.3rem 0 0; color: var(--text); font-size: 0.9rem; line-height: 1.45; }
 .pt-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.85rem; align-items: center; }
 .pt-badge {
   text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.03em;
-  border: 1px solid var(--border); border-radius: 6px; padding: 0.1rem 0.4rem; opacity: 0.85;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0.1rem 0.4rem; opacity: 0.85;
 }
 .pt-badge[data-status="ANSWERED"] { border-color: var(--accent); color: var(--accent); }
 .pt-supporters { font-variant-numeric: tabular-nums; }
 .pt-date, .pt-status { opacity: 0.65; }
 .pt-more {
   margin-top: 1rem; width: 100%; background: none; border: 1px solid var(--border);
-  border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; color: var(--text); font-size: 0.88rem;
+  border-radius: var(--radius); padding: 0.5rem 0.75rem; cursor: pointer; color: var(--text); font-size: 0.88rem;
 }
 .pt-more:disabled { opacity: 0.5; cursor: not-allowed; }
 .pt-all { display: inline-block; margin-top: 1rem; color: var(--accent); }

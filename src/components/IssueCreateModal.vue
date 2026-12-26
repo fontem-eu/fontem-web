@@ -166,7 +166,7 @@ function onBackdrop(e) {
 .icm-modal {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1.5rem;
   width: 100%;
   max-width: 560px;
@@ -214,7 +214,7 @@ function onBackdrop(e) {
   width: 100%;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
@@ -241,17 +241,17 @@ function onBackdrop(e) {
   padding: 0.45rem 0.85rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--text);
   font-size: 0.85rem;
   cursor: pointer;
 }
 .icm-submit {
   padding: 0.45rem 0.85rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   cursor: pointer;
 }

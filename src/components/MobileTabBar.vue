@@ -138,7 +138,7 @@ function more() {
   align-items: center;
   justify-content: center;
   padding: 0.18rem 0.95rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   transition: background 0.15s ease;
 }
 .tab.active .tab-icon {
@@ -157,6 +157,6 @@ function more() {
 .tab:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 </style>

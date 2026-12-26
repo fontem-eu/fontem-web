@@ -157,8 +157,8 @@ function formatDate(dateStr) {
 }
 .issues-raise-btn {
   padding: 0.5rem 1rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
   border-radius: 4px;
   font-size: 0.85rem;
@@ -185,7 +185,7 @@ function formatDate(dateStr) {
 }
 .issues-tab.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 .issues-error {
@@ -230,7 +230,7 @@ function formatDate(dateStr) {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
 }
 .pill-open { background: #dbeafe; color: #1d4ed8; }

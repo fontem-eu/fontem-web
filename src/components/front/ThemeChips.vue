@@ -59,12 +59,12 @@ const chips = computed(() => props.codes
 .themes-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .theme-chip {
   display: inline-block; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--surface, transparent); color: var(--text); font-size: 0.85rem; text-decoration: none;
 }
 .theme-chip:hover { border-color: var(--accent); color: var(--accent); }
 .theme-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theme-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+.theme-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* A phone gets one row it can swipe, not a column of chips. */
 @media (max-width: 599px) {
   .themes-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.15rem; }

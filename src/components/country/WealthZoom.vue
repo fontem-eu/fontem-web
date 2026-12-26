@@ -208,7 +208,7 @@ const isHovered = (level, row) => hover.value?.level === level.key && hover.valu
 .wz-band polygon { fill: currentColor; opacity: 0.16; }
 .wz-tip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); z-index: 5;
   display: flex; flex-direction: column; gap: 0.1rem; white-space: nowrap; pointer-events: none;
-  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text);
   padding: 0.35rem 0.55rem; font-size: 0.75rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   font-variant-numeric: tabular-nums; }
 .wz-tip-head { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }

@@ -305,7 +305,7 @@ async function saveToInvestigation(investigationId) {
   gap: 2px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 .pocket-menu-item {
@@ -354,7 +354,7 @@ async function saveToInvestigation(investigationId) {
 .pocket-prompt-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1.25rem;
   width: 90%;
   max-width: 340px;
@@ -395,7 +395,7 @@ async function saveToInvestigation(investigationId) {
   background: var(--surface);
   color: var(--text);
 }
-.pocket-confirm { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pocket-confirm { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
 .pocket-inv-list { list-style: none; padding: 0; margin: 0.5rem 0; max-height: 240px; overflow-y: auto; }
 .pocket-inv-item { display: block; width: 100%; text-align: left; padding: 0.4rem 0.6rem; border: none; background: transparent; color: var(--text); border-radius: 4px; cursor: pointer; font-size: 0.82rem; }
 .pocket-inv-item:hover { background: var(--bg); color: var(--accent); }

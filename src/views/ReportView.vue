@@ -680,12 +680,12 @@ function parseSectionContent(content) {
   padding: 0.55rem 0.8rem;
   border: 1px solid #f59e0b;
   border-left-width: 4px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: #fef3c7;
   color: #92400e;
   font-size: 0.87rem;
 }
-:global(html.dark) .stale-translation {
+:global(html.dark .stale-translation) {
   background: #451a03;
   color: #fbbf24;
   border-color: #b45309;

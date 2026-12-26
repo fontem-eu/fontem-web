@@ -138,11 +138,11 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   margin: 0 0 0.75rem; font-size: 0.85rem;
 }
 .comms-controls label { color: var(--muted); }
-.comms-controls select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: inherit; }
+.comms-controls select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: inherit; }
 .comms-actions { margin-left: auto; display: flex; gap: 1rem; }
 .comms-controls a { color: var(--accent); }
 .comms-video {
-  width: 100%; max-width: 100%; border-radius: 10px; display: block;
+  width: 100%; max-width: 100%; border-radius: var(--radius); display: block;
   border: 1px solid var(--border); background: #000; aspect-ratio: 16 / 9;
 }
 </style>

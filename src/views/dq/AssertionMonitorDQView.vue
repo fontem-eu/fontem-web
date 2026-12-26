@@ -180,11 +180,11 @@ v-for="run in job.runs" :key="run.run_id"
 .dq-stats { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .dq-section { margin: 1.5rem 0; }
 .dq-section h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
-.dq-alert { padding: 0.6rem 0.9rem; border-radius: 6px; font-size: 0.85rem; border: 1px solid var(--border); }
+.dq-alert { padding: 0.6rem 0.9rem; border-radius: var(--radius); font-size: 0.85rem; border: 1px solid var(--border); }
 .dq-alert-ok { background: color-mix(in srgb, #2da44e 10%, transparent); }
-.am-row { border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; }
+.am-row { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; }
 .am-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
-.am-chip { font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; text-transform: uppercase; font-weight: 700; }
+.am-chip { font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm); text-transform: uppercase; font-weight: 700; }
 .am-chip-block { background: color-mix(in srgb, #cf222e 15%, transparent); color: #cf222e; }
 .am-chip-warn { background: color-mix(in srgb, #bf8700 15%, transparent); color: #bf8700; }
 .am-fam { font-size: 0.75rem; color: var(--muted); }
@@ -192,7 +192,7 @@ v-for="run in job.runs" :key="run.run_id"
 .am-desc { font-size: 0.82rem; color: var(--muted); margin: 0.35rem 0; }
 .am-obs { font-size: 0.75rem; }
 .am-chip-ok { background: color-mix(in srgb, #2da44e 15%, transparent); color: #2da44e; }
-.am-lag { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 0.5rem; }
+.am-lag { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.9rem; margin-bottom: 0.5rem; }
 .am-lag-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
 .am-num { font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 600; }
 .am-num-ok { color: var(--muted); }

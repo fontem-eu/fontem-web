@@ -7,7 +7,7 @@
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem 0.9rem;
   max-width: min(22rem, calc(100vw - 2rem));
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
@@ -39,7 +39,7 @@
   font: inherit;
   font-size: 0.82rem;
   line-height: 1.2;
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 0.4rem 0.75rem;
   text-shadow: none;
 }
@@ -49,9 +49,9 @@
   border: 1px solid var(--border);
 }
 .dargle-tour .driver-popover-next-btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--on-cta);
   font-weight: 600;
 }
 .dargle-tour .driver-popover-footer-btn:hover { filter: brightness(1.05); }

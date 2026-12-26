@@ -92,7 +92,7 @@ onMounted(async () => {
 <style scoped>
 .nuts-picker { display: flex; flex-direction: column; gap: 0.4rem; }
 .nuts-select {
-  padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface, transparent); color: var(--text); width: 100%;
 }
 .nuts-select:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -700,7 +700,7 @@ function fmtDate(s) {
 }
 
 .period-btn:hover { border-color: var(--accent); color: var(--text); }
-.period-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+.period-btn.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 
 @media (min-width: 640px) {
   .period-btn {

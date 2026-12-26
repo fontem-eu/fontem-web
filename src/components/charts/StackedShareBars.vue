@@ -128,7 +128,7 @@ const show = (row, seg) => { hover.value = { row: row.key, seg } }
 .ssb-seg:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 .ssb-tip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); z-index: 5;
   display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; pointer-events: none;
-  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 0.25rem 0.5rem; font-size: 0.75rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
 .ssb-tip strong, .ssb-tip-v { font-variant-numeric: tabular-nums; }
 .ssb-tip-v { color: var(--muted); }

@@ -122,7 +122,7 @@ function onTickerSelect(symbol) {
 .header-brand {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.4rem; height: 2.4rem; flex-shrink: 0; padding: 0;
-  border: 0; background: transparent; cursor: pointer; border-radius: 9px;
+  border: 0; background: transparent; cursor: pointer; border-radius: var(--radius);
   transition: background 120ms ease;
 }
 .header-brand:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -187,7 +187,7 @@ function onTickerSelect(symbol) {
     gap: 0.45rem;
     height: var(--header-row1);
     padding: 0 0.35rem 0 0.1rem;
-    border-radius: 9px;
+    border-radius: var(--radius);
     color: var(--text);
     text-decoration: none;
   }
@@ -217,7 +217,7 @@ function onTickerSelect(symbol) {
   height: 2.25rem;
   padding: 0;
   border-color: transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--text);
 }
 .header-right :deep(.header-icon-button:hover),
@@ -232,7 +232,7 @@ function onTickerSelect(symbol) {
     width: 2.25rem;
     height: 2.25rem;
     border-color: transparent;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
   }
   .header-right :deep(.profile-login:hover) {
     background: color-mix(in srgb, var(--accent) 12%, transparent);

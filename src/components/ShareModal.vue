@@ -210,7 +210,7 @@ function onBackdrop(e) {
 .share-modal {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1.5rem;
   width: 100%;
   max-width: 520px;
@@ -265,7 +265,7 @@ function onBackdrop(e) {
   flex: 1;
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
@@ -273,17 +273,17 @@ function onBackdrop(e) {
 .share-select {
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
 }
 .share-btn {
   padding: 0.4rem 0.75rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -308,7 +308,7 @@ function onBackdrop(e) {
 .share-level-badge {
   font-size: 0.75rem;
   padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--accent);
   font-weight: 600;

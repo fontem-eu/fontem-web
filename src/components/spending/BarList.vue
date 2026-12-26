@@ -62,7 +62,7 @@ function width(value) {
 .bl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
 .bl-hit {
   display: flex; flex-direction: column; gap: 0.25rem; width: 100%;
-  padding: 0.4rem 0.45rem; border: 0; border-radius: 6px; background: none;
+  padding: 0.4rem 0.45rem; border: 0; border-radius: var(--radius); background: none;
   color: var(--text); font: inherit; text-align: left; text-decoration: none;
 }
 a.bl-hit, button.bl-hit { cursor: pointer; }

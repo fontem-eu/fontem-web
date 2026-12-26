@@ -141,6 +141,6 @@ const flagBars = computed(() => {
 .theme-section h2 { font-size: 1rem; font-weight: 700; margin: 0 0 0.3rem; }
 .theme-hint { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.6rem; }
 .theme-soon { opacity: 0.7; }
-.theme-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
+.theme-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.1rem 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
 .theme-drill { display: inline-block; margin-top: 0.6rem; font-size: 0.88rem; color: var(--accent); text-decoration: none; font-weight: 600; }
 </style>

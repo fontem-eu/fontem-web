@@ -175,7 +175,7 @@ main#main:focus { outline: none; }
   left: 0;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 0.9rem;
   border-radius: 0 0 4px 0;

@@ -113,7 +113,7 @@ function fmtTick(v, withUnit = true) {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.45rem 0.6rem;
   display: inline-flex;
   flex-direction: column;
@@ -150,7 +150,7 @@ function fmtTick(v, withUnit = true) {
 .tick.log-pill {
   font-size: 0.6rem;
   padding: 0.05rem 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   text-transform: uppercase;

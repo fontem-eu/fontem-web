@@ -313,7 +313,7 @@ ref="svgRef" :viewBox="`0 0 ${W} ${H}`" class="mlc-svg" preserveAspectRatio="xMi
 .mlc-crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
 .mlc-pt { stroke: var(--surface); stroke-width: 1.5; }
 .mlc-endlbl { font-size: 10px; font-weight: 600; }
-.mlc-tooltip { position: absolute; top: 0; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.55rem; font-size: 0.75rem; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.12); min-width: 8rem; z-index: 5; }
+.mlc-tooltip { position: absolute; top: 0; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.4rem 0.55rem; font-size: 0.75rem; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.12); min-width: 8rem; z-index: 5; }
 .mlc-tt-x { color: var(--muted); font-weight: 600; margin-bottom: 0.2rem; }
 .mlc-tt-row { display: flex; align-items: center; gap: 0.35rem; }
 .mlc-tt-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

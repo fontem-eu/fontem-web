@@ -204,12 +204,12 @@ function statusLabel(status) {
 .dq-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 .dq-table th, .dq-table td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 .dq-table th { font-weight: 600; color: var(--muted); }
-.mono { font-family: monospace; }
+.mono { font-family: var(--font-mono); }
 .summary { max-width: 28rem; overflow-wrap: anywhere; }
 .summary pre { background: var(--bg-code, rgba(0,0,0,.04)); padding: 0.5rem; border-radius: 4px; font-size: 0.75rem; white-space: pre-wrap; margin: 0.4rem 0 0; }
 .summary details summary { cursor: pointer; }
 .err { color: var(--danger, #c44); }
-.pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; }
 .pill-success { background: rgba(34,139,34,.15); color: #1f7a1f; }
 .pill-failed  { background: rgba(204,68,68,.15); color: #c44; }
 .pill-running { background: rgba(70,130,180,.15); color: #46658b; }

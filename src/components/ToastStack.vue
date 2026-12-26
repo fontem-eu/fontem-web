@@ -62,7 +62,7 @@ const toasts = toast._toasts
   gap: 0.6rem;
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;

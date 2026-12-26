@@ -304,15 +304,15 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
 .cw h3 { font-size: 0.95rem; margin: 0.6rem 0 0; }
 /* One frame per source: whom it counts and how, in its header. */
 .cw-src { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.9rem 1rem 1rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 10px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .cw-src-head { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: start;
   padding-bottom: 0.75rem; border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.25)); }
 .cw-src-icon { width: 2rem; height: 2rem; fill: var(--muted); }
 .cw-src-title { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
 .cw-src-badge { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.15rem 0.55rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.35)); border-radius: 999px; white-space: nowrap; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.35)); border-radius: var(--radius-sm); white-space: nowrap; }
 .cw-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.cw-chips li { font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 999px; color: var(--muted);
+.cw-chips li { font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: var(--radius-sm); color: var(--muted);
   background: var(--surface-2, rgba(127, 127, 127, 0.1)); }
 .cw-chips .cw-chip-unit { color: var(--text); font-weight: 600; }
 .cw-kpi-lead { border-color: var(--text); }
@@ -323,7 +323,7 @@ const assetParts = computed(() => ASSETS.map((key) => ({ key, label: t(`wealth.a
   background: var(--surface-2, rgba(127, 127, 127, 0.08)); font-size: 0.9rem; }
 .cw-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
 .cw-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .cw-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .cw-kpi-label, .cw-kpi-sub { font-size: 0.78rem; color: var(--muted); }
 .cw-scroll { overflow-x: auto; }

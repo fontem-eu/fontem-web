@@ -83,7 +83,7 @@ const inErrorState = computed(() => Boolean(props.error))
   gap: 0.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.85rem 1.2rem;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
   font-size: 0.85rem;

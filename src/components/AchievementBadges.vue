@@ -119,7 +119,7 @@ const badges = computed(() => CODES
   gap: 0.6rem;
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .ach-icon {

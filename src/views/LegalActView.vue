@@ -201,5 +201,5 @@ watch(uiLang, () => load())
 .la-muted { color: var(--muted); font-size: 0.84rem; }
 .la-rel { margin: 0 0 1.1rem; }
 .la-rel h3 { font-size: 0.95rem; margin: 0 0 0.35rem; }
-.la-more { margin: 0.6rem 0 0; font: inherit; font-size: 0.82rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 0.4rem; background: none; color: var(--text); cursor: pointer; }
+.la-more { margin: 0.6rem 0 0; font: inherit; font-size: 0.82rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; }
 </style>

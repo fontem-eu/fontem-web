@@ -146,9 +146,9 @@ watch(uiLang, () => load())
 .sv-list li { padding: 0.3rem 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; border-bottom: 1px solid var(--border); }
 .sv-list a, .sv-chips a { color: var(--accent); text-decoration: none; }
 .sv-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
-.sv-chips li { border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.85rem; }
+.sv-chips li { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.15rem 0.6rem; font-size: 0.85rem; }
 .sv-muted { color: var(--muted); font-size: 0.84rem; }
-.sv-more { margin: 0.5rem 0 0; font: inherit; font-size: 0.82rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 0.4rem; background: none; color: var(--text); cursor: pointer; }
+.sv-more { margin: 0.5rem 0 0; font: inherit; font-size: 0.82rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; }
 .sv-note { font-size: 0.8rem; color: var(--muted); margin: 1.25rem 0 0; }
 @media (max-width: 560px) { .sv-facts { grid-template-columns: 1fr; gap: 0.1rem; } .sv-facts dd { margin-bottom: 0.4rem; } }
 </style>

@@ -268,7 +268,7 @@ watch(() => props.symbol, (sym) => {
   padding: 0.5rem 0.7rem;
   background: var(--surface, #f6f8fa);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .pp-stat__num { font-size: 1rem; font-weight: 700; color: var(--accent); }
 .pp-stat__label { font-size: 0.7rem; color: var(--muted); }

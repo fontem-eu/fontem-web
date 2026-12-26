@@ -87,7 +87,7 @@ describe('AppHeader (bezel bar)', () => {
     const before = document.documentElement.classList.contains('dark')
     await wrapper.find('[data-testid="header-theme"]').trigger('click')
     expect(document.documentElement.classList.contains('dark')).toBe(!before)
-    expect(localStorage.getItem('gmr-theme')).toBe(before ? 'light' : 'dark')
+    expect(localStorage.getItem('dargle-theme')).toBe(before ? 'light' : 'dark')
     await wrapper.find('[data-testid="header-theme"]').trigger('click') // restore
   })
   it('the visitor\'s log in names itself, whether it shows the words or the door', async () => {

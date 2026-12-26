@@ -1140,7 +1140,7 @@ onBeforeUnmount(() => {
   gap: 1rem;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -1236,7 +1236,7 @@ onBeforeUnmount(() => {
 .atlas-map {
   height: 600px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .atlas-status,
@@ -1245,7 +1245,7 @@ onBeforeUnmount(() => {
   font-size: 0.85rem;
   color: var(--muted);
   border: 1px dashed var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .atlas-empty code {
@@ -1260,7 +1260,7 @@ onBeforeUnmount(() => {
   font-size: 0.85rem;
   color: #ef4444;
   border: 1px solid #ef4444;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .atlas-hover {
@@ -1269,7 +1269,7 @@ onBeforeUnmount(() => {
   left: 14px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.4rem 0.65rem;
   font-size: 0.78rem;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -1376,7 +1376,7 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.25rem 0.6rem;
   font-size: 1.4rem;
   font-weight: 700;
@@ -1395,7 +1395,7 @@ onBeforeUnmount(() => {
   gap: 0.6rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .atlas-play-btn {

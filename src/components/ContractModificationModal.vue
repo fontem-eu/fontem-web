@@ -112,7 +112,7 @@ function onBackdrop(e) {
 .em-modal {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1.5rem;
   width: 100%;
   max-width: 520px;

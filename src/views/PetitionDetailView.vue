@@ -166,7 +166,7 @@ watch(uiLang, load)
 .pd-head h1 { margin: 0.35rem 0; }
 .pd-badge {
   text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.03em;
-  border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0.15rem 0.45rem;
 }
 .pd-badge[data-status="ANSWERED"] { border-color: var(--accent); color: var(--accent); }
 .pd-hero { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.5rem 0 0; }

@@ -107,16 +107,16 @@ mode="start" :entity-type="entityType" :entity-id="entityId" autofocus
 .disc-panel__sort { display: inline-flex; gap: 0.25rem; border: 0; margin: 0; padding: 0; min-width: 0; }
 .disc-panel__legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .disc-panel__sort button {
-  background: none; border: 1px solid transparent; border-radius: 999px; padding: 0.1rem 0.5rem;
+  background: none; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0.1rem 0.5rem;
   font-size: 0.75rem; color: var(--muted); cursor: pointer;
 }
 .disc-panel__sort button.on { border-color: var(--border); color: var(--text); }
 .disc-panel__start {
-  margin-left: auto; padding: 0.3rem 0.8rem; border: 1px solid var(--accent); border-radius: 6px;
+  margin-left: auto; padding: 0.3rem 0.8rem; border: 1px solid var(--accent); border-radius: var(--radius);
   background: none; color: var(--accent); font-size: 0.8rem; cursor: pointer;
 }
 .disc-panel__composer {
-  padding: 0.75rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.75rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface);
 }
 .disc-panel__close, .disc-panel__more {

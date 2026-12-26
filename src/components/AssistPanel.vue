@@ -2401,7 +2401,7 @@ defineExpose({ applyProposal, messages })
   gap: 0.4rem;
   padding: 0.5rem 0.85rem;
   border: 1px solid var(--bezel-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--bezel);
   color: var(--text);
   font-size: 0.8rem;
@@ -2496,7 +2496,7 @@ defineExpose({ applyProposal, messages })
     height: calc(var(--visible-vh, 100dvh) - 3rem);
     border-left: none;
     border-top: 1px solid var(--border);
-    border-radius: 12px 12px 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
   }
 }
 
@@ -2516,7 +2516,7 @@ defineExpose({ applyProposal, messages })
 }
 
 .assist-model { font-size: 0.72rem; padding: 0.15rem 0.3rem; max-width: 9rem;
-                border: 1px solid var(--bezel-border); border-radius: 6px;
+                border: 1px solid var(--bezel-border); border-radius: var(--radius);
                 background: var(--bezel); color: inherit; }
 .assist-model:disabled { opacity: 0.6; }
 .assist-header-actions {
@@ -2600,7 +2600,7 @@ defineExpose({ applyProposal, messages })
   min-height: 2.25rem;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--bezel-border, var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bezel, transparent);
   color: var(--text);
   font-size: 0.82rem;
@@ -2631,7 +2631,7 @@ defineExpose({ applyProposal, messages })
   min-height: 2.25rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: none;
   color: var(--accent);
   font-size: 0.8rem;
@@ -2654,7 +2654,7 @@ defineExpose({ applyProposal, messages })
   overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 var(--radius) var(--radius);
   box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
 }
 
@@ -2663,7 +2663,7 @@ defineExpose({ applyProposal, messages })
   width: 100%;
   padding: 0.4rem 0.5rem;
   border: 1px dashed var(--border, currentColor);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -2674,7 +2674,7 @@ defineExpose({ applyProposal, messages })
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .assist-conv-row + .assist-conv-row { margin-top: 1px; }
 .assist-conv-row--active { background: var(--bezel, rgb(0 0 0 / 5%)); }
@@ -2691,7 +2691,7 @@ defineExpose({ applyProposal, messages })
   min-height: 2.75rem;
   padding: 0.4rem 0.6rem;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: none;
   color: inherit;
   text-align: left;
@@ -2726,7 +2726,7 @@ defineExpose({ applyProposal, messages })
   height: 2.25rem;
   padding: 0 0.3rem;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -2766,7 +2766,7 @@ defineExpose({ applyProposal, messages })
   padding: 0.3rem 0.55rem;
   font-size: 0.82rem;
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
 }
@@ -2782,7 +2782,7 @@ defineExpose({ applyProposal, messages })
   .assist-clear { min-height: 2rem; padding: 0 0.3rem; }
   .assist-close { width: 2rem; height: 2rem; }
   /* Finger-sized list rows, full-bleed sheet */
-  .assist-conv-list { left: 0; right: 0; border-radius: 0 0 12px 12px; max-height: 55vh; }
+  .assist-conv-list { left: 0; right: 0; border-radius: 0 0 var(--radius) var(--radius); max-height: 55vh; }
   .assist-conv-pick { min-height: 3rem; }
   .assist-conv-action { width: 2.75rem; height: 2.75rem; }
 }
@@ -2835,7 +2835,7 @@ defineExpose({ applyProposal, messages })
   z-index: 2;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--border, #d0d7de);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface, #fff);
   color: var(--text, #24292f);
   font-size: 0.78rem;
@@ -2880,9 +2880,9 @@ defineExpose({ applyProposal, messages })
 
 .msg-user {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   padding: 0.5rem 0.75rem;
-  border-radius: 12px 12px 4px 12px;
+  border-radius: var(--radius) var(--radius) 4px var(--radius);
   font-size: 0.8rem;
   max-width: 90%;
   margin-left: auto;
@@ -2901,7 +2901,7 @@ defineExpose({ applyProposal, messages })
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
-  border-radius: 12px 12px 12px 4px;
+  border-radius: var(--radius) var(--radius) var(--radius) 4px;
   font-size: 0.8rem;
   max-width: 95%;
 }
@@ -2941,7 +2941,7 @@ defineExpose({ applyProposal, messages })
 
 .msg-action:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .msg-suggestions {
@@ -2988,7 +2988,7 @@ defineExpose({ applyProposal, messages })
   border-radius: 4px;
   background: var(--bg-subtle, #f6f8fa);
   color: var(--text-secondary, #57606a);
-  font: 500 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 0.78rem/1.4 var(--font-mono);
   cursor: pointer;
   text-align: left;
 }
@@ -3007,7 +3007,7 @@ defineExpose({ applyProposal, messages })
   background: var(--bg-subtle, #f6f8fa);
 }
 .tool-label {
-  font: 600 0.68rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 600 0.68rem/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary, #57606a);
@@ -3021,7 +3021,7 @@ defineExpose({ applyProposal, messages })
   overflow: auto;
   background: var(--bg-default, #fff);
   border-radius: 3px;
-  font: 400 0.72rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 400 0.72rem/1.45 var(--font-mono);
   white-space: pre-wrap;
   word-break: break-word;
   color: var(--text-primary, #1f2328);
@@ -3035,7 +3035,7 @@ defineExpose({ applyProposal, messages })
 
 .msg-proposal {
   border: 1px solid var(--accent);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.5rem;
   background: color-mix(in srgb, var(--accent) 5%, var(--surface));
 }
@@ -3083,8 +3083,8 @@ defineExpose({ applyProposal, messages })
 .proposal-apply {
   font-size: 0.65rem;
   padding: 0.2rem 0.5rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
   border-radius: 3px;
   cursor: pointer;
@@ -3115,7 +3115,7 @@ defineExpose({ applyProposal, messages })
 }
 
 .nav-path {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--muted);
   margin: 0.15rem 0 0.35rem;
@@ -3131,7 +3131,7 @@ defineExpose({ applyProposal, messages })
   font-size: 0.65rem;
   padding: 0.2rem 0.5rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border: none;
   border-radius: 3px;
   cursor: pointer;
@@ -3161,7 +3161,7 @@ defineExpose({ applyProposal, messages })
 .assist-signedout-banner {
   margin: 0.5rem 0.75rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--color-surface-warning, #fff6e5);
   border: 1px solid var(--color-border-warning, #e0b95e);
   color: var(--color-text, #3a2f16);
@@ -3201,7 +3201,7 @@ defineExpose({ applyProposal, messages })
   color: var(--text);
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -3219,7 +3219,7 @@ defineExpose({ applyProposal, messages })
   margin-top: 0.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px 12px 12px 4px;
+  border-radius: var(--radius) var(--radius) var(--radius) 4px;
   max-width: 90%;
 }
 
@@ -3360,8 +3360,8 @@ defineExpose({ applyProposal, messages })
 
 .assist-input button {
   padding: 0.5rem 0.75rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
   border-radius: 4px;
   font-size: 0.75rem;

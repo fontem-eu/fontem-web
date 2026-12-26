@@ -234,7 +234,7 @@ function isActive(path) {
 }
 .rail-head {
   display: flex; align-items: center; gap: 0.55rem; text-decoration: none;
-  padding: 0.55rem 0.7rem; margin-bottom: 0.35rem; border-radius: 8px;
+  padding: 0.55rem 0.7rem; margin-bottom: 0.35rem; border-radius: var(--radius);
   color: var(--text);
 }
 .rail-head:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -281,7 +281,7 @@ function isActive(path) {
 
 .rail-item {
   display: flex; align-items: center; gap: 0.7rem;
-  padding: 0.55rem 0.6rem; border-radius: 8px;
+  padding: 0.55rem 0.6rem; border-radius: var(--radius);
   color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
   white-space: nowrap; border: 0; background: transparent; cursor: pointer; width: 100%;
   transition: background 0.12s, color 0.12s;

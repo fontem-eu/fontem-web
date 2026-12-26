@@ -139,7 +139,7 @@ watch(() => props.gmrId, () => { allRows.value = false; void load() }, { immedia
 .mp-block { margin: 0 0 1.25rem; }
 .mp-block h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
 .mp-sanctions {
-  margin: 0 0 1.25rem; padding: 0.75rem 1rem; border-radius: 0.5rem;
+  margin: 0 0 1.25rem; padding: 0.75rem 1rem; border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--negative) 55%, transparent);
   background: color-mix(in srgb, var(--negative) 8%, transparent);
 }
@@ -154,7 +154,7 @@ watch(() => props.gmrId, () => { allRows.value = false; void load() }, { immedia
 .mp-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 .mp-more {
   margin: 0.6rem 0 0; font: inherit; font-size: 0.82rem; padding: 0.3rem 0.8rem;
-  border: 1px solid var(--border); border-radius: 0.4rem; background: none; color: var(--text); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer;
 }
 .mp-note { font-size: 0.78rem; margin: 0.4rem 0 0; }
 </style>

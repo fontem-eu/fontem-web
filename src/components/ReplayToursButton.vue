@@ -33,7 +33,7 @@ async function replay() {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 0.4rem 0.8rem;
   font-size: 0.85rem;
   cursor: pointer;

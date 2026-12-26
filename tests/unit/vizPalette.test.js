@@ -1,14 +1,25 @@
 import { describe, it, expect } from 'vitest'
 import {
   categorical, lerpColor, divergingColor, pearson, tercileBreaks, tercileClass, DIVERGING,
-  contrast, inkFor, corrStrength,
+  contrast, inkFor, corrStrength, CATEGORICAL, CATEGORICAL_DARK,
 } from '../../src/utils/vizPalette.js'
+import { useTheme } from '../../src/composables/useTheme.js'
 
 describe('vizPalette', () => {
   it('categorical wraps in fixed order', () => {
-    expect(categorical(0)).toBe('#2a78d6')
     expect(categorical(8)).toBe(categorical(0))
     expect(categorical(-1)).toBe(categorical(7))
+  })
+
+  it('categorical takes the step selected for the current theme', () => {
+    const { setTheme } = useTheme()
+    setTheme('light')
+    expect(categorical(0)).toBe(CATEGORICAL[0])
+    expect(categorical(1)).toBe('#f47230')
+    setTheme('dark')
+    expect(categorical(0)).toBe(CATEGORICAL_DARK[0])
+    expect(categorical(1)).toBe('#e76624')
+    expect(CATEGORICAL_DARK).toHaveLength(CATEGORICAL.length)
   })
 
   it('lerpColor blends endpoints', () => {

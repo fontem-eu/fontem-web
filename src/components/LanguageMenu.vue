@@ -141,7 +141,7 @@ function onMenuKeydown(event) {
   padding: 0.3rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
   /* Over the cookie banner (1000), under the toasts (1100). A first visit
      is when both are on screen, and the banner hid the last five
@@ -151,7 +151,7 @@ function onMenuKeydown(event) {
 .lang-item {
   display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   width: 100%; padding: 0.45rem 0.6rem;
-  border: 0; border-radius: 5px; background: transparent;
+  border: 0; border-radius: var(--radius); background: transparent;
   color: var(--text); font-size: 0.86rem; text-align: left; cursor: pointer;
 }
 .lang-item:hover, .lang-item:focus-visible {

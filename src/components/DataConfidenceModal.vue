@@ -77,7 +77,7 @@ function onBackdrop(e) {
 .dcm-modal {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1.5rem;
   width: 100%;
   max-width: 520px;
@@ -90,7 +90,7 @@ function onBackdrop(e) {
 .dcm-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
 .dcm-title { font-weight: 600; margin: 0 0 0.75rem; }
 .dcm-level {
-  display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px;
+  display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm);
   font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem;
 }
 .dcm-level--l3 { background: #b91c1c; color: #fff; }

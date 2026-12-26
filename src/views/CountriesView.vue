@@ -150,7 +150,7 @@ v-for="c in g.rows" :key="c.code" :code="c.code" :name="c.name" :flag="flagOf(c.
 .cs-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin: 0 0 1.25rem; }
 .cs-search { flex: 1 1 16rem; max-width: 24rem; padding: 0.45rem 0.6rem; font: inherit; }
 .cs-sort { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; color: var(--muted); }
-.cs-sort select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px;
+.cs-sort select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); color: var(--text); }
 .cs-msg { color: var(--muted); }
 .cs-err { color: #dc2626; }

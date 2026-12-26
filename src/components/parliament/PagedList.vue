@@ -36,6 +36,6 @@ const { t } = useI18n()
 .pl-note { color: var(--muted); }
 .pl-more {
   margin-top: 1rem; width: 100%; padding: 0.5rem 0.75rem; background: none; color: var(--text);
-  border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.88rem; cursor: pointer;
 }
 </style>

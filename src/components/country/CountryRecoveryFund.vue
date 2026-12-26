@@ -156,7 +156,7 @@ v-if="more" type="button" class="rrf-more" data-testid="rrf-show-all"
 .rrf-msg { color: var(--muted); padding: 1rem 0; }
 .rrf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
 .rrf-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .rrf-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .rrf-kpi-label, .rrf-kpi-sub { font-size: 0.78rem; color: var(--muted); }
 .rrf-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
@@ -168,13 +168,13 @@ v-if="more" type="button" class="rrf-more" data-testid="rrf-show-all"
 .rrf-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rrf-name { color: inherit; }
 .rrf-chip { font-size: 0.7rem; color: var(--muted); padding: 0 0.35rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 999px; white-space: nowrap; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius-sm); white-space: nowrap; }
 .rrf-bar-track { height: 0.7rem; background: var(--surface-2, rgba(127, 127, 127, 0.1)); border-radius: 4px; }
 .rrf-bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; min-width: 2px; }
 .rrf-bar-value, .rrf-bar-share { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .rrf-bar-share { color: var(--muted); }
 .rrf-more { align-self: flex-start; background: none; border: 1px solid var(--border, rgba(127, 127, 127, 0.35));
-  border-radius: 6px; padding: 0.3rem 0.7rem; color: inherit; cursor: pointer; font-size: 0.85rem; }
+  border-radius: var(--radius); padding: 0.3rem 0.7rem; color: inherit; cursor: pointer; font-size: 0.85rem; }
 .rrf-source { margin: 0; font-size: 0.78rem; color: var(--muted); }
 @media (max-width: 640px) {
   .rrf-bar { grid-template-columns: 1fr auto; }

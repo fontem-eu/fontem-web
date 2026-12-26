@@ -114,9 +114,9 @@ function editArticle() {
 .dv-error { color: #dc2626; padding: 0.5rem 0; }
 .dv-msg { color: var(--muted); padding: 0.5rem; }
 .dv-body { display: flex; gap: 1.5rem; align-items: flex-start; }
-.dv-tree { width: 16rem; flex-shrink: 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
+.dv-tree { width: 16rem; flex-shrink: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem; }
 .dv-tree .inv-primary { width: 100%; margin-bottom: 0.5rem; }
-.dv-main { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; min-height: 12rem; }
+.dv-main { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; min-height: 12rem; }
 .dv-main h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
-.inv-primary { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
+.inv-primary { background: var(--cta); color: var(--on-cta); border: none; border-radius: var(--radius); padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
 </style>

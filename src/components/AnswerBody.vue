@@ -140,7 +140,7 @@ const segments = computed(() => {
 .ab-claim-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .ab-claim { display: flex; flex-direction: column; gap: 0.15rem; padding-left: 0.6rem; border-left: 2px solid var(--border); }
 .ab-claim-text { font-weight: 600; }
-.verdict-chip { align-self: flex-start; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.verdict-chip { align-self: flex-start; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); white-space: nowrap; }
 .verdict-chip--supported { border-color: #2e7d32; color: #2e7d32; }
 .verdict-chip--partly_supported, .verdict-chip--missing_context { border-color: #b26a00; color: #b26a00; }
 .verdict-chip--not_supported { border-color: #c0392b; color: #c0392b; }

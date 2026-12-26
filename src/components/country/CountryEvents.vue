@@ -96,7 +96,7 @@ function link(e) {
 .ce { display: flex; flex-direction: column; gap: 0.5rem; }
 .ce-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .ce-head h2 { font-size: 1rem; margin: 0; }
-.ce-toggle { background: none; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 999px;
+.ce-toggle { background: none; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: var(--radius-sm);
   padding: 0.15rem 0.7rem; font-size: 0.8rem; color: var(--ink); cursor: pointer; }
 .ce-legend, .ce-sources { margin: 0; font-size: 0.78rem; color: var(--muted); }
 .ce-list { list-style: none; margin: 0; padding: 0; font-size: 0.86rem; }

@@ -315,7 +315,7 @@ const named = (rows) => rows.filter((row) => row.group)
 .ep-note { margin: 0.25rem 0 0.75rem; color: var(--muted); font-size: 0.88rem; }
 .ep-muted { color: var(--muted); font-size: 0.85rem; }
 .ep-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin: 0; }
-.ep-stat { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; background: var(--surface, transparent); }
+.ep-stat { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.85rem; background: var(--surface, transparent); }
 .ep-stat dt { font-size: 0.8rem; color: var(--muted); }
 .ep-stat dd { margin: 0.15rem 0 0; font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ep-seats { margin: 0 0 1.75rem; }
@@ -323,7 +323,7 @@ const named = (rows) => rows.filter((row) => row.group)
 .ep-group {
   width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: 0.3rem;
   padding: 0.75rem 0.85rem; border: 1px solid var(--border); border-left: 4px solid var(--group);
-  border-radius: 10px; background: var(--surface, transparent); color: var(--text); cursor: pointer; font: inherit;
+  border-radius: var(--radius); background: var(--surface, transparent); color: var(--text); cursor: pointer; font: inherit;
 }
 .ep-group:hover, .ep-group--on { border-color: var(--group); box-shadow: 0 0 0 1px var(--group) inset; }
 .ep-group-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -334,7 +334,7 @@ const named = (rows) => rows.filter((row) => row.group)
 .ep-countries ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.35rem; }
 .ep-country {
   width: 100%; display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.55rem; font: inherit; font-size: 0.88rem;
-  border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text); cursor: pointer; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; text-align: left;
 }
 .ep-country strong { margin-left: auto; font-variant-numeric: tabular-nums; }
 .ep-country--on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
@@ -346,22 +346,22 @@ const named = (rows) => rows.filter((row) => row.group)
 .ep-tab[aria-selected='true'] { color: var(--text); border-bottom-color: var(--accent); }
 .ep-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
 .ep-search { flex: 1 1 14rem; min-width: 0; }
-.ep-search, .ep-filters select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface, transparent); color: var(--text); font: inherit; }
+.ep-search, .ep-filters select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface, transparent); color: var(--text); font: inherit; }
 .ep-status { display: inline-flex; gap: 0.25rem; }
-.ep-chip { padding: 0.35rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
-.ep-chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.ep-member { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; color: inherit; text-decoration: none; }
+.ep-chip { padding: 0.35rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: none; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.ep-chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ep-member { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: var(--radius); color: inherit; text-decoration: none; }
 .ep-member:hover { border-color: var(--accent); }
 .ep-vote { border-top: 1px solid var(--border); padding-bottom: 0.5rem; }
 .ep-vote :deep(.vr) { border-top: 0; }
 .ep-vote details summary { cursor: pointer; font-size: 0.85rem; color: var(--accent); }
 .ep-majorities { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.4rem; }
-.ep-majority { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid; }
+.ep-majority { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 600; border: 1px solid; }
 .ep-majority--for { color: #2d7a3e; }
 .ep-majority--against { color: #b03030; }
 .ep-majority--abstention { color: var(--muted); }
-:global(.dark) .ep-majority--for { color: #7cc98d; }
-:global(.dark) .ep-majority--against { color: #f09a9a; }
+:global(.dark .ep-majority--for) { color: #7cc98d; }
+:global(.dark .ep-majority--against) { color: #f09a9a; }
 .ep-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
 .ep-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ep-all { display: inline-block; margin-top: 1rem; color: var(--accent); }

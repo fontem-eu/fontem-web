@@ -490,7 +490,7 @@ function pocket() {
 .crumbs a:hover { color: var(--text); text-decoration: underline; }
 .sep { margin: 0 0.4rem; }
 .phead { display: flex; align-items: center; gap: 1rem; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.5rem; }
-.pname { font-size: 1.3rem; font-weight: 800; border: 1px solid transparent; border-radius: 8px; padding: 0.3rem 0.5rem; background: transparent; color: var(--text); flex: 1; min-width: 12rem; }
+.pname { font-size: 1.3rem; font-weight: 800; border: 1px solid transparent; border-radius: var(--radius); padding: 0.3rem 0.5rem; background: transparent; color: var(--text); flex: 1; min-width: 12rem; }
 .pname:hover { border-color: var(--border); }
 .pname:focus { border-color: var(--accent); outline: none; background: var(--bg); }
 .pactions { display: flex; gap: 0.4rem; }
@@ -499,24 +499,24 @@ function pocket() {
 .hint { font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 .empty { color: var(--muted); font-size: 0.88rem; }
 .picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-.pick { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.pick { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
 .pick--static { cursor: default; }
 .pick-name { font-size: 0.88rem; }
-.pick-alias { font-size: 0.74rem; font-weight: 700; color: var(--accent); font-family: ui-monospace, monospace; }
+.pick-alias { font-size: 0.74rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono); }
 .pick:not(.pick--static) .pick-alias { margin-left: auto; }
-.qsnip { color: var(--muted); font-size: 0.74rem; font-family: ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.editor { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 0.83rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; background: var(--bg); color: var(--text); resize: vertical; }
+.qsnip { color: var(--muted); font-size: 0.74rem; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor { width: 100%; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.83rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem; background: var(--bg); color: var(--text); resize: vertical; }
 .row { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.6rem; flex-wrap: wrap; }
-.meta { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, monospace; }
+.meta { font-size: 0.78rem; color: var(--muted); font-family: var(--font-mono); }
 .err { font-size: 0.82rem; color: #dc2626; }
-.twrap { overflow: auto; max-height: 18rem; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.7rem; }
+.twrap { overflow: auto; max-height: 18rem; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 0.7rem; }
 .ttable { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
 .ttable th, .ttable td { text-align: left; padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .ttable th { background: var(--bezel); position: sticky; top: 0; font-weight: 600; }
 .pcontrols { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; font-size: 0.82rem; }
-.pcontrols select { margin-left: 0.3rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.4rem; background: var(--bg); color: var(--text); }
-.pchart { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
-.sbtn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.sbtn--primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pcontrols select { margin-left: 0.3rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.2rem 0.4rem; background: var(--bg); color: var(--text); }
+.pchart { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.sbtn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.sbtn--primary { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
 .sbtn:disabled { opacity: 0.5; cursor: default; }
 </style>

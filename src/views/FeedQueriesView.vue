@@ -347,7 +347,7 @@ v-for="c in failing.filter((x) => WAIVABLE.includes(x.id))" :key="c.id"
 .fq-error { color: var(--danger, #c0392b); font-size: 0.85rem; margin: 0.5rem 0; }
 .fq-body { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 800px) { .fq-body { grid-template-columns: 1fr; } }
-.fq-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.fq-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .fq-empty { padding: 0.9rem; }
 .fq-item { display: grid; gap: 0.15rem; width: 100%; text-align: left; padding: 0.7rem 0.9rem; background: none; border: none; border-bottom: 1px solid var(--border); cursor: pointer; color: inherit; }
 .fq-item:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
@@ -355,7 +355,7 @@ v-for="c in failing.filter((x) => WAIVABLE.includes(x.id))" :key="c.id"
 .fq-item-name { font-weight: 600; font-size: 0.9rem; }
 .fq-item-slug { font-size: 0.75rem; color: var(--muted); }
 .fq-chips { display: flex; gap: 0.3rem; }
-.fq-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.fq-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--muted); }
 .fq-chip.is-published { border-color: var(--accent); color: var(--accent); }
 .fq-chip.is-ok { border-color: #2e7d32; color: #2e7d32; }
 .fq-chip.is-bad { border-color: #c0392b; color: #c0392b; }
@@ -363,14 +363,14 @@ v-for="c in failing.filter((x) => WAIVABLE.includes(x.id))" :key="c.id"
 .fq-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .fq-field { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); flex: 1 1 200px; }
 .fq-field.fq-narrow { flex: 0 0 130px; }
-.fq-field input, .fq-field select, .fq-field textarea { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.fq-field input, .fq-field select, .fq-field textarea { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.6rem; }
 .fq-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.fq-btn { font: inherit; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; }
+.fq-btn { font: inherit; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; }
 .fq-btn:disabled { opacity: 0.5; cursor: default; }
 .fq-primary { border-color: var(--accent); color: var(--accent); }
 .fq-good { border-color: #2e7d32; color: #2e7d32; }
 .fq-danger { border-color: #c0392b; color: #c0392b; }
-.fq-panel { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+.fq-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
 .fq-panel h2 { font-size: 1rem; margin: 0 0 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
 .fq-panel h3 { font-size: 0.85rem; margin: 0.8rem 0 0.3rem; }
 .fq-cost { margin-bottom: 0.6rem; }

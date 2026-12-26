@@ -70,7 +70,7 @@ const when = computed(() => {
   for (const r of ranked.value) counts.set(r.when, (counts.get(r.when) || 0) + 1)
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
 })
-const barColor = categorical(0)
+const barColor = computed(() => categorical(0))
 </script>
 
 <template>
@@ -114,7 +114,7 @@ const barColor = categorical(0)
 .wc-lead { color: var(--muted); margin: 0 0 0.75rem; max-width: 46rem; font-size: 0.9rem; }
 .wc-msg { color: var(--muted); }
 .wc-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; padding: 0; border: 0; min-width: 0; }
-.wc-chip { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.7rem; border-radius: 999px; cursor: pointer;
+.wc-chip { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.7rem; border-radius: var(--radius-sm); cursor: pointer;
   border: 1px solid var(--border, rgba(127, 127, 127, 0.35)); background: transparent; color: var(--text); }
 .wc-chip.on { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
 .wc-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

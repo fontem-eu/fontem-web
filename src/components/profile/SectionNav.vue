@@ -52,14 +52,14 @@ const emit = defineEmits(['go'])
   flex: 0 0 auto;
   font-size: 0.82rem;
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
 }
 .sn-link:hover { border-color: var(--accent); }
-.sn-link--active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast, #fff); }
+.sn-link--active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sn-count { margin-left: 0.3rem; font-size: 0.72rem; opacity: 0.75; }
 @media (max-width: 899px) {
   .sn { position: static; }

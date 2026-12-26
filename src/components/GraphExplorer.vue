@@ -1515,7 +1515,7 @@ async function retryFetch() {
   min-width: 200px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   padding: 4px 0;
 }
@@ -1590,7 +1590,7 @@ async function retryFetch() {
   margin: 8px 0;
   background: color-mix(in srgb, #ef4444 12%, var(--surface));
   border: 1px solid color-mix(in srgb, #ef4444 40%, transparent);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 13px;
   color: var(--text);
 }
@@ -1728,12 +1728,12 @@ async function retryFetch() {
 
 .ge-path-btn:hover {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 .ge-path-btn--active {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 .ge-path-bar {
@@ -1847,7 +1847,7 @@ async function retryFetch() {
 
 .ge-path-legend__item--selected {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
@@ -1983,7 +1983,7 @@ async function retryFetch() {
   z-index: 10;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 8px 12px;
   font-size: 12px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -2031,7 +2031,7 @@ async function retryFetch() {
 
 .ge-tooltip__btn:hover {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 .ge-tooltip__btn--expand {
   font-weight: 600;
@@ -2043,7 +2043,7 @@ async function retryFetch() {
   transform: translate(-50%, -50%);
   background: var(--bg, #fff);
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.5rem 1rem;
   font-size: 0.8rem;
   color: var(--muted, #999);

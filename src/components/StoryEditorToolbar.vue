@@ -236,7 +236,7 @@ function setLink() {
 }
 .tb-btn.active {
   background: var(--accent, #2563eb);
-  color: #fff;
+  color: var(--on-accent);
 }
 .separator {
   width: 1px;

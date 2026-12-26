@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
   max-width: calc(100vw - 2rem);
   padding: 0.25rem 0.3rem 0.25rem 0.35rem;
   border: 1px solid var(--bezel-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--bezel);
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
   font-size: 0.82rem;
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--text);
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 0.35rem 0.7rem;
   font: inherit;
 }

@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   padding: 0.3rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
   min-width: 1.05rem;
   height: 1.05rem;
   padding: 0 0.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--bg);
   font-size: 0.66rem;
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
   z-index: 90;
 }

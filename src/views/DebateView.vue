@@ -147,11 +147,11 @@ const tally = computed(() => TONES.map((tone) => ({
 /* One grid for all rows: the bars start together, after the longest name. */
 .de-groups { display: grid; grid-template-columns: fit-content(14rem) 1fr auto; align-items: center; gap: 0.35rem 0.8rem; font-size: 0.88rem; }
 .de-groups li { display: contents; }
-.de-track { height: 0.7rem; border-radius: 999px; background: var(--border); overflow: hidden; }
-.de-fill { display: block; height: 100%; border-radius: 999px; }
+.de-track { height: 0.7rem; border-radius: var(--radius-sm); background: var(--border); overflow: hidden; }
+.de-fill { display: block; height: 100%; border-radius: var(--radius-sm); }
 .de-n { text-align: end; font-variant-numeric: tabular-nums; }
 .de-laws { display: grid; gap: 0.4rem; }
-.de-speech { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; background: var(--surface); }
+.de-speech { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; background: var(--surface); }
 .de-speaker { display: block; margin-bottom: 0.7rem; color: inherit; text-decoration: none; }
 .de-speaker:hover :deep(.pi-name) { color: var(--accent); text-decoration: underline; }
 .de-kind { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--muted); }

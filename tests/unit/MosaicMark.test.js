@@ -9,7 +9,7 @@ describe('MosaicMark (Ariadne\'s Labyrinth)', () => {
     expect(w.findAll('polyline.mm-wall').length).toBe(3)
     const thread = w.find('polyline.mm-thread')
     expect(thread.exists()).toBe(true)
-    expect(thread.attributes('stroke')).toBe('#c9a227') // gold thread
+    expect(thread.attributes('stroke')).toBe('#f0c04a') // gold thread (fallback; CSS takes --brand-thread)
   })
 
   it('beads the thread with tesserae and anchors a gold source at the centre', () => {
@@ -19,7 +19,8 @@ describe('MosaicMark (Ariadne\'s Labyrinth)', () => {
     const source = circles.at(-1)
     expect(source.attributes('cx')).toBe('32')
     expect(source.attributes('cy')).toBe('32')
-    expect(source.attributes('fill')).toBe('#c9a227')
+    expect(source.classes()).toContain('mm-source')
+    expect(source.attributes('fill')).toBe('#f0c04a')
   })
 
   it('weaves dark drawing stones among the record-beads', () => {
@@ -27,7 +28,7 @@ describe('MosaicMark (Ariadne\'s Labyrinth)', () => {
     const draw = w.findAll('circle.mm-draw')
     expect(draw.length).toBeGreaterThanOrEqual(2)
     const fills = draw.map((c) => c.attributes('fill'))
-    expect(fills.some((f) => f === '#2e1d10' || f === '#7a4a28')).toBe(true)
+    expect(fills.some((f) => f === '#16171b' || f === '#3f4048')).toBe(true)
   })
 
   it('honours the size prop', () => {

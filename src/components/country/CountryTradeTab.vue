@@ -416,15 +416,15 @@ v-if="isPartnerRow && row.code.length === 3" :to="`/country/${row.code}`"
 .ct-controls label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.75rem; color: var(--muted); }
 .ct-controls select { min-width: 9rem; max-width: 22rem; font-size: 0.9rem; padding: 0.3rem; color: var(--ink); }
 .ct-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.ct-chip { border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 999px;
+.ct-chip { border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: var(--radius-sm);
   background: none; padding: 0.15rem 0.6rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
 .ct-chart-head, .ct-table-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .ct-chart-head h2 { font-size: 1rem; margin: 0; }
 .ct-chart-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.ct-seg { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 6px;
+.ct-seg { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: var(--radius);
   overflow: hidden; margin: 0; padding: 0; min-width: 0; }
 .ct-seg button { border: 0; background: none; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
-.ct-seg button.on { background: var(--accent); color: #fff; }
+.ct-seg button.on { background: var(--accent); color: var(--on-accent); }
 .ct-total { margin: 0; font-size: 0.9rem; }
 .ct-msg { color: var(--muted); }
 .ct-err { color: #dc2626; }

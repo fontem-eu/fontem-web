@@ -5,17 +5,17 @@ import Wordmark from '../../src/components/Wordmark.vue'
 const i18n = { global: { mocks: { $t: (k) => (k === 'wordmark.name' ? 'Dargle' : k) } } }
 
 describe('the Dargle wordmark', () => {
-  it('spells DARGLE in three groups', () => {
+  it('spells Dargle in three groups', () => {
     const w = mount(Wordmark, i18n)
-    expect(w.text()).toBe('DARGLE')
+    expect(w.text()).toBe('Dargle')
     const spans = w.findAll('span.wordmark-a, span.wordmark-b')
-    expect(spans.map((s) => s.text())).toEqual(['D', 'ARG', 'LE'])
+    expect(spans.map((s) => s.text())).toEqual(['D', 'arg', 'le'])
   })
 
-  it('gives ARG the second colour and D/LE the first', () => {
+  it('gives arg the second colour and D/le the first', () => {
     const w = mount(Wordmark, i18n)
-    expect(w.findAll('.wordmark-a').map((s) => s.text())).toEqual(['D', 'LE'])
-    expect(w.findAll('.wordmark-b').map((s) => s.text())).toEqual(['ARG'])
+    expect(w.findAll('.wordmark-a').map((s) => s.text())).toEqual(['D', 'le'])
+    expect(w.findAll('.wordmark-b').map((s) => s.text())).toEqual(['arg'])
   })
 
   it('announces the name once, not letter groups', () => {
@@ -28,6 +28,6 @@ describe('the Dargle wordmark', () => {
     // The previous wordmark translated its first segment, so 23 locales
     // rendered the brand as Шрифт / Písmo / Schriftart.
     const w = mount(Wordmark, { global: { mocks: { $t: () => 'ÜBERSETZT' } } })
-    expect(w.text()).toBe('DARGLE')
+    expect(w.text()).toBe('Dargle')
   })
 })

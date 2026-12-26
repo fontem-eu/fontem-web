@@ -1,14 +1,19 @@
 <script setup>
 /**
- * The Dargle mark - Ariadne's Labyrinth (three circuits). Lapis walls
+ * The Dargle mark - Ariadne's Labyrinth (three circuits). Cobalt walls
  * form a unicursal maze (one path, no dead ends): the tangle of shell
  * companies and intermediaries you have to get through. A single gold
  * thread - Ariadne's, the method a woman gave for escaping the
  * labyrinth - runs from the source at the centre out to the world,
  * beaded with tesserae of the platform's eight categorical hues
- * (records found as you follow the money), onyx and umber drawing
+ * (records found as you follow the money), onyx and slate drawing
  * stones woven in. Truth has one route. On dark grounds the walls lift
  * and the drawing stones take the Byzantine gold-glass rim.
+ *
+ * Walls, thread and source take the brand tokens (--brand-secondary,
+ * --brand-thread), so the mark follows the theme with no per-theme
+ * markup; the literal colours on the elements are only a fallback for
+ * an SVG lifted out of the page.
  *
  * Geometry is baked (one source of truth, matching the favicon);
  * decorative by default (aria-hidden).
@@ -27,11 +32,11 @@ const THREAD = '32.00,32.00 32.00,48.00 32.00,48.00 33.67,47.91 35.33,47.65 36.9
 const BEADS = [
   { x: 32, y: 48, fill: '#2a78d6', draw: false },
   { x: 44.94, y: 41.4, fill: '#008300', draw: false },
-  { x: 47.22, y: 27.06, fill: '#2e1d10', draw: true },
+  { x: 47.22, y: 27.06, fill: '#16171b', draw: true },
   { x: 36.94, y: 16.78, fill: '#e87ba4', draw: false },
   { x: 29.49, y: 8.13, fill: '#1baf7a', draw: false },
   { x: 15.94, y: 14.16, fill: '#4a3aa7', draw: false },
-  { x: 8.52, y: 27.01, fill: '#7a4a28', draw: true },
+  { x: 8.52, y: 27.01, fill: '#3f4048', draw: true },
   { x: 10.07, y: 41.76, fill: '#eb6834', draw: false },
   { x: 20, y: 52.78, fill: '#eda100', draw: false },
   { x: 32, y: 62, fill: '#e34948', draw: false },
@@ -48,27 +53,22 @@ const BEADS = [
       fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
     />
     <polyline
-      class="mm-thread" :points="THREAD" fill="none" stroke="#c9a227"
+      class="mm-thread" :points="THREAD" fill="none" stroke="#f0c04a"
       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
     />
     <circle
       v-for="(b, i) in BEADS" :key="'b' + i" :class="{ 'mm-draw': b.draw }"
       :cx="b.x" :cy="b.y" r="2.7" :fill="b.fill"
     />
-    <circle cx="32" cy="32" r="3.6" fill="#c9a227" />
+    <circle class="mm-source" cx="32" cy="32" r="3.6" fill="#f0c04a" />
   </svg>
 </template>
 
 <style scoped>
 .mosaic-mark { display: block; }
-.mm-wall { stroke: #1d4e9e; }
+.mm-wall { stroke: var(--brand-secondary, #6b9fff); }
+.mm-thread { stroke: var(--brand-thread, #f0c04a); }
+.mm-source { fill: var(--brand-thread, #f0c04a); }
 .mosaic-mark .mm-draw { stroke: none; }
-:global(html.dark) .mm-wall { stroke: #8fb0ea; }
-:global(html.dark) .mosaic-mark .mm-draw { stroke: #c9a227; stroke-width: 0.6; }
-@media (prefers-color-scheme: dark) {
-  .mm-wall { stroke: #8fb0ea; }
-  .mosaic-mark .mm-draw { stroke: #c9a227; stroke-width: 0.6; }
-}
-:global(html:not(.dark)) .mm-wall { stroke: #1d4e9e; }
-:global(html:not(.dark)) .mosaic-mark .mm-draw { stroke: none; }
+:global(html.dark .mosaic-mark .mm-draw) { stroke: var(--brand-thread, #f0c04a); stroke-width: 0.6; }
 </style>

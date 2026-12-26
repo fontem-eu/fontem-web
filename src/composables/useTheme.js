@@ -1,57 +1,60 @@
 import { computed, ref } from 'vue'
 
 /**
- * Theme singleton.  Two modes: 'light' (cream + rose, the default) and
- * 'dark' (warm near-black + rose).  Earlier 'autumn' saved values are
- * mapped to 'light' on load — the autumn palette *became* the light
- * palette after the rebrand.
+ * Theme singleton. Two modes, and dark is the default (2026-12-26, with
+ * the "Gilt" palette): a reader sees dark until they choose light.
+ *
+ * Only a choice is stored. The old key, 'gmr-theme', was also written on
+ * every first visit with the device's preference, so a stored 'light'
+ * could mean "chose light" or "had a light OS once" and the two cannot
+ * be told apart. It is not read: everyone starts on the new default once,
+ * and the switch is one click away. The anti-FOUC script in index.html
+ * applies the same rule before first paint.
  */
 export const THEMES = ['light', 'dark']
+export const DEFAULT_THEME = 'dark'
+export const STORAGE_KEY = 'dargle-theme'
+const LEGACY_KEY = 'gmr-theme'
 
-const theme = ref('light')
+const theme = ref(DEFAULT_THEME)
 // Backward-compat: existing code reads isDark.
 const isDark = computed(() => theme.value === 'dark')
+
+function storage() {
+  try {
+    return globalThis.localStorage ?? null
+  } catch {
+    return null // storage blocked (privacy mode, sandboxed frame)
+  }
+}
 
 function applyTheme(name) {
   theme.value = name
   const root = document.documentElement
   root.classList.remove('dark', 'autumn')
   if (name === 'dark') root.classList.add('dark')
-  localStorage.setItem('gmr-theme', name)
 }
 
-function normalizeSaved(raw) {
-  // Migration: anything that's not 'dark' (including the now-retired
-  // 'autumn' and the old stark-white 'light') collapses into the new
-  // warm 'light'.
-  if (raw === 'dark') return 'dark'
-  if (raw === 'light' || raw === 'autumn') return 'light'
-  return null // unknown → fall back to OS preference
-}
-
+/** A reader's choice: applied and remembered. */
 function setTheme(name) {
-  if (THEMES.includes(name)) applyTheme(name)
+  if (!THEMES.includes(name)) return
+  applyTheme(name)
+  storage()?.setItem(STORAGE_KEY, name)
 }
 
 function toggle() {
-  applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+  setTheme(theme.value === 'dark' ? 'light' : 'dark')
 }
 
 /**
- * Read persisted preference (or fall back to OS preference) and apply
- * it.  The anti-FOUC script in index.html has already set the class
- * synchronously; this mainly syncs the reactive ref and migrates any
- * legacy 'autumn' value to 'light'.
+ * Apply the stored choice, or the default. Stores nothing: not choosing
+ * keeps the reader on whatever the default is.
  */
 function init() {
-  const saved = normalizeSaved(localStorage.getItem('gmr-theme'))
-  if (saved !== null) {
-    applyTheme(saved)
-    return
-  }
-  const prefersDark =
-    globalThis.window?.matchMedia?.('(prefers-color-scheme: dark)').matches
-  applyTheme(prefersDark ? 'dark' : 'light')
+  const store = storage()
+  store?.removeItem(LEGACY_KEY)
+  const saved = store?.getItem(STORAGE_KEY)
+  applyTheme(THEMES.includes(saved) ? saved : DEFAULT_THEME)
 }
 
 export function useTheme() {
