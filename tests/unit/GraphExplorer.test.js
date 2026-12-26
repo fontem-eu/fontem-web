@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import GraphExplorer from '../../src/components/GraphExplorer.vue'
+import Sigma from 'sigma'
 
 // GraphExplorer instantiates `new Sigma(graph, container, ...)` for the
 // WebGL renderer. jsdom containers have zero dimensions so Sigma throws
@@ -53,6 +54,15 @@ function makeGraphResponse(overrides = {}) {
     total_available: 3,
     ...overrides,
   }
+}
+
+// renderGraph awaits four dynamic imports before it builds the graph, and
+// flushPromises does not wait for module loading: on a loaded runner a test
+// can act before the graph exists, and toggleNodeExpansion then returns
+// early (CI, 2026-12-26). The renderer is built once the graph is filled, so
+// wait for one more renderer than there was before mounting.
+async function untilDrawn(rendersBefore) {
+  await vi.waitFor(() => expect(Sigma.built.length).toBeGreaterThan(rendersBefore), { timeout: 10_000 })
 }
 
 function mountExplorer(props = {}) {
@@ -630,8 +640,10 @@ describe('GraphExplorer', () => {
       ok: true,
       json: async () => makeGraphResponse(),
     })
+    const rendersBefore = Sigma.built.length
     const wrapper = mountExplorer()
     await flushPromises()
+    await untilDrawn(rendersBefore)
 
     // Mock the expansion API call
     mockFetch.mockResolvedValueOnce({
