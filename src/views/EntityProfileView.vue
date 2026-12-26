@@ -29,6 +29,7 @@ import FinancialsSection from '../components/profile/FinancialsSection.vue'
 import FilingsPanel from '../components/profile/FilingsPanel.vue'
 import MarketPanel from '../components/profile/MarketPanel.vue'
 import FundFacts from '../components/profile/FundFacts.vue'
+import CompanyFacts from '../components/profile/CompanyFacts.vue'
 import ProfilePanel from '../components/ProfilePanel.vue'
 import OwnershipPanel from '../components/OwnershipPanel.vue'
 import CapitalPanel from '../components/profile/CapitalPanel.vue'
@@ -330,8 +331,9 @@ watch(uiLang, () => load())
           <FundFacts :fund="entity.fund" />
           <WikidataPanel v-if="entity.wikidataQid" :qid="entity.wikidataQid" />
         </template>
+        <CompanyFacts v-if="entity.kind !== 'fund' && entity.companyId" :gmr-id="entity.companyId" />
         <ProfilePanel
-          v-else
+          v-if="entity.kind !== 'fund'"
           :symbol="entity.id"
           :data="entity.data"
           :gmr-id="entity.id"

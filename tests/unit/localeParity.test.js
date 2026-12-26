@@ -79,6 +79,7 @@ describe('locale parity', () => {
     // Formats, protocols, identifiers.
     'person.from_to',
     'contracts.cpv', 'graph_explorer.json', 'graph_explorer.png', 'graph_explorer.svg', 'company_capital.pdf',
+    'company_facts.cik',
     'triples_d_q.virtuoso_sparql_url', 'user_profile.link_url',
     'user_profile.email_address', 'etl_runs_d_q.cronjob',
     'market.isin', 'fund.lei', 'legal_act.celex',

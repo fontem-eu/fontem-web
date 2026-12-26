@@ -36,6 +36,12 @@ export function getMarket(gmrId) {
   return getJson(`/api/companies/${enc(gmrId)}/market`)
 }
 
+/** What the registers and the notices say a company is, across its records:
+ *  identifiers, legal form, status, dates, activity, addresses, other names. */
+export function getCompanyFacts(gmrId) {
+  return getJson(`/api/companies/${enc(gmrId)}/facts`)
+}
+
 /** An investment fund as GLEIF registers it. */
 export function getFund(gmrId) {
   return getJson(`/api/funds/${enc(gmrId)}`)
