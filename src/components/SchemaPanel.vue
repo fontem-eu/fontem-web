@@ -88,6 +88,6 @@ const localName = (uri) => (uri || '').split(/[#/]/).findLast(Boolean) || uri
 .trel { color: #7c3aed; font-family: var(--font-mono); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: var(--radius); padding: 0.05rem 0.35rem; }
 .tprop { color: var(--text); font-family: var(--font-mono); padding: 0.1rem 0; }
 .list.flat .tprop, .list.flat .tclass { background: color-mix(in srgb, var(--border) 40%, transparent); border-radius: var(--radius); padding: 0.05rem 0.35rem; }
-:global(.dark) .tclass { color: #7dd3fc; }
-:global(.dark) .trel { color: #c4b5fd; }
+:global(.dark .tclass) { color: #7dd3fc; }
+:global(.dark .trel) { color: #c4b5fd; }
 </style>

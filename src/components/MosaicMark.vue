@@ -70,5 +70,5 @@ const BEADS = [
 .mm-thread { stroke: var(--brand-thread, #f0c04a); }
 .mm-source { fill: var(--brand-thread, #f0c04a); }
 .mosaic-mark .mm-draw { stroke: none; }
-:global(html.dark) .mosaic-mark .mm-draw { stroke: var(--brand-thread, #f0c04a); stroke-width: 0.6; }
+:global(html.dark .mosaic-mark .mm-draw) { stroke: var(--brand-thread, #f0c04a); stroke-width: 0.6; }
 </style>

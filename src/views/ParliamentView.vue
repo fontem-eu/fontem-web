@@ -360,8 +360,8 @@ const named = (rows) => rows.filter((row) => row.group)
 .ep-majority--for { color: #2d7a3e; }
 .ep-majority--against { color: #b03030; }
 .ep-majority--abstention { color: var(--muted); }
-:global(.dark) .ep-majority--for { color: #7cc98d; }
-:global(.dark) .ep-majority--against { color: #f09a9a; }
+:global(.dark .ep-majority--for) { color: #7cc98d; }
+:global(.dark .ep-majority--against) { color: #f09a9a; }
 .ep-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
 .ep-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ep-all { display: inline-block; margin-top: 1rem; color: var(--accent); }

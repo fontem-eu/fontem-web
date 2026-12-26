@@ -54,7 +54,7 @@ const activeOutdated = computed(() => byLang.value.get(props.current)?.outdated 
 .tctl { display: inline-flex; align-items: center; gap: 0.4rem; }
 .tctl-select { padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 0.85rem; }
 .tctl-outdated { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: var(--radius); padding: 0.15rem 0.5rem; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
-:global(html.dark) .tctl-outdated { background: #451a03; color: #fbbf24; border-color: #b45309; }
+:global(html.dark .tctl-outdated) { background: #451a03; color: #fbbf24; border-color: #b45309; }
 .tctl-resolve { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 0.3rem 0.6rem; font-size: 0.78rem; cursor: pointer; }
 .tctl-resolve:hover { border-color: var(--accent); color: var(--accent); }
 </style>

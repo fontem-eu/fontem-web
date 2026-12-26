@@ -229,7 +229,7 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
   gap: 1.75rem;
   margin: 0 0 2rem;
 }
-:global(.dark) .front { --front-story: #f0c04a; }
+:global(.dark .front) { --front-story: #f0c04a; }
 .front-top { display: grid; gap: 1.75rem; }
 @media (min-width: 1100px) {
   .front-top--two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }

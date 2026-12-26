@@ -685,7 +685,7 @@ function parseSectionContent(content) {
   color: #92400e;
   font-size: 0.87rem;
 }
-:global(html.dark) .stale-translation {
+:global(html.dark .stale-translation) {
   background: #451a03;
   color: #fbbf24;
   border-color: #b45309;

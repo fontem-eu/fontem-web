@@ -147,6 +147,13 @@ async function shares(page, bytes, fills) {
 }
 
 test.describe('an answer chart, downloaded', () => {
+  // An export takes the colours the chart is shown in, and the measures
+  // below (near-black share, a see-through background) are taken against
+  // the light theme. Dark became the default on 2026-12-26, so pin light.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('dargle-theme', 'light'))
+  })
+
   test('as SVG: the chart with its title, legend and look', async ({ page }) => {
     const charts = await openAnswer(page)
     const { name, bytes } = await download(page, charts.nth(0), 'pocket-download-svg-btn')
@@ -172,6 +179,17 @@ test.describe('an answer chart, downloaded', () => {
     expect(seen.width).toBe(width * 2)
     expect(seen.transparent).toBe(0)
     expect(seen.dark).toBeLessThan(0.006)
+  })
+
+  test('on the dark theme, the default: an opaque dark ground under the same labels', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('dargle-theme', 'dark'))
+    const charts = await openAnswer(page)
+    const { bytes } = await download(page, charts.nth(0), 'pocket-download-svg-btn')
+    const svg = bytes.toString('utf8')
+    expect(svg).toContain('>Portugal</text>')
+    const seen = await look(page, 'image/svg+xml', bytes)
+    expect(seen.transparent).toBe(0)
+    expect(seen.dark).toBeGreaterThan(0.5)
   })
 
   test('a bar chart keeps its longest value inside the picture', async ({ page }) => {

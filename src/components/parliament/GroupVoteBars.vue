@@ -49,8 +49,8 @@ const width = (row, side) => `${(100 * (row[side] || 0)) / (total(row) || 1)}%`
 .gvb-n-for { color: #2d7a3e; }
 .gvb-n-against { color: #b03030; }
 .gvb-n-abstention { color: var(--muted); }
-:global(.dark) .gvb-n-for { color: #7cc98d; }
-:global(.dark) .gvb-n-against { color: #f09a9a; }
+:global(.dark .gvb-n-for) { color: #7cc98d; }
+:global(.dark .gvb-n-against) { color: #f09a9a; }
 .gvb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 520px) { .gvb-row { grid-template-columns: 5.5rem 1fr; } .gvb-numbers { grid-column: 1 / -1; justify-content: flex-start; } }
 </style>
