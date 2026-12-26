@@ -25,7 +25,7 @@ services:
 
   neo4j:
     # Pinned by digest; `5-community` floats upstream.
-    image: neo4j:5.26.34-community@sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88
+    image: neo4j:5.26.35-community@sha256:1d8d184679210c332c1ce719bc6b4d17dbed03ee80c419d0c10296fe6ecf3fd5
     environment:
       NEO4J_AUTH: neo4j/testpassword
       NEO4J_PLUGINS: '["apoc"]'
