@@ -166,6 +166,6 @@ function stakeParts(r) {
 .ps-roles { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .ps-roles li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .ps-role, .ps-when { font-size: .85rem; color: var(--text-muted, #666); }
-.ps-former, .ps-source { font-size: .75rem; padding: 1px 6px; border-radius: var(--radius); background: var(--chip-bg, #eee); }
+.ps-former, .ps-source { font-size: .75rem; padding: 1px 6px; border-radius: var(--radius); background: color-mix(in srgb, var(--border) 60%, transparent); color: var(--text); }
 .ps-empty { color: var(--text-muted, #666); font-size: .9rem; }
 </style>

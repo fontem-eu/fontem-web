@@ -398,21 +398,21 @@ const consolidation = (c) => (c === 'ultimate' ? t('company_ownership.ultimate')
 .own-lead { margin: 0 0 8px; font-size: .85rem; color: var(--text-muted, #666); }
 .own-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .own-table th { text-align: left; font-weight: 600; font-size: .8rem; color: var(--text-muted, #666); padding: 4px 8px; border-bottom: 1px solid var(--border, #ddd); }
-.own-table td { padding: 5px 8px; border-bottom: 1px solid var(--border-subtle, #eee); vertical-align: top; }
+.own-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .own-row--former { opacity: .6; }
 .own-former { margin-left: 6px; font-size: .75rem; color: var(--text-muted, #666); }
 .own-date { white-space: nowrap; }
-.own-chip { display: inline-block; font-size: .72rem; padding: 1px 6px; border-radius: var(--radius); background: var(--chip-bg, #eee); }
-.own-chip--link { color: inherit; text-decoration: underline; text-decoration-color: var(--link, #2563eb); }
+.own-chip { display: inline-block; font-size: .72rem; padding: 1px 6px; border-radius: var(--radius); background: color-mix(in srgb, var(--border) 60%, transparent); color: var(--text); }
+.own-chip--link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); }
 .own-group { display: block; font-size: .75rem; color: var(--text-muted, #666); }
 .own-history-toggle { display: block; margin-top: 2px; font-size: .78rem; }
 .own-history > td { padding: 0 8px 8px 24px; }
 .own-history-table { border-collapse: collapse; font-size: .82rem; }
 .own-history-table th { text-align: left; font-weight: 600; font-size: .75rem; color: var(--text-muted, #666); padding: 2px 10px 2px 0; }
 .own-history-table td { padding: 2px 10px 2px 0; }
-.own-history-table a { color: var(--link, #2563eb); }
+.own-history-table a { color: var(--accent); }
 .own-note { font-size: .8rem; color: var(--text-muted, #666); margin: 4px 0 0; }
-.own-toggle { margin-top: 6px; font-size: .85rem; background: none; border: none; color: var(--link, #2563eb); cursor: pointer; padding: 0; }
+.own-toggle { margin-top: 6px; font-size: .85rem; background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; }
 .own-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .own-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .own-country { font-size: .8rem; color: var(--text-muted, #666); }

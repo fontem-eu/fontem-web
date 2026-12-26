@@ -109,7 +109,7 @@ const hasGrants = computed(() => (data.value?.grant_count || 0) > 0)
 .cg-title { max-width: 28rem; }
 .cg-fund {
   display: inline-block; padding: .1rem .4rem; border-radius: 4px;
-  background: var(--chip-bg, #eef2ff); color: var(--chip-fg, #3730a3);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text);
   font-size: .78rem; white-space: nowrap;
 }
 .cg-link { color: var(--accent); text-decoration: none; }
