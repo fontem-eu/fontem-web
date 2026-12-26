@@ -3985,6 +3985,21 @@
     "show_all": "Mostra tutto ({n})",
     "show_fewer": "Mostra meno"
   },
+  "company_lobbying": {
+    "load_error": "Non è stato possibile caricare le schede del registro dei lobbisti.",
+    "lead": "Ciò che questa società dichiara nel registro per la trasparenza dell'UE, dove si iscrive chi cerca di influire sul diritto e sulle politiche dell'UE. Gli importi sono fasce dichiarate, non certificate.",
+    "since": "Iscritto il {date}",
+    "persons": "Persone coinvolte",
+    "ep_passes": "Badge di accesso al Parlamento europeo",
+    "follows": "Fascicoli legislativi seguiti",
+    "follows_lead": "Gli atti giuridici e le procedure dell'UE che la scheda cita tra quelli che segue.",
+    "legal_acts": "Atti giuridici",
+    "procedures": "Procedure legislative",
+    "in_all": "{n} in tutto",
+    "show_all": "Mostra tutto ({n})",
+    "show_fewer": "Mostra meno",
+    "full_entry": "Scheda completa del registro"
+  },
   "parliament": {
     "politician": "Politico",
     "member": "Membro del Parlamento europeo",
@@ -4105,6 +4120,7 @@
     "filings": "Informazioni regolamentate",
     "markets": "Mercati",
     "capital": "Capitale",
+    "lobbying": "Lobbying",
     "public_money": "Appalti pubblici e sovvenzioni",
     "not_found": "Non abbiamo una pagina per questo.",
     "load_failed": "Impossibile caricare questa pagina.",

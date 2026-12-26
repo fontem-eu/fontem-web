@@ -3985,6 +3985,21 @@
     "show_all": "Alles tonen ({n})",
     "show_fewer": "Minder tonen"
   },
+  "company_lobbying": {
+    "load_error": "De vermeldingen in het lobbyregister konden niet worden geladen.",
+    "lead": "Wat deze onderneming opgeeft in het EU-transparantieregister, waarin zich inschrijven wie invloed wil uitoefenen op het recht en beleid van de EU. Bedragen zijn opgegeven bandbreedtes, niet gecontroleerd.",
+    "since": "Ingeschreven op {date}",
+    "persons": "Betrokken personen",
+    "ep_passes": "Toegangspassen voor het Europees Parlement",
+    "follows": "Gevolgde wetgevingsdossiers",
+    "follows_lead": "De rechtshandelingen en procedures van de EU die de vermelding noemt onder de gevolgde.",
+    "legal_acts": "Rechtshandelingen",
+    "procedures": "Wetgevingsprocedures",
+    "in_all": "{n} in totaal",
+    "show_all": "Alles tonen ({n})",
+    "show_fewer": "Minder tonen",
+    "full_entry": "Volledige registervermelding"
+  },
   "parliament": {
     "politician": "Politicus",
     "member": "Lid van het Europees Parlement",
@@ -4105,6 +4120,7 @@
     "filings": "Gereglementeerde informatie",
     "markets": "Markten",
     "capital": "Kapitaal",
+    "lobbying": "Lobbying",
     "public_money": "Overheidsopdrachten en subsidies",
     "not_found": "Hiervoor hebben we geen pagina.",
     "load_failed": "Deze pagina kon niet worden geladen.",

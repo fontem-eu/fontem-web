@@ -6,7 +6,7 @@ import { getLobbyist } from '../api/lobbyists.js'
 import WikidataPanel from '../components/WikidataPanel.vue'
 import DiscussionsPanel from '../components/discussions/DiscussionsPanel.vue'
 import { useLang } from '../composables/useLang.js'
-import { fmtMoney } from '../utils/format.js'
+import { registerTerm, spendBand } from '../utils/transparencyRegister.js'
 
 const route = useRoute()
 const { lang: uiLang } = useLang()
@@ -31,38 +31,10 @@ onMounted(load)
 // A new UI language means the goals in that language.
 watch(uiLang, () => { showOriginal.value = false; load() })
 
-/**
- * The register records a BAND, not a figure, and often only one end of
- * it. Rendering both ends where they are known, and one where only one
- * is, keeps the page as precise as the source and no more.
- *
- * Exact figures, not the compact default. The register's bands are
- * contiguous — 10,000–24,999, then 25,000–49,999 — so abbreviating
- * rounds 24,999 to "€25K" and makes the top of one band read as the
- * bottom of the next.
- */
-const MONEY = { compact: false, decimals: 0 }
+const spend = computed(() => spendBand(lobbyist.value?.declared_spend))
 
-const spend = computed(() => {
-  const s = lobbyist.value?.declared_spend
-  if (!s) return null
-  const lo = s.min_eur == null ? null : fmtMoney(s.min_eur, s.currency, MONEY)
-  const hi = s.max_eur == null ? null : fmtMoney(s.max_eur, s.currency, MONEY)
-  if (lo && hi) return `${lo} – ${hi}`
-  return lo || hi
-})
-
-/**
- * The register's fixed vocabularies (13 categories, 40 interest areas),
- * named in the reader's language; a value the register added since, as
- * written. The key is the English value, lower-cased, runs of anything
- * else turned into one underscore.
- */
-function inVocabulary(kind, value) {
-  if (!value) return value
-  const key = `lobbyist.${kind}.${value.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`
-  return te(key, 'en') ? t(key) : value
-}
+/** A category or interest area in the reader's language (transparencyRegister.js). */
+const inVocabulary = (kind, value) => registerTerm({ t, te }, kind, value)
 
 /** A country or a language named in the reader's language by its code. */
 function displayName(type, code) {

@@ -3985,6 +3985,21 @@
     "show_all": "Arată tot ({n})",
     "show_fewer": "Arată mai puțin"
   },
+  "company_lobbying": {
+    "load_error": "Înregistrările din registrul de lobby nu au putut fi încărcate.",
+    "lead": "Ce declară această societate în Registrul de transparență al UE, în care se înscriu cei care urmăresc să influențeze legislația și politicile UE. Sumele sunt intervale declarate, neauditate.",
+    "since": "Înregistrat la {date}",
+    "persons": "Persoane implicate",
+    "ep_passes": "Permise de acces în Parlamentul European",
+    "follows": "Dosare legislative urmărite",
+    "follows_lead": "Actele juridice și procedurile UE pe care înregistrarea le menționează printre cele urmărite.",
+    "legal_acts": "Acte juridice",
+    "procedures": "Proceduri legislative",
+    "in_all": "{n} în total",
+    "show_all": "Arată tot ({n})",
+    "show_fewer": "Arată mai puțin",
+    "full_entry": "Înregistrarea completă din registru"
+  },
   "parliament": {
     "politician": "Politician",
     "member": "Membru al Parlamentului European",
@@ -4105,6 +4120,7 @@
     "filings": "Raportări reglementate",
     "markets": "Piețe",
     "capital": "Capital",
+    "lobbying": "Lobby",
     "public_money": "Contracte publice și granturi",
     "not_found": "Nu avem nicio pagină pentru acest element.",
     "load_failed": "Această pagină nu a putut fi încărcată.",

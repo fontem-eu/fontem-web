@@ -3985,6 +3985,21 @@
     "show_all": "Show all ({n})",
     "show_fewer": "Show fewer"
   },
+  "company_lobbying": {
+    "load_error": "The lobbying register entries could not be loaded.",
+    "lead": "What this company declares in the EU Transparency Register, where those who seek to influence EU law and policy sign up. Amounts are bands, as declared, not audited.",
+    "since": "Registered on {date}",
+    "persons": "People involved",
+    "ep_passes": "European Parliament passes",
+    "follows": "Legislative files it follows",
+    "follows_lead": "The EU legal acts and procedures its entry names among those it follows.",
+    "legal_acts": "Legal acts",
+    "procedures": "Legislative procedures",
+    "in_all": "{n} in all",
+    "show_all": "Show all ({n})",
+    "show_fewer": "Show fewer",
+    "full_entry": "Full register entry"
+  },
   "parliament": {
     "politician": "Politician",
     "member": "Member of the European Parliament",
@@ -4105,6 +4120,7 @@
     "filings": "Regulated filings",
     "markets": "Markets",
     "capital": "Capital",
+    "lobbying": "Lobbying",
     "public_money": "Public contracts and grants",
     "not_found": "We have no page for this.",
     "load_failed": "This page could not be loaded.",

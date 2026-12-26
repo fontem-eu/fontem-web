@@ -33,6 +33,7 @@ import CompanyFacts from '../components/profile/CompanyFacts.vue'
 import ProfilePanel from '../components/ProfilePanel.vue'
 import OwnershipPanel from '../components/OwnershipPanel.vue'
 import CapitalPanel from '../components/profile/CapitalPanel.vue'
+import LobbyingPanel from '../components/profile/LobbyingPanel.vue'
 import ContractsPanel from '../components/ContractsPanel.vue'
 import AuthorityTwinContracts from '../components/AuthorityTwinContracts.vue'
 import CohesionGrantsPanel from '../components/CohesionGrantsPanel.vue'
@@ -56,7 +57,7 @@ const state = ref('loading') // 'loading' | 'ready' | 'notfound' | 'error'
 const entity = ref(null)
 const hasFinancials = ref(false)
 // What the sections found, once they have looked (null: not yet).
-const counts = ref({ filings: null, listings: null, venues: null, sanctions: null, capital: null })
+const counts = ref({ filings: null, listings: null, venues: null, sanctions: null, capital: null, lobbying: null })
 const linkCopied = ref(false)
 
 const enc = encodeURIComponent
@@ -149,7 +150,7 @@ async function load() {
   state.value = 'loading'
   entity.value = null
   hasFinancials.value = false
-  counts.value = { filings: null, listings: null, venues: null, sanctions: null, capital: null }
+  counts.value = { filings: null, listings: null, venues: null, sanctions: null, capital: null, lobbying: null }
   const loaders = { company: loadCompany, authority: loadAuthority, fund: loadFund }
   try {
     const outcome = await loaders[kind.value](id.value)
@@ -180,6 +181,7 @@ const sections = computed(() => {
     { id: 'markets', label: t('entity_page.markets'), show: Boolean(e.companyId) && maybe(market), count: c.listings || null },
     { id: 'ownership', label: t('home.ownership'), show: Boolean(e.companyId) },
     { id: 'capital', label: t('entity_page.capital'), show: Boolean(e.companyId) && maybe(c.capital) },
+    { id: 'lobbying', label: t('entity_page.lobbying'), show: Boolean(e.companyId) && maybe(c.lobbying) },
     { id: 'contracts', label: t('entity_page.public_money'), show: e.kind !== 'fund', count: e.contracts || null },
     { id: 'map', label: t('home.business_map'), show: e.kind !== 'fund' },
     { id: 'connections', label: t('home.graph_explorer'), show: true },
@@ -389,6 +391,15 @@ watch(uiLang, () => load())
         :title="$t('entity_page.capital')"
       >
         <CapitalPanel :gmr-id="entity.companyId" @count="(v) => (counts.capital = v)" />
+      </ProfileSection>
+
+      <ProfileSection
+        v-if="sections.some((s) => s.id === 'lobbying')"
+        :ref="setRef('lobbying')"
+        section-id="lobbying"
+        :title="$t('entity_page.lobbying')"
+      >
+        <LobbyingPanel :gmr-id="entity.companyId" @count="(v) => (counts.lobbying = v)" />
       </ProfileSection>
 
       <ProfileSection

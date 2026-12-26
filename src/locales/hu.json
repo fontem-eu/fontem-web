@@ -3985,6 +3985,21 @@
     "show_all": "Az összes mutatása ({n})",
     "show_fewer": "Kevesebb mutatása"
   },
+  "company_lobbying": {
+    "load_error": "A lobbinyilvántartás bejegyzéseit nem sikerült betölteni.",
+    "lead": "Amit ez a vállalat az EU átláthatósági nyilvántartásában bejelent; ide jegyeztetik be magukat, akik az uniós jogalkotást és politikát befolyásolni kívánják. Az összegek bejelentett sávok, könyvvizsgálat nélkül.",
+    "since": "Bejegyezve: {date}",
+    "persons": "Érintett személyek",
+    "ep_passes": "Európai parlamenti belépők",
+    "follows": "Követett jogalkotási ügyek",
+    "follows_lead": "Az uniós jogi aktusok és eljárások, amelyeket a bejegyzés a követettek között említ.",
+    "legal_acts": "Jogi aktusok",
+    "procedures": "Jogalkotási eljárások",
+    "in_all": "összesen {n}",
+    "show_all": "Az összes mutatása ({n})",
+    "show_fewer": "Kevesebb mutatása",
+    "full_entry": "A teljes nyilvántartási bejegyzés"
+  },
   "parliament": {
     "politician": "Politikus",
     "member": "Európai parlamenti képviselő",
@@ -4105,6 +4120,7 @@
     "filings": "Szabályozott bejelentések",
     "markets": "Piacok",
     "capital": "Tőke",
+    "lobbying": "Lobbitevékenység",
     "public_money": "Közbeszerzések és támogatások",
     "not_found": "Ehhez nincs oldalunk.",
     "load_failed": "Az oldalt nem sikerült betölteni.",

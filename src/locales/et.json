@@ -3985,6 +3985,21 @@
     "show_all": "Näita kõiki ({n})",
     "show_fewer": "Näita vähem"
   },
+  "company_lobbying": {
+    "load_error": "Lobitöö registri kandeid ei õnnestunud laadida.",
+    "lead": "Mida see ettevõte deklareerib ELi läbipaistvusregistris, kuhu registreeruvad need, kes püüavad mõjutada ELi õigust ja poliitikat. Summad on vahemikud, nagu deklareeritud, auditeerimata.",
+    "since": "Registreeritud {date}",
+    "persons": "Kaasatud isikud",
+    "ep_passes": "Euroopa Parlamendi pääsmed",
+    "follows": "Jälgitavad õigusloometoimikud",
+    "follows_lead": "ELi õigusaktid ja menetlused, mida kanne nimetab jälgitavate hulgas.",
+    "legal_acts": "Õigusaktid",
+    "procedures": "Seadusandlikud menetlused",
+    "in_all": "kokku {n}",
+    "show_all": "Näita kõiki ({n})",
+    "show_fewer": "Näita vähem",
+    "full_entry": "Kogu registrikanne"
+  },
   "parliament": {
     "politician": "Poliitik",
     "member": "Euroopa Parlamendi liige",
@@ -4105,6 +4120,7 @@
     "filings": "Korraldatud teave",
     "markets": "Turud",
     "capital": "Kapital",
+    "lobbying": "Lobitöö",
     "public_money": "Riigihankelepingud ja toetused",
     "not_found": "Selle kohta meil lehte pole.",
     "load_failed": "Lehte ei õnnestunud laadida.",

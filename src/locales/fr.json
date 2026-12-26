@@ -3985,6 +3985,21 @@
     "show_all": "Tout afficher ({n})",
     "show_fewer": "Afficher moins"
   },
+  "company_lobbying": {
+    "load_error": "Les fiches du registre de transparence n'ont pas pu être chargées.",
+    "lead": "Ce que cette société déclare au registre de transparence de l'UE, où s'inscrivent ceux qui cherchent à influer sur le droit et les politiques de l'UE. Les montants sont des fourchettes déclarées, non auditées.",
+    "since": "Inscrit le {date}",
+    "persons": "Personnes impliquées",
+    "ep_passes": "Badges d'accès au Parlement européen",
+    "follows": "Dossiers législatifs suivis",
+    "follows_lead": "Les actes juridiques et procédures de l'UE que la fiche cite parmi ceux qu'elle suit.",
+    "legal_acts": "Actes juridiques",
+    "procedures": "Procédures législatives",
+    "in_all": "{n} au total",
+    "show_all": "Tout afficher ({n})",
+    "show_fewer": "Afficher moins",
+    "full_entry": "Fiche complète du registre"
+  },
   "parliament": {
     "politician": "Personnalité politique",
     "member": "Membre du Parlement européen",
@@ -4105,6 +4120,7 @@
     "filings": "Information réglementée",
     "markets": "Marchés financiers",
     "capital": "Capital",
+    "lobbying": "Représentation d'intérêts",
     "public_money": "Marchés publics et subventions",
     "not_found": "Nous n'avons pas de page pour cela.",
     "load_failed": "Impossible de charger cette page.",

@@ -3985,6 +3985,21 @@
     "show_all": "Prikaži sve ({n})",
     "show_fewer": "Prikaži manje"
   },
+  "company_lobbying": {
+    "load_error": "Upisi u registar lobiranja nisu se mogli učitati.",
+    "lead": "Što ovo društvo prijavljuje u Registru transparentnosti EU-a, u koji se upisuju oni koji nastoje utjecati na pravo i politike EU-a. Iznosi su rasponi kako su prijavljeni, nerevidirani.",
+    "since": "Upisano {date}",
+    "persons": "Uključene osobe",
+    "ep_passes": "Propusnice za Europski parlament",
+    "follows": "Zakonodavni predmeti koje prati",
+    "follows_lead": "Pravni akti i postupci EU-a koje upis navodi među praćenima.",
+    "legal_acts": "Pravni akti",
+    "procedures": "Zakonodavni postupci",
+    "in_all": "ukupno {n}",
+    "show_all": "Prikaži sve ({n})",
+    "show_fewer": "Prikaži manje",
+    "full_entry": "Cijeli upis u registar"
+  },
   "parliament": {
     "politician": "Političar",
     "member": "Zastupnik u Europskom parlamentu",
@@ -4105,6 +4120,7 @@
     "filings": "Propisane informacije",
     "markets": "Tržišta",
     "capital": "Kapital",
+    "lobbying": "Lobiranje",
     "public_money": "Javna nabava i bespovratna sredstva",
     "not_found": "Za ovo nemamo stranicu.",
     "load_failed": "Ova se stranica nije mogla učitati.",

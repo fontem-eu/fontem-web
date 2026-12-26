@@ -3985,6 +3985,21 @@
     "show_all": "Zobraziť všetko ({n})",
     "show_fewer": "Zobraziť menej"
   },
+  "company_lobbying": {
+    "load_error": "Záznamy v registri lobingu sa nepodarilo načítať.",
+    "lead": "Čo táto spoločnosť uvádza v Registri transparentnosti EÚ, do ktorého sa zapisujú tí, ktorí sa usilujú ovplyvniť právo a politiky EÚ. Sumy sú deklarované rozpätia, bez auditu.",
+    "since": "Zapísané {date}",
+    "persons": "Zapojené osoby",
+    "ep_passes": "Preukazy do Európskeho parlamentu",
+    "follows": "Sledované legislatívne spisy",
+    "follows_lead": "Právne akty a postupy EÚ, ktoré zápis uvádza medzi sledovanými.",
+    "legal_acts": "Právne akty",
+    "procedures": "Legislatívne postupy",
+    "in_all": "spolu {n}",
+    "show_all": "Zobraziť všetko ({n})",
+    "show_fewer": "Zobraziť menej",
+    "full_entry": "Celý zápis v registri"
+  },
   "parliament": {
     "politician": "Politik",
     "member": "Poslanec Európskeho parlamentu",
@@ -4105,6 +4120,7 @@
     "filings": "Regulované informácie",
     "markets": "Trhy",
     "capital": "Kapitál",
+    "lobbying": "Lobing",
     "public_money": "Verejné zákazky a dotácie",
     "not_found": "Pre túto položku nemáme stránku.",
     "load_failed": "Túto stránku sa nepodarilo načítať.",

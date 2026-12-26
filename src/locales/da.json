@@ -3985,6 +3985,21 @@
     "show_all": "Vis alle ({n})",
     "show_fewer": "Vis færre"
   },
+  "company_lobbying": {
+    "load_error": "Posterne i lobbyregistret kunne ikke indlæses.",
+    "lead": "Hvad virksomheden oplyser i EU's åbenhedsregister, hvor de, der søger at påvirke EU's lovgivning og politik, registrerer sig. Beløbene er intervaller som oplyst og ikke reviderede.",
+    "since": "Registreret {date}",
+    "persons": "Involverede personer",
+    "ep_passes": "Adgangskort til Europa-Parlamentet",
+    "follows": "Lovgivningssager, den følger",
+    "follows_lead": "De EU-retsakter og -procedurer, som posten nævner blandt dem, den følger.",
+    "legal_acts": "Retsakter",
+    "procedures": "Lovgivningsprocedurer",
+    "in_all": "{n} i alt",
+    "show_all": "Vis alle ({n})",
+    "show_fewer": "Vis færre",
+    "full_entry": "Hele posten i registret"
+  },
   "parliament": {
     "politician": "Politiker",
     "member": "Medlem af Europa-Parlamentet",
@@ -4105,6 +4120,7 @@
     "filings": "Regulerede oplysninger",
     "markets": "Markeder",
     "capital": "Kapital",
+    "lobbying": "Lobbyisme",
     "public_money": "Offentlige kontrakter og tilskud",
     "not_found": "Vi har ingen side for dette.",
     "load_failed": "Siden kunne ikke indlæses.",

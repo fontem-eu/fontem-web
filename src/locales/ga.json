@@ -3985,6 +3985,21 @@
     "show_all": "Taispeáin gach ceann ({n})",
     "show_fewer": "Taispeáin níos lú"
   },
+  "company_lobbying": {
+    "load_error": "Níorbh fhéidir na hiontrálacha sa chlár brústocaireachta a lódáil.",
+    "lead": "An méid a dhearbhaíonn an chuideachta seo i gClár Trédhearcachta an AE, ina gcláraíonn siad siúd a fhéachann le tionchar a imirt ar dhlí agus ar bheartas an AE. Is raonta iad na méideanna, mar a dearbhaíodh iad, gan iniúchadh.",
+    "since": "Cláraithe ar {date}",
+    "persons": "Daoine bainteach",
+    "ep_passes": "Pasanna do Pharlaimint na hEorpa",
+    "follows": "Comhaid reachtacha a leanann sé",
+    "follows_lead": "Gníomhartha dlí agus nósanna imeachta an AE a luann an iontráil i measc na gcinn a leanann sí.",
+    "legal_acts": "Gníomhartha dlí",
+    "procedures": "Nósanna imeachta reachtacha",
+    "in_all": "{n} san iomlán",
+    "show_all": "Taispeáin gach ceann ({n})",
+    "show_fewer": "Taispeáin níos lú",
+    "full_entry": "Iontráil iomlán sa chlár"
+  },
   "parliament": {
     "politician": "Polaiteoir",
     "member": "Feisire de Pharlaimint na hEorpa",
@@ -4105,6 +4120,7 @@
     "filings": "Comhdúcháin rialáilte",
     "markets": "Margaí",
     "capital": "Caipiteal",
+    "lobbying": "Brústocaireacht",
     "public_money": "Conarthaí poiblí agus deontais",
     "not_found": "Níl leathanach againn dó seo.",
     "load_failed": "Níorbh fhéidir an leathanach seo a lódáil.",

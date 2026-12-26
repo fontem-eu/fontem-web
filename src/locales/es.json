@@ -3985,6 +3985,21 @@
     "show_all": "Mostrar todo ({n})",
     "show_fewer": "Mostrar menos"
   },
+  "company_lobbying": {
+    "load_error": "No se pudieron cargar las fichas del registro de grupos de presión.",
+    "lead": "Lo que esta empresa declara en el Registro de Transparencia de la UE, en el que se inscriben quienes buscan influir en la legislación y las políticas de la UE. Los importes son tramos declarados, no auditados.",
+    "since": "Inscrito el {date}",
+    "persons": "Personas implicadas",
+    "ep_passes": "Acreditaciones para el Parlamento Europeo",
+    "follows": "Expedientes legislativos que sigue",
+    "follows_lead": "Los actos jurídicos y procedimientos de la UE que la ficha cita entre los que sigue.",
+    "legal_acts": "Actos jurídicos",
+    "procedures": "Procedimientos legislativos",
+    "in_all": "{n} en total",
+    "show_all": "Mostrar todo ({n})",
+    "show_fewer": "Mostrar menos",
+    "full_entry": "Ficha completa del registro"
+  },
   "parliament": {
     "politician": "Político",
     "member": "Miembro del Parlamento Europeo",
@@ -4105,6 +4120,7 @@
     "filings": "Información regulada",
     "markets": "Mercados",
     "capital": "Capital",
+    "lobbying": "Grupos de presión",
     "public_money": "Contratos públicos y subvenciones",
     "not_found": "No tenemos ninguna página para esto.",
     "load_failed": "No se pudo cargar esta página.",

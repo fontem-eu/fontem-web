@@ -3985,6 +3985,21 @@
     "show_all": "Mostrar tudo ({n})",
     "show_fewer": "Mostrar menos"
   },
+  "company_lobbying": {
+    "load_error": "Não foi possível carregar os registos do registo de transparência.",
+    "lead": "O que esta empresa declara no Registo de Transparência da UE, onde se inscrevem os que procuram influenciar o direito e as políticas da UE. Os montantes são escalões declarados, não auditados.",
+    "since": "Inscrito em {date}",
+    "persons": "Pessoas envolvidas",
+    "ep_passes": "Cartões de acesso ao Parlamento Europeu",
+    "follows": "Dossiês legislativos que acompanha",
+    "follows_lead": "Os atos jurídicos e processos da UE que o registo indica entre os que acompanha.",
+    "legal_acts": "Atos jurídicos",
+    "procedures": "Processos legislativos",
+    "in_all": "{n} no total",
+    "show_all": "Mostrar tudo ({n})",
+    "show_fewer": "Mostrar menos",
+    "full_entry": "Registo completo"
+  },
   "parliament": {
     "politician": "Político",
     "member": "Membro do Parlamento Europeu",
@@ -4105,6 +4120,7 @@
     "filings": "Informação regulamentada",
     "markets": "Mercados",
     "capital": "Capital",
+    "lobbying": "Representação de interesses",
     "public_money": "Contratos públicos e subvenções",
     "not_found": "Não temos nenhuma página para isto.",
     "load_failed": "Não foi possível carregar esta página.",

@@ -3985,6 +3985,21 @@
     "show_all": "Rādīt visus ({n})",
     "show_fewer": "Rādīt mazāk"
   },
+  "company_lobbying": {
+    "load_error": "Lobēšanas reģistra ierakstus neizdevās ielādēt.",
+    "lead": "Ko šis uzņēmums deklarē ES Pārredzamības reģistrā, kurā reģistrējas tie, kas cenšas ietekmēt ES tiesību aktus un politiku. Summas ir deklarēti diapazoni, nav revidētas.",
+    "since": "Reģistrēts {date}",
+    "persons": "Iesaistītās personas",
+    "ep_passes": "Eiropas Parlamenta caurlaides",
+    "follows": "Uzraudzītās likumdošanas lietas",
+    "follows_lead": "ES tiesību akti un procedūras, ko ieraksts min starp tiem, kuriem tas seko.",
+    "legal_acts": "Tiesību akti",
+    "procedures": "Likumdošanas procedūras",
+    "in_all": "kopā {n}",
+    "show_all": "Rādīt visus ({n})",
+    "show_fewer": "Rādīt mazāk",
+    "full_entry": "Pilns reģistra ieraksts"
+  },
   "parliament": {
     "politician": "Politiķis",
     "member": "Eiropas Parlamenta deputāts",
@@ -4105,6 +4120,7 @@
     "filings": "Regulētā informācija",
     "markets": "Tirgi",
     "capital": "Kapitāls",
+    "lobbying": "Lobēšana",
     "public_money": "Publiskie iepirkumi un dotācijas",
     "not_found": "Mums nav lapas par šo.",
     "load_failed": "Lapu neizdevās ielādēt.",
