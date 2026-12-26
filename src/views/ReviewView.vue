@@ -371,7 +371,7 @@ watch(reviewId, load)
 .review-btn {
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: none;
   color: inherit;
   font-size: 0.82rem;
@@ -379,7 +379,7 @@ watch(reviewId, load)
   text-decoration: none;
   touch-action: manipulation;
 }
-.review-btn--primary { background: var(--accent, #1d3f8f); color: #fff; border-color: transparent; }
+.review-btn--primary { background: var(--cta); color: var(--on-cta); border-color: transparent; }
 .review-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .review-behind {
@@ -411,7 +411,7 @@ watch(reviewId, load)
   min-width: 0;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .review-reviewers { color: var(--muted, #666); }
 
@@ -456,7 +456,7 @@ watch(reviewId, load)
   flex: 1 1 auto;
   padding: 0.35rem 0.5rem;
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font: inherit;
   font-size: 0.85rem;
 }

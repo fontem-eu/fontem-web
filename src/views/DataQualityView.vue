@@ -184,7 +184,7 @@ onMounted(async () => {
 .dq-section {
   background: var(--surface, #f6f8fa);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 1.25rem;
 }
 .dq-section--wide { grid-column: 1 / -1; }
@@ -203,7 +203,7 @@ onMounted(async () => {
   padding: 0.5rem 0.7rem;
   background: var(--bg, #fff);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .dq-stat--warn { border-color: var(--warning, #d29922); }
 .dq-stat__num { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
@@ -231,7 +231,7 @@ onMounted(async () => {
   border-bottom: 1px solid var(--border);
 }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-.mono { font-family: monospace; font-size: 0.8rem; }
+.mono { font-family: var(--font-mono); font-size: 0.8rem; }
 
 .dq-note { font-size: 0.85rem; color: var(--muted); }
 .dq-note p { margin: 0.4rem 0; }

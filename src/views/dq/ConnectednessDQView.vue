@@ -139,7 +139,7 @@ const generatedAt = computed(() => {
 .dq-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
 .dq-help { font-size: 0.8rem; color: var(--muted); margin: -0.25rem 0 0.75rem; max-width: 640px; }
 
-.dq-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.dq-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .dq-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .dq-table th, .dq-table td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
 .dq-table thead th { background: var(--surface); font-weight: 600; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
@@ -148,6 +148,6 @@ const generatedAt = computed(() => {
 .dq-table .hot { color: #dc2626; font-weight: 600; }
 
 .dq-hist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
-.dq-hist-card { padding: 0.85rem 1rem 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.dq-hist-card { padding: 0.85rem 1rem 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .dq-hist-card h3 { font-size: 0.85rem; font-weight: 700; margin: 0 0 0.35rem; color: var(--accent); }
 </style>

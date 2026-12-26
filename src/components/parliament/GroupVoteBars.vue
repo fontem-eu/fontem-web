@@ -41,7 +41,7 @@ const width = (row, side) => `${(100 * (row[side] || 0)) / (total(row) || 1)}%`
 .gvb { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .gvb-row { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; gap: 0.6rem; font-size: 0.83rem; }
 .gvb-none { color: var(--muted); }
-.gvb-bar { display: flex; height: 0.6rem; border-radius: 999px; overflow: hidden; background: var(--border); }
+.gvb-bar { display: flex; height: 0.6rem; border-radius: var(--radius-sm); overflow: hidden; background: var(--border); }
 .gvb-for { background: #2d7a3e; }
 .gvb-against { background: #b03030; }
 .gvb-abstention { background: #9aa0a6; }

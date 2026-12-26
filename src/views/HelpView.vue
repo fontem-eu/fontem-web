@@ -114,7 +114,7 @@ const claudeCodeCommand = computed(() =>
 .help-view p, .help-view li { line-height: 1.6; margin-bottom: 0.6rem; }
 .help-view ul { padding-left: 1.2rem; }
 .help-toc { display: flex; flex-wrap: wrap; gap: 0.8rem; padding: 0.7rem;
-            border: 1px solid var(--bezel-border); border-radius: 8px; margin-bottom: 1rem; }
-.help-pre { background: var(--bezel); border: 1px solid var(--bezel-border); border-radius: 8px;
+            border: 1px solid var(--bezel-border); border-radius: var(--radius); margin-bottom: 1rem; }
+.help-pre { background: var(--bezel); border: 1px solid var(--bezel-border); border-radius: var(--radius);
             padding: 0.7rem; overflow-x: auto; font-size: 0.82rem; }
 </style>

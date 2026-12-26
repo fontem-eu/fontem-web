@@ -1,3 +1,5 @@
+import { useTheme } from '../composables/useTheme.js'
+
 /**
  * Shared data-viz palette + tiny stats helpers for the Data Studio charts.
  *
@@ -9,18 +11,40 @@
  */
 
 // Categorical — identity of a series. Fixed order = the CVD-safety mechanism.
+// Both modes are selected, not flipped: the same eight hues, stepped for each
+// surface. Validated with the dataviz validator (2026-12-26) on the Gilt
+// surfaces: light on #ffffff passes every gate (worst adjacent CVD ΔE 11.8,
+// normal-vision 20.5; four slots under 3:1 contrast, so charts keep their
+// labels and table views); dark on #17181d passes every gate including 3:1.
+// The previous set failed the normal-vision floor (orange next to magenta,
+// ΔE 12.9) and three slots fell outside the dark lightness band.
 export const CATEGORICAL = [
-  '#2a78d6', // blue
-  '#1baf7a', // aqua
-  '#eda100', // yellow
-  '#008300', // green
-  '#4a3aa7', // violet
-  '#e34948', // red
-  '#e87ba4', // magenta
-  '#eb6834', // orange
+  '#257de0', // blue
+  '#f47230', // orange
+  '#00b894', // aqua
+  '#f2a600', // yellow
+  '#ee7fac', // magenta
+  '#008a17', // green
+  '#6a4ce2', // violet
+  '#ec4647', // red
 ]
-
-export const categorical = (i) => CATEGORICAL[((i % CATEGORICAL.length) + CATEGORICAL.length) % CATEGORICAL.length]
+export const CATEGORICAL_DARK = [
+  '#338ced', // blue
+  '#e76624', // orange
+  '#00a888', // aqua
+  '#d28e05', // yellow
+  '#e24d8b', // magenta
+  '#0aac23', // green
+  '#9887ef', // violet
+  '#eb6263', // red
+]
+// Reads the theme ref, so a computed that calls it repaints when the reader
+// switches theme.
+const { isDark } = useTheme()
+export const categorical = (i) => {
+  const set = isDark.value ? CATEGORICAL_DARK : CATEGORICAL
+  return set[((i % set.length) + set.length) % set.length]
+}
 
 // Sequential (magnitude) — one hue, light→dark. Maps do not use it: they paint
 // in the reader's Atlas palette (widgets/atlas/colorScale.js).
@@ -28,7 +52,7 @@ export const SEQUENTIAL_BLUE = ['#f1f5f9', '#dbeafe', '#93c5fd', '#3b82f6', '#1d
 
 // Diverging (polarity) — two hues + a neutral grey midpoint. Low = blue,
 // mid = grey (reads as "nothing"), high = red. Used for correlation (−1..+1).
-export const DIVERGING = { low: '#2a78d6', mid: '#e9e7e2', high: '#e34948' }
+export const DIVERGING = { low: '#257de0', mid: '#e9e7e2', high: '#ec4647' }
 
 // ── colour interpolation ────────────────────────────────────────
 function hexToRgb(h) {

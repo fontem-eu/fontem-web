@@ -302,11 +302,11 @@ v-if="can.moderate && reply.status !== 'published'" type="button" class="post__a
 .post.is-pending, .post.is-held, .post.is-blocked, .post.is-removed { opacity: 0.85; }
 .post__meta { font-size: 0.75rem; color: var(--muted); margin: 0 0 0.25rem; }
 .post__status {
-  margin-left: 0.4rem; padding: 0.05rem 0.4rem; border: 1px solid var(--border); border-radius: 999px;
+  margin-left: 0.4rem; padding: 0.05rem 0.4rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
 }
 .is-blocked > .post__meta .post__status { border-color: var(--negative); color: var(--negative); }
 .disc-view__follow {
-  margin-left: auto; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
+  margin-left: auto; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: none; color: var(--muted); font-size: 0.8rem; cursor: pointer; white-space: nowrap;
 }
 .disc-view__follow[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
@@ -322,7 +322,7 @@ v-if="can.moderate && reply.status !== 'published'" type="button" class="post__a
 .post__form { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; font-size: 0.8rem; }
 .post__form textarea, .post__form input, .post__form select {
   font: inherit; font-size: 0.8rem; padding: 0.3rem 0.45rem; color: var(--text);
-  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
 }
 .post__form textarea { width: 100%; }
 .post__error { color: var(--negative); margin: 0; }

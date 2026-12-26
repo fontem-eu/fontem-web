@@ -199,7 +199,7 @@ const fmtWholePct = (n) => fmtPct(n, 1, 0)
 .dq-back { font-size: 0.85rem; color: var(--accent); text-decoration: none; }
 .dq-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
 .dq-loading { text-align: center; padding: 3rem; color: var(--muted); }
-.dq-totals { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.dq-totals { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .dq-total { text-align: center; flex: 1; min-width: 80px; }
 .dq-total-num { display: block; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
 .dq-total-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -209,7 +209,7 @@ const fmtWholePct = (n) => fmtPct(n, 1, 0)
 .dq-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
 .dq-section h3 { font-size: 0.95rem; font-weight: 600; margin: 1rem 0 0.5rem; }
 .dq-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
-.dq-warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 6px; padding: 0.6rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; font-weight: 500; }
+.dq-warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: var(--radius); padding: 0.6rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; font-weight: 500; }
 
 .overlap-matrix { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 1rem; }
 .overlap-matrix th, .overlap-matrix td { padding: 0.4rem 0.6rem; border: 1px solid var(--border); text-align: center; }

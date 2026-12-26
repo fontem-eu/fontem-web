@@ -73,7 +73,7 @@ const localName = (uri) => (uri || '').split(/[#/]/).findLast(Boolean) || uri
 </template>
 
 <style scoped>
-.schema { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 0.6rem 0.7rem; font-size: 0.8rem; max-height: 30rem; overflow: auto; }
+.schema { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.6rem 0.7rem; font-size: 0.8rem; max-height: 30rem; overflow: auto; }
 .schema-head { font-weight: 700; font-size: 0.82rem; margin-bottom: 0.4rem; }
 .muted { color: var(--muted); }
 .small { font-size: 0.72rem; }
@@ -84,10 +84,10 @@ const localName = (uri) => (uri || '').split(/[#/]/).findLast(Boolean) || uri
 .chev { font-size: 0.6rem; color: var(--muted); transition: transform 0.14s; }
 .chev.open { transform: rotate(90deg); }
 .props { list-style: none; margin: 0.1rem 0 0.3rem 1rem; padding: 0; }
-.tclass { color: #0369a1; font-weight: 600; font-family: ui-monospace, monospace; }
-.trel { color: #7c3aed; font-family: ui-monospace, monospace; background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 5px; padding: 0.05rem 0.35rem; }
-.tprop { color: var(--text); font-family: ui-monospace, monospace; padding: 0.1rem 0; }
-.list.flat .tprop, .list.flat .tclass { background: color-mix(in srgb, var(--border) 40%, transparent); border-radius: 5px; padding: 0.05rem 0.35rem; }
+.tclass { color: #0369a1; font-weight: 600; font-family: var(--font-mono); }
+.trel { color: #7c3aed; font-family: var(--font-mono); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: var(--radius); padding: 0.05rem 0.35rem; }
+.tprop { color: var(--text); font-family: var(--font-mono); padding: 0.1rem 0; }
+.list.flat .tprop, .list.flat .tclass { background: color-mix(in srgb, var(--border) 40%, transparent); border-radius: var(--radius); padding: 0.05rem 0.35rem; }
 :global(.dark) .tclass { color: #7dd3fc; }
 :global(.dark) .trel { color: #c4b5fd; }
 </style>

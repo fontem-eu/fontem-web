@@ -181,7 +181,7 @@ onUnmounted(() => {
      the divider runs the full vertical height of the pill. */
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--brand-secondary);
   font-size: 0.9rem;

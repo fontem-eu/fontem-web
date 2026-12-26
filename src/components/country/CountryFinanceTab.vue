@@ -390,7 +390,7 @@ const compareRows = computed(() => (finance.value?.compare || []).map((c) => {
   background: var(--surface-2, rgba(127, 127, 127, 0.08)); font-size: 0.9rem; }
 .cf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
 .cf-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .cf-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .cf-kpi-label, .cf-kpi-sub { font-size: 0.78rem; color: var(--muted); }
 .cf-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }

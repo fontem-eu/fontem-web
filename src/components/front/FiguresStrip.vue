@@ -159,7 +159,7 @@ const biggestHint = computed(() => (biggest.value?.title_original
   display: grid;
   gap: 1rem 1.5rem;
   padding: 1rem 1.1rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
@@ -236,7 +236,7 @@ a.figs-biggest-title:hover { text-decoration: underline; }
   min-width: 8.5rem;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--bg);
 }
 .figs-chip-day { font-size: 0.75rem; color: var(--muted); }

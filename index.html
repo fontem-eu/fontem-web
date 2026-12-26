@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <!-- viewport-fit=cover is what makes env(safe-area-inset-*) report real
@@ -12,10 +12,10 @@
     <title>Dargle — Europe, on the record.</title>
     <meta name="description" content="Check claims about Europe against the numbers: public contracts, companies, lobbying, EU funding and statistics, linked to their primary sources."/>
     <!--/ssr-head-->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=laby3"/>
-    <link rel="manifest" href="/manifest.json?v=share1"/>
-    <link rel="apple-touch-icon" href="/apple-touch-icon.f890d7cc.png"/>
-    <meta name="theme-color" content="#1d4e9e"/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=gilt1"/>
+    <link rel="manifest" href="/manifest.json?v=gilt1"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.e37f02fc.png"/>
+    <meta name="theme-color" content="#0e0f12"/>
     <meta name="apple-mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
     <!-- Host-stable OpenGraph values. Per-route og:title, og:description,
@@ -27,22 +27,15 @@
     <meta property="og:type" content="website"/>
     <meta property="og:locale" content="en_EU"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <!-- Anti-FOUC: apply theme class before first paint.
-         Two themes: 'light' (default, no class) and 'dark'.
-         Legacy 'autumn' persists as 'light' via migration on init. -->
+    <!-- Anti-FOUC: apply the theme class before first paint. Dark is the
+         default, so <html> ships with class="dark" (no script, no flash);
+         only a reader who chose light (stored under 'dargle-theme' by
+         useTheme) gets it removed. Same rule as useTheme.js. -->
     <script>
       ;(function () {
-        if (typeof localStorage === 'undefined') return
-        var saved = localStorage.getItem('gmr-theme')
-        if (saved === 'dark') {
-          document.documentElement.classList.add('dark')
-          return
-        }
-        if (saved === 'light' || saved === 'autumn') return
-        if (window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.classList.add('dark')
-        }
+        var saved = null
+        try { saved = localStorage.getItem('dargle-theme') } catch (e) {}
+        if (saved === 'light') document.documentElement.classList.remove('dark')
       })()
     </script>
     <!-- Anti-FOUC for <html lang>: set the attribute before first paint

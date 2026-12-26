@@ -296,7 +296,7 @@ const gridLegend = computed(() => JSON.stringify({ cells: legend.value.grid, y: 
 </template>
 
 <style scoped>
-.smap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; }
+.smap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; }
 .smap-canvas { height: 26rem; width: 100%; }
 .smap-bar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0.7rem; font-size: 0.78rem; border-top: 1px solid var(--border); background: var(--surface); }
 .muted { color: var(--muted); }
@@ -308,7 +308,7 @@ const gridLegend = computed(() => JSON.stringify({ cells: legend.value.grid, y: 
 .sw { width: 0.9rem; height: 0.7rem; border-radius: 2px; display: inline-block; }
 .sw.nodata { margin-left: 0.5rem; }
 .biv-sep { margin-left: 0.4rem; }
-.biv-key { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.5rem; font-size: 0.66rem; color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.biv-key { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.4rem 0.5rem; font-size: 0.66rem; color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 .biv-grid-wrap { display: flex; align-items: center; gap: 0.25rem; }
 .biv-yl { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 600; }
 .biv-grid { display: grid; grid-template-columns: repeat(3, 1rem); grid-template-rows: repeat(3, 1rem); gap: 1px; }

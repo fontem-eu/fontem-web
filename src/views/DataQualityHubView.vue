@@ -161,7 +161,7 @@ const groupedPipelines = computed(() => THEME_ORDER
 .dqh-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
 
 .dqh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-.dqh-card { display: block; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+.dqh-card { display: block; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: inherit; transition: border-color 0.15s; }
 .dqh-card:hover { border-color: var(--accent); }
 .dqh-card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
 .dqh-card-icon { font-size: 1.2rem; }

@@ -82,7 +82,7 @@ width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none"
 <style scoped>
 .voice-btn {
   display: inline-flex; align-items: center; gap: 0.3rem;
-  padding: 0.25rem 0.55rem; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.25rem 0.55rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--muted); font-size: 0.8rem; cursor: pointer;
   line-height: 1;
 }

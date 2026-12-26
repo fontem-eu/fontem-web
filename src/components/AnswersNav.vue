@@ -52,7 +52,7 @@ const active = (id) => route.path === `/answers/${id}`
 .anav { display: flex; flex-direction: column; gap: 0.05rem; padding-left: 0.9rem; }
 .anav-item {
   display: flex; align-items: center; gap: 0.3rem; color: var(--muted); font-size: 0.82rem;
-  padding: 0.3rem 0.4rem; border-radius: 6px; text-decoration: none;
+  padding: 0.3rem 0.4rem; border-radius: var(--radius); text-decoration: none;
 }
 .anav-question { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .anav-public { width: 13px; height: 13px; color: #2e7d32; }

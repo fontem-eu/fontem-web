@@ -336,7 +336,7 @@ onBeforeUnmount(() => controller?.abort())
 <style scoped>
 .answer-page { max-width: 820px; margin: 0 auto; padding: 1.25rem 1rem 3rem; color: var(--text); }
 .ap-head { margin-bottom: 1rem; }
-.ap-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); margin-right: 0.5rem; }
+.ap-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-right: 0.5rem; }
 .ap-badge--public { border-color: #2e7d32; color: #2e7d32; }
 .ap-badge--pending { border-color: #b26a00; color: #b26a00; }
 .ap-badge--removed { border-color: #c0392b; color: #c0392b; }
@@ -347,19 +347,19 @@ onBeforeUnmount(() => controller?.abort())
 .ap-source a { color: var(--accent); }
 .ap-note { font-size: 0.88rem; opacity: 0.85; margin: 0.4rem 0; }
 .ap-meta, .ap-muted { font-size: 0.82rem; opacity: 0.7; }
-.ap-old { font-size: 0.88rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--border); border-radius: 8px; }
+.ap-old { font-size: 0.88rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--border); border-radius: var(--radius); }
 .ap-old a { color: var(--accent); margin-left: 0.4rem; }
 .ap-body { margin: 1rem 0; }
 .ap-error { color: #c0392b; font-size: 0.9rem; }
-.ap-panel { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.25rem 0; }
+.ap-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; margin: 1.25rem 0; }
 .ap-panel h2, .ap-history h2 { font-size: 1rem; margin: 0 0 0.4rem; }
 .ap-hint { font-size: 0.84rem; opacity: 0.75; margin: 0.2rem 0 0.6rem; }
-.ap-feedback { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); margin-bottom: 0.6rem; resize: vertical; }
+.ap-feedback { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); margin-bottom: 0.6rem; resize: vertical; }
 .ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1rem 0; }
 .ap-remove { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
-.ap-input { font: inherit; font-size: 0.88rem; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); min-width: 0; }
-.ap-btn { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; color: var(--text); font-size: 0.88rem; }
-.ap-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.ap-input { font: inherit; font-size: 0.88rem; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); min-width: 0; }
+.ap-btn { background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.8rem; cursor: pointer; color: var(--text); font-size: 0.88rem; }
+.ap-btn--primary { background: var(--cta); border-color: var(--cta); color: var(--on-cta); font-weight: 600; }
 .ap-btn--danger { border-color: #c0392b; color: #c0392b; }
 .ap-btn--small { padding: 0.2rem 0.55rem; font-size: 0.8rem; }
 .ap-btn:disabled { opacity: 0.6; cursor: progress; }

@@ -189,7 +189,7 @@ v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" :aria-la
 
 <style scoped>
 .snav { display: flex; flex-direction: column; gap: 0.05rem; padding-left: 0.4rem; }
-.srow { display: flex; align-items: center; gap: 0.1rem; border-radius: 6px; }
+.srow { display: flex; align-items: center; gap: 0.1rem; border-radius: var(--radius); }
 .srow.active { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .srow:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .twist { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0.25rem 0.15rem; }
@@ -197,8 +197,8 @@ v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" :aria-la
 .chev.open { transform: rotate(90deg); }
 .srow-label { flex: 1; text-align: left; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.82rem; font-weight: 500; padding: 0.3rem 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srow.active > .srow-label, .srow:hover > .srow-label { color: var(--text); }
-.rename { flex: 1; font-size: 0.82rem; padding: 0.25rem 0.3rem; border: 1px solid var(--accent); border-radius: 5px; background: var(--bg); color: var(--text); min-width: 0; }
-.dots { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0.2rem 0.4rem; font-size: 1rem; line-height: 1; border-radius: 5px; }
+.rename { flex: 1; font-size: 0.82rem; padding: 0.25rem 0.3rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg); color: var(--text); min-width: 0; }
+.dots { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0.2rem 0.4rem; font-size: 1rem; line-height: 1; border-radius: var(--radius); }
 .dots:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .children { padding-left: 1.1rem; border-left: 1px solid var(--bezel-border); margin-left: 0.55rem; }
 .srow--child { padding-left: 0.1rem; }
@@ -206,7 +206,7 @@ v-if="isEditing('plot', pl.id)" v-model="editing.buffer" class="rename" :aria-la
 .add { text-align: left; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.2rem; }
 .add--project { margin-top: 0.3rem; padding-left: 0.2rem; }
 .add--all { margin-top: 0.2rem; padding-left: 0.2rem; color: var(--muted); font-weight: 500; }
-.menu { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 0.2rem 0 0.2rem 0.3rem; overflow: hidden; }
+.menu { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin: 0.2rem 0 0.2rem 0.3rem; overflow: hidden; }
 .menu button { text-align: left; border: 0; background: transparent; color: var(--text); cursor: pointer; font-size: 0.8rem; padding: 0.45rem 0.7rem; }
 .menu button:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .menu button.danger { color: #dc2626; }

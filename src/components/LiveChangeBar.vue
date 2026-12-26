@@ -43,7 +43,7 @@ const emit = defineEmits(['primary', 'secondary'])
   margin: 0 0 0.6rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
   color: var(--text);
   font-size: 0.88rem;
@@ -53,7 +53,7 @@ const emit = defineEmits(['primary', 'secondary'])
 .live-bar__btn {
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -61,7 +61,7 @@ const emit = defineEmits(['primary', 'secondary'])
   cursor: pointer;
 }
 .live-bar__btn:hover { border-color: var(--accent); color: var(--accent); }
-.live-bar__btn--primary { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.live-bar__btn--primary { border-color: var(--cta); background: var(--cta); color: var(--bg); }
 .live-bar__btn--primary:hover { color: var(--bg); filter: brightness(1.05); }
 .live-bar__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

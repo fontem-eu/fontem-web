@@ -167,7 +167,7 @@ onMounted(load)
 .usage-card {
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   text-align: center;
 }
@@ -204,7 +204,7 @@ onMounted(load)
 .usage-window-btn {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: none;
   font-size: 0.78rem;
   font-weight: 500;
@@ -237,7 +237,7 @@ onMounted(load)
 /* Chart */
 .usage-chart-wrap {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1rem;
   background: var(--surface);
 }

@@ -104,7 +104,7 @@ chart="gauge" chart-key="leg_eli_gauge"
 .dq-gauges { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 .dq-section { margin-bottom: 1.75rem; }
 .dq-section h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
-.dq-alert { padding: 0.6rem 0.9rem; border-radius: 6px; font-size: 0.85rem; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--border); }
+.dq-alert { padding: 0.6rem 0.9rem; border-radius: var(--radius); font-size: 0.85rem; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--border); }
 .dq-alert-ok { background: color-mix(in srgb, #2da44e 10%, transparent); }
 code { font-size: 0.78rem; }
 </style>

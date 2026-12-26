@@ -108,13 +108,13 @@ async function doDeleteAccount() {
 <style scoped>
 .account-view { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .av-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 1.25rem; }
-.av-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.av-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem; }
 .av-profile { display: flex; align-items: center; gap: 0.9rem; }
 .av-name { font-weight: 600; font-size: 1rem; }
 .av-email { color: var(--muted); font-size: 0.85rem; }
 .av-h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.75rem; }
 .av-row { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0; font-size: 0.9rem; }
-.av-btn, .av-select { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 7px; padding: 0.35rem 0.7rem; font-size: 0.85rem; cursor: pointer; }
+.av-btn, .av-select { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: var(--radius); padding: 0.35rem 0.7rem; font-size: 0.85rem; cursor: pointer; }
 .av-linkrow { display: block; width: 100%; text-align: left; padding: 0.55rem 0.2rem; font-size: 0.9rem; color: var(--text); text-decoration: none; background: transparent; border: 0; border-top: 1px solid var(--border); cursor: pointer; }
 .av-linkrow:first-of-type { border-top: 0; }
 .av-linkrow:hover { color: var(--accent); }

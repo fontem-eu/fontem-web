@@ -551,7 +551,7 @@ const topCpv = computed(() => {
   padding: 0.6rem 0.8rem;
   background: var(--surface, #f6f8fa);
   border: 1px solid var(--border, #d0d7de);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .cs-card--wide { grid-column: span 2; }
 @media (max-width: 500px) { .cs-card--wide { grid-column: span 1; } }
@@ -604,7 +604,7 @@ const topCpv = computed(() => {
 .contract-card {
   padding: 0.7rem;
   border: 1px solid var(--border, #d0d7de);
-  border-radius: 8px;
+  border-radius: var(--radius);
   margin-bottom: 0.5rem;
 }
 .cc-header { margin-bottom: 0.3rem; }
@@ -644,7 +644,7 @@ const topCpv = computed(() => {
   color: var(--accent, #0969da);
   background: var(--surface, #f6f8fa);
   border: 1px solid var(--border, #d0d7de);
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 .contracts-more:hover { border-color: var(--accent, #0969da); }

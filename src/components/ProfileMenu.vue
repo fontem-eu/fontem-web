@@ -121,34 +121,37 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
 
 <style scoped>
 .profile { position: relative; display: flex; align-items: center; }
+/* The visitor's one primary action, so it wears the gold. */
 .profile-login {
-  padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 7px;
-  font-size: 0.82rem; font-weight: 600; color: var(--text); text-decoration: none; white-space: nowrap;
+  padding: 0.4rem 0.95rem; border: 1px solid var(--cta); border-radius: var(--radius);
+  background: var(--cta); color: var(--on-cta);
+  font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
-.profile-login:hover { border-color: var(--accent); color: var(--accent); }
+.profile-login:hover { background: color-mix(in srgb, var(--cta) 88%, var(--text)); }
 .profile-login-icon { display: none; }
 /* Below the rail breakpoint: the door, as square as its neighbours. */
 @media (max-width: 899px) {
   .profile-login {
     box-sizing: border-box; width: 2rem; height: 2rem; padding: 0;
     display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--text); border-color: var(--border);
   }
   .profile-login-text { display: none; }
   .profile-login-icon { display: block; }
 }
-.profile-trigger { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 999px; display: inline-flex; }
+.profile-trigger { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: var(--radius-sm); display: inline-flex; }
 .profile-menu {
   position: absolute; right: 0; top: calc(100% + 6px); min-width: 15rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 8px 28px rgba(0,0,0,0.18); padding: 0.4rem; z-index: 80;
 }
 .pm-head { display: block; width: 100%; text-align: left; padding: 0.5rem 0.6rem 0.6rem;
   border: 0; border-bottom: 1px solid var(--border); margin-bottom: 0.3rem;
-  background: transparent; cursor: pointer; border-radius: 7px 7px 0 0; }
+  background: transparent; cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; }
 .pm-head:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .pm-name { font-weight: 600; font-size: 0.9rem; }
 .pm-email { color: var(--muted); font-size: 0.78rem; }
-.pm-row { display: block; width: 100%; text-align: left; padding: 0.5rem 0.6rem; border: 0; background: transparent; color: var(--text); font-size: 0.86rem; border-radius: 7px; cursor: pointer; }
+.pm-row { display: block; width: 100%; text-align: left; padding: 0.5rem 0.6rem; border: 0; background: transparent; color: var(--text); font-size: 0.86rem; border-radius: var(--radius); cursor: pointer; }
 .pm-row:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .pm-row:disabled { opacity: 0.5; cursor: default; }
 .pm-danger { color: #dc2626; }

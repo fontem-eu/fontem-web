@@ -68,7 +68,7 @@ const statusLabel = (s) => (s === 'published' ? '' : t(`discussions.status.${s}`
 .disc-item__title { font-weight: 600; color: var(--text); text-decoration: none; }
 .disc-item__title:hover { color: var(--accent); }
 .disc-item__status, .disc-item__new {
-  margin-left: 0.4rem; font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+  margin-left: 0.4rem; font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: var(--radius-sm);
   border: 1px solid var(--border); color: var(--muted);
 }
 .disc-item__new { border-color: var(--accent); color: var(--accent); }

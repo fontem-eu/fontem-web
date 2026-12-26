@@ -45,9 +45,9 @@ onMounted(() => { document.title = 'Page not found — Dargle' })
   display: inline-block;
   padding: 0.6rem 1.2rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.9rem;
   font-weight: 500;
   transition: opacity 0.15s;

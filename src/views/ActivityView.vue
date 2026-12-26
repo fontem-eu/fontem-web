@@ -299,10 +299,10 @@ async function toggleContext(item) {
   display: inline-block;
   margin-top: 0.75rem;
   padding: 0.5rem 1.2rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -376,7 +376,7 @@ async function toggleContext(item) {
   padding: 0.1rem 0.45rem;
   background: none;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   white-space: nowrap;
   cursor: pointer;

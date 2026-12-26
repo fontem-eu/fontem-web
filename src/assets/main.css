@@ -1,22 +1,30 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/jetbrains-mono';
 /* The feed card, shared by BriefingCard and StoryCard — see the file. */
 @import './feed-card.css';
 
 /* ── Theme variants (toggled via class on <html>) ─────────
-   `.dark` — dusk (deep twilight with a warm violet undertone),
-             same autumn-flowers pastel accents as light. No other
-             variants — one warm light, one warm dusk, family
-             continuity. Default (no class) is light. */
+   `.dark` is the default: index.html and useTheme put it on <html>
+   unless the reader has chosen light. Light is the alternative, not
+   the base, even though its tokens sit on :root. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Design tokens ──────────────────────────────────────────
-   Autumn flowers on aged linen. Pastel dahlia rose + soft aster
-   lavender carry the brand, both in the ~30 % saturation band the
-   linen + espresso base already lives in so nothing fights anything.
-   Dark mode swaps the espresso-black bg for a dusk twilight — deep
-   slate-violet rather than near-black — so the same flower accents
-   land on a sky that already shares their warmth.
+/* ── Design tokens: "Gilt" (2026-12-26) ──────────────────────
+   Gold leads, cobalt answers, on graphite. Blue and gold keep the
+   European association without imitating the flag; graphite keeps
+   everything else quiet, so the record is what you look at.
+
+   Rules the tokens encode:
+   - Gold is for the brand and for primary actions (--cta). It is
+     precious used sparingly and cheap in bulk; as text or a large
+     fill on white it turns mustard, which is why the light gold ink
+     is a darker #b5780a and light-mode buttons carry dark text.
+   - Cobalt (--accent) is for links, focus, selection and data.
+   - Text on an --accent or --cta fill uses --on-accent / --on-cta,
+     never a literal white: in dark mode the fills are light.
+   - Corners are crisp: --radius for controls, cards and panels,
+     --radius-sm for tags, chips and bars. Circles stay circles.
    ─────────────────────────────────────────────────────────── */
 @layer base {
   :root {
@@ -28,90 +36,80 @@
      the viewport meta, or it is always 0. */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-    /* Light — aged linen + espresso */
-    --bg: #faf3e6;       /* aged linen */
+    --font-sans: 'Manrope Variable', Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 4px;
+    --radius-sm: 2px;
 
-    /* Paper grain — tiled fractal noise applied at the <body> level
-       with soft-light blend. Variable so themes can tune the
-       alpha / inversion independently. The url-encoded SVG renders
-       in the browser without an extra asset request. */
-    --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.6 0.6 0.6 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-    --surface: #fffaec;  /* ivory, a touch lighter than bg */
-    --bezel: #efe1c6;    /* framing chrome — deeper than bg, reads as a separate part */
-    --bezel-border: #e0cba8;
-    --border: #e6d3b8;   /* tan */
-    --text: #3e2b1f;     /* espresso */
-    --muted: #806753;    /* warm taupe — nudged darker for ~5.4:1 on linen */
-    --accent: #1d4e9e;   /* lapis ultramarine — the manuscript blue.
-                            Europe's most treasured pigment was itself
-                            an import (Afghan stone via Venetian trade):
-                            the signature colour of European art was
-                            always cosmopolitan. 7.4:1 on linen, so
-                            links and buttons need no second colour. */
-    --negative: #c04b2a; /* burnt sienna */
+    /* Light */
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --bezel: #ffffff;        /* header and rail chrome */
+    --bezel-border: #e4e3de;
+    --border: #e4e3de;
+    --text: #16171b;         /* 17:1 on bg */
+    --muted: #5a5c64;        /* 6.4:1 on bg */
+    --accent: #1d4fd1;       /* cobalt: links, focus, selection. 6.5:1 */
+    --on-accent: #ffffff;
+    --cta: #e9b63c;          /* gold: primary actions */
+    --on-cta: #1c1402;       /* 9.8:1 on --cta */
+    --negative: #b42318;     /* errors only, never a company */
 
-    /* Brand tokens — the two-tone Dargle wordmark: ARG takes the
-       secondary, D and LE the primary (the groups spell the motto's
-       initials — see Wordmark.vue). Kept separate from --accent so a future
-       accent tweak won't repaint the logo. Mosaic-Spring pair: lapis
-       (the pigment) + umber (one of the mark's drawing stones — in
-       the mosaic craft the dark tesserae draw the figure). */
-    --brand-primary: #1d4e9e;   /* lapis */
-    --brand-secondary: #7a4a28; /* umber — drawing stone */
+    /* The wordmark: D and LE take the primary, ARG the secondary (the
+       groups spell the motto's initials, see Wordmark.vue). Separate
+       from --accent so an accent change never repaints the logo. */
+    --brand-primary: #b5780a;   /* gold ink, 3.6:1: large text only */
+    --brand-secondary: #1d4fd1; /* cobalt */
+    --brand-thread: #b5780a;    /* the mark's thread and source */
 
-    --badge-ok-bg: #e8efd6;      /* sage wash */
-    --badge-ok-text: #5b6a2f;    /* olive */
-    --badge-ko-bg: #f6d9cf;      /* dusty peach */
-    --badge-ko-text: #8a2e1b;    /* deep sienna */
-    --badge-tag-bg: #f1e3cc;     /* oat */
-    --badge-tag-text: #5a4330;   /* walnut */
-    --badge-esef-bg: #e8dee8;    /* pastel lavender wash */
-    --badge-esef-text: #5e3f72;  /* deep plum */
-    --badge-edgar-bg: #f5dfc2;   /* ochre wash */
-    --badge-edgar-text: #8a5420; /* burnt umber */
+    --badge-ok-bg: #dcf3ea;
+    --badge-ok-text: #0b6648;
+    --badge-ko-bg: #fde3e8;
+    --badge-ko-text: #a01c3a;
+    --badge-tag-bg: #efeee9;
+    --badge-tag-text: #3f4048;
+    --badge-esef-bg: #e6ecfb;
+    --badge-esef-text: #1e3f9e;
+    --badge-edgar-bg: #fbf0d6;
+    --badge-edgar-text: #7a5200;
+
+    /* Names components already use; defined so they follow the theme
+       instead of their literal fallbacks. */
+    --text-muted: var(--muted);
+    --text-secondary: var(--muted);
+    --fg: var(--text);
+    --ink: var(--text);
+    --danger: var(--negative);
   }
 
   .dark {
-    /* Dark — dusk twilight, not pitch-black. A deep slate-violet bg
-       (#1f1827) lets the autumn-flower accents land on a sky that
-       already shares their warmth instead of fighting the espresso
-       black we had before. Bg sits at HSL(264°, 24%, 13 %): dark
-       enough to feel "evening", warm enough to rhyme with rose +
-       aster.
+    --bg: #0e0f12;           /* graphite */
+    --surface: #17181d;
+    --bezel: #0a0a0c;
+    --bezel-border: #23252c;
+    --border: #2a2c34;
+    --text: #f5f3ee;         /* 17:1 on bg */
+    --muted: #a6a8b0;        /* 8:1 on bg */
+    --accent: #8db4ff;       /* 9:1 on bg */
+    --on-accent: #0e0f12;
+    --cta: #f0c04a;
+    --on-cta: #1c1402;       /* 10.7:1 on --cta */
+    --negative: #ff8a7a;
 
-       Text and muted lifts from the prior pass are preserved — the
-       user signed off on those (warm cream ~14:1 on bg, taupe ~5.5:1
-       on bg). Both still read cleanly on the new dusk bg because the
-       backdrop's lightness barely moved (12 → 13 %). */
-    --bg: #1f1827;       /* dusk — deep slate-violet, evening sky */
+    --brand-primary: #f0c04a;   /* gold */
+    --brand-secondary: #6b9fff; /* cobalt, lifted */
+    --brand-thread: #f0c04a;
 
-    /* In dark, the same turbulence shape inverted so the noise reads
-       as "stars in a dusk sky" / paper-fleck — light specks on the
-       slate-violet bg, lifting it slightly rather than dimming it. */
-    --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.35 0.35 0.35 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-    --surface: #2a2230;  /* cards — one step up */
-    --bezel: #181120;    /* framing chrome — deeper than bg dusk */
-    --bezel-border: #322842;
-    --border: #3d3145;   /* dusk border */
-    --text: #faf0db;     /* warm cream — preserved */
-    --muted: #c4a98a;    /* warm taupe, preserved */
-    --accent: #8fb0ea;   /* lapis, lifted for dusk — 7.6:1 on the sky */
-    --negative: #e08363; /* warm sienna */
-
-    --brand-primary: #8fb0ea;   /* lifted lapis — accent twin */
-    --brand-secondary: #cf9a5f; /* lifted umber — the drawing stone,
-                                   raised to read on dusk */
-
-    --badge-ok-bg: #2a3818;      /* moss on dark */
-    --badge-ok-text: #b0c472;    /* light olive */
-    --badge-ko-bg: #3a1c12;      /* deep sienna */
-    --badge-ko-text: #e89878;    /* warm peach */
-    --badge-tag-bg: #2a2017;     /* dark oat */
-    --badge-tag-text: #c8ab8d;   /* warm taupe, lifted to match new --muted */
-    --badge-esef-bg: #2e2335;    /* deep dusk-mauve */
-    --badge-esef-text: #c8a8d4;  /* lifted lavender */
-    --badge-edgar-bg: #382516;   /* dark ochre */
-    --badge-edgar-text: #d9a870; /* warm amber */
+    --badge-ok-bg: #0d2b25;
+    --badge-ok-text: #7fdcbf;
+    --badge-ko-bg: #3a1622;
+    --badge-ko-text: #ff9fb0;
+    --badge-tag-bg: #1f2026;
+    --badge-tag-text: #c9cad1;
+    --badge-esef-bg: #16213d;
+    --badge-esef-text: #a9c3ff;
+    --badge-edgar-bg: #2e2410;
+    --badge-edgar-text: #f0c96a;
   }
 
   *,
@@ -130,18 +128,30 @@
     color-scheme: dark;
   }
 
+  /* Figures in tables line up: same-width digits, the font's own. */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
+
+  /* Headings carry weight unless a component says otherwise. Tailwind's
+     reset leaves them at 400, which Inter could carry and Manrope, lighter
+     at display sizes, cannot. */
+  h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h4, h5, h6 {
+    font-weight: 600;
+  }
+
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family:
-      'Inter Variable',
-      Inter,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Helvetica,
-      Arial,
-      sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
@@ -151,26 +161,6 @@
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
-  }
-
-  /* Newsprint grain — fixed-position pseudo-overlay so the texture
-     reads above every surface (cards, headers, modals) regardless
-     of which painter set var(--bg). soft-light blend keeps the
-     noise as a perceived texture rather than a literal layer of
-     dirt: it gently darkens light pixels and gently lifts dark
-     pixels, never going pure black or pure white. pointer-events:
-     none lets every click pass through unchanged. */
-  html::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-image: var(--paper-grain);
-    background-repeat: repeat;
-    background-size: 180px 180px;
-    mix-blend-mode: soft-light;
-    opacity: 0.7;
   }
 }
 
@@ -185,7 +175,7 @@
     appearance: none;
     background: var(--surface);
     border: 1px solid var(--bezel-border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.05);
     color: var(--text);
     font-size: 0.9375rem;
@@ -229,7 +219,7 @@
     list-style: none;
     background: var(--border); /* gap-px trick: border colour shows between cards */
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
     max-height: 60vh;
     overflow-y: auto;
@@ -357,7 +347,7 @@
     justify-content: center;
     flex-shrink: 0;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--text);
     line-height: 0;
@@ -407,7 +397,7 @@
     background: var(--bg-secondary, #f6f8fa);
     border: 1px solid var(--border);
     color: var(--muted);
-    font-family: monospace;
+    font-family: var(--font-mono);
     letter-spacing: 0.04em;
   }
 
@@ -477,7 +467,7 @@
   }
 
   .year-btn:hover    { border-color: var(--accent); color: var(--text); }
-  .year-btn.active   { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .year-btn.active   { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 
   /* ── Snapshot metric grid ─────────────────────────────── */
   .gmr-snap {
@@ -584,9 +574,8 @@
  * whole claim is traceability, "click here to see the source" has to be
  * visibly clickable.
  *
- * Uses the existing lapis accent rather than browser blue: it is already
- * the manuscript blue in both themes and meets contrast on both surfaces
- * (7.6:1 on the dusk sky), where #0000EE does not.
+ * Uses the cobalt accent rather than browser blue: it meets contrast on
+ * both surfaces (6.5:1 light, 9:1 on graphite), where #0000EE does not.
  *
  * Scoped to content, not chrome. `a:not([class])` catches prose links —
  * markdown, article bodies, the Help page — while leaving every
@@ -641,8 +630,8 @@ main a[class=""]:focus-visible {
 .sp-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .sp-search-big { margin: 1rem 0; }
 .sp-search-big label { width: 100%; color: var(--muted); }
-.sp-search input, .sp-search-big input { min-width: 14rem; flex: 1; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
-.sp-search button, .sp-search-big button { padding: 0.4rem 0.9rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--surface); cursor: pointer; }
+.sp-search input, .sp-search-big input { min-width: 14rem; flex: 1; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.sp-search button, .sp-search-big button { padding: 0.4rem 0.9rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--surface); cursor: pointer; }
 .sp-crumbs ol { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
 .sp-crumbs li + li::before { content: '›'; margin-right: 0.35rem; }
 .sp-main h1 { font-size: 1.8rem; line-height: 1.2; margin: 1.25rem 0 0.25rem; overflow-wrap: anywhere; }

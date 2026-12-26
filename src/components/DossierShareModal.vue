@@ -104,7 +104,7 @@ async function remove(uid) {
 
 <style scoped>
 .dsm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.dsm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; width: 92%; max-width: 460px; }
+.dsm-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; width: 92%; max-width: 460px; }
 .dsm-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
 .dsm-sub { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 0.75rem 0 0.4rem; }
 .dsm-error { color: #dc2626; font-size: 0.85rem; }
@@ -119,6 +119,6 @@ async function remove(uid) {
 .dsm-add { display: flex; gap: 0.4rem; align-items: center; }
 .dsm-input { flex: 1; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.82rem; }
 .dsm-select { padding: 0.4rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); font-size: 0.82rem; }
-.dsm-add-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
+.dsm-add-btn { background: var(--cta); color: var(--on-cta); border: none; border-radius: var(--radius); padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
 .dsm-actions { display: flex; justify-content: flex-end; margin-top: 0.75rem; }
 </style>

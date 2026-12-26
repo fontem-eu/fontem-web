@@ -159,8 +159,8 @@ function fmt(v) {
 .vr-claimed { font-weight: 700; color: #dc2626; }
 .vr-detail { color: var(--muted); font-size: 0.78rem; max-width: 42ch; }
 .vr-actions { white-space: nowrap; }
-.vr-input { width: 9rem; padding: 0.25rem 0.4rem; margin-right: 0.35rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
-.vr-btn { padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer; margin-right: 0.3rem; }
+.vr-input { width: 9rem; padding: 0.25rem 0.4rem; margin-right: 0.35rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+.vr-btn { padding: 0.25rem 0.6rem; border-radius: var(--radius); border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer; margin-right: 0.3rem; }
 .vr-btn--fix { border-color: #16a34a; color: #16a34a; }
 .vr-btn--bogus { border-color: #dc2626; color: #dc2626; }
 .vr-btn:disabled { opacity: 0.5; cursor: wait; }

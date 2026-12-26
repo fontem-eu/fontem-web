@@ -27,8 +27,8 @@ defineEmits(['change'])
 </template>
 
 <style scoped>
-.gt-seg { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 6px;
+.gt-seg { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: var(--radius);
   overflow: hidden; margin: 0; padding: 0; min-width: 0; }
 .gt-seg button { border: 0; background: none; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
-.gt-seg button.on { background: var(--accent); color: #fff; }
+.gt-seg button.on { background: var(--accent); color: var(--on-accent); }
 </style>

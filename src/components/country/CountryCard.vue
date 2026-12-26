@@ -64,7 +64,7 @@ v-for="r in rows" :key="r.key" class="cc-fig" :class="{ on: r.key === sortedBy }
 <style scoped>
 .cc {
   display: flex; flex-direction: column; gap: 0.6rem;
-  padding: 0.85rem 0.95rem; border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.85rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); color: var(--text); text-decoration: none;
   transition: border-color 0.12s, box-shadow 0.12s;
 }

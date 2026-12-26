@@ -303,7 +303,7 @@ const legendItems = computed(() =>
 }
 .tlc-btn.active {
   background: var(--accent, #2563eb);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent, #2563eb);
 }
 .tlc-btn:hover:not(.active) { border-color: var(--accent, #2563eb); color: var(--text); }

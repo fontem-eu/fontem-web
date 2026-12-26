@@ -193,7 +193,7 @@ watch(() => props.open, (isOpen) => { if (isOpen) void loadHistory() }, { immedi
 <style scoped>
 .history {
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
   margin-bottom: 1rem;
   background: var(--surface, #fff);
 }

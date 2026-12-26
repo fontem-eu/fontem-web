@@ -348,20 +348,20 @@ v-if="region.matched" class="nri-option-matched"
 
 <style scoped>
 .nri { position: relative; }
-.nri-input { width: 100%; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.nri-input { width: 100%; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.6rem; }
 .nri-input:focus { outline: none; border-color: var(--accent); }
-.nri-selected { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--accent); border-radius: 8px; padding: 0.4rem 0.5rem 0.4rem 0.6rem; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.nri-selected { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.4rem 0.5rem 0.4rem 0.6rem; background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .nri-selected-name { font-size: 0.9rem; font-weight: 600; }
 .nri-selected-hint { font-size: 0.75rem; color: var(--muted); flex: 1; }
 .nri-clear { margin-left: auto; font: inherit; font-size: 1rem; line-height: 1; border: none; background: none; color: var(--muted); cursor: pointer; padding: 0 0.2rem; }
 .nri-clear:hover { color: var(--text); }
-.nri-list { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); max-height: 17rem; overflow-y: auto; list-style: none; margin: 0; padding: 0.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
-.nri-option { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.5rem; border-radius: 7px; cursor: pointer; }
+.nri-list { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); max-height: 17rem; overflow-y: auto; list-style: none; margin: 0; padding: 0.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+.nri-option { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.5rem; border-radius: var(--radius); cursor: pointer; }
 .nri-option.is-active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .nri-option-name { font-size: 0.88rem; }
 .nri-option-native { font-size: 0.72rem; color: var(--text-2, var(--muted)); }
 .nri-option-matched { font-size: 0.72rem; color: var(--muted); font-style: italic; }
 .nri-option-hint { font-size: 0.72rem; color: var(--muted); flex: 1; }
 .nri-option-code { font-size: 0.7rem; color: var(--muted); margin-left: auto; }
-.nri-empty { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 0.6rem; font-size: 0.85rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.nri-empty { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 0.6rem; font-size: 0.85rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 </style>

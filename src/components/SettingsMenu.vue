@@ -147,7 +147,7 @@ function onPaletteChange(e) { setPalette(e.target.value) }
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.3rem;
   cursor: pointer;
   display: inline-flex;
@@ -162,7 +162,7 @@ function onPaletteChange(e) { setPalette(e.target.value) }
   max-width: 320px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
   z-index: 90;
   overflow: hidden;

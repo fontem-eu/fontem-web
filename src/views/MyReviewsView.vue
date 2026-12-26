@@ -137,7 +137,7 @@ onMounted(load)
   margin: 1rem auto 0;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--border, #eee);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface, transparent);
   color: inherit;
   cursor: pointer;

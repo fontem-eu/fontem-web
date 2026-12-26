@@ -276,34 +276,34 @@ class="qg-btn qg-primary" :disabled="!membershipDirty || busy === 'members'"
 .qg-error { color: var(--danger, #c0392b); font-size: 0.85rem; margin: 0.5rem 0; }
 .qg-body { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 800px) { .qg-body { grid-template-columns: 1fr; } }
-.qg-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.qg-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .qg-empty { padding: 0.9rem; }
 .qg-item { display: grid; gap: 0.2rem; width: 100%; text-align: left; padding: 0.7rem 0.9rem; background: none; border: none; border-bottom: 1px solid var(--border); cursor: pointer; color: inherit; }
 .qg-item:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .qg-item.is-active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .qg-item-name { font-weight: 600; font-size: 0.9rem; }
 .qg-meta { display: flex; gap: 0.4rem; align-items: center; }
-.qg-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.qg-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--muted); }
 .qg-chip.is-published { border-color: var(--accent); color: var(--accent); }
 .qg-editor { display: grid; gap: 0.9rem; }
 .qg-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .qg-field { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); flex: 1 1 180px; }
 .qg-field.qg-narrow { flex: 0 0 130px; }
-.qg-field input, .qg-field select, .qg-field textarea { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.qg-field input, .qg-field select, .qg-field textarea { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.6rem; }
 .qg-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.qg-btn { font: inherit; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; }
+.qg-btn { font: inherit; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; }
 .qg-btn:disabled { opacity: 0.5; cursor: default; }
 .qg-primary { border-color: var(--accent); color: var(--accent); }
 .qg-danger { border-color: #c0392b; color: #c0392b; }
-.qg-panel { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
+.qg-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
 .qg-panel h2 { font-size: 1rem; margin: 0; }
 .qg-panel h3 { font-size: 0.85rem; margin: 0.6rem 0 0; }
 .qg-members { list-style: decimal inside; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
 .qg-members li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
 .qg-member-name { flex: 1; }
 .qg-member-actions { display: flex; gap: 0.2rem; }
-.qg-mini { font: inherit; font-size: 0.8rem; line-height: 1; padding: 0.2rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+.qg-mini { font: inherit; font-size: 0.8rem; line-height: 1; padding: 0.2rem 0.4rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: inherit; cursor: pointer; }
 .qg-mini:disabled { opacity: 0.35; cursor: default; }
 .qg-available { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.qg-add { font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; border: 1px dashed var(--border); border-radius: 999px; background: none; color: inherit; cursor: pointer; }
+.qg-add { font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: none; color: inherit; cursor: pointer; }
 </style>

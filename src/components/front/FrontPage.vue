@@ -222,14 +222,14 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
 
 <style scoped>
 .front {
-  /* The feed's plum for data stories (feed-card.css): a person wrote it. */
-  --front-story: #6b4a86;
+  /* The feed's gold for data stories (feed-card.css): a person wrote it. */
+  --front-story: #8f5e00;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
   margin: 0 0 2rem;
 }
-:global(.dark) .front { --front-story: #b995d9; }
+:global(.dark) .front { --front-story: #f0c04a; }
 .front-top { display: grid; gap: 1.75rem; }
 @media (min-width: 1100px) {
   .front-top--two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
@@ -241,12 +241,12 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--front-story);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .front-lead-cover-link { display: block; margin: -0.25rem 0 0.9rem; }
 .front-lead-cover {
   display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain;
-  border-radius: 6px; background: var(--bg, transparent);
+  border-radius: var(--radius); background: var(--bg, transparent);
 }
 .front-kicker {
   margin: 0 0 0.5rem;
@@ -285,7 +285,7 @@ const shown = computed(() => Boolean(lead.value || biggest.value.length || local
 }
 .front-tag {
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--text);
 }
@@ -358,7 +358,7 @@ a.front-rank-title:hover, a.front-card-title:hover { text-decoration: underline;
 /* ── The visitor's country ────────────────────────────── */
 .front-local {
   padding: 1rem 1.1rem 1.1rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 6%, var(--surface));
   border: 1px solid var(--border);
 }
@@ -374,14 +374,14 @@ a.front-rank-title:hover, a.front-card-title:hover { text-decoration: underline;
   padding: 0.75rem 0.85rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   min-width: 0;
 }
 .front-country-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .front-chip {
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font-size: 0.82rem;

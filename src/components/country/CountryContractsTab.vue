@@ -210,14 +210,14 @@ v-for="m in ['contracts', 'value']" :key="m" type="button" :class="{ on: measure
 .cc-err { color: #dc2626; }
 .cc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
 .cc-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .cc-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .cc-kpi-label { font-size: 0.78rem; color: var(--muted); }
 .cc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.cc-toggle { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: 6px;
+.cc-toggle { display: inline-flex; border: 1px solid var(--border, rgba(127, 127, 127, 0.3)); border-radius: var(--radius);
   overflow: hidden; margin: 0; padding: 0; min-width: 0; }
 .cc-toggle button { border: 0; background: none; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
-.cc-toggle button.on { background: var(--accent); color: #fff; }
+.cc-toggle button.on { background: var(--accent); color: var(--on-accent); }
 .cc-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
 .cc-bar { display: grid; grid-template-columns: minmax(10rem, 24rem) 1fr auto; gap: 0.6rem; align-items: center; font-size: 0.86rem; }
 .cc-bar-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem; overflow-wrap: anywhere; }

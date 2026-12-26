@@ -20,7 +20,7 @@ const colour = computed(() => groupColour(props.code))
 <style scoped>
 .gb {
   display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;
-  padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
   font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--surface);
 }
 .gb-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }

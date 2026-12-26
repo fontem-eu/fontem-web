@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 .cls-pill.cls-company { background: color-mix(in srgb, #16a34a 18%, var(--surface)); color: #166534; }
 .cls-pill.cls-authority { background: color-mix(in srgb, #2563eb 18%, var(--surface)); color: #1d4ed8; }

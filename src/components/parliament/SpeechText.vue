@@ -140,7 +140,7 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
 /* Green, red, grey: the verdict's colour, with a line under it for those who
    cannot tell the tints apart, and its name on hover and to screen readers. */
 .sx-mark { color: inherit; border-radius: 3px; padding: 0 1px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.sx-ref { margin-inline-start: 1px; padding: 0 0.3rem; border: 0; border-radius: 999px; font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.4; color: inherit; cursor: pointer; }
+.sx-ref { margin-inline-start: 1px; padding: 0 0.3rem; border: 0; border-radius: var(--radius-sm); font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.4; color: inherit; cursor: pointer; }
 .sx-ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sx-mark--true { background: rgba(63, 154, 85, 0.2); text-decoration-color: #3f9a55; }
 .sx-mark--false { background: rgba(195, 72, 72, 0.2); text-decoration-color: #c34848; }
@@ -150,7 +150,7 @@ const note = computed(() => t(props.speech.translation_origin === 'machine'
 .sx-tally { margin-inline-start: 0.8rem; white-space: nowrap; }
 .sx-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-inline-end: 0.25rem; vertical-align: baseline; }
 .sx-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
-.sx-check { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid var(--border); }
+.sx-check { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.6rem; border-radius: var(--radius); border: 1px solid var(--border); }
 .sx-check--chosen { border-color: var(--accent); }
 .sx-verdict { align-self: flex-start; padding: 0 0.4rem; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
 .sx-claim { font-weight: 600; }

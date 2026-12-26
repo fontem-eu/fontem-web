@@ -279,9 +279,9 @@ v-if="predicateBars.length" chart-key="triples_predicates"
 }
 .graph-row.active {
   background: var(--accent, #2563eb);
-  color: white;
+  color: var(--on-accent);
 }
-.graph-row-label { font-family: ui-monospace, monospace; font-size: 0.78rem; }
+.graph-row-label { font-family: var(--font-mono); font-size: 0.78rem; }
 .graph-row-count { font-variant-numeric: tabular-nums; }
 
 .dq-collapsible summary {
@@ -292,7 +292,7 @@ v-if="predicateBars.length" chart-key="triples_predicates"
 }
 .graph-iri-suffix {
   font-weight: 400;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
   word-break: break-all;

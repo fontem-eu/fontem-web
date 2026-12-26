@@ -56,7 +56,7 @@ const records = computed(() => (props.asCompany.companies || []).map((c) => c.na
   display: flex; flex-direction: column; gap: 0.3rem;
   margin: -0.5rem 0 1.25rem; padding: 0.6rem 0.8rem;
   border: 1px solid var(--border); border-left: 3px solid var(--accent);
-  border-radius: 6px; background: var(--surface, #f6f8fa);
+  border-radius: var(--radius); background: var(--surface, #f6f8fa);
 }
 .twin-summary p { margin: 0; }
 .twin-summary__won { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; font-size: 0.95rem; }

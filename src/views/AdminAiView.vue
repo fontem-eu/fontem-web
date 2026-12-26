@@ -370,7 +370,7 @@ onMounted(() => {
 .aia-error { color: var(--danger, #b91c1c); }
 .aia-h2 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 0.6rem; }
 .aia-periods { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-.aia-period { padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.aia-period { padding: 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-size: 0.85rem; cursor: pointer; }
 .aia-period.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .aia-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
 .aia-scroll { overflow-x: auto; }
@@ -379,7 +379,7 @@ onMounted(() => {
 .aia-num { text-align: right !important; font-variant-numeric: tabular-nums; }
 .aia-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin-bottom: 0.75rem; }
 .aia-filters label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; color: var(--muted); }
-.aia-filters select, .aia-filters input, .aia-filters button { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg, transparent); color: var(--ink, inherit); }
+.aia-filters select, .aia-filters input, .aia-filters button { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg, transparent); color: var(--ink, inherit); }
 .aia-search { flex: 1 1 14rem; }
 .aia-filters button { cursor: pointer; }
 .aia-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
@@ -404,7 +404,7 @@ onMounted(() => {
 .aia-tools { margin: 0; padding-left: 1.2rem; font-size: 0.82rem; }
 .aia-args { color: var(--muted); overflow-wrap: anywhere; }
 .aia-link { display: inline-block; margin-top: 0.8rem; color: var(--accent); }
-.aia-more { margin-top: 1rem; font: inherit; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+.aia-more { margin-top: 1rem; font: inherit; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: inherit; cursor: pointer; }
 @media (max-width: 640px) {
   .aia-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .aia-filters label, .aia-search { flex: 1 1 100%; }

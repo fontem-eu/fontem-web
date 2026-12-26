@@ -39,7 +39,7 @@ const statusLabel = (p) => (p.status === 'approved' ? '' : t(`discussions.photo_
 <style scoped>
 .photos { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
 .photo { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.75rem; }
-.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); display: block; }
 .photo.is-pending img, .photo.is-rejected img { opacity: 0.6; }
 .photo__status { color: var(--muted); }
 .is-rejected .photo__status { color: var(--negative); }

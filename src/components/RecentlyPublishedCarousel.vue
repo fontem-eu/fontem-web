@@ -227,7 +227,7 @@ function truncate(text, maxLen = 140) {
   max-width: 92%;
   scroll-snap-align: center;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
   padding: 1rem;
   cursor: pointer;
@@ -260,7 +260,7 @@ function truncate(text, maxLen = 140) {
 .tag-pill {
   font-size: 0.7rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent-bg, rgba(10, 102, 194, 0.12));
   color: var(--accent, #0a66c2);
   font-weight: 500;

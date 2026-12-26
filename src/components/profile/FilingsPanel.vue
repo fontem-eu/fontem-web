@@ -153,7 +153,7 @@ watch(uiLang, () => load())
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .fp-kind {
-  font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 999px;
+  font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm);
   border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer;
 }
 .fp-kind--on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -171,7 +171,7 @@ watch(uiLang, () => load())
 .fp-format { font-size: 0.65rem; padding: 0 0.3rem; border: 1px solid var(--border); border-radius: 0.25rem; color: var(--muted); }
 .fp-more {
   margin: 0.85rem 0 0; font: inherit; font-size: 0.85rem; padding: 0.4rem 0.9rem;
-  border: 1px solid var(--border); border-radius: 0.4rem; background: none; color: var(--text); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer;
 }
 .fp-source { margin: 0.85rem 0 0; font-size: 0.78rem; color: var(--muted); }
 .fp-source a { color: var(--accent); }

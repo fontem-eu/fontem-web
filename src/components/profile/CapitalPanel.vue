@@ -359,7 +359,7 @@ const sideLabel = (side) => t(`company_capital.side_${SIDES.has(side) ? side : '
 .cap-date { white-space: nowrap; }
 .cap-caption { caption-side: top; text-align: left; font-size: .82rem; color: var(--muted); padding: 0 0 4px; }
 .cap-member td:first-child { padding-left: 1.6rem; }
-.cap-chip { display: inline-block; margin-left: 6px; font-size: .72rem; padding: 1px 6px; border-radius: 8px; background: color-mix(in srgb, var(--border) 60%, transparent); color: var(--muted); }
+.cap-chip { display: inline-block; margin-left: 6px; font-size: .72rem; padding: 1px 6px; border-radius: var(--radius); background: color-mix(in srgb, var(--border) 60%, transparent); color: var(--muted); }
 .cap-chip--party { font-style: italic; }
 .cap-dates { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .6rem; padding: 0; border: 0; min-width: 0; }
 .cap-legend {
@@ -367,7 +367,7 @@ const sideLabel = (side) => t(`company_capital.side_${SIDES.has(side) ? side : '
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .cap-date-btn {
-  font: inherit; font-size: .78rem; padding: .2rem .55rem; border-radius: 999px;
+  font: inherit; font-size: .78rem; padding: .2rem .55rem; border-radius: var(--radius-sm);
   border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer;
 }
 .cap-date-btn--on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }

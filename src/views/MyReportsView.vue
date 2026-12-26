@@ -218,8 +218,8 @@ function truncate(text, maxLen = 140) {
 }
 .new-report-btn {
   padding: 0.5rem 1.2rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
   border-radius: 4px;
   font-size: 0.85rem;
@@ -245,16 +245,16 @@ function truncate(text, maxLen = 140) {
 .empty-cta-btn {
   display: inline-block;
   padding: 0.45rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
+  border: 1px solid var(--cta);
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   color: var(--accent);
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
 .empty-cta-btn:hover {
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
 }
 .loading-msg, .empty-msg {
   text-align: center;
@@ -319,7 +319,7 @@ function truncate(text, maxLen = 140) {
 .card-review-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .card-review-btn:disabled { opacity: 0.55; cursor: progress; }
 .create-wrap { position: relative; display: inline-block; }
-.create-menu { position: absolute; right: 0; margin-top: 4px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px; z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+.create-menu { position: absolute; right: 0; margin-top: 4px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
 .create-menu button { text-align: left; border: none; background: none; color: var(--text); padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
 .create-menu button:hover { background: var(--bg); color: var(--accent); }
 .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--muted); margin: 0.5rem 0; }

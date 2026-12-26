@@ -238,7 +238,7 @@ const tabs = computed(() => [
 .pv-earlier li { display: flex; flex-wrap: wrap; gap: 0 0.7rem; }
 .pv-when { color: var(--muted); font-size: 0.83rem; }
 .pv-votes { margin: 0 0 1.5rem; }
-.pv-bar { display: flex; height: 0.75rem; border-radius: 999px; overflow: hidden; background: var(--border); }
+.pv-bar { display: flex; height: 0.75rem; border-radius: var(--radius-sm); overflow: hidden; background: var(--border); }
 .pv-bar-for { background: #3f9a55; }
 .pv-bar-against { background: #c34848; }
 .pv-bar-abstention { background: #a3a6aa; }
@@ -252,7 +252,7 @@ const tabs = computed(() => [
 .pv-tab[aria-selected='true'] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
 .pv-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pv-count { margin-inline-start: 0.4rem; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
-.pv-speech { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; background: var(--surface); }
+.pv-speech { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; background: var(--surface); }
 .pv-speech-head { display: flex; flex-direction: column; gap: 0.15rem; margin: 0 0 0.6rem; }
 .pv-speech-head a { font-weight: 600; color: var(--text); text-decoration: none; }
 .pv-speech-head a:hover { color: var(--accent); text-decoration: underline; }
@@ -264,7 +264,7 @@ const tabs = computed(() => [
 .pv-soft-true { background: rgba(63, 154, 85, 0.2); }
 .pv-soft-false { background: rgba(195, 72, 72, 0.2); }
 .pv-soft-undecided { background: rgba(140, 143, 148, 0.22); }
-.pv-check { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; background: var(--surface); }
+.pv-check { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 1rem; background: var(--surface); }
 .pv-check-head { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; margin: 0 0 0.4rem; font-size: 0.85rem; }
 .pv-check-head a { color: var(--muted); }
 .pv-verdict { padding: 0 0.45rem; border-radius: 4px; font-weight: 600; font-size: 0.8rem; }

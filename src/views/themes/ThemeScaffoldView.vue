@@ -82,6 +82,6 @@ watch([themeId, locale], setTitle)
 .theme-src { margin-bottom: 0.5rem; }
 .theme-hint { font-size: 0.82rem; color: var(--muted); margin: 0.2rem 0 0; }
 .theme-soon { opacity: 0.75; }
-.theme-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
+.theme-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.1rem 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
 .theme-drill { display: inline-block; margin: 0.1rem 0 0.4rem; font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 600; }
 </style>

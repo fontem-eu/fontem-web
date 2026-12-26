@@ -170,7 +170,7 @@ const popoverStyle = computed(() => {
   max-width: 360px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   font-size: 0.85rem;
   overflow: hidden;

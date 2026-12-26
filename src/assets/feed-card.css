@@ -46,25 +46,26 @@
 }
 
 /* One hue per kind. Chosen to sit at similar lightness so none reads as
-   "the important one", and to hold up on both the light linen and the
-   dark dusk ground.
-     blue  — public investment (a briefing group)
-     amber — corporate influence (a briefing group)
-     teal  — the European Parliament's debates (a briefing group)
-     plum  — data stories, RESERVED: no briefing group may take it, so
-             that "plum" always means "a person wrote this". It echoes
-             the ESEF badge plum already in the palette. */
-.bcard--public-investment { --bcard-accent: #2f80c9; }
-.bcard--corporate-influence { --bcard-accent: #b8741a; }
+   "the important one", and to hold up on both the light and the dark
+   ground.
+     blue   — public investment (a briefing group)
+     orange — corporate influence (a briefing group)
+     teal   — the European Parliament's debates (a briefing group)
+     gold   — data stories, RESERVED: no briefing group may take it, so
+              that gold always means "a person wrote this". It is the
+              brand's own colour (2026-12-26; plum before): the people
+              writing are the point. Light values hold 4.5:1 on white
+              for the small bold label, so the light gold is a deep one. */
+.bcard--public-investment { --bcard-accent: #2b6cb0; }
+.bcard--corporate-influence { --bcard-accent: #b54a17; }
 .bcard--eu-parliament { --bcard-accent: #1f7f78; }
-.bcard--story { --bcard-accent: #6b4a86; }
-/* Dusk: the same hues, lifted until the label reads on the dark
-   surface (about 6:1). At their daylight values the plum measured 2.2:1
-   there — a label you could not read. */
+.bcard--story { --bcard-accent: #8f5e00; }
+/* Dark: the same hues, lifted until the label reads on the dark
+   surface (7:1 or more). */
 .dark .bcard--public-investment { --bcard-accent: #6aa9e3; }
-.dark .bcard--corporate-influence { --bcard-accent: #d9974a; }
+.dark .bcard--corporate-influence { --bcard-accent: #f0894f; }
 .dark .bcard--eu-parliament { --bcard-accent: #5fbdb4; }
-.dark .bcard--story { --bcard-accent: #b995d9; }
+.dark .bcard--story { --bcard-accent: #f0c04a; }
 
 .bcard-head {
   display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: baseline;
@@ -115,7 +116,7 @@
 .bcard-badge {
   display: inline-flex; align-items: center; gap: 0.3rem;
   font-size: 0.72rem; font-weight: 600; padding: 0.12rem 0.5rem 0.12rem 0.4rem;
-  border-radius: 999px; border: 1px solid currentColor; line-height: 1.4;
+  border-radius: var(--radius-sm); border: 1px solid currentColor; line-height: 1.4;
 }
 /* Neutral on purpose: an indicator is not a verdict, in either direction. */
 .bcard-badge--ok,
@@ -142,7 +143,7 @@
 }
 .bcard-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.35rem; }
 .bcard-tag {
-  font-size: 0.7rem; padding: 0.08rem 0.45rem; border-radius: 999px;
+  font-size: 0.7rem; padding: 0.08rem 0.45rem; border-radius: var(--radius-sm);
   background: var(--badge-tag-bg, #f1e3cc); color: var(--badge-tag-text, #5a4330);
 }
 

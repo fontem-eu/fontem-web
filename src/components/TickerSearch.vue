@@ -390,7 +390,7 @@ onUnmounted(() => {
   height: 2rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--bg);
   cursor: pointer;

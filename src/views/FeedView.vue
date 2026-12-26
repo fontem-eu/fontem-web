@@ -664,7 +664,7 @@ const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
 .tag-chip-wrap {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent-bg, rgba(10, 102, 194, 0.10));
   overflow: hidden;
 }
@@ -681,8 +681,8 @@ const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
   gap: 0.35rem;
 }
 .tag-chip.active,
-.tag-chip.all-chip.active { background: var(--accent, #0a66c2); color: #fff; border-radius: 999px; }
-.all-chip { border-radius: 999px; background: var(--accent-bg, rgba(10, 102, 194, 0.10)); }
+.tag-chip.all-chip.active { background: var(--accent, #0a66c2); color: var(--on-accent); border-radius: var(--radius-sm); }
+.all-chip { border-radius: var(--radius-sm); background: var(--accent-bg, rgba(10, 102, 194, 0.10)); }
 .chip-count { font-size: 0.7rem; color: var(--muted); }
 .tag-chip.active .chip-count { color: rgba(255,255,255,0.85); }
 .follow-btn {
@@ -719,7 +719,7 @@ const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
   margin: 0 0 1rem;
 }
 .feed-seg {
-  display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+  display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm);
   overflow: hidden; background: var(--surface);
 }
 .feed-seg-btn {
@@ -728,10 +728,10 @@ const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
 }
 .feed-seg-btn + .feed-seg-btn { border-left: 1px solid var(--border); }
 .feed-seg-btn:hover { background: var(--accent-bg, rgba(10, 102, 194, 0.10)); }
-.feed-seg-btn.active { background: var(--accent, #1d4e9e); color: #fff; }
+.feed-seg-btn.active { background: var(--accent, #1d4e9e); color: var(--on-accent); }
 .feed-pick {
   font: inherit; font-size: 0.82rem; padding: 0.28rem 0.5rem;
-  border: 1px solid var(--border); border-radius: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); color: var(--text); max-width: 100%;
 }
 
@@ -752,10 +752,10 @@ const subtitle = computed(() => (theme.value ? 'feed.theme_sub' : ({
 .feed-more-note { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.6rem; }
 .feed-more-btn {
   font: inherit; font-size: 0.85rem; font-weight: 600;
-  padding: 0.45rem 1.2rem; border-radius: 999px; cursor: pointer;
+  padding: 0.45rem 1.2rem; border-radius: var(--radius-sm); cursor: pointer;
   border: 1px solid var(--accent, #1d4e9e); background: transparent;
   color: var(--accent, #1d4e9e);
 }
-.feed-more-btn:hover { background: var(--accent, #1d4e9e); color: #fff; }
+.feed-more-btn:hover { background: var(--accent, #1d4e9e); color: var(--on-accent); }
 .feed-end { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 1.25rem 0; }
 </style>

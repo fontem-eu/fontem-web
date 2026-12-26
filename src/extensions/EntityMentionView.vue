@@ -68,7 +68,7 @@ function onActivate(e) {
   padding: 0.05rem 0.5rem 0.05rem 0.4rem;
   margin: 0 0.1rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font: inherit;
   font-size: 0.85em;

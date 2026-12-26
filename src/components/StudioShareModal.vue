@@ -155,7 +155,7 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
 
 <style scoped>
 .sh-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.sh-modal { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; color: var(--text); }
+.sh-modal { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; color: var(--text); }
 .sh-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .sh-head h2 { font-size: 1.1rem; font-weight: 700; margin: 0; }
 .sh-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
@@ -163,9 +163,9 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
 .sh-section { margin-bottom: 1.1rem; }
 .sh-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.35rem; }
 .sh-add-row { display: flex; gap: 0.5rem; }
-.sh-input { flex: 1; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.85rem; }
-.sh-select { padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.85rem; }
-.sh-btn { padding: 0.4rem 0.75rem; background: var(--accent); color: #fff; border: none; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+.sh-input { flex: 1; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 0.85rem; }
+.sh-select { padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 0.85rem; }
+.sh-btn { padding: 0.4rem 0.75rem; background: var(--cta); color: var(--on-cta); border: none; border-radius: var(--radius); font-size: 0.85rem; cursor: pointer; }
 .sh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .sh-attached { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
 .sh-attached span { flex: 1; }
@@ -176,7 +176,7 @@ function onBackdrop(e) { if (e.target === e.currentTarget) emit('close') }
 .sh-eff-src { color: var(--muted); font-size: 0.72rem; }
 .sh-grant-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
 .sh-grant-name { flex: 1; font-size: 0.9rem; }
-.sh-level-badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 9999px; background: var(--surface); color: var(--accent); font-weight: 600; }
+.sh-level-badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm); background: var(--surface); color: var(--accent); font-weight: 600; }
 .sh-remove { background: none; border: none; color: #dc2626; font-size: 0.8rem; cursor: pointer; }
 .sh-remove:hover { text-decoration: underline; }
 </style>

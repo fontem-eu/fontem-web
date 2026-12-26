@@ -221,7 +221,7 @@ const facts = computed(() => {
 .lb-acronym { color: var(--muted); font-weight: 400; }
 .lb-id { font-size: 0.8rem; color: var(--muted); margin: 0 0 1.5rem; }
 .lb-chip {
-  margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 999px;
+  margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm);
   background: var(--surface-2, rgba(127, 127, 127, 0.15)); font-size: 0.72rem;
 }
 .lb-facts {
@@ -246,7 +246,7 @@ const facts = computed(() => {
   list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem;
 }
 .lb-interests li {
-  padding: 0.1rem 0.55rem; border-radius: 999px;
+  padding: 0.1rem 0.55rem; border-radius: var(--radius-sm);
   background: var(--surface-2, rgba(127, 127, 127, 0.15)); font-size: 0.85rem;
 }
 .lb-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }

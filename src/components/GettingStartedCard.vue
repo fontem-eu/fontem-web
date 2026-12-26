@@ -96,7 +96,7 @@ function showMeAround() {
 .gs {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 0.9rem 1rem 0.75rem;
   margin: 0 0 1rem;
 }
@@ -109,15 +109,15 @@ function showMeAround() {
   height: 6px;
   margin: 0.55rem 0 0.7rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   appearance: none;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent);
 }
 .gs-bar::-webkit-progress-bar { background: transparent; }
-.gs-bar::-webkit-progress-value { background: var(--accent); border-radius: 999px; transition: width 0.4s ease; }
-.gs-bar::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+.gs-bar::-webkit-progress-value { background: var(--accent); border-radius: var(--radius-sm); transition: width 0.4s ease; }
+.gs-bar::-moz-progress-bar { background: var(--accent); border-radius: var(--radius-sm); }
 @media (prefers-reduced-motion: reduce) { .gs-bar::-webkit-progress-value { transition: none; } }
 .gs-done-note { margin: 0 0 0.6rem; font-size: 0.88rem; }
 .gs-list {
@@ -152,7 +152,7 @@ function showMeAround() {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 0.3rem 0.7rem;
   font-size: 0.8rem;
   cursor: pointer;

@@ -25,7 +25,7 @@ const THEMES = ['light', 'dark']
 
 async function setTheme(page, theme) {
   await page.goto('/')
-  await page.evaluate((t) => localStorage.setItem('gmr-theme', t), theme)
+  await page.evaluate((t) => localStorage.setItem('dargle-theme', t), theme)
 }
 
 async function scan(page, path) {

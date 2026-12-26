@@ -153,7 +153,7 @@ const period = (p) => (day(p.first) === day(p.last) ? day(p.first) : `${day(p.fi
 
 <style scoped>
 .cc { margin-bottom: 1.25rem; }
-.cc-box { border: 1px solid var(--border, #e5e7eb); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; }
+.cc-box { border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius); padding: 1rem; margin-bottom: 1.25rem; }
 .cc-head { font-size: 1rem; font-weight: 700; margin: 0 0 .6rem; }
 .cc-sub { font-size: .9rem; font-weight: 700; margin: 1rem 0 .4rem; }
 .cc-facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }

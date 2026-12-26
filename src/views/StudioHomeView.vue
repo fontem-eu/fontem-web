@@ -60,14 +60,14 @@ async function newProject() {
 .home-sub { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0 0; max-width: 34rem; }
 .muted { color: var(--muted); font-size: 0.9rem; margin-top: 1.5rem; }
 .err { color: #dc2626; font-size: 0.9rem; margin-top: 1.5rem; }
-.empty { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; padding: 1.2rem; border: 1px dashed var(--border); border-radius: 10px; text-align: center; }
+.empty { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; padding: 1.2rem; border: 1px dashed var(--border); border-radius: var(--radius); text-align: center; }
 .plist { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.7rem; }
-.pcard { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); background: var(--surface); }
+.pcard { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: var(--text); background: var(--surface); }
 .pcard:hover { border-color: var(--accent); }
 .pcard-name { font-weight: 700; font-size: 1rem; }
 .pcard-meta { font-size: 0.76rem; color: var(--muted); }
-.sbtn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.sbtn--primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sbtn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.sbtn--primary { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
 .more { display: block; margin: 1rem auto 0; }
 .more:disabled { opacity: 0.6; cursor: default; }
 </style>

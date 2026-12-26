@@ -328,7 +328,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
 .cv-name { font-size: 1.7rem; line-height: 1.2; margin: 0 0 0.5rem; }
 .cv-flag { margin-right: 0.5rem; }
 .cv-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 1rem; }
-.cv-chip { padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem;
+.cv-chip { padding: 0.1rem 0.55rem; border-radius: var(--radius-sm); font-size: 0.78rem;
   background: var(--surface-2, rgba(127, 127, 127, 0.15)); }
 /* Five tabs no longer fit a phone: the row scrolls sideways instead of
    wrapping a label onto three lines. */
@@ -346,7 +346,7 @@ v-for="tab in tabs" :key="tab.key" :to="tab.to" class="cv-tab"
   background: var(--surface-2, rgba(127, 127, 127, 0.08)); font-size: 0.9rem; }
 .cv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
 .cv-kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: 8px; }
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25)); border-radius: var(--radius); }
 .cv-kpi strong { font-size: 1.35rem; }
 .cv-kpi-label { font-size: 0.78rem; color: var(--muted); }
 .cv-tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.5rem; }

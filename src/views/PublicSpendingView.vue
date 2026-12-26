@@ -295,7 +295,7 @@ function originalName(a) {
 .ps-sub { font-size: 0.78rem; color: var(--muted); margin: 0.15rem 0 0.6rem; }
 
 .ps-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; margin: 0; }
-.ps-tile { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; background: var(--surface); }
+.ps-tile { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.85rem; background: var(--surface); }
 .ps-tile dt { font-size: 0.75rem; color: var(--muted); }
 .ps-tile dd { margin: 0.15rem 0 0; font-size: 1.45rem; font-weight: 700; }
 .ps-tiles--country { margin: 0.9rem 0 0.2rem; }
@@ -306,15 +306,15 @@ function originalName(a) {
 .ps-europe { border-top: 1px solid var(--border); padding-top: 1.25rem; }
 .ps-country-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.6rem 1.25rem; }
 .ps-picker { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; color: var(--muted); }
-.ps-picker select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); max-width: 15rem; }
+.ps-picker select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); max-width: 15rem; }
 
 .ps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.5rem; }
 @media (min-width: 900px) { .ps-grid { grid-template-columns: 1fr 1fr; } }
-.ps-panel { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; background: var(--surface); min-width: 0; }
+.ps-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; background: var(--surface); min-width: 0; }
 .ps-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.ps-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.ps-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
 .ps-toggle button { font: inherit; font-size: 0.78rem; padding: 0.2rem 0.7rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
-.ps-toggle button[aria-pressed="true"] { background: var(--accent, #0a66c2); color: #fff; }
+.ps-toggle button[aria-pressed="true"] { background: var(--accent, #0a66c2); color: var(--on-accent); }
 .ps-more { margin-top: 0.4rem; font: inherit; font-size: 0.82rem; border: 0; background: none; color: var(--accent, #0a66c2); cursor: pointer; padding: 0.25rem 0.45rem; }
 
 .ps-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }

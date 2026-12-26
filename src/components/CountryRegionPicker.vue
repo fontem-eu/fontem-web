@@ -84,7 +84,7 @@ onMounted(async () => {
 .country-region-select {
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface, transparent);
   color: var(--text);
   width: 100%;

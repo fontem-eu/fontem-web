@@ -93,7 +93,7 @@ const signed = (pct) => `${pct > 0 ? '+' : ''}${pct}%`
   margin: 0.35rem 0 0.15rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--warning, #b45309);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--warning, #b45309) 8%, transparent);
   font-size: 0.85rem;
 }

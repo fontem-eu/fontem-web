@@ -165,7 +165,7 @@ watch(mic, () => { if (mic.value) load() }, { immediate: true })
 .ev-list li { padding: 0.3rem 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; border-bottom: 1px solid var(--border); }
 .ev-code { font-size: 0.72rem; padding: 0 0.3rem; border: 1px solid var(--border); border-radius: 0.25rem; color: var(--muted); }
 .ev-muted { color: var(--muted); font-size: 0.85rem; }
-.ev-more { margin: 0.75rem 0 0; font: inherit; font-size: 0.85rem; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 0.4rem; background: none; color: var(--text); cursor: pointer; }
+.ev-more { margin: 0.75rem 0 0; font: inherit; font-size: 0.85rem; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; }
 .ev-note { font-size: 0.8rem; color: var(--muted); margin: 1.25rem 0 0; }
 @media (max-width: 560px) { .ev-facts { grid-template-columns: 1fr; gap: 0.1rem; } .ev-facts dd { margin-bottom: 0.4rem; } }
 </style>

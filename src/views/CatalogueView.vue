@@ -187,7 +187,7 @@ v-for="r in c.rows" :key="r.code" :data-testid="`catalogue-${c.category_id}-${r.
 .cat-scope { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .cat-summary { margin: 0.3rem 0; }
 .cat-note { margin: 0.2rem 0 0; font-size: 0.85rem; font-style: italic; color: var(--muted); }
-.cat-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.72rem;
+.cat-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: var(--radius-sm); font-size: 0.72rem;
   font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
 .cat-badge--loaded { background: rgba(22, 163, 74, 0.14); color: #15803d; border-color: rgba(22, 163, 74, 0.35); }
 .cat-badge--planned { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); }

@@ -272,7 +272,7 @@ onBeforeUnmount(() => controller?.abort())
 
 <style scoped>
 .ask-answer {
-  border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem;
   background: var(--surface, transparent); color: var(--text);
 }
 .ask-answer--offer, .ask-answer--lookup, .ask-answer--out_of_scope, .ask-answer--declined { padding: 0.6rem 0.9rem; }
@@ -284,10 +284,10 @@ onBeforeUnmount(() => controller?.abort())
 .ask-error { color: #c0392b; font-size: 0.9rem; }
 .ask-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.85rem; }
 .ask-btn {
-  background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.8rem;
+  background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.8rem;
   cursor: pointer; color: var(--text); font-size: 0.88rem; text-decoration: none;
 }
-.ask-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.ask-btn--primary { background: var(--cta); border-color: var(--cta); color: var(--on-cta); font-weight: 600; }
 .ask-btn:disabled { opacity: 0.6; cursor: progress; }
 .ask-allowance, .ask-kept { font-size: 0.82rem; opacity: 0.7; }
 </style>

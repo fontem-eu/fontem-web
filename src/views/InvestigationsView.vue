@@ -161,21 +161,21 @@ function open(id) { router.push(`/investigations/${id}`) }
 .inv-page { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .inv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .inv-header h1 { font-size: 1.3rem; font-weight: 700; }
-.inv-primary { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.45rem 0.9rem; cursor: pointer; font-size: 0.85rem; }
+.inv-primary { background: var(--cta); color: var(--on-cta); border: none; border-radius: var(--radius); padding: 0.45rem 0.9rem; cursor: pointer; font-size: 0.85rem; }
 .inv-primary:disabled { opacity: 0.6; cursor: default; }
 .inv-msg { color: var(--muted); padding: 1rem 0; }
 .inv-error { color: #dc2626; padding: 0.5rem 0; }
 .inv-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.inv-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--surface); }
+.inv-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; background: var(--surface); }
 .inv-card:hover { border-color: var(--accent); }
-.inv-more { display: block; margin: 1rem auto 0; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem; }
+.inv-more { display: block; margin: 1rem auto 0; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem; }
 .inv-more:disabled { opacity: 0.6; cursor: default; }
 .inv-card-main { display: flex; flex-direction: column; min-width: 0; }
 .inv-card-name { font-weight: 600; color: var(--text); }
 .inv-card-desc { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inv-role { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem; flex-shrink: 0; }
+.inv-role { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.15rem 0.6rem; flex-shrink: 0; }
 .inv-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.inv-modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; width: 90%; max-width: 420px; display: flex; flex-direction: column; gap: 0.6rem; }
+.inv-modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; width: 90%; max-width: 420px; display: flex; flex-direction: column; gap: 0.6rem; }
 .inv-modal-card h3 { font-size: 1rem; font-weight: 700; }
 .inv-input { width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.85rem; box-sizing: border-box; }
 textarea.inv-input { min-height: 4rem; resize: vertical; }

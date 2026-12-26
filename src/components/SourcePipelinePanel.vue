@@ -65,7 +65,7 @@ const hasTimeline = computed(() => timeline.value.length > 0)
 </template>
 
 <style scoped>
-.spp { margin-bottom: 1.5rem; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.spp { margin-bottom: 1.5rem; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .spp-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
 .spp-head h2 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0; }
 .spp-empty { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; }

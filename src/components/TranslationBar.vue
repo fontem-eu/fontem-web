@@ -52,8 +52,8 @@ const active = computed(() => props.translations.find((t) => t.lang === props.cu
 <style scoped>
 .tbar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
 .tbar-icon { display: inline-flex; align-items: center; color: var(--muted); }
-.tbar-select { padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.85rem; max-width: 16rem; }
+.tbar-select { padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 0.85rem; max-width: 16rem; }
 /* the yellow label: readable on both themes (dark amber text on pale amber) */
-.tbar-outdated { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 6px; padding: 0.15rem 0.55rem; font-size: 0.75rem; font-weight: 600; }
+.tbar-outdated { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: var(--radius); padding: 0.15rem 0.55rem; font-size: 0.75rem; font-weight: 600; }
 :global(html.dark) .tbar-outdated { background: #451a03; color: #fbbf24; border-color: #b45309; }
 </style>

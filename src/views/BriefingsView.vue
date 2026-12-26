@@ -407,7 +407,7 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
 .bf-sub { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; max-width: 55ch; }
 .bf-muted { color: var(--muted); font-size: 0.88rem; }
 .bf-error { color: #c0392b; font-size: 0.85rem; margin: 0.5rem 0; }
-.bf-subs { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 1.75rem; }
+.bf-subs { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; margin-bottom: 1.75rem; }
 .bf-subs h2 { font-size: 1rem; margin: 0 0 0.5rem; }
 .bf-sub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 .bf-sub-row { display: grid; gap: 0.6rem; }
@@ -416,7 +416,7 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
 .bf-sub-name { font-weight: 600; }
 .bf-catalogue-title { font-size: 1rem; margin: 0 0 0.6rem; }
 .bf-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-.bf-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.bf-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .bf-card.is-open { border-color: var(--accent); }
 .bf-card-head { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.6rem; width: 100%; text-align: left; padding: 0.85rem 1rem; background: none; border: none; cursor: pointer; color: inherit; }
 .bf-card-head:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
@@ -427,12 +427,12 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
 .bf-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
 .bf-field { display: grid; gap: 0.3rem; font-size: 0.8rem; color: var(--muted); flex: 1 1 240px; }
 .bf-field.bf-narrow { flex: 0 0 160px; }
-.bf-field select { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.bf-field select { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.6rem; }
 .bf-actions { display: flex; gap: 0.5rem; }
-.bf-btn { font: inherit; font-size: 0.86rem; padding: 0.48rem 0.95rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.bf-btn { font: inherit; font-size: 0.86rem; padding: 0.48rem 0.95rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface, #f6f8fa); color: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .bf-btn:disabled { opacity: 0.5; cursor: default; }
 .bf-primary { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.bf-mini { font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 7px; background: none; color: var(--accent); cursor: pointer; text-decoration: none; }
+.bf-mini { font: inherit; font-size: 0.78rem; padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--accent); cursor: pointer; text-decoration: none; }
 .bf-mini.bf-danger { color: #c0392b; border-color: color-mix(in srgb, #c0392b 40%, transparent); }
 .bf-sample-title { font-size: 0.85rem; margin: 0; color: var(--muted); }
 .bf-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
@@ -440,7 +440,7 @@ v-if="!cardOf(b.slug).items.length" class="bf-muted"
 .bf-entry a:hover { color: var(--accent); text-decoration: underline; }
 .bf-entry-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); margin: 0.25rem 0 0; }
 .bf-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; flex: 1; }
-.bf-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.bf-chip { font-size: 0.7rem; padding: 0.05rem 0.4rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--muted); }
 .bf-chip.is-watching { border-color: var(--accent); color: var(--accent); }
 .bf-value { font-variant-numeric: tabular-nums; }
 </style>

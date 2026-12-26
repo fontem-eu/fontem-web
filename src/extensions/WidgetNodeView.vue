@@ -61,7 +61,7 @@ const config = computed(() => {
 <style scoped>
 .widget-node-view {
   border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  border-radius: var(--radius);
   margin: 0.75rem 0;
   overflow: hidden;
   transition: border-color 0.15s;

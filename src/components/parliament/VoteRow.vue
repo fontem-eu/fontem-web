@@ -55,7 +55,7 @@ const title = computed(() => props.vote.procedures?.[0]?.title || props.vote.tit
 li:first-child > .vr { border-top: 0; }
 .vr-position {
   flex: none; align-self: flex-start; min-width: 5.2rem; text-align: center; padding: 0.15rem 0.5rem;
-  border: 1px solid currentColor; border-radius: 6px; font-size: 0.8rem; font-weight: 700;
+  border: 1px solid currentColor; border-radius: var(--radius); font-size: 0.8rem; font-weight: 700;
 }
 .vr-position--for { color: #2d7a3e; }
 .vr-position--against { color: #b03030; }

@@ -80,5 +80,5 @@ chart="gauge" chart-key="px_coverage_gauge"
 .dq-gauges { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
 .dq-section { margin-bottom: 2rem; }
 .dq-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-.dq-alert { background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--accent); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem; }
+.dq-alert { background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.9rem; }
 </style>

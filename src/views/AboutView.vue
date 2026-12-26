@@ -181,7 +181,7 @@ onMounted(async () => {
 }
 .landing-card {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
   padding: 2rem 1.5rem;
   text-align: center;
@@ -249,7 +249,7 @@ onMounted(async () => {
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .mission-value-title {
   font-size: 0.9rem;
@@ -279,7 +279,7 @@ onMounted(async () => {
   align-items: center;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   color: var(--text);
   text-decoration: none;
@@ -311,7 +311,7 @@ onMounted(async () => {
   padding: 1.25rem 1.1rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   transition: border-color 0.15s, transform 0.15s;
 }
 .howitworks-step:hover {
@@ -340,7 +340,7 @@ onMounted(async () => {
   background-position: center;
   background-color: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   margin-top: 0.75rem;
 }
 .howitworks-step.has-gif .howitworks-gif { display: block; }

@@ -271,7 +271,7 @@ function renderMarkdown(text) {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
 }
 .pill-open { background: #dbeafe; color: #1d4ed8; }
 .pill-resolved { background: #dcfce7; color: #15803d; }
@@ -300,7 +300,7 @@ function renderMarkdown(text) {
 .vote-btn {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.3rem 0.6rem;
   cursor: pointer;
   font-size: 0.85rem;
@@ -328,7 +328,7 @@ function renderMarkdown(text) {
 .mod-btn {
   padding: 0.4rem 0.75rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.8rem;
   cursor: pointer;
   color: #fff;
@@ -376,7 +376,7 @@ function renderMarkdown(text) {
   width: 100%;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
@@ -387,10 +387,10 @@ function renderMarkdown(text) {
 .comment-submit {
   margin-top: 0.5rem;
   padding: 0.45rem 0.85rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   cursor: pointer;
 }

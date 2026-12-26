@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 400px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 2rem;
   background: var(--surface);
 }
@@ -51,7 +51,7 @@
   flex: 1;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.8rem;
   background: var(--bg);
   color: var(--text);
@@ -62,10 +62,10 @@
 
 .btn-primary {
   padding: 0.6rem 1.2rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -89,10 +89,10 @@
 
 .login-btn {
   padding: 0.6rem 1.2rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: var(--on-cta);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
