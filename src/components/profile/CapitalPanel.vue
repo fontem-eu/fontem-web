@@ -60,7 +60,7 @@ watch(() => props.gmrId, load, { immediate: true })
 
 const shareCounts = computed(() => data.value?.share_counts || [])
 const tables = computed(() => data.value?.owners_tables || [])
-const buybacks = computed(() => ({ ...EMPTY_BUYBACKS, ...(data.value?.buybacks || {}) }))
+const buybacks = computed(() => ({ ...EMPTY_BUYBACKS, ...data.value?.buybacks }))
 const sources = computed(() => data.value?.sources || [])
 const table = computed(() => tables.value[tableIndex.value] || null)
 const latestPosition = computed(() => buybacks.value.positions[0] || null)
@@ -114,9 +114,11 @@ function fmtMonth(value) {
 const tableDate = (tb) => (tb.year_only ? tb.date.slice(0, 4) : fmtDate(tb.date))
 const period = (p) => `${fmtDate(p.start)} – ${fmtDate(p.end)}`
 
-const KINDS = ['public', 'treasury', 'employees', 'group', 'other']
-const kindLabel = (row) => (KINDS.includes(row.kind) ? t(`company_capital.kind_${row.kind}`) : '')
-const partyLabel = (row) => (['person', 'family'].includes(row.party) ? t(`company_capital.party_${row.party}`) : '')
+const KINDS = new Set(['public', 'treasury', 'employees', 'group', 'other'])
+const PARTIES = new Set(['person', 'family'])
+const SIDES = new Set(['buy', 'sell'])
+const kindLabel = (row) => (KINDS.has(row.kind) ? t(`company_capital.kind_${row.kind}`) : '')
+const partyLabel = (row) => (PARTIES.has(row.party) ? t(`company_capital.party_${row.party}`) : '')
 const votesOf = (row) => (row.pct_votes != null ? row.pct_votes : row.pct_votes_net)
 
 function flowText(side, currency) {
@@ -126,7 +128,7 @@ function flowText(side, currency) {
   if (side.trades != null) parts.push(t('company_capital.trades_n', { n: fmtNumber(side.trades) }))
   return parts.join(' · ')
 }
-const sideLabel = (side) => t(`company_capital.side_${['buy', 'sell'].includes(side) ? side : 'unknown'}`)
+const sideLabel = (side) => t(`company_capital.side_${SIDES.has(side) ? side : 'unknown'}`)
 </script>
 
 <template>
