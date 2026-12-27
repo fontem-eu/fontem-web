@@ -3985,6 +3985,21 @@
     "show_all": "Pokaż wszystkie ({n})",
     "show_fewer": "Pokaż mniej"
   },
+  "company_lobbying": {
+    "load_error": "Nie udało się wczytać wpisów w rejestrze lobbingu.",
+    "lead": "Co ta organizacja deklaruje w Rejestrze przejrzystości UE, do którego wpisują się ci, którzy chcą wpływać na prawo i politykę UE. Kwoty to zadeklarowane przedziały, niezbadane przez biegłego rewidenta.",
+    "since": "Wpisano {date}",
+    "persons": "Zaangażowane osoby",
+    "ep_passes": "Przepustki do Parlamentu Europejskiego",
+    "follows": "Śledzone sprawy legislacyjne",
+    "follows_lead": "Akty prawne i procedury UE, które wpis wymienia wśród śledzonych.",
+    "legal_acts": "Akty prawne",
+    "procedures": "Procedury ustawodawcze",
+    "in_all": "łącznie {n}",
+    "show_all": "Pokaż wszystkie ({n})",
+    "show_fewer": "Pokaż mniej",
+    "full_entry": "Pełny wpis w rejestrze"
+  },
   "parliament": {
     "politician": "Polityk",
     "member": "Poseł do Parlamentu Europejskiego",
@@ -4105,6 +4120,7 @@
     "filings": "Informacje regulowane",
     "markets": "Rynki",
     "capital": "Kapitał",
+    "lobbying": "Lobbing",
     "public_money": "Zamówienia publiczne i dotacje",
     "not_found": "Nie mamy strony na ten temat.",
     "load_failed": "Nie udało się wczytać tej strony.",

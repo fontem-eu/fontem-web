@@ -3985,6 +3985,21 @@
     "show_all": "Näytä kaikki ({n})",
     "show_fewer": "Näytä vähemmän"
   },
+  "company_lobbying": {
+    "load_error": "Lobbausrekisterin merkintöjä ei voitu ladata.",
+    "lead": "Mitä organisaatio ilmoittaa EU:n avoimuusrekisterissä, johon rekisteröityvät EU:n lainsäädäntöön ja politiikkaan vaikuttamaan pyrkivät. Summat ovat ilmoitettuja vaihteluvälejä, eikä niitä ole tarkastettu.",
+    "since": "Rekisteröity {date}",
+    "persons": "Mukana olevat henkilöt",
+    "ep_passes": "Euroopan parlamentin kulkuluvat",
+    "follows": "Seuratut lainsäädäntöasiat",
+    "follows_lead": "EU:n säädökset ja menettelyt, jotka merkintä mainitsee seuraamiensa joukossa.",
+    "legal_acts": "Säädökset",
+    "procedures": "Lainsäädäntömenettelyt",
+    "in_all": "yhteensä {n}",
+    "show_all": "Näytä kaikki ({n})",
+    "show_fewer": "Näytä vähemmän",
+    "full_entry": "Koko rekisterimerkintä"
+  },
   "parliament": {
     "politician": "Poliitikko",
     "member": "Euroopan parlamentin jäsen",
@@ -4105,6 +4120,7 @@
     "filings": "Säännellyt tiedot",
     "markets": "Markkinat",
     "capital": "Pääoma",
+    "lobbying": "Lobbaus",
     "public_money": "Julkiset hankinnat ja avustukset",
     "not_found": "Tälle ei ole sivua.",
     "load_failed": "Sivua ei voitu ladata.",

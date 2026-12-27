@@ -3985,6 +3985,21 @@
     "show_all": "Uri kollox ({n})",
     "show_fewer": "Uri inqas"
   },
+  "company_lobbying": {
+    "load_error": "L-entrati fir-reġistru tal-lobbying ma setgħux jitniżżlu.",
+    "lead": "Dak li din l-organizzazzjoni tiddikjara fir-Reġistru ta' Trasparenza tal-UE, fejn jirreġistraw dawk li jfittxu li jinfluwenzaw il-liġi u l-politika tal-UE. L-ammonti huma firxiet kif iddikjarati, mhux awditjati.",
+    "since": "Irreġistrat fil-{date}",
+    "persons": "Persuni involuti",
+    "ep_passes": "Passes għall-Parlament Ewropew",
+    "follows": "Fajls leġiżlattivi li jsegwi",
+    "follows_lead": "L-atti legali u l-proċeduri tal-UE li l-entrata ssemmi fost dawk li ssegwi.",
+    "legal_acts": "Atti legali",
+    "procedures": "Proċeduri leġiżlattivi",
+    "in_all": "{n} b'kollox",
+    "show_all": "Uri kollox ({n})",
+    "show_fewer": "Uri inqas",
+    "full_entry": "L-entrata sħiħa fir-reġistru"
+  },
   "parliament": {
     "politician": "Politiku",
     "member": "Membru tal-Parlament Ewropew",
@@ -4105,6 +4120,7 @@
     "filings": "Sottomissjonijiet regolati",
     "markets": "Swieq",
     "capital": "Kapital",
+    "lobbying": "Lobbying",
     "public_money": "Kuntratti pubbliċi u għotjiet",
     "not_found": "M'għandniex paġna għal dan.",
     "load_failed": "Din il-paġna ma setgħetx titgħabba.",

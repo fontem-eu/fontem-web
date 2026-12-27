@@ -1,3 +1,4 @@
+import { withLang } from './_lang.js'
 import { fetchRetrying } from './_retry.js'
 import { apiError } from './apiError.js'
 
@@ -28,6 +29,20 @@ export async function getCompanyOwnership(gmrId) {
  */
 export async function getCompanyCapital(gmrId) {
   const res = await fetchRetrying(`${BASE}/${encodeURIComponent(gmrId)}/capital`)
+  if (!res.ok) {
+    throw await apiError(res)
+  }
+  return res.json()
+}
+
+/**
+ * A company's EU Transparency Register entries (fontem-api
+ * GET /companies/:id/lobbying), filed by any of its records: what each
+ * declares (category, spend band, people, interests, goals in the reader's
+ * language) and the legal acts and procedures it follows.
+ */
+export async function getCompanyLobbying(gmrId) {
+  const res = await fetchRetrying(withLang(`${BASE}/${encodeURIComponent(gmrId)}/lobbying`))
   if (!res.ok) {
     throw await apiError(res)
   }

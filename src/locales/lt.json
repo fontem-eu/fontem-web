@@ -3985,6 +3985,21 @@
     "show_all": "Rodyti visus ({n})",
     "show_fewer": "Rodyti mažiau"
   },
+  "company_lobbying": {
+    "load_error": "Nepavyko įkelti lobistų registro įrašų.",
+    "lead": "Ką ši organizacija deklaruoja ES skaidrumo registre, kuriame registruojasi siekiantieji daryti įtaką ES teisei ir politikai. Sumos yra deklaruoti intervalai, neaudituoti.",
+    "since": "Įregistruota {date}",
+    "persons": "Dalyvaujantys asmenys",
+    "ep_passes": "Leidimai į Europos Parlamentą",
+    "follows": "Stebimos teisėkūros bylos",
+    "follows_lead": "ES teisės aktai ir procedūros, kuriuos įrašas nurodo tarp stebimų.",
+    "legal_acts": "Teisės aktai",
+    "procedures": "Teisėkūros procedūros",
+    "in_all": "iš viso {n}",
+    "show_all": "Rodyti visus ({n})",
+    "show_fewer": "Rodyti mažiau",
+    "full_entry": "Visas registro įrašas"
+  },
   "parliament": {
     "politician": "Politikas",
     "member": "Europos Parlamento narys",
@@ -4105,6 +4120,7 @@
     "filings": "Reglamentuojama informacija",
     "markets": "Rinkos",
     "capital": "Kapitalas",
+    "lobbying": "Lobizmas",
     "public_money": "Viešieji pirkimai ir dotacijos",
     "not_found": "Tokio puslapio neturime.",
     "load_failed": "Nepavyko įkelti puslapio.",

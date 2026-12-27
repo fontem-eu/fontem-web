@@ -3985,6 +3985,21 @@
     "show_all": "Alle anzeigen ({n})",
     "show_fewer": "Weniger anzeigen"
   },
+  "company_lobbying": {
+    "load_error": "Die Einträge im Lobbyregister konnten nicht geladen werden.",
+    "lead": "Was diese Organisation im EU-Transparenzregister angibt, in das sich diejenigen eintragen, die auf Recht und Politik der EU Einfluss nehmen wollen. Beträge sind Spannen, wie angegeben, nicht geprüft.",
+    "since": "Eingetragen am {date}",
+    "persons": "Beteiligte Personen",
+    "ep_passes": "Zugangsausweise zum Europäischen Parlament",
+    "follows": "Verfolgte Gesetzgebungsdossiers",
+    "follows_lead": "Die EU-Rechtsakte und -Verfahren, die der Eintrag unter den verfolgten nennt.",
+    "legal_acts": "Rechtsakte",
+    "procedures": "Gesetzgebungsverfahren",
+    "in_all": "insgesamt {n}",
+    "show_all": "Alle anzeigen ({n})",
+    "show_fewer": "Weniger anzeigen",
+    "full_entry": "Vollständiger Registereintrag"
+  },
   "parliament": {
     "politician": "Politiker",
     "member": "Mitglied des Europäischen Parlaments",
@@ -4105,6 +4120,7 @@
     "filings": "Pflichtveröffentlichungen",
     "markets": "Märkte",
     "capital": "Kapital",
+    "lobbying": "Lobbying",
     "public_money": "Öffentliche Aufträge und Förderungen",
     "not_found": "Dafür haben wir keine Seite.",
     "load_failed": "Diese Seite konnte nicht geladen werden.",
