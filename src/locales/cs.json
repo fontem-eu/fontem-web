@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Záznamy v rejstříku lobbingu se nepodařilo načíst.",
-    "lead": "Co tato společnost uvádí v Rejstříku transparentnosti EU, do něhož se zapisují ti, kdo usilují o vliv na právo a politiky EU. Částky jsou rozpětí, jak byla deklarována, bez auditu.",
+    "lead": "Co tato organizace uvádí v Rejstříku transparentnosti EU, do něhož se zapisují ti, kdo usilují o vliv na právo a politiky EU. Částky jsou rozpětí, jak byla deklarována, bez auditu.",
     "since": "Zapsáno {date}",
     "persons": "Zapojené osoby",
     "ep_passes": "Průkazy do Evropského parlamentu",

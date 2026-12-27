@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Níorbh fhéidir na hiontrálacha sa chlár brústocaireachta a lódáil.",
-    "lead": "An méid a dhearbhaíonn an chuideachta seo i gClár Trédhearcachta an AE, ina gcláraíonn siad siúd a fhéachann le tionchar a imirt ar dhlí agus ar bheartas an AE. Is raonta iad na méideanna, mar a dearbhaíodh iad, gan iniúchadh.",
+    "lead": "An méid a dhearbhaíonn an eagraíocht seo i gClár Trédhearcachta an AE, ina gcláraíonn siad siúd a fhéachann le tionchar a imirt ar dhlí agus ar bheartas an AE. Is raonta iad na méideanna, mar a dearbhaíodh iad, gan iniúchadh.",
     "since": "Cláraithe ar {date}",
     "persons": "Daoine bainteach",
     "ep_passes": "Pasanna do Pharlaimint na hEorpa",

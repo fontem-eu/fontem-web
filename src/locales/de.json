@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Die Einträge im Lobbyregister konnten nicht geladen werden.",
-    "lead": "Was dieses Unternehmen im EU-Transparenzregister angibt, in das sich diejenigen eintragen, die auf Recht und Politik der EU Einfluss nehmen wollen. Beträge sind Spannen, wie angegeben, nicht geprüft.",
+    "lead": "Was diese Organisation im EU-Transparenzregister angibt, in das sich diejenigen eintragen, die auf Recht und Politik der EU Einfluss nehmen wollen. Beträge sind Spannen, wie angegeben, nicht geprüft.",
     "since": "Eingetragen am {date}",
     "persons": "Beteiligte Personen",
     "ep_passes": "Zugangsausweise zum Europäischen Parlament",

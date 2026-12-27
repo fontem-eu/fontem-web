@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "No se pudieron cargar las fichas del registro de grupos de presión.",
-    "lead": "Lo que esta empresa declara en el Registro de Transparencia de la UE, en el que se inscriben quienes buscan influir en la legislación y las políticas de la UE. Los importes son tramos declarados, no auditados.",
+    "lead": "Lo que esta organización declara en el Registro de Transparencia de la UE, en el que se inscriben quienes buscan influir en la legislación y las políticas de la UE. Los importes son tramos declarados, no auditados.",
     "since": "Inscrito el {date}",
     "persons": "Personas implicadas",
     "ep_passes": "Acreditaciones para el Parlamento Europeo",

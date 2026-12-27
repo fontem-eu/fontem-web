@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Înregistrările din registrul de lobby nu au putut fi încărcate.",
-    "lead": "Ce declară această societate în Registrul de transparență al UE, în care se înscriu cei care urmăresc să influențeze legislația și politicile UE. Sumele sunt intervale declarate, neauditate.",
+    "lead": "Ce declară această organizație în Registrul de transparență al UE, în care se înscriu cei care urmăresc să influențeze legislația și politicile UE. Sumele sunt intervale declarate, neauditate.",
     "since": "Înregistrat la {date}",
     "persons": "Persoane implicate",
     "ep_passes": "Permise de acces în Parlamentul European",

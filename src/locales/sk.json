@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Záznamy v registri lobingu sa nepodarilo načítať.",
-    "lead": "Čo táto spoločnosť uvádza v Registri transparentnosti EÚ, do ktorého sa zapisujú tí, ktorí sa usilujú ovplyvniť právo a politiky EÚ. Sumy sú deklarované rozpätia, bez auditu.",
+    "lead": "Čo táto organizácia uvádza v Registri transparentnosti EÚ, do ktorého sa zapisujú tí, ktorí sa usilujú ovplyvniť právo a politiky EÚ. Sumy sú deklarované rozpätia, bez auditu.",
     "since": "Zapísané {date}",
     "persons": "Zapojené osoby",
     "ep_passes": "Preukazy do Európskeho parlamentu",

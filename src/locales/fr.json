@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Les fiches du registre de transparence n'ont pas pu être chargées.",
-    "lead": "Ce que cette société déclare au registre de transparence de l'UE, où s'inscrivent ceux qui cherchent à influer sur le droit et les politiques de l'UE. Les montants sont des fourchettes déclarées, non auditées.",
+    "lead": "Ce que cette organisation déclare au registre de transparence de l'UE, où s'inscrivent ceux qui cherchent à influer sur le droit et les politiques de l'UE. Les montants sont des fourchettes déclarées, non auditées.",
     "since": "Inscrit le {date}",
     "persons": "Personnes impliquées",
     "ep_passes": "Badges d'accès au Parlement européen",

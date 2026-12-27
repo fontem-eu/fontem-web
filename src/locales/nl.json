@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "De vermeldingen in het lobbyregister konden niet worden geladen.",
-    "lead": "Wat deze onderneming opgeeft in het EU-transparantieregister, waarin zich inschrijven wie invloed wil uitoefenen op het recht en beleid van de EU. Bedragen zijn opgegeven bandbreedtes, niet gecontroleerd.",
+    "lead": "Wat deze organisatie opgeeft in het EU-transparantieregister, waarin zich inschrijven wie invloed wil uitoefenen op het recht en beleid van de EU. Bedragen zijn opgegeven bandbreedtes, niet gecontroleerd.",
     "since": "Ingeschreven op {date}",
     "persons": "Betrokken personen",
     "ep_passes": "Toegangspassen voor het Europees Parlement",

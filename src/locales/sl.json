@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Vpisov v register lobiranja ni bilo mogoče naložiti.",
-    "lead": "Kaj ta družba navaja v registru EU za preglednost, v katerega se vpišejo tisti, ki si prizadevajo vplivati na pravo in politike EU. Zneski so prijavljeni razponi, nerevidirani.",
+    "lead": "Kaj ta organizacija navaja v registru EU za preglednost, v katerega se vpišejo tisti, ki si prizadevajo vplivati na pravo in politike EU. Zneski so prijavljeni razponi, nerevidirani.",
     "since": "Vpisano {date}",
     "persons": "Vključene osebe",
     "ep_passes": "Prepustnice za Evropski parlament",

@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Lobitöö registri kandeid ei õnnestunud laadida.",
-    "lead": "Mida see ettevõte deklareerib ELi läbipaistvusregistris, kuhu registreeruvad need, kes püüavad mõjutada ELi õigust ja poliitikat. Summad on vahemikud, nagu deklareeritud, auditeerimata.",
+    "lead": "Mida see organisatsioon deklareerib ELi läbipaistvusregistris, kuhu registreeruvad need, kes püüavad mõjutada ELi õigust ja poliitikat. Summad on vahemikud, nagu deklareeritud, auditeerimata.",
     "since": "Registreeritud {date}",
     "persons": "Kaasatud isikud",
     "ep_passes": "Euroopa Parlamendi pääsmed",

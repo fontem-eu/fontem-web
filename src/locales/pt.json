@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Não foi possível carregar os registos do registo de transparência.",
-    "lead": "O que esta empresa declara no Registo de Transparência da UE, onde se inscrevem os que procuram influenciar o direito e as políticas da UE. Os montantes são escalões declarados, não auditados.",
+    "lead": "O que esta organização declara no Registo de Transparência da UE, onde se inscrevem os que procuram influenciar o direito e as políticas da UE. Os montantes são escalões declarados, não auditados.",
     "since": "Inscrito em {date}",
     "persons": "Pessoas envolvidas",
     "ep_passes": "Cartões de acesso ao Parlamento Europeu",

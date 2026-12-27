@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Nie udało się wczytać wpisów w rejestrze lobbingu.",
-    "lead": "Co ta spółka deklaruje w Rejestrze przejrzystości UE, do którego wpisują się ci, którzy chcą wpływać na prawo i politykę UE. Kwoty to zadeklarowane przedziały, niezbadane przez biegłego rewidenta.",
+    "lead": "Co ta organizacja deklaruje w Rejestrze przejrzystości UE, do którego wpisują się ci, którzy chcą wpływać na prawo i politykę UE. Kwoty to zadeklarowane przedziały, niezbadane przez biegłego rewidenta.",
     "since": "Wpisano {date}",
     "persons": "Zaangażowane osoby",
     "ep_passes": "Przepustki do Parlamentu Europejskiego",

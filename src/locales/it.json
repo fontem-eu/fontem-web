@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Non è stato possibile caricare le schede del registro dei lobbisti.",
-    "lead": "Ciò che questa società dichiara nel registro per la trasparenza dell'UE, dove si iscrive chi cerca di influire sul diritto e sulle politiche dell'UE. Gli importi sono fasce dichiarate, non certificate.",
+    "lead": "Ciò che questa organizzazione dichiara nel registro per la trasparenza dell'UE, dove si iscrive chi cerca di influire sul diritto e sulle politiche dell'UE. Gli importi sono fasce dichiarate, non certificate.",
     "since": "Iscritto il {date}",
     "persons": "Persone coinvolte",
     "ep_passes": "Badge di accesso al Parlamento europeo",

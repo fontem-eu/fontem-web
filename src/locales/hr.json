@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Upisi u registar lobiranja nisu se mogli učitati.",
-    "lead": "Što ovo društvo prijavljuje u Registru transparentnosti EU-a, u koji se upisuju oni koji nastoje utjecati na pravo i politike EU-a. Iznosi su rasponi kako su prijavljeni, nerevidirani.",
+    "lead": "Što ova organizacija prijavljuje u Registru transparentnosti EU-a, u koji se upisuju oni koji nastoje utjecati na pravo i politike EU-a. Iznosi su rasponi kako su prijavljeni, nerevidirani.",
     "since": "Upisano {date}",
     "persons": "Uključene osobe",
     "ep_passes": "Propusnice za Europski parlament",

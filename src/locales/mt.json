@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "L-entrati fir-reġistru tal-lobbying ma setgħux jitniżżlu.",
-    "lead": "Dak li din il-kumpanija tiddikjara fir-Reġistru ta' Trasparenza tal-UE, fejn jirreġistraw dawk li jfittxu li jinfluwenzaw il-liġi u l-politika tal-UE. L-ammonti huma firxiet kif iddikjarati, mhux awditjati.",
+    "lead": "Dak li din l-organizzazzjoni tiddikjara fir-Reġistru ta' Trasparenza tal-UE, fejn jirreġistraw dawk li jfittxu li jinfluwenzaw il-liġi u l-politika tal-UE. L-ammonti huma firxiet kif iddikjarati, mhux awditjati.",
     "since": "Irreġistrat fil-{date}",
     "persons": "Persuni involuti",
     "ep_passes": "Passes għall-Parlament Ewropew",

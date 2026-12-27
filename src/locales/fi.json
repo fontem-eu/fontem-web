@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Lobbausrekisterin merkintöjä ei voitu ladata.",
-    "lead": "Mitä yritys ilmoittaa EU:n avoimuusrekisterissä, johon rekisteröityvät EU:n lainsäädäntöön ja politiikkaan vaikuttamaan pyrkivät. Summat ovat ilmoitettuja vaihteluvälejä, eikä niitä ole tarkastettu.",
+    "lead": "Mitä organisaatio ilmoittaa EU:n avoimuusrekisterissä, johon rekisteröityvät EU:n lainsäädäntöön ja politiikkaan vaikuttamaan pyrkivät. Summat ovat ilmoitettuja vaihteluvälejä, eikä niitä ole tarkastettu.",
     "since": "Rekisteröity {date}",
     "persons": "Mukana olevat henkilöt",
     "ep_passes": "Euroopan parlamentin kulkuluvat",

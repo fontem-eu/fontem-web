@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "A lobbinyilvántartás bejegyzéseit nem sikerült betölteni.",
-    "lead": "Amit ez a vállalat az EU átláthatósági nyilvántartásában bejelent; ide jegyeztetik be magukat, akik az uniós jogalkotást és politikát befolyásolni kívánják. Az összegek bejelentett sávok, könyvvizsgálat nélkül.",
+    "lead": "Amit ez a szervezet az EU átláthatósági nyilvántartásában bejelent; ide jegyeztetik be magukat, akik az uniós jogalkotást és politikát befolyásolni kívánják. Az összegek bejelentett sávok, könyvvizsgálat nélkül.",
     "since": "Bejegyezve: {date}",
     "persons": "Érintett személyek",
     "ep_passes": "Európai parlamenti belépők",

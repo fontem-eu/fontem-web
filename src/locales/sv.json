@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "Posterna i lobbyregistret kunde inte läsas in.",
-    "lead": "Vad företaget uppger i EU:s öppenhetsregister, där de som vill påverka EU:s lagstiftning och politik registrerar sig. Beloppen är intervall enligt egen uppgift, inte granskade.",
+    "lead": "Vad organisationen uppger i EU:s öppenhetsregister, där de som vill påverka EU:s lagstiftning och politik registrerar sig. Beloppen är intervall enligt egen uppgift, inte granskade.",
     "since": "Registrerad {date}",
     "persons": "Involverade personer",
     "ep_passes": "Passerkort till Europaparlamentet",

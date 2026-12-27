@@ -3987,7 +3987,7 @@
   },
   "company_lobbying": {
     "load_error": "The lobbying register entries could not be loaded.",
-    "lead": "What this company declares in the EU Transparency Register, where those who seek to influence EU law and policy sign up. Amounts are bands, as declared, not audited.",
+    "lead": "What this organisation declares in the EU Transparency Register, where those who seek to influence EU law and policy sign up. Amounts are bands, as declared, not audited.",
     "since": "Registered on {date}",
     "persons": "People involved",
     "ep_passes": "European Parliament passes",
